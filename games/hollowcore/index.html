@@ -922,8 +922,13 @@ function update(dt) {
     moveCircle(P, P.rollDx * 640 * dt, P.rollDy * 640 * dt);
     P.stride += dt * 14;
   } else {
+    // Stride phase advances with ACTUAL displacement (Iron Ring footwork-sync):
+    // same rate as before when unblocked, but pushing into a wall or standing
+    // still never advances the cycle — zero travel, zero stride.
+    const px0 = P.x, py0 = P.y;
     moveCircle(P, mx * spd * dt, my * spd * dt);
-    if (P.moving) P.stride += dt * spd * 0.055; else P.stride *= 0.8;
+    const travelled = Math.hypot(P.x - px0, P.y - py0);
+    if (travelled > 0.01) P.stride += travelled * 0.055; else P.stride *= 0.8;
   }
   tryFire(dt, firing && !P.dead, P.face);
 
@@ -1066,8 +1071,9 @@ function updateEnemies(dt) {
     }
     if (mx || my) {
       const l = Math.hypot(mx, my) || 1;
+      const ex0 = e.x, ey0 = e.y;
       moveCircle(e, mx / l * e.spd * dt, my / l * e.spd * dt);
-      e.stride += dt * e.spd * 0.06;
+      e.stride += Math.hypot(e.x - ex0, e.y - ey0) * 0.06; // stride from actual displacement, same as Rin's
     }
   }
   // light separation so the horde reads as individuals, not a blob
@@ -1746,11 +1752,19 @@ function drawRin(x, y, face, stride, ghost, rollFrameIdx) {
     const idx = clamp(rollFrameIdx !== undefined ? rollFrameIdx : 3, 0, 3);
     key = 'rin_roll_' + idx;
     flipX = Math.cos(P.rollDx ? Math.atan2(P.rollDy, P.rollDx) : face) < -0.15;
-  } else if (P.moving && Math.abs(Math.cos(face)) >= Math.abs(Math.sin(face)) * 0.55) {
-    // 4-frame walk cycle from the approved sheet (flipped cleanly when moving/aiming left)
+  } else if (P.moving) {
+    // Walk cycle in EVERY direction while she is displacing (Dec 7 float fix):
+    // this branch used to require a mostly-horizontal AIM, so moving up/down fell
+    // through to the static aim_up/aim_down poses — whose only motion cue was the
+    // stride bob lifting the whole sprite off its shadow, which read as floating
+    // up and down. Sideways already read right with these frames; vertical now
+    // gets the same treatment. Aim poses return the moment she stops.
     const wf = Math.abs(Math.floor(stride * 1.35)) % 4;
     key = 'rin_walk_' + wf;
-    flipX = Math.cos(face) < 0;
+    // Profile frames face along the movement; near-vertical movement keeps the
+    // aim's horizontal facing so she doesn't mirror-flip frame to frame.
+    const mxh = Math.cos(P.moveAng);
+    flipX = Math.abs(mxh) > 0.25 ? mxh < 0 : Math.cos(face) < 0;
   } else {
     // 4-direction aim poses from the approved sheet (down / right / up / left)
     const ax = Math.cos(face), ay = Math.sin(face);
@@ -1761,6 +1775,7 @@ function drawRin(x, y, face, stride, ghost, rollFrameIdx) {
     }
   }
 
+  P._lastKey = key; // QA hook: last sprite drawn (read by __hc.state)
   if (assetReady(key)) {
     const img = ASSETS[key];
     const targetH = ghost ? 58 : 54;
@@ -1809,8 +1824,11 @@ function drawPlayer() {
    PILLAR 2: ENEMIES — REAL PAINTED SPRITES MATCHING B1 SCENE
    ================================================================ */
 function drawEnemy(e) {
-  const bob = Math.abs(Math.sin(e.stride * 1.2)) * 2.5;
-  const tilt = Math.sin(e.stride * 1.2) * 0.055;
+  // Small grounded step-shuffle only (Dec 7 float fix): the old 2.5px lift +
+  // wobble on a single static sprite read as hovering — the same defect as
+  // Rin's vertical float. Amplitude cut to ~1px, phase still stride-driven.
+  const bob = Math.abs(Math.sin(e.stride * 1.2)) * 1.1;
+  const tilt = Math.sin(e.stride * 1.2) * 0.03;
   ctx.save();
   if (e.flash > 0) { ctx.shadowColor = '#ffffff'; ctx.shadowBlur = 18; }
 
@@ -2443,6 +2461,7 @@ window.__hc = {
       implants: G.implantsTaken.slice(), got: G.got ? G.got.name : null,
       liftOnline: W ? W.liftOnline : false,
       lockdown: !!W?.lockdownRoom, weapon: P.cur,
+      stride: Math.round(P.stride * 100) / 100, moving: P.moving, rin: P._lastKey || null,
       vw: VW, vh: VH, touch: !!TOUCH,
     };
   },
