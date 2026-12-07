@@ -109,6 +109,14 @@ export class TouchController {
     ]).slice(0, 4);
     this._activeStickId = null;
     this._stickOrigin = { x: 0, y: 0 };
+    this._stickHist = [];
+    this._flick = false;
+    this._flickAngle = 0;
+    this._lastFlickT = 0;
+    this._flickDist = options.flickDist ?? 42;
+    this._flickWindowMs = options.flickWindowMs ?? 140;
+    this._flickSpeed = options.flickSpeed ?? 540; // px/sec
+    this._flickCooldownMs = options.flickCooldownMs ?? 380;
     this._els = null;
     this._onDown = null; this._onMove = null; this._onUp = null;
 
@@ -132,38 +140,48 @@ export class TouchController {
     const base = document.createElement('div');
     Object.assign(base.style, {
       position: 'absolute', width: this.maxRadius * 2 + 'px', height: this.maxRadius * 2 + 'px',
-      borderRadius: '50%', border: '2px solid rgba(255,255,255,.4)',
-      background: 'rgba(255,255,255,.07)', transform: 'translate(-50%,-50%)',
+      borderRadius: '50%', border: '2px solid rgba(84,242,166,.5)',
+      background: 'rgba(6,18,22,.28)', boxShadow: '0 0 18px rgba(84,242,166,.16)',
+      transform: 'translate(-50%,-50%)',
       display: 'none', pointerEvents: 'none',
     });
     const knob = document.createElement('div');
     Object.assign(knob.style, {
-      position: 'absolute', width: Math.round(this.maxRadius * 0.92) + 'px', height: Math.round(this.maxRadius * 0.92) + 'px',
-      borderRadius: '50%', background: 'rgba(255,255,255,.5)',
-      boxShadow: '0 0 12px rgba(255,255,255,.35)', transform: 'translate(-50%,-50%)',
+      position: 'absolute', width: Math.round(this.maxRadius * 0.88) + 'px', height: Math.round(this.maxRadius * 0.88) + 'px',
+      borderRadius: '50%', background: 'rgba(84,242,166,.55)',
+      border: '2px solid rgba(210,255,235,.85)',
+      boxShadow: '0 0 14px rgba(84,242,166,.45)', transform: 'translate(-50%,-50%)',
       display: 'none', pointerEvents: 'none',
     });
 
     overlay.appendChild(base);
     overlay.appendChild(knob);
 
-    // Right-side circular cluster, primary button biggest and lowest.
+    // Right-side circular cluster (supports optional def.pos = { right, bottom } in px).
     this._defs.forEach((def, i) => {
       const size = def.size || (i === 0 ? 84 : 64);
-      // Optional per-button placement (def.pos = { right, bottom } in px);
-      // default is the standard bottom-right cascade.
-      const pos = def.pos || { right: 20 + i * 92, bottom: 96 - i * 30 };
+      const pos = def.pos || {
+        right: def.right !== undefined ? def.right : (20 + i * 92),
+        bottom: def.bottom !== undefined ? def.bottom : (96 - i * 30),
+      };
       const el = document.createElement('div');
+      const borderCol = def.accent || 'rgba(84,242,166,.65)';
+      const bgCol = def.bg || 'rgba(8,18,22,.52)';
       Object.assign(el.style, BTN_STYLE, {
         right: pos.right + 'px',
         bottom: pos.bottom + 'px',
         width: size + 'px', height: size + 'px',
-        fontSize: Math.round(size * 0.32) + 'px',
+        fontSize: Math.round(size * (def.fontScale || 0.24)) + 'px',
+        letterSpacing: '0.06em',
+        border: '2px solid ' + borderCol,
+        background: bgCol,
+        boxShadow: '0 0 14px rgba(0,0,0,.45), inset 0 0 10px rgba(255,255,255,.06)',
+        textShadow: '0 1px 4px rgba(0,0,0,.85)',
       });
       el.textContent = def.label || def.id.toUpperCase();
       el.dataset.gptouch = def.id;
       overlay.appendChild(el);
-      this._buttons[def.id] = { held: false, pressed: false, el, pointerId: null, def };
+      this._buttons[def.id] = { held: false, pressed: false, el, pointerId: null, def, bgCol };
     });
 
     document.body.appendChild(overlay);
@@ -191,7 +209,7 @@ export class TouchController {
         b.pointerId = e.pointerId;
         b.held = true; b.pressed = true;
         b.el.style.transform = 'scale(0.86)';
-        b.el.style.background = 'rgba(255,255,255,.45)';
+        b.el.style.background = b.def.accent ? b.def.accent.replace(/[\d.]+\)$/, '0.42)') : 'rgba(84,242,166,.38)';
         e.preventDefault();
         return;
       }
@@ -199,6 +217,7 @@ export class TouchController {
       if (e.clientX < window.innerWidth / 2 && this._activeStickId === null && !b) {
         this._activeStickId = e.pointerId;
         this._stickOrigin = { x: e.clientX, y: e.clientY };
+        this._stickHist = [{ x: e.clientX, y: e.clientY, t: performance.now() }];
         base.style.left = e.clientX + 'px'; base.style.top = e.clientY + 'px'; base.style.display = 'block';
         knob.style.left = e.clientX + 'px'; knob.style.top = e.clientY + 'px'; knob.style.display = 'block';
         e.preventDefault();
@@ -207,6 +226,7 @@ export class TouchController {
 
     this._onMove = (e) => {
       if (e.pointerId !== this._activeStickId) return;
+      const now = performance.now();
       const dx = e.clientX - this._stickOrigin.x;
       const dy = e.clientY - this._stickOrigin.y;
       const v = stickVector(dx, dy, this.maxRadius, this.deadzone);
@@ -216,12 +236,32 @@ export class TouchController {
       const dist = Math.hypot(dx, dy) || 1e-9;
       knob.style.left = (this._stickOrigin.x + (dx / dist) * c.mag * this.maxRadius) + 'px';
       knob.style.top = (this._stickOrigin.y + (dy / dist) * c.mag * this.maxRadius) + 'px';
+
+      // Stick-flick dash detection: requires rapid burst displacement + high velocity
+      // within a short window so normal steering never triggers accidentally.
+      this._stickHist.push({ x: e.clientX, y: e.clientY, t: now });
+      const cutoff = now - this._flickWindowMs;
+      while (this._stickHist.length > 2 && this._stickHist[0].t < cutoff) this._stickHist.shift();
+      if (now - this._lastFlickT >= this._flickCooldownMs && this._stickHist.length >= 2) {
+        const ref = this._stickHist[0];
+        const fdx = e.clientX - ref.x, fdy = e.clientY - ref.y;
+        const fdist = Math.hypot(fdx, fdy);
+        const dtMs = Math.max(12, now - ref.t);
+        const speed = (fdist / dtMs) * 1000;
+        if (fdist >= this._flickDist && speed >= this._flickSpeed) {
+          this._flick = true;
+          this._flickAngle = Math.atan2(fdy, fdx);
+          this._lastFlickT = now;
+          this._stickHist = [{ x: e.clientX, y: e.clientY, t: now }];
+        }
+      }
       if (e.cancelable) e.preventDefault();
     };
 
     const release = (e) => {
       if (e.pointerId === this._activeStickId) {
         this._activeStickId = null;
+        this._stickHist = [];
         this.vector.x = 0; this.vector.y = 0;
         base.style.display = 'none'; knob.style.display = 'none';
       }
@@ -230,7 +270,7 @@ export class TouchController {
         if (e.pointerId === b.pointerId) {
           b.pointerId = null; b.held = false;
           b.el.style.transform = 'scale(1)';
-          b.el.style.background = 'rgba(20,20,35,.38)';
+          b.el.style.background = b.bgCol;
         }
       }
     };
@@ -252,13 +292,21 @@ export class TouchController {
     document.addEventListener('gesturechange', this._onGesture, { passive: false });
   }
 
+  /** Show or hide the action buttons (e.g. hide on title/menu screens). */
+  setButtonsVisible(vis) {
+    if (!this._els) return;
+    const d = vis ? 'flex' : 'none';
+    for (const id in this._buttons) this._buttons[id].el.style.display = d;
+  }
+
   /**
    * Read the current input. Call exactly once per frame — the *Pressed edge
-   * flags auto-consume on read. Returns { x, y } (stick, -1..1) plus one
-   * entry per button: { [id]: held, [id]Pressed: edge }.
+   * flags auto-consume on read. Returns { x, y, flick, flickAngle } (stick, -1..1)
+   * plus one entry per button: { [id]: held, [id]Pressed: edge }.
    */
   getInput() {
-    const out = { x: this.vector.x, y: this.vector.y };
+    const out = { x: this.vector.x, y: this.vector.y, flick: this._flick, flickAngle: this._flickAngle };
+    this._flick = false;
     for (const id in this._buttons) {
       const b = this._buttons[id];
       out[id] = b.held;
