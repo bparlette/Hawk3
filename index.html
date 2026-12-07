@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hawk3 — games</title>
+<style>
+  body { font: 16px/1.5 system-ui, sans-serif; max-width: 720px; margin: 2rem auto; padding: 0 1rem; background: #111; color: #eee; }
+  a { color: #7cf; }
+  .num { color: #fa6; font-variant-numeric: tabular-nums; }
+  li { margin: .35rem 0; }
+</style>
+</head>
+<body>
+<h1>Hawk3</h1>
+<p>Game ships from December 2026 onward. Registry numbering starts at <b>#405</b>
+(Hawk2's registry closed at #404).</p>
+<ul id="games"><li>Loading…</li></ul>
+<script>
+fetch('games.json').then(r => r.json()).then(reg => {
+  const ul = document.getElementById('games');
+  ul.innerHTML = '';
+  if (!reg.games.length) { ul.innerHTML = '<li>No games shipped yet — #405 is next.</li>'; return; }
+  reg.games.forEach((g, i) => {
+    const li = document.createElement('li');
+    li.innerHTML = '<span class="num">#' + (405 + i) + '</span> ';
+    const a = document.createElement('a');
+    a.href = g.path; a.textContent = g.title;
+    li.appendChild(a);
+    if (g.note) li.appendChild(document.createTextNode(' — ' + g.note));
+    ul.appendChild(li);
+  });
+}).catch(() => { document.getElementById('games').innerHTML = '<li>Registry failed to load.</li>'; });
+</script>
+</body>
+</html>
