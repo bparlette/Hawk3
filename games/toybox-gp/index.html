@@ -593,7 +593,11 @@ class Kart {
     this.speed = THREE.MathUtils.clamp(this.speed, -9, 47);
     // ----- heading: velocity angle lags heading; drift widens the gap (the slide)
     const turnRate = (this.drifting ? 2.45 : 1.65) * (0.35 + 0.65 * spdRatio) * (this.speed < 0 ? -1 : 1);
-    this.heading -= steerIn * turnRate * dt * (this.air ? 0.25 : 1);
+    // steerIn convention: +1 = left (keyboard Left, stick-left, AI dA>0 all agree).
+    // In this frame (forward = (sin h, cos h), chase cam behind) INCREASING heading
+    // turns the kart to its left — so steer must ADD. It used to subtract, which
+    // inverted every input source at once (Cherie, Dec 7 2026: "controls are opposite").
+    this.heading += steerIn * turnRate * dt * (this.air ? 0.25 : 1);
     const grip = this.air ? 0.4 : (this.drifting ? 2.1 : 9.5);
     let dA = this.heading - this.velAng;
     while (dA > Math.PI) dA -= Math.PI * 2; while (dA < -Math.PI) dA += Math.PI * 2;
@@ -601,6 +605,43 @@ class Kart {
     // ----- integrate
     this.pos.x += Math.sin(this.velAng) * this.speed * dt;
     this.pos.z += Math.cos(this.velAng) * this.speed * dt;
+    // ----- barrier bounce: the kerb line sits at ±(ROAD_HALF+0.55) all the way
+    // around (straights, curves, hill and ramp — same track frame as the slab).
+    // Reflect the outward velocity component off it and clamp the kart inside,
+    // so barriers BOUNCE instead of letting the kart leak onto the rug.
+    if (!this.air) {
+      const smB = this.nearestS();
+      const relB = this.pos.clone().sub(smB.pos);
+      const latB = relB.dot(smB.left);
+      const LAT_MAX = 5.85;   // kerb inner face (7.55 - 1.15/2 = 6.98) minus kart half-width ~1.13
+      if (Math.abs(latB) > LAT_MAX) {
+        const sgn = Math.sign(latB);
+        const vx = Math.sin(this.velAng) * this.speed, vz = Math.cos(this.velAng) * this.speed;
+        const vLat = vx * smB.left.x + vz * smB.left.z;
+        const vFwd = vx * smB.tan.x + vz * smB.tan.z;
+        if (vLat * sgn > 0) {           // moving outward, into the barrier
+          const REST = 0.6;             // restitution: rebound keeps 60% of the outward speed (a visible bounce, not a scrape)
+          const nvx = smB.tan.x * vFwd - smB.left.x * vLat * REST;
+          const nvz = smB.tan.z * vFwd - smB.left.z * vLat * REST;
+          const mag = Math.hypot(nvx, nvz);
+          if (this.speed < 0) { this.velAng = Math.atan2(-nvx, -nvz); this.speed = -mag; }
+          else { this.velAng = Math.atan2(nvx, nvz); this.speed = mag; }
+          // heading kick toward the rebound direction so the nose knocks off the wall too
+          let dh = this.velAng - this.heading;
+          while (dh > Math.PI) dh -= Math.PI * 2; while (dh < -Math.PI) dh += Math.PI * 2;
+          this.heading += dh * 0.5;
+          if (Math.abs(vLat) > 2) {     // impact feedback: spark burst (+ beep for the player)
+            const cx = this.pos.x + smB.left.x * sgn * 1.1, cz = this.pos.z + smB.left.z * sgn * 1.1;
+            for (let i = 0; i < 6; i++) emitSpark(cx, this.y + 0.5, cz, 0xffa726);
+            if (this.isPlayer) AudioSys.beep(110, 0.09, 'square', 0.16);
+          }
+        }
+        // clamp back inside the barrier line, keeping the along-track position
+        const along = relB.dot(smB.tan);
+        this.pos.copy(smB.pos).addScaledVector(smB.tan, along).addScaledVector(smB.left, sgn * LAT_MAX);
+        this.distOff = LAT_MAX;
+      }
+    }
     // ----- ground / air (ramp jump)
     const gy = groundYAt(this.sPos);
     if (!this.air) {
@@ -655,7 +696,7 @@ class Kart {
   }
   syncMesh(dt) {
     this.group.position.set(this.pos.x, this.y, this.pos.z);
-    const slide = this.drifting ? -this.driftDir * 0.42 : 0;
+    const slide = this.drifting ? this.driftDir * 0.42 : 0;   // nose yaws INTO the turn (sign follows the steering fix)
     // pitch onto the road slope so the kart sits ON the surface through hills and the ramp
     let pitchT;
     if (this.air) pitchT = -0.16;
