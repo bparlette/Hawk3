@@ -199,7 +199,7 @@ const roadTex = canvasTex(128, 256, (g, w, h) => {
   g.fillStyle = 'rgba(255,255,255,.06)';
   for (let i = 0; i < 260; i++) g.fillRect(Math.random() * w, Math.random() * h, 2, 2);
   g.fillStyle = '#f5f2e8'; g.fillRect(w / 2 - 4, 18, 8, 92);
-}, 1, 60);
+}, 1, 1);
 const checkerTex = canvasTex(128, 32, (g, w, h) => {
   for (let y = 0; y < 4; y++) for (let x = 0; x < 16; x++) {
     g.fillStyle = (x + y) % 2 ? '#14161c' : '#f7f7f2'; g.fillRect(x * 8, y * 8, 8, 8);
@@ -287,30 +287,57 @@ function elevationAt(t) {
 }
 function groundYAt(s) { return elevationAt(sampleAt(s).t); }
 
+const _UP = new THREE.Vector3(0, 1, 0);
+// orientation that pitches a track-aligned object onto the road slope at arc-length s
+function slopeQuatAt(s) {
+  const a = sampleAt(s - 1.6), b = sampleAt(s + 1.6);
+  const fwd = new THREE.Vector3(b.pos.x - a.pos.x, elevationAt(b.t) - elevationAt(a.t), b.pos.z - a.pos.z).normalize();
+  const right = new THREE.Vector3().crossVectors(_UP, fwd).normalize();
+  const up = new THREE.Vector3().crossVectors(fwd, right);
+  return new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(right, up, fwd));
+}
+
 { // floor + rug
   const floor = new THREE.Mesh(new THREE.PlaneGeometry(460, 460), M.floor);
   floor.rotation.x = -Math.PI / 2; floor.position.y = -0.08; floor.receiveShadow = true; scene.add(floor);
   const rug = new THREE.Mesh(new THREE.PlaneGeometry(190, 170), M.rug);
   rug.rotation.x = -Math.PI / 2; rug.rotation.z = 0.04; rug.position.y = -0.03; rug.receiveShadow = true; scene.add(rug);
 }
-{ // road ribbon
-  const pos = [], uv = [], idx = [];
+{ // road: a SOLID SLAB whose top surface follows the track elevation end to end.
+  // (The old ribbon's triangles wound downward, so with a front-side material the
+  // road was culled from above: the car appeared to drive on the flat rug while
+  // the kerbs climbed the hills. The slab also has sides down to the floor, so
+  // elevated sections read as solid track, not a floating decal.)
+  const SLAB_HALF = ROAD_HALF + 1.35;          // wide enough to sit under both kerb lines
+  const SLAB_BASE = -0.06;                     // slab sides run down to the playroom floor
+  const edgeMat = new THREE.MeshStandardMaterial({ color: 0x3c4048, roughness: .85, side: THREE.DoubleSide });
+  const pos = [], uv = [], topIdx = [], sideIdx = [];
   const N = 400;
+  // per station: 0 top-left, 1 top-right, 2 side-left top, 3 side-left bottom, 4 side-right top, 5 side-right bottom
   for (let i = 0; i <= N; i++) {
     const sm = sampleAt(i / N * TRACK_LEN);
     const y = elevationAt(sm.t);
-    const l = sm.pos.clone().addScaledVector(sm.left, ROAD_HALF);
-    const r = sm.pos.clone().addScaledVector(sm.left, -ROAD_HALF);
-    pos.push(l.x, y, l.z, r.x, y, r.z);
-    uv.push(0, i / N * 60, 1, i / N * 60);
-    if (i < N) { const a = i * 2; idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); }
+    const l = sm.pos.clone().addScaledVector(sm.left, SLAB_HALF);
+    const r = sm.pos.clone().addScaledVector(sm.left, -SLAB_HALF);
+    pos.push(l.x, y, l.z, r.x, y, r.z, l.x, y, l.z, l.x, SLAB_BASE, l.z, r.x, y, r.z, r.x, SLAB_BASE, r.z);
+    const v = i / N * 60;
+    uv.push(0, v, 1, v, 0, v, 0, v, 1, v, 1, v);
+    if (i < N) {
+      const a = i * 6, b = a + 6;
+      topIdx.push(a, b, a + 1, a + 1, b, b + 1);
+      sideIdx.push(a + 2, a + 3, b + 2, a + 3, b + 3, b + 2, a + 4, b + 4, a + 5, a + 5, b + 4, b + 5);
+    }
   }
   const g = new THREE.BufferGeometry();
   g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
   g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
-  g.setIndex(idx); g.computeVertexNormals();
-  const road = new THREE.Mesh(g, M.road); road.receiveShadow = true; scene.add(road);
-  // kerbs: alternating toy blocks along both edges
+  g.setIndex([...topIdx, ...sideIdx]);
+  g.addGroup(0, topIdx.length, 0);
+  g.addGroup(topIdx.length, sideIdx.length, 1);
+  g.computeVertexNormals();
+  const road = new THREE.Mesh(g, [M.road, edgeMat]);
+  road.castShadow = true; road.receiveShadow = true; scene.add(road);
+  // kerbs: alternating toy blocks along both edges, seated on the slab and pitched with its slope
   const kerbGeo = new THREE.BoxGeometry(1.15, 0.55, 3.1);
   const step = 3.05;
   const count = Math.floor(TRACK_LEN / step);
@@ -320,8 +347,8 @@ function groundYAt(s) { return elevationAt(sampleAt(s).t); }
     for (const side of [1, -1]) {
       const sm = sampleAt(i * step);
       const p = sm.pos.clone().addScaledVector(sm.left, side * (ROAD_HALF + 0.55));
-      dummy.position.set(p.x, elevationAt(sm.t) + 0.2, p.z);
-      dummy.rotation.set(0, Math.atan2(sm.tan.x, sm.tan.z), 0);
+      dummy.position.set(p.x, elevationAt(sm.t) + 0.245, p.z);
+      dummy.quaternion.copy(slopeQuatAt(i * step));
       dummy.updateMatrix();
       kerbs.setMatrixAt(ki, dummy.matrix);
       kerbs.setColorAt(ki, new THREE.Color((i + (side > 0 ? 0 : 1)) % 2 ? 0xe23b3b : 0xf5f2e8));
@@ -339,8 +366,8 @@ function groundYAt(s) { return elevationAt(sampleAt(s).t); }
 const PADS = [0.16, 0.38, 0.63, 0.86].map(f => {
   const sm = sampleAt(f * TRACK_LEN);
   const m = new THREE.Mesh(new THREE.BoxGeometry(5.4, 0.16, 3.4), M.pad);
-  m.position.set(sm.pos.x, elevationAt(sm.t) + 0.1, sm.pos.z);
-  m.rotation.y = Math.atan2(sm.tan.x, sm.tan.z);
+  m.position.set(sm.pos.x, elevationAt(sm.t) + 0.06, sm.pos.z);
+  m.quaternion.copy(slopeQuatAt(f * TRACK_LEN));
   scene.add(m);
   return { s: f * TRACK_LEN, mesh: m };
 });
@@ -629,8 +656,18 @@ class Kart {
   syncMesh(dt) {
     this.group.position.set(this.pos.x, this.y, this.pos.z);
     const slide = this.drifting ? -this.driftDir * 0.42 : 0;
+    // pitch onto the road slope so the kart sits ON the surface through hills and the ramp
+    let pitchT;
+    if (this.air) pitchT = -0.16;
+    else {
+      const eA = elevationAt(sampleAt(this.sPos + 1.4).t), eB = elevationAt(sampleAt(this.sPos - 1.4).t);
+      const tanH = Math.atan2(samples[this.segHint].tan.x, samples[this.segHint].tan.z);
+      pitchT = -Math.atan(((eA - eB) / 2.8) * Math.cos(this.heading - tanH));
+    }
+    const pk = dt ? Math.min(1, dt * 10) : 1;
+    this.pitchVis = (this.pitchVis || 0) + (pitchT - (this.pitchVis || 0)) * pk;
     this.group.rotation.set(0, this.heading + slide, 0);
-    if (this.air) this.group.rotation.x = -0.16;
+    this.group.rotation.x = this.pitchVis;
     const spin = this.speed * (dt || 0) / 0.46;
     for (const w of this.wheels) w.rotation.x += spin;
     const targetSteer = THREE.MathUtils.clamp((this.heading - this.velAng) * 1.4, -0.5, 0.5);
