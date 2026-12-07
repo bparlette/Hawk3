@@ -218,7 +218,7 @@ const OPERATOR_INTRO = [
 ];
 
 const G = {
-  state: 'title',        // title | play | pause | implant | dead | win | settings | howto
+  state: 'title',        // title | play | pause | dead | win | settings | howto
   fromState: 'title',
   menuSel: 0,
   time: 0,
@@ -228,6 +228,7 @@ const G = {
   shake: 0,
   dialogue: [],          // {who, text, shown, t}
   toast: null,           // {text, t}
+  got: null,             // {name, desc, t} — auto-picked implant banner (no choice UI)
   implantsTaken: [],
   mods: null,
   run: 0,
@@ -827,14 +828,20 @@ function nextFloor() {
   G.state = 'play';
 }
 function openImplantChoice(fromCache) {
+  // Cherie (Dec 7, 2026): no upgrade picking. Draw the same 3 options the old
+  // choice screen would have offered (from the untaken pool), pick one at
+  // random, apply it instantly, and present it via the YOU GOT banner.
+  // The game never pauses and never waits for input here.
   const pool = IMPLANTS.filter(i => !G.implantsTaken.includes(i.id));
   const opts = [];
   while (opts.length < 3 && pool.length) opts.push(pool.splice(Math.floor(Math.random() * pool.length), 1)[0]);
-  G.implantOpts = opts; G.implantFromCache = !!fromCache; G.state = 'implant'; G.menuSel = 0;
-  SFX.implant();
+  G.implantFromCache = !!fromCache;
+  if (!opts.length) { if (!fromCache) nextFloor(); return; }
+  applyImplant(opts[Math.floor(Math.random() * opts.length)]);
 }
 function applyImplant(o) {
   o.apply(); G.implantsTaken.push(o.id); SFX.implant();
+  G.got = { name: o.name, desc: o.desc, t: 0 };
   say('RIN', o.name + ' fitted. ' + o.desc + '.');
   if (G.implantFromCache) G.state = 'play'; else nextFloor();
 }
@@ -845,6 +852,7 @@ function update(dt) {
   for (const d of G.dialogue) { d.t += dt; const target = Math.min(d.text.length, Math.floor(d.t * 42)); if (target > d.shown) { d.shown = target; if (target % 3 === 0) SFX.blip(); } }
   G.dialogue = G.dialogue.filter((d, i) => i === G.dialogue.length - 1 || d.t < 14);
   if (G.toast) { G.toast.t += dt; if (G.toast.t > 2.6) G.toast = null; }
+  if (G.got) { G.got.t += dt; if (G.got.t > 3.4) G.got = null; }
   if (G.state !== 'play') return;
   W.time += dt;
 
@@ -2022,6 +2030,23 @@ function drawHUD() {
     ctx.restore();
     ctx.textAlign = 'left';
   }
+  if (G.got) {
+    // Auto-picked implant banner: prominent, non-blocking, fades on its own.
+    ctx.save();
+    const gt = G.got.t;
+    ctx.globalAlpha = gt < 0.15 ? gt / 0.15 : clamp(3.4 - gt, 0, 1);
+    const gw = Math.min(VW - 24, 300), gx = (VW - gw) / 2, gy = VH * 0.30, gh = 76;
+    drawTacticalPanel(gx, gy, gw, gh, '#ffb03c', 'rgba(16,12,5,0.93)', 10);
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#ffb03c'; ctx.font = 'bold 11px monospace';
+    ctx.fillText('◆ YOU GOT ◆', VW / 2, gy + 21);
+    ctx.fillStyle = '#fff3d6'; ctx.font = 'bold 19px monospace';
+    ctx.fillText(G.got.name, VW / 2, gy + 46);
+    ctx.fillStyle = '#d8c9a8'; ctx.font = '12px monospace';
+    ctx.fillText(G.got.desc, VW / 2, gy + 66);
+    ctx.restore();
+    ctx.textAlign = 'left';
+  }
   if (W.lockdownRoom) {
     ctx.save();
     const ly = narrow ? 226 : ((W.boss && !W.boss.dead && W.boss.awake) ? 54 : 18);
@@ -2237,21 +2262,9 @@ function handleMenuKeys() {
   }
   if (G.state === 'howto' && (pressed.Escape || pressed.Enter)) G.state = G.fromState;
   if (G.state === 'pause' && pressed.Escape) G.state = 'play';
-  if (G.state === 'implant' && G.implantOpts) {
-    if (pressed.Digit1 && G.implantOpts[0]) applyImplant(G.implantOpts[0]);
-    if (pressed.Digit2 && G.implantOpts[1]) applyImplant(G.implantOpts[1]);
-    if (pressed.Digit3 && G.implantOpts[2]) applyImplant(G.implantOpts[2]);
-  }
   if ((G.state === 'dead' && G.deadT > 0.8 && pressed.Enter) || (G.state === 'win' && pressed.Enter)) { G.state = 'title'; G.menuSel = 0; }
 }
 function handleTap(x, y) {
-  if (G.state === 'implant' && G.cardRects) {
-    for (let i = 0; i < G.cardRects.length; i++) {
-      const r = G.cardRects[i];
-      if (x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h) { applyImplant(G.implantOpts[i]); return; }
-    }
-    return;
-  }
   if (G.menuRects && menuItems().length) {
     for (let i = 0; i < G.menuRects.length; i++) {
       const r = G.menuRects[i];
@@ -2370,39 +2383,6 @@ function drawHowTo() {
   ctx.textAlign = 'left';
 }
 
-function drawImplant() {
-  ctx.fillStyle = 'rgba(2,7,11,0.86)'; ctx.fillRect(0, 0, VW, VH);
-  ctx.fillStyle = '#5ec8ff'; ctx.font = 'bold 17px monospace'; ctx.textAlign = 'center';
-  ctx.fillText(G.implantFromCache ? 'VAULT CACHE — FIT ONE IMPLANT' : 'FLOOR CLEARED — FIT ONE IMPLANT', VW / 2, VH * 0.24);
-  const opts = G.implantOpts || [];
-  const cw = Math.min(190, (VW - 44) / 3), ch = 156, gap = 12;
-  const totalW = opts.length * cw + (opts.length - 1) * gap;
-  const x0 = (VW - totalW) / 2, y0 = VH * 0.34;
-  G.cardRects = [];
-  opts.forEach((o, i) => {
-    const x = x0 + i * (cw + gap);
-    G.cardRects.push({ x, y: y0, w: cw, h: ch });
-    const sel = i === G.menuSel;
-    drawTacticalPanel(x, y0, cw, ch, sel ? '#7ef0ff' : 'rgba(94,200,255,0.6)', sel ? 'rgba(14,42,56,0.92)' : 'rgba(8,18,26,0.92)', 10);
-    ctx.fillStyle = '#7ef0ff'; ctx.font = 'bold 26px monospace'; ctx.fillText('◆', x + cw / 2, y0 + 42);
-    ctx.fillStyle = '#eef7fa'; ctx.font = `bold ${cw < 130 ? 11 : 13}px monospace`; ctx.fillText(o.name, x + cw / 2, y0 + 74);
-    ctx.fillStyle = '#9fb9c4'; ctx.font = `${cw < 130 ? 9.5 : 11}px monospace`;
-    wrapTextC(o.desc, x + cw / 2, y0 + 98, cw - 16, 15);
-    ctx.fillStyle = '#5ec8ff'; ctx.font = 'bold 10px monospace'; ctx.fillText('[' + (i + 1) + ']', x + cw / 2, y0 + ch - 12);
-  });
-  ctx.textAlign = 'left';
-}
-function wrapTextC(text, cxp, y, maxW, lh) {
-  const words = text.split(' '); let line = '', yy = y;
-  ctx.save(); ctx.textAlign = 'center';
-  for (const wd of words) {
-    const test = line ? line + ' ' + wd : wd;
-    if (ctx.measureText(test).width > maxW && line) { ctx.fillText(line, cxp, yy); yy += lh; line = wd; }
-    else line = test;
-  }
-  ctx.fillText(line, cxp, yy);
-  ctx.restore();
-}
 function drawEndScreen(win) {
   ctx.fillStyle = win ? 'rgba(3,12,9,0.88)' : 'rgba(12,3,6,0.88)'; ctx.fillRect(0, 0, VW, VH);
   const bw = Math.min(440, VW - 32), bx = (VW - bw) / 2, by = VH * 0.28;
@@ -2438,11 +2418,10 @@ function frame(now) {
   if (G.state === 'title') { drawTitleScene(); drawMenu(); }
   else if (W) {
     drawWorld();
-    if (G.state === 'play' || G.state === 'implant') drawHUD();
+    if (G.state === 'play') drawHUD();
     if (G.state === 'pause') { ctx.fillStyle = 'rgba(2,6,9,0.72)'; ctx.fillRect(0, 0, VW, VH); drawMenu(); }
     if (G.state === 'settings') { ctx.fillStyle = 'rgba(2,6,9,0.8)'; ctx.fillRect(0, 0, VW, VH); drawMenu(); }
     if (G.state === 'howto') drawHowTo();
-    if (G.state === 'implant') drawImplant();
     if (G.state === 'dead') drawEndScreen(false);
     if (G.state === 'win') drawEndScreen(true);
   }
@@ -2461,6 +2440,7 @@ window.__hc = {
       hp: Math.ceil(P.hp), x: Math.round(P.x), y: Math.round(P.y),
       enemies: W ? W.enemies.filter(e => !e.dead).length : 0,
       rollT: Math.round(P.rollT * 100) / 100, rollCd: Math.round(P.rollCd * 100) / 100,
+      implants: G.implantsTaken.slice(), got: G.got ? G.got.name : null,
       liftOnline: W ? W.liftOnline : false,
       lockdown: !!W?.lockdownRoom, weapon: P.cur,
       vw: VW, vh: VH, touch: !!TOUCH,
