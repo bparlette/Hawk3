@@ -148,7 +148,8 @@ addEventListener('wheel', e => { if (G.state === 'play') cycleWeapon(e.deltaY > 
 document.addEventListener('gesturestart', e => e.preventDefault());
 document.addEventListener('dblclick', e => e.preventDefault());
 
-/* touch: gamepress gptouch standard — floating stick (move), A fire, B roll, C arc, D flare */
+/* touch: gamepress gptouch standard — floating stick (move; flick it to
+   roll), FIRE / ARC / FLARE in a tight triangle cluster bottom-right */
 const TOUCH = (() => {
   const forced = new URLSearchParams(location.search).get('touch');
   if (forced === '0') return null;
@@ -156,12 +157,21 @@ const TOUCH = (() => {
   return new TouchController({
     zIndex: 1200,
     buttons: [
-      { id: 'a', label: 'FIRE' }, { id: 'b', label: 'ROLL' },
-      { id: 'c', label: 'ARC' }, { id: 'd', label: 'FLARE' },
+      { id: 'a', label: 'FIRE',  size: 88, pos: { right: 18,  bottom: 22 } },
+      { id: 'c', label: 'ARC',   size: 64, pos: { right: 116, bottom: 64 } },
+      { id: 'd', label: 'FLARE', size: 64, pos: { right: 48,  bottom: 126 } },
     ],
   });
 })();
 let touchInput = null;
+/* Stick-flick roll state (the Iron Ring gptouch-bridge pattern): a flick is
+   a full throw reached FAST — the stick must leave the deadzone and hit 92%
+   throw within 200 ms, with the final 60%->92% snap inside 120 ms. Fires
+   once per flick and re-arms only when the stick returns near centre, so
+   pushing the stick out and holding it can never roll or chain rolls.
+   Timed on the game clock (accumulated dt), not wall time, so a dropped
+   frame can never eat a real flick. */
+let flickT0 = -1, flickT60 = -1, flickFired = false, flickClock = 0;
 
 function resize() {
   DPR = SET.quality === 'FAST' ? 1 : Math.min(devicePixelRatio || 1, 2);
@@ -756,7 +766,14 @@ function update(dt) {
     if (best) P.face = angLerp(P.face, angTo(P.x, P.y, best.x, best.y), 0.5);
     else if (P.moving) P.face = angLerp(P.face, P.moveAng, 0.3);
     firing = !!touchInput.a;
-    if (touchInput.bPressed) doRoll();
+    // Stick flick = roll (there is no ROLL button): see flickT0/flickT60.
+    flickClock += dt;
+    const smag = Math.hypot(touchInput.x, touchInput.y), snow = flickClock * 1000;
+    if (smag > 0.2) { if (flickT0 < 0) { flickT0 = snow; flickFired = false; } }
+    else { flickT0 = -1; flickT60 = -1; flickFired = false; }
+    if (smag > 0.6) { if (flickT60 < 0) flickT60 = snow; } else flickT60 = -1;
+    if (!flickFired && flickT0 >= 0 && flickT60 >= 0 && smag > 0.92 &&
+        snow - flickT0 < 200 && snow - flickT60 < 120) { flickFired = true; doRoll(); }
     if (touchInput.cPressed) { if (P.ar >= 100) castOverdrive(); else castArc(); }
     if (touchInput.dPressed) castFlare(P.face);
   } else {
@@ -1667,7 +1684,8 @@ function drawHowTo() {
     'Doors seal when they spot you. Clear the lockdown to open them.',
     '',
     'WASD / left stick — move        Mouse / FIRE — aim & shoot',
-    'SPACE / SHIFT / right-click / B — roll (invincible mid-roll)',
+    'SPACE / SHIFT / right-click — roll (invincible mid-roll)',
+    'Touch: flick the stick to roll. Buttons: FIRE · ARC · FLARE.',
     'Q / C — ARC: chain lightning. Water conducts it further.',
     'E / D — FLARE: burning patch. Hazards hurt them, too.',
     'F — OVERDRIVE when AR is full: lightning to 8 foes.',
@@ -1773,6 +1791,7 @@ window.__hc = {
       state: G.state, floor: G.floor + 1, score: G.score,
       hp: Math.ceil(P.hp), x: Math.round(P.x), y: Math.round(P.y),
       enemies: W ? W.enemies.filter(e => !e.dead).length : 0,
+      rollT: Math.round(P.rollT * 100) / 100, rollCd: Math.round(P.rollCd * 100) / 100,
       liftOnline: W ? W.liftOnline : false,
       lockdown: !!W?.lockdownRoom, weapon: P.cur,
       vw: VW, vh: VH, touch: !!TOUCH,

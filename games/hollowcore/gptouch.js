@@ -150,10 +150,13 @@ export class TouchController {
     // Right-side circular cluster, primary button biggest and lowest.
     this._defs.forEach((def, i) => {
       const size = def.size || (i === 0 ? 84 : 64);
+      // Optional per-button placement (def.pos = { right, bottom } in px);
+      // default is the standard bottom-right cascade.
+      const pos = def.pos || { right: 20 + i * 92, bottom: 96 - i * 30 };
       const el = document.createElement('div');
       Object.assign(el.style, BTN_STYLE, {
-        right: (20 + i * 92) + 'px',
-        bottom: (96 - i * 30) + 'px',
+        right: pos.right + 'px',
+        bottom: pos.bottom + 'px',
         width: size + 'px', height: size + 'px',
         fontSize: Math.round(size * 0.32) + 'px',
       });
