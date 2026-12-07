@@ -23,7 +23,7 @@ fetch('games.json').then(r => r.json()).then(reg => {
   if (!reg.games.length) { ul.innerHTML = '<li>No games shipped yet — #405 is next.</li>'; return; }
   reg.games.forEach((g, i) => {
     const li = document.createElement('li');
-    li.innerHTML = '<span class="num">#' + (405 + i) + '</span> ';
+    li.innerHTML = '<span class="num">#' + (g.id != null ? g.id : 405 + i) + '</span> ';
     const a = document.createElement('a');
     a.href = g.path; a.textContent = g.title;
     li.appendChild(a);
