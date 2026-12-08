@@ -46,6 +46,11 @@
   #guideArrow { font-size:44px; color:#ffd54f; text-shadow:0 0 14px rgba(0,0,0,.85), 0 2px 4px rgba(0,0,0,.9); display:block; line-height:1; }
   #guideDist { font-size:13px; font-weight:800; color:#fff; background:rgba(4,10,16,.55); padding:2px 10px; border-radius:10px; }
 
+  /* impact flash */
+  #impactFx { position:absolute; width:110px; height:110px; margin:-55px 0 0 -55px; border-radius:50%; z-index:1060;
+    pointer-events:none; opacity:0; border:4px solid rgba(255,213,79,.95);
+    background:radial-gradient(circle, rgba(255,255,255,.55) 0%, rgba(255,213,79,.25) 45%, transparent 70%); }
+
   /* checkpoint / callout banner */
   #banner { position:absolute; left:50%; top:34%; transform:translate(-50%,-50%) scale(.8); z-index:1150; pointer-events:none;
     text-align:center; opacity:0; transition:opacity .25s, transform .25s; width:92%; }
@@ -141,6 +146,7 @@
 </div>
 
 <div id="guide" class="hidden"><span id="guideArrow">⬆</span><span id="guideDist"></span></div>
+<div id="impactFx"></div>
 
 <div id="banner"><div id="bannerTitle">PICKED UP</div><div id="bannerName"></div><div id="bannerSub"></div></div>
 
@@ -155,6 +161,7 @@
   <div class="sub">Rally the Crew — house to house through the real neighborhood, then everybody rolls to Atholton High.</div>
   <div class="route">STANSFIELD ▸ SWEET CHERRY ▸ EARLY BUD ▸ MOSSY STONE ▸ DERBY ▸ SUSINI ▸ HUGHES ▸ ATHOLTON</div>
   <div class="rules">Follow the gold arrow. Every house refills your tank — run dry and the run ends.<br>
+  Buildings bounce you off — stick to the streets!<br>
   ⌨️ WASD / arrows to drive, +/− to zoom &nbsp;•&nbsp; 📱 drag left side to steer + gas, BRAKE to slow</div>
   <button id="btnStart" class="bigbtn">START ENGINE</button>
   <div id="bestLine" class="rules"></div>
@@ -208,7 +215,26 @@ const CP_RADIUS_M = 90;            // house capture radius (real meters)
 const FUEL_MAX = 100;
 const FUEL_RANGE_M = 13500;        // map-meters per tank at cruise burn (burn multiplier 1.0). Retuned 2026-12-08 for the corrected 17.77 km route: the 8,217 m final leg (Hughes Ave → Atholton) leaves ~39% at cruise burn; at full throttle (burn ×1.57) range is ≈8,599 m — the finale clears with ~4% to spare, so fuel pressure lives on the final leg. Short legs (≤2.1 km) refill at each house.
 const MAXV = 55;                   // neighborhood top speed, display mph
-const ZOOM_BASE = 18.2, ZOOM_MIN = 16.5, ZOOM_MAX = 19;
+
+/* ---------- steering feel (retuned 2026-12-08 — owner: "controls are 10x too sensitive") ----------
+   One model for keyboard + touch: deadzone → input curve → eased steer value → capped turn rate.
+   BEFORE: raw input hit a 150°/s gain instantly — a 20% stick drag turned at 32°/s, a 5 px thumb
+   tremor at ~15°/s, a 100 ms key tap swung ~18°. Probes (physics-time, scripted real input):
+   full-key 149°/s · stick-20% 32°/s · tap 17.9° · nudge 14.7°/s. */
+const STEER_MAX_RATE = 90;    // deg/s at full deflection (was 150, applied instantly). At top ground
+                              // speed (~98 m/s) that's a ~63 m turn radius; at 20 mph ~23 m — tight
+                              // enough for neighborhood corners, calm enough for zoom-19 streets.
+const STEER_DEADZONE = 0.12;  // fraction of stick travel ignored around center
+const STEER_CURVE = 1.8;      // exponent: 20% deflection → ~1% authority; full only near full travel
+const STEER_ATTACK = 7;       // /s — easing toward a larger steer demand
+const STEER_RELEASE = 11;     // /s — easing back toward center
+function shapeSteer(x){
+  const a = Math.abs(x);
+  if (a <= STEER_DEADZONE) return 0;
+  const t = (a - STEER_DEADZONE) / (1 - STEER_DEADZONE);
+  return Math.sign(x) * Math.pow(t, STEER_CURVE);
+}
+const ZOOM_BASE = 19.5, ZOOM_MIN = 17.8, ZOOM_MAX = 20;   // raised 2026-12-08 (owner: "zoom in further") — Esri tiles probed along the whole route: z19 AND z20 return real native imagery everywhere sampled (z20 gradient-detail 1.1–1.9× an upscale of z19), so 20 is the honest ceiling
 const GRADES = [ [343,"S"], [429,"A"], [558,"B"], [Infinity,"C"] ];  // seconds — rescaled ×1.43 from the old 12.46 km calibration (240/300/390) for the corrected 17.77 km route
 
 /* ---------- helpers ---------- */
@@ -242,7 +268,7 @@ const S = {
   crew: 0,
   zoomOff: 0, zoom: ZOOM_BASE,       // player zoom offset + current camera zoom (verification readout)
   t0: 0, elapsed: 0, distM: 0,
-  steer: 0, throttle: 0, brake: false,
+  steer: 0, steerSm: 0, throttle: 0, brake: false, bounceCd: 0,
   lowFuelWarned: false, endReason: ""
 };
 
@@ -273,6 +299,21 @@ function beep(freq, t0, dur, vol, type){
 }
 const chime = () => { beep(880,0,.16,.22); beep(1318,.13,.3,.22); };
 const lowBeep = () => { beep(220,0,.14,.25,"square"); beep(220,.22,.14,.25,"square"); };
+function thunk(){
+  if (!AC) return;
+  const t = AC.currentTime;
+  const o = AC.createOscillator(), g = AC.createGain(), f = AC.createBiquadFilter();
+  o.type = "sine"; o.frequency.setValueAtTime(120, t); o.frequency.exponentialRampToValueAtTime(38, t + .16);
+  f.type = "lowpass"; f.frequency.value = 300;
+  g.gain.setValueAtTime(.5, t); g.gain.exponentialRampToValueAtTime(.001, t + .2);
+  o.connect(f); f.connect(g); g.connect(AC.destination); o.start(t); o.stop(t + .22);
+  const nb = AC.createBufferSource(), ng = AC.createGain(), nf = AC.createBiquadFilter();
+  const buf = AC.createBuffer(1, AC.sampleRate * .06, AC.sampleRate), ch = buf.getChannelData(0);
+  for (let i = 0; i < ch.length; i++) ch[i] = (Math.random() * 2 - 1) * (1 - i / ch.length);
+  nb.buffer = buf; nf.type = "lowpass"; nf.frequency.value = 900;
+  ng.gain.setValueAtTime(.25, t); ng.gain.exponentialRampToValueAtTime(.001, t + .07);
+  nb.connect(nf); nf.connect(ng); ng.connect(AC.destination); nb.start(t);
+}
 
 /* ---------- map ---------- */
 let map=null, mapReady=false;
@@ -309,6 +350,128 @@ function initMap(){
       paint:{ "circle-radius":6, "circle-color":"#ffd54f", "circle-stroke-color":"#ffffff", "circle-stroke-width":2 } });
   });
   map.on("error", ()=>{ /* tile errors are non-fatal; keep driving */ });
+}
+
+/* ---------- building collision (baked OSM footprints — buildings.json) ----------
+   Footprints baked 2026-12-08 from OpenStreetMap via Overpass: every building way within a
+   150 m corridor of the route (1,845 polygons, ~257 KB, loaded once at boot — no runtime
+   Overpass dependency). Car = 3.5 m circle vs polygon edges. On impact the car is pushed out,
+   its heading is reflected off the wall with a scrape blend along it (near-head-on hits stay
+   true mirrors), speed is cut (×0.45; ×0.2 on rapid repeat hits in a corner notch), with a
+   small camera jolt, an impact flash and a thunk. A polygon only becomes "armed" once the car has been fully clear
+   of it — so spawning at Brad's house (inside/against its own footprint) never self-ejects,
+   and checkpoint houses capture from the street (90 m radius) long before their walls matter. */
+const CAR_R_M = 3.5;
+const BLD = { ready:false, polys:[], grid:new Map(), armed:new Set() };
+const B_ORIGIN = { lng: CHECKPOINTS[0].lng, lat: CHECKPOINTS[0].lat };
+const B_KX = 111320 * Math.cos(B_ORIGIN.lat * R), B_KY = 111320;
+const bldCell = (x, y) => Math.floor(x / 100) + ":" + Math.floor(y / 100);
+function loadBuildings(){
+  fetch("buildings.json").then(r => r.json()).then(data => {
+    data.polys.forEach((flat, idx) => {
+      const pts = [];
+      for (let i = 0; i + 1 < flat.length; i += 2)
+        pts.push([(flat[i] - B_ORIGIN.lng) * B_KX, (flat[i + 1] - B_ORIGIN.lat) * B_KY]);
+      let mnx = 1e9, mny = 1e9, mxx = -1e9, mxy = -1e9;
+      pts.forEach(p => { mnx = Math.min(mnx, p[0]); mny = Math.min(mny, p[1]); mxx = Math.max(mxx, p[0]); mxy = Math.max(mxy, p[1]); });
+      BLD.polys.push({ pts, mnx, mny, mxx, mxy });
+      for (let cx = Math.floor((mnx - CAR_R_M) / 100); cx <= Math.floor((mxx + CAR_R_M) / 100); cx++)
+        for (let cy = Math.floor((mny - CAR_R_M) / 100); cy <= Math.floor((mxy + CAR_R_M) / 100); cy++) {
+          const k = cx + ":" + cy;
+          if (!BLD.grid.has(k)) BLD.grid.set(k, []);
+          BLD.grid.get(k).push(idx);
+        }
+    });
+    BLD.ready = true;
+    window.__buildings = { count: BLD.polys.length };
+  }).catch(() => { window.__buildings = { count: 0, error: "load failed" }; });
+}
+function bldPointInPoly(pts, x, y){
+  let inside = false;
+  for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) {
+    const xi = pts[i][0], yi = pts[i][1], xj = pts[j][0], yj = pts[j][1];
+    if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) inside = !inside;
+  }
+  return inside;
+}
+const bounceLog = { count: 0, last: null };
+let joltT = 0, joltNx = 0, joltNy = 0;
+function collideBuildings(dt){
+  if (!BLD.ready) return;
+  const cx = (S.lng - B_ORIGIN.lng) * B_KX, cy = (S.lat - B_ORIGIN.lat) * B_KY;
+  const cand = BLD.grid.get(bldCell(cx, cy)) || [];
+  let worst = null;
+  for (const idx of cand) {
+    const P = BLD.polys[idx];
+    if (cx < P.mnx - CAR_R_M - 30 || cx > P.mxx + CAR_R_M + 30 || cy < P.mny - CAR_R_M - 30 || cy > P.mxy + CAR_R_M + 30) {
+      BLD.armed.add(idx);         // well clear of it — safe to arm
+      continue;
+    }
+    // closest edge point + inside test
+    let dmin = 1e18, qx = 0, qy = 0, etx = 0, ety = 0;
+    const pts = P.pts;
+    for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) {
+      const ax = pts[j][0], ay = pts[j][1], bx = pts[i][0], by = pts[i][1];
+      const dx = bx - ax, dy = by - ay, L2 = dx * dx + dy * dy;
+      let t = L2 ? ((cx - ax) * dx + (cy - ay) * dy) / L2 : 0;
+      t = Math.max(0, Math.min(1, t));
+      const ex = ax + t * dx, ey = ay + t * dy, dd = (cx - ex) ** 2 + (cy - ey) ** 2;
+      if (dd < dmin) { dmin = dd; qx = ex; qy = ey; etx = dx; ety = dy; }
+    }
+    dmin = Math.sqrt(dmin);
+    const inside = dmin > 0.01 ? bldPointInPoly(pts, cx, cy) : true;
+    if (!BLD.armed.has(idx)) {
+      if (!inside && dmin > CAR_R_M) BLD.armed.add(idx);
+      else continue;              // not armed yet (e.g. spawn house) — no collision
+    }
+    if (!inside && dmin >= CAR_R_M) continue;
+    const pen = inside ? CAR_R_M + dmin : CAR_R_M - dmin;
+    if (!worst || pen > worst.pen) worst = { pen, qx, qy, inside, dmin, etx, ety };
+  }
+  if (!worst) return;
+  // push-out normal: from closest wall point toward the car (if dead-center inside, use heading back-out)
+  let nx = cx - worst.qx, ny = cy - worst.qy;
+  const nl = Math.hypot(nx, ny);
+  if (nl < 1e-6) { nx = -Math.sin(S.heading * R); ny = -Math.cos(S.heading * R); }
+  else { nx /= nl; ny /= nl; }
+  const push = worst.inside ? (CAR_R_M + worst.dmin + .05) : (CAR_R_M - worst.dmin + .05);
+  S.lng += (nx * push) / B_KX;
+  S.lat += (ny * push) / B_KY;
+  if (S.speed > 0.5 && S.bounceCd <= 0) {
+    const vx = Math.sin(S.heading * R), vy = Math.cos(S.heading * R);
+    const dot = vx * nx + vy * ny;
+    if (dot < 0) {
+      let rx = vx - 2 * dot * nx, ry = vy - 2 * dot * ny;
+      /* scrape blend: unless the hit is near head-on, bias the rebound along the wall in the
+         direction of travel — cars glance off walls, and in a narrow gap between two houses
+         this channels the car out instead of mirror-ping-ponging between facing walls */
+      let tx = worst.etx, ty = worst.ety;
+      const tl = Math.hypot(tx, ty) || 1; tx /= tl; ty /= tl;
+      if (tx * vx + ty * vy < 0) { tx = -tx; ty = -ty; }
+      if (Math.abs(tx * vx + ty * vy) > 0.25) {
+        rx += tx * 0.85; ry += ty * 0.85;
+        const rl = Math.hypot(rx, ry) || 1; rx /= rl; ry /= rl;
+      }
+      const hBefore = S.heading;
+      S.heading = (Math.atan2(rx, ry) / R + 360) % 360;
+      const vBefore = S.speed;
+      S.bounceChain = (S.bounceChain || 0) + 1;      // repeated hits in a corner notch damp
+      S.bounceChainT = 1.0;                          // progressively harder instead of ping-ponging
+      S.speed *= S.bounceChain >= 3 ? 0.2 : 0.45;
+      S.bounceCd = 0.18;
+      bounceLog.count++;
+      bounceLog.last = { hBefore: +hBefore.toFixed(1), hAfter: +S.heading.toFixed(1),
+                         vBefore: +vBefore.toFixed(1), vAfter: +S.speed.toFixed(1), nx: +nx.toFixed(2), ny: +ny.toFixed(2) };
+      window.__bounce = bounceLog;
+      joltT = 1; joltNx = nx; joltNy = ny;
+      thunk();
+      const fx = $("impactFx");
+      fx.style.left = (innerWidth / 2 + nx * 34) + "px";
+      fx.style.top = (innerHeight * 0.54 - ny * 34) + "px";
+      fx.style.transition = "none"; fx.style.opacity = ".95"; fx.style.transform = "scale(.55)";
+      requestAnimationFrame(() => { fx.style.transition = "opacity .38s, transform .38s"; fx.style.opacity = "0"; fx.style.transform = "scale(1.25)"; });
+    }
+  }
 }
 
 /* ---------- input: keyboard ---------- */
@@ -371,7 +534,7 @@ function readInput(){
   if (keys["ArrowRight"]||keys["KeyD"]) steer+=1;
   if (keys["ArrowUp"]||keys["KeyW"]) throttle=1;
   if (keys["ArrowDown"]||keys["KeyS"]) brake=true;
-  if (stick.active){ steer+=stick.x*1.15; throttle+=Math.max(0,-stick.y); if (stick.y>0.55) brake=true; }
+  if (stick.active){ steer+=stick.x; throttle+=Math.max(0,-stick.y); if (stick.y>0.55) brake=true; }
   S.steer=Math.max(-1,Math.min(1,steer));
   S.throttle=Math.max(0,Math.min(1,throttle));
   S.brake=brake;
@@ -445,8 +608,12 @@ function frame(now){
   if (S.throttle===0 && !S.brake) S.speed -= dt*3; // engine braking
   S.speed=Math.max(0,Math.min(MAXV,S.speed));
 
+  const steerTarget = shapeSteer(S.steer);
+  const steerRate = Math.abs(steerTarget) > Math.abs(S.steerSm) ? STEER_ATTACK : STEER_RELEASE;
+  S.steerSm += (steerTarget - S.steerSm) * Math.min(1, dt * steerRate);
+  if (steerTarget === 0 && Math.abs(S.steerSm) < 0.002) S.steerSm = 0;
   const steerAuthority = Math.min(1, S.speed/13) * (1 - Math.max(0,S.speed-42)/90);
-  S.heading = (S.heading + S.steer * 150 * steerAuthority * dt + 360) % 360;
+  S.heading = (S.heading + S.steerSm * STEER_MAX_RATE * steerAuthority * dt + 360) % 360;
 
   /* move (world-scaled) */
   const distM = (S.speed*0.44704) * WORLD_SCALE * dt;   // map meters covered
@@ -454,6 +621,12 @@ function frame(now){
   S.lat += (distM*Math.cos(hR))/111320;
   S.lng += (distM*Math.sin(hR))/(111320*Math.cos(S.lat*R));
   S.distM += distM;
+
+  /* buildings bounce you off */
+  if (S.bounceCd > 0) S.bounceCd -= dt;
+  if (S.bounceChainT > 0) { S.bounceChainT -= dt; if (S.bounceChainT <= 0) S.bounceChain = 0; }
+  collideBuildings(dt);
+  if (joltT > 0) joltT = Math.max(0, joltT - dt * 4.5);
 
   /* fuel — burns per map meter; every house refills */
   const burn = distM/FUEL_RANGE_M*FUEL_MAX * (0.72 + 0.85*S.throttle);
@@ -480,8 +653,8 @@ function frame(now){
 
   S.elapsed=(now-S.t0)/1000;
 
-  /* camera — street level: zoom ≈18, eases out a touch with speed, player-adjustable 16.5–19 */
-  S.zoom = clamp(ZOOM_BASE - Math.min(1,S.speed/MAXV)*0.6 + S.zoomOff, ZOOM_MIN, ZOOM_MAX);
+  /* camera — street level: zoom ≈19.5, eases out a touch with speed, player-adjustable 17.8–20 */
+  S.zoom = clamp(ZOOM_BASE - Math.min(1,S.speed/MAXV)*0.5 + S.zoomOff, ZOOM_MIN, ZOOM_MAX);
   if (map){
     /* camera tracks immediately — jumpTo is safe before the style 'load' event;
        only the route/marker layer updates wait for mapReady */
@@ -493,8 +666,12 @@ function frame(now){
     }
   }
 
-  /* car visual: bank into steering, squat under accel */
-  $("car").style.transform = `rotate(${S.steer*9*(S.speed>4?1:0)}deg) scaleY(${1 - S.throttle*.02})`;
+  /* car visual: bank into steering, squat under accel, jolt on building impact */
+  const jA = (Math.atan2(joltNx, joltNy) - S.heading * R);
+  const jx = joltT > 0 ? Math.sin(jA) * 7 * joltT : 0;
+  const jy = joltT > 0 ? -Math.cos(jA) * 4.5 * joltT : 0;
+  $("carWrap").style.transform = `translate(${jx.toFixed(1)}px, ${jy.toFixed(1)}px)`;
+  $("car").style.transform = `rotate(${S.steerSm*9*(S.speed>4?1:0)}deg) scaleY(${1 - S.throttle*.02})`;
 
   /* HUD */
   $("speedNum").textContent = Math.round(S.speed);
@@ -524,6 +701,7 @@ function frame(now){
 window.__game = S;
 window.__cps = CHECKPOINTS;
 try { initMap(); } catch(e){ /* map failed to init — game logic still runs */ }
+loadBuildings();
 requestAnimationFrame(frame);
 </script>
 </body>

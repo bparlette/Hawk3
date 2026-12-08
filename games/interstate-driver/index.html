@@ -163,6 +163,24 @@ const FUEL_MAX = 100;
 const FUEL_RANGE_MI = 66;          // game-miles per tank at cruise throttle
 const GRADES = [ [300,"S"], [390,"A"], [510,"B"], [Infinity,"C"] ];
 
+/* ---------- steering feel (retuned 2026-12-08 — owner: "controls are 10x too sensitive") ----------
+   Identical model to Scaggsville Rally (same engine): deadzone → input curve → eased steer value →
+   capped turn rate, shared by keyboard + touch. BEFORE: raw input hit a 105°/s gain instantly —
+   probes (physics-time, scripted real input): full-key 94°/s · stick-20% 18°/s · 100 ms tap 14.1° ·
+   5 px nudge 9.0°/s. */
+const STEER_MAX_RATE = 60;    // deg/s at full deflection (was 105, applied instantly). Highway scale:
+                              // at 100 mph display (~581 m/s ground) a ~555 m radius; at 60 mph ~333 m.
+const STEER_DEADZONE = 0.12;  // fraction of stick travel ignored around center
+const STEER_CURVE = 1.8;      // exponent: 20% deflection → ~1% authority; full only near full travel
+const STEER_ATTACK = 7;       // /s — easing toward a larger steer demand
+const STEER_RELEASE = 11;     // /s — easing back toward center
+function shapeSteer(x){
+  const a = Math.abs(x);
+  if (a <= STEER_DEADZONE) return 0;
+  const t = (a - STEER_DEADZONE) / (1 - STEER_DEADZONE);
+  return Math.sign(x) * Math.pow(t, STEER_CURVE);
+}
+
 /* ---------- state ---------- */
 const S = {
   mode:"menu",                       // menu | drive | end
@@ -171,7 +189,7 @@ const S = {
   speed: 0,                          // display mph
   fuel: FUEL_MAX, cp: 1,             // index of next checkpoint
   t0: 0, elapsed: 0, distMi: 0,
-  steer: 0, throttle: 0, brake: false,
+  steer: 0, steerSm: 0, throttle: 0, brake: false,
   lowFuelWarned: false, endReason: ""
 };
 
@@ -299,7 +317,7 @@ function readInput(){
   if (keys["ArrowRight"]||keys["KeyD"]) steer+=1;
   if (keys["ArrowUp"]||keys["KeyW"]) throttle=1;
   if (keys["ArrowDown"]||keys["KeyS"]) brake=true;
-  if (stick.active){ steer+=stick.x*1.15; throttle+=Math.max(0,-stick.y) + Math.hypot(stick.x,stick.y)*0.0; if (stick.y>0.55) brake=true; }
+  if (stick.active){ steer+=stick.x; throttle+=Math.max(0,-stick.y) + Math.hypot(stick.x,stick.y)*0.0; if (stick.y>0.55) brake=true; }
   S.steer=Math.max(-1,Math.min(1,steer));
   S.throttle=Math.max(0,Math.min(1,throttle));
   S.brake=brake;
@@ -368,8 +386,12 @@ function frame(now){
   if (S.throttle===0 && !S.brake) S.speed -= dt*4; // engine braking
   S.speed=Math.max(0,Math.min(MAXV,S.speed));
 
+  const steerTarget = shapeSteer(S.steer);
+  const steerRate = Math.abs(steerTarget) > Math.abs(S.steerSm) ? STEER_ATTACK : STEER_RELEASE;
+  S.steerSm += (steerTarget - S.steerSm) * Math.min(1, dt * steerRate);
+  if (steerTarget === 0 && Math.abs(S.steerSm) < 0.002) S.steerSm = 0;
   const steerAuthority = Math.min(1, S.speed/22) * (1 - Math.max(0,S.speed-95)/160);
-  S.heading = (S.heading + S.steer * 105 * steerAuthority * dt + 360) % 360;
+  S.heading = (S.heading + S.steerSm * STEER_MAX_RATE * steerAuthority * dt + 360) % 360;
 
   /* move (world-scaled) */
   const distM = (S.speed*0.44704) * WORLD_SCALE * dt;   // real meters covered
@@ -411,7 +433,7 @@ function frame(now){
   }
 
   /* car visual: bank into steering, squat under accel */
-  $("car").style.transform = `rotate(${S.steer*9*(S.speed>4?1:0)}deg) scaleY(${1 - S.throttle*.02})`;
+  $("car").style.transform = `rotate(${S.steerSm*9*(S.speed>4?1:0)}deg) scaleY(${1 - S.throttle*.02})`;
 
   /* HUD */
   $("speedNum").textContent = Math.round(S.speed);
