@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>SCAGGSVILLE — Rally the Crew</title>
+<link href="lib/maplibre-gl.css" rel="stylesheet">
+<script src="lib/maplibre-gl.js"></script>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html, body { width:100%; height:100%; overflow:hidden; background:#0a0f14; touch-action:none; overscroll-behavior:none;
+    font-family:-apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  #map { position:absolute; inset:0; width:100%; height:100%; }
+  .maplibregl-ctrl-attrib { font-size:9px !important; opacity:.55; }
+  .maplibregl-ctrl-logo, .maplibregl-ctrl-group { display:none !important; }
+
+  /* ---------- CAR ---------- */
+  #carWrap { position:absolute; left:50%; top:54%; width:54px; height:92px; margin:-46px 0 0 -27px; z-index:1050;
+    pointer-events:none; filter:drop-shadow(0 10px 10px rgba(0,0,0,.55)); }
+  #car { width:100%; height:100%; transform-origin:50% 50%; }
+  .speedline { position:absolute; top:0; bottom:0; width:3px; z-index:1040; pointer-events:none; opacity:0;
+    background:linear-gradient(to bottom, transparent, rgba(255,255,255,.5), transparent); border-radius:2px; }
+
+  /* ---------- HUD ---------- */
+  #hud { position:absolute; top:0; left:0; right:0; z-index:1100; pointer-events:none;
+    padding:calc(env(safe-area-inset-top,0px) + 8px) 10px 22px;
+    background:linear-gradient(to bottom, rgba(4,10,16,.78), rgba(4,10,16,0)); color:#fff; }
+  #hudRow { display:flex; align-items:flex-start; gap:10px; }
+  #speedBox { min-width:86px; }
+  #speedNum { font-size:44px; font-weight:800; line-height:.95; letter-spacing:-1px; text-shadow:0 2px 8px rgba(0,0,0,.7); }
+  #speedLbl { font-size:11px; font-weight:700; letter-spacing:2px; opacity:.85; }
+  #midBox { flex:1; min-width:0; }
+  #cpName { font-size:19px; font-weight:800; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; text-shadow:0 2px 6px rgba(0,0,0,.8); }
+  #cpDist { font-size:14px; font-weight:600; opacity:.92; text-shadow:0 1px 4px rgba(0,0,0,.8); }
+  #fuelWrap { margin-top:6px; height:12px; background:rgba(255,255,255,.22); border-radius:6px; overflow:hidden; max-width:300px; }
+  #fuelBar { height:100%; width:100%; background:linear-gradient(90deg,#ffb300,#ffd54f); border-radius:6px; transition:width .2s linear; }
+  #fuelBar.low { background:linear-gradient(90deg,#e53935,#ff7043); }
+  #fuelLbl { font-size:11px; font-weight:700; letter-spacing:1px; margin-top:3px; opacity:.9; }
+  #crewLbl { font-size:12px; font-weight:800; letter-spacing:1px; margin-top:2px; color:#ffe082; text-shadow:0 1px 4px rgba(0,0,0,.8); }
+  #timeBox { text-align:right; min-width:64px; }
+  #timeNum { font-size:22px; font-weight:800; text-shadow:0 2px 6px rgba(0,0,0,.8); }
+  #timeLbl { font-size:10px; font-weight:700; letter-spacing:2px; opacity:.85; }
+
+  /* guidance arrow */
+  #guide { position:absolute; left:50%; top:19%; transform:translateX(-50%); z-index:1100; pointer-events:none; text-align:center; }
+  #guideArrow { font-size:44px; color:#ffd54f; text-shadow:0 0 14px rgba(0,0,0,.85), 0 2px 4px rgba(0,0,0,.9); display:block; line-height:1; }
+  #guideDist { font-size:13px; font-weight:800; color:#fff; background:rgba(4,10,16,.55); padding:2px 10px; border-radius:10px; }
+
+  /* checkpoint / callout banner */
+  #banner { position:absolute; left:50%; top:34%; transform:translate(-50%,-50%) scale(.8); z-index:1150; pointer-events:none;
+    text-align:center; opacity:0; transition:opacity .25s, transform .25s; width:92%; }
+  #banner.show { opacity:1; transform:translate(-50%,-50%) scale(1); }
+  #bannerTitle { font-size:15px; font-weight:800; letter-spacing:4px; color:#ffd54f; text-shadow:0 2px 10px rgba(0,0,0,.9); }
+  #bannerName { font-size:42px; font-weight:900; color:#fff; text-shadow:0 3px 16px rgba(0,0,0,.95); }
+  #bannerSub { font-size:16px; font-weight:700; color:#c8e6c9; text-shadow:0 2px 8px rgba(0,0,0,.9); }
+
+  /* ---------- TOUCH CONTROLS ---------- */
+  #stickBase { position:absolute; width:120px; height:120px; border-radius:50%; z-index:1200; display:none;
+    background:rgba(255,255,255,.10); border:2px solid rgba(255,255,255,.35); pointer-events:none; }
+  #stickKnob { position:absolute; width:56px; height:56px; border-radius:50%; z-index:1201; display:none;
+    background:rgba(255,255,255,.35); border:2px solid rgba(255,255,255,.6); pointer-events:none; }
+  .pedal { position:absolute; z-index:1200; border-radius:50%; border:3px solid rgba(255,255,255,.5);
+    color:#fff; font-weight:900; letter-spacing:1px; display:flex; align-items:center; justify-content:center;
+    background:rgba(20,30,40,.55); user-select:none; -webkit-user-select:none; touch-action:none; }
+  .pedal.on { background:rgba(255,255,255,.35); }
+  #btnBrake { right:22px; bottom:calc(env(safe-area-inset-bottom,0px) + 26px); width:96px; height:96px; font-size:17px;
+    border-color:rgba(255,120,120,.7); background:rgba(120,20,20,.5); }
+  .zbtn { position:absolute; z-index:1200; right:41px; width:58px; height:58px; border-radius:50%;
+    border:3px solid rgba(255,255,255,.5); color:#fff; font-size:32px; font-weight:900; line-height:1;
+    display:flex; align-items:center; justify-content:center; background:rgba(20,30,40,.55);
+    user-select:none; -webkit-user-select:none; touch-action:none; cursor:pointer; }
+  .zbtn.on { background:rgba(255,255,255,.35); }
+  #btnZoomIn  { bottom:calc(env(safe-area-inset-bottom,0px) + 222px); }
+  #btnZoomOut { bottom:calc(env(safe-area-inset-bottom,0px) + 150px); }
+  #touchHint { position:absolute; left:14px; bottom:calc(env(safe-area-inset-bottom,0px) + 30px); z-index:1100; pointer-events:none;
+    color:rgba(255,255,255,.75); font-size:12px; font-weight:700; letter-spacing:1px; text-shadow:0 1px 4px rgba(0,0,0,.9); }
+
+  /* ---------- SCREENS ---------- */
+  .screen { position:absolute; inset:0; z-index:1300; display:flex; flex-direction:column; align-items:center; justify-content:center;
+    background:linear-gradient(to bottom, rgba(3,8,14,.55), rgba(3,8,14,.88)); color:#fff; text-align:center; padding:24px; }
+  .screen h1 { font-size:52px; font-weight:900; letter-spacing:3px; line-height:1; text-shadow:0 4px 24px rgba(0,0,0,.8); }
+  .screen h1 .thin { color:#ffd54f; }
+  .screen .sub { font-size:17px; font-weight:600; opacity:.92; margin-top:10px; max-width:430px; }
+  .route { margin:20px 0 4px; font-size:15px; font-weight:700; letter-spacing:1px; color:#ffe082; line-height:1.7; }
+  .rules { font-size:13.5px; opacity:.85; max-width:400px; line-height:1.55; margin-top:8px; }
+  .bigbtn { pointer-events:auto; margin-top:26px; background:linear-gradient(180deg,#ffb300,#f57f17); color:#1a1000;
+    border:none; border-radius:16px; font-size:26px; font-weight:900; letter-spacing:2px; padding:20px 46px;
+    box-shadow:0 8px 28px rgba(0,0,0,.55), inset 0 2px 0 rgba(255,255,255,.5); cursor:pointer; touch-action:none; }
+  .bigbtn:active { transform:scale(.97); }
+  #endScreen { display:none; }
+  #endTitle { font-size:44px; }
+  #endStats { font-size:19px; font-weight:700; line-height:1.8; margin-top:12px; }
+  #lamarLine { font-size:17px; font-weight:700; color:#ffab91; margin-top:10px; text-shadow:0 2px 8px rgba(0,0,0,.9); }
+  #grade { font-size:84px; font-weight:900; color:#ffd54f; line-height:1.05; text-shadow:0 4px 22px rgba(0,0,0,.8); }
+  .hidden { display:none !important; }
+</style>
+</head>
+<body>
+<div id="map"></div>
+
+<div id="carWrap" class="hidden">
+  <svg id="car" viewBox="0 0 64 110">
+    <defs>
+      <!-- Brad's two-tone '87 Camaro: white front fading to maroon at the rear -->
+      <linearGradient id="twotone" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#f5f5f5"/>
+        <stop offset=".42" stop-color="#e9dde1"/>
+        <stop offset=".60" stop-color="#93303f"/>
+        <stop offset="1" stop-color="#5c0a18"/>
+      </linearGradient>
+    </defs>
+    <ellipse cx="32" cy="104" rx="24" ry="5" fill="rgba(0,0,0,.35)"/>
+    <rect x="6"  y="18" width="10" height="22" rx="4" fill="#15181c"/>
+    <rect x="48" y="18" width="10" height="22" rx="4" fill="#15181c"/>
+    <rect x="6"  y="70" width="10" height="22" rx="4" fill="#15181c"/>
+    <rect x="48" y="70" width="10" height="22" rx="4" fill="#15181c"/>
+    <path d="M32 3 C46 3 53 12 54 26 L55 78 C55 96 47 105 32 105 C17 105 9 96 9 78 L10 26 C11 12 18 3 32 3 Z" fill="url(#twotone)"/>
+    <path d="M32 6 C43 6 49 13 50 25 L51 40 L13 40 L14 25 C15 13 21 6 32 6 Z" fill="url(#twotone)" opacity=".92"/>
+    <path d="M15 44 L49 44 L50 62 C50 66 47 68 43 68 L21 68 C17 68 14 66 14 62 Z" fill="#263238"/>
+    <path d="M16 78 L48 78 L48 84 C48 88 45 90 41 90 L23 90 C19 90 16 88 16 84 Z" fill="#37474f"/>
+    <rect x="13" y="12" width="9" height="5" rx="2.5" fill="#ffeb3b"/>
+    <rect x="42" y="12" width="9" height="5" rx="2.5" fill="#ffeb3b"/>
+    <rect x="14" y="97" width="8" height="4" rx="2" fill="#ff5252"/>
+    <rect x="42" y="97" width="8" height="4" rx="2" fill="#ff5252"/>
+    <rect x="29" y="24" width="6" height="14" rx="3" fill="rgba(255,255,255,.35)"/>
+  </svg>
+</div>
+
+<div id="hud" class="hidden">
+  <div id="hudRow">
+    <div id="speedBox"><div id="speedNum">0</div><div id="speedLbl">MPH</div></div>
+    <div id="midBox">
+      <div id="cpName">THE FLOYDS</div>
+      <div id="cpDist">—</div>
+      <div id="fuelWrap"><div id="fuelBar"></div></div>
+      <div id="fuelLbl">⛽ FUEL</div>
+      <div id="crewLbl">👥 CREW 0/7</div>
+    </div>
+    <div id="timeBox"><div id="timeNum">0:00</div><div id="timeLbl">TIME</div></div>
+  </div>
+</div>
+
+<div id="guide" class="hidden"><span id="guideArrow">⬆</span><span id="guideDist"></span></div>
+
+<div id="banner"><div id="bannerTitle">PICKED UP</div><div id="bannerName"></div><div id="bannerSub"></div></div>
+
+<div id="stickBase"></div><div id="stickKnob"></div>
+<div id="touchHint" class="hidden">◐ DRAG LEFT SIDE — STEER + GAS</div>
+<div id="btnBrake" class="pedal hidden">BRAKE</div>
+<div id="btnZoomIn" class="zbtn hidden">+</div>
+<div id="btnZoomOut" class="zbtn hidden">−</div>
+
+<div id="startScreen" class="screen">
+  <h1>SCAGGS<span class="thin">VILLE</span></h1>
+  <div class="sub">Rally the Crew — house to house through the real neighborhood, then everybody rolls to Atholton High.</div>
+  <div class="route">STANSFIELD ▸ SWEET CHERRY ▸ EARLY BUD ▸ MOSSY STONE ▸ DERBY ▸ SUSINI ▸ HUGHES ▸ ATHOLTON</div>
+  <div class="rules">Follow the gold arrow. Every house refills your tank — run dry and the run ends.<br>
+  ⌨️ WASD / arrows to drive, +/− to zoom &nbsp;•&nbsp; 📱 drag left side to steer + gas, BRAKE to slow</div>
+  <button id="btnStart" class="bigbtn">START ENGINE</button>
+  <div id="bestLine" class="rules"></div>
+</div>
+
+<div id="endScreen" class="screen">
+  <h1 id="endTitle">FINISH!</h1>
+  <div id="grade"></div>
+  <div id="endStats"></div>
+  <div id="lamarLine"></div>
+  <button id="btnAgain" class="bigbtn">DRIVE AGAIN</button>
+</div>
+
+<script>
+"use strict";
+/* ================= SCAGGSVILLE — Rally the Crew =================
+   Route (nearest-neighbor from the Parlette house), coordinates CORRECTED
+   2026-12-08 against the ground-truth anchor (the Parlette house itself,
+   homeowner phone GPS ≈ 39.1596, -76.9056). The first build's points sat
+   ~3–6 km too far east/south. ⚠ = street-placed fallback (no passing
+   address point; point sits on the real named street at its anchor-nearest
+   segment — see README.md):
+     START 10128 Stansfield Dr (Brad)      39.159772, -76.904528   (94 m from anchor)
+     1. 8313 Sweet Cherry Ln (Jimmy+Billy) 39.143248, -76.895070   leg 2,010 m
+     2. 8457 Early Bud Way (Grant)         39.138021, -76.895594   leg 583 m
+     3. 8201 Mossy Stone Ct (Rigg)         39.148701, -76.885975   leg 1,449 m
+     4. 10400 Derby Dr (Kosack) ⚠          39.149796, -76.868867   leg 1,480 m
+     5. 8743 Susini Dr (Jason) ⚠           39.132477, -76.870699   leg 1,932 m
+     6. 9946 Hughes Ave (The Floyds) ⚠     39.116162, -76.858470   leg 2,099 m
+     FINISH Atholton High School           39.187977, -76.880922   leg 8,217 m (inside one tank — see FUEL_RANGE_M note)
+   Total straight-line ≈ 17.77 km. Sources + placement notes: see README.md */
+const CHECKPOINTS = [
+  { short:"HOME",          person:"BRAD (YOU)",    addr:"10128 Stansfield Dr",  lng:-76.904528, lat:39.159772, start:true },
+  { short:"JIMMY + BILLY", person:"JIMMY + BILLY", addr:"8313 Sweet Cherry Ln", lng:-76.895070, lat:39.143248, crew:2,
+    car:"silver '96 Astro (blue underglow) + teal '94 Astro" },
+  { short:"GRANT",         person:"GRANT",         addr:"8457 Early Bud Way",   lng:-76.895594, lat:39.138021, crew:1,
+    car:"maroon Cadillac Brougham — the USS Mino" },
+  { short:"RIGG",          person:"RIGG (BRIAN)",  addr:"8201 Mossy Stone Ct",  lng:-76.885975, lat:39.148701, crew:1,
+    car:"blue '87 Celica GT — pop-up headlights" },
+  { short:"KOSACK",        person:"KOSACK",        addr:"10400 Derby Dr",       lng:-76.868867, lat:39.149796, crew:1,
+    car:"red '96 Cavalier — watch for the cop lights" },
+  { short:"JASON",         person:"JASON",         addr:"8743 Susini Dr",       lng:-76.870699, lat:39.132477, crew:1,
+    car:"white '89 Camry — no exhaust" },
+  { short:"THE FLOYDS",    person:"THE FLOYDS",    addr:"9946 Hughes Ave",      lng:-76.858470, lat:39.116162, crew:1,
+    car:"Clayton's green Camaro + Zack's green Mercury Tracer" },
+  { short:"ATHOLTON HIGH", person:"ATHOLTON HIGH SCHOOL", addr:"6520 Freetown Rd", lng:-76.880922, lat:39.187977, finish:true }
+];
+const CREW_TOTAL = 7;
+const WORLD_SCALE = 4;             // arcade time compression: ground covered 4x faster than display speed
+const CP_RADIUS_M = 90;            // house capture radius (real meters)
+const FUEL_MAX = 100;
+const FUEL_RANGE_M = 13500;        // map-meters per tank at cruise burn (burn multiplier 1.0). Retuned 2026-12-08 for the corrected 17.77 km route: the 8,217 m final leg (Hughes Ave → Atholton) leaves ~39% at cruise burn; at full throttle (burn ×1.57) range is ≈8,599 m — the finale clears with ~4% to spare, so fuel pressure lives on the final leg. Short legs (≤2.1 km) refill at each house.
+const MAXV = 55;                   // neighborhood top speed, display mph
+const ZOOM_BASE = 18.2, ZOOM_MIN = 16.5, ZOOM_MAX = 19;
+const GRADES = [ [343,"S"], [429,"A"], [558,"B"], [Infinity,"C"] ];  // seconds — rescaled ×1.43 from the old 12.46 km calibration (240/300/390) for the corrected 17.77 km route
+
+/* ---------- helpers ---------- */
+const $ = id => document.getElementById(id);
+const R = Math.PI/180;
+const clamp = (v,a,b) => Math.max(a, Math.min(b, v));
+function haversineM(aLng,aLat,bLng,bLat){
+  const dLat=(bLat-aLat)*R, dLng=(bLng-aLng)*R;
+  const s = Math.sin(dLat/2)**2 + Math.cos(aLat*R)*Math.cos(bLat*R)*Math.sin(dLng/2)**2;
+  return 6371000 * 2 * Math.atan2(Math.sqrt(s), Math.sqrt(1-s));
+}
+function bearingTo(aLng,aLat,bLng,bLat){
+  const dLng=(bLng-aLng)*R, la1=aLat*R, la2=bLat*R;
+  const y = Math.sin(dLng)*Math.cos(la2);
+  const x = Math.cos(la1)*Math.sin(la2) - Math.sin(la1)*Math.cos(la2)*Math.cos(dLng);
+  return (Math.atan2(y,x)/R + 360) % 360;
+}
+function fmtTime(sec){ const m=Math.floor(sec/60), s=Math.floor(sec%60); return m+":"+String(s).padStart(2,"0"); }
+function fmtDist(m){ return m < 950 ? (Math.round(m/10)*10)+" m" : (m/1609.34).toFixed(1)+" mi"; }
+
+const START_HEADING = Math.round(bearingTo(CHECKPOINTS[0].lng, CHECKPOINTS[0].lat,
+                                           CHECKPOINTS[1].lng, CHECKPOINTS[1].lat)); // ~156°, toward Sweet Cherry Ln
+
+/* ---------- state ---------- */
+const S = {
+  mode:"menu",                       // menu | drive | end
+  lng:CHECKPOINTS[0].lng, lat:CHECKPOINTS[0].lat,
+  heading: START_HEADING,
+  speed: 0,                          // display mph
+  fuel: FUEL_MAX, cp: 1,             // index of next checkpoint
+  crew: 0,
+  zoomOff: 0, zoom: ZOOM_BASE,       // player zoom offset + current camera zoom (verification readout)
+  t0: 0, elapsed: 0, distM: 0,
+  steer: 0, throttle: 0, brake: false,
+  lowFuelWarned: false, endReason: ""
+};
+
+/* ---------- audio ---------- */
+let AC=null, engOsc=null, engOsc2=null, engGain=null, engFilter=null;
+function initAudio(){
+  if (AC) { if (AC.state==="suspended") AC.resume(); return; }
+  try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } catch(e){}
+  try {
+    AC = new (window.AudioContext||window.webkitAudioContext)();
+    engOsc = AC.createOscillator(); engOsc.type="sawtooth";
+    engOsc2 = AC.createOscillator(); engOsc2.type="square";
+    engFilter = AC.createBiquadFilter(); engFilter.type="lowpass"; engFilter.frequency.value=420; engFilter.Q.value=2;
+    engGain = AC.createGain(); engGain.gain.value=0;
+    const g2 = AC.createGain(); g2.gain.value=.45;
+    engOsc.connect(engFilter); engOsc2.connect(g2); g2.connect(engFilter);
+    engFilter.connect(engGain); engGain.connect(AC.destination);
+    engOsc.start(); engOsc2.start();
+  } catch(e){ AC=null; }
+}
+function beep(freq, t0, dur, vol, type){
+  if(!AC) return;
+  const o=AC.createOscillator(), g=AC.createGain();
+  o.type=type||"sine"; o.frequency.value=freq;
+  g.gain.setValueAtTime(vol, AC.currentTime+t0);
+  g.gain.exponentialRampToValueAtTime(.001, AC.currentTime+t0+dur);
+  o.connect(g); g.connect(AC.destination); o.start(AC.currentTime+t0); o.stop(AC.currentTime+t0+dur+.02);
+}
+const chime = () => { beep(880,0,.16,.22); beep(1318,.13,.3,.22); };
+const lowBeep = () => { beep(220,0,.14,.25,"square"); beep(220,.22,.14,.25,"square"); };
+
+/* ---------- map ---------- */
+let map=null, mapReady=false;
+function initMap(){
+  map = new maplibregl.Map({
+    container:"map", center:[S.lng,S.lat], zoom:ZOOM_BASE, pitch:45, bearing:S.heading,
+    attributionControl:{ compact:true }, interactive:false, fadeDuration:0,
+    style:{ version:8,
+      sources:{
+        sat:{ type:"raster", tileSize:256,
+          tiles:["https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"],
+          attribution:"Esri World Imagery" },
+        ref:{ type:"raster", tileSize:256,
+          tiles:["https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}",
+                 "https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}"] }
+      },
+      layers:[ { id:"bg", type:"background", paint:{ "background-color":"#101a22" } },
+               { id:"sat", type:"raster", source:"sat" },
+               { id:"ref", type:"raster", source:"ref", paint:{ "raster-opacity":0.9 } } ]
+    }
+  });
+  window.__map = map;
+  map.on("load", ()=>{
+    mapReady=true;
+    map.addSource("route", { type:"geojson", data:{ type:"Feature",
+      geometry:{ type:"LineString", coordinates:CHECKPOINTS.map(c=>[c.lng,c.lat]) } } });
+    map.addLayer({ id:"route", type:"line", source:"route",
+      paint:{ "line-color":"#ffd54f", "line-width":3, "line-dasharray":[2,2], "line-opacity":.75 } });
+    map.addSource("cpm", { type:"geojson", data:{ type:"Feature",
+      geometry:{ type:"Point", coordinates:[CHECKPOINTS[1].lng,CHECKPOINTS[1].lat] } } });
+    map.addLayer({ id:"cpm-ring", type:"circle", source:"cpm",
+      paint:{ "circle-radius":16, "circle-color":"rgba(255,213,79,.25)", "circle-stroke-color":"#ffd54f", "circle-stroke-width":3 } });
+    map.addLayer({ id:"cpm-dot", type:"circle", source:"cpm",
+      paint:{ "circle-radius":6, "circle-color":"#ffd54f", "circle-stroke-color":"#ffffff", "circle-stroke-width":2 } });
+  });
+  map.on("error", ()=>{ /* tile errors are non-fatal; keep driving */ });
+}
+
+/* ---------- input: keyboard ---------- */
+const keys={};
+addEventListener("keydown", e=>{
+  keys[e.code]=true;
+  if(["ArrowUp","ArrowDown","ArrowLeft","ArrowRight","Space"].includes(e.code)) e.preventDefault();
+  if (e.code==="Equal" || e.code==="NumpadAdd") zoomBy(.35);
+  if (e.code==="Minus" || e.code==="NumpadSubtract") zoomBy(-.35);
+  initAudio();
+});
+addEventListener("keyup",   e=>{ keys[e.code]=false; });
+addEventListener("wheel", e=>{ if (S.mode==="drive") zoomBy(e.deltaY<0 ? .25 : -.25); }, { passive:true });
+
+/* ---------- zoom controls ---------- */
+function zoomBy(d){ S.zoomOff = clamp(S.zoomOff + d, -1.2, 1.2); }
+function bindZoom(el, d){
+  el.addEventListener("pointerdown", e=>{ e.preventDefault(); initAudio(); zoomBy(d);
+    el.classList.add("on"); setTimeout(()=>el.classList.remove("on"), 150); });
+}
+bindZoom($("btnZoomIn"), .35);
+bindZoom($("btnZoomOut"), -.35);
+
+/* ---------- input: touch joystick (left half) + brake ---------- */
+const stick={ active:false, id:null, ox:0, oy:0, x:0, y:0 };
+const base=$("stickBase"), knob=$("stickKnob");
+function stickShow(x,y){ base.style.display=knob.style.display="block";
+  base.style.left=(x-60)+"px"; base.style.top=(y-60)+"px"; knob.style.left=(x-28)+"px"; knob.style.top=(y-28)+"px"; }
+function stickHide(){ base.style.display=knob.style.display="none"; }
+addEventListener("pointerdown", e=>{
+  initAudio();
+  if (S.mode!=="drive") return;
+  if (e.target.closest(".pedal") || e.target.closest(".zbtn") || e.target.closest(".screen")) return;
+  if (e.clientX < innerWidth*0.55 && !stick.active){
+    stick.active=true; stick.id=e.pointerId; stick.ox=e.clientX; stick.oy=e.clientY; stick.x=0; stick.y=0;
+    stickShow(e.clientX,e.clientY);
+  }
+});
+addEventListener("pointermove", e=>{
+  if (stick.active && e.pointerId===stick.id){
+    let dx=e.clientX-stick.ox, dy=e.clientY-stick.oy;
+    const len=Math.hypot(dx,dy), max=52;
+    if (len>max){ dx*=max/len; dy*=max/len; }
+    stick.x=dx/max; stick.y=dy/max;
+    knob.style.left=(stick.ox+dx-28)+"px"; knob.style.top=(stick.oy+dy-28)+"px";
+  }
+});
+function stickEnd(e){ if (stick.active && e.pointerId===stick.id){ stick.active=false; stick.x=stick.y=0; stickHide(); } }
+addEventListener("pointerup", stickEnd); addEventListener("pointercancel", stickEnd);
+const brakeBtn=$("btnBrake");
+brakeBtn.addEventListener("pointerdown", e=>{ e.preventDefault(); initAudio(); S.brake=true; brakeBtn.classList.add("on"); });
+["pointerup","pointerleave","pointercancel"].forEach(ev=>brakeBtn.addEventListener(ev, ()=>{ S.brake=false; brakeBtn.classList.remove("on"); }));
+document.addEventListener("touchmove", e=>{ e.preventDefault(); }, { passive:false });
+document.addEventListener("gesturestart", e=>e.preventDefault());
+document.addEventListener("dblclick", e=>e.preventDefault());
+
+function readInput(){
+  let steer=0, throttle=0, brake=S.brake;
+  if (keys["ArrowLeft"]||keys["KeyA"]) steer-=1;
+  if (keys["ArrowRight"]||keys["KeyD"]) steer+=1;
+  if (keys["ArrowUp"]||keys["KeyW"]) throttle=1;
+  if (keys["ArrowDown"]||keys["KeyS"]) brake=true;
+  if (stick.active){ steer+=stick.x*1.15; throttle+=Math.max(0,-stick.y); if (stick.y>0.55) brake=true; }
+  S.steer=Math.max(-1,Math.min(1,steer));
+  S.throttle=Math.max(0,Math.min(1,throttle));
+  S.brake=brake;
+}
+
+/* ---------- game flow ---------- */
+function showBanner(title,name,sub,ms){
+  $("bannerTitle").textContent=title; $("bannerName").textContent=name; $("bannerSub").textContent=sub;
+  const b=$("banner"); b.classList.add("show");
+  clearTimeout(showBanner._t); showBanner._t=setTimeout(()=>b.classList.remove("show"), ms||2200);
+}
+function startGame(){
+  initAudio();
+  Object.assign(S,{ mode:"drive", lng:CHECKPOINTS[0].lng, lat:CHECKPOINTS[0].lat, heading:START_HEADING,
+    speed:0, fuel:FUEL_MAX, cp:1, crew:0, elapsed:0, distM:0, lowFuelWarned:false, t0:performance.now() });
+  $("startScreen").classList.add("hidden"); $("endScreen").style.display="none";
+  $("hud").classList.remove("hidden"); $("guide").classList.remove("hidden");
+  $("carWrap").classList.remove("hidden"); $("btnBrake").classList.remove("hidden"); $("touchHint").classList.remove("hidden");
+  $("btnZoomIn").classList.remove("hidden"); $("btnZoomOut").classList.remove("hidden");
+  showBanner("RALLY THE CREW","STANSFIELD → ATHOLTON","First pickup: JIMMY + BILLY — follow the gold arrow!",2600);
+}
+function endGame(won){
+  S.mode="end"; S.endReason = won?"win":"fuel";
+  if (engGain) engGain.gain.value=0;
+  const best = +localStorage.getItem("scaggsville_best")||0;
+  let html="", grade="";
+  $("lamarLine").textContent = "";
+  if (won){
+    if (!best || S.elapsed<best) localStorage.setItem("scaggsville_best", Math.floor(S.elapsed));
+    grade = GRADES.find(g=>S.elapsed<g[0])[1];
+    $("endTitle").textContent="🏁 ATHOLTON HIGH!";
+    html = `CREW RALLIED <b>${S.crew}/${CREW_TOTAL}</b> 🎉<br>` +
+           `Kosack • Jimmy • Billy • Jason • The Floyds • Rigg • Grant<br>` +
+           `Time: <b>${fmtTime(S.elapsed)}</b> &nbsp;•&nbsp; Distance: <b>${(S.distM/1000).toFixed(1)} km</b><br>` +
+           `Best: <b>${fmtTime(Math.min(best||S.elapsed, S.elapsed))}</b>`;
+    $("lamarLine").textContent = "Lamar's '87 Mustang is already here. It's on fire. 🔥";
+    chime(); setTimeout(chime,350);
+  } else {
+    $("endTitle").textContent="⛽ OUT OF FUEL";
+    const next=CHECKPOINTS[S.cp];
+    html = `You coasted to a stop <b>${fmtDist(haversineM(S.lng,S.lat,next.lng,next.lat))}</b> short of ${next.short}.<br>` +
+           `Crew aboard: <b>${S.crew}/${CREW_TOTAL}</b> &nbsp;•&nbsp; Distance: <b>${(S.distM/1000).toFixed(1)} km</b> in ${fmtTime(S.elapsed)}`;
+  }
+  $("grade").textContent = won? grade : "";
+  $("endStats").innerHTML = html;
+  $("endScreen").style.display="flex";
+}
+$("btnStart").addEventListener("click", startGame);
+$("btnAgain").addEventListener("click", ()=>{ $("endScreen").style.display="none"; startGame(); });
+(function(){ const b=+localStorage.getItem("scaggsville_best")||0;
+  if (b) $("bestLine").textContent="Best rally: "+fmtTime(b); })();
+
+/* ---------- speed lines ---------- */
+const lines=[];
+for (let i=0;i<6;i++){ const d=document.createElement("div"); d.className="speedline";
+  d.style.left=(4+Math.random()*92)+"%"; document.body.appendChild(d); lines.push(d); }
+
+/* ---------- main loop ---------- */
+let lastT=performance.now();
+function frame(now){
+  requestAnimationFrame(frame);
+  const dt=Math.min(.05,(now-lastT)/1000); lastT=now;
+  if (S.mode!=="drive") return;
+  readInput();
+
+  /* physics (display mph, arcade — neighborhood gearing) */
+  if (S.throttle>0) S.speed += (MAXV*S.throttle - S.speed) * Math.min(1, dt*(S.speed<25? .6 : .9)) * S.throttle
+                             + dt*14*S.throttle*(S.speed<8?1:0);
+  if (S.brake) S.speed -= dt*60;
+  S.speed -= S.speed*dt*.03;                       // drag / coast-down
+  if (S.throttle===0 && !S.brake) S.speed -= dt*3; // engine braking
+  S.speed=Math.max(0,Math.min(MAXV,S.speed));
+
+  const steerAuthority = Math.min(1, S.speed/13) * (1 - Math.max(0,S.speed-42)/90);
+  S.heading = (S.heading + S.steer * 150 * steerAuthority * dt + 360) % 360;
+
+  /* move (world-scaled) */
+  const distM = (S.speed*0.44704) * WORLD_SCALE * dt;   // map meters covered
+  const hR=S.heading*R;
+  S.lat += (distM*Math.cos(hR))/111320;
+  S.lng += (distM*Math.sin(hR))/(111320*Math.cos(S.lat*R));
+  S.distM += distM;
+
+  /* fuel — burns per map meter; every house refills */
+  const burn = distM/FUEL_RANGE_M*FUEL_MAX * (0.72 + 0.85*S.throttle);
+  S.fuel -= burn;
+  if (S.fuel<=22 && !S.lowFuelWarned){ S.lowFuelWarned=true; lowBeep(); showBanner("⚠ LOW FUEL","MAKE THE NEXT HOUSE","Every house refills the tank",1800); }
+  if (S.fuel>30) S.lowFuelWarned=false;
+  if (S.fuel<=0){ S.fuel=0; if (S.speed<2){ endGame(false); } }
+
+  /* checkpoints — crew pickups */
+  const cp=CHECKPOINTS[S.cp];
+  const dCp=haversineM(S.lng,S.lat,cp.lng,cp.lat);
+  if (dCp < CP_RADIUS_M){
+    if (cp.finish){ endGame(true); }
+    else {
+      S.fuel=FUEL_MAX; S.crew+=cp.crew; chime();
+      showBanner("PICKED UP ✓", cp.person, cp.car, 2000);
+      S.cp++;
+      if (CHECKPOINTS[S.cp] && CHECKPOINTS[S.cp].finish){
+        setTimeout(()=>{ if (S.mode==="drive")
+          showBanner("FINAL LEG","ATHOLTON HIGH","Lamar's '87 Mustang is already here. It's on fire. 🔥",2600); }, 2150);
+      }
+    }
+  }
+
+  S.elapsed=(now-S.t0)/1000;
+
+  /* camera — street level: zoom ≈18, eases out a touch with speed, player-adjustable 16.5–19 */
+  S.zoom = clamp(ZOOM_BASE - Math.min(1,S.speed/MAXV)*0.6 + S.zoomOff, ZOOM_MIN, ZOOM_MAX);
+  if (map){
+    /* camera tracks immediately — jumpTo is safe before the style 'load' event;
+       only the route/marker layer updates wait for mapReady */
+    map.jumpTo({ center:[S.lng,S.lat], bearing:S.heading, zoom:S.zoom, pitch:45 });
+    if (mapReady && frame._cp !== S.cp){ frame._cp = S.cp;
+      const src = map.getSource("cpm");
+      if (src) src.setData({ type:"Feature", geometry:{ type:"Point",
+        coordinates:[CHECKPOINTS[S.cp].lng, CHECKPOINTS[S.cp].lat] } });
+    }
+  }
+
+  /* car visual: bank into steering, squat under accel */
+  $("car").style.transform = `rotate(${S.steer*9*(S.speed>4?1:0)}deg) scaleY(${1 - S.throttle*.02})`;
+
+  /* HUD */
+  $("speedNum").textContent = Math.round(S.speed);
+  const ncp=CHECKPOINTS[S.cp];
+  $("cpName").textContent = "▸ " + ncp.short;
+  $("cpDist").textContent = fmtDist(haversineM(S.lng,S.lat,ncp.lng,ncp.lat)) + " to go";
+  $("fuelBar").style.width = S.fuel+"%";
+  $("fuelBar").classList.toggle("low", S.fuel<25);
+  $("fuelLbl").textContent = S.fuel<25 ? "⛽ FUEL — LOW!" : "⛽ FUEL";
+  $("crewLbl").textContent = "👥 CREW " + S.crew + "/" + CREW_TOTAL;
+  $("timeNum").textContent = fmtTime(S.elapsed);
+  const rel = (bearingTo(S.lng,S.lat,ncp.lng,ncp.lat) - S.heading + 360)%360;
+  $("guideArrow").style.transform = `rotate(${rel}deg)`;
+  $("guideDist").textContent = fmtDist(haversineM(S.lng,S.lat,ncp.lng,ncp.lat));
+
+  /* speed lines + engine sound */
+  const sl = S.speed>42 ? (S.speed-42)/13 : 0;
+  lines.forEach((d,i)=>{ d.style.opacity = sl*(0.35+0.4*Math.abs(Math.sin(now/90+i*1.7))); d.style.transform=`translateY(${((now/3+i*140)%160)-80}px)`; });
+  if (AC && engGain){
+    const f = 50 + S.speed*4.4 + S.throttle*16;
+    engOsc.frequency.value=f; engOsc2.frequency.value=f*.5+1;
+    engFilter.frequency.value = 300 + S.speed*11;
+    engGain.gain.value = .028 + S.throttle*.03 + (S.speed/MAXV)*.02;
+  }
+}
+/* debug/readout handles for automated verification */
+window.__game = S;
+window.__cps = CHECKPOINTS;
+try { initMap(); } catch(e){ /* map failed to init — game logic still runs */ }
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
