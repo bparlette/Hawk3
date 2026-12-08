@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>The Floyd Run</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { width:100%; height:100%; overflow:hidden; background:#000;
+    touch-action:none; -webkit-user-select:none; user-select:none;
+    -webkit-tap-highlight-color: transparent;
+    font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  #view { position:fixed; inset:0; width:100%; height:100%; display:block; touch-action:none; }
+
+  .ui { position:fixed; z-index:1100; }
+
+  /* slim HUD strip */
+  #hud { top:0; left:0; right:0; height:44px; display:flex; align-items:center;
+    justify-content:space-between; padding:0 12px;
+    background:linear-gradient(rgba(0,0,0,.55), rgba(0,0,0,0)); color:#fff;
+    font-size:15px; font-weight:600; letter-spacing:.02em; pointer-events:none;
+    text-shadow:0 1px 3px rgba(0,0,0,.8); }
+  #hud .lab { font-size:10px; font-weight:700; opacity:.75; text-transform:uppercase; letter-spacing:.12em; }
+  #hud .val { font-size:17px; font-variant-numeric: tabular-nums; }
+
+  /* progress bar */
+  #progWrap { left:14px; right:14px; bottom:118px; height:26px; pointer-events:none; }
+  #progTrack { position:absolute; left:0; right:0; top:11px; height:4px; border-radius:2px;
+    background:rgba(255,255,255,.35); box-shadow:0 1px 4px rgba(0,0,0,.6); }
+  #progFill { position:absolute; left:0; top:11px; height:4px; border-radius:2px; width:0%;
+    background:#ffd94a; }
+  .houseDot { position:absolute; top:4px; width:18px; height:18px; border-radius:50%;
+    background:#fff; border:2px solid #222; font-size:11px; line-height:15px; text-align:center; }
+  #dotStart { left:-2px; } #dotEnd { right:-2px; }
+  #dotMe { position:absolute; top:6px; width:14px; height:14px; border-radius:50%;
+    background:#ffd94a; border:2px solid #7a5b00; left:0%; transform:translateX(-50%); }
+  #progWrap .cap { position:absolute; top:-14px; font-size:10px; font-weight:700; color:#fff;
+    text-shadow:0 1px 3px rgba(0,0,0,.9); text-transform:uppercase; letter-spacing:.08em; }
+  #capStart { left:0; } #capEnd { right:0; }
+
+  /* DRIVE button */
+  #drive { right:18px; bottom:22px; width:112px; height:112px; border-radius:50%;
+    border:3px solid rgba(255,255,255,.85); background:rgba(198,32,32,.82); color:#fff;
+    font-size:21px; font-weight:800; letter-spacing:.06em; cursor:pointer;
+    display:flex; align-items:center; justify-content:center; text-align:center;
+    box-shadow:0 6px 22px rgba(0,0,0,.55); touch-action:none; }
+  #drive.on { background:rgba(255,84,60,.95); transform:scale(.95); }
+  #drive small { display:block; font-size:10px; font-weight:700; opacity:.85; letter-spacing:.14em; }
+
+  /* full-screen panels */
+  .panel { inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center;
+    background:rgba(5,8,14,.45); color:#fff; text-align:center; padding:24px; }
+  .panel h1 { font-size:44px; font-weight:900; letter-spacing:.02em; line-height:1.02;
+    text-shadow:0 3px 14px rgba(0,0,0,.85); }
+  .panel h2 { font-size:19px; font-weight:600; margin-top:10px; opacity:.95;
+    text-shadow:0 2px 8px rgba(0,0,0,.85); }
+  .panel .route { margin-top:14px; font-size:15px; font-weight:600; background:rgba(0,0,0,.5);
+    padding:8px 14px; border-radius:20px; }
+  .bigbtn { margin-top:30px; min-width:230px; padding:20px 34px; border-radius:16px; border:none;
+    background:#ffd94a; color:#1c1500; font-size:24px; font-weight:900; letter-spacing:.04em;
+    cursor:pointer; box-shadow:0 8px 26px rgba(0,0,0,.6); touch-action:none; }
+  .bigbtn:disabled { background:#8b8578; color:#3a352c; }
+  .panel .hint { margin-top:18px; font-size:13px; opacity:.85; max-width:300px; line-height:1.45;
+    text-shadow:0 1px 4px rgba(0,0,0,.9); }
+  #loadmsg { margin-top:14px; font-size:13px; font-weight:600; opacity:.9; }
+  #grade { font-size:84px; font-weight:900; color:#ffd94a; line-height:1; margin-top:6px;
+    text-shadow:0 4px 18px rgba(0,0,0,.8); }
+  #finalTime { font-size:26px; font-weight:800; margin-top:8px; }
+  #bestLine { font-size:14px; opacity:.9; margin-top:6px; }
+  .hidden { display:none !important; }
+</style>
+</head>
+<body>
+<canvas id="view"></canvas>
+
+<div id="hud" class="ui hidden">
+  <div><div class="lab">Time</div><div class="val" id="hudTime">0:00.0</div></div>
+  <div style="text-align:center"><div class="lab">To Parlette house</div><div class="val" id="hudDist">—</div></div>
+  <div style="text-align:right"><div class="lab">Speed</div><div class="val" id="hudSpeed">0 mph</div></div>
+</div>
+
+<div id="progWrap" class="ui hidden">
+  <div class="cap" id="capStart">🏠 Floyd's</div>
+  <div class="cap" id="capEnd">Parlette 🏠</div>
+  <div id="progTrack"></div><div id="progFill"></div>
+  <div class="houseDot" id="dotStart">F</div>
+  <div class="houseDot" id="dotEnd">P</div>
+  <div id="dotMe"></div>
+</div>
+
+<div id="drive" class="ui hidden"><div>DRIVE<small>HOLD</small></div></div>
+
+<div id="startPanel" class="panel ui">
+  <h1>THE<br>FLOYD RUN</h1>
+  <h2>Get to the Parlette house.</h2>
+  <div class="route">9946 Hughes Ave, Laurel &nbsp;→&nbsp; 10128 Stansfield Dr, Fulton<br>Maryland — real streets, real Street View</div>
+  <button id="startBtn" class="bigbtn" disabled>LOADING…</button>
+  <div id="loadmsg">Warming up the Camaro…</div>
+  <div class="hint">Hold the big red DRIVE button to roll. Drag anywhere to look around. Ease off before the last house — you finish when you reach it.</div>
+</div>
+
+<div id="finishPanel" class="panel ui hidden">
+  <h1>YOU MADE IT!</h1>
+  <div id="grade">S</div>
+  <div id="finalTime">0:00.0</div>
+  <div id="bestLine"></div>
+  <button id="againBtn" class="bigbtn">RUN IT AGAIN</button>
+</div>
+
+<script>
+"use strict";
+/* ============================== setup ============================== */
+const canvas = document.getElementById('view');
+const gl = canvas.getContext('webgl', { antialias:false, alpha:false });
+if (!gl) { document.getElementById('loadmsg').textContent = 'WebGL unavailable on this device.'; throw new Error('no webgl'); }
+
+try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch(e) {}
+
+/* ============================== shaders ============================== */
+const VS = `
+attribute vec2 aPos;
+varying vec2 vNdc;
+void main(){ vNdc = aPos; gl_Position = vec4(aPos, 0.0, 1.0); }`;
+const FS = `
+precision highp float;
+varying vec2 vNdc;
+uniform sampler2D uTexA;
+uniform sampler2D uTexB;
+uniform float uMix;        // 0 = pano A only, 1 = pano B only
+uniform float uYaw;        // camera world yaw (radians, 0 = north, +east)
+uniform float uPitch;      // camera pitch (radians, +up)
+uniform float uTanHalfFov; // tan(vertical fov/2)
+uniform float uAspect;
+uniform float uHeadA;      // pano A: world yaw that maps to texture center (u=0.5)
+uniform float uHeadB;
+uniform float uPush;       // 0..1 extra forward-zoom applied to B while blending
+
+vec2 dirToUv(vec3 d, float head){
+  float yaw = atan(d.x, d.z);            // 0 at +Z (north), + toward +X (east)
+  float u = 0.5 + (yaw - head) / 6.28318530718;
+  float v = 0.5 - asin(clamp(d.y, -1.0, 1.0)) / 3.14159265359;
+  return vec2(fract(u), clamp(v, 0.001, 0.999));
+}
+void main(){
+  // camera ray
+  vec3 ray = normalize(vec3(vNdc.x * uTanHalfFov * uAspect, vNdc.y * uTanHalfFov, 1.0));
+  float cp = cos(uPitch), sp = sin(uPitch);
+  ray = vec3(ray.x, cp*ray.y - sp*ray.z, sp*ray.y + cp*ray.z);
+  float cy = cos(uYaw), sy = sin(uYaw);
+  vec3 dir = vec3(cy*ray.x + sy*ray.z, ray.y, -sy*ray.x + cy*ray.z);
+  vec3 colA = texture2D(uTexA, dirToUv(dir, uHeadA)).rgb;
+  // B gets a gentle push toward the view center as it takes over (hyperlapse zoom)
+  vec3 dirB = normalize(mix(dir, vec3(sy, 0.0, cy), uPush * 0.10));
+  vec3 colB = texture2D(uTexB, dirToUv(dirB, uHeadB)).rgb;
+  gl_FragColor = vec4(mix(colA, colB, uMix), 1.0);
+}`;
+function sh(type, src){ const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s);
+  if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; }
+const prog = gl.createProgram();
+gl.attachShader(prog, sh(gl.VERTEX_SHADER, VS));
+gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FS));
+gl.linkProgram(prog); gl.useProgram(prog);
+const buf = gl.createBuffer();
+gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
+const aPos = gl.getAttribLocation(prog, 'aPos');
+gl.enableVertexAttribArray(aPos); gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 0, 0);
+const U = {};
+for (const n of ['uTexA','uTexB','uMix','uYaw','uPitch','uTanHalfFov','uAspect','uHeadA','uHeadB','uPush'])
+  U[n] = gl.getUniformLocation(prog, n);
+gl.uniform1i(U.uTexA, 0); gl.uniform1i(U.uTexB, 1);
+
+/* ============================== audio ============================== */
+let AC = null, engOsc = null, engOsc2 = null, engGain = null, engFilter = null;
+function initAudio(){
+  if (AC) { if (AC.state === 'suspended') AC.resume(); return; }
+  try {
+    AC = new (window.AudioContext || window.webkitAudioContext)();
+    engOsc = AC.createOscillator(); engOsc.type = 'sawtooth'; engOsc.frequency.value = 50;
+    engOsc2 = AC.createOscillator(); engOsc2.type = 'square'; engOsc2.frequency.value = 25;
+    engFilter = AC.createBiquadFilter(); engFilter.type = 'lowpass'; engFilter.frequency.value = 320; engFilter.Q.value = 2;
+    engGain = AC.createGain(); engGain.gain.value = 0.0;
+    const g2 = AC.createGain(); g2.gain.value = 0.5;
+    engOsc.connect(engFilter); engOsc2.connect(g2); g2.connect(engFilter);
+    engFilter.connect(engGain); engGain.connect(AC.destination);
+    engOsc.start(); engOsc2.start();
+  } catch(e) { AC = null; }
+}
+function chime(){
+  if (!AC) return;
+  const notes = [523.25, 659.25, 783.99, 1046.5];
+  notes.forEach((f, i) => {
+    const o = AC.createOscillator(), g = AC.createGain();
+    o.type = 'triangle'; o.frequency.value = f;
+    const t = AC.currentTime + i * 0.13;
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(0.22, t + 0.03);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.55);
+    o.connect(g); g.connect(AC.destination); o.start(t); o.stop(t + 0.6);
+  });
+}
+
+/* ============================== data ============================== */
+const DEG = Math.PI/180;
+let M = null;              // manifest
+let panos = [];            // enriched pano records
+let cumDist = [];          // cumulative metres at each pano
+let totalPanoDist = 0;
+let images = [];           // HTMLImageElement per pano (loading lazily)
+let imgReady = [];
+let texCache = new Map();  // pano index -> WebGLTexture
+let parTime = 100;
+
+function bearing(lat1, lng1, lat2, lng2){
+  const p1 = lat1*DEG, p2 = lat2*DEG, dl = (lng2-lng1)*DEG;
+  const y = Math.sin(dl)*Math.cos(p2);
+  const x = Math.cos(p1)*Math.sin(p2) - Math.sin(p1)*Math.cos(p2)*Math.cos(dl);
+  return Math.atan2(y, x); // 0 = north, + east — matches shader convention
+}
+function hav(lat1, lng1, lat2, lng2){
+  const R = 6371000, p1 = lat1*DEG, p2 = lat2*DEG;
+  const dp = (lat2-lat1)*DEG, dl = (lng2-lng1)*DEG;
+  const a = Math.sin(dp/2)**2 + Math.cos(p1)*Math.cos(p2)*Math.sin(dl/2)**2;
+  return 2*R*Math.asin(Math.sqrt(a));
+}
+function unwrapAngles(arr){
+  const out = [arr[0]];
+  for (let i = 1; i < arr.length; i++){
+    let d = arr[i] - arr[i-1];
+    while (d > Math.PI) d -= 2*Math.PI;
+    while (d < -Math.PI) d += 2*Math.PI;
+    out.push(out[i-1] + d);
+  }
+  return out;
+}
+
+async function loadManifest(){
+  const r = await fetch('manifest.json');
+  M = await r.json();
+  panos = M.panos;
+  // cumulative distances + road bearings (smoothed)
+  cumDist = [0];
+  for (let i = 1; i < panos.length; i++)
+    cumDist.push(cumDist[i-1] + hav(panos[i-1].lat, panos[i-1].lng, panos[i].lat, panos[i].lng));
+  totalPanoDist = cumDist[cumDist.length-1];
+  const rawBear = [];
+  for (let i = 0; i < panos.length; i++){
+    const a = panos[Math.max(0, i-1)], b = panos[Math.min(panos.length-1, i+1)];
+    rawBear.push(bearing(a.lat, a.lng, b.lat, b.lng));
+  }
+  const unw = unwrapAngles(rawBear);
+  panos.forEach((p, i) => {
+    let s = 0, n = 0;
+    for (let k = -2; k <= 2; k++){ const j = i+k; if (j >= 0 && j < unw.length){ s += unw[j]; n++; } }
+    p.roadYaw = s/n;
+    // manifest 'heading' is streetlevel's value: RADIANS, 0 = north, +east —
+    // the world yaw that maps to the pano texture's center (u = 0.5).
+    p.headRad = (typeof p.heading === 'number') ? p.heading : p.roadYaw;
+  });
+  parTime = M.route.distance_m / 11.176; // 25 mph
+  images = panos.map(() => null);
+  imgReady = panos.map(() => false);
+  ensureWindow(0);
+  updateLoadMsg();
+}
+let loadedCount = 0;
+const everLoaded = new Set();
+function loadImg(i){
+  if (i < 0 || i >= panos.length || images[i]) return;
+  const im = new Image();
+  im.onload = () => { imgReady[i] = true; if (!everLoaded.has(i)){ everLoaded.add(i); loadedCount = everLoaded.size; } updateLoadMsg(); };
+  im.onerror = () => { imgReady[i] = true; if (!everLoaded.has(i)){ everLoaded.add(i); loadedCount = everLoaded.size; } updateLoadMsg(); };
+  im.src = 'panos/' + panos[i].file;
+  images[i] = im;
+}
+function loadUpTo(n){ for (let i = 0; i < n; i++) loadImg(i); }
+/* Sliding window: only panos near the car stay decoded (~30 x 8 MB instead of
+   611 x 8 MB). The run only moves forward, so releasing behind is safe. */
+function ensureWindow(center){
+  for (let j = center - 3; j <= center + 16 && j < panos.length; j++) loadImg(j);
+  for (let j = 0; j < center - 20; j++){
+    if (images[j]){ images[j].src = ''; images[j] = null; imgReady[j] = false; }
+  }
+}
+function updateLoadMsg(){
+  const el = document.getElementById('loadmsg');
+  const btn = document.getElementById('startBtn');
+  if (!panos.length) return;
+  el.textContent = `Loaded ${loadedCount} of ${panos.length} street views`;
+  if (imgReady[0] && loadedCount >= Math.min(8, panos.length)){
+    btn.disabled = false; btn.textContent = 'START ENGINE';
+  }
+}
+
+/* ============================== textures ============================== */
+function getTex(i){
+  if (texCache.has(i)) return texCache.get(i);
+  if (!imgReady[i] || !images[i] || !images[i].naturalWidth) return null;
+  const t = gl.createTexture();
+  gl.bindTexture(gl.TEXTURE_2D, t);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, images[i]);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+  texCache.set(i, t);
+  // bound GPU memory: keep only a window around the action
+  if (texCache.size > 8){
+    for (const k of texCache.keys()){
+      if (Math.abs(k - state.iFloat) > 5){ gl.deleteTexture(texCache.get(k)); texCache.delete(k); }
+    }
+  }
+  return t;
+}
+
+/* ============================== game state ============================== */
+const state = {
+  mode: 'menu',           // menu | driving | finished
+  iFloat: 0,              // continuous pano position
+  speed: 0,               // m/s
+  driveHeld: false,
+  lookYaw: 0, lookPitch: 0,
+  tStart: null, elapsed: 0,
+  finished: false,
+};
+const MAX_SPEED = 12.5;   // ~28 mph (par is set at 25 mph, so a clean run can beat it)
+const ACCEL = 5.5, BRAKE = 9.0;
+
+function distAt(s){
+  const i = Math.min(Math.floor(s), cumDist.length - 2);
+  const f = Math.max(0, Math.min(1, s - i));
+  return cumDist[i] + f * (cumDist[i+1] - cumDist[i]);
+}
+function fmtTime(t){
+  const m = Math.floor(t/60), s = t - m*60;
+  return m + ':' + (s < 10 ? '0' : '') + s.toFixed(1);
+}
+
+const hudTime = document.getElementById('hudTime');
+const hudDist = document.getElementById('hudDist');
+const hudSpeed = document.getElementById('hudSpeed');
+const progFill = document.getElementById('progFill');
+const dotMe = document.getElementById('dotMe');
+
+function finish(){
+  state.mode = 'finished'; state.finished = true;
+  state.speed = 0;
+  chime();
+  const t = state.elapsed;
+  const grade = t <= parTime ? 'S' : t <= parTime*1.25 ? 'A' : t <= parTime*1.6 ? 'B' : 'C';
+  document.getElementById('grade').textContent = grade;
+  document.getElementById('finalTime').textContent = fmtTime(t);
+  let best = null;
+  try {
+    best = parseFloat(localStorage.getItem('floydRunBest') || 'NaN');
+    if (isNaN(best) || t < best){ best = t; localStorage.setItem('floydRunBest', String(t)); }
+  } catch(e) {}
+  document.getElementById('bestLine').textContent =
+    'Par (25 mph): ' + fmtTime(parTime) + (best ? '  ·  Best: ' + fmtTime(best) : '');
+  document.getElementById('finishPanel').classList.remove('hidden');
+  document.getElementById('drive').classList.add('hidden');
+  if (engGain && AC) engGain.gain.setTargetAtTime(0.0, AC.currentTime, 0.1);
+}
+
+/* ============================== input ============================== */
+const driveBtn = document.getElementById('drive');
+function setDrive(on){
+  state.driveHeld = on;
+  driveBtn.classList.toggle('on', on);
+  if (on) initAudio();
+}
+driveBtn.addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); try { driveBtn.setPointerCapture(e.pointerId); } catch(err) {} setDrive(true); });
+for (const ev of ['pointerup','pointercancel','lostpointercapture'])
+  driveBtn.addEventListener(ev, e => { e.preventDefault(); setDrive(false); });
+window.addEventListener('keydown', e => { if (e.code === 'Space'){ e.preventDefault(); setDrive(true); } });
+window.addEventListener('keyup',   e => { if (e.code === 'Space'){ e.preventDefault(); setDrive(false); } });
+
+let dragging = false, lastX = 0, lastY = 0;
+canvas.addEventListener('pointerdown', e => { dragging = true; lastX = e.clientX; lastY = e.clientY; initAudio(); });
+window.addEventListener('pointermove', e => {
+  if (!dragging) return;
+  const dx = e.clientX - lastX, dy = e.clientY - lastY;
+  lastX = e.clientX; lastY = e.clientY;
+  state.lookYaw   -= dx * 0.0032;
+  state.lookPitch -= dy * 0.0026;
+  state.lookPitch = Math.max(-0.9, Math.min(0.9, state.lookPitch));
+});
+window.addEventListener('pointerup', () => dragging = false);
+document.addEventListener('touchmove', e => e.preventDefault(), { passive:false });
+document.addEventListener('gesturestart', e => e.preventDefault());
+document.addEventListener('dblclick', e => e.preventDefault());
+
+document.getElementById('startBtn').addEventListener('click', () => {
+  initAudio();
+  document.getElementById('startPanel').classList.add('hidden');
+  document.getElementById('hud').classList.remove('hidden');
+  document.getElementById('progWrap').classList.remove('hidden');
+  driveBtn.classList.remove('hidden');
+  state.mode = 'driving';
+});
+document.getElementById('againBtn').addEventListener('click', () => {
+  document.getElementById('finishPanel').classList.add('hidden');
+  document.getElementById('hud').classList.remove('hidden');
+  document.getElementById('progWrap').classList.remove('hidden');
+  driveBtn.classList.remove('hidden');
+  state.iFloat = 0; state.speed = 0; state.elapsed = 0; state.tStart = null;
+  state.finished = false; state.mode = 'driving';
+});
+
+/* ============================== main loop ============================== */
+let lastTs = null;
+function frame(ts){
+  requestAnimationFrame(frame);
+  if (lastTs === null) lastTs = ts;
+  let dt = Math.min(0.1, (ts - lastTs)/1000); lastTs = ts;
+  if (!panos.length) return;
+
+  // resize
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  const W = Math.floor(window.innerWidth * dpr), H = Math.floor(window.innerHeight * dpr);
+  if (canvas.width !== W || canvas.height !== H){ canvas.width = W; canvas.height = H; }
+  gl.viewport(0, 0, W, H);
+
+  if (state.mode === 'driving'){
+    if (state.tStart === null && state.driveHeld) state.tStart = ts;
+    // Timer runs on accumulated physics dt, not wall clock — so time, speed
+    // and distance stay mutually consistent even if frames arrive slowly.
+    if (state.tStart !== null) state.elapsed += dt;
+    if (state.driveHeld) state.speed = Math.min(MAX_SPEED, state.speed + ACCEL*dt);
+    else state.speed = Math.max(0, state.speed - BRAKE*dt);
+    // advance in pano-index space
+    if (state.speed > 0){
+      const i = Math.min(Math.floor(state.iFloat), panos.length - 2);
+      const segLen = Math.max(1, cumDist[i+1] - cumDist[i]);
+      state.iFloat += (state.speed * dt) / segLen;
+      // stream the window around the car
+      ensureWindow(Math.floor(state.iFloat));
+      if (state.iFloat >= panos.length - 1){
+        state.iFloat = panos.length - 1;
+        finish();
+      }
+    }
+    // free look eases back to the road while rolling
+    if (state.speed > 0.5 && !dragging){
+      const k = Math.min(1, dt * 2.2);
+      state.lookYaw *= (1 - k); state.lookPitch *= (1 - k);
+    }
+    // HUD
+    hudTime.textContent = fmtTime(state.elapsed);
+    const remain = Math.max(0, M.route.distance_m * (1 - distAt(state.iFloat)/Math.max(1,totalPanoDist)));
+    hudDist.textContent = (remain/1609.34).toFixed(2) + ' mi';
+    hudSpeed.textContent = Math.round(state.speed * 2.23694) + ' mph';
+    const pct = (distAt(state.iFloat)/Math.max(1,totalPanoDist)) * 100;
+    progFill.style.width = pct + '%';
+    dotMe.style.left = pct + '%';
+    // engine sound
+    if (AC && engGain){
+      const target = state.speed > 0.1 ? 0.05 + 0.05*(state.speed/MAX_SPEED) : 0.0;
+      engGain.gain.setTargetAtTime(target, AC.currentTime, 0.08);
+      const f = 48 + state.speed * 9;
+      engOsc.frequency.setTargetAtTime(f, AC.currentTime, 0.05);
+      engOsc2.frequency.setTargetAtTime(f/2, AC.currentTime, 0.05);
+      engFilter.frequency.setTargetAtTime(280 + state.speed * 60, AC.currentTime, 0.05);
+    }
+  }
+
+  // pick the pano pair
+  const i = Math.min(Math.floor(state.iFloat), panos.length - 2);
+  const frac = Math.max(0, Math.min(1, state.iFloat - i));
+  const blend = frac < 0.05 ? 0 : frac > 0.95 ? 1 : (frac - 0.05) / 0.90;
+  const smooth = blend*blend*blend*(blend*(blend*6 - 15) + 10); // smootherstep
+  const texA = getTex(i), texB = getTex(Math.min(i+1, panos.length-1));
+  if (!texA) return;
+  gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, texA);
+  gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, texB || texA);
+
+  const yawA = panos[i].roadYaw, yawB = panos[Math.min(i+1, panos.length-1)].roadYaw;
+  let dyaw = yawB - yawA;
+  while (dyaw > Math.PI) dyaw -= 2*Math.PI;
+  while (dyaw < -Math.PI) dyaw += 2*Math.PI;
+  const roadYaw = yawA + dyaw * smooth;
+
+  gl.uniform1f(U.uMix, texB ? smooth : 0);
+  gl.uniform1f(U.uYaw, roadYaw + state.lookYaw);
+  gl.uniform1f(U.uPitch, 0.02 + state.lookPitch);
+  gl.uniform1f(U.uTanHalfFov, Math.tan(38*DEG));
+  gl.uniform1f(U.uAspect, W/H);
+  gl.uniform1f(U.uHeadA, panos[i].headRad);
+  gl.uniform1f(U.uHeadB, panos[Math.min(i+1, panos.length-1)].headRad);
+  gl.uniform1f(U.uPush, smooth);
+  gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+}
+requestAnimationFrame(frame);
+
+/* test/observability hook (read-only state) */
+window.__floyd = {
+  state: () => ({ mode: state.mode, iFloat: state.iFloat, speed: state.speed,
+    dist: distAt(state.iFloat), elapsed: state.elapsed, finished: state.finished,
+    panoCount: panos.length, loaded: loadedCount }),
+  drive: on => setDrive(on),
+};
+
+loadManifest().catch(e => {
+  document.getElementById('loadmsg').textContent = 'Could not load manifest.json — serve over HTTP.';
+  console.error(e);
+});
+</script>
+</body>
+</html>
