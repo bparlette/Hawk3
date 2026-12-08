@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>HOLLOWCORE — Sidearm</title>
 <style>
-  html, body { margin:0; padding:0; height:100%; background:#04070a; overflow:hidden;
+  html, body { margin:0; padding:0; height:100%; height:100dvh; background:#04070a; overflow:hidden;
     touch-action:none; -webkit-user-select:none; user-select:none; -webkit-tap-highlight-color:transparent;
     overscroll-behavior:none; }
   #game { position:fixed; inset:0; width:100%; height:100%; display:block; touch-action:none; }
@@ -173,11 +173,14 @@ let flickT0 = -1, flickT60 = -1, flickFired = false, flickClock = 0;
 
 function resize() {
   DPR = SET.quality === 'FAST' ? 1 : Math.min(devicePixelRatio || 1, 2);
-  VW = innerWidth; VH = innerHeight;
+  // visualViewport tracks mobile Safari's collapsing chrome (100dvh behaviour)
+  const vv = window.visualViewport;
+  VW = Math.floor(vv ? vv.width : innerWidth); VH = Math.floor(vv ? vv.height : innerHeight);
   cv.width = Math.floor(VW * DPR); cv.height = Math.floor(VH * DPR);
   ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
 }
 addEventListener('resize', resize);
+if (window.visualViewport) visualViewport.addEventListener('resize', resize);
 resize();
 
 /* ================================================================
@@ -995,6 +998,12 @@ function update(dt) {
   /* ---- camera ---- */
   G.cam.x = lerp(G.cam.x, P.x, 1 - Math.pow(0.001, dt));
   G.cam.y = lerp(G.cam.y, P.y, 1 - Math.pow(0.001, dt));
+  { // keep the view on the map (≤1.5 tiles of void past the edge) — view only, no gameplay effect
+    const cz = G.zoom || viewZoom(), chw = VW / 2 / cz, chh = VH / 2 / cz, cm = TILE * 1.5;
+    const mwPx = W.mw * TILE, mhPx = W.mh * TILE;
+    G.cam.x = chw * 2 >= mwPx + cm * 2 ? mwPx / 2 : clamp(G.cam.x, chw - cm, mwPx - chw + cm);
+    G.cam.y = chh * 2 >= mhPx + cm * 2 ? mhPx / 2 : clamp(G.cam.y, chh - cm, mhPx - chh + cm);
+  }
   G.shake = Math.max(0, G.shake - dt * 26);
 
   for (const k in pressed) delete pressed[k];
@@ -1271,8 +1280,8 @@ const darkCtx = darkCv.getContext('2d');
 
 function tileVariant(tx, ty) { return tileSprites[Math.abs((tx * 73856093) ^ (ty * 19349663)) % tileSprites.length]; }
 
-/* camera zoom: keeps ~13-22 tiles across on any screen, like the reference */
-function viewZoom() { return clamp(Math.min(VW / 760, VH / 560), 0.8, 1.7); }
+/* camera zoom: ~9-10 tiles across on a phone — the world fills the screen (Cherie, Dec 7 2026) */
+function viewZoom() { return clamp(Math.min(VW / 330, VH / 480), 0.9, 2.0); }
 
 function drawRoomDecor(d) {
   if (d.kind === 'stencil') {
@@ -1977,61 +1986,68 @@ function drawTacticalPanel(x, y, w, h, borderCol = '#54f2a6', bg = 'rgba(5,13,17
   ctx.restore();
 }
 
-function drawHUD() {
-  const pad = 12, narrow = VW < 620;
-  ctx.textAlign = 'left';
+/* truncate text to a pixel width with an ellipsis (HUD chips) */
+function fitText(text, maxW) {
+  if (ctx.measureText(text).width <= maxW) return text;
+  let t = text;
+  while (t.length && ctx.measureText(t + '…').width > maxW) t = t.slice(0, -1);
+  return t + '…';
+}
 
-  // top-left: floor + objective + score (chamfered tactical panel)
-  const tlW = narrow ? 228 : 268;
-  drawTacticalPanel(pad - 4, pad - 4, tlW, 74, 'rgba(84,242,166,0.65)');
-  ctx.fillStyle = '#54f2a6'; ctx.font = 'bold 15px monospace';
-  ctx.fillText('B' + (G.floor + 1), pad + 4, pad + 15);
-  ctx.fillStyle = '#e8f2f5'; ctx.font = `bold ${narrow ? 10.5 : 12}px monospace`;
-  ctx.fillText(W.def.name + ' ' + (G.floor + 1) + '/9', pad + 32, pad + 15);
-  ctx.fillStyle = '#ffb03c'; ctx.font = 'bold 10.5px monospace';
+function drawHUD() {
+  const narrow = VW < 620;
+  ctx.textAlign = 'left';
+  const lowHp = P.hp / G.mods.maxHp < 0.3;
+  const hpCol = lowHp ? '#ff5e4d' : '#54f2a6';
+
+  /* ===== ONE slim top strip (Cherie, Dec 7 2026): objective chip + Rin chip
+     in a single row along the top edge, minimap shrunk to the corner.
+     Nothing stacks two-deep; the world renders behind everything. ===== */
   const obj = W.liftOnline ? 'TAKE THE LIFT DOWN' : W.def.kind === 'generators' ? 'POWER BOTH GENERATORS' : W.def.kind === 'uplink' ? 'CHARGE THE UPLINK' : W.def.kind === 'boss' ? 'DESTROY THE CORE GUARDIAN' : 'FIND THE LIFT DOWN';
-  ctx.fillText('▸ ' + obj, pad + 4, pad + 35);
-  ctx.fillStyle = '#8aa4b0'; ctx.font = 'bold 10.5px monospace';
-  ctx.fillText('SCORE ' + String(G.score).padStart(6, '0'), pad + 4, pad + 54);
-  // compass badge
-  const compX = pad - 4 + tlW - 18, compY = pad + 11;
-  ctx.strokeStyle = '#54f2a6'; ctx.lineWidth = 1.2;
-  ctx.beginPath(); ctx.arc(compX, compY, 8.5, 0, TAU); ctx.stroke();
-  ctx.fillStyle = '#54f2a6'; ctx.font = 'bold 8px monospace'; ctx.textAlign = 'center';
-  ctx.fillText('N', compX, compY + 3);
+  const oy = 8, oh = 38;
+  // objective chip: line 1 = floor tag + one-line objective; line 2 = floor name + score
+  const l1 = 'B' + (G.floor + 1) + ' ▸ ' + obj;
+  const l2 = W.def.name + ' ' + (G.floor + 1) + '/9 · ' + String(G.score).padStart(6, '0');
+  ctx.font = 'bold 11px monospace'; const w1 = ctx.measureText(l1).width;
+  ctx.font = '9px monospace'; const w2 = ctx.measureText(l2).width;
+  const ow = Math.min(VW - 204, Math.max(w1, w2) + 18);
+  drawTacticalPanel(8, oy, ow, oh, 'rgba(84,242,166,0.55)', 'rgba(5,13,17,0.66)', 7);
+  ctx.font = 'bold 11px monospace';
+  ctx.fillStyle = '#54f2a6';
+  const tag = 'B' + (G.floor + 1) + ' ';
+  ctx.fillText(tag, 16, oy + 16);
+  ctx.fillStyle = '#ffb03c';
+  ctx.fillText(fitText('▸ ' + obj, ow - 18 - ctx.measureText(tag).width), 16 + ctx.measureText(tag).width, oy + 16);
+  ctx.fillStyle = '#8aa4b0'; ctx.font = '9px monospace';
+  ctx.fillText(fitText(l2, ow - 18), 16, oy + 30);
+
+  // Rin chip: portrait thumb + HP segments + AR bar, same row, same height
+  const rx = 8 + ow + 6, rw = Math.min(122, VW - rx - 80);
+  drawTacticalPanel(rx, oy, rw, oh, lowHp ? '#ff4655' : 'rgba(84,242,166,0.55)', 'rgba(5,13,17,0.66)', 7);
+  drawPortrait(rx + 4, oy + 4, 30);
+  const tx = rx + 39, tw = rw - 43;
+  ctx.fillStyle = '#e8f2f5'; ctx.font = 'bold 9px monospace';
+  ctx.fillText('RIN', tx, oy + 12);
+  ctx.fillStyle = hpCol; ctx.textAlign = 'right';
+  ctx.fillText(Math.ceil(P.hp) + '/' + G.mods.maxHp, rx + rw - 5, oy + 12);
+  ctx.textAlign = 'left';
+  const segs = 10, segW = (tw - (segs - 1) * 1.5) / segs;
+  for (let i = 0; i < segs; i++) {
+    const filled = P.hp / G.mods.maxHp * segs > i;
+    ctx.fillStyle = filled ? hpCol : 'rgba(120,145,155,0.22)';
+    ctx.fillRect(tx + i * (segW + 1.5), oy + 17, segW, 7);
+  }
+  ctx.fillStyle = '#8aa4b0'; ctx.font = 'bold 7px monospace';
+  ctx.fillText('AR', tx, oy + 33);
+  ctx.fillStyle = 'rgba(100,130,145,0.25)'; ctx.fillRect(tx + 12, oy + 28, tw - 34, 4);
+  ctx.fillStyle = P.ar >= 100 ? '#7ef0ff' : '#3c9ed4';
+  ctx.fillRect(tx + 12, oy + 28, (tw - 34) * clamp(P.ar / 100, 0, 1), 4);
+  ctx.fillStyle = P.ar >= 100 ? '#a8f6ff' : '#8aa4b0'; ctx.textAlign = 'right';
+  ctx.fillText(Math.floor(P.ar) + '%', rx + rw - 5, oy + 33);
   ctx.textAlign = 'left';
 
   drawMinimap();
   drawBossBar();
-
-  // bottom-left on desktop; on touch stacks cleanly under objective box
-  const bx = pad, by = TOUCH ? 94 : VH - 88, bw = narrow ? 168 : 196;
-  drawTacticalPanel(bx - 4, by - 6, bw, 84, P.hp / G.mods.maxHp < 0.3 ? '#ff4655' : 'rgba(84,242,166,0.72)');
-  drawPortrait(bx + 3, by + 1, 56);
-  ctx.fillStyle = '#e8f2f5'; ctx.font = 'bold 10.5px monospace';
-  ctx.fillText('RIN', bx + 66, by + 13);
-  ctx.fillStyle = P.hp / G.mods.maxHp < 0.3 ? '#ff5e4d' : '#54f2a6';
-  ctx.font = 'bold 11px monospace'; ctx.textAlign = 'right';
-  ctx.fillText(Math.ceil(P.hp) + '/' + G.mods.maxHp, bx - 4 + bw - 8, by + 13);
-  ctx.textAlign = 'left';
-
-  // segmented HP bar with glow
-  const segs = 10, barW = bw - 78, segW = (barW - (segs - 1) * 2) / segs;
-  for (let i = 0; i < segs; i++) {
-    const filled = P.hp / G.mods.maxHp * segs > i;
-    ctx.fillStyle = filled ? (P.hp / G.mods.maxHp < 0.3 ? '#ff4d5a' : '#54f2a6') : 'rgba(120,145,155,0.22)';
-    ctx.fillRect(bx + 66 + i * (segW + 2), by + 20, segW, 11);
-    if (filled) {
-      ctx.fillStyle = 'rgba(255,255,255,0.28)';
-      ctx.fillRect(bx + 66 + i * (segW + 2), by + 20, segW, 2.5);
-    }
-  }
-  // AR overdrive bar
-  ctx.fillStyle = 'rgba(100,130,145,0.25)'; ctx.fillRect(bx + 66, by + 40, barW, 7);
-  const arCol = P.ar >= 100 ? '#7ef0ff' : '#3c9ed4';
-  ctx.fillStyle = arCol; ctx.fillRect(bx + 66, by + 40, barW * clamp(P.ar / 100, 0, 1), 7);
-  ctx.fillStyle = P.ar >= 100 ? '#a8f6ff' : '#8aa4b0'; ctx.font = 'bold 9px monospace';
-  ctx.fillText(narrow ? (P.ar >= 100 ? 'AR OVERDRIVE' : 'AR ' + Math.floor(P.ar) + '%') : (P.ar >= 100 ? 'OVERDRIVE READY [F]' : 'AR CHARGE ' + Math.floor(P.ar) + '%'), bx + 66, by + 62);
 
   if (!TOUCH) drawAbilities();
   drawWeaponPanel(narrow);
@@ -2067,7 +2083,7 @@ function drawHUD() {
   }
   if (W.lockdownRoom) {
     ctx.save();
-    const ly = narrow ? 226 : ((W.boss && !W.boss.dead && W.boss.awake) ? 54 : 18);
+    const ly = (W.boss && !W.boss.dead && W.boss.awake) ? (narrow ? 142 : 106) : (narrow ? 96 : 60);
     const pulse = 0.7 + Math.sin(G.time * 8) * 0.3;
     drawTacticalPanel(VW / 2 - 76, ly - 8, 152, 22, `rgba(255,70,85,${pulse})`, 'rgba(30,8,12,0.82)', 6);
     ctx.fillStyle = `rgba(255,95,105,${pulse})`; ctx.font = 'bold 11px monospace'; ctx.textAlign = 'center';
@@ -2092,7 +2108,9 @@ function drawPortrait(x, y, s) {
 }
 
 function drawMinimap() {
-  const S = Math.min(118, VW * 0.23), cxp = VW - S / 2 - 16, cyp = S / 2 + 16;
+  // shrunk to a corner chip in the top strip (was a 118px diamond — Cherie, Dec 7 2026)
+  const S = clamp(VW * 0.13, 40, 84), cxp = VW - S * 0.7071 - 6, cyp = S * 0.7071 + 6;
+  const u = clamp(S / 90, 0.6, 1); // marker scale factor vs the old size
   ctx.save();
   ctx.translate(cxp, cyp); ctx.rotate(Math.PI / 4);
   ctx.fillStyle = 'rgba(4,14,14,0.82)'; ctx.fillRect(-S / 2, -S / 2, S, S);
@@ -2113,22 +2131,26 @@ function drawMinimap() {
   }
   // objective dot (glowing pink lift beacon)
   let [lx, ly] = mm(W.liftX, W.liftY);
-  const lim = S / 2 - 7;
+  const lim = S * 0.7071 - 7;
   const cx2 = clamp(lx, -lim, lim), cy2 = clamp(ly, -lim, lim);
-  ctx.fillStyle = 'rgba(255,94,196,0.35)'; ctx.beginPath(); ctx.arc(cx2, cy2, 6, 0, TAU); ctx.fill();
-  ctx.fillStyle = '#ff6ad0'; ctx.beginPath(); ctx.arc(cx2, cy2, 3.2, 0, TAU); ctx.fill();
+  ctx.fillStyle = 'rgba(255,94,196,0.35)'; ctx.beginPath(); ctx.arc(cx2, cy2, 6 * u, 0, TAU); ctx.fill();
+  ctx.fillStyle = '#ff6ad0'; ctx.beginPath(); ctx.arc(cx2, cy2, 3.2 * u, 0, TAU); ctx.fill();
   // player chevron
   const [pxx, pyy] = mm(P.x, P.y);
   ctx.save(); ctx.translate(pxx, pyy); ctx.rotate(P.face + Math.PI / 4);
   ctx.fillStyle = '#ffffff';
-  ctx.beginPath(); ctx.moveTo(6.5, 0); ctx.lineTo(-4, -4); ctx.lineTo(-2, 0); ctx.lineTo(-4, 4); ctx.closePath(); ctx.fill();
+  ctx.beginPath(); ctx.moveTo(6.5 * u, 0); ctx.lineTo(-4 * u, -4 * u); ctx.lineTo(-2 * u, 0); ctx.lineTo(-4 * u, 4 * u); ctx.closePath(); ctx.fill();
   ctx.restore();
+  // north marker at the diamond's top vertex
+  ctx.fillStyle = '#54f2a6'; ctx.font = 'bold 8px monospace'; ctx.textAlign = 'center';
+  ctx.fillText('N', 0, -S * 0.7071 + 11);
+  ctx.textAlign = 'left';
   ctx.restore();
 }
 
 function drawBossBar() {
   if (!W.boss || W.boss.dead || !W.boss.awake) return;
-  const w = Math.min(420, VW * 0.6), x = (VW - w) / 2, y = 12;
+  const w = Math.min(420, VW * 0.6), x = (VW - w) / 2, y = VW < 620 ? 90 : 56;
   drawTacticalPanel(x - 8, y - 4, w + 16, 34, '#ff4655', 'rgba(24,6,10,0.84)', 7);
   ctx.fillStyle = '#ff6b78'; ctx.font = 'bold 10px monospace'; ctx.textAlign = 'center';
   ctx.fillText(W.boss.type === 'boss2' ? 'THE HOLLOW CORE' : 'CORE GUARDIAN', VW / 2, y + 9);
@@ -2181,8 +2203,33 @@ function drawAbilities() {
 }
 
 function drawWeaponPanel(narrow) {
-  const w = narrow ? 182 : 206, h = 68;
-  const x = VW - w - 10, y = narrow ? 148 : VH - h - 10;
+  if (TOUCH || narrow) {
+    // compact chip on the right edge, tucked under the shrunk minimap
+    const S = clamp(VW * 0.13, 40, 84);
+    const w = 106, h = 50, x = VW - w - 6, y = S * 1.4142 + 14;
+    drawTacticalPanel(x, y, w, h, 'rgba(84,242,166,0.55)', 'rgba(5,13,17,0.66)', 7);
+    const st = P.weapons[P.cur];
+    ctx.fillStyle = '#e8f2f5'; ctx.font = 'bold 10.5px monospace';
+    ctx.fillText((WORDER.indexOf(P.cur) + 1) + ' ' + P.cur, x + 7, y + 16);
+    ctx.fillStyle = P.reloading > 0 ? '#ffd23c' : '#54f2a6'; ctx.font = 'bold 11px monospace'; ctx.textAlign = 'right';
+    ctx.fillText(P.reloading > 0 ? 'RLD' : st.mag + '/' + (st.reserve === Infinity ? '∞' : st.reserve), x + w - 7, y + 16);
+    ctx.textAlign = 'left';
+    WORDER.forEach((wn, i) => {
+      const sw = 20, sx = x + 7 + i * 23, sy = y + 24;
+      const owned = P.weapons[wn].owned, act = wn === P.cur;
+      ctx.fillStyle = act ? 'rgba(84,242,166,0.24)' : 'rgba(90,110,120,0.14)';
+      ctx.fillRect(sx, sy, sw, 18);
+      ctx.strokeStyle = act ? '#54f2a6' : 'rgba(110,135,145,0.35)'; ctx.lineWidth = act ? 1.5 : 1; ctx.strokeRect(sx, sy, sw, 18);
+      ctx.fillStyle = owned ? WEAPONS[wn].color : 'rgba(120,135,142,0.25)';
+      ctx.fillRect(sx + 3, sy + 3, sw - 6, 2.4);
+      ctx.fillStyle = owned ? '#e8f2f5' : 'rgba(140,155,162,0.35)'; ctx.font = 'bold 8px monospace'; ctx.textAlign = 'center';
+      ctx.fillText(WEAPONS[wn].short, sx + sw / 2, sy + 14);
+      ctx.textAlign = 'left';
+    });
+    return;
+  }
+  const w = 206, h = 68;
+  const x = VW - w - 10, y = VH - h - 10;
   drawTacticalPanel(x, y, w, h, 'rgba(84,242,166,0.72)');
   const st = P.weapons[P.cur];
   ctx.fillStyle = '#e8f2f5'; ctx.font = 'bold 12.5px monospace';
@@ -2209,15 +2256,22 @@ function drawWeaponPanel(narrow) {
 function drawDialogue(narrow) {
   const d = G.dialogue[G.dialogue.length - 1];
   if (!d || d.shown === 0) return;
-  const w = Math.min(520, VW - (narrow ? 16 : 24)), x = (VW - w) / 2;
-  const y = TOUCH ? VH - 252 : narrow ? VH - 200 : VH - 134;
+  // transient comms overlay: holds ~3.5s after the typewriter completes, then fades
+  const fullAt = d.text.length / 42 + 0.3;
+  const fade = clamp((fullAt + 4.5 - d.t) / 1.0, 0, 1);
+  if (fade <= 0) return;
+  const w = Math.min(520, VW - 16), x = (VW - w) / 2;
+  const y = TOUCH ? VH - 248 : VH - 118;
   const accent = d.who === 'OPERATOR' ? '#54f2a6' : '#ff9a3c';
+  ctx.save();
+  ctx.globalAlpha = fade;
   drawTacticalPanel(x, y, w, 48, accent, 'rgba(4,11,15,0.88)', 8);
   ctx.fillStyle = accent; ctx.fillRect(x + 9, y + 6, 3, 10);
   ctx.font = 'bold 9.5px monospace';
   ctx.fillText(d.who + ' // COMMS', x + 16, y + 14);
   ctx.fillStyle = '#e6f0f4'; ctx.font = '11.5px monospace';
   wrapText(d.text.slice(0, d.shown), x + 10, y + 29, w - 20, 14, 2);
+  ctx.restore();
 }
 
 function wrapText(text, x, y, maxW, lh, maxLines) {
