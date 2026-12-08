@@ -18,6 +18,7 @@
     transform:translate(-50%,-50%); z-index:900; pointer-events:none; display:none;
     filter:drop-shadow(0 0 6px rgba(255,255,255,.55)) drop-shadow(0 14px 10px rgba(0,0,0,.45)); }
   #plane { width:100%; height:100%; will-change:transform; }
+  #plane3d { position:absolute; inset:0; width:100%; height:100%; will-change:transform; }
   #planeShadow { position:absolute; left:50%; top:64%; width:64px; height:64px;
     transform:translate(-50%,-50%); z-index:890; pointer-events:none; opacity:.35; display:none; }
 
@@ -106,6 +107,7 @@
       <circle cx="60" cy="15" r="5" fill="#ffd23f" stroke="#8a6d00" stroke-width="1.5"/>
     </g>
   </svg>
+  <canvas id="plane3d" width="256" height="256"></canvas>
 </div>
 
 <div id="hud">
@@ -293,7 +295,7 @@ function refreshGates(){
 /* ================= HUD ================= */
 var el = {};
 ['hud','hudTime','hudGate','hudSpd','hudAlt','tArrow','tName','tDist','flash',
- 'plane','planeShadow','thrBar','startOverlay','finishOverlay','finalTime','finalGrade']
+ 'plane','plane3d','planeShadow','thrBar','startOverlay','finishOverlay','finalTime','finalGrade']
  .forEach(function(id){ el[id]=document.getElementById(id); });
 var flashTimer=null;
 function flash(msg, ms){
@@ -410,7 +412,13 @@ function tick(now){
     var targetBank=turn*40;
     S.bank += (targetBank-S.bank)*Math.min(1, dt*7);
     S.climbVis += (climb-S.climbVis)*Math.min(1, dt*5);
-    el.plane.style.transform='rotate('+S.bank.toFixed(1)+'deg) translateY('+(-S.climbVis*7).toFixed(1)+'px) scale('+(1+speedN*0.05)+')';
+    if(window.__pfJetReady){
+      /* F/A-18 GLB: bank/pitch are real 3D attitude on the model; the canvas keeps the old climb/speed screen motion */
+      el.plane3d.style.transform='translateY('+(-S.climbVis*7).toFixed(1)+'px) scale('+(1+speedN*0.05)+')';
+      window.__pfJetSet(S.bank, S.climbVis);
+    } else {
+      el.plane.style.transform='rotate('+S.bank.toFixed(1)+'deg) translateY('+(-S.climbVis*7).toFixed(1)+'px) scale('+(1+speedN*0.05)+')';
+    }
     el.planeShadow.style.opacity=(0.42 - (S.alt-150)/1050*0.28).toFixed(2);
 
     /* --- gate check --- */
@@ -475,6 +483,56 @@ window.__pf = {
     speed:S.speed, elapsed:S.elapsed }; },
   gates:GATES
 };
+})();
+</script>
+
+<!-- ===== F/A-18 jet overlay (house Skyfire jet, jet.glb) =====
+     Top-down 3D render in the same 128px wrap the SVG plane used:
+     nose up-screen, bank = real roll around the jet's longitudinal axis.
+     The SVG plane stays as a fallback until the GLB loads. -->
+<script type="importmap">
+{ "imports": {
+  "three": "./lib/three.module.min.js",
+  "three/addons/": "./lib/addons/"
+} }
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+var canvas = document.getElementById('plane3d');
+var renderer = new THREE.WebGLRenderer({ canvas:canvas, alpha:true, antialias:true });
+renderer.setSize(256, 256, false);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.12;
+var scene = new THREE.Scene();
+var pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+var sun = new THREE.DirectionalLight(0xffffff, 2.4);
+sun.position.set(4, 10, -3); scene.add(sun);
+scene.add(new THREE.HemisphereLight(0xcfe5ff, 0x24303c, 0.7));
+/* ortho camera straight overhead; frustum 19.5 world units tall so the
+   15.6 m jet spans ~80% of the wrap — the old sprite's footprint */
+var FR = 19.5;
+var cam = new THREE.OrthographicCamera(-FR/2, FR/2, FR/2, -FR/2, 0.1, 100);
+cam.position.set(0, 20, 0); cam.up.set(0, 0, -1); cam.lookAt(0, 0, 0);
+var holder = new THREE.Group(); scene.add(holder);
+var bankDeg = 0, climbVis = 0;
+window.__pfJetSet = function(b, c){ bankDeg = b; climbVis = c; };
+window.__pfJetDebug = function(){ return { bankDeg: bankDeg, rotZ: +holder.rotation.z.toFixed(3),
+  rotX: +holder.rotation.x.toFixed(3), ready: !!window.__pfJetReady }; };
+new GLTFLoader().load('jet.glb', function(g){
+  holder.add(g.scene);
+  document.getElementById('plane').style.display = 'none';
+  window.__pfJetReady = true;
+}, undefined, function(){ /* GLB failed: SVG fallback stays */ });
+(function loop(){
+  requestAnimationFrame(loop);
+  holder.rotation.z = -bankDeg * Math.PI / 180;  /* roll: +bank (right turn) dips the right wing away */
+  holder.rotation.x = climbVis * 0.22;           /* pitch read for climb/dive */
+  renderer.render(scene, cam);
 })();
 </script>
 </body>

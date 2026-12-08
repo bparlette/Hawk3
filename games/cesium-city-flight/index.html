@@ -294,11 +294,35 @@ function updateHUD(){
 }
 
 /* ================= cesium ================= */
-let viewer=null, scene=null, planePrim=null, ringEnts=[];
+let viewer=null, scene=null, planePrim=null, jetModel=null, ringEnts=[];
 const RING_R = 30;
 let cityReady=false, cityCount=0;
 
-function buildPlane(){
+/* Player aircraft: the house F/A-18 (Skyfire jet) as jet.glb via Cesium.Model.
+   The GLB is three.js/glTF convention (nose -Z, up +Y); Cesium's loader converts
+   glTF Y-up to its Z-up frame, landing the jet in the same ENU orientation the
+   old primitive plane used (forward +Y, up +Z) under headingPitchRollToFixedFrame.
+   One catch, proven by an A/B render against the primitive (Dec 8): Cesium's own
+   glTF axis conversion lands this three.js-authored jet nose-WEST/up-up in the ENU
+   frame, so JET_FIX (a -90° yaw in the local frame, applied right of the HPR
+   matrix) turns the nose to +Y forward. Falls back to the primitive plane if
+   the GLB fails to load. */
+const JET_FIX = Cesium.Matrix4.fromRotationTranslation(
+  Cesium.Matrix3.fromRotationZ(-Math.PI / 2));
+async function buildPlane(){
+  try{
+    jetModel = await Cesium.Model.fromGltfAsync({
+      url:'jet.glb', scale:1.0, minimumPixelSize:0
+    });
+    scene.primitives.add(jetModel);
+  }catch(e){
+    console.warn('jet.glb load failed — primitive plane fallback', e);
+    jetModel = null;
+    buildPlanePrimitive();
+  }
+}
+
+function buildPlanePrimitive(){
   const white = Cesium.Color.fromCssColorString('#f4f7fa');
   const orange = Cesium.Color.fromCssColorString('#ff7b1c');
   const dark = Cesium.Color.fromCssColorString('#20303e');
@@ -531,7 +555,9 @@ const _camHpr = new Cesium.HeadingPitchRange();
 function placePlaneAndCamera(dt){
   Cesium.Cartesian3.fromDegrees(S.lng, S.lat, S.alt, Cesium.Ellipsoid.WGS84, _pos);
   _hpr.heading = S.heading; _hpr.pitch = S.pitchVis; _hpr.roll = S.rollVis;
-  if(planePrim) planePrim.modelMatrix = Cesium.Transforms.headingPitchRollToFixedFrame(_pos, _hpr, Cesium.Ellipsoid.WGS84, Cesium.Transforms.eastNorthUpToFixedFrame, new Cesium.Matrix4());
+  const mm = Cesium.Transforms.headingPitchRollToFixedFrame(_pos, _hpr, Cesium.Ellipsoid.WGS84, Cesium.Transforms.eastNorthUpToFixedFrame, new Cesium.Matrix4());
+  if(jetModel) jetModel.modelMatrix = Cesium.Matrix4.multiply(mm, JET_FIX, new Cesium.Matrix4());
+  else if(planePrim) planePrim.modelMatrix = mm;
   if(S.mode==='flying' || S.mode==='done'){
     _camHpr.heading = S.heading; _camHpr.pitch = -0.30; _camHpr.range = 30;
     viewer.camera.lookAt(_pos, _camHpr);
