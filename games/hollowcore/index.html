@@ -527,7 +527,7 @@ function spawnEnemy(type, x, y, room) {
   const e = {
     type, x, y, r: base.r, hp: base.hp * scale, maxHp: base.hp * scale,
     spd: base.spd * rr(0.9, 1.1), dmg: base.dmg, score: base.score,
-    face: rr(0, TAU), stride: rr(0, 9), fireCd: rr(0.6, 1.6), touchCd: 0,
+    face: rr(0, TAU), moveAng: 0, stride: rr(0, 9), moving: false, fireCd: rr(0.6, 1.6), touchCd: 0,
     frozen: 0, flash: 0, room: room || null, dead: false, boss: type === 'boss' || type === 'boss2',
     burstCd: rr(2, 4), summonDone: false, seed: Math.random() * 100,
   };
@@ -1048,6 +1048,7 @@ function updateObjectives(dt) {
 function updateEnemies(dt) {
   for (const e of W.enemies) {
     if (e.dead) continue;
+    e.moving = false;
     e.flash = Math.max(0, e.flash - dt);
     e.touchCd = Math.max(0, e.touchCd - dt);
     if (e.frozen > 0) { e.frozen -= dt; continue; }
@@ -1082,7 +1083,12 @@ function updateEnemies(dt) {
       const l = Math.hypot(mx, my) || 1;
       const ex0 = e.x, ey0 = e.y;
       moveCircle(e, mx / l * e.spd * dt, my / l * e.spd * dt);
-      e.stride += Math.hypot(e.x - ex0, e.y - ey0) * 0.06; // stride from actual displacement, same as Rin's
+      const travelled = Math.hypot(e.x - ex0, e.y - ey0);
+      if (travelled > 0.01) {
+        e.stride += travelled * 0.055; // stride from actual displacement, same as Rin's
+        e.moving = true;
+        e.moveAng = Math.atan2(e.y - ey0, e.x - ex0);
+      }
     }
   }
   // light separation so the horde reads as individuals, not a blob
@@ -1194,11 +1200,10 @@ loadAsset('rin_roll_3',    'rin_roll_3.png');
 const RIN_PORTRAIT_IMG = loadAsset('rin_portrait', 'rin_portrait.png');
 
 // Painted enemy sprites matching the B1 combat scene's robot/mech family
-loadAsset('enemy_stalker', 'enemy_stalker.png');
-loadAsset('enemy_shooter', 'enemy_shooter.png');
-loadAsset('enemy_brute',   'enemy_brute.png');
-loadAsset('enemy_courier', 'enemy_courier.png');
-loadAsset('enemy_boss',    'enemy_boss.png');
+for (const et of ['stalker', 'shooter', 'brute', 'courier', 'boss']) {
+  loadAsset('enemy_' + et, 'enemy_' + et + '.png');
+  for (let i = 0; i < 4; i++) loadAsset('enemy_' + et + '_walk_' + i, 'enemy_' + et + '_walk_' + i + '.png');
+}
 
 // Painted room props & environment textures derived from the B1 combat scene
 loadAsset('prop_crate',     'prop_crate.png');
@@ -1833,11 +1838,9 @@ function drawPlayer() {
    PILLAR 2: ENEMIES — REAL PAINTED SPRITES MATCHING B1 SCENE
    ================================================================ */
 function drawEnemy(e) {
-  // Small grounded step-shuffle only (Dec 7 float fix): the old 2.5px lift +
-  // wobble on a single static sprite read as hovering — the same defect as
-  // Rin's vertical float. Amplitude cut to ~1px, phase still stride-driven.
-  const bob = Math.abs(Math.sin(e.stride * 1.2)) * 1.1;
-  const tilt = Math.sin(e.stride * 1.2) * 0.03;
+  // Grounded walk-cycle rendering (matching Rin's displacement-driven stride):
+  // zero hover-bob and zero wobble tilt — feet stay planted on the ground shadow
+  // through the entire 4-frame cycle; stationary enemies stand in their base pose.
   ctx.save();
   if (e.flash > 0) { ctx.shadowColor = '#ffffff'; ctx.shadowBlur = 18; }
 
@@ -1845,15 +1848,20 @@ function drawEnemy(e) {
   ctx.fillStyle = 'rgba(0,0,0,0.48)';
   ctx.beginPath(); ctx.ellipse(e.x, e.y + e.r * 0.85, e.r * 1.2, e.r * 0.44, 0, 0, TAU); ctx.fill();
 
-  const key = e.boss ? 'enemy_boss' : ('enemy_' + e.type);
+  const baseType = e.boss ? 'boss' : e.type;
+  const wf = Math.abs(Math.floor(e.stride * 1.35)) % 4;
+  const walkKey = 'enemy_' + baseType + '_walk_' + wf;
+  const key = (e.moving && assetReady(walkKey)) ? walkKey : ('enemy_' + baseType);
+  e._lastKey = key;
   if (assetReady(key)) {
     const img = ASSETS[key];
     const targetH = e.type === 'boss2' ? 98 : e.boss ? 86 : e.type === 'brute' ? 66 : e.type === 'courier' ? 48 : 56;
     const targetW = targetH * (img.naturalWidth / img.naturalHeight);
     ctx.save();
-    ctx.translate(e.x, e.y + e.r * 0.85 - bob);
-    if (Math.cos(e.face) < 0) ctx.scale(-1, 1);
-    ctx.rotate(tilt);
+    ctx.translate(e.x, e.y + e.r * 0.85);
+    const mxh = e.moving ? Math.cos(e.moveAng) : Math.cos(e.face);
+    const flipX = Math.abs(mxh) > 0.25 ? mxh < 0 : Math.cos(e.face) < 0;
+    if (flipX) ctx.scale(-1, 1);
     ctx.imageSmoothingEnabled = true;
     ctx.drawImage(img, -targetW / 2, -targetH, targetW, targetH);
     ctx.restore();
@@ -2519,6 +2527,20 @@ window.__hc = {
       vw: VW, vh: VH, touch: !!TOUCH,
     };
   },
+  enemies() {
+    if (!W) return [];
+    return W.enemies.filter(e => !e.dead).map((e, i) => ({
+      i, type: e.type, boss: !!e.boss, awake: !!e.awake,
+      x: Math.round(e.x * 100) / 100, y: Math.round(e.y * 100) / 100,
+      stride: Math.round(e.stride * 1000) / 1000, moving: !!e.moving,
+      sprite: e._lastKey || null,
+    }));
+  },
+  assets() {
+    const out = {};
+    for (const k in ASSETS) out[k] = { ready: assetReady(k), w: ASSETS[k].naturalWidth, h: ASSETS[k].naturalHeight };
+    return out;
+  },
   debug: {
     start() { startRun(); },
     god(v) { P.god = !!v; },
@@ -2528,6 +2550,10 @@ window.__hc = {
     teleport(tx, ty) { P.x = (tx + 0.5) * TILE; P.y = (ty + 0.5) * TILE; G.cam.x = P.x; G.cam.y = P.y; },
     toLiftRoom() { const r = W.liftRoom; P.x = (r.cx + 0.5) * TILE; P.y = (r.cy + 0.5) * TILE; G.cam.x = P.x; G.cam.y = P.y; },
     toRoom(i) { const r = W.rooms[i]; if (r) { P.x = (r.cx + 0.5) * TILE; P.y = (r.cy + 0.5) * TILE; G.cam.x = P.x; G.cam.y = P.y; } },
+    placeEnemy(i, tx, ty) { const alive = W.enemies.filter(e => !e.dead); const e = alive[i]; if (e) { e.x = (tx + 0.5) * TILE; e.y = (ty + 0.5) * TILE; e.awake = true; } },
+    keepOnly(i, type) { const alive = W.enemies.filter(e => !e.dead); alive.forEach((e, idx) => { if (idx !== i) e.dead = true; else if (type) e.type = type; }); },
+    tileAt(tx, ty) { return tileAt(tx, ty); },
+    mapSize() { return W ? { mw: W.mw, mh: W.mh, tile: TILE } : null; },
     killAll() { for (const e of W.enemies) if (!e.dead) killEnemy(e); },
     hurt(v) { P.hp -= v; },
   },
