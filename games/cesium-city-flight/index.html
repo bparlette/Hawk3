@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Cesium City Flight — Baltimore</title>
+<link rel="stylesheet" href="Cesium/Widgets/widgets.css">
+<style>
+  html, body { margin:0; padding:0; width:100%; height:100%; height:100dvh; overflow:hidden; background:#000;
+    font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    touch-action:none; -webkit-user-select:none; user-select:none; -webkit-tap-highlight-color: transparent; }
+  #cesiumContainer { position:fixed; inset:0; width:100%; height:100%; }
+  .cesium-viewer-bottom { opacity:.55; transform:scale(.8); transform-origin:bottom left; }
+
+  /* ---------- HUD : slim top strip ---------- */
+  #hud { position:fixed; top:0; left:0; right:0; z-index:1150; pointer-events:none;
+    display:none; align-items:center; gap:10px;
+    padding: calc(env(safe-area-inset-top,0px) + 6px) 10px 6px 10px;
+    background:linear-gradient(to bottom, rgba(4,12,22,.82), rgba(4,12,22,0));
+    color:#eaf6ff; }
+  #hud .stat { text-align:center; min-width:64px; }
+  #hud .stat .v { font-size:20px; font-weight:800; line-height:1; text-shadow:0 1px 3px #000; }
+  #hud .stat .l { font-size:9px; letter-spacing:.14em; opacity:.75; margin-top:2px; }
+  #hudTarget { flex:1; text-align:center; min-width:0; }
+  #hudTarget .name { font-size:16px; font-weight:800; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; text-shadow:0 1px 3px #000; }
+  #hudTarget .sub { font-size:11px; opacity:.85; display:flex; align-items:center; justify-content:center; gap:6px; }
+  #navArrow { display:inline-block; font-size:15px; color:#39e6ff; transition:transform .12s linear; }
+  #hudTime { text-align:center; min-width:64px; }
+  #hudTime .v { font-size:20px; font-weight:800; line-height:1; text-shadow:0 1px 3px #000; }
+  #hudTime .l { font-size:9px; letter-spacing:.14em; opacity:.75; margin-top:2px; }
+
+  #warn { position:fixed; top:18%; left:0; right:0; z-index:1160; text-align:center; pointer-events:none;
+    font-size:30px; font-weight:900; letter-spacing:.08em; color:#ff5347; text-shadow:0 2px 10px #000; display:none; }
+  #ringFlash { position:fixed; top:26%; left:0; right:0; z-index:1160; text-align:center; pointer-events:none;
+    font-size:26px; font-weight:900; letter-spacing:.06em; color:#54ffb0; text-shadow:0 2px 10px #000; display:none; }
+
+  /* ---------- touch controls ---------- */
+  #joyZone { position:fixed; left:0; top:0; width:52%; height:100%; z-index:1100; display:none; }
+  #joyBase { position:fixed; z-index:1101; width:110px; height:110px; border-radius:50%;
+    border:2px solid rgba(255,255,255,.45); background:rgba(255,255,255,.08); display:none; pointer-events:none; }
+  #joyNub { position:fixed; z-index:1102; width:52px; height:52px; border-radius:50%;
+    background:rgba(255,255,255,.55); border:2px solid rgba(255,255,255,.8); display:none; pointer-events:none; }
+  #thrustBtns { position:fixed; right:14px; bottom:calc(env(safe-area-inset-bottom,0px) + 22px); z-index:1200;
+    display:none; flex-direction:column; gap:14px; }
+  .tbtn { width:78px; height:78px; border-radius:50%; border:2px solid rgba(255,255,255,.55);
+    background:rgba(10,30,50,.55); color:#fff; font-size:15px; font-weight:800; letter-spacing:.03em;
+    display:flex; align-items:center; justify-content:center; text-align:center; }
+  .tbtn.on { background:rgba(57,230,255,.55); }
+</style>
+<style>
+  /* ---------- menu / finish overlays ---------- */
+  .overlay { position:fixed; inset:0; z-index:1300; display:flex; flex-direction:column; align-items:center;
+    justify-content:center; text-align:center; padding:24px; box-sizing:border-box;
+    background:radial-gradient(ellipse at 50% 35%, rgba(6,24,44,.42), rgba(2,8,16,.78)); color:#eaf6ff; }
+  .overlay h1 { font-size:clamp(30px, 8.5vw, 54px); margin:0 0 4px 0; font-weight:900; letter-spacing:.02em;
+    text-shadow:0 3px 14px #000; }
+  .overlay h1 .c { color:#39e6ff; }
+  .overlay .tag { font-size:clamp(13px, 3.8vw, 17px); opacity:.9; margin-bottom:20px; text-shadow:0 1px 6px #000; }
+  .bigbtn { pointer-events:auto; background:#ffb300; color:#221600; border:none; border-radius:16px;
+    font-size:clamp(22px, 6vw, 30px); font-weight:900; letter-spacing:.04em;
+    padding:18px 54px; min-width:min(78vw, 340px); box-shadow:0 6px 24px rgba(0,0,0,.55); cursor:pointer; }
+  .bigbtn:disabled { background:#5a6b7a; color:#cfe3ef; }
+  .bigbtn:active { transform:scale(.97); }
+  .controls { margin-top:22px; font-size:clamp(12px, 3.4vw, 15px); line-height:1.75; opacity:.92; text-shadow:0 1px 5px #000; }
+  .controls b { color:#39e6ff; }
+  .note { margin-top:14px; font-size:12px; opacity:.65; max-width:520px; }
+  #finGrade { font-size:92px; font-weight:900; color:#ffb300; line-height:1; text-shadow:0 4px 22px #000; }
+  #finish { display:none; }
+</style>
+</head>
+<body>
+<div id="cesiumContainer"></div>
+
+<div id="hud">
+  <div class="stat"><div class="v" id="hudSpd">0</div><div class="l">MPH</div></div>
+  <div id="hudTarget">
+    <div class="name" id="hudName">—</div>
+    <div class="sub"><span id="navArrow">▲</span><span id="hudDist"></span></div>
+  </div>
+  <div class="stat"><div class="v" id="hudAlt">0</div><div class="l">FEET</div></div>
+  <div id="hudTime"><div class="v" id="hudTimeV">0:00.0</div><div class="l">TIME</div></div>
+</div>
+<div id="warn">⚠ TERRAIN — PULL UP</div>
+<div id="ringFlash"></div>
+
+<div id="joyZone"></div>
+<div id="joyBase"></div>
+<div id="joyNub"></div>
+<div id="thrustBtns">
+  <div class="tbtn" id="btnThrUp">THRUST<br>+</div>
+  <div class="tbtn" id="btnThrDn">THRUST<br>−</div>
+</div>
+
+<div class="overlay" id="menu">
+  <h1>CESIUM <span class="c">CITY FLIGHT</span></h1>
+  <div class="tag">Fly the glowing rings over Baltimore's Inner Harbor skyline.</div>
+  <button class="bigbtn" id="flyBtn" disabled>LOADING CITY…</button>
+  <div class="controls">
+    <b>← →</b> steer &nbsp;·&nbsp; <b>↑ ↓</b> climb / dive &nbsp;·&nbsp; <b>W / S</b> throttle<br>
+    Touch: left-thumb stick steers, THRUST buttons on the right.
+  </div>
+  <div class="note" id="loadNote">Building the 3D city from OpenStreetMap footprints…</div>
+</div>
+
+<div class="overlay" id="finish">
+  <div class="tag" style="margin-bottom:2px;">COURSE COMPLETE</div>
+  <div id="finGrade">S</div>
+  <div class="tag" id="finTime">Time 0:00.0</div>
+  <button class="bigbtn" id="againBtn">FLY AGAIN ▸</button>
+  <div class="note" id="finBest"></div>
+</div>
+
+<script>
+  window.CESIUM_BASE_URL = 'Cesium/';
+</script>
+<script src="Cesium/Cesium.js"></script>
+<script>
+/* ================= CONFIG ================= */
+// Paste a Google Maps Platform key here to use Google Photorealistic 3D Tiles instead of the OSM extrusion city mesh. Empty = key-free OSM city.
+const GOOGLE_3D_TILES_KEY = 'AIzaSyDmrjL-kQ3Z8BadoxN9JgDdWQy_ThJBCTg';
+const LOWRES = /[?&]lowres/.test(location.search);
+const LOCAL_TILES = /[?&]localtiles/.test(location.search);
+const CHECKPOINTS = [
+  { name:'Inner Harbor',        lng:-76.6122, lat:39.2865, alt:80  },
+  { name:'Camden Yards',        lng:-76.6216, lat:39.2839, alt:60  },
+  { name:'M&T Bank Stadium',    lng:-76.6227, lat:39.2779, alt:70  },
+  { name:'BWI Gate',            lng:-76.6400, lat:39.2600, alt:120 },
+  { name:'Fort McHenry',        lng:-76.5799, lat:39.2633, alt:60  },
+  { name:'Johns Hopkins',       lng:-76.5926, lat:39.2971, alt:90  },
+  { name:'Harbor Finish',       lng:-76.6080, lat:39.2855, alt:55  }
+];
+</script>
+<script>
+(function(){
+'use strict';
+const $ = id => document.getElementById(id);
+const clamp = (v,a,b)=>Math.max(a,Math.min(b,v));
+const lerp = (a,b,t)=>a+(b-a)*t;
+
+/* ================= input ================= */
+const keys = { turn:0, pitch:0, thrUp:false, thrDn:false };
+const keyDown = {};
+const joy = { active:false, id:null, ax:0, ay:0, x:0, y:0 };
+let thrustBtn = 0; // -1 | 0 | +1
+
+function recomputeKeys(){
+  keys.turn  = (keyDown.ArrowRight||keyDown.KeyD ? 1:0) - (keyDown.ArrowLeft||keyDown.KeyA ? 1:0);
+  keys.thrUp = !!(keyDown.KeyW || keyDown.Equal);
+  keys.thrDn = !!(keyDown.KeyS || keyDown.Minus);
+}
+window.addEventListener('keydown', e=>{
+  if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Space'].includes(e.code)) e.preventDefault();
+  if(e.code==='KeyW') keyDown.KeyW = true;            // W = throttle up
+  if(e.code==='KeyS') keyDown.KeyS = true;            // S = throttle down
+  keyDown[e.code]=true; recomputeKeys();
+});
+window.addEventListener('keyup', e=>{
+  if(e.code==='KeyW') keyDown.KeyW = false;
+  if(e.code==='KeyS') keyDown.KeyS = false;
+  keyDown[e.code]=false; recomputeKeys();
+});
+// pitch keys are the arrows only (W/S are throttle), fix pitch mapping:
+function pitchInput(){
+  const kb = (keyDown.ArrowUp?1:0) - (keyDown.ArrowDown?1:0);
+  if(kb!==0) return kb;
+  return joy.active ? -joy.y : 0;
+}
+function turnInput(){
+  if(keys.turn!==0) return keys.turn;
+  return joy.active ? joy.x : 0;
+}
+
+/* joystick: floating anchor anywhere on left half */
+const joyZone=$('joyZone'), joyBase=$('joyBase'), joyNub=$('joyNub');
+function joyShow(x,y){ joyBase.style.display=joyNub.style.display='block';
+  joyBase.style.left=(x-55)+'px'; joyBase.style.top=(y-55)+'px';
+  joyNub.style.left=(x-26)+'px'; joyNub.style.top=(y-26)+'px'; }
+function joyMove(x,y){
+  const dx=x-joy.ax, dy=y-joy.ay, d=Math.hypot(dx,dy), max=52;
+  const s=d>max?max/d:1, ox=dx*s, oy=dy*s;
+  joy.x=ox/max; joy.y=oy/max;
+  joyNub.style.left=(joy.ax+ox-26)+'px'; joyNub.style.top=(joy.ay+oy-26)+'px';
+}
+joyZone.addEventListener('pointerdown', e=>{
+  if(joy.active) return; joy.active=true; joy.id=e.pointerId; joy.ax=e.clientX; joy.ay=e.clientY; joy.x=joy.y=0;
+  joyZone.setPointerCapture(e.pointerId); joyShow(e.clientX,e.clientY); e.preventDefault();
+});
+joyZone.addEventListener('pointermove', e=>{ if(joy.active&&e.pointerId===joy.id) joyMove(e.clientX,e.clientY); });
+function joyEnd(e){ if(e.pointerId===joy.id){ joy.active=false; joy.x=joy.y=0; joyBase.style.display=joyNub.style.display='none'; } }
+joyZone.addEventListener('pointerup', joyEnd);
+joyZone.addEventListener('pointercancel', joyEnd);
+
+function bindHold(el, val){
+  const on=e=>{ thrustBtn=val; el.classList.add('on'); e.preventDefault(); };
+  const off=e=>{ if(thrustBtn===val) thrustBtn=0; el.classList.remove('on'); };
+  el.addEventListener('pointerdown', on);
+  el.addEventListener('pointerup', off);
+  el.addEventListener('pointercancel', off);
+  el.addEventListener('pointerleave', off);
+}
+bindHold($('btnThrUp'), 1); bindHold($('btnThrDn'), -1);
+
+/* gesture blocking */
+document.addEventListener('gesturestart', e=>e.preventDefault());
+document.addEventListener('dblclick', e=>e.preventDefault());
+document.addEventListener('touchmove', e=>{ e.preventDefault(); }, {passive:false});
+
+/* ================= audio ================= */
+let AC=null, engOsc=null, engOsc2=null, engGain=null, engFilter=null;
+function initAudio(){
+  if(AC) { if(AC.state==='suspended') AC.resume(); return; }
+  try{
+    if(navigator.audioSession) navigator.audioSession.type='playback';
+    AC = new (window.AudioContext||window.webkitAudioContext)();
+    engOsc = AC.createOscillator(); engOsc.type='sawtooth'; engOsc.frequency.value=70;
+    engOsc2 = AC.createOscillator(); engOsc2.type='square'; engOsc2.frequency.value=35;
+    engFilter = AC.createBiquadFilter(); engFilter.type='lowpass'; engFilter.frequency.value=420; engFilter.Q.value=2;
+    engGain = AC.createGain(); engGain.gain.value=0.0;
+    const g2=AC.createGain(); g2.gain.value=0.5;
+    engOsc.connect(engFilter); engOsc2.connect(g2); g2.connect(engFilter);
+    engFilter.connect(engGain); engGain.connect(AC.destination);
+    engOsc.start(); engOsc2.start();
+  }catch(e){ AC=null; }
+}
+function engineSound(speed, running){
+  if(!AC||!engGain) return;
+  const t=AC.currentTime;
+  const f = 42 + speed*1.45;
+  engOsc.frequency.setTargetAtTime(f, t, 0.08);
+  engOsc2.frequency.setTargetAtTime(f*0.5, t, 0.08);
+  engFilter.frequency.setTargetAtTime(300 + speed*7, t, 0.1);
+  engGain.gain.setTargetAtTime(running?0.055:0.0, t, 0.15);
+}
+function chime(){
+  if(!AC) return; const t=AC.currentTime;
+  [880, 1174.7, 1568].forEach((f,i)=>{
+    const o=AC.createOscillator(), g=AC.createGain();
+    o.type='sine'; o.frequency.value=f;
+    g.gain.setValueAtTime(0.0001, t+i*0.09);
+    g.gain.exponentialRampToValueAtTime(0.16, t+i*0.09+0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001, t+i*0.09+0.5);
+    o.connect(g); g.connect(AC.destination); o.start(t+i*0.09); o.stop(t+i*0.09+0.55);
+  });
+}
+function thud(){
+  if(!AC) return; const t=AC.currentTime;
+  const o=AC.createOscillator(), g=AC.createGain();
+  o.type='sine'; o.frequency.setValueAtTime(120,t); o.frequency.exponentialRampToValueAtTime(38,t+0.22);
+  g.gain.setValueAtTime(0.22,t); g.gain.exponentialRampToValueAtTime(0.0001,t+0.25);
+  o.connect(g); g.connect(AC.destination); o.start(t); o.stop(t+0.26);
+}
+
+/* ================= flight state ================= */
+const START = { lng:-76.6130, lat:39.2695, alt:95, heading:0.0 };
+// test hook: ?spawn=lng,lat,alt overrides the start position (default course unchanged)
+(function(){ const sp = new URLSearchParams(location.search).get('spawn');
+  if(sp){ const p = sp.split(',').map(Number);
+    if(p.length>=2 && p.slice(0,2).every(isFinite)){ START.lng=p[0]; START.lat=p[1]; if(isFinite(p[2])) START.alt=p[2]; } }
+})();
+const S = { mode:'menu', lng:START.lng, lat:START.lat, alt:START.alt,
+  heading:START.heading, speed:0, targetSpeed:64, pitchVis:0, rollVis:0,
+  time:0, ringIdx:0, warnT:0, flashT:0, finished:false };
+window.__flightDebug = ()=>({
+  mode:S.mode, lng:+S.lng.toFixed(6), lat:+S.lat.toFixed(6), alt:+S.alt.toFixed(1),
+  speed:+S.speed.toFixed(1), headingDeg:+((S.heading*180/Math.PI)%360).toFixed(1),
+  ringsPassed:S.ringIdx, targetDist: Math.round(targetInfo.dist), targetName: targetInfo.name,
+  targetBearingDeg:+(((targetInfo.bearing*180/Math.PI)%360+360)%360).toFixed(1),
+  targetAlt: CHECKPOINTS[S.ringIdx] ? CHECKPOINTS[S.ringIdx].alt : 0,
+  time:+S.time.toFixed(1)
+});
+
+const targetInfo = { dist:0, name:'', bearing:0 };
+function updateTargetInfo(){
+  const cp = CHECKPOINTS[S.ringIdx]; if(!cp){ targetInfo.name='—'; return; }
+  const p1=Math.PI/180, lat1=S.lat*p1, lat2=cp.lat*p1, dLng=(cp.lng-S.lng)*p1;
+  const y=Math.sin(dLng)*Math.cos(lat2);
+  const x=Math.cos(lat1)*Math.sin(lat2)-Math.sin(lat1)*Math.cos(lat2)*Math.cos(dLng);
+  targetInfo.bearing=Math.atan2(y,x);
+  const kx=111320*Math.cos(lat1), ky=110540;
+  targetInfo.dist=Math.hypot((cp.lng-S.lng)*kx,(cp.lat-S.lat)*ky);
+  targetInfo.name=cp.name;
+}
+
+const hudSpd=$('hudSpd'), hudAlt=$('hudAlt'), hudName=$('hudName'), hudDist=$('hudDist'),
+      hudTime=$('hudTimeV'), navArrow=$('navArrow'), warnEl=$('warn'), flashEl=$('ringFlash');
+function fmtTime(t){ const m=Math.floor(t/60), s=t-m*60; return m+':'+(s<10?'0':'')+s.toFixed(1); }
+function updateHUD(){
+  hudSpd.textContent = Math.round(S.speed*2.237);
+  hudAlt.textContent = Math.round(S.alt*3.281);
+  hudName.textContent = S.ringIdx<CHECKPOINTS.length ? ('▸ '+CHECKPOINTS[S.ringIdx].name) : 'FINISHED';
+  hudDist.textContent = S.ringIdx<CHECKPOINTS.length ? (targetInfo.dist>=1000 ? (targetInfo.dist/1000).toFixed(2)+' km' : Math.round(targetInfo.dist)+' m') : '';
+  navArrow.style.transform = 'rotate('+(((targetInfo.bearing - S.heading)*180/Math.PI).toFixed(1))+'deg)';
+  hudTime.textContent = fmtTime(S.time);
+}
+
+/* ================= cesium ================= */
+let viewer=null, scene=null, planePrim=null, ringEnts=[];
+const RING_R = 30;
+let cityReady=false, cityCount=0;
+
+function buildPlane(){
+  const white = Cesium.Color.fromCssColorString('#f4f7fa');
+  const orange = Cesium.Color.fromCssColorString('#ff7b1c');
+  const dark = Cesium.Color.fromCssColorString('#20303e');
+  function inst(geom, color, matrix){
+    const gi = new Cesium.GeometryInstance({ geometry:geom, modelMatrix:matrix,
+      attributes:{ color: Cesium.ColorGeometryInstanceAttribute.fromColor(color) } });
+    return gi;
+  }
+  const M = Cesium.Matrix4, M3 = Cesium.Matrix3;
+  // headingPitchRollToFixedFrame local frame = ENU: +X right (east), +Y forward (north), +Z up.
+  // (Verified numerically in-page.) Parts are designed directly in that frame.
+  // NOTE: only Cylinder/Ellipsoid geometries are used — BoxGeometry instances do not
+  // render in this Primitive pattern (verified by isolation probe), so wings are
+  // flattened ellipsoids.
+  function mat(rx,ry,rz, tx,ty,tz, s){
+    const rot = M3.fromRotationZ(rz||0);
+    if(rx) M3.multiply(M3.fromRotationX(rx), rot, rot);
+    if(ry) M3.multiply(M3.fromRotationY(ry), rot, rot);
+    const m = M.fromRotationTranslation(rot, new Cesium.Cartesian3(tx,ty,tz));
+    if(s) M.multiplyByUniformScale(m, s, m);
+    return m;
+  }
+  const fus = new Cesium.CylinderGeometry({ length:7.2, topRadius:0.55, bottomRadius:0.9, slices:14 });
+  const nose = new Cesium.CylinderGeometry({ length:2.4, topRadius:0.06, bottomRadius:0.55, slices:14 });
+  const wing = new Cesium.EllipsoidGeometry({ radii:new Cesium.Cartesian3(5.9, 1.05, 0.12), stackPartitions:6, slicePartitions:10 });
+  const tail = new Cesium.EllipsoidGeometry({ radii:new Cesium.Cartesian3(2.3, 0.55, 0.09), stackPartitions:6, slicePartitions:10 });
+  const fin  = new Cesium.EllipsoidGeometry({ radii:new Cesium.Cartesian3(0.11, 0.70, 0.95), stackPartitions:8, slicePartitions:8 });
+  const instances = [
+    inst(fus, white, mat(-Math.PI/2,0,0, 0,0,0)),
+    inst(nose, orange, mat(-Math.PI/2,0,0, 0,4.75,0)),
+    inst(wing, orange, mat(0,0,0, 0,0.5,-0.15)),
+    inst(tail, orange, mat(0,0,0, 0,-3.5,0.45)),
+    inst(fin, dark, mat(0,0,0, 0,-3.5,1.05))
+  ];
+  planePrim = new Cesium.Primitive({
+    geometryInstances: instances,
+    appearance: new Cesium.PerInstanceColorAppearance({ flat:true }),
+    asynchronous:false, shadows: Cesium.ShadowMode.DISABLED
+  });
+  scene.primitives.add(planePrim);
+}
+
+function ringCirclePoints(center, normal, radius){
+  const up = Cesium.Cartesian3.normalize(center, new Cesium.Cartesian3());
+  let u = Cesium.Cartesian3.cross(up, normal, new Cesium.Cartesian3());
+  if(Cesium.Cartesian3.magnitude(u) < 1e-4) u = Cesium.Cartesian3.cross(Cesium.Cartesian3.UNIT_X, normal, new Cesium.Cartesian3());
+  Cesium.Cartesian3.normalize(u, u);
+  const v = Cesium.Cartesian3.cross(normal, u, new Cesium.Cartesian3());
+  const pts=[];
+  for(let i=0;i<=56;i++){
+    const a=i/56*Math.PI*2;
+    const p = Cesium.Cartesian3.clone(center);
+    Cesium.Cartesian3.add(p, Cesium.Cartesian3.multiplyByScalar(u, Math.cos(a)*radius, new Cesium.Cartesian3()), p);
+    Cesium.Cartesian3.add(p, Cesium.Cartesian3.multiplyByScalar(v, Math.sin(a)*radius, new Cesium.Cartesian3()), p);
+    pts.push(p);
+  }
+  return pts;
+}
+
+function buildRings(){
+  ringEnts = CHECKPOINTS.map((cp,i)=>{
+    const center = Cesium.Cartesian3.fromDegrees(cp.lng, cp.lat, cp.alt);
+    const prev = i===0 ? START : CHECKPOINTS[i-1];
+    const pc = Cesium.Cartesian3.fromDegrees(prev.lng, prev.lat, prev.alt);
+    const n = Cesium.Cartesian3.subtract(center, pc, new Cesium.Cartesian3());
+    Cesium.Cartesian3.normalize(n, n);
+    const pts = ringCirclePoints(center, n, RING_R);
+    const line = viewer.entities.add({
+      polyline:{ positions:pts, width:7, clampToGround:false,
+        material: new Cesium.PolylineGlowMaterialProperty({ glowPower:0.35, color: Cesium.Color.fromCssColorString('#5a6b7a') }) }
+    });
+    const disc = viewer.entities.add({
+      polygon:{ hierarchy:new Cesium.PolygonHierarchy(pts.slice(0,-1)),
+        material: Cesium.Color.fromCssColorString('#5a6b7a').withAlpha(0.10),
+        perPositionHeight:true }
+    });
+    const label = viewer.entities.add({
+      position: Cesium.Cartesian3.fromDegrees(cp.lng, cp.lat, cp.alt + RING_R + 14),
+      label:{ text:cp.name.toUpperCase(), font:'bold 26px sans-serif',
+        fillColor: Cesium.Color.WHITE, outlineColor: Cesium.Color.BLACK, outlineWidth:4,
+        style: Cesium.LabelStyle.FILL_AND_OUTLINE, verticalOrigin: Cesium.VerticalOrigin.BOTTOM,
+        scaleByDistance: new Cesium.NearFarScalar(300, 1.0, 6000, 0.35),
+        translucencyByDistance: new Cesium.NearFarScalar(1500, 1.0, 9000, 0.0) }
+    });
+    return { line, disc, label, center };
+  });
+  styleRings();
+}
+function styleRings(){
+  ringEnts.forEach((r,i)=>{
+    let col, alpha;
+    if(i < S.ringIdx){ col='#1f8f5f'; alpha=0.05; }
+    else if(i === S.ringIdx){ col='#2bff88'; alpha=0.20; }
+    else { col='#8fa5b5'; alpha=0.07; }
+    r.line.polyline.material = new Cesium.PolylineGlowMaterialProperty({
+      glowPower: i===S.ringIdx?0.5:0.25, color: Cesium.Color.fromCssColorString(col) });
+    r.disc.polygon.material = Cesium.Color.fromCssColorString(col).withAlpha(alpha);
+    r.label.label.fillColor = Cesium.Color.fromCssColorString(i===S.ringIdx?'#2bff88':'#cfe3ef');
+  });
+}
+
+async function buildCity(){
+  if(GOOGLE_3D_TILES_KEY){
+    try{
+      const ts = await Cesium.createGooglePhotorealistic3DTileset(GOOGLE_3D_TILES_KEY);
+      scene.primitives.add(ts); cityReady=true; cityCount=-1; onCityReady('Google 3D Tiles'); return;
+    }catch(e){ console.warn('Google tiles failed, falling back to OSM extrusions', e); }
+  }
+  try{
+    const resp = await fetch('buildings.json');
+    if(!resp.ok) throw new Error('buildings.json '+resp.status);
+    const data = await resp.json();
+    cityCount = data.length;
+    const instances = new Array(data.length);
+    for(let i=0;i<data.length;i++){
+      const b=data[i], ring=b.r;
+      const flat=new Array(ring.length*2);
+      for(let j=0;j<ring.length;j++){ flat[j*2]=ring[j][0]; flat[j*2+1]=ring[j][1]; }
+      const positions = Cesium.Cartesian3.fromDegreesArray(flat);
+      const geom = new Cesium.PolygonGeometry({
+        polygonHierarchy: new Cesium.PolygonHierarchy(positions),
+        height: 0, extrudedHeight: b.h,
+        vertexFormat: Cesium.PerInstanceColorAppearance.VERTEX_FORMAT
+      });
+      let col;
+      if(b.h>48){ // glass towers
+        col = Cesium.Color.fromHsl(0.58, 0.22, 0.42 + ((i*37)%10)/10*0.22);
+      } else {    // concrete / brick
+        const warm = (i*53)%7===0;
+        col = Cesium.Color.fromHsl(warm?0.05:0.09, warm?0.32:0.10, 0.40 + ((i*29)%13)/13*0.26);
+      }
+      instances[i] = new Cesium.GeometryInstance({ geometry: geom,
+        attributes:{ color: Cesium.ColorGeometryInstanceAttribute.fromColor(col) } });
+    }
+    const prim = new Cesium.Primitive({
+      geometryInstances: instances,
+      appearance: new Cesium.PerInstanceColorAppearance({ flat:true }),
+      asynchronous:false, shadows: Cesium.ShadowMode.DISABLED
+    });
+    scene.primitives.add(prim);
+    cityReady=true; onCityReady(cityCount.toLocaleString()+' buildings');
+  }catch(e){
+    console.error('City build failed:', e);
+    cityReady=true; onCityReady('imagery only');
+  }
+}
+
+function onCityReady(desc){
+  const btn=$('flyBtn'); btn.disabled=false; btn.textContent='FLY ▸';
+  $('loadNote').textContent='City loaded: '+desc+'. Satellite: Esri World Imagery.';
+}
+
+/* ================= game flow ================= */
+function resetFlight(){
+  S.lng=START.lng; S.lat=START.lat; S.alt=START.alt; S.heading=START.heading;
+  S.speed=52; S.targetSpeed=64; S.pitchVis=0; S.rollVis=0;
+  S.time=0; S.ringIdx=0; S.warnT=0; S.flashT=0; S.finished=false;
+  styleRings(); updateTargetInfo(); updateHUD();
+}
+function startFlight(){
+  initAudio();
+  resetFlight();
+  S.mode='flying';
+  $('menu').style.display='none'; $('finish').style.display='none';
+  $('hud').style.display='flex'; $('joyZone').style.display='block'; $('thrustBtns').style.display='flex';
+}
+function endFlight(){
+  S.mode='done'; S.finished=true;
+  engineSound(0,false);
+  const t=S.time;
+  const grade = t<200?'S':(t<260?'A':(t<340?'B':'C'));
+  $('finGrade').textContent=grade;
+  $('finTime').textContent='Time '+fmtTime(t);
+  let best=null; try{ best=JSON.parse(localStorage.getItem('ccf_best')||'null'); }catch(e){}
+  if(!best || t<best.t){ best={t:t,g:grade}; try{ localStorage.setItem('ccf_best', JSON.stringify(best)); }catch(e){} }
+  $('finBest').textContent='Best: '+fmtTime(best.t)+' ('+best.g+')';
+  $('hud').style.display='none'; $('joyZone').style.display='none'; $('thrustBtns').style.display='none';
+  $('finish').style.display='flex';
+}
+$('flyBtn').addEventListener('click', ()=>{ if(cityReady) startFlight(); });
+$('againBtn').addEventListener('click', startFlight);
+
+/* ================= sim step ================= */
+const _pos = new Cesium.Cartesian3();
+const _hpr = new Cesium.HeadingPitchRoll();
+function step(dt){
+  if(S.mode!=='flying'){ placePlaneAndCamera(dt); return; }
+  // throttle
+  const thr = (keys.thrUp?1:0) - (keys.thrDn?1:0) + thrustBtn;
+  if(thr!==0) S.targetSpeed = clamp(S.targetSpeed + thr*17*dt, 26, 120);
+  S.speed += (S.targetSpeed - S.speed) * Math.min(1, 3.0*dt);
+  // steering
+  const steer = turnInput(), pitchIn = pitchInput();
+  const turnRate = steer * 0.55 * (0.55 + 0.45*(S.speed/120));
+  S.heading += turnRate*dt;
+  S.rollVis = lerp(S.rollVis, -steer*0.85, Math.min(1, 7*dt));
+  S.pitchVis = lerp(S.pitchVis, pitchIn*0.36, Math.min(1, 7*dt));
+  const climb = pitchIn * 25 * clamp(S.speed/70, 0.5, 1.3);
+  S.alt += climb*dt;
+  // ground bounce + ceiling
+  if(S.alt < 14){ S.alt=14; if(S.warnT<=0){ thud(); } S.warnT=1.3; S.speed*= (1-0.35*dt*4); }
+  if(S.alt > 600) S.alt=600;
+  if(S.warnT>0) S.warnT-=dt;
+  // advance
+  const kx = 111320*Math.cos(S.lat*Math.PI/180), ky=110540;
+  S.lng += (S.speed*Math.sin(S.heading)*dt)/kx;
+  S.lat += (S.speed*Math.cos(S.heading)*dt)/ky;
+  S.time += dt;
+  // ring check: proximity to active ring center (real sim state)
+  const cp = CHECKPOINTS[S.ringIdx];
+  if(cp){
+    const p = Cesium.Cartesian3.fromDegrees(S.lng, S.lat, S.alt);
+    const d = Cesium.Cartesian3.distance(p, ringEnts[S.ringIdx].center);
+    if(d < RING_R){
+      S.ringIdx++; S.flashT=1.6; chime();
+      flashEl.textContent = S.ringIdx>=CHECKPOINTS.length ? '🏁 FINISH!' : '✓ '+cp.name;
+      flashEl.style.display='block';
+      styleRings();
+      if(S.ringIdx>=CHECKPOINTS.length){ endFlight(); }
+    }
+  }
+  if(S.flashT>0){ S.flashT-=dt; if(S.flashT<=0) flashEl.style.display='none'; }
+  warnEl.style.display = S.warnT>0 ? 'block' : 'none';
+  updateTargetInfo(); updateHUD();
+  engineSound(S.speed, true);
+  placePlaneAndCamera(dt);
+}
+
+const _camHpr = new Cesium.HeadingPitchRange();
+function placePlaneAndCamera(dt){
+  Cesium.Cartesian3.fromDegrees(S.lng, S.lat, S.alt, Cesium.Ellipsoid.WGS84, _pos);
+  _hpr.heading = S.heading; _hpr.pitch = S.pitchVis; _hpr.roll = S.rollVis;
+  if(planePrim) planePrim.modelMatrix = Cesium.Transforms.headingPitchRollToFixedFrame(_pos, _hpr, Cesium.Ellipsoid.WGS84, Cesium.Transforms.eastNorthUpToFixedFrame, new Cesium.Matrix4());
+  if(S.mode==='flying' || S.mode==='done'){
+    _camHpr.heading = S.heading; _camHpr.pitch = -0.30; _camHpr.range = 30;
+    viewer.camera.lookAt(_pos, _camHpr);
+  }
+}
+
+/* ================= boot ================= */
+function boot(){
+  Cesium.Ion.defaultAccessToken = '';
+  viewer = new Cesium.Viewer('cesiumContainer', {
+    baseLayer:false, terrainProvider:new Cesium.EllipsoidTerrainProvider(),
+    animation:false, timeline:false, geocoder:false, homeButton:false,
+    sceneModePicker:false, baseLayerPicker:false, navigationHelpButton:false,
+    fullscreenButton:false, infoBox:false, selectionIndicator:false,
+    shadows:false, shouldAnimate:false
+  });
+  scene = viewer.scene;
+  scene.screenSpaceCameraController.enableInputs = false;
+  scene.globe.depthTestAgainstTerrain = false;
+  scene.fog.enabled = true;
+  viewer.resolutionScale = LOWRES ? 0.55 : Math.min(window.devicePixelRatio||1, 2);
+  const esri = new Cesium.UrlTemplateImageryProvider({
+    url: LOCAL_TILES ? 'tiles/{z}/{y}/{x}.jpg'
+                     : 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
+    maximumLevel: LOCAL_TILES ? 17 : 18, credit:'Imagery © Esri, Maxar, Earthstar Geographics'
+  });
+  viewer.imageryLayers.addImageryProvider(esri);
+  // opening view: south of the harbor looking north over the skyline
+  viewer.camera.setView({
+    destination: Cesium.Cartesian3.fromDegrees(-76.6200, 39.2520, 330),
+    orientation:{ heading: Cesium.Math.toRadians(8), pitch: Cesium.Math.toRadians(-14), roll:0 }
+  });
+  buildPlane();
+  buildRings();
+  updateTargetInfo(); updateHUD();
+  buildCity();
+  let last = performance.now();
+  function frame(now){
+    const dt = Math.min(0.05, Math.max(0.0005, (now-last)/1000)); last = now;
+    step(dt);
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+  window.__viewer = viewer;
+  window.__cesiumReady = true;
+}
+if(window.Cesium){ boot(); }
+else { $('loadNote').textContent='Cesium failed to load.'; }
+})();
+</script>
+</body>
+</html>
