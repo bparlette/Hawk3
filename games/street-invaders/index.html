@@ -57,13 +57,34 @@
     position:fixed; inset:0; z-index:1080; pointer-events:none; opacity:0;
     background:radial-gradient(ellipse at center, transparent 40%, rgba(255,30,30,.55) 100%);
   }
+  #hud .val.mult { color:#ffe95d; display:inline-block; }
+  #hudWeapon .val { color:#c77dff; font-size:16px; }
+  .pop { animation:multPop .38s ease; }
+  @keyframes multPop { 0%{transform:scale(1)} 40%{transform:scale(1.75)} 100%{transform:scale(1)} }
+  /* location card shown during ADVANCE */
+  #locCard {
+    position:fixed; inset:0; z-index:1180; display:flex; flex-direction:column;
+    align-items:center; justify-content:center; pointer-events:none; opacity:0;
+    color:#fff; text-align:center; padding:20px;
+    background:radial-gradient(ellipse at center, rgba(5,0,25,.25), rgba(5,0,25,.72));
+  }
+  #locCard .next { font-size:clamp(13px,3.6vw,16px); letter-spacing:.34em; font-weight:800; opacity:.9; }
+  #locCard .name {
+    font-size:clamp(28px,8vw,46px); font-weight:900; line-height:1.08; margin-top:10px;
+    color:#7CFC9A; text-shadow:0 0 20px rgba(60,255,120,.5), 0 3px 0 #000;
+  }
+  #locCard .city { font-size:clamp(16px,4.6vw,22px); font-weight:700; opacity:.92; margin-top:6px; }
+  #overStats { font-size:clamp(15px,4.4vw,19px); font-weight:700; color:#6ee7ff; line-height:1.5; }
   /* ---------- overlays / menus ---------- */
   .screen {
     position:fixed; inset:0; z-index:1200; display:flex; flex-direction:column;
-    align-items:center; justify-content:center; gap:14px; padding:20px;
+    align-items:center; justify-content:flex-start; gap:14px; padding:20px;
+    overflow-y:auto;
     background:radial-gradient(ellipse at 50% 35%, rgba(30,0,60,.88), rgba(2,0,10,.96));
     color:#fff; text-align:center;
   }
+  .screen>*:first-child{margin-top:auto;}
+  .screen>*:last-child{margin-bottom:auto;}
   .screen h1 {
     font-size:clamp(34px,9vw,58px); font-weight:900; letter-spacing:.04em; line-height:1.02;
     color:#7CFC9A; text-shadow:0 0 22px rgba(60,255,120,.55), 0 4px 0 #062;
@@ -97,21 +118,30 @@
 <canvas id="fx"></canvas>
 
 <div id="hud" class="hidden">
-  <div class="cell"><span class="lbl">SCORE</span><span class="val" id="hudScore">0</span></div>
-  <div class="cell"><span class="lbl">WAVE</span><span class="val" id="hudWave">1</span></div>
+  <div class="cell"><span class="lbl">SCORE</span><span class="val" id="hudScore">0</span> <span class="val mult" id="hudMult">×1</span></div>
+  <div class="cell"><span class="lbl">STREET</span><span class="val" id="hudWave" style="font-size:14px;">BALTIMORE · W1</span></div>
+  <div class="cell" id="hudWeapon"><span class="lbl">WEAPON</span><span class="val" id="hudWeaponVal">SINGLE</span></div>
   <div class="cell" id="hudShields"><span class="lbl">SHIELDS</span><span class="val" id="hudShieldVal">🛡🛡🛡</span></div>
 </div>
 <div id="cross" class="hidden"></div>
 <div id="crossDot" class="hidden"></div>
 <div id="banner"></div>
 <div id="dmg"></div>
+<div id="locCard">
+  <div class="next">— NEXT STREET —</div>
+  <div class="name" id="locCardName">Arlington Rd &amp; Bethesda Ave</div>
+  <div class="city" id="locCardCity">Bethesda, MD</div>
+</div>
 <div id="hint" class="hidden">DRAG to look around &nbsp;•&nbsp; TAP a saucer to blast it</div>
 
 <!-- MENU -->
 <div id="menuScreen" class="screen">
   <h1>STREET<br><span class="alt">INVADERS</span></h1>
   <p class="sub">You are standing on a real street. Saucers are coming down over it — wrapped all the way around you. Drag to look. Tap to blast. Don't let them land.</p>
-  <p class="sub" style="font-weight:800; letter-spacing:.12em; font-size:14px;">— PICK YOUR STREET —</p>
+  <button class="bigBtn" id="campaignBtn">▶ &nbsp;CAMPAIGN — ALL 4 STREETS</button>
+  <p class="sub" id="campProg" style="font-weight:700; letter-spacing:.08em; font-size:14px; min-height:20px;"></p>
+  <button class="bigBtn hidden" id="endlessBtn">♾ &nbsp;ENDLESS MODE</button>
+  <p class="sub" style="font-weight:800; letter-spacing:.12em; font-size:14px;">— OR START ON A STREET —</p>
   <div id="locList" style="display:flex; flex-direction:column; gap:12px; align-items:center;"></div>
 </div>
 
@@ -120,6 +150,7 @@
   <h1 id="overTitle">THEY LANDED</h1>
   <p class="sub" id="overSub">The saucers touched down on your street.</p>
   <div id="finalScore">SCORE 0</div>
+  <div id="overStats"></div>
   <button class="bigBtn" id="againBtn">▶ &nbsp;PLAY AGAIN</button>
   <button class="locBtn" id="menuBtn">CHANGE STREET</button>
 </div>
@@ -142,10 +173,10 @@
 const GOOGLE_STREETVIEW_API_KEY = ""; // <-- drop a Google Street View / Maps JS API key here (optional)
 
 const LOCATIONS = [
-  { id:'baltimore', name:'Charles St & North Ave', city:'Baltimore, MD',  file:'panos/baltimore-charles-st.jpg' },
-  { id:'bethesda',  name:'Arlington Rd & Bethesda Ave', city:'Bethesda, MD', file:'panos/bethesda-arlington-rd.jpg' },
-  { id:'dc',        name:'National Air & Space Museum', city:'Washington, DC', file:'panos/dc-air-space-museum.jpg' },
-  { id:'oatman',    name:'Main Street', city:'Oatman, AZ', file:'panos/oatman-main-st.jpg' },
+  { id:'baltimore', short:'BALTIMORE', name:'Charles St & North Ave', city:'Baltimore, MD',  file:'panos/baltimore-charles-st.jpg' },
+  { id:'bethesda',  short:'BETHESDA', name:'Arlington Rd & Bethesda Ave', city:'Bethesda, MD', file:'panos/bethesda-arlington-rd.jpg' },
+  { id:'dc',        short:'WASH. DC', name:'National Air & Space Museum', city:'Washington, DC', file:'panos/dc-air-space-museum.jpg' },
+  { id:'oatman',    short:'OATMAN', name:'Main Street', city:'Oatman, AZ', file:'panos/oatman-main-st.jpg' },
 ];
 
 /* ============================== AUDIO ============================== */
@@ -190,6 +221,23 @@ const sfx = {
   boltZap(){ tone(1400, 0.12, 'sawtooth', 0.07, 300); },
   wave(){ [523,659,784,1046].forEach((f,i)=>tone(f,0.14,'square',0.14,null,i*0.09)); },
   over(){ [392,330,262,196].forEach((f,i)=>tone(f,0.3,'triangle',0.22,null,i*0.22)); },
+  dive(){ tone(1800, 0.55, 'sawtooth', 0.13, 320); },                       // diver warning screech
+  pickup(){ [880, 1318].forEach((f,i)=>tone(f,0.12,'square',0.15,null,i*0.08)); }, // pickup chime
+  combo(){ tone(1568, 0.09, 'square', 0.16, 2093); },                        // combo step-up blip
+  msHit(){ tone(300, 0.18, 'square', 0.2, 120); noiseBurst(0.15, 0.2); },    // mothership clang
+  whoosh(){                                                                  // advance push-through
+    if (!AC) return;
+    const n = Math.floor(AC.sampleRate * 0.8), buf = AC.createBuffer(1, n, AC.sampleRate);
+    const d = buf.getChannelData(0);
+    for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.sin(Math.PI * i / n);
+    const s = AC.createBufferSource(); s.buffer = buf;
+    const f = AC.createBiquadFilter(); f.type = 'bandpass'; f.Q.value = 1.4;
+    f.frequency.setValueAtTime(240, AC.currentTime);
+    f.frequency.exponentialRampToValueAtTime(2600, AC.currentTime + 0.45);
+    f.frequency.exponentialRampToValueAtTime(300, AC.currentTime + 0.8);
+    const g = AC.createGain(); g.gain.value = 0.5;
+    s.connect(f); f.connect(g); g.connect(masterGain); s.start();
+  },
 };
 /* classic 4-note march — one note per formation step, tempo follows the march */
 const MARCH_NOTES = [98, 92.5, 87.3, 82.4]; // G2 F#2 F2 E2-ish descending
@@ -271,12 +319,34 @@ const ctx = fx.getContext('2d');
 let W = 0, H = 0, DPR = 1;
 
 const G = {
-  state: 'menu', // menu | playing | over
+  state: 'menu', // menu | playing | waveclear | advance | over
   score: 0, wave: 0, shields: 3,
   invaders: [], bolts: [], particles: [], floaters: [],
   formYaw: 0, formDir: 1, formElev: 0, // formation descent (radians of elevation lost)
   stepTimer: 0, stepInterval: 0.85, waveTime: 0,
   shake: 0, flash: 0,
+  /* --- depth systems --- */
+  mode: 'campaign',          // campaign | endless
+  locIdx: 0, waveInLoc: 1,   // campaign position: street 0..3, wave 1..3 on that street
+  loop: 0,                   // endless loops completed
+  maxLocReached: -1, endlessUnlocked: false,
+  divers: [], walkers: [], pickups: [], mothership: null,
+  diverTimer: 0, walkerTimer: 0, msTimer: -1, msDoneLoc: -1,
+  comboStreak: 0, mult: 1,
+  weapon: 'single', rapidUntil: 0, pickupCycle: 0,
+  stats: { shots: 0, hits: 0, t0: 0 },
+  advT: 0, advTarget: 0, advImgReady: false,
+  panoImgs: {},              // preloaded Image per location id
+};
+/* test hooks may only shorten wave sizes / timers (set via window.__game.setTest) */
+const TEST = { small: false, fast: false };
+const WEAPON_TIERS = ['single', 'twin', 'spread', 'rapid'];
+const PICKUP_TYPES = ['twin', 'spread', 'rapid', 'shield'];
+const PICKUP_STYLE = {
+  twin:   { color:'#6ee7ff', glyph:'Ⅱ', label:'TWIN' },
+  spread: { color:'#c77dff', glyph:'✦', label:'SPREAD' },
+  rapid:  { color:'#ffe95d', glyph:'»',  label:'RAPID' },
+  shield: { color:'#7CFC9A', glyph:'✚', label:'SHIELD' },
 };
 const ROWS = 3, COLS = 8;
 const COL_SPACING = (Math.PI * 2) / COLS;      // wrapped all the way around you
@@ -284,25 +354,84 @@ const ROW_SPACING = 0.16;                       // radians of elevation between 
 const START_ELEV = 0.98;                        // top row elevation, radians (~56°)
 const LAND_ELEV = 0.045;                        // at/below this = landed
 
-function startWave(n){
-  G.wave = n;
-  G.invaders = []; G.bolts = [];
+function startWave(){
+  const lw = G.waveInLoc;
+  G.wave = (G.locIdx + G.loop * LOCATIONS.length) * 3 + lw; // global wave number (difficulty)
+  G.invaders = []; G.bolts = []; G.divers = []; G.walkers = []; G.pickups = [];
+  G.mothership = null;
   G.formYaw = Math.random() * Math.PI * 2;
-  G.formDir = 1; G.formElev = 0;
-  G.stepInterval = Math.max(0.30, 0.85 - (n - 1) * 0.09);
+  G.formDir = 1; G.formElev = 0; G._sweep = 0;
+  G.stepInterval = Math.max(0.30, 0.85 - (G.wave - 1) * 0.05 - G.loop * 0.06);
   G.stepTimer = 0; G.waveTime = 0;
-  const startElev = START_ELEV - (n - 1) * 0.05;
-  for (let r = 0; r < ROWS; r++)
-    for (let c = 0; c < COLS; c++)
+  const rows = TEST.small ? 1 : ROWS, cols = TEST.small ? 2 : COLS;
+  const startElev = START_ELEV - Math.min(3, G.wave - 1) * 0.04;
+  for (let r = 0; r < rows; r++)
+    for (let c = 0; c < cols; c++)
       G.invaders.push({
-        col: c, row: r,
+        col: c, row: r, kind: 'invader',
         elev0: startElev - r * ROW_SPACING,
         alive: true, hitFlash: 0, bobSeed: Math.random() * 10,
         fireCd: 6 + Math.random() * 10,
       });
-  document.getElementById('hudWave').textContent = n;
-  showBanner('WAVE ' + n);
+  // divers join from wave 2 of each street; walkers only in the assault wave (3)
+  G.diverTimer  = lw >= 2 ? (TEST.fast ? 1.2 : 4.5) : -1;
+  G.walkerTimer = lw >= 3 ? (TEST.fast ? 1.2 : 3.0) : -1;
+  // mothership crosses once per street, during wave 2
+  G.msTimer = (lw === 2 && G.msDoneLoc !== G.locIdx + G.loop * 10) ? (TEST.fast ? 2.0 : 11) : -1;
+  const loc = LOCATIONS[G.locIdx];
+  document.getElementById('hudWave').textContent = loc.short + ' · W' + lw;
+  showBanner(lw === 1 ? loc.name.toUpperCase() : lw === 2 ? 'WAVE 2 — DIVERS INBOUND' : 'WAVE 3 — GROUND ASSAULT');
   sfx.wave();
+}
+function spawnDiver(){
+  G.divers.push({
+    kind: 'diver', alive: true,
+    yaw: cam.yaw + (Math.random() * 2.4 - 1.2), // biased toward where you're looking
+    dist: 1, dur: Math.max(3.8, 6.5 - G.loop * 0.5 - (G.waveInLoc - 2) * 0.6),
+    wobSeed: Math.random() * 10, row: Math.floor(Math.random() * 3),
+  });
+  sfx.dive();
+}
+function spawnWalker(){
+  G.walkers.push({
+    kind: 'walker', alive: true,
+    yaw: Math.random() * Math.PI * 2,
+    dist: 1, dur: Math.max(9, 15 - G.loop * 1.2),
+    seed: Math.random() * 10,
+  });
+}
+function spawnMothership(){
+  const dir = Math.random() < 0.5 ? 1 : -1;
+  G.mothership = {
+    kind: 'mothership', alive: true, hp: 3, hitFlash: 0,
+    yaw: cam.yaw + (dir > 0 ? -2.4 : 2.4), dir, elev: 1.12, bobSeed: Math.random() * 10,
+  };
+}
+function maybeDropPickup(yaw, elev){
+  if (Math.random() > 0.18 || G.pickups.length >= 2) return;
+  const type = PICKUP_TYPES[G.pickupCycle % PICKUP_TYPES.length];
+  G.pickupCycle++;
+  G.pickups.push({ kind: 'pickup', type, yaw, elev, t: 0, life: 9, alive: true });
+}
+/* entity positions in pano space */
+function diverPos(d){
+  const k = 1 - d.dist; // 0 far → 1 at your face
+  return {
+    yaw: d.yaw + Math.sin(performance.now() / 280 + d.wobSeed * 5) * 0.05 * (1 - k * 0.5),
+    elev: 0.98 - k * 0.66,
+    angR: 0.06 + Math.pow(k, 1.6) * 0.5,
+  };
+}
+function walkerPos(w){
+  const k = 1 - w.dist;
+  return {
+    yaw: w.yaw,
+    elev: -0.13 + k * 0.09, // anchored low, on the street plane
+    angR: 0.05 + Math.pow(k, 1.6) * 0.40,
+  };
+}
+function pickupPos(p){
+  return { yaw: p.yaw, elev: p.elev + Math.sin(p.t * 2.2) * 0.02, angR: 0.05 };
 }
 function invaderPos(inv){
   return {
@@ -364,51 +493,189 @@ document.addEventListener('gesturestart', e => e.preventDefault());
 document.addEventListener('dblclick', e => e.preventDefault());
 document.addEventListener('contextmenu', e => { if (G.state === 'playing') e.preventDefault(); });
 
-function shootAt(sx, sy){
-  const basis = cameraBasis();
-  // bolts first (smaller, urgent)
-  for (const b of G.bolts){
-    const pr = project(b.yaw, b.elev, basis);
-    if (pr && Math.hypot(pr.x - sx, pr.y - sy) < Math.max(26, b.screenR + 10)){
-      explode(pr.x, pr.y, '#6ee7ff', 10);
-      G.bolts.splice(G.bolts.indexOf(b), 1);
-      addScore(15, pr.x, pr.y, '+15');
-      sfx.pew(); sfx.boom();
-      return;
-    }
-  }
-  // nearest saucer whose disc contains the tap
-  let best = null, bestD = 1e9, bp = null;
-  for (const inv of G.invaders){
-    if (!inv.alive) continue;
-    const pos = invaderPos(inv);
-    const pr = project(pos.yaw, pos.elev, basis);
-    if (!pr) continue;
-    const rPx = Math.tan(invaderAngularRadius(inv, pos.elev)) * pr.focal;
-    const d = Math.hypot(pr.x - sx, pr.y - sy);
-    if (d < rPx * 1.15 && d < bestD){ best = inv; bestD = d; bp = pr; }
-  }
-  sfx.pew();
-  if (best){
-    best.alive = false;
-    explode(bp.x, bp.y, best.row === 0 ? '#c77dff' : '#7CFC9A', 22);
-    addScore(best.row === 0 ? 30 : best.row === 1 ? 20 : 10, bp.x, bp.y, '+' + (best.row === 0 ? 30 : best.row === 1 ? 20 : 10));
-    sfx.boom();
-    if (G.invaders.every(i => !i.alive)){
-      G.score += 100;
-      document.getElementById('hudScore').textContent = G.score;
-      showBanner('WAVE CLEAR  +100');
-      G.state = 'waveclear';
-      setTimeout(() => {
-        if (G.state === 'waveclear'){ G.state = 'playing'; startWave(G.wave + 1); }
-      }, 1100);
-    }
+function multFor(streak){
+  return streak >= 15 ? 5 : streak >= 10 ? 3 : streak >= 5 ? 2 : 1;
+}
+function registerHit(){
+  G.stats.hits++;
+  G.comboStreak++;
+  const m = multFor(G.comboStreak);
+  if (m > G.mult){
+    G.mult = m;
+    const el = document.getElementById('hudMult');
+    el.textContent = '×' + m;
+    el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop');
+    sfx.combo();
   }
 }
+function registerMiss(){
+  G.comboStreak = 0; G.mult = 1;
+  document.getElementById('hudMult').textContent = '×1';
+}
 function addScore(n, x, y, label){
-  G.score += n;
+  const pts = n * G.mult;
+  G.score += pts;
   document.getElementById('hudScore').textContent = G.score;
-  if (x !== undefined) G.floaters.push({ x, y, txt: label, life: 0.9, vy: -46 });
+  if (x !== undefined) G.floaters.push({ x, y, txt: label !== undefined ? label : '+' + pts, life: 0.9, vy: -46 });
+}
+function saucerPoints(row){ return row === 0 ? 30 : row === 1 ? 20 : 10; }
+function saucerColor(row){ return row === 0 ? '#c77dff' : row === 1 ? '#7CFC9A' : '#f5a623'; }
+
+function killTarget(t, pr){
+  // t: any shootable entity; pr: its projected screen pos
+  t.alive = false;
+  if (t.kind === 'invader'){
+    explode(pr.x, pr.y, saucerColor(t.row), 22);
+    addScore(saucerPoints(t.row), pr.x, pr.y);
+    maybeDropPickup(invaderPos(t).yaw, invaderPos(t).elev);
+  } else if (t.kind === 'diver'){
+    explode(pr.x, pr.y, saucerColor(t.row), 26);
+    addScore(50, pr.x, pr.y, '+50 DIVER');
+    maybeDropPickup(t.yaw, 0.5);
+  } else if (t.kind === 'walker'){
+    explode(pr.x, pr.y, '#ff9f43', 24);
+    addScore(40, pr.x, pr.y, '+40 WALKER');
+    maybeDropPickup(t.yaw, 0.1);
+  }
+  sfx.boom();
+}
+/* screen-space list of everything shootable right now, nearest-hit first */
+function collectTargets(basis){
+  const out = [];
+  const push = (t, yaw, elev, angR) => {
+    const pr = project(yaw, elev, basis);
+    if (!pr) return;
+    out.push({ t, pr, rPx: Math.tan(angR) * pr.focal });
+  };
+  for (const p of G.pickups) if (p.alive) { const pp = pickupPos(p); push(p, pp.yaw, pp.elev, pp.angR); }
+  if (G.mothership && G.mothership.alive) push(G.mothership, G.mothership.yaw, G.mothership.elev, 0.17);
+  for (const d of G.divers) if (d.alive) { const dp = diverPos(d); push(d, dp.yaw, dp.elev, dp.angR); }
+  for (const w of G.walkers) if (w.alive) { const wp = walkerPos(w); push(w, wp.yaw, wp.elev, wp.angR); }
+  for (const inv of G.invaders) if (inv.alive) { const ip = invaderPos(inv); push(inv, ip.yaw, ip.elev, invaderAngularRadius(inv, ip.elev)); }
+  return out;
+}
+function nearestOtherTarget(hit, basis){
+  let best = null, bestD = 1e9;
+  for (const c of collectTargets(basis)){
+    if (c.t === hit.t || c.t.kind === 'pickup' || c.t.kind === 'mothership') continue;
+    const d = Math.hypot(c.pr.x - hit.pr.x, c.pr.y - hit.pr.y);
+    if (d < bestD){ bestD = d; best = c; }
+  }
+  return best;
+}
+function applyPickup(p, pr){
+  explode(pr.x, pr.y, PICKUP_STYLE[p.type].color, 16);
+  sfx.pickup();
+  if (p.type === 'shield'){
+    if (G.shields < 3){
+      G.shields++;
+      document.getElementById('hudShieldVal').textContent = '🛡'.repeat(G.shields);
+      addScore(0, pr.x, pr.y, '+1 SHIELD');
+    } else addScore(150, pr.x, pr.y, '+150');
+  } else {
+    G.weapon = p.type;
+    if (p.type === 'rapid'){
+      G.rapidUntil = performance.now() / 1000 + 10;
+      // RAPID auto-blocks every bolt already in the air
+      const basis = cameraBasis();
+      for (const b of G.bolts){ const bp = project(b.yaw, b.elev, basis); if (bp) explode(bp.x, bp.y, '#ffe95d', 8); }
+      G.bolts = [];
+    }
+    addScore(0, pr.x, pr.y, PICKUP_STYLE[p.type].label + '!');
+  }
+  updateWeaponHud();
+}
+function updateWeaponHud(){
+  const el = document.getElementById('hudWeaponVal');
+  if (G.weapon === 'rapid'){
+    const left = Math.max(0, Math.ceil(G.rapidUntil - performance.now() / 1000));
+    el.textContent = 'RAPID ' + left + 's';
+  } else el.textContent = G.weapon.toUpperCase();
+}
+function shootAt(sx, sy){
+  if (G.state !== 'playing') return;
+  G.stats.shots++;
+  const basis = cameraBasis();
+  sfx.pew();
+  const targets = collectTargets(basis);
+  // priority: pickup > mothership > diver > walker > invader (list is built in that order);
+  // within the tap, choose the hit whose disc contains the tap and is drawn on top (smallest depth proxy = order)
+  let hit = null;
+  for (const c of targets){
+    if (Math.hypot(c.pr.x - sx, c.pr.y - sy) < c.rPx * 1.15){ hit = c; break; }
+  }
+  if (!hit){
+    // bolts are shootable too, lowest priority
+    for (const b of G.bolts){
+      const pr = project(b.yaw, b.elev, basis);
+      if (pr && Math.hypot(pr.x - sx, pr.y - sy) < Math.max(26, b.screenR + 10)){
+        explode(pr.x, pr.y, '#6ee7ff', 10);
+        G.bolts.splice(G.bolts.indexOf(b), 1);
+        registerHit();
+        addScore(15, pr.x, pr.y);
+        sfx.boom();
+        return;
+      }
+    }
+    registerMiss();
+    return;
+  }
+  registerHit();
+  const t = hit.t;
+  if (t.kind === 'pickup'){ t.alive = false; applyPickup(t, hit.pr); return; }
+  if (t.kind === 'mothership'){
+    t.hp--; t.hitFlash = 0.25;
+    explode(hit.pr.x, hit.pr.y, '#ffd2cf', 14);
+    sfx.msHit();
+    if (t.hp <= 0){
+      t.alive = false; G.msDoneLoc = G.locIdx + G.loop * 10;
+      explode(hit.pr.x, hit.pr.y, '#ff5d5d', 46);
+      explode(hit.pr.x, hit.pr.y, '#ffe95d', 30);
+      addScore(300, hit.pr.x, hit.pr.y, '+300 MOTHERSHIP');
+      sfx.boom();
+    }
+    return;
+  }
+  killTarget(t, hit.pr);
+  // --- weapon splash effects ---
+  if (G.weapon === 'twin'){
+    const other = nearestOtherTarget(hit, basis);
+    if (other) killTarget(other.t, other.pr);
+  } else if (G.weapon === 'spread'){
+    if (t.kind === 'invader'){
+      for (const inv of G.invaders){
+        if (!inv.alive || inv === t) continue;
+        const adj = (inv.row === t.row && Math.abs(inv.col - t.col) === 1) ||
+                    (inv.col === t.col && Math.abs(inv.row - t.row) === 1);
+        if (adj){
+          const ip = invaderPos(inv), ipr = project(ip.yaw, ip.elev, basis);
+          if (ipr) killTarget(inv, ipr);
+        }
+      }
+    } else {
+      const other = nearestOtherTarget(hit, basis);
+      if (other) killTarget(other.t, other.pr);
+    }
+  }
+  checkWaveClear();
+}
+function checkWaveClear(){
+  if (G.state !== 'playing') return;
+  if (G.invaders.length && G.invaders.every(i => !i.alive)){
+    G.score += 100;
+    document.getElementById('hudScore').textContent = G.score;
+    // leftover divers/walkers are swept away in the celebration
+    const basis = cameraBasis();
+    for (const d of G.divers) if (d.alive){ const dp = diverPos(d), pr = project(dp.yaw, dp.elev, basis); if (pr) explode(pr.x, pr.y, '#c77dff', 14); d.alive = false; }
+    for (const w of G.walkers) if (w.alive){ const wp = walkerPos(w), pr = project(wp.yaw, wp.elev, basis); if (pr) explode(pr.x, pr.y, '#ff9f43', 14); w.alive = false; }
+    showBanner('WAVE CLEAR  +100');
+    G.state = 'waveclear';
+    setTimeout(() => {
+      if (G.state !== 'waveclear') return;
+      if (G.waveInLoc < 3){ G.waveInLoc++; G.state = 'playing'; startWave(); }
+      else onStreetCleared();
+    }, 1100);
+  }
 }
 function explode(x, y, color, n){
   for (let i = 0; i < n; i++){
@@ -419,13 +686,21 @@ function explode(x, y, color, n){
 
 /* ============================== UPDATE ============================== */
 const STEP_YAW = 0.055, STEP_DOWN = 0.058;
+function rapidActive(){ return G.weapon === 'rapid' && performance.now() / 1000 < G.rapidUntil; }
 function update(dt){
+  if (G.state === 'advance') { updateAdvance(dt); updateFx(dt); return; }
   if (G.state !== 'playing') { updateFx(dt); return; }
   G.waveTime += dt;
-  // --- formation march ---
+  // --- RAPID expiry: drop back one tier ---
+  if (G.weapon === 'rapid'){
+    if (!rapidActive()){ G.weapon = 'spread'; }
+    updateWeaponHud();
+  }
+  // --- formation march (RAPID slows the enemy march) ---
   G.stepTimer += dt;
   const aliveCount = G.invaders.filter(i => i.alive).length;
-  const interval = G.stepInterval * (0.45 + 0.55 * (aliveCount / (ROWS * COLS))); // speeds up as they thin out
+  let interval = G.stepInterval * (0.45 + 0.55 * (aliveCount / Math.max(1, G.invaders.length))); // speeds up as they thin out
+  if (rapidActive()) interval *= 2;
   if (G.stepTimer >= interval){
     G.stepTimer = 0;
     marchNote();
@@ -437,6 +712,60 @@ function update(dt){
       G.formElev += STEP_DOWN;
     }
   }
+  // --- divers spawn (waves 2+ of each street) ---
+  if (G.diverTimer >= 0){
+    G.diverTimer -= dt;
+    if (G.diverTimer <= 0){
+      G.diverTimer = TEST.fast ? 2.5 : 5 + Math.random() * 3.5;
+      if (G.divers.filter(d => d.alive).length < 2) spawnDiver();
+    }
+  }
+  // --- walkers spawn (assault wave) ---
+  if (G.walkerTimer >= 0){
+    G.walkerTimer -= dt;
+    if (G.walkerTimer <= 0){
+      G.walkerTimer = TEST.fast ? 3 : 6 + Math.random() * 3;
+      if (G.walkers.filter(w => w.alive).length < 3) spawnWalker();
+    }
+  }
+  // --- mothership schedule ---
+  if (G.msTimer >= 0){
+    G.msTimer -= dt;
+    if (G.msTimer <= 0){ G.msTimer = -1; spawnMothership(); }
+  }
+  if (G.mothership && G.mothership.alive){
+    const ms = G.mothership;
+    ms.yaw += ms.dir * dt * 0.055;
+    if (ms.hitFlash > 0) ms.hitFlash -= dt;
+  }
+  // --- divers dive at the camera ---
+  for (let i = G.divers.length - 1; i >= 0; i--){
+    const d = G.divers[i];
+    if (!d.alive){ G.divers.splice(i, 1); continue; }
+    d.dist -= dt / d.dur;
+    if (d.dist <= 0){
+      G.divers.splice(i, 1);
+      explode(W / 2, H / 2, '#ff5d5d', 34);
+      shieldHit();
+    }
+  }
+  // --- walkers close in on the street ---
+  for (let i = G.walkers.length - 1; i >= 0; i--){
+    const w = G.walkers[i];
+    if (!w.alive){ G.walkers.splice(i, 1); continue; }
+    w.dist -= dt / w.dur;
+    if (w.dist <= 0.02){
+      G.walkers.splice(i, 1);
+      explode(W / 2, H * 0.8, '#ff9f43', 30);
+      shieldHit();
+    }
+  }
+  // --- pickups float, then expire ---
+  for (let i = G.pickups.length - 1; i >= 0; i--){
+    const p = G.pickups[i];
+    p.t += dt;
+    if (!p.alive || p.t >= p.life) G.pickups.splice(i, 1);
+  }
   // --- landed? ---
   for (const inv of G.invaders){
     if (!inv.alive) continue;
@@ -447,7 +776,7 @@ function update(dt){
     if (inv.fireCd <= 0){
       inv.fireCd = 6 + Math.random() * 9;
       const pos = invaderPos(inv);
-      if (pos.elev > 0.12 && G.bolts.length < 2){
+      if (pos.elev > 0.12 && G.bolts.length < 2 && !rapidActive()){
         G.bolts.push({ yaw: pos.yaw, elev: pos.elev, t: 0, dur: 1.9, screenR: 14 });
         sfx.boltZap();
       }
@@ -481,6 +810,9 @@ function updateFx(dt){
 }
 function shieldHit(){
   G.shields--;
+  // taking a hit knocks your weapon down one tier
+  const ti = WEAPON_TIERS.indexOf(G.weapon);
+  if (ti > 0){ G.weapon = WEAPON_TIERS[ti - 1]; updateWeaponHud(); }
   G.shake = 1; G.flash = 1;
   document.getElementById('dmg').style.opacity = 1;
   setTimeout(() => document.getElementById('dmg').style.opacity = 0, 130);
@@ -492,11 +824,17 @@ function gameOver(byShots){
   if (G.state === 'over') return;
   G.state = 'over';
   sfx.over();
-  document.getElementById('overTitle').textContent = byShots ? 'SHIELDS DOWN' : 'THEY LANDED';
+  const title = document.getElementById('overTitle');
+  title.textContent = byShots ? 'SHIELDS DOWN' : 'THEY LANDED';
+  title.style.color = ''; title.style.textShadow = '';
   document.getElementById('overSub').textContent = byShots
     ? 'Too many direct hits — your street is theirs.'
     : 'The saucers touched down on your street.';
   document.getElementById('finalScore').textContent = 'SCORE ' + G.score + '  •  WAVE ' + G.wave;
+  document.getElementById('overStats').textContent =
+    'REACHED STREET ' + (G.locIdx + 1) + ' OF ' + LOCATIONS.length + ' — ' + LOCATIONS[G.locIdx].name.toUpperCase();
+  document.getElementById('againBtn').textContent = '▶  PLAY AGAIN';
+  refreshMenu();
   document.getElementById('overScreen').classList.remove('hidden');
   document.getElementById('hud').classList.add('hidden');
   document.getElementById('cross').classList.add('hidden');
@@ -509,6 +847,80 @@ function showBanner(txt){
   b.textContent = txt; b.style.opacity = 1;
   clearTimeout(bannerTimer);
   bannerTimer = setTimeout(() => b.style.opacity = 0, 1400);
+}
+
+/* ========================= CAMPAIGN FLOW ========================= */
+function onStreetCleared(){
+  if (G.mode === 'endless'){
+    if (G.locIdx < LOCATIONS.length - 1) advanceTo(G.locIdx + 1);
+    else { G.loop++; advanceTo(0); }
+  } else {
+    if (G.locIdx < LOCATIONS.length - 1) advanceTo(G.locIdx + 1);
+    else campaignComplete();
+  }
+}
+function advanceTo(n){
+  G.state = 'advance';
+  G.advT = 0; G.advTarget = n;
+  const loc = LOCATIONS[n];
+  document.getElementById('locCardName').textContent = loc.name;
+  document.getElementById('locCardCity').textContent = loc.city;
+  G.advImgReady = !!G.panoImgs[loc.id];
+  if (!G.advImgReady){
+    const img = new Image();
+    img.onload = () => { G.panoImgs[loc.id] = img; G.advImgReady = true; };
+    img.src = loc.file;
+  }
+  sfx.whoosh();
+}
+function updateAdvance(dt){
+  G.advT += dt / 1.7;
+  const t = Math.min(1, G.advT);
+  const push = 1 + 0.9 * t * t; // dolly-in: the street rushes toward you
+  const tr = 'scale(' + push.toFixed(3) + ')';
+  glCanvas.style.transform = tr; fx.style.transform = tr;
+  const card = document.getElementById('locCard');
+  card.style.opacity = t < 0.18 ? (t / 0.18) : t > 0.78 ? Math.max(0, (1 - t) / 0.22) : 1;
+  if (G.advT >= 1 && G.advImgReady){
+    G.locIdx = G.advTarget;
+    G.maxLocReached = Math.max(G.maxLocReached, G.locIdx);
+    loadPanoTexture(G.panoImgs[LOCATIONS[G.locIdx].id]);
+    glCanvas.style.transform = ''; fx.style.transform = '';
+    card.style.opacity = 0;
+    cam.yaw = 0; cam.pitch = 0.14;
+    G.waveInLoc = 1;
+    G.state = 'playing';
+    startWave();
+  }
+}
+function gradeFor(score){
+  return score >= 11000 ? 'S' : score >= 8500 ? 'A' : score >= 6000 ? 'B' : 'C';
+}
+function fmtTime(s){
+  const m = Math.floor(s / 60), ss = Math.floor(s % 60);
+  return m + ':' + String(ss).padStart(2, '0');
+}
+function campaignComplete(){
+  G.state = 'over';
+  G.endlessUnlocked = true;
+  G.maxLocReached = LOCATIONS.length - 1;
+  const secs = (performance.now() - G.stats.t0) / 1000;
+  const acc = G.stats.shots ? Math.round(100 * G.stats.hits / G.stats.shots) : 0;
+  const title = document.getElementById('overTitle');
+  title.textContent = 'STREETS SAVED!';
+  title.style.color = '#7CFC9A'; title.style.textShadow = '0 0 22px rgba(60,255,120,.5), 0 4px 0 #062';
+  document.getElementById('overSub').textContent = 'All four streets cleared. Endless Mode is unlocked on the menu.';
+  document.getElementById('finalScore').textContent = 'SCORE ' + G.score;
+  document.getElementById('overStats').innerHTML =
+    'ACCURACY ' + acc + '% &nbsp;•&nbsp; TIME ' + fmtTime(secs) + '<br>GRADE &nbsp;<span style="font-size:34px; color:#ffe95d;">' + gradeFor(G.score) + '</span>';
+  document.getElementById('againBtn').textContent = '▶  BACK TO STREETS';
+  document.getElementById('overScreen').classList.remove('hidden');
+  document.getElementById('hud').classList.add('hidden');
+  document.getElementById('cross').classList.add('hidden');
+  document.getElementById('crossDot').classList.add('hidden');
+  document.getElementById('hint').classList.add('hidden');
+  sfx.wave();
+  refreshMenu();
 }
 
 /* ============================== RENDER ============================== */
@@ -527,6 +939,7 @@ function drawSaucer(x, y, r, row, t, seed){
   const discGrad = ctx.createLinearGradient(0, -h*0.1, 0, h*0.55);
   if (row === 0){ discGrad.addColorStop(0, '#e3b8ff'); discGrad.addColorStop(0.5, '#9d4edd'); discGrad.addColorStop(1, '#5a189a'); }
   else if (row === 1){ discGrad.addColorStop(0, '#b8ffd9'); discGrad.addColorStop(0.5, '#38c172'); discGrad.addColorStop(1, '#14532d'); }
+  else if (row === 3){ discGrad.addColorStop(0, '#ffffff'); discGrad.addColorStop(0.5, '#b9c4d6'); discGrad.addColorStop(1, '#5c2333'); }
   else { discGrad.addColorStop(0, '#ffe9a8'); discGrad.addColorStop(0.5, '#f5a623'); discGrad.addColorStop(1, '#8a4d00'); }
   ctx.beginPath();
   ctx.ellipse(0, h * 0.16, w * 0.62, h * 0.34, 0, 0, Math.PI * 2);
@@ -559,6 +972,61 @@ function drawSaucer(x, y, r, row, t, seed){
   }
   ctx.restore();
 }
+function drawWalker(x, y, hPx, t, seed){
+  // (x, y) = feet on the street; hPx = full height
+  ctx.save();
+  ctx.translate(x, y);
+  const w = hPx * 0.54;
+  ctx.beginPath(); ctx.ellipse(0, 0, w * 0.72, hPx * 0.055, 0, 0, Math.PI * 2);
+  ctx.fillStyle = 'rgba(0,0,0,0.5)'; ctx.fill();
+  const step = Math.sin(t * 9 + seed * 8);
+  const legLen = hPx * 0.40, hipY = -legLen;
+  ctx.strokeStyle = '#38160a'; ctx.lineWidth = Math.max(2, hPx * 0.075); ctx.lineCap = 'round';
+  ctx.beginPath();
+  ctx.moveTo(0, hipY); ctx.lineTo(step * hPx * 0.17, 0);
+  ctx.moveTo(0, hipY); ctx.lineTo(-step * hPx * 0.17, -Math.abs(step) * hPx * 0.06);
+  ctx.stroke();
+  // armored body
+  const bg = ctx.createLinearGradient(0, -hPx * 0.95, 0, hipY);
+  bg.addColorStop(0, '#ffc38f'); bg.addColorStop(0.5, '#e05e1b'); bg.addColorStop(1, '#7a2d05');
+  ctx.beginPath();
+  if (ctx.roundRect) ctx.roundRect(-w / 2, -hPx * 0.94, w, hPx * 0.56, hPx * 0.12);
+  else ctx.rect(-w / 2, -hPx * 0.94, w, hPx * 0.56);
+  ctx.fillStyle = bg; ctx.fill();
+  ctx.lineWidth = Math.max(1.5, hPx * 0.03); ctx.strokeStyle = 'rgba(20,5,0,0.85)'; ctx.stroke();
+  // chest light
+  ctx.beginPath(); ctx.arc(0, -hPx * 0.66, Math.max(2, hPx * 0.07), 0, Math.PI * 2);
+  ctx.fillStyle = '#ffe95d'; ctx.shadowColor = '#ffe95d'; ctx.shadowBlur = 10; ctx.fill(); ctx.shadowBlur = 0;
+  // head dome + single eye
+  ctx.beginPath(); ctx.ellipse(0, -hPx * 1.0, w * 0.30, hPx * 0.13, 0, Math.PI, Math.PI * 2);
+  ctx.closePath(); ctx.fillStyle = 'rgba(200,240,255,0.9)'; ctx.fill(); ctx.stroke();
+  ctx.beginPath(); ctx.arc(0, -hPx * 1.0, Math.max(2, hPx * 0.05), 0, Math.PI * 2);
+  ctx.fillStyle = '#ff2222'; ctx.fill();
+  // antenna
+  ctx.strokeStyle = '#38160a'; ctx.lineWidth = Math.max(1.5, hPx * 0.03);
+  ctx.beginPath(); ctx.moveTo(w * 0.2, -hPx * 1.1); ctx.lineTo(w * 0.34, -hPx * 1.28); ctx.stroke();
+  ctx.beginPath(); ctx.arc(w * 0.34, -hPx * 1.28, Math.max(1.6, hPx * 0.035), 0, Math.PI * 2);
+  ctx.fillStyle = '#ff5d5d'; ctx.fill();
+  ctx.restore();
+}
+function drawPickup(x, y, r, type, t){
+  const st = PICKUP_STYLE[type];
+  const pulse = 1 + 0.16 * Math.sin(t * 5);
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.scale(pulse, pulse);
+  ctx.beginPath(); ctx.arc(0, 0, r * 1.5, 0, Math.PI * 2);
+  ctx.fillStyle = st.color + '2e'; ctx.fill();
+  ctx.beginPath(); ctx.arc(0, 0, r, 0, Math.PI * 2);
+  ctx.fillStyle = 'rgba(8,4,24,0.88)'; ctx.fill();
+  ctx.lineWidth = Math.max(2, r * 0.14); ctx.strokeStyle = st.color;
+  ctx.shadowColor = st.color; ctx.shadowBlur = 14; ctx.stroke(); ctx.shadowBlur = 0;
+  ctx.font = '900 ' + Math.round(r * 1.05) + 'px system-ui, sans-serif';
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillStyle = st.color;
+  ctx.fillText(st.glyph, 0, r * 0.06);
+  ctx.restore();
+}
 function render(now){
   // --- pano ---
   const basis = cameraBasis();
@@ -575,7 +1043,26 @@ function render(now){
   ctx.save();
   if (G.shake > 0) ctx.translate((Math.random()-0.5) * 14 * G.shake, (Math.random()-0.5) * 10 * G.shake);
   const t = now / 1000;
-  if (G.state === 'playing' || G.state === 'waveclear' || G.state === 'over'){
+  if (G.state === 'playing' || G.state === 'waveclear' || G.state === 'over' || G.state === 'advance'){
+    // mothership — biggest thing in the sky, drawn first (farthest)
+    if (G.mothership && G.mothership.alive){
+      const ms = G.mothership;
+      const pr = project(ms.yaw, ms.elev, basis);
+      if (pr){
+        const rPx = Math.tan(0.17) * pr.focal;
+        drawSaucer(pr.x, pr.y, rPx, 3, t, ms.bobSeed);
+        if (ms.hitFlash > 0){
+          ctx.save(); ctx.globalAlpha = Math.min(1, ms.hitFlash * 3);
+          ctx.beginPath(); ctx.ellipse(pr.x, pr.y, rPx * 1.25, rPx * 0.65, 0, 0, Math.PI * 2);
+          ctx.fillStyle = '#ffffff'; ctx.fill(); ctx.restore();
+        }
+        // hp pips
+        for (let i = 0; i < ms.hp; i++){
+          ctx.beginPath(); ctx.arc(pr.x + (i - 1) * rPx * 0.3, pr.y - rPx * 0.85, Math.max(2.5, rPx * 0.07), 0, Math.PI * 2);
+          ctx.fillStyle = '#ff5d5d'; ctx.fill();
+        }
+      }
+    }
     // draw far (high) saucers first, near (low) last
     const sorted = [...G.invaders].filter(i => i.alive).sort((a, b) => (b.elev0) - (a.elev0));
     for (const inv of sorted){
@@ -601,6 +1088,36 @@ function render(now){
       ctx.strokeStyle = '#ffd2cf'; ctx.lineWidth = 2;
       ctx.beginPath(); ctx.moveTo(-r, 0); ctx.lineTo(r, 0); ctx.moveTo(0, -r); ctx.lineTo(0, r); ctx.stroke();
       ctx.restore();
+    }
+    // divers — saucers broken off and coming straight at you (scale = depth)
+    for (const d of G.divers){
+      if (!d.alive) continue;
+      const dp = diverPos(d);
+      const pr = project(dp.yaw, dp.elev, basis);
+      if (!pr) continue;
+      const rPx = Math.tan(dp.angR) * pr.focal;
+      if (pr.x < -rPx * 2 || pr.x > W + rPx * 2 || pr.y < -rPx * 2 || pr.y > H + rPx * 2) continue;
+      drawSaucer(pr.x, pr.y, rPx, d.row, t * 1.6, d.wobSeed);
+    }
+    // walkers — on the street, low in the frame, growing as they close in
+    const sortedWalkers = [...G.walkers].filter(w => w.alive).sort((a, b) => b.dist - a.dist);
+    for (const w of sortedWalkers){
+      const wp = walkerPos(w);
+      const pr = project(wp.yaw, wp.elev, basis);
+      if (!pr) continue;
+      const hPx = Math.tan(wp.angR) * pr.focal * 2;
+      if (pr.x < -hPx || pr.x > W + hPx || pr.y < -hPx || pr.y > H + hPx) continue;
+      drawWalker(pr.x, pr.y + hPx * 0.5, hPx, t, w.seed);
+    }
+    // pickups — glowing orbs floating in pano space
+    for (const p of G.pickups){
+      if (!p.alive) continue;
+      const pp = pickupPos(p);
+      const pr = project(pp.yaw, pp.elev, basis);
+      if (!pr) continue;
+      const rPx = Math.tan(pp.angR) * pr.focal;
+      if (p.t > p.life - 1.5 && Math.floor(t * 6) % 2 === 0) continue; // expiring blink
+      drawPickup(pr.x, pr.y, rPx, p.type, t + p.yaw);
     }
   }
   // particles
@@ -644,14 +1161,31 @@ window.addEventListener('resize', resize);
 window.addEventListener('orientationchange', () => setTimeout(resize, 60));
 
 /* ============================== FLOW ============================== */
-function startGame(loc){
-  initAudio();
+function preloadPano(loc){
+  if (G.panoImgs[loc.id]) return G.panoImgs[loc.id];
   const img = new Image();
-  img.onload = () => {
-    loadPanoTexture(img);
-    G.score = 0; G.shields = 3; G.particles = []; G.floaters = []; G.bolts = [];
-    document.getElementById('hudScore').textContent = '0';
-    document.getElementById('hudShieldVal').textContent = '🛡🛡🛡';
+  img.src = loc.file;
+  G.panoImgs[loc.id] = img;
+  return img;
+}
+function startGame(locIdx, mode){
+  initAudio();
+  G.mode = mode || 'campaign';
+  G.locIdx = locIdx; G.waveInLoc = 1; G.loop = 0;
+  G.maxLocReached = Math.max(G.maxLocReached, locIdx);
+  G.score = 0; G.shields = 3; G.particles = []; G.floaters = []; G.bolts = [];
+  G.divers = []; G.walkers = []; G.pickups = []; G.mothership = null;
+  G.comboStreak = 0; G.mult = 1; G.weapon = 'single'; G.pickupCycle = 0; G.msDoneLoc = -1;
+  G.stats = { shots: 0, hits: 0, t0: performance.now() };
+  document.getElementById('hudScore').textContent = '0';
+  document.getElementById('hudMult').textContent = '×1';
+  document.getElementById('hudShieldVal').textContent = '🛡🛡🛡';
+  updateWeaponHud();
+  const loc = LOCATIONS[locIdx];
+  const begin = () => {
+    loadPanoTexture(G.panoImgs[loc.id]);
+    // warm the cache for the other streets so ADVANCE never waits on a download
+    for (const l of LOCATIONS) preloadPano(l);
     cam.yaw = 0; cam.pitch = 0.14;
     document.getElementById('menuScreen').classList.add('hidden');
     document.getElementById('overScreen').classList.add('hidden');
@@ -660,33 +1194,49 @@ function startGame(loc){
     document.getElementById('crossDot').classList.remove('hidden');
     document.getElementById('hint').classList.remove('hidden');
     G.state = 'playing';
-    startWave(1);
+    startWave();
     setTimeout(() => document.getElementById('hint').classList.add('hidden'), 6000);
   };
-  img.src = loc.file;
+  const img = preloadPano(loc);
+  if (img.complete && img.naturalWidth) begin();
+  else img.onload = begin;
+}
+function refreshMenu(){
+  const prog = document.getElementById('campProg');
+  if (G.maxLocReached >= 0){
+    prog.textContent = 'CAMPAIGN PROGRESS: STREET ' + (G.maxLocReached + 1) + ' OF ' + LOCATIONS.length +
+      ' — ' + LOCATIONS[G.maxLocReached].name.toUpperCase();
+  } else prog.textContent = '';
+  document.getElementById('endlessBtn').classList.toggle('hidden', !G.endlessUnlocked);
 }
 // build location menu
 const locList = document.getElementById('locList');
-for (const loc of LOCATIONS){
+LOCATIONS.forEach((loc, i) => {
   const b = document.createElement('button');
   b.className = 'locBtn';
-  b.innerHTML = loc.name + '<small>' + loc.city + '</small>';
-  b.addEventListener('click', () => startGame(loc));
+  b.innerHTML = 'STREET ' + (i + 1) + ' — ' + loc.name + '<small>' + loc.city + '</small>';
+  b.addEventListener('click', () => startGame(i, 'campaign'));
   locList.appendChild(b);
+});
+document.getElementById('campaignBtn').addEventListener('click', () => startGame(0, 'campaign'));
+document.getElementById('endlessBtn').addEventListener('click', () => startGame(0, 'endless'));
+function backToMenu(){
+  document.getElementById('overScreen').classList.add('hidden');
+  document.getElementById('menuScreen').classList.remove('hidden');
+  G.state = 'menu';
+  refreshMenu();
 }
-document.getElementById('againBtn').addEventListener('click', () => {
-  document.getElementById('overScreen').classList.add('hidden');
-  document.getElementById('menuScreen').classList.remove('hidden');
-  G.state = 'menu';
-});
-document.getElementById('menuBtn').addEventListener('click', () => {
-  document.getElementById('overScreen').classList.add('hidden');
-  document.getElementById('menuScreen').classList.remove('hidden');
-  G.state = 'menu';
-});
+document.getElementById('againBtn').addEventListener('click', backToMenu);
+document.getElementById('menuBtn').addEventListener('click', backToMenu);
+refreshMenu();
 
-/* test hooks (used by headless verification; harmless in production) */
-window.__game = { G, cam, project, cameraBasis, invaderPos, startGame, LOCATIONS };
+/* test hooks (used by headless verification; harmless in production).
+   setTest may ONLY shorten wave sizes / spawn timers — never fake state. */
+window.__game = {
+  G, cam, project, cameraBasis, invaderPos, diverPos, walkerPos, pickupPos,
+  startGame, startWave, shootAt, collectTargets, LOCATIONS, TEST,
+  setTest(opts){ if (opts.small !== undefined) TEST.small = !!opts.small; if (opts.fast !== undefined) TEST.fast = !!opts.fast; },
+};
 
 glInit();
 resize();
