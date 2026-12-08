@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>Street Invaders — 360° Panorama Defense</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html, body {
+    width:100%; height:100%; overflow:hidden; background:#000;
+    touch-action:none; overscroll-behavior:none;
+    font-family:'Segoe UI', system-ui, -apple-system, sans-serif;
+    -webkit-user-select:none; user-select:none;
+  }
+  #gl, #fx {
+    position:fixed; inset:0; width:100%; height:100%; display:block; touch-action:none;
+  }
+  #gl { z-index:1; }
+  #fx { z-index:2; }
+  /* ---------- HUD ---------- */
+  #hud {
+    position:fixed; top:0; left:0; right:0; z-index:1100;
+    display:flex; justify-content:space-between; align-items:center;
+    padding:calc(6px + env(safe-area-inset-top)) 12px 6px;
+    background:linear-gradient(180deg, rgba(5,0,20,.82), rgba(5,0,20,0));
+    color:#fff; pointer-events:none;
+    font-weight:700; letter-spacing:.06em; text-shadow:0 2px 6px #000;
+  }
+  #hud .cell { font-size:15px; white-space:nowrap; }
+  #hud .lbl { font-size:10px; opacity:.75; display:block; letter-spacing:.18em; }
+  #hud .val { font-size:19px; color:#7CFC9A; }
+  #hudShields .val { color:#6ee7ff; letter-spacing:.1em; }
+  /* crosshair */
+  #cross {
+    position:fixed; left:50%; top:50%; width:34px; height:34px; z-index:1050;
+    transform:translate(-50%,-50%); pointer-events:none; opacity:.85;
+  }
+  #cross::before, #cross::after {
+    content:''; position:absolute; background:#7CFC9A; box-shadow:0 0 4px #000;
+  }
+  #cross::before { left:50%; top:0; width:2px; height:100%; transform:translateX(-50%); }
+  #cross::after  { top:50%; left:0; height:2px; width:100%; transform:translateY(-50%); }
+  #crossDot {
+    position:fixed; left:50%; top:50%; width:6px; height:6px; border-radius:50%;
+    background:#ff5d8f; transform:translate(-50%,-50%); z-index:1051; pointer-events:none;
+    box-shadow:0 0 6px #000;
+  }
+  /* banner (wave clear etc.) */
+  #banner {
+    position:fixed; left:50%; top:22%; transform:translateX(-50%); z-index:1150;
+    color:#ffe95d; font-size:clamp(22px,6vw,40px); font-weight:900; letter-spacing:.08em;
+    text-shadow:0 0 14px #f80, 0 3px 0 #000; pointer-events:none; opacity:0;
+    transition:opacity .25s; text-align:center; white-space:nowrap;
+  }
+  /* damage flash */
+  #dmg {
+    position:fixed; inset:0; z-index:1080; pointer-events:none; opacity:0;
+    background:radial-gradient(ellipse at center, transparent 40%, rgba(255,30,30,.55) 100%);
+  }
+  /* ---------- overlays / menus ---------- */
+  .screen {
+    position:fixed; inset:0; z-index:1200; display:flex; flex-direction:column;
+    align-items:center; justify-content:center; gap:14px; padding:20px;
+    background:radial-gradient(ellipse at 50% 35%, rgba(30,0,60,.88), rgba(2,0,10,.96));
+    color:#fff; text-align:center;
+  }
+  .screen h1 {
+    font-size:clamp(34px,9vw,58px); font-weight:900; letter-spacing:.04em; line-height:1.02;
+    color:#7CFC9A; text-shadow:0 0 22px rgba(60,255,120,.55), 0 4px 0 #062;
+  }
+  .screen h1 .alt { color:#c77dff; text-shadow:0 0 22px rgba(180,80,255,.6), 0 4px 0 #306; }
+  .screen p.sub { font-size:clamp(14px,4vw,18px); opacity:.9; max-width:520px; line-height:1.45; }
+  .locBtn, .bigBtn {
+    pointer-events:auto; cursor:pointer; border:3px solid #7CFC9A; border-radius:16px;
+    background:rgba(20,40,25,.85); color:#fff; width:min(92vw,430px);
+    padding:16px 18px; font-size:clamp(19px,5.4vw,24px); font-weight:800; letter-spacing:.02em;
+    box-shadow:0 6px 0 #062, 0 10px 24px rgba(0,0,0,.6);
+  }
+  .locBtn small { display:block; font-size:14px; font-weight:600; opacity:.8; margin-top:3px; }
+  .locBtn:active, .bigBtn:active { transform:translateY(4px); box-shadow:0 2px 0 #062; }
+  .bigBtn { background:rgba(70,20,110,.9); border-color:#c77dff; box-shadow:0 6px 0 #306, 0 10px 24px rgba(0,0,0,.6); }
+  .bigBtn:active { box-shadow:0 2px 0 #306; }
+  #overScreen h1 { color:#ff5d5d; text-shadow:0 0 22px rgba(255,60,60,.5), 0 4px 0 #400; }
+  #finalScore { font-size:clamp(20px,6vw,28px); font-weight:800; color:#ffe95d; }
+  .hidden { display:none !important; }
+  #hint {
+    position:fixed; bottom:calc(10px + env(safe-area-inset-bottom)); left:50%; transform:translateX(-50%);
+    z-index:1100; color:#fff; font-size:13px; font-weight:600; letter-spacing:.05em;
+    background:rgba(0,0,0,.45); padding:6px 14px; border-radius:20px; pointer-events:none;
+    text-shadow:0 1px 3px #000; white-space:nowrap;
+  }
+</style>
+</head>
+<body>
+
+<canvas id="gl"></canvas>
+<canvas id="fx"></canvas>
+
+<div id="hud" class="hidden">
+  <div class="cell"><span class="lbl">SCORE</span><span class="val" id="hudScore">0</span></div>
+  <div class="cell"><span class="lbl">WAVE</span><span class="val" id="hudWave">1</span></div>
+  <div class="cell" id="hudShields"><span class="lbl">SHIELDS</span><span class="val" id="hudShieldVal">🛡🛡🛡</span></div>
+</div>
+<div id="cross" class="hidden"></div>
+<div id="crossDot" class="hidden"></div>
+<div id="banner"></div>
+<div id="dmg"></div>
+<div id="hint" class="hidden">DRAG to look around &nbsp;•&nbsp; TAP a saucer to blast it</div>
+
+<!-- MENU -->
+<div id="menuScreen" class="screen">
+  <h1>STREET<br><span class="alt">INVADERS</span></h1>
+  <p class="sub">You are standing on a real street. Saucers are coming down over it — wrapped all the way around you. Drag to look. Tap to blast. Don't let them land.</p>
+  <p class="sub" style="font-weight:800; letter-spacing:.12em; font-size:14px;">— PICK YOUR STREET —</p>
+  <div id="locList" style="display:flex; flex-direction:column; gap:12px; align-items:center;"></div>
+</div>
+
+<!-- GAME OVER -->
+<div id="overScreen" class="screen hidden">
+  <h1 id="overTitle">THEY LANDED</h1>
+  <p class="sub" id="overSub">The saucers touched down on your street.</p>
+  <div id="finalScore">SCORE 0</div>
+  <button class="bigBtn" id="againBtn">▶ &nbsp;PLAY AGAIN</button>
+  <button class="locBtn" id="menuBtn">CHANGE STREET</button>
+</div>
+
+<script>
+'use strict';
+/* =====================================================================
+   STREET INVADERS — 360° panorama defense
+   Panorama sources (bundled in ./panos/, Wikimedia Commons, CC BY):
+     - Charles Street & North Avenue, Baltimore MD (Mapillary via Commons)
+     - Arlington Rd & Bethesda Ave, Bethesda MD — G. Edward Johnson
+     - National Air & Space Museum entrance, Washington DC — G. Edward Johnson
+     - Main Street, Oatman AZ — G. Edward Johnson
+
+   GOOGLE STREET VIEW: to use live Street View panoramas instead of the
+   bundled ones, paste a Google Maps JavaScript API key into the constant
+   below and load a Street View equirect tile set into loadPanoImage().
+   With the key empty (default) the game runs 100% on the bundled panos.
+   ===================================================================== */
+const GOOGLE_STREETVIEW_API_KEY = ""; // <-- drop a Google Street View / Maps JS API key here (optional)
+
+const LOCATIONS = [
+  { id:'baltimore', name:'Charles St & North Ave', city:'Baltimore, MD',  file:'panos/baltimore-charles-st.jpg' },
+  { id:'bethesda',  name:'Arlington Rd & Bethesda Ave', city:'Bethesda, MD', file:'panos/bethesda-arlington-rd.jpg' },
+  { id:'dc',        name:'National Air & Space Museum', city:'Washington, DC', file:'panos/dc-air-space-museum.jpg' },
+  { id:'oatman',    name:'Main Street', city:'Oatman, AZ', file:'panos/oatman-main-st.jpg' },
+];
+
+/* ============================== AUDIO ============================== */
+let AC = null, masterGain = null;
+function initAudio(){
+  if (AC) { if (AC.state === 'suspended') AC.resume(); return; }
+  try {
+    if (navigator.audioSession) navigator.audioSession.type = 'playback'; // iOS: beat the silent switch
+    AC = new (window.AudioContext || window.webkitAudioContext)();
+    masterGain = AC.createGain(); masterGain.gain.value = 0.5; masterGain.connect(AC.destination);
+    // 1-sample silent buffer inside the first gesture (iOS unlock)
+    const b = AC.createBuffer(1, 1, AC.sampleRate), s = AC.createBufferSource();
+    s.buffer = b; s.connect(masterGain); s.start();
+  } catch(e){ AC = null; }
+}
+function tone(freq, dur, type, vol, slideTo, delay){
+  if (!AC) return;
+  const t0 = AC.currentTime + (delay || 0);
+  const o = AC.createOscillator(), g = AC.createGain();
+  o.type = type || 'square'; o.frequency.setValueAtTime(freq, t0);
+  if (slideTo) o.frequency.exponentialRampToValueAtTime(Math.max(20, slideTo), t0 + dur);
+  g.gain.setValueAtTime(vol || 0.2, t0);
+  g.gain.exponentialRampToValueAtTime(0.001, t0 + dur);
+  o.connect(g); g.connect(masterGain); o.start(t0); o.stop(t0 + dur + 0.02);
+}
+function noiseBurst(dur, vol){
+  if (!AC) return;
+  const n = Math.floor(AC.sampleRate * dur), buf = AC.createBuffer(1, n, AC.sampleRate);
+  const d = buf.getChannelData(0);
+  for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / n);
+  const s = AC.createBufferSource(); s.buffer = buf;
+  const g = AC.createGain(); g.gain.value = vol || 0.35;
+  const f = AC.createBiquadFilter(); f.type = 'lowpass';
+  f.frequency.setValueAtTime(3200, AC.currentTime);
+  f.frequency.exponentialRampToValueAtTime(120, AC.currentTime + dur);
+  s.connect(f); f.connect(g); g.connect(masterGain); s.start();
+}
+const sfx = {
+  pew(){ tone(920, 0.16, 'square', 0.16, 140); },
+  boom(){ noiseBurst(0.35, 0.4); tone(160, 0.3, 'triangle', 0.25, 40); },
+  hit(){ tone(220, 0.25, 'sawtooth', 0.3, 55); noiseBurst(0.2, 0.25); },
+  boltZap(){ tone(1400, 0.12, 'sawtooth', 0.07, 300); },
+  wave(){ [523,659,784,1046].forEach((f,i)=>tone(f,0.14,'square',0.14,null,i*0.09)); },
+  over(){ [392,330,262,196].forEach((f,i)=>tone(f,0.3,'triangle',0.22,null,i*0.22)); },
+};
+/* classic 4-note march — one note per formation step, tempo follows the march */
+const MARCH_NOTES = [98, 92.5, 87.3, 82.4]; // G2 F#2 F2 E2-ish descending
+let marchIdx = 0;
+function marchNote(){ tone(MARCH_NOTES[marchIdx % 4], 0.16, 'triangle', 0.32); marchIdx++; }
+
+/* ========================= PANO VIEWER (WebGL) ========================= */
+const glCanvas = document.getElementById('gl');
+const gl = glCanvas.getContext('webgl', { antialias:false, alpha:false });
+let glProg, glTex = null, uBasis, uTan;
+const VSH = `
+attribute vec2 aPos; varying vec2 vNdc;
+void main(){ vNdc = aPos; gl_Position = vec4(aPos, 0.0, 1.0); }`;
+const FSH = `
+precision highp float;
+varying vec2 vNdc;
+uniform sampler2D uTex;
+uniform vec3 uF, uR, uU;
+uniform vec2 uTan; // tan(fov/2) * (aspect, 1)
+const float PI = 3.14159265358979;
+void main(){
+  vec3 ray = normalize(uF + vNdc.x * uTan.x * uR + vNdc.y * uTan.y * uU);
+  float alpha = atan(ray.x, -ray.z);            // azimuth, 0 = texture centre
+  float eps = asin(clamp(ray.y, -1.0, 1.0));    // elevation
+  vec2 uv = vec2(0.5 + alpha / (2.0 * PI), 0.5 + eps / PI);
+  gl_FragColor = texture2D(uTex, uv);
+}`;
+function glInit(){
+  function sh(type, src){ const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; }
+  glProg = gl.createProgram();
+  gl.attachShader(glProg, sh(gl.VERTEX_SHADER, VSH));
+  gl.attachShader(glProg, sh(gl.FRAGMENT_SHADER, FSH));
+  gl.linkProgram(glProg); gl.useProgram(glProg);
+  const buf = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
+  const loc = gl.getAttribLocation(glProg, 'aPos');
+  gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+  uBasis = { F: gl.getUniformLocation(glProg,'uF'), R: gl.getUniformLocation(glProg,'uR'), U: gl.getUniformLocation(glProg,'uU') };
+  uTan = gl.getUniformLocation(glProg, 'uTan');
+  gl.uniform1i(gl.getUniformLocation(glProg,'uTex'), 0);
+}
+function loadPanoTexture(img){
+  if (glTex) gl.deleteTexture(glTex);
+  // WebGL1: NPOT textures can't REPEAT_WRAP (renders black). Resample to POT.
+  const pc = document.createElement('canvas');
+  pc.width = 4096; pc.height = 2048;
+  pc.getContext('2d').drawImage(img, 0, 0, 4096, 2048);
+  glTex = gl.createTexture();
+  gl.bindTexture(gl.TEXTURE_2D, glTex);
+  gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, pc);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT_WRAP);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+}
+
+/* camera */
+const cam = { yaw: 0, pitch: 0.12 };
+const FOV = 1.35; // vertical fov radians (~77°)
+function dirFrom(yaw, pitch){
+  const cp = Math.cos(pitch);
+  return [Math.sin(yaw) * cp, Math.sin(pitch), -Math.cos(yaw) * cp];
+}
+function cameraBasis(){
+  const F = dirFrom(cam.yaw, cam.pitch);
+  // R = normalize(cross(F, worldUp)); cross(F,(0,1,0)) = (-Fz, 0, Fx)
+  let R = [-F[2], 0, F[0]];
+  const rl = Math.hypot(R[0], R[2]) || 1; R = [R[0]/rl, 0, R[2]/rl];
+  // U = cross(R, F)
+  const U = [ R[1]*F[2]-R[2]*F[1], R[2]*F[0]-R[0]*F[2], R[0]*F[1]-R[1]*F[0] ];
+  return { F, R, U };
+}
+
+/* ============================ GAME STATE ============================ */
+const fx = document.getElementById('fx');
+const ctx = fx.getContext('2d');
+let W = 0, H = 0, DPR = 1;
+
+const G = {
+  state: 'menu', // menu | playing | over
+  score: 0, wave: 0, shields: 3,
+  invaders: [], bolts: [], particles: [], floaters: [],
+  formYaw: 0, formDir: 1, formElev: 0, // formation descent (radians of elevation lost)
+  stepTimer: 0, stepInterval: 0.85, waveTime: 0,
+  shake: 0, flash: 0,
+};
+const ROWS = 3, COLS = 8;
+const COL_SPACING = (Math.PI * 2) / COLS;      // wrapped all the way around you
+const ROW_SPACING = 0.16;                       // radians of elevation between rows
+const START_ELEV = 0.98;                        // top row elevation, radians (~56°)
+const LAND_ELEV = 0.045;                        // at/below this = landed
+
+function startWave(n){
+  G.wave = n;
+  G.invaders = []; G.bolts = [];
+  G.formYaw = Math.random() * Math.PI * 2;
+  G.formDir = 1; G.formElev = 0;
+  G.stepInterval = Math.max(0.30, 0.85 - (n - 1) * 0.09);
+  G.stepTimer = 0; G.waveTime = 0;
+  const startElev = START_ELEV - (n - 1) * 0.05;
+  for (let r = 0; r < ROWS; r++)
+    for (let c = 0; c < COLS; c++)
+      G.invaders.push({
+        col: c, row: r,
+        elev0: startElev - r * ROW_SPACING,
+        alive: true, hitFlash: 0, bobSeed: Math.random() * 10,
+        fireCd: 6 + Math.random() * 10,
+      });
+  document.getElementById('hudWave').textContent = n;
+  showBanner('WAVE ' + n);
+  sfx.wave();
+}
+function invaderPos(inv){
+  return {
+    yaw: G.formYaw + inv.col * COL_SPACING,
+    elev: inv.elev0 - G.formElev,
+  };
+}
+function invaderAngularRadius(inv, elev){
+  // saucers loom larger as they come down
+  const t = 1 - Math.min(1, Math.max(0, (elev - LAND_ELEV) / (START_ELEV - LAND_ELEV)));
+  return 0.055 + t * 0.075; // radians
+}
+
+/* ============================ PROJECTION ============================ */
+function project(yaw, elev, basis){
+  const d = dirFrom(yaw, elev);
+  const z = d[0]*basis.F[0] + d[1]*basis.F[1] + d[2]*basis.F[2];
+  if (z <= 0.08) return null;
+  const x = d[0]*basis.R[0] + d[1]*basis.R[1] + d[2]*basis.R[2];
+  const y = d[0]*basis.U[0] + d[1]*basis.U[1] + d[2]*basis.U[2];
+  const focal = (H / 2) / Math.tan(FOV / 2);
+  return { x: W/2 + (x / z) * focal, y: H/2 - (y / z) * focal, z, focal };
+}
+
+/* ============================== INPUT ============================== */
+let drag = null, downInfo = null;
+function onDown(e){
+  initAudio();
+  const p = e.clientX !== undefined ? e : e.touches[0];
+  drag = { x: p.clientX, y: p.clientY };
+  downInfo = { x: p.clientX, y: p.clientY, t: performance.now() };
+}
+function onMove(e){
+  if (!drag) return;
+  const p = e.clientX !== undefined ? e : e.touches[0];
+  const dx = p.clientX - drag.x, dy = p.clientY - drag.y;
+  drag = { x: p.clientX, y: p.clientY };
+  const scale = FOV / H;
+  cam.yaw   -= dx * scale * 1.15;
+  cam.pitch += dy * scale * 1.15;
+  cam.pitch = Math.max(-1.35, Math.min(1.45, cam.pitch));
+}
+function onUp(e){
+  const wasDrag = drag; drag = null;
+  if (!downInfo) return;
+  const p = (e.changedTouches && e.changedTouches[0]) || e;
+  const moved = Math.hypot(p.clientX - downInfo.x, p.clientY - downInfo.y);
+  const dt = performance.now() - downInfo.t;
+  downInfo = null;
+  if (G.state === 'playing' && moved < 14 && dt < 400) shootAt(p.clientX, p.clientY);
+}
+for (const el of [glCanvas, fx]){
+  el.addEventListener('pointerdown', onDown);
+  el.addEventListener('pointermove', onMove);
+  el.addEventListener('pointerup', onUp);
+  el.addEventListener('pointercancel', () => { drag = null; downInfo = null; });
+}
+document.addEventListener('gesturestart', e => e.preventDefault());
+document.addEventListener('dblclick', e => e.preventDefault());
+document.addEventListener('contextmenu', e => { if (G.state === 'playing') e.preventDefault(); });
+
+function shootAt(sx, sy){
+  const basis = cameraBasis();
+  // bolts first (smaller, urgent)
+  for (const b of G.bolts){
+    const pr = project(b.yaw, b.elev, basis);
+    if (pr && Math.hypot(pr.x - sx, pr.y - sy) < Math.max(26, b.screenR + 10)){
+      explode(pr.x, pr.y, '#6ee7ff', 10);
+      G.bolts.splice(G.bolts.indexOf(b), 1);
+      addScore(15, pr.x, pr.y, '+15');
+      sfx.pew(); sfx.boom();
+      return;
+    }
+  }
+  // nearest saucer whose disc contains the tap
+  let best = null, bestD = 1e9, bp = null;
+  for (const inv of G.invaders){
+    if (!inv.alive) continue;
+    const pos = invaderPos(inv);
+    const pr = project(pos.yaw, pos.elev, basis);
+    if (!pr) continue;
+    const rPx = Math.tan(invaderAngularRadius(inv, pos.elev)) * pr.focal;
+    const d = Math.hypot(pr.x - sx, pr.y - sy);
+    if (d < rPx * 1.15 && d < bestD){ best = inv; bestD = d; bp = pr; }
+  }
+  sfx.pew();
+  if (best){
+    best.alive = false;
+    explode(bp.x, bp.y, best.row === 0 ? '#c77dff' : '#7CFC9A', 22);
+    addScore(best.row === 0 ? 30 : best.row === 1 ? 20 : 10, bp.x, bp.y, '+' + (best.row === 0 ? 30 : best.row === 1 ? 20 : 10));
+    sfx.boom();
+    if (G.invaders.every(i => !i.alive)){
+      G.score += 100;
+      document.getElementById('hudScore').textContent = G.score;
+      showBanner('WAVE CLEAR  +100');
+      G.state = 'waveclear';
+      setTimeout(() => {
+        if (G.state === 'waveclear'){ G.state = 'playing'; startWave(G.wave + 1); }
+      }, 1100);
+    }
+  }
+}
+function addScore(n, x, y, label){
+  G.score += n;
+  document.getElementById('hudScore').textContent = G.score;
+  if (x !== undefined) G.floaters.push({ x, y, txt: label, life: 0.9, vy: -46 });
+}
+function explode(x, y, color, n){
+  for (let i = 0; i < n; i++){
+    const a = Math.random() * Math.PI * 2, sp = 40 + Math.random() * 190;
+    G.particles.push({ x, y, vx: Math.cos(a)*sp, vy: Math.sin(a)*sp - 30, life: 0.5 + Math.random()*0.4, max: 0.9, color, r: 2 + Math.random()*3.5 });
+  }
+}
+
+/* ============================== UPDATE ============================== */
+const STEP_YAW = 0.055, STEP_DOWN = 0.058;
+function update(dt){
+  if (G.state !== 'playing') { updateFx(dt); return; }
+  G.waveTime += dt;
+  // --- formation march ---
+  G.stepTimer += dt;
+  const aliveCount = G.invaders.filter(i => i.alive).length;
+  const interval = G.stepInterval * (0.45 + 0.55 * (aliveCount / (ROWS * COLS))); // speeds up as they thin out
+  if (G.stepTimer >= interval){
+    G.stepTimer = 0;
+    marchNote();
+    G.formYaw += G.formDir * STEP_YAW;
+    // side-stepping like the original: sweep an arc, then reverse + drop
+    G._sweep = (G._sweep || 0) + G.formDir * STEP_YAW;
+    if (Math.abs(G._sweep) > 0.45){
+      G.formDir *= -1; G._sweep = 0;
+      G.formElev += STEP_DOWN;
+    }
+  }
+  // --- landed? ---
+  for (const inv of G.invaders){
+    if (!inv.alive) continue;
+    if (inv.elev0 - G.formElev <= LAND_ELEV) return gameOver(false);
+    if (inv.hitFlash > 0) inv.hitFlash -= dt;
+    // --- firing (4s grace at wave start, then sparse) ---
+    if (G.waveTime > 4) inv.fireCd -= dt;
+    if (inv.fireCd <= 0){
+      inv.fireCd = 6 + Math.random() * 9;
+      const pos = invaderPos(inv);
+      if (pos.elev > 0.12 && G.bolts.length < 2){
+        G.bolts.push({ yaw: pos.yaw, elev: pos.elev, t: 0, dur: 1.9, screenR: 14 });
+        sfx.boltZap();
+      }
+    }
+  }
+  // --- bolts travel toward the player (elevation falls, size grows) ---
+  for (let i = G.bolts.length - 1; i >= 0; i--){
+    const b = G.bolts[i];
+    b.t += dt;
+    b.elev = Math.max(0.02, b.elev * (1 - dt / b.dur * 1.6));
+    b.screenR = 10 + (b.t / b.dur) * 26;
+    if (b.t >= b.dur){
+      G.bolts.splice(i, 1);
+      shieldHit();
+    }
+  }
+  updateFx(dt);
+  if (G.shake > 0) G.shake = Math.max(0, G.shake - dt * 2.4);
+}
+function updateFx(dt){
+  for (let i = G.particles.length - 1; i >= 0; i--){
+    const p = G.particles[i];
+    p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 260 * dt; p.life -= dt;
+    if (p.life <= 0) G.particles.splice(i, 1);
+  }
+  for (let i = G.floaters.length - 1; i >= 0; i--){
+    const f = G.floaters[i];
+    f.y += f.vy * dt; f.life -= dt;
+    if (f.life <= 0) G.floaters.splice(i, 1);
+  }
+}
+function shieldHit(){
+  G.shields--;
+  G.shake = 1; G.flash = 1;
+  document.getElementById('dmg').style.opacity = 1;
+  setTimeout(() => document.getElementById('dmg').style.opacity = 0, 130);
+  sfx.hit();
+  document.getElementById('hudShieldVal').textContent = '🛡'.repeat(Math.max(0, G.shields)) || '—';
+  if (G.shields <= 0) gameOver(true);
+}
+function gameOver(byShots){
+  if (G.state === 'over') return;
+  G.state = 'over';
+  sfx.over();
+  document.getElementById('overTitle').textContent = byShots ? 'SHIELDS DOWN' : 'THEY LANDED';
+  document.getElementById('overSub').textContent = byShots
+    ? 'Too many direct hits — your street is theirs.'
+    : 'The saucers touched down on your street.';
+  document.getElementById('finalScore').textContent = 'SCORE ' + G.score + '  •  WAVE ' + G.wave;
+  document.getElementById('overScreen').classList.remove('hidden');
+  document.getElementById('hud').classList.add('hidden');
+  document.getElementById('cross').classList.add('hidden');
+  document.getElementById('crossDot').classList.add('hidden');
+  document.getElementById('hint').classList.add('hidden');
+}
+let bannerTimer = null;
+function showBanner(txt){
+  const b = document.getElementById('banner');
+  b.textContent = txt; b.style.opacity = 1;
+  clearTimeout(bannerTimer);
+  bannerTimer = setTimeout(() => b.style.opacity = 0, 1400);
+}
+
+/* ============================== RENDER ============================== */
+function drawSaucer(x, y, r, row, t, seed){
+  const w = r * 2, h = r * 1.06;
+  ctx.save();
+  ctx.translate(x, y);
+  // readability: dark halo + glow against bright sky / street
+  ctx.beginPath();
+  ctx.ellipse(0, 0, w * 0.72, h * 0.95, 0, 0, Math.PI * 2);
+  ctx.fillStyle = 'rgba(5,0,25,0.42)';
+  ctx.fill();
+  const bob = Math.sin(t * 3 + seed * 7) * r * 0.05;
+  ctx.translate(0, bob);
+  // disc
+  const discGrad = ctx.createLinearGradient(0, -h*0.1, 0, h*0.55);
+  if (row === 0){ discGrad.addColorStop(0, '#e3b8ff'); discGrad.addColorStop(0.5, '#9d4edd'); discGrad.addColorStop(1, '#5a189a'); }
+  else if (row === 1){ discGrad.addColorStop(0, '#b8ffd9'); discGrad.addColorStop(0.5, '#38c172'); discGrad.addColorStop(1, '#14532d'); }
+  else { discGrad.addColorStop(0, '#ffe9a8'); discGrad.addColorStop(0.5, '#f5a623'); discGrad.addColorStop(1, '#8a4d00'); }
+  ctx.beginPath();
+  ctx.ellipse(0, h * 0.16, w * 0.62, h * 0.34, 0, 0, Math.PI * 2);
+  ctx.fillStyle = discGrad; ctx.fill();
+  ctx.lineWidth = Math.max(1.5, r * 0.05); ctx.strokeStyle = 'rgba(10,0,30,0.85)'; ctx.stroke();
+  // dome
+  const domeGrad = ctx.createLinearGradient(0, -h * 0.62, 0, h * 0.1);
+  domeGrad.addColorStop(0, 'rgba(220,250,255,0.95)');
+  domeGrad.addColorStop(1, 'rgba(120,180,220,0.55)');
+  ctx.beginPath();
+  ctx.ellipse(0, -h * 0.08, w * 0.30, h * 0.42, 0, Math.PI, Math.PI * 2);
+  ctx.closePath(); ctx.fillStyle = domeGrad; ctx.fill();
+  ctx.strokeStyle = 'rgba(10,0,30,0.6)'; ctx.lineWidth = Math.max(1, r * 0.035); ctx.stroke();
+  // pilot blob
+  ctx.beginPath();
+  ctx.ellipse(0, -h * 0.22, w * 0.10, h * 0.16, 0, 0, Math.PI * 2);
+  ctx.fillStyle = '#2bff88'; ctx.fill();
+  ctx.beginPath();
+  ctx.arc(-w * 0.035, -h * 0.26, r * 0.045, 0, Math.PI * 2);
+  ctx.arc( w * 0.035, -h * 0.26, r * 0.045, 0, Math.PI * 2);
+  ctx.fillStyle = '#04150a'; ctx.fill();
+  // rim lights — blink in sequence
+  for (let i = 0; i < 5; i++){
+    const lx = (i - 2) * w * 0.20, ly = h * 0.20 + Math.abs(i - 2) * h * 0.045;
+    const on = Math.floor(t * 6 + seed * 3 + i) % 5 !== 0;
+    ctx.beginPath(); ctx.arc(lx, ly, Math.max(1.6, r * 0.075), 0, Math.PI * 2);
+    ctx.fillStyle = on ? '#ffe95d' : '#7a5c00';
+    ctx.shadowColor = on ? '#ffe95d' : 'transparent'; ctx.shadowBlur = on ? 8 : 0;
+    ctx.fill(); ctx.shadowBlur = 0;
+  }
+  ctx.restore();
+}
+function render(now){
+  // --- pano ---
+  const basis = cameraBasis();
+  if (glTex){
+    gl.uniform3f(uBasis.F, basis.F[0], basis.F[1], basis.F[2]);
+    gl.uniform3f(uBasis.R, basis.R[0], basis.R[1], basis.R[2]);
+    gl.uniform3f(uBasis.U, basis.U[0], basis.U[1], basis.U[2]);
+    const tanV = Math.tan(FOV / 2);
+    gl.uniform2f(uTan, tanV * (W / H), tanV);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+  }
+  // --- sprites ---
+  ctx.clearRect(0, 0, W, H);
+  ctx.save();
+  if (G.shake > 0) ctx.translate((Math.random()-0.5) * 14 * G.shake, (Math.random()-0.5) * 10 * G.shake);
+  const t = now / 1000;
+  if (G.state === 'playing' || G.state === 'waveclear' || G.state === 'over'){
+    // draw far (high) saucers first, near (low) last
+    const sorted = [...G.invaders].filter(i => i.alive).sort((a, b) => (b.elev0) - (a.elev0));
+    for (const inv of sorted){
+      const pos = invaderPos(inv);
+      const pr = project(pos.yaw, pos.elev, basis);
+      if (!pr) continue;
+      const rPx = Math.tan(invaderAngularRadius(inv, pos.elev)) * pr.focal;
+      if (pr.x < -rPx * 2 || pr.x > W + rPx * 2 || pr.y < -rPx * 2 || pr.y > H + rPx * 2) continue;
+      drawSaucer(pr.x, pr.y, rPx, inv.row, t, inv.bobSeed);
+    }
+    // bolts
+    for (const b of G.bolts){
+      const pr = project(b.yaw, b.elev, basis);
+      if (!pr) continue;
+      const r = b.screenR;
+      ctx.save();
+      ctx.translate(pr.x, pr.y);
+      ctx.beginPath(); ctx.arc(0, 0, r, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(255,60,60,0.25)'; ctx.fill();
+      ctx.beginPath(); ctx.arc(0, 0, r * 0.45, 0, Math.PI * 2);
+      ctx.fillStyle = '#ff3b30'; ctx.shadowColor = '#ff3b30'; ctx.shadowBlur = 16; ctx.fill();
+      ctx.shadowBlur = 0;
+      ctx.strokeStyle = '#ffd2cf'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(-r, 0); ctx.lineTo(r, 0); ctx.moveTo(0, -r); ctx.lineTo(0, r); ctx.stroke();
+      ctx.restore();
+    }
+  }
+  // particles
+  for (const p of G.particles){
+    ctx.globalAlpha = Math.max(0, p.life / p.max);
+    ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+    ctx.fillStyle = p.color; ctx.fill();
+  }
+  ctx.globalAlpha = 1;
+  // floaters
+  ctx.font = '800 20px system-ui, sans-serif'; ctx.textAlign = 'center';
+  for (const f of G.floaters){
+    ctx.globalAlpha = Math.max(0, Math.min(1, f.life / 0.5));
+    ctx.fillStyle = '#ffe95d';
+    ctx.strokeStyle = 'rgba(0,0,0,0.8)'; ctx.lineWidth = 3;
+    ctx.strokeText(f.txt, f.x, f.y); ctx.fillText(f.txt, f.x, f.y);
+  }
+  ctx.globalAlpha = 1;
+  ctx.restore();
+}
+
+/* ============================== LOOP ============================== */
+let lastT = 0;
+function frame(now){
+  requestAnimationFrame(frame);
+  const dt = Math.min(0.1, (now - lastT) / 1000 || 0.016);
+  lastT = now;
+  update(dt);
+  render(now);
+}
+
+/* ============================== RESIZE ============================== */
+function resize(){
+  DPR = Math.min(2, window.devicePixelRatio || 1);
+  W = window.innerWidth; H = window.innerHeight;
+  for (const c of [glCanvas, fx]){ c.width = Math.round(W * DPR); c.height = Math.round(H * DPR); }
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  gl.viewport(0, 0, glCanvas.width, glCanvas.height);
+}
+window.addEventListener('resize', resize);
+window.addEventListener('orientationchange', () => setTimeout(resize, 60));
+
+/* ============================== FLOW ============================== */
+function startGame(loc){
+  initAudio();
+  const img = new Image();
+  img.onload = () => {
+    loadPanoTexture(img);
+    G.score = 0; G.shields = 3; G.particles = []; G.floaters = []; G.bolts = [];
+    document.getElementById('hudScore').textContent = '0';
+    document.getElementById('hudShieldVal').textContent = '🛡🛡🛡';
+    cam.yaw = 0; cam.pitch = 0.14;
+    document.getElementById('menuScreen').classList.add('hidden');
+    document.getElementById('overScreen').classList.add('hidden');
+    document.getElementById('hud').classList.remove('hidden');
+    document.getElementById('cross').classList.remove('hidden');
+    document.getElementById('crossDot').classList.remove('hidden');
+    document.getElementById('hint').classList.remove('hidden');
+    G.state = 'playing';
+    startWave(1);
+    setTimeout(() => document.getElementById('hint').classList.add('hidden'), 6000);
+  };
+  img.src = loc.file;
+}
+// build location menu
+const locList = document.getElementById('locList');
+for (const loc of LOCATIONS){
+  const b = document.createElement('button');
+  b.className = 'locBtn';
+  b.innerHTML = loc.name + '<small>' + loc.city + '</small>';
+  b.addEventListener('click', () => startGame(loc));
+  locList.appendChild(b);
+}
+document.getElementById('againBtn').addEventListener('click', () => {
+  document.getElementById('overScreen').classList.add('hidden');
+  document.getElementById('menuScreen').classList.remove('hidden');
+  G.state = 'menu';
+});
+document.getElementById('menuBtn').addEventListener('click', () => {
+  document.getElementById('overScreen').classList.add('hidden');
+  document.getElementById('menuScreen').classList.remove('hidden');
+  G.state = 'menu';
+});
+
+/* test hooks (used by headless verification; harmless in production) */
+window.__game = { G, cam, project, cameraBasis, invaderPos, startGame, LOCATIONS };
+
+glInit();
+resize();
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
