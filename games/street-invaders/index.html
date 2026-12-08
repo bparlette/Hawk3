@@ -923,6 +923,285 @@ function campaignComplete(){
   refreshMenu();
 }
 
+/* ==================== FAKE-DEPTH LAYER ====================
+   The bundled panos are flat photos. This layer fakes 3D depth over them:
+   1) Building pop-out dioramas — hand-annotated buildings per pano. The
+      front face is the photo itself, re-projected through the same
+      az/el -> screen projection as the sprites (subdivided triangle mesh),
+      with a synthetic shaded side wall. When the camera yaws, each building
+      shifts by a depth-scaled parallax offset; at rest the offset eases
+      back to ~0 and the front face sits exactly on its photo twin.
+   2) Grounding blob shadows under walkers / low divers / pickups.
+   3) A rooftop-parapet foreground silhouette along the bottom edge.
+   4) Plane-separation shading: horizon haze band + street shadow gradient.
+   Toggle everything with window.__game.setDepth(false). */
+const DEPTH = { on: true, par: 0, parP: 0, vel: 0, velP: 0, lastYaw: null, lastPitch: null };
+/* corners are [yaw, elev] radians in pano space; px = source rect in the
+   3840x1920 pano; col = sampled facade average RGB; side: -1 left, +1 right,
+   0 none; sw = side width as a fraction of front width; dep = depth 0..1
+   (1 = nearest, drives parallax amount). */
+const BUILDINGS = {
+  baltimore: [
+    { n:'aptsL', tl:[-2.9698, 0.6414], tr:[-2.6622, 0.6627], br:[-2.6573, 0.036], bl:[-2.9583, 0.0295], side:0, sw:0.15, dep:0.8, col:[101,69,68], px:[105,555,296,942] },
+    { n:'aptsR', tl:[-2.3153, 0.5923], tr:[-2.0944, 0.5694], br:[-2.0911, 0.0687], bl:[-2.3104, 0.0622], side:0, sw:0.15, dep:0.8, col:[113,88,90], px:[505,598,642,922] },
+    { n:'brickB', tl:[-0.5727, 0.4451], tr:[-0.2978, 0.4254], br:[-0.2945, 0.0131], bl:[-0.5694, 0.0082], side:1, sw:0.13, dep:0.55, col:[145,113,110], px:[1570,688,1740,955] },
+    { n:'gable', tl:[0.6218, 0.5236], tr:[1.1208, 0.4991], br:[1.1372, -0.1718], bl:[0.63, -0.1636], side:1, sw:0.13, dep:0.95, col:[59,52,48], px:[2300,640,2615,1065] },
+    { n:'gatsby', tl:[1.5184, 0.8214], tr:[2.1893, 0.7821], br:[2.1958, -0.1996], bl:[1.525, -0.2045], side:0, sw:0, dep:0.9, col:[82,87,110], px:[2848,458,3262,1085] },
+  ],
+  bethesda: [
+    { n:'julio', tl:[-2.8013, 0.5203], tr:[-2.5067, 0.4827], br:[-2.5002, -0.0196], bl:[-2.798, -0.0131], side:0, sw:0.14, dep:1, col:[69,73,77], px:[208,642,392,972] },
+    { n:'glass', tl:[1.0014, 0.5596], tr:[1.3286, 0.5236], br:[1.3335, -0.0196], bl:[1.0063, -0.0245], side:-1, sw:0.14, dep:0.8, col:[34,43,48], px:[2532,618,2735,975] },
+    { n:'brickH', tl:[1.3581, 0.6381], tr:[2.0535, 0.5154], br:[2.0535, 0.0033], bl:[1.3614, -0.0295], side:0, sw:0, dep:0.6, col:[68,64,55], px:[2750,570,3175,978] },
+  ],
+  dc: [
+    { n:'towerL', tl:[-2.834, 0.5367], tr:[-2.3922, 0.4991], br:[-2.3889, 0.0164], bl:[-2.8307, 0.0196], side:0, sw:0.12, dep:0.5, col:[83,81,80], px:[188,632,460,950] },
+    { n:'wingR', tl:[-2.3807, 0.3845], tr:[-2.168, 0.3682], br:[-2.1631, 0.0196], bl:[-2.3856, 0.0164], side:0, sw:0, dep:0.45, col:[60,65,69], px:[462,725,598,950] },
+    { n:'towerR', tl:[2.3398, 0.5105], tr:[2.7407, 0.4827], br:[2.7456, 0.0229], bl:[2.3431, 0.0262], side:-1, sw:0.12, dep:0.5, col:[93,91,90], px:[3350,648,3598,946] },
+  ],
+  oatman: [
+    { n:'sugar', tl:[-1.9177, 0.3403], tr:[-1.3614, 0.3191], br:[-1.3581, 0.1014], bl:[-1.9144, 0.1113], side:0, sw:0, dep:0.75, col:[173,150,133], px:[748,752,1090,898] },
+    { n:'jackass', tl:[-1.3499, 0.3763], tr:[-0.859, 0.3518], br:[-0.8541, -0.1064], bl:[-1.345, -0.1113], side:1, sw:0.14, dep:0.85, col:[134,105,90], px:[1095,730,1398,1028] },
+    { n:'shootin', tl:[1.9962, 0.2782], tr:[2.9861, 0.2618], br:[2.9911, -0.2045], bl:[1.9995, -0.1996], side:-1, sw:0.14, dep:0.8, col:[28,29,34], px:[3140,790,3748,1085] },
+  ],
+};
+for (const locId of Object.keys(BUILDINGS))
+  for (const b of BUILDINGS[locId]) b.loc = locId;
+
+function bilerp2(tl, tr, br, bl, s, t){
+  return [
+    (tl[0] * (1 - s) + tr[0] * s) * (1 - t) + (bl[0] * (1 - s) + br[0] * s) * t,
+    (tl[1] * (1 - s) + tr[1] * s) * (1 - t) + (bl[1] * (1 - s) + br[1] * s) * t,
+  ];
+}
+function updateParallax(rdt){
+  if (DEPTH.lastYaw === null){ DEPTH.lastYaw = cam.yaw; DEPTH.lastPitch = cam.pitch; }
+  let dy = cam.yaw - DEPTH.lastYaw;
+  dy = Math.atan2(Math.sin(dy), Math.cos(dy));
+  const dp = cam.pitch - DEPTH.lastPitch;
+  DEPTH.lastYaw = cam.yaw; DEPTH.lastPitch = cam.pitch;
+  if (!(rdt > 0)) return;
+  DEPTH.vel  += (dy / rdt - DEPTH.vel)  * Math.min(1, rdt * 14);
+  DEPTH.velP += (dp / rdt - DEPTH.velP) * Math.min(1, rdt * 14);
+  const tgt  = Math.max(-16, Math.min(16, -DEPTH.vel  * 6.5)); // px, near buildings shift most
+  const tgtP = Math.max(-7,  Math.min(7,   DEPTH.velP * 3.0));
+  DEPTH.par  += (tgt  - DEPTH.par)  * Math.min(1, rdt * 11);
+  DEPTH.parP += (tgtP - DEPTH.parP) * Math.min(1, rdt * 11);
+  if (Math.abs(DEPTH.vel)  < 0.02 && Math.abs(DEPTH.par)  < 0.2) DEPTH.par  = 0; // snap: rest = seamless
+  if (Math.abs(DEPTH.velP) < 0.02 && Math.abs(DEPTH.parP) < 0.2) DEPTH.parP = 0;
+}
+function buildingCrop(b){
+  if (b._crop) return b._crop;
+  const img = G.panoImgs[b.loc];
+  if (!img || !img.complete || !img.naturalWidth) return null;
+  const c = document.createElement('canvas');
+  c.width = Math.max(2, b.px[2] - b.px[0]);
+  c.height = Math.max(2, b.px[3] - b.px[1]);
+  c.getContext('2d').drawImage(img, b.px[0], b.px[1], c.width, c.height, 0, 0, c.width, c.height);
+  b._crop = c;
+  return c;
+}
+/* draw one textured triangle: affine-map source tri (crop px) -> screen tri.
+   The clip path is expanded ~0.7px so neighbouring triangles never gap. */
+function drawTriImg(img, s0, s1, s2, d0, d1, d2){
+  const denom = (s1[0] - s0[0]) * (s2[1] - s0[1]) - (s2[0] - s0[0]) * (s1[1] - s0[1]);
+  if (Math.abs(denom) < 0.001) return;
+  const a = ((d1.x - d0.x) * (s2[1] - s0[1]) - (d2.x - d0.x) * (s1[1] - s0[1])) / denom;
+  const b = ((d2.x - d0.x) * (s1[0] - s0[0]) - (d1.x - d0.x) * (s2[0] - s0[0])) / denom;
+  const c = ((d1.y - d0.y) * (s2[1] - s0[1]) - (d2.y - d0.y) * (s1[1] - s0[1])) / denom;
+  const d = ((d2.y - d0.y) * (s1[0] - s0[0]) - (d1.y - d0.y) * (s2[0] - s0[0])) / denom;
+  const e = d0.x - a * s0[0] - b * s0[1];
+  const f = d0.y - c * s0[0] - d * s0[1];
+  const cx = (d0.x + d1.x + d2.x) / 3, cy = (d0.y + d1.y + d2.y) / 3;
+  const ex = p => {
+    const dx = p.x - cx, dy = p.y - cy, l = Math.hypot(dx, dy) || 1;
+    return { x: p.x + dx / l * 0.7, y: p.y + dy / l * 0.7 };
+  };
+  const e0 = ex(d0), e1 = ex(d1), e2 = ex(d2);
+  ctx.save();
+  ctx.beginPath(); ctx.moveTo(e0.x, e0.y); ctx.lineTo(e1.x, e1.y); ctx.lineTo(e2.x, e2.y); ctx.closePath();
+  ctx.clip();
+  ctx.transform(a, c, b, d, e, f);
+  ctx.drawImage(img, 0, 0);
+  ctx.restore();
+}
+function drawBuildingFront(b, basis){
+  const crop = buildingCrop(b);
+  if (!crop) return;
+  const off = DEPTH.par * b.dep, offP = DEPTH.parP * b.dep;
+  const N = 8, M = 6, S = [], D = [];
+  for (let j = 0; j <= M; j++){
+    S.push([]); D.push([]);
+    for (let i = 0; i <= N; i++){
+      const ye = bilerp2(b.tl, b.tr, b.br, b.bl, i / N, j / M);
+      const pr = project(ye[0], ye[1], basis);
+      D[j].push(pr ? { x: pr.x + off, y: pr.y + offP } : null);
+      S[j].push([(ye[0] / (Math.PI * 2) + 0.5) * 3840 - b.px[0],
+                 (0.5 - ye[1] / Math.PI) * 1920 - b.px[1]]);
+    }
+  }
+  for (let j = 0; j < M; j++) for (let i = 0; i < N; i++){
+    const d00 = D[j][i], d10 = D[j][i + 1], d11 = D[j + 1][i + 1], d01 = D[j + 1][i];
+    if (!d00 || !d10 || !d11 || !d01) continue;
+    drawTriImg(crop, S[j][i], S[j][i + 1], S[j + 1][i + 1], d00, d10, d11);
+    drawTriImg(crop, S[j][i], S[j + 1][i + 1], S[j + 1][i], d00, d11, d01);
+  }
+}
+function drawBuildingSide(b, basis){
+  if (!b.side) return;
+  // oblique fade: the fake strip's projection shears badly when the building
+  // is far off-axis, so the side only shows near the building's own view
+  let offAxis = cam.yaw - (b.tl[0] + b.br[0]) / 2;
+  offAxis = Math.abs(Math.atan2(Math.sin(offAxis), Math.cos(offAxis)));
+  const vis = Math.max(0, Math.min(1, (1.0 - offAxis) / 0.35));
+  if (vis <= 0.01) return;
+  b._vis = vis;
+  const off = DEPTH.par * b.dep, offP = DEPTH.parP * b.dep;
+  // peripheral guard: near the frame edge the projection stretches a side
+  // strip into a balloon — skip it there (the front face still pops)
+  const edgePr = project(b.side > 0 ? b.tr[0] : b.tl[0], (b.tl[1] + b.bl[1]) / 2, basis);
+  if (!edgePr || edgePr.z < 0.30) return;
+  const topW = Math.abs(b.tr[0] - b.tl[0]);
+  const nearT = b.side > 0 ? b.tr : b.tl, nearB = b.side > 0 ? b.br : b.bl;
+  const midE = (nearT[1] + nearB[1]) / 2;
+  // thin extruded edge: a wide pano-space 'wall' warps into a floating slab,
+  // so the side is a narrow strip whose far edge also shrinks toward the
+  // edge's mid-elevation — off-axis projection stretches vertical spans, and
+  // the shrink keeps the strip inside the building's silhouette
+  const farT = [nearT[0] + b.side * b.sw * topW, midE + (nearT[1] - midE) * 0.72];
+  const farB = [nearB[0] + b.side * b.sw * topW, midE + (nearB[1] - midE) * 0.72];
+  const P = [nearT, farT, farB, nearB];
+  const NC = 4, NR = 4, D = [];
+  for (let j = 0; j <= NR; j++){
+    D.push([]);
+    for (let i = 0; i <= NC; i++){
+      const ye = bilerp2(P[0], P[1], P[2], P[3], i / NC, j / NR);
+      const pr = project(ye[0], ye[1], basis);
+      D[j].push(pr ? { x: pr.x + off, y: pr.y + offP } : null);
+    }
+  }
+  if (D[0].some(p => !p) || D[NR].some(p => !p)) return;
+  const sidePxW = Math.abs(D[0][NC].x - D[0][0].x);
+  if (sidePxW > W * 0.34) return;
+  // shaded facade tone (lifted a touch so shadowed facades don't go black),
+  // vertical gradient, and an alpha fade across the strip — darkest at the
+  // shared edge, ghosting out at the far edge so it reads as shading
+  const cr = Math.min(255, b.col[0] * 0.74 + 22), cg = Math.min(255, b.col[1] * 0.74 + 22), cb = Math.min(255, b.col[2] * 0.74 + 22);
+  for (let j = 0; j < NR; j++) for (let i = 0; i < NC; i++){
+    const q = [D[j][i], D[j][i + 1], D[j + 1][i + 1], D[j + 1][i]];
+    if (q.some(p => !p)) continue;
+    const f = 1.07 - 0.24 * ((j + 0.5) / NR);
+    const al = (0.88 - 0.58 * ((i + 0.5) / NC)) * (b._vis || 1);
+    ctx.beginPath();
+    ctx.moveTo(q[0].x, q[0].y); ctx.lineTo(q[1].x, q[1].y); ctx.lineTo(q[2].x, q[2].y); ctx.lineTo(q[3].x, q[3].y);
+    ctx.closePath();
+    ctx.fillStyle = 'rgba(' + Math.min(255, Math.round(cr * f)) + ',' + Math.min(255, Math.round(cg * f)) + ',' + Math.min(255, Math.round(cb * f)) + ',' + al.toFixed(3) + ')';
+    ctx.fill();
+    // faint window inset, only when the strip is wide enough to read as a wall
+    const cellW = Math.hypot(q[1].x - q[0].x, q[1].y - q[0].y);
+    if (cellW > 13){
+      const cx = (q[0].x + q[1].x + q[2].x + q[3].x) / 4, cy = (q[0].y + q[1].y + q[2].y + q[3].y) / 4;
+      ctx.beginPath();
+      q.forEach((p, k) => {
+        const x = p.x + (cx - p.x) * 0.45, y = p.y + (cy - p.y) * 0.45;
+        if (k === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      });
+      ctx.closePath();
+      ctx.fillStyle = ((i * 7 + j * 3 + b.n.length) % 5 === 0) ? 'rgba(255,238,180,' + (0.10 * (b._vis || 1)).toFixed(3) + ')' : 'rgba(6,4,14,' + (0.16 * (b._vis || 1)).toFixed(3) + ')';
+      ctx.fill();
+    }
+  }
+}
+function drawDepthBuildings(basis){
+  const list = BUILDINGS[LOCATIONS[G.locIdx].id] || [];
+  for (const b of list){
+    const pr = project((b.tl[0] + b.br[0]) / 2, (b.tl[1] + b.br[1]) / 2, basis);
+    if (!pr) continue;
+    if (pr.x < -W * 0.7 || pr.x > W * 1.7 || pr.y < -H * 0.7 || pr.y > H * 1.7) continue;
+    drawBuildingSide(b, basis);
+    drawBuildingFront(b, basis);
+  }
+}
+function drawPlaneShading(){
+  const focal = (H / 2) / Math.tan(FOV / 2);
+  const horizonY = H / 2 + Math.tan(cam.pitch) * focal;
+  // faint haze band at the horizon — separates buildings from sky
+  let g = ctx.createLinearGradient(0, horizonY - H * 0.09, 0, horizonY + H * 0.07);
+  g.addColorStop(0, 'rgba(190,215,255,0)');
+  g.addColorStop(0.55, 'rgba(190,215,255,0.10)');
+  g.addColorStop(1, 'rgba(190,215,255,0)');
+  ctx.fillStyle = g;
+  ctx.fillRect(0, Math.max(0, horizonY - H * 0.09), W, H * 0.16);
+  // street-level shadow gradient — grounds the scene
+  const y0 = horizonY + H * 0.06;
+  if (y0 < H){
+    g = ctx.createLinearGradient(0, y0, 0, H);
+    g.addColorStop(0, 'rgba(6,3,16,0)');
+    g.addColorStop(1, 'rgba(6,3,16,0.30)');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, Math.max(0, y0), W, H - Math.max(0, y0));
+  }
+}
+function blobShadow(x, y, rx, ry, alpha){
+  if (rx < 1 || alpha <= 0.01) return;
+  const g = ctx.createRadialGradient(x, y, 0, x, y, rx);
+  g.addColorStop(0, 'rgba(0,0,10,' + alpha.toFixed(3) + ')');
+  g.addColorStop(0.7, 'rgba(0,0,10,' + (alpha * 0.55).toFixed(3) + ')');
+  g.addColorStop(1, 'rgba(0,0,10,0)');
+  ctx.save();
+  ctx.translate(x, y); ctx.scale(1, ry / rx); ctx.translate(-x, -y);
+  ctx.fillStyle = g;
+  ctx.beginPath(); ctx.arc(x, y, rx, 0, Math.PI * 2); ctx.fill();
+  ctx.restore();
+}
+function drawSpriteShadows(basis){
+  for (const w of G.walkers){
+    if (!w.alive) continue;
+    const wp = walkerPos(w), pr = project(wp.yaw, wp.elev, basis);
+    if (!pr) continue;
+    const hPx = Math.tan(wp.angR) * pr.focal * 2, k = 1 - w.dist;
+    blobShadow(pr.x, pr.y + hPx * 0.52, hPx * 0.62, hPx * 0.15, 0.34 + 0.22 * k);
+  }
+  for (const d of G.divers){
+    if (!d.alive) continue;
+    const dp = diverPos(d);
+    if (dp.elev > 0.62) continue; // only once it's low enough to throw a street shadow
+    const pr = project(dp.yaw, -0.13, basis);
+    if (!pr) continue;
+    const hf = Math.max(0, Math.min(1, (dp.elev + 0.13) / 1.11)); // 0 at street, 1 high
+    const rPx = Math.tan(dp.angR) * pr.focal, rr = rPx * (1.15 - hf * 0.55);
+    blobShadow(pr.x, pr.y, rr, rr * 0.30, 0.38 * (1 - hf * 0.75));
+  }
+  for (const p of G.pickups){
+    if (!p.alive) continue;
+    const pp = pickupPos(p), pr = project(pp.yaw, -0.13, basis);
+    if (!pr) continue;
+    const hf = Math.max(0, Math.min(1, (pp.elev + 0.13) / 1.1));
+    const rPx = Math.tan(pp.angR) * pr.focal;
+    blobShadow(pr.x, pr.y, rPx * 0.95, rPx * 0.28, 0.30 * (1 - hf * 0.6));
+  }
+}
+const PARAPET_BLOCKS = [0.55, 0.8, 0.45, 1.0, 0.6, 0.85, 0.5, 0.95, 0.65, 0.75, 0.5, 0.9];
+function drawParapet(){
+  const baseH = H * 0.040, shift = DEPTH.par * 1.7; // nearest layer: shifts most, against the look direction
+  const segW = (W + 120) / PARAPET_BLOCKS.length;
+  let x = -60 + shift;
+  ctx.beginPath();
+  ctx.moveTo(x - 4, H + 2);
+  for (let i = 0; i < PARAPET_BLOCKS.length; i++){
+    const bh = baseH * (0.6 + PARAPET_BLOCKS[i] * 0.5);
+    ctx.lineTo(x, H - bh); ctx.lineTo(x + segW, H - bh);
+    x += segW;
+  }
+  ctx.lineTo(x + 4, H + 2);
+  ctx.closePath();
+  ctx.fillStyle = '#07070f';
+  ctx.fill();
+  ctx.strokeStyle = 'rgba(140,160,200,0.20)';
+  ctx.lineWidth = 1.5;
+  ctx.stroke();
+}
+
+
 /* ============================== RENDER ============================== */
 function drawSaucer(x, y, r, row, t, seed){
   const w = r * 2, h = r * 1.06;
@@ -1030,6 +1309,9 @@ function drawPickup(x, y, r, type, t){
 function render(now){
   // --- pano ---
   const basis = cameraBasis();
+  const rdt = Math.min(0.05, (now - (render._lt || now)) / 1000 || 0.016);
+  render._lt = now;
+  updateParallax(rdt);
   if (glTex){
     gl.uniform3f(uBasis.F, basis.F[0], basis.F[1], basis.F[2]);
     gl.uniform3f(uBasis.R, basis.R[0], basis.R[1], basis.R[2]);
@@ -1044,6 +1326,11 @@ function render(now){
   if (G.shake > 0) ctx.translate((Math.random()-0.5) * 14 * G.shake, (Math.random()-0.5) * 10 * G.shake);
   const t = now / 1000;
   if (G.state === 'playing' || G.state === 'waveclear' || G.state === 'over' || G.state === 'advance'){
+    if (DEPTH.on){
+      drawDepthBuildings(basis);
+      drawPlaneShading();
+      drawSpriteShadows(basis);
+    }
     // mothership — biggest thing in the sky, drawn first (farthest)
     if (G.mothership && G.mothership.alive){
       const ms = G.mothership;
@@ -1120,6 +1407,7 @@ function render(now){
       drawPickup(pr.x, pr.y, rPx, p.type, t + p.yaw);
     }
   }
+  if (DEPTH.on && (G.state === 'playing' || G.state === 'waveclear' || G.state === 'over' || G.state === 'advance')) drawParapet();
   // particles
   for (const p of G.particles){
     ctx.globalAlpha = Math.max(0, p.life / p.max);
@@ -1236,6 +1524,8 @@ window.__game = {
   G, cam, project, cameraBasis, invaderPos, diverPos, walkerPos, pickupPos,
   startGame, startWave, shootAt, collectTargets, LOCATIONS, TEST,
   setTest(opts){ if (opts.small !== undefined) TEST.small = !!opts.small; if (opts.fast !== undefined) TEST.fast = !!opts.fast; },
+  DEPTH, BUILDINGS,
+  setDepth(on){ DEPTH.on = !!on; if (!on){ DEPTH.par = 0; DEPTH.parP = 0; DEPTH.vel = 0; DEPTH.velP = 0; } },
 };
 
 glInit();
