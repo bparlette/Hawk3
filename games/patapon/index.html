@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>PATAPON — Drum of the Earth</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html, body { width:100%; height:100%; overflow:hidden; background:#1a0b2e; touch-action:none; overscroll-behavior:none;
+    font-family:"Trebuchet MS","Segoe UI",Verdana,sans-serif; -webkit-user-select:none; user-select:none; }
+  #game { position:fixed; inset:0; display:block; }
+  /* ---------- drum pads ---------- */
+  #pads { position:fixed; left:0; right:0; bottom:0; height:19vh; min-height:104px; display:flex; gap:8px;
+    padding:8px 10px calc(8px + env(safe-area-inset-bottom)); z-index:1100; }
+  .pad { flex:1; border-radius:18px; border:3px solid rgba(255,255,255,.85); color:#fff; cursor:pointer;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px;
+    font-weight:900; letter-spacing:1px; touch-action:none; position:relative; overflow:hidden;
+    box-shadow:0 6px 0 rgba(0,0,0,.45), inset 0 -10px 24px rgba(0,0,0,.35); transition:transform .05s; }
+  .pad .syl { font-size:clamp(14px,5.4vw,34px); text-shadow:0 2px 0 rgba(0,0,0,.5); white-space:nowrap; }
+  .pad .key { font-size:clamp(10px,1.7vh,13px); opacity:.85; font-weight:700; }
+  .pad.hit { transform:scale(.93); filter:brightness(1.7); }
+  #pad-pata  { background:linear-gradient(180deg,#e2543e,#a82c14); }
+  #pad-chaka { background:linear-gradient(180deg,#f2a007,#b96f00); }
+  #pad-don   { background:linear-gradient(180deg,#7a4fd0,#47248f); }
+  #pad-pon   { background:linear-gradient(180deg,#2e9e5b,#146636); }
+  /* ---------- overlays ---------- */
+  .overlay { position:fixed; inset:0; z-index:1200; display:flex; flex-direction:column; align-items:center;
+    justify-content:center; text-align:center; padding:20px; background:radial-gradient(ellipse at 50% 35%, rgba(60,16,80,.88), rgba(10,2,20,.96)); color:#fff; }
+  .overlay.hidden { display:none; }
+  .title { font-size:clamp(44px,11vh,96px); font-weight:900; letter-spacing:4px; color:#ffd23e;
+    text-shadow:0 4px 0 #c1440e, 0 8px 0 rgba(0,0,0,.45), 0 0 44px rgba(255,160,40,.55); }
+  .subtitle { font-size:clamp(15px,2.6vh,22px); margin-top:6px; color:#ffe9b0; font-weight:700; letter-spacing:2px; }
+  .cmds { margin:22px 0 6px; display:flex; flex-direction:column; gap:7px; font-size:clamp(13px,2.3vh,18px); font-weight:800; }
+  .cmds .row { background:rgba(255,255,255,.09); border:2px solid rgba(255,255,255,.25); border-radius:12px; padding:7px 16px; }
+  .cmds b.pata{color:#ff8a70}.cmds b.pon{color:#7fe2a4}.cmds b.chaka{color:#ffc95e}.cmds b.don{color:#c4a6ff}
+  .bigbtn { margin-top:24px; font-size:clamp(26px,5vh,42px); font-weight:900; letter-spacing:2px; color:#2a1503;
+    background:linear-gradient(180deg,#ffd23e,#ff9d00); border:4px solid #fff3c4; border-radius:20px;
+    padding:16px 54px; cursor:pointer; box-shadow:0 8px 0 #a85b00, 0 14px 34px rgba(0,0,0,.6); touch-action:none; }
+  .bigbtn:active { transform:translateY(5px); box-shadow:0 3px 0 #a85b00; }
+  .hint { margin-top:16px; font-size:clamp(12px,2vh,15px); opacity:.85; max-width:560px; line-height:1.45; }
+  #endTitle { font-size:clamp(38px,9vh,80px); }
+</style>
+</head>
+<body>
+<canvas id="game"></canvas>
+
+<div id="pads">
+  <div class="pad" id="pad-pata"  data-drum="PATA"><span class="syl">PATA</span><span class="key">&#8592; / A</span></div>
+  <div class="pad" id="pad-chaka" data-drum="CHAKA"><span class="syl">CHAKA</span><span class="key">&#8593; / S</span></div>
+  <div class="pad" id="pad-don"   data-drum="DON"><span class="syl">DON</span><span class="key">&#8595; / D</span></div>
+  <div class="pad" id="pad-pon"   data-drum="PON"><span class="syl">PON</span><span class="key">&#8594; / F</span></div>
+</div>
+
+<div class="overlay" id="menu">
+  <div class="title">PATAPON</div>
+  <div class="subtitle">&#129345; DRUM OF THE EARTH &#129345;</div>
+  <div class="cmds">
+    <div class="row"><b class="pata">PATA</b> <b class="pata">PATA</b> <b class="pata">PATA</b> <b class="pon">PON</b> &nbsp;&#10132;&nbsp; MARCH!</div>
+    <div class="row"><b class="pon">PON</b> <b class="pon">PON</b> <b class="pata">PATA</b> <b class="pon">PON</b> &nbsp;&#10132;&nbsp; ATTACK!</div>
+    <div class="row"><b class="chaka">CHAKA</b> <b class="chaka">CHAKA</b> <b class="pata">PATA</b> <b class="pon">PON</b> &nbsp;&#10132;&nbsp; DEFEND!</div>
+    <div class="row"><b class="don">DON</b> <b class="don">DON</b> <b class="chaka">CHAKA</b> <b class="chaka">CHAKA</b> &nbsp;&#10132;&nbsp; CHARGE!</div>
+  </div>
+  <button class="bigbtn" id="startBtn">&#129345; START &#129345;</button>
+  <div class="hint">Drum on the BEAT — watch the flashing frame. Land a full 4-beat chant and your tribe obeys.
+    Chain perfect chants to build the combo&hellip; at 5, FEVER! March right, slay the great beast Dodonga.
+    Keys: &#8592;&#8593;&#8595;&#8594; or A S D F. Sound on!</div>
+</div>
+
+<div class="overlay hidden" id="endScreen">
+  <div class="title" id="endTitle">VICTORY!</div>
+  <div class="subtitle" id="endSub"></div>
+  <button class="bigbtn" id="againBtn">PLAY AGAIN</button>
+</div>
+
+<script>
+"use strict";
+/* ============================================================
+   PATAPON — rhythm-command strategy. All rhythm timing is read
+   from the Web Audio clock (audioCtx.currentTime), never timers.
+   ============================================================ */
+const TAU = Math.PI*2;
+const canvas = document.getElementById('game');
+const ctx2d = canvas.getContext('2d');
+let W=0, H=0, DPR=1, PADH=120;
+function resize(){
+  DPR = Math.min(window.devicePixelRatio||1, 2);
+  W = window.innerWidth; H = window.innerHeight;
+  canvas.width = W*DPR; canvas.height = H*DPR;
+  canvas.style.width = W+'px'; canvas.style.height = H+'px';
+  ctx2d.setTransform(DPR,0,0,DPR,0,0);
+  PADH = document.getElementById('pads').offsetHeight || Math.round(H*0.19);
+}
+window.addEventListener('resize', resize);
+
+/* ---------------- AUDIO ---------------- */
+let AC=null, master=null, musicGain=null;
+function ensureAudio(){
+  if (AC) { if (AC.state==='suspended') AC.resume(); return; }
+  try { if (navigator.audioSession) navigator.audioSession.type='playback'; } catch(e){}
+  AC = new (window.AudioContext||window.webkitAudioContext)();
+  master = AC.createGain(); master.gain.value = 0.9; master.connect(AC.destination);
+  musicGain = AC.createGain(); musicGain.gain.value = 0.5; musicGain.connect(master);
+  startMusicScheduler();
+}
+function env(g, t, a, peak, d){ g.gain.setValueAtTime(0.0001,t); g.gain.linearRampToValueAtTime(peak,t+a);
+  g.gain.exponentialRampToValueAtTime(0.0001, t+a+d); }
+function tone(freq0, freq1, t, dur, type, peak, dest){
+  const o=AC.createOscillator(), g=AC.createGain();
+  o.type=type||'sine'; o.frequency.setValueAtTime(freq0,t);
+  o.frequency.exponentialRampToValueAtTime(Math.max(freq1,1), t+dur);
+  env(g,t,0.004,peak,dur); o.connect(g); g.connect(dest||master); o.start(t); o.stop(t+dur+0.05);
+}
+function noiseBurst(t, dur, freq, q, peak, type){
+  const len = Math.max(1,(dur*AC.sampleRate)|0), buf = AC.createBuffer(1,len,AC.sampleRate), d = buf.getChannelData(0);
+  for (let i=0;i<len;i++) d[i]=(Math.random()*2-1)*(1-i/len);
+  const src=AC.createBufferSource(); src.buffer=buf;
+  const f=AC.createBiquadFilter(); f.type=type||'bandpass'; f.frequency.value=freq; f.Q.value=q;
+  const g=AC.createGain(); env(g,t,0.003,peak,dur);
+  src.connect(f); f.connect(g); g.connect(master); src.start(t);
+}
+/* four distinct drum voices */
+function playDrum(name, when){
+  if (!AC) return; const t = when||AC.currentTime;
+  if (name==='PATA'){ tone(210,72,t,0.16,'sine',0.85); noiseBurst(t,0.05,900,1,0.20); }
+  else if (name==='PON'){ tone(150,44,t,0.24,'sine',1.0); tone(320,90,t,0.06,'triangle',0.3); noiseBurst(t,0.04,500,1,0.22); }
+  else if (name==='CHAKA'){ noiseBurst(t,0.13,6500,0.8,0.5,'highpass'); noiseBurst(t+0.03,0.09,5200,0.8,0.3,'highpass'); }
+  else if (name==='DON'){ tone(96,30,t,0.55,'sine',1.1); tone(64,28,t,0.6,'triangle',0.6); noiseBurst(t,0.08,240,1,0.3,'lowpass'); }
+}
+/* cute chant voice blip per syllable */
+const VOICE_FREQ = { PATA:520, PON:392, CHAKA:660, DON:300 };
+function chantBlip(name, t, vol){
+  if (!AC) return;
+  const f = VOICE_FREQ[name]||440;
+  tone(f, f*1.18, t, 0.11, 'square', vol||0.10);
+  tone(f*2, f*2.2, t, 0.08, 'sine', (vol||0.10)*0.6);
+}
+function sfx(kind){
+  if (!AC) return; const t=AC.currentTime;
+  if (kind==='hit'){ noiseBurst(t,0.08,1800,1,0.35); tone(300,120,t,0.08,'triangle',0.3); }
+  if (kind==='hurt'){ tone(200,60,t,0.2,'sawtooth',0.25); }
+  if (kind==='fever'){ [523,659,784,1046].forEach((f,i)=>tone(f,f,t+i*0.07,0.22,'square',0.16)); }
+  if (kind==='fail'){ tone(220,110,t,0.25,'square',0.12); }
+  if (kind==='roar'){ tone(80,40,t,0.7,'sawtooth',0.5); noiseBurst(t,0.6,300,0.7,0.4,'lowpass'); }
+  if (kind==='win'){ [392,523,659,784,1046].forEach((f,i)=>tone(f,f,t+i*0.11,0.3,'square',0.18)); }
+}
+/* background groove, scheduled on the audio clock */
+let musicNextBeat = -1;
+function startMusicScheduler(){
+  setInterval(()=>{
+    if (!AC || state!=='playing') return;
+    const ahead = AC.currentTime + 0.25;
+    if (musicNextBeat < 0) musicNextBeat = Math.ceil(beatFloat());
+    while (beatTime(musicNextBeat) < ahead){
+      const t = beatTime(musicNextBeat), m = musicNextBeat % 4;
+      // soft shaker every beat, kick on 1
+      const nb = AC.createBufferSource(); const len=(0.05*AC.sampleRate)|0;
+      const buf=AC.createBuffer(1,len,AC.sampleRate), d=buf.getChannelData(0);
+      for (let i=0;i<len;i++) d[i]=(Math.random()*2-1)*(1-i/len);
+      nb.buffer=buf; const f=AC.createBiquadFilter(); f.type='highpass'; f.frequency.value=7000;
+      const g=AC.createGain(); env(g,t,0.002, fever?0.20:0.10, 0.05);
+      nb.connect(f); f.connect(g); g.connect(musicGain); nb.start(t);
+      if (m===0) tone(120,50,t,0.2,'sine',0.35,musicGain);
+      if (fever){ const bass=[110,110,130.8,98][m]; tone(bass,bass,t,0.3,'triangle',0.30,musicGain);
+        if (m%2===0) tone(bass*3,bass*3,t+BEAT/2,0.12,'square',0.07,musicGain); }
+      musicNextBeat++;
+    }
+  }, 90);
+}
+
+/* ---------------- BEAT CLOCK ---------------- */
+const BPM = 120, BEAT = 60/BPM;               // 0.5 s per beat
+let beatZero = 0;                              // audio time of beat 0
+function beatFloat(){ return AC ? (AC.currentTime - beatZero)/BEAT : 0; }
+function beatTime(b){ return beatZero + b*BEAT; }
+const HIT_WINDOW = 0.17, PERFECT_WINDOW = 0.075;
+
+/* ---------------- GAME STATE ---------------- */
+let state = 'menu';           // menu | playing | won | lost
+let combo = 0, fever = false, feverTimer = 0;
+let lastCommand = null, commandUntilBeat = -1, commandName = '';
+let measures = {};            // measureIdx -> {slots:[{drum,off}|null x4], spoiled:bool}
+let curMeasure = -1;
+let chantEcho = [];           // recent syllables for HUD
+let hitLog = [];              // verification: every drum hit with its beat offset
+let feedback = '', feedbackT = 0;
+let worldX = 0, distance = 980;   // distance from army front to boss
+let shake = 0, elapsed = 0, startPerf = 0;
+const COMMANDS = {
+  MARCH:  ['PATA','PATA','PATA','PON'],
+  ATTACK: ['PON','PON','PATA','PON'],
+  DEFEND: ['CHAKA','CHAKA','PATA','PON'],
+  CHARGE: ['DON','DON','CHAKA','CHAKA'],
+};
+function groundY(){ return H - PADH - Math.max(46, H*0.07); }
+
+/* ---------------- ARMY ---------------- */
+let units = [], projectiles = [], particles = [], floaters = [];
+function makeArmy(){
+  units = []; projectiles = []; particles = []; floaters = [];
+  const kinds = ['tate','tate','tate','yari','yari','yari','yumi','yumi','yumi'];
+  kinds.forEach((k,i)=>{
+    units.push({ kind:k, col:i%3, row:(i/3)|0, hp: k==='tate'?64:44, maxhp: k==='tate'?64:44,
+      cool: Math.random()*0.6, phase: Math.random()*TAU, dead:false, lunge:0, hurtT:0 });
+  });
+  units.push({ kind:'hata', col:1, row:-1, hp:50, maxhp:50, cool:0, phase:0, dead:false, lunge:0, hurtT:0 });
+}
+function armyAlive(){ return units.some(u=>!u.dead); }
+function armyHP(){ return units.reduce((s,u)=>s+Math.max(0,u.hp),0); }
+function armyMaxHP(){ return units.reduce((s,u)=>s+u.maxhp,0); }
+function frontX(){ return W<560 ? W*0.37 : W*0.30; }
+function unitPos(u){
+  const gy = groundY();
+  const fx = frontX(), rowGap = W<560 ? 37 : 50;
+  if (u.kind==='hata') return { x: fx+56, y: gy-6 };
+  return { x: fx - u.row*rowGap - (u.col%2)*10, y: gy - (u.col)*2 + u.row*3 };
+}
+/* ---------------- ENEMIES ---------------- */
+let boss = null, tribes = [];
+function makeBoss(){ boss = { hp:780, maxhp:780, x:0, atkT:2.6, hurtT:0, jaw:0, dead:false, deathT:0, breathT:0 }; tribes=[]; }
+function bossX(){ return frontX() + 92 + distance; }
+function spawnTribe(){
+  tribes.push({ hp:26, x: bossX()-140-Math.random()*80, cool:1+Math.random(), hurtT:0, phase:Math.random()*TAU, dead:false });
+}
+
+/* ---------------- INPUT ---------------- */
+function hitDrum(name){
+  ensureAudio();
+  if (state!=='playing') { playDrum(name); flashPad(name); return; }
+  const t = AC.currentTime;
+  playDrum(name); chantBlip(name, t, 0.09); flashPad(name);
+  const bf = (t - beatZero)/BEAT;
+  const nearest = Math.round(bf), off = (bf - nearest)*BEAT;   // seconds off the beat
+  if (nearest < 0) return;                                     // before the first beat: ignore
+  hitLog.push({ drum:name, beat:nearest, off:+off.toFixed(3) }); if (hitLog.length>60) hitLog.shift();
+  const mIdx = Math.floor(nearest/4), slot = ((nearest%4)+4)%4;
+  if (!measures[mIdx]) measures[mIdx] = { slots:[null,null,null,null], spoiled:false };
+  const M = measures[mIdx];
+  if (Math.abs(off) > HIT_WINDOW){ M.spoiled = true; spawnFloater(W/2, H*0.3, 'OFF BEAT!', '#ff6b6b'); }
+  else if (M.slots[slot]) { M.spoiled = true; }                 // double-hit same beat
+  else M.slots[slot] = { drum:name, off:off };
+  chantEcho.push({ syl:name, t:performance.now(), perfect: Math.abs(off)<=PERFECT_WINDOW });
+  if (chantEcho.length>8) chantEcho.shift();
+  spawnRing(name);
+}
+function flashPad(name){
+  const el = document.querySelector('.pad[data-drum="'+name+'"]');
+  if (!el) return; el.classList.add('hit'); setTimeout(()=>el.classList.remove('hit'),110);
+}
+const KEYMAP = { ArrowLeft:'PATA', ArrowUp:'CHAKA', ArrowDown:'DON', ArrowRight:'PON',
+                 KeyA:'PATA', KeyS:'CHAKA', KeyD:'DON', KeyF:'PON' };
+window.addEventListener('keydown', e=>{
+  const d = KEYMAP[e.code]; if (!d || e.repeat) return; e.preventDefault(); hitDrum(d);
+});
+document.querySelectorAll('.pad').forEach(p=>{
+  p.addEventListener('pointerdown', e=>{ e.preventDefault(); hitDrum(p.dataset.drum); });
+});
+document.addEventListener('gesturestart', e=>e.preventDefault());
+document.addEventListener('dblclick', e=>e.preventDefault());
+document.addEventListener('touchmove', e=>{ if (e.target===canvas) e.preventDefault(); }, { passive:false });
+
+/* ---------------- COMMAND EVALUATION ---------------- */
+function evaluateMeasure(mIdx){
+  const M = measures[mIdx]; delete measures[mIdx];
+  for (const k in measures) if (+k < mIdx-1) delete measures[k];
+  if (!M) { breakCombo(''); return; }
+  const seq = M.slots.map(s=>s?s.drum:null);
+  if (M.spoiled || seq.some(s=>!s)) { breakCombo(M.spoiled?'✖ OFF BEAT':'✖ INCOMPLETE'); return; }
+  let name=null;
+  for (const k in COMMANDS) if (COMMANDS[k].every((d,i)=>d===seq[i])) name=k;
+  if (!name){ breakCombo('✖ WRONG CHANT'); return; }
+  const perfect = M.slots.every(s=>Math.abs(s.off)<=PERFECT_WINDOW);
+  combo += perfect ? 2 : 1;
+  if (combo>bestCombo) bestCombo = combo;
+  executeCommand(name, perfect);
+}
+function breakCombo(why){
+  if (combo>=3 && why) { feedback = why; feedbackT = 1.4; }
+  if (fever){ fever=false; spawnFloater(W/2, H*0.24, 'FEVER LOST', '#aaa'); }
+  combo = 0; if (why) sfx('fail');
+}
+function executeCommand(name, perfect){
+  lastCommand = name; commandName = name;
+  commandUntilBeat = Math.floor(beatFloat()) + 4;
+  feedback = (perfect?'PERFECT! ':'') + name + '!'; feedbackT = 1.6;
+  // army chants it back
+  if (AC){ const t0 = AC.currentTime+0.05; COMMANDS[name].forEach((d,i)=>chantBlip(d, t0+i*0.11, 0.13)); }
+  if (!fever && combo>=5){
+    fever = true; sfx('fever');
+    spawnFloater(W/2, H*0.2, '★ FEVER! ★', '#ffd23e');
+    for (let i=0;i<26;i++) burst(W*0.3, groundY()-40, '#ffd23e');
+  }
+  if (name==='CHARGE'){ units.forEach(u=>u.cool=Math.min(u.cool,0.25)); }
+}
+function commandActive(name){ return lastCommand===name && beatFloat() < commandUntilBeat; }
+
+/* ---------------- FX helpers ---------------- */
+function burst(x,y,color,n){ for(let i=0;i<(n||8);i++){ const a=Math.random()*TAU, s=40+Math.random()*150;
+  particles.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-60,life:0.5+Math.random()*0.4,t:0,color,r:2+Math.random()*3}); } }
+function spawnFloater(x,y,text,color){ floaters.push({x,y,text,color,t:0,life:1.3}); }
+let rings=[];
+function spawnRing(name){ const el=document.querySelector('.pad[data-drum="'+name+'"]'); if(!el) return;
+  const r=el.getBoundingClientRect(); rings.push({x:r.left+r.width/2,y:r.top+10,t:0}); }
+
+/* ---------------- COMBAT UPDATE ---------------- */
+function armyFrontX(){ return frontX() + 92; }
+function update(dt){
+  if (state!=='playing') return;
+  elapsed += dt;
+  const bf = beatFloat();
+  const mIdx = Math.floor(bf/4);
+  if (curMeasure<0) curMeasure = mIdx;
+  if (mIdx>curMeasure){ evaluateMeasure(curMeasure); curMeasure = mIdx; }
+  if (feedbackT>0) feedbackT-=dt;
+  // --- movement ---
+  const blockedByTribe = tribes.some(t=>!t.dead && t.x - armyFrontX() < 130);
+  if (commandActive('MARCH') && distance>235 && !blockedByTribe){
+    const sp = (fever?118:78)*dt; distance -= sp; worldX += sp;
+    if (Math.random()<dt*8) particles.push({x:armyFrontX()-60+Math.random()*90, y:groundY()+6,
+      vx:-30-Math.random()*30, vy:-12-Math.random()*20, life:0.5, t:0, color:'rgba(190,150,90,0.7)', r:3});
+  }
+  if (distance<235) distance=235;
+  // --- tribe spawns while approaching ---
+  if (distance>420 && tribes.filter(t=>!t.dead).length<2 && Math.random()<dt*0.25) spawnTribe();
+  // --- units attack ---
+  const atk = commandActive('ATTACK'), chg = commandActive('CHARGE');
+  units.forEach(u=>{
+    if (u.dead) return; u.cool-=dt; if (u.hurtT>0) u.hurtT-=dt; if (u.lunge>0) u.lunge-=dt*4;
+    if (!atk || u.cool>0) return;
+    const p = unitPos(u);
+    const dmgMul = (fever?2:1) * (chg?1.5:1);
+    const cdMul = fever?0.65:1;
+    // pick target: nearest tribe in range else boss if in range
+    let tgt = null, tx = 1e9;
+    tribes.forEach(t=>{ if(!t.dead && t.x-p.x<430 && t.x-p.x>-20 && t.x<tx){ tx=t.x; tgt=t; } });
+    const bInRange = boss && !boss.dead && (bossX()-120) - p.x < 520;
+    if (u.kind==='yari'){
+      const targetX = tgt? tx : (bInRange? bossX()-90 : null);
+      if (targetX!==null){ u.cool = 1.05*cdMul; u.lunge=1;
+        projectiles.push({type:'spear', x:p.x+14, y:p.y-26, vx:(targetX-p.x)*1.9, vy:-190, target:tgt, dmg:8*dmgMul}); }
+    } else if (u.kind==='yumi'){
+      const targetX = tgt? tx : (bInRange? bossX()-70 : null);
+      if (targetX!==null){ u.cool = 1.25*cdMul; u.lunge=1;
+        projectiles.push({type:'arrow', x:p.x+12, y:p.y-30, vx:(targetX-p.x)*2.1, vy:-230, target:tgt, dmg:7*dmgMul}); }
+    } else if (u.kind==='tate'){
+      u.cool = 0.85*cdMul;
+      if (tgt && tx-p.x<170){ hurtEnemy(tgt, 8*dmgMul); u.lunge=1; burst(tx, groundY()-24,'#fff',5); sfx('hit'); }
+      else if (bInRange && (bossX()-150)-p.x<190){ hurtBoss(8*dmgMul); u.lunge=1; burst(bossX()-140, groundY()-40,'#fff',6); sfx('hit'); }
+    }
+  });
+  // --- projectiles ---
+  projectiles = projectiles.filter(pr=>{
+    pr.x += pr.vx*dt; pr.y += pr.vy*dt; pr.vy += 620*dt;
+    let hit = false;
+    if (pr.target && !pr.target.dead){ if (Math.abs(pr.x-pr.target.x)<22 && pr.y>groundY()-52){ hurtEnemy(pr.target, pr.dmg); hit=true; } }
+    else if (boss && !boss.dead){ if (pr.x>bossX()-190 && pr.x<bossX()+90 && pr.y>groundY()-170){ hurtBoss(pr.dmg); hit=true; } }
+    if (pr.y>groundY()+4) hit=true;
+    if (hit) burst(pr.x, pr.y, '#ffe27a', 5);
+    return !hit;
+  });
+  // --- tribes act ---
+  tribes.forEach(t=>{
+    if (t.dead) return; if (t.hurtT>0) t.hurtT-=dt; t.cool-=dt;
+    const gap = t.x - armyFrontX();
+    if (gap>96) t.x -= 34*dt;
+    else if (t.cool<=0){ t.cool = 1.5; damageArmy(6, 1); burst(armyFrontX(), groundY()-26, '#ff9a9a', 6); }
+  });
+  tribes = tribes.filter(t=>!t.dead || t.hurtT>-1.2);
+  // --- boss acts ---
+  if (boss && !boss.dead){
+    if (boss.hurtT>0) boss.hurtT-=dt;
+    boss.jaw = Math.max(0, boss.jaw - dt*2);
+    boss.atkT -= dt;
+    if (boss.atkT<=0 && distance>330){ boss.atkT = 1.2; }  // too far away to strike: it just watches
+    else if (boss.atkT<=0){
+      boss.atkT = fever? 3.8 : 3.1;
+      boss.jaw = 1; sfx('roar'); shake = Math.max(shake, 6);
+      if (Math.random()<0.45){ // fire breath
+        boss.breathT = 0.8; damageArmy(9, 3);
+        for(let i=0;i<16;i++) particles.push({x:bossX()-150, y:groundY()-95, vx:-260-Math.random()*160,
+          vy:(Math.random()-0.3)*90, life:0.5, t:0, color: i%2?'#ff7b2e':'#ffc93e', r:4+Math.random()*4});
+      } else damageArmy(13, 2); // bite / stomp
+    }
+    if (boss.breathT>0) boss.breathT-=dt;
+  }
+  if (boss && boss.dead){ boss.deathT += dt; if (boss.deathT>1.6 && state==='playing') endGame(true); }
+  // --- particles / floaters ---
+  particles = particles.filter(p=>{ p.t+=dt; p.x+=p.vx*dt; p.y+=p.vy*dt; p.vy+=300*dt; return p.t<p.life; });
+  floaters = floaters.filter(f=>{ f.t+=dt; f.y-=34*dt; return f.t<f.life; });
+  rings = rings.filter(r=>{ r.t+=dt; return r.t<0.45; });
+  if (shake>0) shake = Math.max(0, shake - dt*14);
+}
+function hurtEnemy(t, dmg){ t.hp-=dmg; t.hurtT=0.22; if (t.hp<=0 && !t.dead){ t.dead=true; burst(t.x, groundY()-24,'#ffd23e',12); } }
+function hurtBoss(dmg){ if (!boss||boss.dead) return; boss.hp-=dmg; boss.hurtT=0.12;
+  if (boss.hp<=0){ boss.dead=true; boss.deathT=0; sfx('roar'); shake=12; burst(bossX()-40, groundY()-90,'#ffd23e',40); } }
+function damageArmy(dmg, nFront){
+  const def = commandActive('DEFEND');
+  const real = def? Math.round(dmg*0.3) : dmg;
+  const alive = units.filter(u=>!u.dead && u.kind!=='hata');
+  alive.sort((a,b)=> (b.row+b.col) - (a.row+a.col)); // front-ish first (tate row0 drawn front)
+  const front = units.filter(u=>!u.dead).sort((a,b)=>unitPos(b).x-unitPos(a).x).slice(0,nFront);
+  front.forEach(u=>{ u.hp-=real; u.hurtT=0.4; if (u.hp<=0 && !u.dead){ u.dead=true; burst(unitPos(u).x, unitPos(u).y-16,'#888',14); } });
+  if (front.length) sfx('hurt');
+  if (!armyAlive()) endGame(false);
+}
+function endGame(won){
+  state = won? 'won':'lost'; sfx(won?'win':'fail');
+  document.getElementById('endTitle').textContent = won? 'VICTORY!' : 'THE TRIBE FALLS…';
+  document.getElementById('endSub').textContent = won?
+    'Dodonga is slain! Time '+Math.floor(elapsed/60)+':'+String(Math.floor(elapsed%60)).padStart(2,'0')+' · Best combo x'+bestCombo :
+    'The Patapons have fallen. Drum them back to glory!';
+  document.getElementById('endScreen').classList.remove('hidden');
+}
+let bestCombo = 0;
+
+/* ---------------- START / RESTART ---------------- */
+function startGame(){
+  ensureAudio();
+  document.getElementById('menu').classList.add('hidden');
+  document.getElementById('endScreen').classList.add('hidden');
+  makeArmy(); makeBoss();
+  combo=0; bestCombo=0; fever=false; lastCommand=null; measures={}; chantEcho=[];
+  distance=980; worldX=0; elapsed=0; shake=0;
+  beatZero = AC.currentTime + 0.6;               // first beat lands 0.6s in
+  musicNextBeat = -1; curMeasure = -1;
+  state='playing'; startPerf = performance.now();
+}
+document.getElementById('startBtn').addEventListener('pointerdown', e=>{ e.preventDefault(); startGame(); });
+document.getElementById('againBtn').addEventListener('pointerdown', e=>{ e.preventDefault(); startGame(); });
+
+/* ============================================================
+   RENDERING — silhouette tribal style
+   ============================================================ */
+function sRand(n){ const x = Math.sin(n*127.1+311.7)*43758.5453; return x - Math.floor(x); }
+function draw(){
+  const gy = groundY();
+  const bf = state==='playing' ? beatFloat() : performance.now()/500;
+  const phase = bf - Math.floor(bf);
+  const pulse = Math.max(0, 1 - phase*2.6);            // 1 right on the beat
+  ctx2d.save();
+  if (shake>0) ctx2d.translate((Math.random()-0.5)*shake, (Math.random()-0.5)*shake);
+  // --- sky ---
+  const sky = ctx2d.createLinearGradient(0,0,0,gy);
+  sky.addColorStop(0,'#2e1065'); sky.addColorStop(0.45,'#93335f');
+  sky.addColorStop(0.75,'#e2543e'); sky.addColorStop(1,'#ff9d45');
+  ctx2d.fillStyle = sky; ctx2d.fillRect(-20,-20,W+40,gy+22);
+  // --- giant sun ---
+  const sunX=W*0.74, sunY=gy*0.42, sunR=Math.min(W,H)*0.19;
+  ctx2d.fillStyle='rgba(255,214,110,0.28)'; ctx2d.beginPath(); ctx2d.arc(sunX,sunY,sunR*1.5,0,TAU); ctx2d.fill();
+  ctx2d.fillStyle='#ffd66e'; ctx2d.beginPath(); ctx2d.arc(sunX,sunY,sunR,0,TAU); ctx2d.fill();
+  ctx2d.fillStyle='rgba(226,84,62,0.35)';
+  for (let i=0;i<3;i++){ const yy=sunY+sunR*(0.15+i*0.3); ctx2d.fillRect(sunX-sunR, yy, sunR*2, sunR*0.07); }
+  // --- birds crossing the sky ---
+  ctx2d.strokeStyle='rgba(20,8,24,0.8)'; ctx2d.lineWidth=2.4; ctx2d.lineCap='round';
+  const bt = performance.now()/1000;
+  for (let i=0;i<3;i++){
+    const bx = ((bt*(26+i*9) + i*370) % (W+240)) - 120, by = gy*0.16 + i*34 + Math.sin(bt*1.3+i)*6;
+    const f = Math.sin(bt*7+i*2)*5;
+    ctx2d.beginPath(); ctx2d.moveTo(bx-9, by+f); ctx2d.quadraticCurveTo(bx-3, by-3, bx, by);
+    ctx2d.quadraticCurveTo(bx+3, by-3, bx+9, by+f); ctx2d.stroke();
+  }
+  // --- far hills (parallax 0.15) ---
+  ctx2d.fillStyle='#4a2358';
+  ctx2d.beginPath(); ctx2d.moveTo(-20,gy);
+  const off1 = worldX*0.15;
+  for (let x=-20;x<=W+20;x+=14){ const n = Math.sin((x+off1)*0.006)*26 + Math.sin((x+off1)*0.017)*10; ctx2d.lineTo(x, gy-86+n); }
+  ctx2d.lineTo(W+20,gy); ctx2d.closePath(); ctx2d.fill();
+  // --- mid layer: acacia trees + rocks (parallax 0.45) ---
+  const off2 = worldX*0.45, tile2=340;
+  ctx2d.fillStyle='#2c1230';
+  for (let i=Math.floor(off2/tile2)-1; i<Math.floor(off2/tile2)+W/tile2+2; i++){
+    const x = i*tile2 - off2 + sRand(i)*120, r = sRand(i*3);
+    if (r<0.55){ // acacia
+      const th = 74+sRand(i*7)*36;
+      ctx2d.fillRect(x-3, gy-th, 6, th);
+      ctx2d.beginPath(); ctx2d.ellipse(x, gy-th-8, 56+sRand(i*9)*22, 13, 0, 0, TAU); ctx2d.fill();
+      ctx2d.beginPath(); ctx2d.ellipse(x+22, gy-th-18, 34, 9, 0, 0, TAU); ctx2d.fill();
+    } else if (r<0.8){ ctx2d.beginPath(); ctx2d.moveTo(x-26,gy); ctx2d.lineTo(x-8,gy-26-sRand(i*5)*14); ctx2d.lineTo(x+16,gy-12); ctx2d.lineTo(x+28,gy); ctx2d.closePath(); ctx2d.fill(); }
+  }
+  // --- ground ---
+  const grd = ctx2d.createLinearGradient(0,gy,0,H);
+  grd.addColorStop(0,'#571f14'); grd.addColorStop(0.25,'#3a140d'); grd.addColorStop(1,'#180806');
+  ctx2d.fillStyle=grd; ctx2d.fillRect(-20,gy,W+40,H-gy+20);
+  ctx2d.fillStyle='#ffb35c'; ctx2d.fillRect(-20,gy,W+40,3);
+  // ground tufts / bones (parallax 1.0)
+  const tile3=90;
+  ctx2d.strokeStyle='rgba(0,0,0,0.55)'; ctx2d.lineWidth=2;
+  for (let i=Math.floor(worldX/tile3)-1; i<Math.floor(worldX/tile3)+W/tile3+2; i++){
+    const x = i*tile3 - worldX + sRand(i*13)*40, r=sRand(i*17);
+    if (r<0.5){ for(let b=0;b<3;b++){ ctx2d.beginPath(); ctx2d.moveTo(x+b*4-4, gy+12);
+      ctx2d.quadraticCurveTo(x+b*4-2, gy+2, x+b*6-6, gy-4-sRand(i+b)*5); ctx2d.stroke(); } }
+    else if (r<0.62){ ctx2d.fillStyle='rgba(230,220,200,0.5)';
+      ctx2d.beginPath(); ctx2d.ellipse(x, gy+16, 9, 3.4, 0.4, 0, TAU); ctx2d.fill(); ctx2d.fillStyle='#000'; }
+  }
+  // --- boss ---
+  if (boss) drawBoss(bf);
+  // --- tribes ---
+  tribes.forEach(t=>drawTribe(t, bf));
+  // --- army (back row first) ---
+  const sorted = [...units].sort((a,b)=>unitPos(a).x-unitPos(b).x);
+  sorted.forEach(u=>drawPatapon(u, bf, pulse));
+  // --- projectiles ---
+  projectiles.forEach(pr=>{
+    const ang = Math.atan2(pr.vy, pr.vx);
+    ctx2d.save(); ctx2d.translate(pr.x, pr.y); ctx2d.rotate(ang);
+    ctx2d.strokeStyle = pr.type==='spear' ? '#0d0d0d' : '#101010'; ctx2d.lineWidth = pr.type==='spear'?3:2;
+    const len = pr.type==='spear'?26:17;
+    ctx2d.beginPath(); ctx2d.moveTo(-len,0); ctx2d.lineTo(len,0); ctx2d.stroke();
+    ctx2d.fillStyle='#e8e4da'; ctx2d.beginPath(); ctx2d.moveTo(len,0); ctx2d.lineTo(len-7,-3.4); ctx2d.lineTo(len-7,3.4); ctx2d.closePath(); ctx2d.fill();
+    ctx2d.restore();
+  });
+  // --- particles ---
+  particles.forEach(p=>{ ctx2d.globalAlpha = Math.max(0,1-p.t/p.life); ctx2d.fillStyle=p.color;
+    ctx2d.beginPath(); ctx2d.arc(p.x,p.y,p.r,0,TAU); ctx2d.fill(); });
+  ctx2d.globalAlpha=1;
+  // --- floaters ---
+  floaters.forEach(f=>{ ctx2d.globalAlpha=Math.max(0,1-f.t/f.life);
+    ctx2d.font='900 26px Trebuchet MS, sans-serif'; ctx2d.textAlign='center';
+    ctx2d.lineWidth=5; ctx2d.strokeStyle='rgba(0,0,0,0.7)'; ctx2d.strokeText(f.text,f.x,f.y);
+    ctx2d.fillStyle=f.color; ctx2d.fillText(f.text,f.x,f.y); });
+  ctx2d.globalAlpha=1;
+  // --- pad rings ---
+  rings.forEach(r=>{ const k=r.t/0.45; ctx2d.strokeStyle='rgba(255,255,255,'+(0.8*(1-k))+')'; ctx2d.lineWidth=3;
+    ctx2d.beginPath(); ctx2d.arc(r.x,r.y,14+k*36,0,TAU); ctx2d.stroke(); });
+  ctx2d.restore();
+  if (state!=='menu') drawHUD(bf, phase, pulse);
+  // --- THE BEAT FRAME: flashes hard on every beat, like the original ---
+  if (state==='playing'){
+    const lw = 5 + pulse*11;
+    ctx2d.lineWidth = lw;
+    ctx2d.strokeStyle = fever ? 'hsla('+((performance.now()/6)%360)+',100%,62%,'+(0.55+0.45*pulse)+')'
+                              : 'rgba(255,255,255,'+(0.30+0.70*pulse)+')';
+    ctx2d.strokeRect(lw/2, lw/2, W-lw, H-lw);
+    if (fever){ ctx2d.lineWidth=3; ctx2d.strokeStyle='rgba(255,210,62,'+(0.4+0.5*pulse)+')';
+      ctx2d.strokeRect(14,14,W-28,H-28); }
+  }
+}
+function drawPatapon(u, bf, pulse){
+  const p = unitPos(u), gy = groundY();
+  const marching = state==='playing' && commandActive('MARCH') && distance>235;
+  const step = marching ? Math.sin(bf*Math.PI + u.phase) : Math.sin(bf*Math.PI*0.5 + u.phase)*0.25;
+  const bob = marching ? Math.abs(Math.sin(bf*Math.PI + u.phase))*3.4 : pulse*1.6;
+  const x = p.x + (u.lunge>0 ? Math.sin(u.lunge*Math.PI)*16 : 0), y = gy - bob;
+  ctx2d.save(); ctx2d.translate(x, y);
+  if (u.dead){ ctx2d.globalAlpha=0.55; ctx2d.rotate(1.35); ctx2d.translate(0,-2); }
+  // shadow
+  ctx2d.fillStyle='rgba(0,0,0,0.35)'; ctx2d.beginPath(); ctx2d.ellipse(0, 3, 15, 4, 0, 0, TAU); ctx2d.fill();
+  // legs
+  ctx2d.strokeStyle = u.hurtT>0 ? '#ffdddd' : '#0a0a0a'; ctx2d.lineWidth=3.4; ctx2d.lineCap='round';
+  const l1 = step*7, l2 = -step*7;
+  ctx2d.beginPath(); ctx2d.moveTo(-3,-12); ctx2d.lineTo(-3+l1, 0); ctx2d.lineTo(-1+l1, 0); ctx2d.stroke();
+  ctx2d.beginPath(); ctx2d.moveTo(3,-12); ctx2d.lineTo(3+l2, 0); ctx2d.lineTo(5+l2, 0); ctx2d.stroke();
+  // body
+  const bodyC = u.hurtT>0 ? '#ffb3b3' : '#0a0a0a';
+  ctx2d.fillStyle = bodyC; ctx2d.beginPath(); ctx2d.arc(0,-24,13.5,0,TAU); ctx2d.fill();
+  if (fever && !u.dead){ ctx2d.strokeStyle='rgba(255,210,62,0.9)'; ctx2d.lineWidth=2.4;
+    ctx2d.beginPath(); ctx2d.arc(0,-24,16.5,0,TAU); ctx2d.stroke();
+    ctx2d.fillStyle='#ffd23e'; // fever horns
+    ctx2d.beginPath(); ctx2d.moveTo(-9,-34); ctx2d.lineTo(-13,-44); ctx2d.lineTo(-4,-37); ctx2d.closePath(); ctx2d.fill();
+    ctx2d.beginPath(); ctx2d.moveTo(9,-34); ctx2d.lineTo(13,-44); ctx2d.lineTo(4,-37); ctx2d.closePath(); ctx2d.fill();
+  }
+  // eye (white with black pupil, looks right)
+  ctx2d.fillStyle='#fff'; ctx2d.beginPath(); ctx2d.arc(2.5,-25,6.4,0,TAU); ctx2d.fill();
+  ctx2d.fillStyle='#0a0a0a';
+  if (u.dead){ ctx2d.font='900 9px sans-serif'; ctx2d.textAlign='center'; ctx2d.fillText('×',2.5,-22); }
+  else { ctx2d.beginPath(); ctx2d.arc(4.4,-25,3,0,TAU); ctx2d.fill(); }
+  // gear per class
+  ctx2d.strokeStyle = bodyC; ctx2d.fillStyle = bodyC; ctx2d.lineWidth=3;
+  if (u.kind==='yari'){ // spear + feather
+    const sw = u.lunge>0 ? -0.9 : 0.25 + Math.sin(bf*Math.PI+u.phase)*0.06;
+    ctx2d.save(); ctx2d.translate(9,-22); ctx2d.rotate(sw);
+    ctx2d.beginPath(); ctx2d.moveTo(0,8); ctx2d.lineTo(4,-26); ctx2d.stroke();
+    ctx2d.fillStyle='#e8e4da'; ctx2d.beginPath(); ctx2d.moveTo(4,-26); ctx2d.lineTo(1,-19); ctx2d.lineTo(7,-19); ctx2d.closePath(); ctx2d.fill(); ctx2d.restore();
+    ctx2d.fillStyle='#e2543e'; ctx2d.beginPath(); ctx2d.moveTo(-4,-36); ctx2d.quadraticCurveTo(-12,-46,-6,-50);
+    ctx2d.quadraticCurveTo(-2,-44,-1,-37); ctx2d.closePath(); ctx2d.fill();
+  } else if (u.kind==='tate'){ // shield + sword + helm crest
+    ctx2d.fillStyle = bodyC; roundRectPath(8,-34,13,20,5); ctx2d.fill();
+    ctx2d.fillStyle='#e8e4da'; ctx2d.beginPath(); ctx2d.arc(14.5,-24,2.6,0,TAU); ctx2d.fill();
+    const sw = u.lunge>0 ? 0.9 : 0.15;
+    ctx2d.save(); ctx2d.translate(-8,-20); ctx2d.rotate(sw);
+    ctx2d.beginPath(); ctx2d.moveTo(0,4); ctx2d.lineTo(-3,-14); ctx2d.stroke();
+    ctx2d.fillStyle='#e8e4da'; ctx2d.beginPath(); ctx2d.moveTo(-3,-14); ctx2d.lineTo(-6,-8); ctx2d.lineTo(0,-8); ctx2d.closePath(); ctx2d.fill(); ctx2d.restore();
+    ctx2d.fillStyle='#f2a007'; ctx2d.fillRect(-7,-40,14,4);
+  } else if (u.kind==='yumi'){ // bow + cap
+    ctx2d.save(); ctx2d.translate(11,-24); ctx2d.rotate(u.lunge>0? -0.3 : 0);
+    ctx2d.beginPath(); ctx2d.arc(0,0,11,-1.2,1.2); ctx2d.stroke();
+    ctx2d.lineWidth=1.2; ctx2d.beginPath();
+    ctx2d.moveTo(Math.cos(-1.2)*11, Math.sin(-1.2)*11); ctx2d.lineTo(Math.cos(1.2)*11, Math.sin(1.2)*11); ctx2d.stroke(); ctx2d.restore();
+    ctx2d.fillStyle='#2e9e5b'; ctx2d.beginPath(); ctx2d.arc(0,-33,8,Math.PI,0); ctx2d.fill(); ctx2d.fillRect(-9,-34,18,3);
+  } else if (u.kind==='hata'){ // flag bearer
+    ctx2d.beginPath(); ctx2d.moveTo(6,-14); ctx2d.lineTo(6,-64); ctx2d.stroke();
+    const wav = Math.sin(bf*2.4)*4;
+    ctx2d.fillStyle='#ffd23e'; ctx2d.beginPath(); ctx2d.moveTo(6,-64);
+    ctx2d.quadraticCurveTo(20,-62+ wav, 30,-58+wav); ctx2d.quadraticCurveTo(19,-54, 6,-52); ctx2d.closePath(); ctx2d.fill();
+    ctx2d.fillStyle='#c1440e'; ctx2d.beginPath(); ctx2d.arc(15,-58+wav*0.6,3,0,TAU); ctx2d.fill();
+  }
+  ctx2d.restore();
+}
+function roundRectPath(x,y,w,h,r){ ctx2d.beginPath(); ctx2d.moveTo(x+r,y); ctx2d.arcTo(x+w,y,x+w,y+h,r);
+  ctx2d.arcTo(x+w,y+h,x,y+h,r); ctx2d.arcTo(x,y+h,x,y,r); ctx2d.arcTo(x,y,x+w,y,r); ctx2d.closePath(); }
+function drawTribe(t, bf){
+  const gy=groundY(), step=Math.sin(bf*Math.PI + t.phase);
+  ctx2d.save(); ctx2d.translate(t.x, gy);
+  ctx2d.fillStyle='rgba(0,0,0,0.35)'; ctx2d.beginPath(); ctx2d.ellipse(0,3,16,4,0,0,TAU); ctx2d.fill();
+  const c = t.hurtT>0 ? '#ffcccc' : '#17101c';
+  ctx2d.strokeStyle=c; ctx2d.lineWidth=4; ctx2d.lineCap='round';
+  ctx2d.beginPath(); ctx2d.moveTo(-3,-14); ctx2d.lineTo(-3+step*7,0); ctx2d.stroke();
+  ctx2d.beginPath(); ctx2d.moveTo(3,-14); ctx2d.lineTo(3-step*7,0); ctx2d.stroke();
+  ctx2d.fillStyle=c; ctx2d.beginPath(); ctx2d.arc(0,-27,15,0,TAU); ctx2d.fill();
+  ctx2d.fillStyle='#ff4747'; ctx2d.beginPath(); ctx2d.arc(-3,-28,3.4,0,TAU); ctx2d.fill(); // red eye looks left
+  ctx2d.strokeStyle=c; ctx2d.lineWidth=3; // spear pointing left
+  ctx2d.beginPath(); ctx2d.moveTo(-8,-24); ctx2d.lineTo(-26,-30); ctx2d.stroke();
+  ctx2d.fillStyle='#e8e4da'; ctx2d.beginPath(); ctx2d.moveTo(-26,-30); ctx2d.lineTo(-20,-32); ctx2d.lineTo(-21,-26); ctx2d.closePath(); ctx2d.fill();
+  // bone hair
+  ctx2d.strokeStyle='#e8e4da'; ctx2d.lineWidth=2.4;
+  ctx2d.beginPath(); ctx2d.moveTo(-4,-40); ctx2d.lineTo(4,-46); ctx2d.stroke();
+  ctx2d.beginPath(); ctx2d.arc(-5,-41,2.4,0,TAU); ctx2d.stroke(); ctx2d.beginPath(); ctx2d.arc(5,-47,2.4,0,TAU); ctx2d.stroke();
+  ctx2d.restore();
+  // mini hp
+  if (t.hp<26){ ctx2d.fillStyle='rgba(0,0,0,0.55)'; ctx2d.fillRect(t.x-16, gy-58, 32, 5);
+    ctx2d.fillStyle='#ff4747'; ctx2d.fillRect(t.x-16, gy-58, 32*Math.max(0,t.hp/26), 5); }
+}
+function drawBoss(bf){
+  const gy=groundY(), bx=bossX(), dead=boss.dead;
+  ctx2d.save(); ctx2d.translate(bx, gy);
+  if (dead) { ctx2d.globalAlpha = Math.max(0, 1-boss.deathT*0.5); ctx2d.rotate(-0.12); ctx2d.translate(0, boss.deathT*8); }
+  const c = boss.hurtT>0 ? '#ffe1e1' : '#120d16';
+  const step = Math.sin(bf*Math.PI*0.7);
+  // tail
+  ctx2d.strokeStyle=c; ctx2d.lineWidth=15; ctx2d.lineCap='round';
+  ctx2d.beginPath(); ctx2d.moveTo(66,-92); ctx2d.quadraticCurveTo(128,-84+step*5, 158,-46+Math.sin(bf*1.7)*8); ctx2d.stroke();
+  // legs
+  ctx2d.lineWidth=13;
+  ctx2d.beginPath(); ctx2d.moveTo(-26,-58); ctx2d.lineTo(-30+step*11, 0); ctx2d.stroke();
+  ctx2d.beginPath(); ctx2d.moveTo(30,-58); ctx2d.lineTo(34-step*11, 0); ctx2d.stroke();
+  // body
+  ctx2d.fillStyle=c; ctx2d.beginPath(); ctx2d.ellipse(6,-96, 86, 52, -0.06, 0, TAU); ctx2d.fill();
+  // back spikes
+  for (let i=0;i<6;i++){ const sx=-58+i*22, sy=-138+Math.abs(i-2.5)*7;
+    ctx2d.beginPath(); ctx2d.moveTo(sx-9,sy+10); ctx2d.lineTo(sx, sy-16-(i%2)*6); ctx2d.lineTo(sx+10, sy+10); ctx2d.closePath(); ctx2d.fill(); }
+  // neck + head
+  ctx2d.beginPath(); ctx2d.ellipse(-72,-118, 40, 30, -0.5, 0, TAU); ctx2d.fill();
+  ctx2d.save(); ctx2d.translate(-100,-128); ctx2d.rotate(-0.1 - boss.jaw*0.28);
+  ctx2d.beginPath(); ctx2d.ellipse(-22,0, 36, 15, 0, 0, TAU); ctx2d.fill(); // upper jaw
+  ctx2d.fillStyle='#e8e4da'; // teeth
+  for (let i=0;i<4;i++){ ctx2d.beginPath(); ctx2d.moveTo(-46+i*11, 9); ctx2d.lineTo(-42+i*11, 17); ctx2d.lineTo(-38+i*11, 9); ctx2d.closePath(); ctx2d.fill(); }
+  ctx2d.restore();
+  ctx2d.fillStyle=c; ctx2d.save(); ctx2d.translate(-98,-106); ctx2d.rotate(0.12 + boss.jaw*0.34);
+  ctx2d.beginPath(); ctx2d.ellipse(-18,0, 30, 9, 0, 0, TAU); ctx2d.fill(); ctx2d.restore();
+  // horn + eye
+  ctx2d.beginPath(); ctx2d.moveTo(-96,-146); ctx2d.lineTo(-84,-164); ctx2d.lineTo(-78,-144); ctx2d.closePath(); ctx2d.fill();
+  ctx2d.fillStyle = dead? '#555' : '#ffcf3f'; ctx2d.beginPath(); ctx2d.arc(-88,-130,5.4,0,TAU); ctx2d.fill();
+  ctx2d.fillStyle='#000'; ctx2d.beginPath(); ctx2d.arc(-89,-130,2.4,0,TAU); ctx2d.fill();
+  // fire breath glow
+  if (boss.breathT>0){ const g=ctx2d.createRadialGradient(-140,-100,4,-140,-100,70);
+    g.addColorStop(0,'rgba(255,220,120,0.95)'); g.addColorStop(1,'rgba(255,90,20,0)');
+    ctx2d.fillStyle=g; ctx2d.beginPath(); ctx2d.arc(-140,-100,70,0,TAU); ctx2d.fill(); }
+  ctx2d.restore();
+  // shadow
+  ctx2d.fillStyle='rgba(0,0,0,0.4)'; ctx2d.beginPath(); ctx2d.ellipse(bx+6, gy+4, 104, 9, 0, 0, TAU); ctx2d.fill();
+}
+function drawHUD(bf, phase, pulse){
+  const pad = 14;
+  function bar(x,y,w,h,frac,color,label){
+    ctx2d.fillStyle='rgba(0,0,0,0.55)'; roundRectPath(x-3,y-3,w+6,h+6,8); ctx2d.fill();
+    ctx2d.fillStyle='rgba(255,255,255,0.18)'; ctx2d.fillRect(x,y,w,h);
+    ctx2d.fillStyle=color; ctx2d.fillRect(x,y,w*Math.max(0,Math.min(1,frac)),h);
+    ctx2d.font='900 12px Trebuchet MS, sans-serif'; ctx2d.textAlign='left'; ctx2d.fillStyle='#fff';
+    ctx2d.fillText(label, x+2, y-7);
+  }
+  const small = W<560, barW = Math.min(230, W*(small?0.29:0.32));
+  const dotsY = small? 64:34, comboY = small? 104:76, slotsY = small? 122:88, cmdY = small? 158:134;
+  bar(pad, 30, barW, 13, armyHP()/armyMaxHP(), '#7fe2a4', 'PATAPON  '+Math.ceil(armyHP()));
+  if (boss) bar(W-barW-pad, 30, barW, 13, boss.hp/boss.maxhp, '#ff5d5d', 'DODONGA  '+Math.max(0,Math.ceil(boss.hp)));
+  // beat dots
+  const cur = ((Math.floor(bf)%4)+4)%4;
+  for (let i=0;i<4;i++){ const x=W/2+(i-1.5)*30, y=dotsY, r=i===cur? 9+pulse*4 : 6;
+    ctx2d.fillStyle = i===cur? '#ffd23e' : 'rgba(255,255,255,0.4)';
+    ctx2d.beginPath(); ctx2d.arc(x,y,r,0,TAU); ctx2d.fill();
+    ctx2d.strokeStyle='rgba(0,0,0,0.5)'; ctx2d.lineWidth=2; ctx2d.stroke(); }
+  // current-measure chant slots: fill in as the player drums
+  if (state==='playing'){
+    const mIdx = Math.floor(bf/4), M = measures[mIdx];
+    const cols={PATA:'#e2543e',PON:'#2e9e5b',CHAKA:'#f2a007',DON:'#7a4fd0'};
+    const ini={PATA:'PA',PON:'PO',CHAKA:'CH',DON:'DO'};
+    for (let i=0;i<4;i++){
+      const x = W/2 + (i-1.5)*44 - 19, y = slotsY, s = M && M.slots[i];
+      ctx2d.fillStyle = s? cols[s.drum] : 'rgba(0,0,0,0.45)';
+      roundRectPath(x, y, 38, 24, 7); ctx2d.fill();
+      ctx2d.lineWidth = 2; ctx2d.strokeStyle = (M && M.spoiled)? '#ff4747' : 'rgba(255,255,255,0.75)'; ctx2d.stroke();
+      if (s){ ctx2d.fillStyle='#fff'; ctx2d.font='900 13px Trebuchet MS, sans-serif'; ctx2d.textAlign='center';
+        ctx2d.fillText(ini[s.drum], x+19, y+17); }
+    }
+  }
+  // combo / fever
+  ctx2d.textAlign='center';
+  if (combo>0){ ctx2d.font='900 '+(fever?30:21)+'px Trebuchet MS, sans-serif';
+    ctx2d.lineWidth=6; ctx2d.strokeStyle='rgba(0,0,0,0.65)';
+    const txt = fever? '★ FEVER x'+combo+' ★' : 'COMBO x'+combo;
+    ctx2d.strokeText(txt, W/2, comboY); ctx2d.fillStyle= fever? '#ffd23e':'#fff'; ctx2d.fillText(txt, W/2, comboY); }
+  // active command icon
+  if (lastCommand && beatFloat()<commandUntilBeat){
+    ctx2d.font='900 17px Trebuchet MS, sans-serif'; ctx2d.fillStyle='rgba(255,255,255,0.92)';
+    ctx2d.fillText('♪ '+commandName+' ♪', W/2, cmdY);
+  }
+  // chant echo (this measure so far)
+  const now = performance.now();
+  chantEcho = chantEcho.filter(c=>now-c.t<1900);
+  ctx2d.font='900 19px Trebuchet MS, sans-serif';
+  const cols={PATA:'#ff8a70',PON:'#7fe2a4',CHAKA:'#ffc95e',DON:'#c4a6ff'};
+  chantEcho.forEach((c,i)=>{ const x = W/2 + (i-(chantEcho.length-1)/2)*74;
+    ctx2d.globalAlpha = Math.max(0, 1-(now-c.t)/1900);
+    ctx2d.lineWidth=5; ctx2d.strokeStyle='rgba(0,0,0,0.7)'; ctx2d.strokeText(c.syl, x, H-PADH-14);
+    ctx2d.fillStyle = cols[c.syl]; ctx2d.fillText(c.syl, x, H-PADH-14); });
+  ctx2d.globalAlpha=1;
+  // feedback banner
+  if (feedbackT>0 && feedback){ ctx2d.globalAlpha=Math.min(1,feedbackT);
+    ctx2d.font='900 34px Trebuchet MS, sans-serif';
+    ctx2d.lineWidth=8; ctx2d.strokeStyle='rgba(0,0,0,0.7)'; ctx2d.strokeText(feedback, W/2, H*0.26);
+    ctx2d.fillStyle = feedback.indexOf('✖')===0? '#ff8080':'#ffe27a'; ctx2d.fillText(feedback, W/2, H*0.26);
+    ctx2d.globalAlpha=1; }
+  // distance / blocked hint
+  if (state==='playing' && boss && !boss.dead){
+    ctx2d.font='800 13px Trebuchet MS, sans-serif'; ctx2d.fillStyle='rgba(255,255,255,0.8)';
+    const blocked = tribes.some(t=>!t.dead && t.x - armyFrontX() < 140);
+    const msg = blocked ? 'BLOCKED! ATTACK — PON PON PATA PON!'
+      : distance>240 ? 'DODONGA: '+Math.round(distance-235)+' paces ahead — MARCH!' : 'DODONGA IS HERE — ATTACK!';
+    ctx2d.fillText(msg, W/2, H-PADH-64);
+  }
+}
+/* ---------------- MAIN LOOP ---------------- */
+makeArmy(); makeBoss();
+resize();
+let lastPerf = performance.now();
+function frame(now){
+  const dt = Math.min(0.05, (now-lastPerf)/1000); lastPerf = now;
+  update(dt); draw();
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+/* test / verification hooks */
+window.__patapon = {
+  get state(){ return state; }, get combo(){ return combo; }, get fever(){ return fever; },
+  get lastCommand(){ return lastCommand; }, get distance(){ return distance; },
+  get bossHP(){ return boss? boss.hp : -1; }, get armyHP(){ return armyHP(); },
+  get beatFloat(){ return state==='playing'? beatFloat() : -1; },
+  get beatZero(){ return beatZero; }, get audioTime(){ return AC? AC.currentTime : -1; },
+  timebase(){ return AC? { audio: AC.currentTime, perf: performance.now(), origin: performance.timeOrigin } : null; },
+  debug(){ const ms={}; for (const k in measures) ms[k]={ spoiled: measures[k].spoiled,
+      slots: measures[k].slots.map(s=>s? s.drum+'@'+s.off.toFixed(3) : null) };
+    return { bf: beatFloat(), audio: AC? AC.currentTime: -1, curMeasure, measures: ms, echo: chantEcho.length, hitLog: hitLog.slice() }; },
+  start: startGame, hit: hitDrum,
+};
+</script>
+</body>
+</html>

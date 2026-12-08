@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>BLAST CORPS — Demolition Run</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html,body { width:100%; height:100%; overflow:hidden; background:#0b0e14; font-family:'Arial Black',Arial,sans-serif;
+    touch-action:none; overscroll-behavior:none; position:fixed; inset:0; }
+  #game { position:absolute; inset:0; }
+  canvas { display:block; }
+
+  /* ---------- HUD ---------- */
+  #hud { position:absolute; inset:0; pointer-events:none; z-index:1100; display:none; }
+  #topbar { position:absolute; top:0; left:0; right:0; padding:8px 10px calc(4px) 10px;
+    background:linear-gradient(180deg, rgba(5,8,14,.82), rgba(5,8,14,0)); color:#fff; }
+  #trackWrap { position:relative; height:26px; background:rgba(255,255,255,.14); border:2px solid rgba(255,255,255,.5);
+    border-radius:13px; overflow:visible; margin:2px 2px 6px 2px; }
+  #trackFill { position:absolute; left:0; top:0; bottom:0; width:0%; border-radius:11px;
+    background:linear-gradient(90deg,#ffb300,#ff5722); transition:width .2s linear; }
+  #trackCarrier { position:absolute; top:50%; transform:translate(-50%,-50%); font-size:20px; z-index:3;
+    filter:drop-shadow(0 0 3px #000); }
+  #trackSite { position:absolute; right:-4px; top:50%; transform:translateY(-50%); font-size:18px; z-index:3; }
+  .tick { position:absolute; top:50%; width:9px; height:9px; transform:translate(-50%,-50%) rotate(45deg);
+    background:#ff1744; border:1px solid #fff; z-index:2; }
+  .tick.down { background:#555; border-color:#999; }
+  #hudRow { display:flex; justify-content:space-between; align-items:flex-start; gap:8px; }
+  .chip { background:rgba(5,10,20,.72); border:2px solid rgba(255,255,255,.35); border-radius:10px;
+    padding:5px 10px; color:#fff; font-size:13px; letter-spacing:.5px; line-height:1.25; }
+  .chip b { color:#ffd54f; font-size:16px; }
+  #chipPath b.danger { color:#ff5252; animation:blink .5s steps(2) infinite; }
+  @keyframes blink { 50% { opacity:.35; } }
+  #vehChip { text-align:right; }
+  #vehChip .vname { color:#81d4fa; font-size:16px; }
+  #vehChip .vsub { font-family:Arial,sans-serif; font-weight:bold; font-size:11px; color:#cfd8dc; }
+  #msg { position:absolute; left:50%; top:22%; transform:translateX(-50%); text-align:center; width:92%;
+    color:#fff; font-size:clamp(22px,6vw,44px); text-shadow:0 3px 0 #b71c1c, 0 6px 18px #000; opacity:0;
+    transition:opacity .25s; pointer-events:none; }
+  #msg small { display:block; font-family:Arial,sans-serif; font-weight:bold; font-size:clamp(13px,3.4vw,19px);
+    color:#ffe082; text-shadow:0 2px 6px #000; margin-top:6px; }
+  #swapPrompt { position:absolute; left:50%; bottom:24%; transform:translateX(-50%); background:rgba(5,10,20,.85);
+    border:2px solid #ffd54f; color:#fff; border-radius:12px; padding:10px 18px; font-size:16px; display:none;
+    text-align:center; }
+  #swapPrompt b { color:#ffd54f; }
+
+  /* ---------- Touch controls ---------- */
+  #touch { position:absolute; inset:0; z-index:1200; display:none; }
+  #stickBase { position:absolute; width:120px; height:120px; border-radius:50%; border:3px solid rgba(255,255,255,.45);
+    background:rgba(255,255,255,.08); display:none; transform:translate(-50%,-50%); }
+  #stickKnob { position:absolute; width:56px; height:56px; border-radius:50%; background:rgba(255,255,255,.55);
+    border:3px solid rgba(255,255,255,.8); display:none; transform:translate(-50%,-50%); }
+  .tbtn { position:absolute; border-radius:50%; border:3px solid rgba(255,255,255,.65); color:#fff;
+    font-family:'Arial Black',Arial,sans-serif; display:flex; align-items:center; justify-content:center;
+    text-align:center; user-select:none; -webkit-user-select:none; pointer-events:auto; }
+  #btnAction { right:22px; bottom:30px; width:104px; height:104px; font-size:17px; background:rgba(255,87,34,.55); }
+  #btnAction.on { background:rgba(255,87,34,.95); }
+  #btnSwap { right:140px; bottom:96px; width:76px; height:76px; font-size:13px; background:rgba(33,150,243,.55); }
+  #btnSwap.on { background:rgba(33,150,243,.95); }
+  #btnBrake { right:44px; bottom:150px; width:76px; height:76px; font-size:13px; background:rgba(120,120,120,.5); }
+  #btnBrake.on { background:rgba(180,180,180,.9); }
+
+  /* ---------- Screens ---------- */
+  .screen { position:absolute; inset:0; z-index:2000; display:flex; flex-direction:column; align-items:center;
+    justify-content:center; text-align:center; padding:20px; color:#fff;
+    background:radial-gradient(ellipse at 50% 35%, rgba(38,50,80,.93), rgba(5,8,14,.97) 75%); }
+  .screen h1 { font-size:clamp(38px,11vw,76px); letter-spacing:2px; color:#ffd54f;
+    text-shadow:0 4px 0 #b71c1c, 0 8px 26px #000; line-height:1.02; }
+  .screen h1 span { color:#ff5722; }
+  .screen p { font-family:Arial,sans-serif; font-weight:bold; font-size:clamp(14px,4vw,19px); color:#cfd8dc;
+    max-width:560px; margin:14px 0 6px 0; line-height:1.45; }
+  .screen p b { color:#ffd54f; }
+  .bigbtn { pointer-events:auto; margin-top:16px; min-width:min(78vw,340px); padding:18px 26px; font-size:clamp(20px,6vw,28px);
+    font-family:'Arial Black',Arial,sans-serif; color:#fff; background:linear-gradient(180deg,#ff7043,#d84315);
+    border:3px solid #ffd54f; border-radius:16px; box-shadow:0 6px 0 #7f1d1d, 0 10px 24px rgba(0,0,0,.6); cursor:pointer; }
+  .bigbtn:active { transform:translateY(4px); box-shadow:0 2px 0 #7f1d1d; }
+  .bigbtn.blue { background:linear-gradient(180deg,#42a5f5,#1565c0); box-shadow:0 6px 0 #0d2f57, 0 10px 24px rgba(0,0,0,.6); }
+  .bigbtn.locked { filter:grayscale(.9) brightness(.6); }
+  .bigbtn small { display:block; font-family:Arial,sans-serif; font-weight:bold; font-size:13px; color:#ffe082; margin-top:4px; }
+  #overScreen, #winScreen { display:none; }
+  .stat { font-family:Arial,sans-serif; font-weight:bold; font-size:17px; color:#ffe082; margin-top:8px; }
+</style>
+</head>
+<body>
+<div id="game"></div>
+
+<div id="hud">
+  <div id="topbar">
+    <div id="trackWrap"><div id="trackFill"></div><div id="trackCarrier">🚛</div><div id="trackSite">☢️</div></div>
+    <div id="hudRow">
+      <div class="chip" id="chipPath">IN PATH: <b>0</b><br><span style="font-family:Arial;font-weight:bold;font-size:11px;color:#cfd8dc">CARRIER <span id="distTxt">0m</span> OUT</span></div>
+      <div class="chip" id="vehChip"><span class="vname">BULLDOZER</span><br><span class="vsub">RAM THE BLADE INTO BUILDINGS</span></div>
+    </div>
+  </div>
+  <div id="msg"></div>
+  <div id="swapPrompt">Press <b>E</b> / <b>SWAP</b><br>to take the <b id="swapName">BACKLASH</b></div>
+</div>
+
+<div id="touch">
+  <div id="stickBase"></div><div id="stickKnob"></div>
+  <div class="tbtn" id="btnAction">ACTION</div>
+  <div class="tbtn" id="btnSwap">SWAP</div>
+  <div class="tbtn" id="btnBrake">BRAKE</div>
+</div>
+
+<div class="screen" id="titleScreen">
+  <h1>BLAST<br><span>CORPS</span></h1>
+  <p>A runaway <b>nuclear missile carrier</b> is crawling toward the blast site — and the road is full of buildings.
+  Smash every building in its path before it arrives. <b>Swap demolition vehicles</b> to get the job done.</p>
+  <p>🚜 Bulldozer rams &nbsp;•&nbsp; 🚚 Backlash powerslides its rear &nbsp;•&nbsp; 🏗️ Skyfall drops the ball &nbsp;•&nbsp; 🚀 Ramdozer speed-rams</p>
+  <button class="bigbtn" id="btnL1">▶ LEVEL 1<small>OZARK FLATS — learn the ropes</small></button>
+  <button class="bigbtn blue locked" id="btnL2">🔒 LEVEL 2<small>CRESCENT CITY — clear level 1 to unlock</small></button>
+  <p style="font-size:12px;color:#90a4ae">Drive: WASD / arrows or left-thumb stick &nbsp;•&nbsp; ACTION: Space &nbsp;•&nbsp; Swap vehicle: E (drive up to another vehicle)</p>
+</div>
+
+<div class="screen" id="overScreen">
+  <h1>☢️<br><span>DETONATION!</span></h1>
+  <p id="overTxt">The carrier hit a building and the missile went up.</p>
+  <div class="stat" id="overStat"></div>
+  <button class="bigbtn" id="btnRetry">↻ TRY AGAIN</button>
+  <button class="bigbtn blue" id="btnOverMenu">MENU</button>
+</div>
+
+<div class="screen" id="winScreen">
+  <h1>PATH<br><span>CLEAR!</span></h1>
+  <p>The carrier rolled through safely. The city owes you one.</p>
+  <div class="stat" id="winStat"></div>
+  <button class="bigbtn" id="btnNext">▶ NEXT LEVEL</button>
+  <button class="bigbtn blue" id="btnWinMenu">MENU</button>
+</div>
+
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+
+/* ============================================================
+   BLAST CORPS — faithful-core recreation
+   Runaway nuke carrier + vehicle-swap demolition.
+   ============================================================ */
+
+// ---------- tiny utils ----------
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const lerp=(a,b,t)=>a+(b-a)*t;
+const rand=(a,b)=>a+Math.random()*(b-a);
+const dist2=(ax,az,bx,bz)=>{const dx=ax-bx,dz=az-bz;return dx*dx+dz*dz;};
+
+// ---------- audio (procedural Web Audio, no files) ----------
+const AU = {
+  ctx:null, master:null, engOsc:null, engGain:null,
+  init(){
+    if(this.ctx) { if(this.ctx.state==='suspended') this.ctx.resume(); return; }
+    try{
+      if(navigator.audioSession) navigator.audioSession.type='playback';
+      const C = window.AudioContext||window.webkitAudioContext; if(!C) return;
+      this.ctx = new C(); this.master = this.ctx.createGain(); this.master.gain.value=.5;
+      this.master.connect(this.ctx.destination);
+      // engine hum
+      this.engOsc = this.ctx.createOscillator(); this.engOsc.type='sawtooth'; this.engOsc.frequency.value=40;
+      const f=this.ctx.createBiquadFilter(); f.type='lowpass'; f.frequency.value=220;
+      this.engGain=this.ctx.createGain(); this.engGain.gain.value=0;
+      this.engOsc.connect(f); f.connect(this.engGain); this.engGain.connect(this.master); this.engOsc.start();
+    }catch(e){}
+  },
+  engine(speedNorm, load){
+    if(!this.ctx||!this.engOsc) return;
+    const t=this.ctx.currentTime;
+    this.engOsc.frequency.setTargetAtTime(38+speedNorm*85+load*12, t, .08);
+    this.engGain.gain.setTargetAtTime(.015+speedNorm*.05, t, .1);
+  },
+  noise(dur, vol, freq, type='lowpass', sweepTo=null){
+    if(!this.ctx) return;
+    const c=this.ctx, t=c.currentTime, len=Math.max(1,(dur*c.sampleRate)|0);
+    const buf=c.createBuffer(1,len,c.sampleRate), d=buf.getChannelData(0);
+    for(let i=0;i<len;i++) d[i]=(Math.random()*2-1)*(1-i/len);
+    const src=c.createBufferSource(); src.buffer=buf;
+    const f=c.createBiquadFilter(); f.type=type; f.frequency.setValueAtTime(freq,t);
+    if(sweepTo) f.frequency.exponentialRampToValueAtTime(sweepTo,t+dur);
+    const g=c.createGain(); g.gain.setValueAtTime(vol,t); g.gain.exponentialRampToValueAtTime(.001,t+dur);
+    src.connect(f); f.connect(g); g.connect(this.master); src.start();
+  },
+  thud(vol=.5,freq=120){ if(!this.ctx)return; const c=this.ctx,t=c.currentTime;
+    const o=c.createOscillator(); o.type='sine'; o.frequency.setValueAtTime(freq,t);
+    o.frequency.exponentialRampToValueAtTime(35,t+.28);
+    const g=c.createGain(); g.gain.setValueAtTime(vol,t); g.gain.exponentialRampToValueAtTime(.001,t+.3);
+    o.connect(g); g.connect(this.master); o.start(); o.stop(t+.32); this.noise(.18,vol*.6,900); },
+  crash(v=1){ this.thud(.4+.4*v, 150); this.noise(.35,.5*v,2400,'lowpass',300); },
+  crumble(){ this.noise(.9,.55,700,'lowpass',120); this.thud(.5,80); },
+  explosion(){ this.noise(1.6,1,3000,'lowpass',60); this.thud(1,110);
+    setTimeout(()=>this.noise(1.2,.6,500,'lowpass',50),120); },
+  beep(f=880,d=.09,v=.18){ if(!this.ctx)return; const c=this.ctx,t=c.currentTime;
+    const o=c.createOscillator(); o.type='square'; o.frequency.value=f;
+    const g=c.createGain(); g.gain.setValueAtTime(v,t); g.gain.exponentialRampToValueAtTime(.001,t+d);
+    o.connect(g); g.connect(this.master); o.start(); o.stop(t+d+.02); },
+  swap(){ this.beep(660,.08,.2); setTimeout(()=>this.beep(990,.1,.2),80); },
+  jingle(){ [523,659,784,1046].forEach((f,i)=>setTimeout(()=>this.beep(f,.22,.22),i*130)); },
+  alarm(){ this.beep(440,.15,.15); setTimeout(()=>this.beep(440,.15,.15),200); }
+};
+
+// ---------- renderer / scene ----------
+const container=document.getElementById('game');
+const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.75));
+renderer.setSize(innerWidth,innerHeight);
+renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+container.appendChild(renderer.domElement);
+
+const scene=new THREE.Scene();
+scene.background=new THREE.Color(0x87b5d9);
+scene.fog=new THREE.Fog(0x87b5d9, 120, 260);
+const camera=new THREE.PerspectiveCamera(52, innerWidth/innerHeight, .1, 500);
+
+const sun=new THREE.DirectionalLight(0xfff2d9, 2.6);
+sun.position.set(40,70,25); sun.castShadow=true;
+sun.shadow.mapSize.set(1024,1024);
+sun.shadow.camera.left=-80; sun.shadow.camera.right=80; sun.shadow.camera.top=80; sun.shadow.camera.bottom=-80;
+scene.add(sun); scene.add(sun.target);
+scene.add(new THREE.HemisphereLight(0xbfe3ff, 0x51683c, 1.1));
+
+addEventListener('resize',()=>{
+  camera.aspect=innerWidth/innerHeight; camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth,innerHeight);
+});
+
+// ---------- shared materials / helpers ----------
+const MAT={
+  grass:new THREE.MeshLambertMaterial({color:0x69a84f}),
+  dirt:new THREE.MeshLambertMaterial({color:0x9a7d55}),
+  road:new THREE.MeshLambertMaterial({color:0x4a4a52}),
+  path:new THREE.MeshLambertMaterial({color:0xc9a86a}),
+  warn:new THREE.MeshLambertMaterial({color:0xffd54f}),
+  dark:new THREE.MeshLambertMaterial({color:0x22242a}),
+  tire:new THREE.MeshLambertMaterial({color:0x17181c}),
+  glass:new THREE.MeshLambertMaterial({color:0x9fd8ef}),
+  chrome:new THREE.MeshLambertMaterial({color:0xc7ccd4}),
+  red:new THREE.MeshLambertMaterial({color:0xd32f2f}),
+  white:new THREE.MeshLambertMaterial({color:0xf2f2f2}),
+};
+function box(w,h,d,mat,x=0,y=0,z=0,parent=null){
+  const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);
+  m.position.set(x,y,z); m.castShadow=true; m.receiveShadow=true;
+  if(parent) parent.add(m); return m;
+}
+function cyl(rt,rb,h,mat,x=0,y=0,z=0,parent=null,seg=14){
+  const m=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,seg),mat);
+  m.position.set(x,y,z); m.castShadow=true; if(parent) parent.add(m); return m;
+}
+function wheel(r,w,x,y,z,parent){
+  const m=cyl(r,r,w,MAT.tire,x,y,z,parent,12); m.rotation.z=Math.PI/2; return m;
+}
+
+// ============================================================
+//  WORLD / LEVELS
+// ============================================================
+const WORLD=260; // ground size
+let groundGroup=null;
+
+const LEVELS=[
+  { name:'OZARK FLATS', carrierSpeed:2.05,
+    path:[[-105,-40],[-40,-40],[20,-18],[55,10],[105,10]],
+    start:'bulldozer',
+    vehicles:{ bulldozer:[-92,-16,Math.PI/2], backlash:[-58,22,-.4], skyfall:[30,32,2.6], ramdozer:null },
+    // [x,z,w,d,h,hp,color] — path buildings flagged by proximity test at build time
+    buildings:[
+      [-70,-40,10,10,9,60,0xb08968],[-45,-41,11,10,12,80,0x9c6644],[-18,-30,10,11,8,60,0xa8a29e],
+      [8,-22,12,10,13,110,0x78716c],[38,-2,11,11,10,80,0xb08968],[62,10,12,10,14,130,0x8d6e63],
+      [88,10,11,10,9,60,0xa8a29e],
+      // bonus (off-path)
+      [-85,30,10,10,7,50,0xc2b280],[-30,48,12,9,10,70,0x9c6644],[15,55,10,10,8,50,0xa8a29e],
+      [70,42,11,10,11,90,0x78716c],[95,-35,10,10,8,60,0xb08968],[-100,-75,12,10,10,70,0x8d6e63],
+      [40,-58,10,10,7,50,0xc2b280],[-8,8,9,9,6,40,0xa8a29e]
+    ]},
+  { name:'CRESCENT CITY', carrierSpeed:2.6,
+    path:[[-108,60],[-60,58],[-38,20],[-40,-25],[-5,-52],[45,-48],[80,-15],[108,-12]],
+    start:'bulldozer',
+    vehicles:{ bulldozer:[-95,38,2.2], backlash:[-70,-5,-1.2], skyfall:[8,18,3.1], ramdozer:[60,25,-2.4] },
+    buildings:[
+      [-78,59,11,10,11,80,0x9c6644],[-52,44,10,11,9,60,0xa8a29e],[-40,2,12,11,14,130,0x78716c],
+      [-38,-38,11,10,10,80,0xb08968],[-16,-51,12,10,12,110,0x8d6e63],[22,-50,11,11,9,60,0xa8a29e],
+      [58,-38,12,10,15,150,0x78716c],[84,-22,11,10,11,90,0x9c6644],[100,-12,10,10,9,60,0xb08968],
+      // bonus
+      [-95,-20,10,10,8,50,0xc2b280],[-75,85,12,10,10,70,0x9c6644],[-10,70,11,10,12,90,0x78716c],
+      [15,-5,10,10,7,50,0xa8a29e],[48,55,12,11,13,110,0x8d6e63],[88,30,10,10,8,60,0xb08968],
+      [105,55,11,10,10,70,0xa8a29e],[-15,-85,12,10,9,60,0xc2b280],[70,-80,10,10,8,50,0x9c6644],
+      [-100,95,10,10,7,40,0xa8a29e]
+    ]},
+];
+
+// path helpers
+function pathPointAt(pts,d){ // returns {x,z,ang} at arc distance d
+  let acc=0;
+  for(let i=0;i<pts.length-1;i++){
+    const [x1,z1]=pts[i],[x2,z2]=pts[i+1];
+    const len=Math.hypot(x2-x1,z2-z1);
+    if(d<=acc+len||i===pts.length-2){
+      const t=len? clamp((d-acc)/len,0,1):0;
+      return {x:lerp(x1,x2,t), z:lerp(z1,z2,t), ang:Math.atan2(x2-x1,z2-z1), seg:i, total:acc+len};
+    }
+    acc+=len;
+  }
+}
+function pathTotal(pts){ let a=0; for(let i=0;i<pts.length-1;i++) a+=Math.hypot(pts[i+1][0]-pts[i][0],pts[i+1][1]-pts[i][1]); return a; }
+function distToPath(pts,x,z){
+  let best=1e9;
+  for(let i=0;i<pts.length-1;i++){
+    const [x1,z1]=pts[i],[x2,z2]=pts[i+1];
+    const dx=x2-x1,dz=z2-z1,L2=dx*dx+dz*dz;
+    let t=L2?((x-x1)*dx+(z-z1)*dz)/L2:0; t=clamp(t,0,1);
+    best=Math.min(best,Math.hypot(x-(x1+dx*t),z-(z1+dz*t)));
+  } return best;
+}
+
+// ---------- buildings ----------
+let buildings=[];
+const bGeoCache={};
+function buildBuildings(defs, pathPts){
+  buildings=[];
+  for(const [x,z,w,d,h,hp,col] of defs){
+    const g=new THREE.Group(); g.position.set(x,0,z);
+    const mat=new THREE.MeshLambertMaterial({color:col});
+    const body=box(w,h,d,mat,0,h/2,0,g);
+    // roof + window strips for readability
+    box(w+.4,.5,d+.4,MAT.dark,0,h+.2,0,g);
+    const winMat=new THREE.MeshLambertMaterial({color:0xffe9a8, emissive:0x554411});
+    for(let wy=2; wy<h-1; wy+=2.6){
+      const s=box(w+.06,.9,.06,winMat,0,wy,d/2+.02,g); s.castShadow=false;
+      const s2=box(w+.06,.9,.06,winMat,0,wy,-d/2-.02,g); s2.castShadow=false;
+    }
+    const inPath = distToPath(pathPts,x,z) < (9 + Math.max(w,d)/2);
+    const b={ x,z,w,d,h,hp,maxHp:hp, r:Math.max(w,d)*.62, inPath, group:g, body,
+      state:'up', sink:0, tilt:0, shakeT:0, flashT:0 };
+    if(inPath){ // hazard ring so the player can READ the threat
+      const ring=new THREE.Mesh(new THREE.RingGeometry(b.r+.7,b.r+1.5,28),
+        new THREE.MeshBasicMaterial({color:0xff1744,transparent:true,opacity:.85,side:THREE.DoubleSide}));
+      ring.rotation.x=-Math.PI/2; ring.position.y=.12; g.add(ring); b.ring=ring;
+    }
+    scene.add(g); buildings.push(b);
+  }
+}
+function pathRemaining(){ return buildings.filter(b=>b.inPath&&b.state==='up').length; }
+
+// ---------- debris & dust particles ----------
+const debris=[];
+const debrisGeo=new THREE.BoxGeometry(1,1,1);
+function spawnDebris(x,y,z,n,baseCol,spread=6,up=9){
+  for(let i=0;i<n;i++){
+    if(debris.length>420) break;
+    const m=new THREE.Mesh(debrisGeo,new THREE.MeshLambertMaterial({color:baseCol}));
+    const s=rand(.3,1.1); m.scale.set(s,s,s);
+    m.position.set(x+rand(-2,2),y+rand(0,2),z+rand(-2,2));
+    m.userData={vx:rand(-spread,spread),vy:rand(2,up),vz:rand(-spread,spread),
+      rx:rand(-6,6),rz:rand(-6,6),life:rand(1.2,2.4)};
+    m.castShadow=true; scene.add(m); debris.push(m);
+  }
+}
+const dustTex=(()=>{ const c=document.createElement('canvas'); c.width=c.height=64;
+  const g=c.getContext('2d'), gr=g.createRadialGradient(32,32,2,32,32,30);
+  gr.addColorStop(0,'rgba(255,255,255,.85)'); gr.addColorStop(1,'rgba(255,255,255,0)');
+  g.fillStyle=gr; g.fillRect(0,0,64,64); return new THREE.CanvasTexture(c); })();
+const dusts=[];
+function spawnDust(x,z,n=10,big=1){
+  for(let i=0;i<n;i++){
+    if(dusts.length>160) break;
+    const s=new THREE.Sprite(new THREE.SpriteMaterial({map:dustTex,color:0xd8cfc0,transparent:true,opacity:.55,depthWrite:false}));
+    s.position.set(x+rand(-2.5,2.5),rand(.5,2.5),z+rand(-2.5,2.5));
+    const sc=rand(2,4.5)*big; s.scale.set(sc,sc,1);
+    s.userData={vx:rand(-1.6,1.6),vy:rand(.8,2),vz:rand(-1.6,1.6),life:rand(.8,1.6),grow:rand(2,4)};
+    scene.add(s); dusts.push(s);
+  }
+}
+function updateParticles(dt){
+  for(let i=debris.length-1;i>=0;i--){ const m=debris[i],u=m.userData;
+    u.life-=dt; u.vy-=22*dt;
+    m.position.x+=u.vx*dt; m.position.y+=u.vy*dt; m.position.z+=u.vz*dt;
+    if(m.position.y<.3){ m.position.y=.3; u.vy*=-.25; u.vx*=.6; u.vz*=.6; }
+    m.rotation.x+=u.rx*dt; m.rotation.z+=u.rz*dt;
+    if(u.life<=0){ scene.remove(m); m.material.dispose(); debris.splice(i,1); } }
+  for(let i=dusts.length-1;i>=0;i--){ const s=dusts[i],u=s.userData;
+    u.life-=dt; s.position.x+=u.vx*dt; s.position.y+=u.vy*dt; s.position.z+=u.vz*dt;
+    const sc=s.scale.x+u.grow*dt; s.scale.set(sc,sc,1);
+    s.material.opacity=Math.max(0,.55*u.life);
+    if(u.life<=0){ scene.remove(s); s.material.dispose(); dusts.splice(i,1); } }
+}
+
+// ---------- ground / path / props ----------
+function buildGround(level){
+  if(groundGroup){ scene.remove(groundGroup); }
+  groundGroup=new THREE.Group(); scene.add(groundGroup);
+  const g=new THREE.Mesh(new THREE.PlaneGeometry(WORLD,WORLD),MAT.grass);
+  g.rotation.x=-Math.PI/2; g.receiveShadow=true; groundGroup.add(g);
+  // carrier path — draw as ribbon segments
+  const pts=level.path;
+  for(let i=0;i<pts.length-1;i++){
+    const [x1,z1]=pts[i],[x2,z2]=pts[i+1];
+    const len=Math.hypot(x2-x1,z2-z1), ang=Math.atan2(x2-x1,z2-z1);
+    const seg=new THREE.Mesh(new THREE.PlaneGeometry(11,len+2),MAT.path);
+    seg.rotation.x=-Math.PI/2; seg.rotation.z=-ang;
+    seg.position.set((x1+x2)/2,.03,(z1+z2)/2); seg.receiveShadow=true; groundGroup.add(seg);
+    // hazard edge stripes
+    for(const off of [-6,6]){
+      const st=new THREE.Mesh(new THREE.PlaneGeometry(1.1,len),MAT.warn);
+      st.rotation.x=-Math.PI/2; st.rotation.z=-ang;
+      st.position.set((x1+x2)/2+Math.cos(ang)*off,.05,(z1+z2)/2-Math.sin(ang)*off);
+      st.receiveShadow=true; groundGroup.add(st);
+    }
+  }
+  // detonation site pad at path end
+  const end=pts[pts.length-1];
+  const pad=cyl(9,9,.3,MAT.dark,end[0],.15,end[1],groundGroup,24);
+  const padRing=new THREE.Mesh(new THREE.RingGeometry(6.4,8.6,28),
+    new THREE.MeshBasicMaterial({color:0xff1744,side:THREE.DoubleSide}));
+  padRing.rotation.x=-Math.PI/2; padRing.position.set(end[0],.34,end[1]); groundGroup.add(padRing);
+  cyl(1.2,1.6,7,MAT.red,end[0],3.5,end[1],groundGroup,10);
+  // scattered trees (off-path dressing)
+  for(let i=0;i<46;i++){
+    const x=rand(-WORLD/2+6,WORLD/2-6), z=rand(-WORLD/2+6,WORLD/2-6);
+    if(distToPath(pts,x,z)<11) continue;
+    if(buildings.some(b=>dist2(x,z,b.x,b.z)<(b.r+4)**2)) continue;
+    const t=new THREE.Group(); t.position.set(x,0,z);
+    cyl(.35,.5,2.4,new THREE.MeshLambertMaterial({color:0x6d4c41}),0,1.2,0,t,7);
+    const c1=new THREE.Mesh(new THREE.ConeGeometry(rand(1.8,2.6),rand(3.5,5.5),8),
+      new THREE.MeshLambertMaterial({color:0x2e7d32}));
+    c1.position.y=4.4; c1.castShadow=true; t.add(c1);
+    groundGroup.add(t);
+  }
+  // perimeter fence posts
+  for(let x=-WORLD/2;x<=WORLD/2;x+=13){
+    box(1,2.4,1,MAT.dark,x,1.2,-WORLD/2,groundGroup); box(1,2.4,1,MAT.dark,x,1.2,WORLD/2,groundGroup);
+    box(1,2.4,1,MAT.dark,-WORLD/2,1.2,x,groundGroup); box(1,2.4,1,MAT.dark,WORLD/2,1.2,x,groundGroup);
+  }
+}
+
+// ============================================================
+//  VEHICLES
+// ============================================================
+const VEHICLE_DEFS={
+  bulldozer:{ name:'BULLDOZER', sub:'RAM THE BLADE INTO BUILDINGS', color:0xf9a825,
+    topSpeed:15, accel:11, turn:1.55, grip:7, radius:2.6, mass:3,
+    desc:'Blade contact grinds buildings down. Steady, heavy, reliable.' },
+  backlash:{ name:'BACKLASH', sub:'HOLD ACTION + STEER: POWERSLIDE THE REAR IN', color:0x26a69a,
+    topSpeed:19, accel:12, turn:1.9, grip:6, radius:2.7, mass:2.4,
+    desc:'Frontal taps do nothing. Swing the loaded rear end sideways — fastest killer of big buildings.' },
+  skyfall:{ name:'SKYFALL', sub:'ACTION DROPS THE WRECKING BALL', color:0x7e57c2,
+    topSpeed:12, accel:8, turn:1.25, grip:7, radius:2.7, mass:3.4,
+    desc:'Slow crane. One ball drop flattens almost anything in the arc.' },
+  ramdozer:{ name:'RAMDOZER', sub:'SPEED IS DAMAGE — FULL-SEND RAMS', color:0xef5350,
+    topSpeed:27, accel:16, turn:1.7, grip:6.5, radius:2.5, mass:1.8,
+    desc:'Damage scales with impact speed squared. Back up, floor it, hold on.' },
+};
+let vehicles=[], player=null;
+
+function buildVehicleMesh(kind){
+  const g=new THREE.Group(); const D=VEHICLE_DEFS[kind];
+  const bodyMat=new THREE.MeshLambertMaterial({color:D.color});
+  if(kind==='bulldozer'){
+    box(3.4,1.1,4.6,bodyMat,0,1.15,0,g);
+    box(2.2,1.3,2.0,MAT.dark,0,2.3,-.4,g);
+    box(1.8,.9,1.6,MAT.glass,0,2.35,-.35,g);
+    const blade=box(4.6,1.7,.4,MAT.chrome,0,.95,2.9,g); blade.rotation.x=-.18;
+    box(.5,1.2,.5,MAT.dark,-1.5,.9,2.2,g); box(.5,1.2,.5,MAT.dark,1.5,.9,2.2,g);
+    // tracks
+    box(1,1.1,5,MAT.tire,-1.85,.55,0,g); box(1,1.1,5,MAT.tire,1.85,.55,0,g);
+    cyl(.28,.28,1.4,MAT.dark,.9,2.9,-1.9,g,8).rotation.z=Math.PI/2;
+  } else if(kind==='backlash'){
+    // local +Z = forward. Cab at FRONT (+z), loaded dump bed at REAR (-z) — the bed is the weapon.
+    box(3,1,2.2,bodyMat,0,1.3,2.3,g);
+    box(2.2,.8,1.6,MAT.glass,0,2,2.3,g);
+    box(3.4,1.7,4.4,bodyMat,0,1.6,-.7,g); // dump bed (rear)
+    box(3.5,.35,4.5,MAT.dark,0,2.6,-.7,g);
+    box(2.8,.7,3.6,new THREE.MeshLambertMaterial({color:0x8d6e63}),0,2.75,-.7,g); // rubble load
+    box(3.6,.9,.35,MAT.chrome,0,1,-3.05,g); // reinforced rear bumper
+    wheel(.85,.6,-1.8,.85,2.1,g); wheel(.85,.6,1.8,.85,2.1,g);
+    wheel(.95,.6,-1.85,.95,-2,g); wheel(.95,.6,1.85,.95,-2,g);
+  } else if(kind==='skyfall'){
+    box(3.6,1,5.4,bodyMat,0,1,-.2,g);
+    box(1,1.1,5.8,MAT.tire,-2,.5,-.2,g); box(1,1.1,5.8,MAT.tire,2,.5,-.2,g);
+    box(2.4,1.6,2,MAT.dark,-.4,2,-1.6,g);
+    box(2,.9,1.6,MAT.glass,-.4,2.1,-1.6,g);
+    // crane mast + jib (jib group rotates on ACTION)
+    const jib=new THREE.Group(); jib.position.set(.6,2.6,-1.2); g.add(jib);
+    box(.45,3.4,.45,MAT.dark,0,1.4,0,jib);
+    const arm=box(.4,.4,7.5,MAT.warn,0,3.1,2.8,jib);
+    const cable=cyl(.05,.05,3.4,MAT.dark,0,1.4,6.2,jib,6);
+    const ball=new THREE.Mesh(new THREE.SphereGeometry(1.05,14,12),MAT.dark);
+    ball.position.set(0,-.4,6.2); ball.castShadow=true; jib.add(ball);
+    g.userData.jib=jib; g.userData.ball=ball; g.userData.cable=cable;
+  } else if(kind==='ramdozer'){
+    const wedge=new THREE.Mesh(new THREE.CylinderGeometry(2.4,2.4,3,3,1),bodyMat);
+    wedge.rotation.set(Math.PI/2,0,Math.PI); wedge.scale.set(1,.62,1); wedge.position.set(0,1,1.2);
+    wedge.castShadow=true; g.add(wedge);
+    box(2.8,.9,3.4,bodyMat,0,1,-1.2,g);
+    box(1.9,1,1.7,MAT.glass,0,1.9,-1.3,g);
+    box(3.2,.5,.6,MAT.chrome,0,.8,2.6,g);
+    wheel(.8,.55,-1.7,.8,-1.8,g); wheel(.8,.55,1.7,.8,-1.8,g);
+    wheel(.9,.55,-1.8,.9,1.4,g); wheel(.9,.55,1.8,.9,1.4,g);
+    cyl(.22,.22,1,MAT.chrome,-.7,1.7,-3,g,8); cyl(.22,.22,1,MAT.chrome,.7,1.7,-3,g,8);
+  }
+  // beacon so parked vehicles are findable
+  const beacon=cyl(.16,.16,.5,MAT.red,0,3.6,0,g,8);
+  g.userData.beacon=beacon;
+  return g;
+}
+
+function spawnVehicles(level){
+  for(const v of vehicles) scene.remove(v.group);
+  vehicles=[];
+  for(const kind of Object.keys(VEHICLE_DEFS)){
+    const spot=level.vehicles[kind]; if(!spot) continue;
+    const group=buildVehicleMesh(kind); scene.add(group);
+    const v={ kind, def:VEHICLE_DEFS[kind], group,
+      x:spot[0], z:spot[1], ang:spot[2]||0,
+      vx:0, vz:0, vf:0, vl:0, active:false,
+      slideT:0, ballT:0, ballCd:0, hitCd:0 };
+    group.position.set(v.x,0,v.z); group.rotation.y=v.ang;
+    vehicles.push(v);
+  }
+  player=vehicles.find(v=>v.kind===level.start)||vehicles[0];
+  player.active=true;
+}
+
+// ---------- carrier ----------
+const carrier={ group:null, dist:0, speed:0, total:0, arrived:false };
+function buildCarrier(){
+  if(carrier.group) scene.remove(carrier.group);
+  const g=new THREE.Group();
+  box(3.4,1.6,5,MAT.dark,0,1.4,3.4,g);                    // cab
+  box(2.6,1.1,1.8,MAT.glass,0,2.1,4.6,g);
+  box(3.6,1,9,MAT.chrome,0,1,-2,g);                        // flatbed
+  const missile=cyl(1.25,1.25,8.6,new THREE.MeshLambertMaterial({color:0xe8e8e8}),0,2.9,-2,g,16);
+  missile.rotation.x=Math.PI/2;
+  const nose=new THREE.Mesh(new THREE.ConeGeometry(1.25,2.4,16),MAT.red);
+  nose.rotation.x=Math.PI/2; nose.position.set(0,2.9,3.4); nose.castShadow=true; g.add(nose);
+  cyl(1.25,1.05,.7,MAT.red,0,2.9,-6.5,g,16).rotation.x=Math.PI/2;
+  for(const zz of [4.6,2.6,-3.4,-5.4]){ wheel(1,.6,-2,1,zz,g); wheel(1,.6,2,1,zz,g); }
+  // blinking hazard lights
+  const hl=new THREE.Mesh(new THREE.SphereGeometry(.28,8,8),
+    new THREE.MeshBasicMaterial({color:0xffeb3b}));
+  hl.position.set(0,3.1,5.6); g.add(hl); g.userData.hl=hl;
+  carrier.group=g; scene.add(g);
+}
+
+// ============================================================
+//  GAME STATE
+// ============================================================
+const G={ state:'title', level:0, time:0, demolished:0, warnCd:0,
+  unlocked: parseInt(localStorage.getItem('bc_unlocked')||'1') };
+const $=id=>document.getElementById(id);
+const hud=$('hud'), msgEl=$('msg');
+let msgT=0;
+function showMsg(t,sub='',dur=2.2){ msgEl.innerHTML=t+(sub?`<small>${sub}</small>`:'');
+  msgEl.style.opacity=1; msgT=dur; }
+
+function startLevel(idx){
+  G.level=idx; G.time=0; G.demolished=0; G.warnCd=0;
+  const L=LEVELS[idx];
+  // clear old buildings
+  for(const b of buildings) scene.remove(b.group);
+  buildGround(L);
+  buildBuildings(L.buildings, L.path);
+  buildTicks(L);
+  spawnVehicles(L);
+  buildCarrier();
+  carrier.dist=0; carrier.speed=L.carrierSpeed; carrier.total=pathTotal(L.path); carrier.arrived=false;
+  placeCarrier(0);
+  G.state='playing';
+  $('titleScreen').style.display='none'; $('overScreen').style.display='none'; $('winScreen').style.display='none';
+  hud.style.display='block';
+  if(IS_TOUCH) $('touch').style.display='block';
+  updateVehChip();
+  showMsg(L.name,'CLEAR EVERY BUILDING IN THE CARRIER\'S PATH!',2.6);
+  AU.init();
+}
+function buildTicks(L){
+  const wrap=$('trackWrap');
+  wrap.querySelectorAll('.tick').forEach(e=>e.remove());
+  for(const b of buildings){
+    if(!b.inPath) continue;
+    // nearest arc-distance of building along path → fraction
+    let best=1e9,bd=0,acc=0;
+    for(let i=0;i<L.path.length-1;i++){
+      const [x1,z1]=L.path[i],[x2,z2]=L.path[i+1], len=Math.hypot(x2-x1,z2-z1);
+      const t=clamp(((b.x-x1)*(x2-x1)+(b.z-z1)*(z2-z1))/(len*len||1),0,1);
+      const d=Math.hypot(b.x-(x1+(x2-x1)*t), b.z-(z1+(z2-z1)*t));
+      if(d<best){best=d;bd=acc+len*t;} acc+=len;
+    }
+    b.pathDist=bd;
+    const el=document.createElement('div'); el.className='tick';
+    el.style.left=(bd/pathTotal(L.path)*100)+'%'; wrap.appendChild(el); b.tickEl=el;
+  }
+}
+function placeCarrier(dt){
+  const L=LEVELS[G.level];
+  if(dt) carrier.dist+=carrier.speed*dt;
+  const p=pathPointAt(L.path,carrier.dist);
+  carrier.x=p.x; carrier.z=p.z; carrier.ang=p.ang;
+  carrier.group.position.set(p.x,0,p.z); carrier.group.rotation.y=p.ang;
+  carrier.group.userData.hl.visible = (performance.now()%600)<300;
+  carrier.frontX=p.x+Math.sin(p.ang)*6.5; carrier.frontZ=p.z+Math.cos(p.ang)*6.5;
+}
+function gameOver(){
+  if(G.state!=='playing') return;
+  G.state='over'; AU.explosion();
+  spawnDebris(carrier.x,3,carrier.z,40,0xff7043,10,13); spawnDust(carrier.x,carrier.z,26,2.2);
+  carrier.group.visible=false;
+  $('overStat').textContent=`${G.demolished} buildings demolished • survived ${G.time.toFixed(0)}s`;
+  setTimeout(()=>{ $('overScreen').style.display='flex'; },900);
+}
+function levelWin(){
+  if(G.state!=='playing') return;
+  G.state='win'; AU.jingle();
+  G.unlocked=Math.max(G.unlocked, G.level+2);
+  localStorage.setItem('bc_unlocked', String(G.unlocked));
+  refreshLevelButtons();
+  $('winStat').textContent=`Time ${G.time.toFixed(0)}s • ${G.demolished} buildings demolished`;
+  $('btnNext').style.display = G.level+1<LEVELS.length ? 'block':'none';
+  setTimeout(()=>{ $('winScreen').style.display='flex'; },700);
+}
+function refreshLevelButtons(){
+  const b2=$('btnL2');
+  if(G.unlocked>=2){ b2.classList.remove('locked'); b2.innerHTML='▶ LEVEL 2<small>CRESCENT CITY — faster carrier, tougher blocks</small>'; }
+}
+refreshLevelButtons();
+
+// ============================================================
+//  DEMOLITION
+// ============================================================
+function damageBuilding(b,dmg,hx,hz){
+  if(b.state==='down'||b.state==='falling') return;
+  b.hp-=dmg; b.shakeT=Math.min(.3,b.shakeT+dmg*.01); b.flashT=.08;
+  if(Math.random()<.5) spawnDebris(hx??b.x, b.h*.6, hz??b.z, Math.min(6,2+dmg*.08|0), b.body.material.color.getHex(), 4,6);
+  if(b.hp<=0){
+    b.state='falling'; G.demolished++;
+    AU.crumble(); spawnDebris(b.x,b.h*.5,b.z,26,b.body.material.color.getHex(),7,10);
+    spawnDust(b.x,b.z,16,1.4);
+    if(b.tickEl) b.tickEl.classList.add('down');
+    if(b.inPath){
+      const left=pathRemaining();
+      if(left===0) showMsg('PATH CLEAR!','THE CARRIER CAN ROLL THROUGH — ESCORT IT HOME',2.6);
+      else showMsg('BUILDING DOWN!', left+' STILL IN THE PATH',1.1);
+    } else showMsg('BONUS DEMOLITION!','',.8);
+  }
+}
+function updateBuildings(dt){
+  for(const b of buildings){
+    if(b.ring) b.ring.material.opacity = b.state==='up' ? .55+.4*Math.sin(performance.now()*.006) : 0;
+    if(b.flashT>0){ b.flashT-=dt; b.body.material.emissive.setRGB(.5,.15,.1); }
+    else b.body.material.emissive.setRGB(0,0,0);
+    if(b.shakeT>0){ b.shakeT-=dt;
+      b.group.position.x=b.x+rand(-.14,.14); b.group.position.z=b.z+rand(-.14,.14);
+    } else { b.group.position.x=b.x; b.group.position.z=b.z; }
+    if(b.state==='falling'){
+      b.sink+=dt*3.2; b.tilt+=dt*.7;
+      b.group.position.y=-b.sink*b.h*.28;
+      b.group.rotation.z=Math.sin(b.x)*b.tilt*.12; b.group.rotation.x=Math.cos(b.z)*b.tilt*.1;
+      b.body.scale.y=Math.max(.12,1-b.sink*.55);
+      if(Math.random()<.4) spawnDust(b.x+rand(-3,3),b.z+rand(-3,3),2,1);
+      if(b.sink>=1.6){ b.state='down'; b.group.position.y=-b.h*.3;
+        // leave a rubble pile
+        b.body.scale.set(1.15,.14,1.15); b.group.rotation.set(0,0,0);
+        b.body.material=new THREE.MeshLambertMaterial({color:0x6d6259});
+        if(b.ring){ b.group.remove(b.ring); b.ring=null; } }
+    }
+  }
+}
+
+// ============================================================
+//  VEHICLE PHYSICS + DEMOLITION CONTACT
+// ============================================================
+const input={ throttle:0, steer:0, action:false, brake:false, swapPressed:false };
+const scriptInput={ active:false, throttle:0, steer:0, action:false, brake:false };
+function effInput(){
+  if(scriptInput.active) return scriptInput;
+  return input;
+}
+function fwdOf(a){ return {x:Math.sin(a), z:Math.cos(a)}; }
+
+function updatePlayer(dt){
+  const v=player, D=v.def, inp=effInput();
+  const f=fwdOf(v.ang), r={x:f.z, z:-f.x}; // right vector
+  // decompose velocity
+  let vf=v.vx*f.x+v.vz*f.z, vl=v.vx*r.x+v.vz*r.z;
+  const handbrake = v.kind==='backlash' && inp.action;
+  // throttle
+  if(inp.throttle>0) vf+=D.accel*inp.throttle*dt*(vf<D.topSpeed?1:0);
+  else if(inp.throttle<0) vf+=D.accel*.7*inp.throttle*dt*(vf>-D.topSpeed*.45?1:0);
+  if(inp.brake) vf-=vf*3.4*dt;
+  // rolling drag
+  vf-=vf*(inp.throttle!==0? .35 : 1.5)*dt;
+  if(v.kind==='ramdozer'&&inp.action&&v.ballCd<=0){ vf+=14*Math.sign(vf||1); v.ballCd=1.4; AU.beep(1200,.12,.15); }
+  if(v.kind==='bulldozer'&&inp.action&&v.ballCd<=0){ vf+=4.5; v.ballCd=.8; AU.beep(300,.08,.12); } // power-push lunge
+  vf=clamp(vf,-D.topSpeed*.5,D.topSpeed*1.25);
+  // steering — needs motion to bite (measured, capped)
+  const spd=Math.abs(vf);
+  const steerAuthority=clamp(spd/5,0,1)*(vf<0?-1:1);
+  let turnRate=inp.steer*D.turn*steerAuthority;
+  if(handbrake) turnRate*=2.05;
+  const prevAng=v.ang;
+  v.ang+=turnRate*dt;
+  v.angVel=dt>0?(v.ang-prevAng)/dt:0;
+  // grip kills lateral slide; handbrake lets the rear swing wide
+  const gripEff=handbrake? 1.05 : D.grip;
+  vl*=Math.exp(-gripEff*dt);
+  if(handbrake) vl+= -inp.steer*spd*.34*dt*8*.12; // feed the swing
+  v.vx=f.x*vf+r.x*vl; v.vz=f.z*vf+r.z*vl;
+  v.x+=v.vx*dt; v.z+=v.vz*dt;
+  v.x=clamp(v.x,-WORLD/2+4,WORLD/2-4); v.z=clamp(v.z,-WORLD/2+4,WORLD/2-4);
+  v.vf=vf; v.vl=vl; v.speed=Math.hypot(v.vx,v.vz);
+  v.group.position.set(v.x,0,v.z); v.group.rotation.y=v.ang;
+  // body roll/pitch for feel
+  v.group.rotation.z=lerp(v.group.rotation.z, clamp(-vl*.02,-.09,.09), .2);
+  v.group.rotation.x=lerp(v.group.rotation.x, clamp((vf-(v.pvf||0))*0.004,-.05,.05), .2);
+  v.pvf=vf;
+  AU.engine(clamp(v.speed/D.topSpeed,0,1), Math.abs(inp.throttle));
+  v.ballCd=Math.max(0,v.ballCd-dt); v.hitCd=Math.max(0,v.hitCd-dt);
+  handleSkyfall(v,dt,inp);
+  vehicleBuildingContact(v,dt);
+}
+function rearPointSpeed(v){
+  // velocity of the rear axle point: v + omega x offset(rear)
+  const f=fwdOf(v.ang), L=2.6;
+  const ox=-f.x*L, oz=-f.z*L;
+  const wx=v.vx + v.angVel*oz, wz=v.vz - v.angVel*ox;
+  return Math.hypot(wx,wz);
+}
+function vehicleBuildingContact(v,dt){
+  const f=fwdOf(v.ang);
+  const pts=[
+    {x:v.x+f.x*2.6, z:v.z+f.z*2.6, kind:'front'},
+    {x:v.x-f.x*2.6, z:v.z-f.z*2.6, kind:'rear'},
+    {x:v.x, z:v.z, kind:'mid'},
+  ];
+  for(const b of buildings){
+    if(b.state==='down'||b.state==='falling') continue;
+    for(const p of pts){
+      const d2=dist2(p.x,p.z,b.x,b.z), rr=b.r+1.75;
+      if(d2>rr*rr) continue;
+      const d=Math.sqrt(d2)||.01, nx=(p.x-b.x)/d, nz=(p.z-b.z)/d;
+      // push the vehicle out of the footprint
+      const push=(rr-d);
+      v.x+=nx*push*.8; v.z+=nz*push*.8;
+      const impactSpeed=Math.abs(v.vf);
+      if(v.kind==='bulldozer'){
+        if(p.kind==='front'){
+          const grind=(8+Math.min(impactSpeed,6)*2)*v.def.mass*dt;
+          damageBuilding(b,grind,p.x,p.z);
+          if(Math.random()<.35) spawnDust(p.x,p.z,1,.7);
+          v.vx*=.94; v.vz*=.94; // blade bites
+          if(v.hitCd<=0&&impactSpeed>3){ AU.crash(.4); v.hitCd=.3; }
+        } else { v.vx*=.8; v.vz*=.8; }
+      } else if(v.kind==='backlash'){
+        if(p.kind==='rear'){
+          const rs=rearPointSpeed(v);
+          if(rs>3.5&&v.hitCd<=0){
+            const dmg=rs*rs*.95; // slide impact — the money hit: fastest kill on big buildings
+            damageBuilding(b,dmg,p.x,p.z);
+            AU.crash(clamp(rs/16,0,1)); spawnDust(p.x,p.z,7,1);
+            v.hitCd=.22;
+            v.vx-=nx*rs*.22; v.vz-=nz*rs*.22;
+          } else { v.vx*=.85; v.vz*=.85; }
+        } else if(p.kind==='front'){
+          damageBuilding(b, 5*dt, p.x,p.z); // frontal taps are nearly useless — by design
+          v.vx*=.82; v.vz*=.82;
+        } else { v.vx*=.85; v.vz*=.85; }
+      } else if(v.kind==='ramdozer'){
+        if(v.hitCd<=0&&impactSpeed>4){
+          const dmg=impactSpeed*impactSpeed*.5;
+          damageBuilding(b,dmg,p.x,p.z);
+          AU.crash(clamp(impactSpeed/22,0,1)); spawnDust(p.x,p.z,6,1);
+          v.hitCd=.28;
+          v.vx=-v.vx*.42+nx*3; v.vz=-v.vz*.42+nz*3; // bounce off
+        } else { v.vx*=.85; v.vz*=.85; }
+      } else if(v.kind==='skyfall'){
+        v.vx*=.8; v.vz*=.8; // crane just shoves
+        if(impactSpeed>6&&v.hitCd<=0){ damageBuilding(b,10,p.x,p.z); AU.crash(.3); v.hitCd=.4; }
+      }
+      break; // one building per point pass is enough
+    }
+  }
+}
+function handleSkyfall(v,dt,inp){
+  if(v.kind!=='skyfall') return;
+  const jib=v.group.userData.jib, ball=v.group.userData.ball, cable=v.group.userData.cable;
+  if(inp.action&&v.ballCd<=0&&v.ballT<=0){ v.ballT=.0001; AU.beep(520,.1,.15); }
+  if(v.ballT>0){
+    v.ballT+=dt/.7;
+    const p=Math.min(v.ballT,1);
+    // the ball DROPS from the jib tip (~5 units ahead of the crane) and is winched back up
+    const drop=Math.sin(p*Math.PI);            // 0 → 1 → 0
+    const ballY=-.4-drop*1.55;                  // local y: world ~2.2 → ~0.65 at full drop
+    ball.position.y=ballY;
+    const L=3.1-ballY;                          // cable stretch from arm (local y 3.1) to ball
+    cable.scale.y=L/3.4; cable.position.y=(3.1+ballY)/2;
+    jib.rotation.y=.22*Math.sin(p*Math.PI*2);   // slight life sway
+    if(p>=.42&&p<=.62&&!v.ballHit){
+      v.ballHit=true;
+      const bp=new THREE.Vector3(); ball.getWorldPosition(bp);
+      let hit=false;
+      for(const b of buildings){
+        if(b.state==='down'||b.state==='falling') continue;
+        if(dist2(bp.x,bp.z,b.x,b.z)<(b.r+2.6)**2){ damageBuilding(b,150,bp.x,bp.z); hit=true; }
+      }
+      AU.thud(.9,90); spawnDust(bp.x,bp.z,hit?16:8,1.5);
+      if(hit) AU.crash(.8);
+    }
+    if(v.ballT>=1){ v.ballT=0; v.ballHit=false; v.ballCd=1.05; jib.rotation.y=0;
+      ball.position.y=-.4; cable.scale.y=1; cable.position.y=1.4; }
+  }
+}
+// parked vehicle beacons bob; swap logic
+let swapTarget=null;
+function updateSwap(){
+  swapTarget=null;
+  if(player) for(const v of vehicles){
+    if(v===player) continue;
+    v.group.userData.beacon.visible=true;
+    v.group.userData.beacon.position.y=3.6+Math.sin(performance.now()*.005+v.x)*.3;
+    if(dist2(v.x,v.z,player.x,player.z)<6.2*6.2) swapTarget=v;
+  }
+  if(player) player.group.userData.beacon.visible=false;
+  const pr=$('swapPrompt');
+  if(swapTarget&&G.state==='playing'){
+    pr.style.display='block'; $('swapName').textContent=swapTarget.def.name;
+  } else pr.style.display='none';
+}
+function doSwap(){
+  if(!swapTarget) return;
+  player.active=false; player.vx=player.vz=0;
+  player=swapTarget; player.active=true;
+  AU.swap(); updateVehChip();
+  showMsg(player.def.name, player.def.desc, 1.6);
+}
+function updateVehChip(){
+  $('vehChip').querySelector('.vname').textContent=player.def.name;
+  $('vehChip').querySelector('.vsub').textContent=player.def.sub;
+}
+
+// ============================================================
+//  CARRIER THREAT + HUD
+// ============================================================
+function updateCarrier(dt){
+  placeCarrier(dt);
+  // crash test: carrier nose vs standing path buildings
+  for(const b of buildings){
+    if(!b.inPath||b.state==='down'||b.state==='falling') continue;
+    if(dist2(carrier.frontX,carrier.frontZ,b.x,b.z)<(b.r+1.6)**2){ gameOver(); return; }
+  }
+  if(carrier.dist>=carrier.total-2){
+    if(pathRemaining()===0) levelWin();
+    else gameOver();
+    return;
+  }
+  // HUD
+  const frac=clamp(carrier.dist/carrier.total,0,1);
+  $('trackFill').style.width=(frac*100)+'%';
+  $('trackCarrier').style.left=(frac*100)+'%';
+  // nearest standing path building ahead
+  let nearest=1e9;
+  for(const b of buildings){
+    if(!b.inPath||b.state==='down'||b.state==='falling') continue;
+    nearest=Math.min(nearest, Math.max(0,(b.pathDist||0)-carrier.dist));
+  }
+  const chip=$('chipPath');
+  chip.querySelector('b').textContent=pathRemaining();
+  chip.querySelector('b').className = nearest<26 ? 'danger':'';
+  $('distTxt').textContent = nearest===1e9 ? '—' : Math.max(0,nearest).toFixed(0)+'m';
+  if(nearest<26){ G.warnCd-=dt; if(G.warnCd<=0){ AU.alarm(); G.warnCd=1.6; } }
+}
+
+// ============================================================
+//  CAMERA
+// ============================================================
+let camAng=0;
+function updateCamera(dt){
+  if(!player) return;
+  let da=((player.ang-camAng+Math.PI*3)%(Math.PI*2))-Math.PI;
+  camAng+=da*clamp(dt*2.6,0,1);
+  const f=fwdOf(camAng);
+  const tx=player.x-f.x*23, tz=player.z-f.z*23;
+  camera.position.x=lerp(camera.position.x,tx,clamp(dt*5,0,1));
+  camera.position.z=lerp(camera.position.z,tz,clamp(dt*5,0,1));
+  camera.position.y=lerp(camera.position.y,30,clamp(dt*5,0,1));
+  camera.lookAt(player.x+f.x*5,0,player.z+f.z*5);
+  sun.position.set(player.x+40,70,player.z+25);
+  sun.target.position.set(player.x,0,player.z);
+}
+
+// ============================================================
+//  INPUT — keyboard + floating touch stick + buttons
+// ============================================================
+const keys={};
+addEventListener('keydown',e=>{
+  if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' ','Tab'].includes(e.key)) e.preventDefault();
+  keys[e.key.toLowerCase()]=true;
+  if((e.key.toLowerCase()==='e'||e.key==='Tab')&&G.state==='playing'){ doSwap(); }
+  AU.init();
+});
+addEventListener('keyup',e=>{ keys[e.key.toLowerCase()]=false; });
+function pollKeys(){
+  input.throttle=(keys['w']||keys['arrowup'])?1:(keys['s']||keys['arrowdown'])?-1:0;
+  input.steer=(keys['a']||keys['arrowleft'])?1:(keys['d']||keys['arrowright'])?-1:0;
+  input.action=!!keys[' '];
+  input.brake=!!keys['shift'];
+}
+const IS_TOUCH = matchMedia('(pointer:coarse)').matches || 'ontouchstart' in window || location.search.includes('touch=1');
+// floating stick: anywhere on the LEFT half
+const stick={ id:null, ox:0, oy:0, dx:0, dy:0 };
+const btnState={ action:false, swap:false, brake:false };
+const touchEl=$('touch'), sBase=$('stickBase'), sKnob=$('stickKnob');
+function ptrDown(e){
+  AU.init();
+  if(e.target.classList&&e.target.classList.contains('tbtn')) return;
+  if(e.clientX<innerWidth*.55&&stick.id===null){
+    stick.id=e.pointerId; stick.ox=e.clientX; stick.oy=e.clientY; stick.dx=stick.dy=0;
+    sBase.style.display=sKnob.style.display='block';
+    sBase.style.left=stick.ox+'px'; sBase.style.top=stick.oy+'px';
+    sKnob.style.left=stick.ox+'px'; sKnob.style.top=stick.oy+'px';
+  }
+}
+function ptrMove(e){
+  if(e.pointerId!==stick.id) return;
+  let dx=e.clientX-stick.ox, dy=e.clientY-stick.oy;
+  const m=Math.hypot(dx,dy), max=52;
+  if(m>max){ dx*=max/m; dy*=max/m; }
+  stick.dx=dx/max; stick.dy=dy/max;
+  sKnob.style.left=(stick.ox+dx)+'px'; sKnob.style.top=(stick.oy+dy)+'px';
+}
+function ptrUp(e){
+  if(e.pointerId===stick.id){ stick.id=null; stick.dx=stick.dy=0;
+    sBase.style.display=sKnob.style.display='none'; }
+}
+addEventListener('pointerdown',ptrDown);
+addEventListener('pointermove',ptrMove);
+addEventListener('pointerup',ptrUp);
+addEventListener('pointercancel',ptrUp);
+function pollTouch(){
+  if(stick.id!==null){
+    input.steer=clamp(-stick.dx*1.4,-1,1);
+    input.throttle=clamp(-stick.dy*1.4,-1,1);
+  } else if(!scriptInput.active && !Object.values(keys).some(Boolean)){
+    // leave keyboard values alone; stick released → neutral handled by pollKeys order below
+  }
+  if(btnState.action) input.action=true;
+  if(btnState.brake) input.brake=true;
+}
+function bindBtn(id,key,fn){
+  const el=$(id);
+  const on=e=>{ e.preventDefault(); AU.init(); btnState[key]=true; el.classList.add('on'); if(fn)fn(); };
+  const off=e=>{ btnState[key]=false; el.classList.remove('on'); };
+  el.addEventListener('pointerdown',on);
+  el.addEventListener('pointerup',off); el.addEventListener('pointerleave',off);
+  el.addEventListener('pointercancel',off);
+}
+bindBtn('btnAction','action');
+bindBtn('btnBrake','brake');
+bindBtn('btnSwap','swap',()=>{ if(G.state==='playing') doSwap(); });
+// block double-tap zoom / gestures
+document.addEventListener('dblclick',e=>e.preventDefault());
+document.addEventListener('gesturestart',e=>e.preventDefault());
+let lastTouchEnd=0;
+document.addEventListener('touchend',e=>{ const n=Date.now();
+  if(n-lastTouchEnd<=300) e.preventDefault(); lastTouchEnd=n; },{passive:false});
+document.addEventListener('contextmenu',e=>e.preventDefault());
+
+// ---------- screen buttons ----------
+$('btnL1').addEventListener('click',()=>{ AU.init(); startLevel(0); });
+$('btnL2').addEventListener('click',()=>{ if(G.unlocked>=2){ AU.init(); startLevel(1); } else AU.beep(160,.2,.2); });
+$('btnRetry').addEventListener('click',()=>startLevel(G.level));
+$('btnOverMenu').addEventListener('click',()=>{ $('overScreen').style.display='none'; $('titleScreen').style.display='flex'; hud.style.display='none'; $('touch').style.display='none'; G.state='title'; });
+$('btnNext').addEventListener('click',()=>startLevel(Math.min(G.level+1,LEVELS.length-1)));
+$('btnWinMenu').addEventListener('click',()=>{ $('winScreen').style.display='none'; $('titleScreen').style.display='flex'; hud.style.display='none'; $('touch').style.display='none'; G.state='title'; });
+
+// ============================================================
+//  MAIN LOOP
+// ============================================================
+const clock=new THREE.Clock();
+// title-screen attract camera
+function titleScene(){
+  buildGround(LEVELS[0]); buildBuildings(LEVELS[0].buildings, LEVELS[0].path);
+  spawnVehicles(LEVELS[0]); buildCarrier(); carrier.total=pathTotal(LEVELS[0].path);
+  carrier.dist=30; placeCarrier(0);
+  camera.position.set(-70,42,-75); camera.lookAt(0,0,0);
+}
+titleScene();
+function tick(dt){
+  if(G.state==='playing'){
+    G.time+=dt;
+    pollKeys(); pollTouch();
+    updatePlayer(dt);
+    updateCarrier(dt);
+    updateSwap();
+    updateCamera(dt);
+    if(msgT>0){ msgT-=dt; if(msgT<=0) msgEl.style.opacity=0; }
+  } else if(G.state==='title'){
+    const t=performance.now()*.00012;
+    camera.position.set(Math.sin(t)*78,44,Math.cos(t)*78);
+    camera.lookAt(0,0,-5);
+    for(const v of vehicles) v.group.userData.beacon.visible=false;
+    if(carrier.group) carrier.group.visible=true;
+  } else {
+    updateCamera(dt*.4);
+  }
+  updateBuildings(dt);
+  updateParticles(dt);
+}
+function animate(){
+  requestAnimationFrame(animate);
+  tick(Math.min(clock.getDelta(),.05));
+  renderer.render(scene,camera);
+}
+animate();
+
+// ---------- debug / verification hooks ----------
+window.__BC={ G, LEVELS, vehicles:()=>vehicles, buildings:()=>buildings,
+  get player(){return player;}, get carrier(){return carrier;},
+  start:startLevel, doSwap, damageBuilding, pathRemaining,
+  setInput(o){ Object.assign(scriptInput,o); scriptInput.active=true; },
+  clearInput(){ scriptInput.active=false; },
+  // deterministic fixed-step driver for headless verification (real play uses rAF)
+  step(seconds){ const n=Math.max(1,Math.round(seconds*60));
+    for(let i=0;i<n;i++) tick(1/60);
+    renderer.render(scene,camera); },
+  stepQ(seconds){ const n=Math.max(1,Math.round(seconds*60));
+    for(let i=0;i<n;i++) tick(1/60); },
+  get swapTarget(){ return swapTarget; },
+  rearPointSpeed, AU };
+</script>
+</body>
+</html>

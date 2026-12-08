@@ -1,0 +1,1277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>Space Station Silicon Valley — EVO's Chip Panic</title>
+<style>
+  html,body{margin:0;padding:0;height:100%;overflow:hidden;background:#79c7e3;font-family:'Trebuchet MS','Segoe UI',Verdana,sans-serif;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;}
+  #game{position:fixed;inset:0;touch-action:none;}
+  canvas{display:block;}
+  /* ---------- HUD ---------- */
+  #hud{position:fixed;inset:0;pointer-events:none;z-index:1100;display:none;}
+  #objPanel{position:absolute;top:10px;left:10px;background:rgba(10,30,50,.72);border:2px solid #7fe3ff;border-radius:12px;padding:8px 12px;color:#eafcff;max-width:46vw;}
+  #objPanel h3{margin:0 0 4px 0;font-size:13px;letter-spacing:1px;color:#7fe3ff;}
+  #objPanel ul{margin:0;padding:0;list-style:none;font-size:12.5px;line-height:1.45;}
+  #objPanel li.done{color:#8dffa8;text-decoration:line-through;opacity:.85;}
+  #objPanel li .need{color:#ffd94d;font-weight:bold;}
+  #energyWrap{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:min(300px,38vw);background:rgba(10,30,50,.72);border:2px solid #ffd94d;border-radius:12px;padding:6px 10px;color:#fff;text-align:center;}
+  #energyWrap .lbl{font-size:11px;letter-spacing:1px;color:#ffd94d;font-weight:bold;}
+  #energyBarOuter{height:12px;background:#223;border-radius:6px;overflow:hidden;margin-top:3px;}
+  #energyBar{height:100%;width:100%;background:linear-gradient(90deg,#ffb300,#ffe94d);transition:width .15s;}
+  #hostHpOuter{height:8px;background:#223;border-radius:5px;overflow:hidden;margin-top:4px;display:none;}
+  #hostHp{height:100%;width:100%;background:linear-gradient(90deg,#ff5f6d,#ff9a8b);}
+  #hostCard{position:absolute;top:10px;right:10px;background:rgba(10,30,50,.72);border:2px solid #c792ff;border-radius:12px;padding:8px 12px;color:#f3eaff;text-align:right;max-width:40vw;}
+  #hostCard .hn{font-size:15px;font-weight:bold;color:#e3c2ff;}
+  #hostCard .ha{font-size:11.5px;color:#ffd94d;}
+  #toast{position:absolute;top:22%;left:50%;transform:translateX(-50%);background:rgba(10,20,40,.88);border:2px solid #7fe3ff;color:#fff;font-size:clamp(15px,2.6vw,21px);font-weight:bold;padding:10px 22px;border-radius:14px;opacity:0;transition:opacity .25s;text-align:center;max-width:86vw;pointer-events:none;}
+  #hint{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);color:#fff;font-size:12.5px;background:rgba(10,30,50,.55);padding:5px 14px;border-radius:10px;text-align:center;max-width:92vw;}
+  /* ---------- Touch controls ---------- */
+  #touchUI{position:fixed;inset:0;z-index:1200;pointer-events:none;display:none;}
+  #joyZone{position:absolute;left:0;top:0;width:50%;height:100%;pointer-events:auto;touch-action:none;}
+  #joyBase{position:absolute;width:110px;height:110px;border-radius:50%;background:rgba(255,255,255,.14);border:2px solid rgba(255,255,255,.45);display:none;}
+  #joyKnob{position:absolute;width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.55);border:2px solid rgba(255,255,255,.8);display:none;}
+  .tbtn{position:absolute;border-radius:50%;pointer-events:auto;touch-action:none;border:3px solid rgba(255,255,255,.75);color:#fff;font-weight:bold;text-align:center;display:flex;align-items:center;justify-content:center;flex-direction:column;line-height:1.05;text-shadow:0 1px 3px rgba(0,0,0,.6);}
+  .tbtn:active{filter:brightness(1.35);}
+  #btnJump{right:18px;bottom:96px;width:92px;height:92px;background:rgba(46,160,80,.75);font-size:15px;}
+  #btnAbil{right:118px;bottom:26px;width:78px;height:78px;background:rgba(210,120,30,.8);font-size:12.5px;}
+  #btnPoss{right:16px;bottom:200px;width:72px;height:72px;background:rgba(120,60,200,.8);font-size:11.5px;}
+  /* ---------- Menus ---------- */
+  .screen{position:fixed;inset:0;z-index:2000;display:flex;align-items:center;justify-content:center;flex-direction:column;background:radial-gradient(ellipse at 50% 35%,rgba(30,90,140,.88),rgba(5,15,35,.96));color:#fff;text-align:center;padding:20px;box-sizing:border-box;}
+  .screen h1{font-size:clamp(26px,6vw,52px);margin:0 0 2px 0;color:#7fe3ff;text-shadow:0 0 18px #29b6f6,0 3px 0 #01579b;letter-spacing:1px;}
+  .screen h2{font-size:clamp(16px,3.4vw,26px);margin:0 0 14px 0;color:#ffd94d;font-weight:bold;}
+  .screen p{max-width:620px;font-size:clamp(13.5px,2.4vw,17px);line-height:1.5;margin:6px 0;color:#eafcff;}
+  .screen .controls{background:rgba(255,255,255,.09);border:1px solid rgba(127,227,255,.5);border-radius:12px;padding:10px 18px;font-size:clamp(12.5px,2.2vw,15.5px);line-height:1.65;margin:12px 0;}
+  .bigbtn{pointer-events:auto;background:linear-gradient(180deg,#ffb300,#ff8f00);color:#231600;border:4px solid #fff;border-radius:20px;font-size:clamp(22px,5vw,32px);font-weight:bold;padding:16px 54px;margin-top:16px;cursor:pointer;box-shadow:0 6px 0 #b25f00,0 10px 24px rgba(0,0,0,.5);font-family:inherit;}
+  .bigbtn:active{transform:translateY(4px);box-shadow:0 2px 0 #b25f00;}
+  #endScreen{display:none;}
+  @media (max-width:600px){
+    #objPanel{max-width:37vw;padding:6px 8px;}
+    #objPanel h3{font-size:11px;}
+    #objPanel ul{font-size:10.5px;line-height:1.35;}
+    #hostCard{max-width:35vw;padding:6px 8px;}
+    #hostCard .hn{font-size:12px;}
+    #hostCard .ha{font-size:10px;}
+    #energyWrap{width:30vw;top:118px;padding:4px 8px;}
+  }
+  @media (pointer:coarse){ #hint{display:none;} }
+  .animalRow{font-size:clamp(12px,2.2vw,15px);color:#cfeeff;line-height:1.6;max-width:640px;}
+  .animalRow b{color:#ffd94d;}
+</style>
+</head>
+<body>
+<div id="game"></div>
+
+<div id="hud">
+  <div id="objPanel"><h3>★ OBJECTIVES</h3><ul id="objList"></ul></div>
+  <div id="energyWrap"><div class="lbl">⚡ EVO ENERGY</div><div id="energyBarOuter"><div id="energyBar"></div></div><div id="hostHpOuter"><div id="hostHp"></div></div></div>
+  <div id="hostCard"><div class="hn" id="hostName">EVO — THE CHIP</div><div class="ha" id="hostAbility">No body! Possess an animal — press E</div></div>
+  <div id="toast"></div>
+  <div id="hint">WASD / Arrows — move &nbsp;•&nbsp; SPACE — jump &nbsp;•&nbsp; F — ability &nbsp;•&nbsp; E — possess / eject</div>
+</div>
+
+<div id="touchUI">
+  <div id="joyZone"></div>
+  <div id="joyBase"></div><div id="joyKnob"></div>
+  <div class="tbtn" id="btnJump">JUMP</div>
+  <div class="tbtn" id="btnAbil">ABILITY</div>
+  <div class="tbtn" id="btnPoss">POSSESS</div>
+</div>
+
+<div class="screen" id="menu">
+  <h1>SPACE STATION<br>SILICON VALLEY</h1>
+  <h2>★ EVO'S CHIP PANIC ★</h2>
+  <p>Your body is gone, little chip! The station's robo-animals are your only ride home.
+  <b>Leap into an animal to possess it</b> — every animal unlocks a different puzzle.
+  Energy drains constantly: grab ⚡ orbs, finish the objectives, reach the teleporter!</p>
+  <div class="animalRow">
+    🐶 <b>DOG</b> fast + bark scares guards • 🐭 <b>MOUSE</b> fits the tiny vent •
+    🐘 <b>ELEPHANT</b> stomps rock &amp; sprays fire • 🦊 <b>FOX</b> super jump •
+    🐑 <b>SHEEP</b> floaty jump • 🐦 <b>BIRD</b> flies to high places<br>
+    ⚠️ If your host breaks down you're ejected — hop into a new body FAST!
+  </div>
+  <div class="controls">
+    🖱️ WASD / Arrow Keys — Move &nbsp;•&nbsp; SPACE — Jump (hold: bird flies, sheep floats)<br>
+    F — Ability (bark / stomp+spray / pounce…) &nbsp;•&nbsp; E — Possess / Eject<br>
+    📱 Touch: floating joystick (left half) + JUMP / ABILITY / POSSESS buttons
+  </div>
+  <button class="bigbtn" id="startBtn">▶ START</button>
+</div>
+
+<div class="screen" id="endScreen">
+  <h1 id="endTitle">🎉 YOU ESCAPED!</h1>
+  <p id="endText"></p>
+  <button class="bigbtn" id="againBtn">↻ PLAY AGAIN</button>
+</div>
+
+<script type="importmap">
+{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js"}}
+</script>
+<script type="module">
+import * as THREE from 'three';
+
+/* ============================================================
+   SPACE STATION SILICON VALLEY — EVO'S CHIP PANIC
+   Possess robo-animals, each gates a puzzle. Faithful outline
+   of the 1998 DMA Design N64 game.
+   ============================================================ */
+
+// ---------- Audio (procedural Web Audio, no files) ----------
+let AC = null;
+function audioInit(){
+  if(AC) { if(AC.state==='suspended') AC.resume(); return; }
+  try{
+    AC = new (window.AudioContext||window.webkitAudioContext)();
+    if(navigator.audioSession) navigator.audioSession.type = 'playback';
+    const b = AC.createBuffer(1, 1, AC.sampleRate), s = AC.createBufferSource();
+    s.buffer = b; s.connect(AC.destination); s.start();
+    if(AC.state==='suspended') AC.resume();
+  }catch(e){}
+}
+function tone(f0, f1, dur, type='sine', vol=0.18, delay=0){
+  if(!AC) return;
+  const t = AC.currentTime + delay, o = AC.createOscillator(), g = AC.createGain();
+  o.type = type; o.frequency.setValueAtTime(f0, t);
+  o.frequency.exponentialRampToValueAtTime(Math.max(f1,1), t + dur);
+  g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+  o.connect(g); g.connect(AC.destination); o.start(t); o.stop(t + dur + 0.02);
+}
+function noiseS(dur, freq=1000, vol=0.2, delay=0, q=1){
+  if(!AC) return;
+  const t = AC.currentTime + delay, len = Math.floor(AC.sampleRate * dur);
+  const buf = AC.createBuffer(1, len, AC.sampleRate), d = buf.getChannelData(0);
+  for(let i=0;i<len;i++) d[i] = Math.random()*2-1;
+  const src = AC.createBufferSource(); src.buffer = buf;
+  const f = AC.createBiquadFilter(); f.type='bandpass'; f.frequency.value=freq; f.Q.value=q;
+  const g = AC.createGain(); g.gain.setValueAtTime(vol, t);
+  g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+  src.connect(f); f.connect(g); g.connect(AC.destination); src.start(t);
+}
+const SFX = {
+  jump(){ tone(300, 620, 0.14, 'square', 0.08); },
+  bark(){ tone(340, 140, 0.11, 'sawtooth', 0.28); noiseS(0.09, 700, 0.2); tone(360, 150, 0.11, 'sawtooth', 0.26, 0.14); noiseS(0.09, 700, 0.18, 0.14); },
+  baa(){ tone(420, 380, 0.3, 'sawtooth', 0.1); tone(430, 390, 0.3, 'sawtooth', 0.08, 0.03); },
+  squeak(){ tone(1400, 1900, 0.07, 'sine', 0.12); tone(1500, 2000, 0.07, 'sine', 0.1, 0.09); },
+  stomp(){ tone(90, 38, 0.3, 'sine', 0.5); noiseS(0.22, 220, 0.3, 0, 0.7); },
+  spray(){ noiseS(0.55, 1600, 0.22, 0, 0.6); },
+  zap(){ tone(180, 1400, 0.28, 'sawtooth', 0.14); tone(2400, 300, 0.2, 'square', 0.08, 0.05); },
+  pop(){ tone(420, 980, 0.13, 'sine', 0.2); },
+  orb(){ tone(880, 880, 0.09, 'sine', 0.16); tone(1320, 1320, 0.14, 'sine', 0.16, 0.08); },
+  hurt(){ tone(220, 90, 0.16, 'square', 0.2); },
+  bite(){ noiseS(0.08, 500, 0.25); tone(160, 70, 0.1, 'square', 0.15); },
+  smash(){ noiseS(0.4, 300, 0.4, 0, 0.6); tone(70, 30, 0.4, 'sine', 0.45); },
+  douse(){ noiseS(0.7, 900, 0.3, 0, 0.5); tone(600, 120, 0.5, 'sine', 0.1); },
+  click(){ tone(1200, 900, 0.06, 'square', 0.15); tone(700, 1400, 0.1, 'square', 0.12, 0.07); },
+  win(){ [523,659,784,1046,784,1046,1318].forEach((f,i)=>tone(f, f, 0.22, 'square', 0.14, i*0.13)); },
+  lose(){ [400,350,300,200,140].forEach((f,i)=>tone(f, f*0.9, 0.25, 'sawtooth', 0.14, i*0.16)); },
+  flap(){ noiseS(0.1, 500, 0.1, 0, 0.8); },
+  pounce(){ tone(200, 700, 0.16, 'sine', 0.14); },
+};
+
+// ---------- Renderer / Scene ----------
+const container = document.getElementById('game');
+const renderer = new THREE.WebGLRenderer({antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setSize(innerWidth, innerHeight);
+container.appendChild(renderer.domElement);
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x79c7e3);
+scene.fog = new THREE.Fog(0x9fd8ef, 70, 165);
+const camera = new THREE.PerspectiveCamera(58, innerWidth/innerHeight, 0.1, 400);
+scene.add(new THREE.HemisphereLight(0xcfefff, 0x3d7a33, 1.05));
+const sun = new THREE.DirectionalLight(0xfff2cc, 1.6);
+sun.position.set(40, 60, 25); scene.add(sun);
+
+function fitCamera(){
+  camera.aspect = innerWidth/innerHeight;
+  camera.fov = camera.aspect < 1 ? 74 : 58;   // portrait phones see more vertically
+  camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth, innerHeight);
+}
+addEventListener('resize', fitCamera); fitCamera();
+
+// ---------- Helpers ----------
+const MATS = {};
+function mat(c){ if(!MATS[c]) MATS[c] = new THREE.MeshLambertMaterial({color:c}); return MATS[c]; }
+function box(w,h,d,c,x=0,y=0,z=0){
+  const m = new THREE.Mesh(new THREE.BoxGeometry(w,h,d), mat(c));
+  m.position.set(x,y,z); return m;
+}
+function sph(r,c,x=0,y=0,z=0,sx=1,sy=1,sz=1){
+  const m = new THREE.Mesh(new THREE.SphereGeometry(r,10,8), mat(c));
+  m.position.set(x,y,z); m.scale.set(sx,sy,sz); return m;
+}
+function cyl(rt,rb,h,c,x=0,y=0,z=0,seg=10){
+  const m = new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,seg), mat(c));
+  m.position.set(x,y,z); return m;
+}
+function cone(r,h,c,x=0,y=0,z=0){
+  const m = new THREE.Mesh(new THREE.ConeGeometry(r,h,9), mat(c));
+  m.position.set(x,y,z); return m;
+}
+function blobShadow(r){
+  const m = new THREE.Mesh(new THREE.CircleGeometry(r,18),
+    new THREE.MeshBasicMaterial({color:0x000000, transparent:true, opacity:0.26, depthWrite:false}));
+  m.rotation.x = -Math.PI/2; return m;
+}
+const V3 = (x,y,z)=>new THREE.Vector3(x,y,z);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const dist2d=(a,b)=>Math.hypot(a.x-b.x, a.z-b.z);
+
+// ---------- Collision data ----------
+const boxColliders = [];   // {minX,maxX,minZ,maxZ,y0,y1}
+const circleColliders = []; // {x,z,r,y1}  (blocks if entity feet below y1)
+function addBoxCol(cx,cz,w,d,y0=0,y1=99){ boxColliders.push({minX:cx-w/2,maxX:cx+w/2,minZ:cz-d/2,maxZ:cz+d/2,y0,y1}); }
+function addCircleCol(x,z,r,y1=99){ circleColliders.push({x,z,r,y1}); }
+const platforms = []; // {minX,maxX,minZ,maxZ,top} walkable tops (tower disc handled separately)
+let towerTop = null;  // {x,z,r,top}
+
+function groundHeightAt(x, z, feetY){
+  let g = 0;
+  for(const p of platforms){
+    if(x>p.minX && x<p.maxX && z>p.minZ && z<p.maxZ && feetY >= p.top - 0.7) g = Math.max(g, p.top);
+  }
+  if(towerTop){
+    const d = Math.hypot(x-towerTop.x, z-towerTop.z);
+    if(d < towerTop.r && feetY >= towerTop.top - 0.7) g = Math.max(g, towerTop.top);
+  }
+  return g;
+}
+function resolveCollisions(e){ // e: {pos:Vector3, r, h}
+  const p = e.pos;
+  for(const b of boxColliders){
+    if(p.y + e.h <= b.y0 || p.y >= b.y1) continue;
+    const nx = clamp(p.x, b.minX, b.maxX), nz = clamp(p.z, b.minZ, b.maxZ);
+    const dx = p.x-nx, dz = p.z-nz, d2 = dx*dx+dz*dz;
+    if(d2 < e.r*e.r){
+      if(d2 > 0.0001){ const d=Math.sqrt(d2); p.x = nx + dx/d*e.r; p.z = nz + dz/d*e.r; }
+      else { // inside: push out along smallest penetration
+        const pl = p.x-b.minX, pr = b.maxX-p.x, pt = p.z-b.minZ, pb = b.maxZ-p.z;
+        const m = Math.min(pl,pr,pt,pb);
+        if(m===pl) p.x = b.minX - e.r; else if(m===pr) p.x = b.maxX + e.r;
+        else if(m===pt) p.z = b.minZ - e.r; else p.z = b.maxZ + e.r;
+      }
+      e.bumped = true;
+    }
+  }
+  for(const c of circleColliders){
+    if(p.y >= c.y1) continue;
+    const dx = p.x-c.x, dz = p.z-c.z, rr = c.r + e.r, d2 = dx*dx+dz*dz;
+    if(d2 < rr*rr && d2 > 0.0001){ const d=Math.sqrt(d2); p.x = c.x + dx/d*rr; p.z = c.z + dz/d*rr; e.bumped = true; }
+  }
+  // platform sides: if feet below top-0.7, treat footprint as blocker
+  for(const pl of platforms){
+    if(p.y >= pl.top - 0.7) continue;
+    const nx = clamp(p.x, pl.minX, pl.maxX), nz = clamp(p.z, pl.minZ, pl.maxZ);
+    const dx = p.x-nx, dz = p.z-nz, d2 = dx*dx+dz*dz;
+    if(d2 < e.r*e.r){
+      if(d2 > 0.0001){ const d=Math.sqrt(d2); p.x = nx + dx/d*e.r; p.z = nz + dz/d*e.r; }
+      else p.z = pl.minZ - e.r;
+      e.bumped = true;
+    }
+  }
+  if(towerTop && p.y < towerTop.top - 0.7){
+    const dx = p.x-towerTop.x, dz = p.z-towerTop.z, rr = towerTop.r + 0.4 + e.r, d2 = dx*dx+dz*dz;
+    if(d2 < rr*rr && d2 > 0.0001){ const d=Math.sqrt(d2); p.x = towerTop.x + dx/d*rr; p.z = towerTop.z + dz/d*rr; e.bumped = true; }
+  }
+  p.x = clamp(p.x, -60, 60); p.z = clamp(p.z, -60, 60);
+}
+// ============================================================
+//  WORLD — grassy biodome
+// ============================================================
+const world = new THREE.Group(); scene.add(world);
+// ground
+const ground = new THREE.Mesh(new THREE.CircleGeometry(64, 40), mat(0x58b34c));
+ground.rotation.x = -Math.PI/2; world.add(ground);
+const dome = new THREE.Mesh(new THREE.SphereGeometry(150, 20, 12),
+  new THREE.MeshBasicMaterial({color:0xbfeaff, transparent:true, opacity:0.13, side:THREE.BackSide}));
+world.add(dome);
+// dirt paths
+function path(w,d,x,z,rot=0){ const p = box(w,0.06,d,0xc9a06a,x,0.03,z); p.rotation.y=rot; world.add(p); }
+path(7,118,0,0); path(118,7,0,-8); path(7,44,-24,-26); path(44,7,18,-24); path(7,40,-34,28);
+// pond
+const pond = cyl(7,7,0.15,0x3fa7d6,-13,0.06,24,22); world.add(pond);
+world.add(sph(1.1,0x7ec850,-15,0.22,22,1,0.25,1)); world.add(sph(0.9,0x7ec850,-10.5,0.22,27,1,0.25,1));
+// perimeter hedge fence
+for(let i=-62;i<=62;i+=6.2){
+  world.add(box(6,2.2,1.6,0x2e7d32,i,1.1,-62)); world.add(box(6,2.2,1.6,0x2e7d32,i,1.1,62));
+  world.add(box(1.6,2.2,6,0x2e7d32,-62,1.1,i)); world.add(box(1.6,2.2,6,0x2e7d32,62,1.1,i));
+}
+// trees & rocks & flowers
+function tree(x,z,s=1){
+  const g = new THREE.Group(); g.position.set(x,0,z);
+  g.add(cyl(0.28*s,0.4*s,2.2*s,0x8a5a2b,0,1.1*s,0));
+  g.add(sph(1.7*s,0x2f9e44,0,3.4*s,0)); g.add(sph(1.2*s,0x37b24d,1*s,2.7*s,0.4*s)); g.add(sph(1.1*s,0x2f9e44,-1*s,2.8*s,-0.3*s));
+  world.add(g); addCircleCol(x,z,0.75*s);
+}
+const treeSpots = [[-18,-14],[14,-38],[-6,-30],[24,8],[-26,6],[8,16],[-52,-6],[52,18],[30,34],[-4,38],[18,-14],[-48,44],[48,-46],[-20,48],[36,-6],[6,-48]];
+treeSpots.forEach(([x,z],i)=>tree(x,z,0.9+((i*37)%40)/50));
+function rock(x,z,s){ const r = new THREE.Mesh(new THREE.DodecahedronGeometry(s,0), mat(0x8d99ae)); r.position.set(x,s*0.5,z); r.rotation.set(x,z,x*2); world.add(r); addCircleCol(x,z,s*0.95); }
+rock(-8,-6,1.1); rock(26,26,1.4); rock(-30,-46,1.2); rock(44,44,1.0); rock(-52,14,0.9);
+for(let i=0;i<46;i++){
+  const a = (i*2.399)%(Math.PI*2), r = 12 + ((i*53)%48);
+  const x = Math.cos(a)*r, z = Math.sin(a)*r;
+  if(Math.abs(x)<5||Math.abs(z+8)<5) continue;
+  world.add(cone(0.16,0.5,[0xff6b9d,0xffd94d,0xff8787,0xda77f2][i%4],x,0.28,z));
+}
+// crates (bark/stomp breakable, hide orbs)
+const crates = [];
+function crate(x,z){
+  const g = new THREE.Group(); g.position.set(x,0,z);
+  g.add(box(1.7,1.7,1.7,0xb0894a,0,0.85,0));
+  g.add(box(1.8,0.22,1.8,0x8a5a2b,0,0.85,0)); g.add(box(0.22,1.8,1.8,0x8a5a2b,0,0.85,0));
+  world.add(g);
+  const c = {group:g, x, z, broken:false, col:{x,z,r:1.15,y1:99}};
+  circleColliders.push(c.col); crates.push(c);
+}
+crate(4,42); crate(-6,44); crate(24,-20);
+
+// ---------- Teleporter pad (spawn / goal) ----------
+const padPos = V3(0,0,50);
+const pad = new THREE.Group(); pad.position.copy(padPos);
+pad.add(cyl(3.4,3.8,0.5,0x546e7a,0,0.25,0,20));
+const padRing = new THREE.Mesh(new THREE.TorusGeometry(2.7,0.16,8,28),
+  new THREE.MeshBasicMaterial({color:0x546e7a}));
+padRing.rotation.x = Math.PI/2; padRing.position.y = 0.55; pad.add(padRing);
+const padBeam = cyl(1.7,2.4,26,0x7fe3ff,0,13.5,0,14);
+padBeam.material = new THREE.MeshBasicMaterial({color:0x7fe3ff, transparent:true, opacity:0});
+pad.add(padBeam); world.add(pad);
+
+// ---------- VENT BUILDING (NW) — mouse-only hole ----------
+const vent = new THREE.Group(); world.add(vent);
+const WALLC = 0x90a4ae, ROOFC = 0x607d8b;
+function wall(w,h,d,x,y,z,c=WALLC){ const m = box(w,h,d,c,x,y,z); vent.add(m); return m; }
+// back & sides (room x -45..-31, z -37..-26)
+wall(15,3.4,1,-38,1.7,-36.5); addBoxCol(-38,-36.5,15,1,0,3.4);
+wall(1,3.4,11.5,-45,1.7,-31.2); addBoxCol(-45,-31.2,1,11.5,0,3.4);
+wall(1,3.4,11.5,-31,1.7,-31.2); addBoxCol(-31,-31.2,1,11.5,0,3.4);
+// front wall with 1.4-wide mouse hole at x -38.7..-37.3, lintel above 0.62
+wall(6.3,3.4,1,-41.85,1.7,-26); addBoxCol(-41.85,-26,6.3,1,0,3.4);
+wall(6.3,3.4,1,-34.15,1.7,-26); addBoxCol(-34.15,-26,6.3,1,0,3.4);
+wall(1.4,2.78,1,-38,0.62+1.39,-26); addBoxCol(-38,-26,1.4,1,0.62,3.4); // lintel
+// open-top pen (NO roof — interior must stay visible from the game camera) + sign on posts
+wall(0.3,1.2,0.3,-40.8,4.0,-26,ROOFC); wall(0.3,1.2,0.3,-35.2,4.0,-26,ROOFC);
+const ventSign = box(6,1.1,0.3,0xffd94d,-38,4.55,-26.4); vent.add(ventSign);
+vent.add(box(0.5,0.5,0.5,0xff5252,-38,4.55,-26.1));
+// interior floor pad so the room reads as a room
+const ventFloor = box(13,0.08,10,0x78909c,-38,0.04,-31.2); vent.add(ventFloor);
+// inside: the switch on its pad + cheese deco
+const switchPadPos = V3(-38,0,-33.5);
+const swBase = cyl(1.1,1.3,0.25,0xff5252,switchPadPos.x,0.12,switchPadPos.z,14); world.add(swBase);
+const swLever = box(0.22,1.1,0.22,0xffd94d,switchPadPos.x,0.7,switchPadPos.z); swLever.rotation.x = 0.6; world.add(swLever);
+const swBall = sph(0.3,0xff5252,switchPadPos.x,1.2,switchPadPos.z-0.3); world.add(swBall);
+const swBeam = cyl(0.16,0.3,9,0x7fe3ff,switchPadPos.x,4.5,switchPadPos.z,8);
+swBeam.material = new THREE.MeshBasicMaterial({color:0x7fe3ff, transparent:true, opacity:0.4}); world.add(swBeam);
+world.add(cone(0.7,0.6,0xffd94d,-42.5,0.3,-34)); // cheese wedge
+
+// ---------- ALCOVE (NE) — barrier + fire + power cell ----------
+const alc = new THREE.Group(); world.add(alc);
+function awall(w,h,d,x,y,z){ const m = box(w,h,d,0x78909c,x,y,z); alc.add(m); }
+awall(15,3.6,1,40,1.8,-38.5); addBoxCol(40,-38.5,15,1,0,3.6);
+awall(1,3.6,19.5,33,1.8,-29); addBoxCol(33,-29,1,19.5,0,3.6);
+awall(1,3.6,19.5,47,1.8,-29); addBoxCol(47,-29,1,19.5,0,3.6);
+awall(5.6,3.6,1,35.8,1.8,-19.5); addBoxCol(35.8,-19.5,5.6,1,0,3.6);
+awall(5.6,3.6,1,44.2,1.8,-19.5); addBoxCol(44.2,-19.5,5.6,1,0,3.6);
+// cracked barrier blocking entrance gap (x 38.6..41.4 at z -19.5)
+const barrierGroup = new THREE.Group(); barrierGroup.position.set(40,0,-19.5);
+const barrierRock = new THREE.Mesh(new THREE.DodecahedronGeometry(2.1,0), mat(0x9e8d7a));
+barrierRock.scale.set(1.05,0.95,0.45); barrierRock.position.y = 1.5; barrierGroup.add(barrierRock);
+barrierGroup.add(box(2.9,0.28,0.3,0x5d4037,0,1.9,0.35)); barrierGroup.add(box(0.28,2.6,0.3,0x5d4037,0.6,1.4,0.35));
+world.add(barrierGroup);
+const barrierCol = {minX:38.5,maxX:41.5,minZ:-20.1,maxZ:-18.9,y0:0,y1:3.2};
+boxColliders.push(barrierCol);
+// fire patch
+const firePos = V3(40,0,-26);
+const fireGroup = new THREE.Group(); fireGroup.position.copy(firePos); world.add(fireGroup);
+const flames = [];
+for(let i=0;i<9;i++){
+  const f = cone(0.55,1.9,[0xff6d00,0xff9100,0xffc400][i%3],(i%3-1)*1.3,0.9,((i/3)|0-1)*1.2);
+  f.material = new THREE.MeshBasicMaterial({color:[0xff6d00,0xff9100,0xffd54f][i%3]});
+  fireGroup.add(f); flames.push(f);
+}
+fireGroup.add(cyl(2.6,2.9,0.22,0x3e2723,0,0.1,0,14));
+// power cell behind fire
+const cellPos = V3(40,0,-35);
+const cellGroup = new THREE.Group(); cellGroup.position.copy(cellPos);
+const cellCore = box(0.9,1.5,0.9,0x69f0ae,0,1.1,0);
+cellCore.material = new THREE.MeshBasicMaterial({color:0x69f0ae});
+cellGroup.add(cellCore); cellGroup.add(cyl(1.2,1.4,0.4,0x37474f,0,0.2,0,12));
+world.add(cellGroup);
+const cellBeam = cyl(0.2,0.4,11,0x69f0ae,cellPos.x,5.5,cellPos.z,8);
+cellBeam.material = new THREE.MeshBasicMaterial({color:0x69f0ae, transparent:true, opacity:0.35}); world.add(cellBeam);
+
+// ---------- TOWER (W) — beacon on top, bird only ----------
+const towerPos = {x:-42, z:26};
+const tower = new THREE.Group(); tower.position.set(towerPos.x,0,towerPos.z);
+tower.add(cyl(5.2,6.2,10,0xa1887f,0,5,0,14));
+tower.add(cyl(5.9,5.9,0.7,0x8d6e63,0,10.3,0,14));
+tower.add(cyl(0.5,0.7,3.4,0x8d6e63,0,11.8,0));
+world.add(tower);
+towerTop = {x:towerPos.x, z:towerPos.z, r:5.4, top:10.65};
+const beaconPos = V3(towerPos.x, 10.65, towerPos.z);
+const beacon = new THREE.Mesh(new THREE.OctahedronGeometry(0.85),
+  new THREE.MeshBasicMaterial({color:0xff4081}));
+beacon.position.set(beaconPos.x, beaconPos.y+1.2, beaconPos.z); world.add(beacon);
+const beam = cyl(0.3,0.5,30,0xff4081,beaconPos.x,beaconPos.y+15,beaconPos.z,8);
+beam.material = new THREE.MeshBasicMaterial({color:0xff4081, transparent:true, opacity:0.35});
+world.add(beam);
+
+// ---------- FOX ROCK platform (bonus orbs) ----------
+const rockPlat = box(7,3,7,0x8d99ae,16,1.5,32); world.add(rockPlat);
+platforms.push({minX:12.5,maxX:19.5,minZ:28.5,maxZ:35.5,top:3});
+world.add(box(7.6,0.4,7.6,0x66bb6a,16,3.1,32));
+
+// ---------- Energy orbs ----------
+const orbs = [];
+function orb(x,y,z){
+  const m = new THREE.Mesh(new THREE.SphereGeometry(0.42,10,8),
+    new THREE.MeshBasicMaterial({color:0xffe94d}));
+  m.position.set(x,y,z); world.add(m);
+  const halo = sph(0.62,0xffe94d,x,y,z); halo.material = new THREE.MeshBasicMaterial({color:0xffe94d, transparent:true, opacity:0.3});
+  world.add(halo);
+  orbs.push({mesh:m, halo, x,y,z, active:true, timer:0, phase:Math.random()*6});
+}
+const orbSpots = [[6,1,44],[-8,1,40],[12,1,-2],[-14,1,-16],[22,1,14],[-24,1,16],[30,1,-12],[-36,1,-14],
+  [44,1,6],[-52,1,-24],[8,1,-42],[52,1,40],[14.5,4.2,30.5],[16,4.2,33.5],[18,4.2,31],[-38,1,-20],[26,1,-30]];
+orbSpots.forEach(([x,y,z])=>orb(x,y,z));
+
+// ---------- Particles ----------
+const particles = [];
+const pGeo = new THREE.BoxGeometry(0.22,0.22,0.22);
+function burst(pos, color, n=12, spd=5, up=4, life=0.6, size=1){
+  for(let i=0;i<n;i++){
+    const m = new THREE.Mesh(pGeo, new THREE.MeshBasicMaterial({color}));
+    m.scale.setScalar(size*(0.6+Math.random()*0.8));
+    m.position.copy(pos);
+    const a = Math.random()*Math.PI*2, s = spd*(0.4+Math.random()*0.6);
+    particles.push({m, vx:Math.cos(a)*s, vy:up*(0.4+Math.random()*0.8), vz:Math.sin(a)*s, life:life*(0.6+Math.random()*0.7), t:0, grav:-9});
+    scene.add(m);
+  }
+}
+function updateParticles(dt){
+  for(let i=particles.length-1;i>=0;i--){
+    const p = particles[i]; p.t += dt;
+    if(p.t >= p.life){ scene.remove(p.m); p.m.material.dispose(); particles.splice(i,1); continue; }
+    p.vy += p.grav*dt;
+    p.m.position.x += p.vx*dt; p.m.position.y += p.vy*dt; p.m.position.z += p.vz*dt;
+    if(p.m.position.y < 0.1){ p.m.position.y = 0.1; p.vy *= -0.4; }
+    p.m.rotation.x += dt*5; p.m.rotation.y += dt*4;
+    p.m.material.transparent = true; p.m.material.opacity = 1 - p.t/p.life;
+  }
+}
+// spray stream (elephant)
+const sprayParts = [];
+function sprayStream(origin, dir){
+  for(let i=0;i<5;i++){
+    const m = new THREE.Mesh(pGeo, new THREE.MeshBasicMaterial({color:0x4fc3f7}));
+    m.scale.setScalar(0.8+Math.random()*0.5);
+    m.position.copy(origin).add(V3((Math.random()-0.5)*0.5, Math.random()*0.3, (Math.random()-0.5)*0.5));
+    const s = 13+Math.random()*4;
+    sprayParts.push({m, vx:dir.x*s, vy:2.2, vz:dir.z*s, t:0, life:0.55});
+    scene.add(m);
+  }
+}
+function updateSpray(dt){
+  for(let i=sprayParts.length-1;i>=0;i--){
+    const p = sprayParts[i]; p.t += dt;
+    if(p.t>=p.life){ scene.remove(p.m); p.m.material.dispose(); sprayParts.splice(i,1); continue; }
+    p.vy -= 12*dt;
+    p.m.position.x += p.vx*dt; p.m.position.y += p.vy*dt; p.m.position.z += p.vz*dt;
+    if(p.m.position.y<0.08){ p.m.position.y=0.08; p.vx*=0.6; p.vz*=0.6; }
+  }
+}
+// stomp shockwave ring
+let shockRing = null;
+function stompRing(pos){
+  if(shockRing) scene.remove(shockRing);
+  shockRing = new THREE.Mesh(new THREE.TorusGeometry(0.5,0.14,6,26),
+    new THREE.MeshBasicMaterial({color:0xd7ccc8, transparent:true, opacity:0.9}));
+  shockRing.rotation.x = Math.PI/2; shockRing.position.set(pos.x, 0.25, pos.z);
+  shockRing.userData.t = 0; scene.add(shockRing);
+}
+// ============================================================
+//  ANIMALS — chunky low-poly builds with walk cycles
+// ============================================================
+function leg(x,y,z,w,h,d,c){
+  const pivot = new THREE.Group(); pivot.position.set(x,y,z);
+  const m = box(w,h,d,c,0,-h/2,0); pivot.add(m); return pivot;
+}
+function buildAnimalMesh(kind){
+  const g = new THREE.Group();
+  const parts = {legs:[], tail:null, head:null, extra:{}};
+  const add = m => { g.add(m); return m; };
+  if(kind==='dog' || kind==='guarddog'){
+    const c = kind==='dog' ? 0xa9743f : 0x546e7a, dark = kind==='dog' ? 0x7c4f24 : 0x37474f;
+    add(box(0.95,0.8,1.5,c,0,0.95,0));
+    const head = new THREE.Group(); head.position.set(0,1.35,0.85);
+    head.add(box(0.62,0.55,0.7,c,0,0,0.1)); head.add(box(0.34,0.26,0.42,dark,0,-0.08,0.5));
+    head.add(sph(0.09,0x111111,0,0.02,0.72));
+    const e1 = box(0.16,0.5,0.3,dark,-0.32,0.05,0); e1.rotation.z=0.25; head.add(e1);
+    const e2 = box(0.16,0.5,0.3,dark,0.32,0.05,0); e2.rotation.z=-0.25; head.add(e2);
+    if(kind==='guarddog'){ head.add(sph(0.08,0xff1744,-0.15,0.08,0.42)); head.add(sph(0.08,0xff1744,0.15,0.08,0.42));
+      add(box(0.7,0.2,0.7,0xff1744,0,1.12,0.62)); }
+    g.add(head); parts.head = head;
+    parts.legs = [leg(-0.3,0.62,0.5,0.2,0.62,0.2,dark), leg(0.3,0.62,0.5,0.2,0.62,0.2,dark),
+                  leg(-0.3,0.62,-0.5,0.2,0.62,0.2,dark), leg(0.3,0.62,-0.5,0.2,0.62,0.2,dark)];
+    parts.legs.forEach(l=>g.add(l));
+    const tail = leg(0,1.25,-0.78,0.16,0.55,0.16,dark); tail.rotation.x = -0.7; g.add(tail); parts.tail = tail;
+  }
+  else if(kind==='mouse' || kind==='rat'){
+    const c = kind==='mouse' ? 0xb0bec5 : 0x6d4c7d, big = kind==='rat' ? 1.7 : 1;
+    const body = sph(0.34*big, c, 0, 0.32*big, 0, 1, 0.8, 1.35); add(body);
+    const head = new THREE.Group(); head.position.set(0, 0.36*big, 0.42*big);
+    head.add(cone(0.2*big, 0.42*big, c, 0, 0, 0.1*big)); head.children[0].rotation.x = Math.PI/2;
+    head.add(sph(0.16*big, 0xf8bbd0, -0.17*big, 0.18*big, -0.05*big));
+    head.add(sph(0.16*big, 0xf8bbd0, 0.17*big, 0.18*big, -0.05*big));
+    head.add(sph(0.05*big, 0xff4081, 0, 0, 0.32*big));
+    g.add(head); parts.head = head;
+    const tail = leg(0, 0.3*big, -0.45*big, 0.06*big, 0.8*big, 0.06*big, 0xf8bbd0);
+    tail.rotation.x = 1.25; g.add(tail); parts.tail = tail;
+    parts.legs = [leg(-0.16*big,0.16*big,0.2*big,0.09*big,0.16*big,0.09*big,c), leg(0.16*big,0.16*big,0.2*big,0.09*big,0.16*big,0.09*big,c),
+                  leg(-0.16*big,0.16*big,-0.2*big,0.09*big,0.16*big,0.09*big,c), leg(0.16*big,0.16*big,-0.2*big,0.09*big,0.16*big,0.09*big,c)];
+    parts.legs.forEach(l=>g.add(l));
+  }
+  else if(kind==='elephant'){
+    const c = 0x90a4c8, dark = 0x6d84a8;
+    add(box(2.1,1.9,3.0,c,0,1.95,0));
+    const head = new THREE.Group(); head.position.set(0,2.5,1.6);
+    head.add(box(1.5,1.4,1.1,c,0,0,0));
+    const ear1 = box(0.18,1.3,1.0,dark,-0.85,0.1,0); ear1.rotation.z=0.2; head.add(ear1);
+    const ear2 = box(0.18,1.3,1.0,dark,0.85,0.1,0); ear2.rotation.z=-0.2; head.add(ear2);
+    const trunk = new THREE.Group(); trunk.position.set(0,-0.2,0.55);
+    trunk.add(box(0.42,1.15,0.42,c,0,-0.5,0.12)); trunk.add(box(0.36,0.9,0.36,c,0,-1.2,0.4));
+    head.add(trunk); parts.extra.trunk = trunk;
+    head.add(cone(0.11,0.7,0xfff8e1,-0.42,-0.55,0.5)); head.children[head.children.length-1].rotation.x = 0.4;
+    head.add(cone(0.11,0.7,0xfff8e1,0.42,-0.55,0.5)); head.children[head.children.length-1].rotation.x = 0.4;
+    g.add(head); parts.head = head;
+    parts.legs = [leg(-0.7,1.05,0.95,0.5,1.05,0.5,dark), leg(0.7,1.05,0.95,0.5,1.05,0.5,dark),
+                  leg(-0.7,1.05,-0.95,0.5,1.05,0.5,dark), leg(0.7,1.05,-0.95,0.5,1.05,0.5,dark)];
+    parts.legs.forEach(l=>g.add(l));
+    const tail = leg(0,2.6,-1.55,0.14,0.9,0.14,dark); tail.rotation.x = 0.3; g.add(tail); parts.tail = tail;
+  }
+  else if(kind==='fox'){
+    const c = 0xef7d1a, cream = 0xfff3e0, dark = 0x5d4037;
+    add(box(0.8,0.7,1.45,c,0,0.92,0));
+    const head = new THREE.Group(); head.position.set(0,1.3,0.82);
+    head.add(box(0.55,0.48,0.6,c,0,0,0.05)); head.add(cone(0.2,0.5,cream,0,-0.06,0.48)); head.children[1].rotation.x = Math.PI/2;
+    const e1 = cone(0.13,0.42,dark,-0.18,0.42,0); head.add(e1);
+    const e2 = cone(0.13,0.42,dark,0.18,0.42,0); head.add(e2);
+    g.add(head); parts.head = head;
+    parts.legs = [leg(-0.26,0.6,0.48,0.17,0.6,0.17,dark), leg(0.26,0.6,0.48,0.17,0.6,0.17,dark),
+                  leg(-0.26,0.6,-0.48,0.17,0.6,0.17,dark), leg(0.26,0.6,-0.48,0.17,0.6,0.17,dark)];
+    parts.legs.forEach(l=>g.add(l));
+    const tail = leg(0,1.15,-0.78,0.3,0.95,0.3,c); tail.rotation.x = -0.85; g.add(tail); parts.tail = tail;
+    tail.children[0].material = mat(cream);
+  }
+  else if(kind==='sheep'){
+    const wool = 0xf5f5f5, face = 0x37474f;
+    const body = sph(0.95, wool, 0, 1.05, 0, 1, 0.85, 1.15); add(body);
+    add(sph(0.55,wool,-0.55,1.45,-0.3)); add(sph(0.5,wool,0.5,1.5,0.25)); add(sph(0.45,wool,0,1.6,-0.55));
+    const head = new THREE.Group(); head.position.set(0,1.15,1.0);
+    head.add(box(0.44,0.5,0.62,face,0,0,0.12));
+    head.add(box(0.14,0.3,0.14,face,-0.3,0.12,0)); head.add(box(0.14,0.3,0.14,face,0.3,0.12,0));
+    head.add(sph(0.3,wool,0,0.38,-0.05));
+    g.add(head); parts.head = head;
+    parts.legs = [leg(-0.35,0.55,0.45,0.16,0.55,0.16,face), leg(0.35,0.55,0.45,0.16,0.55,0.16,face),
+                  leg(-0.35,0.55,-0.45,0.16,0.55,0.16,face), leg(0.35,0.55,-0.45,0.16,0.55,0.16,face)];
+    parts.legs.forEach(l=>g.add(l));
+  }
+  else if(kind==='bird'){
+    const c = 0x26a6c9, belly = 0xe1f5fe, beak = 0xffb300;
+    add(sph(0.62, c, 0, 0.95, 0, 0.9, 1, 1.15));
+    add(sph(0.45, belly, 0, 0.82, 0.22, 0.8, 0.9, 0.7));
+    const head = new THREE.Group(); head.position.set(0,1.62,0.3);
+    head.add(sph(0.42,c,0,0,0)); head.add(cone(0.16,0.5,beak,0,-0.05,0.5)); head.children[1].rotation.x = Math.PI/2;
+    head.add(cone(0.14,0.5,0xff4081,0,0.5,-0.05));
+    head.add(sph(0.09,0x111111,-0.18,0.1,0.32)); head.add(sph(0.09,0x111111,0.18,0.1,0.32));
+    g.add(head); parts.head = head;
+    const w1 = new THREE.Group(); w1.position.set(-0.5,1.25,0);
+    w1.add(box(1.15,0.1,0.62,c,-0.55,0,0)); g.add(w1); parts.extra.wingL = w1;
+    const w2 = new THREE.Group(); w2.position.set(0.5,1.25,0);
+    w2.add(box(1.15,0.1,0.62,c,0.55,0,0)); g.add(w2); parts.extra.wingR = w2;
+    parts.legs = [leg(-0.2,0.45,0,0.1,0.45,0.1,beak), leg(0.2,0.45,0,0.1,0.45,0.1,beak)];
+    parts.legs.forEach(l=>g.add(l));
+    const tail = leg(0,1.15,-0.68,0.4,0.5,0.1,c); tail.rotation.x = 0.9; g.add(tail); parts.tail = tail;
+  }
+  g.traverse(m=>{ if(m.isMesh){ m.userData.origColor = m.material.color.getHex(); }});
+  return {group:g, parts};
+}
+
+const ANIMAL_DEFS = {
+  dog:      {name:'DOG',     emoji:'🐶', speed:11.5, jump:9,   hp:100, r:0.62, h:1.5,  ability:'BARK — scares guards!', color:0xa9743f},
+  mouse:    {name:'MOUSE',   emoji:'🐭', speed:7.5,  jump:6.5, hp:45,  r:0.3,  h:0.55, ability:'Tiny! Fits the vent hole', color:0xb0bec5},
+  elephant: {name:'ELEPHANT',emoji:'🐘', speed:6.2,  jump:4.5, hp:220, r:1.35, h:3.3,  ability:'STOMP + WATER SPRAY', color:0x90a4c8},
+  fox:      {name:'FOX',     emoji:'🦊', speed:10,   jump:14,  hp:80,  r:0.55, h:1.55, ability:'POUNCE dash + super jump', color:0xef7d1a},
+  sheep:    {name:'SHEEP',   emoji:'🐑', speed:7.5,  jump:9.5, hp:90,  r:0.62, h:1.7,  ability:'BAA! + floaty jump (hold SPACE)', color:0xf5f5f5},
+  bird:     {name:'BIRD',    emoji:'🐦', speed:6.5,  jump:5,   hp:70,  r:0.55, h:1.9,  ability:'FLY! Hold SPACE to soar', color:0x26a6c9},
+  guarddog: {name:'GUARD DOG',emoji:'🐺', speed:6.4,  jump:8,   hp:3,   r:0.62, h:1.5,  ability:'hostile', color:0x546e7a},
+  rat:      {name:'ROBO-RAT', emoji:'🐀', speed:7.6,  jump:6,   hp:2,   r:0.5,  h:0.85, ability:'hostile', color:0x6d4c7d},
+};
+class Animal {
+  constructor(kind, x, z, opts={}){
+    const def = ANIMAL_DEFS[kind];
+    this.kind = kind; this.def = def;
+    const built = buildAnimalMesh(kind);
+    this.group = built.group; this.parts = built.parts;
+    this.group.position.set(x,0,z); scene.add(this.group);
+    this.shadow = blobShadow(def.r*1.25); scene.add(this.shadow);
+    this.pos = V3(x,0,z); // logical position (group gets bob offset at render)
+    this.heading = Math.random()*Math.PI*2;
+    this.vy = 0; this.grounded = true;
+    this.hp = def.hp; this.maxHp = def.hp;
+    this.broken = 0; this.stun = 0; this.flash = 0;
+    this.walkPhase = Math.random()*6; this.moving = 0;
+    this.wanderT = 0; this.wanderDir = this.heading; this.home = V3(x,0,z);
+    this.possessed = false; this.hostile = false;
+    this.dashT = 0; this.dashDir = V3(0,0,1);
+    Object.assign(this, opts);
+  }
+  get r(){ return this.def.r; } get h(){ return this.def.h; }
+  setGrey(on){
+    this.group.traverse(m=>{ if(m.isMesh) m.material = on ? mat(0x616161) : mat(m.userData.origColor); });
+  }
+  update(dt, t){
+    const p = this.pos;
+    // vertical physics for free animals (gravity only; player-driven handled outside via shared step)
+    if(!this.possessed){
+      this.vy -= 26*dt; p.y += this.vy*dt;
+      const g = groundHeightAt(p.x, p.z, p.y);
+      if(p.y <= g){ p.y = g; this.vy = 0; this.grounded = true; } else this.grounded = false;
+    }
+    // wander AI
+    if(!this.possessed && this.broken<=0 && this.stun<=0 && !this.hostile){
+      this.wanderT -= dt;
+      if(this.wanderT <= 0){ this.wanderT = 1.5+Math.random()*2.5; this.wanderDir = Math.random()*Math.PI*2; this.idlePause = Math.random()<0.35; }
+      if(!this.idlePause){
+        const sp = this.def.speed*0.28;
+        p.x += Math.sin(this.wanderDir)*sp*dt; p.z += Math.cos(this.wanderDir)*sp*dt;
+        if(dist2d(p, this.home) > 13){ this.wanderDir = Math.atan2(this.home.x-p.x, this.home.z-p.z); }
+        this.heading = this.wanderDir; this.moving = 1;
+        resolveCollisions(this);
+      } else this.moving = 0;
+    }
+    // timers
+    if(this.broken > 0){
+      this.broken -= dt;
+      if(this.broken <= 0){ this.setGrey(false); this.group.rotation.z = 0; this.hp = this.maxHp; burst(V3(p.x,1,p.z), 0x69f0ae, 8, 3, 3, 0.5); }
+    }
+    if(this.stun > 0) this.stun -= dt;
+    if(this.flash > 0){
+      this.flash -= dt;
+      const on = this.flash > 0 && ((this.flash*14)|0)%2===0;
+      this.group.traverse(m=>{ if(m.isMesh && this.broken<=0) m.material = on ? mat(0xffffff) : mat(m.userData.origColor); });
+      if(this.flash<=0 && this.broken<=0) this.setGrey(false);
+    }
+    // animate
+    const speedNow = this.moving ? (this.possessed ? this.def.speed : this.def.speed*0.3) : 0;
+    this.walkPhase += dt * (this.moving ? (4 + speedNow*1.15) : 1.6);
+    const sw = this.moving ? 0.65 : 0;
+    this.parts.legs.forEach((l,i)=>{ l.rotation.x = Math.sin(this.walkPhase + (i%2? Math.PI:0) + ((i/2)|0)*0.4) * sw; });
+    const bobY = this.moving ? Math.abs(Math.sin(this.walkPhase))*0.07 : Math.sin(t*2+this.walkPhase)*0.02;
+    this.group.position.set(p.x, p.y + bobY, p.z);
+    this.group.rotation.y = this.heading;
+    if(this.parts.tail) this.parts.tail.rotation.z = Math.sin(t*3.2 + this.walkPhase)*0.3;
+    if(this.kind==='bird'){
+      const flap = (!this.grounded || this.flying) ? Math.sin(t*16)*0.85 : Math.sin(t*2)*0.12;
+      if(this.parts.extra.wingL){ this.parts.extra.wingL.rotation.z = flap; this.parts.extra.wingR.rotation.z = -flap; }
+    }
+    if(this.kind==='elephant' && this.parts.extra.trunk) this.parts.extra.trunk.rotation.x = Math.sin(t*1.6)*0.1;
+    // shadow follows on ground
+    const gy = groundHeightAt(p.x, p.z, p.y);
+    this.shadow.position.set(p.x, gy+0.04, p.z);
+    const hgt = clamp(1 - (p.y-gy)*0.06, 0.35, 1);
+    this.shadow.scale.setScalar(hgt); this.shadow.material.opacity = 0.26*hgt;
+  }
+  damage(amount, fromPos){
+    if(this.broken > 0 || this.possessed===false && this.hostile===false && false) return;
+    this.hp -= amount; this.flash = 0.35;
+    SFX.hurt();
+    burst(V3(this.pos.x, this.pos.y+1, this.pos.z), 0xffcc02, 6, 3.5, 3, 0.4);
+    if(fromPos){ const dx = this.pos.x-fromPos.x, dz = this.pos.z-fromPos.z, d = Math.hypot(dx,dz)||1;
+      this.pos.x += dx/d*0.8; this.pos.z += dz/d*0.8; }
+    if(this.hp <= 0) this.breakDown();
+  }
+  breakDown(){
+    if(this.broken > 0) return;
+    this.broken = 12; this.hp = 0;
+    this.setGrey(true); this.group.rotation.z = 0.9;
+    burst(V3(this.pos.x, this.pos.y+1.2, this.pos.z), 0xff9100, 22, 6, 5, 0.8);
+    noiseS(0.3, 400, 0.3);
+    if(this.possessed) ejectHost(true);
+    toast('💥 Your host BROKE DOWN! Find a new body — FAST!');
+  }
+}
+
+// friendly animals
+const animals = [
+  new Animal('dog', 6, 34),
+  new Animal('mouse', -31, -19),
+  new Animal('elephant', 24, 2),
+  new Animal('fox', 12, -22),
+  new Animal('sheep', -16, 8),
+  new Animal('bird', -33, 17),
+];
+// hostiles
+class Enemy extends Animal {
+  constructor(kind, x, z, waypoints){
+    super(kind, x, z);
+    this.hostile = true; this.enemyHp = kind==='guarddog' ? 3 : 2;
+    this.wps = waypoints; this.wpi = 0; this.fleeT = 0; this.biteCd = 0; this.disabled = 0;
+    this.def = {...this.def, speed: kind==='guarddog' ? 6.4 : 7.6, name: kind==='guarddog'?'GUARD DOG':'ROBO-RAT'};
+    this.maxHp = this.enemyHp; this.hp = this.enemyHp;
+  }
+  breakDown(){ // enemies: disabled, respawn later
+    if(this.disabled > 0) return;
+    this.disabled = 15; this.setGrey(true); this.group.rotation.z = 1.1;
+    burst(V3(this.pos.x,1,this.pos.z), 0xff5252, 18, 5, 4, 0.7);
+    toast('🤖 Hostile disabled!');
+  }
+}
+const enemies = [
+  new Enemy('guarddog', 30, -14, [V3(30,0,-14), V3(44,0,-12), V3(38,0,-4), V3(26,0,-8)]),
+  new Enemy('rat', -24, -30, [V3(-24,0,-30), V3(-38,0,-20), V3(-20,0,-18), V3(-28,0,-34)]),
+];
+// rat uses mouse mesh kind
+enemies[1].kind = 'rat';
+
+// ---------- EVO the chip ----------
+const chipGroup = new THREE.Group();
+{
+  const bodyM = box(0.52,0.4,0.52,0x37474f,0,0.42,0); chipGroup.add(bodyM);
+  chipGroup.add(box(0.58,0.1,0.58,0xffd94d,0,0.66,0));
+  for(let i=0;i<4;i++) chipGroup.add(box(0.07,0.07,0.07,0xffd94d,(i%2?0.2:-0.2),0.68,(i<2?0.2:-0.2)));
+  const eye = sph(0.13,0x7fe3ff,0,0.45,0.27); eye.material = new THREE.MeshBasicMaterial({color:0x7fe3ff}); chipGroup.add(eye);
+  chipGroup.add(cyl(0.03,0.03,0.4,0x90a4ae,0,0.95,0));
+  const tip = sph(0.08,0xff4081,0,1.18,0); tip.material = new THREE.MeshBasicMaterial({color:0xff4081}); chipGroup.add(tip);
+  const l1 = leg(-0.16,0.24,0,0.09,0.24,0.09,0x90a4ae); chipGroup.add(l1);
+  const l2 = leg(0.16,0.24,0,0.09,0.24,0.09,0x90a4ae); chipGroup.add(l2);
+  chipGroup.userData.legs = [l1,l2];
+}
+chipGroup.position.set(0,0,44); scene.add(chipGroup);
+const chipShadow = blobShadow(0.45); scene.add(chipShadow);
+const chip = { pos: V3(0,0,44), r:0.32, h:0.72, vy:0, grounded:true, heading:0, hopPhase:0, moving:0 };
+// ============================================================
+//  PLAYER STATE / OBJECTIVES
+// ============================================================
+const player = {
+  mode: 'chip',           // 'chip' | 'host' | 'leap-in' | 'leap-out'
+  host: null,
+  energy: 100,
+  leapT: 0, leapFrom: V3(0,0,0), leapTarget: null, leapOutTo: V3(0,0,0),
+  abilCd: 0, possCd: 0, fireTick: 0, padTime: 0,
+};
+const obj = { switch:false, barrier:false, fire:true, cell:false, beacon:false };
+let gameState = 'menu'; // menu | play | won | lost
+let playTime = 0;
+
+const toastEl = document.getElementById('toast');
+let toastTimer = null;
+function toast(msg, ms=2600){
+  toastEl.textContent = msg; toastEl.style.opacity = 1;
+  clearTimeout(toastTimer); toastTimer = setTimeout(()=>toastEl.style.opacity=0, ms);
+}
+const OBJ_DEFS = [
+  {id:'switch', text:'Flip the vent switch', need:'MOUSE'},
+  {id:'cell',   text:'Smash barrier, douse fire, take the Power Cell', need:'ELEPHANT'},
+  {id:'beacon', text:'Grab the Beacon atop the tower', need:'BIRD'},
+  {id:'pad',    text:'Stand on the TELEPORTER!', need:''},
+];
+function refreshObjectives(){
+  const ul = document.getElementById('objList'); ul.innerHTML = '';
+  OBJ_DEFS.forEach(o=>{
+    const li = document.createElement('li');
+    const done = o.id==='pad' ? (obj.switch&&obj.cell&&obj.beacon) : obj[o.id];
+    li.className = done ? 'done' : '';
+    li.innerHTML = (done?'✔ ':'☆ ') + o.text + (o.need && !done ? ` <span class="need">[${o.need}]</span>` : '');
+    ul.appendChild(li);
+  });
+  const active = obj.switch && obj.cell && obj.beacon;
+  padRing.material = new THREE.MeshBasicMaterial({color: active ? 0x69f0ae : 0x546e7a});
+  padBeam.material.opacity = active ? 0.4 : 0;
+}
+function refreshHostCard(){
+  const hn = document.getElementById('hostName'), ha = document.getElementById('hostAbility');
+  const abilBtn = document.getElementById('btnAbil');
+  if(player.mode==='host' && player.host){
+    const d = player.host.def;
+    hn.textContent = `${d.emoji} ${d.name} — HP ${Math.max(0,Math.ceil(player.host.hp))}/${player.host.maxHp}`;
+    ha.textContent = 'Ability [F]: ' + d.ability;
+    abilBtn.textContent = player.host.kind==='dog' ? 'BARK' : player.host.kind==='elephant' ? 'STOMP' :
+      player.host.kind==='fox' ? 'POUNCE' : player.host.kind==='sheep' ? 'BAA' :
+      player.host.kind==='bird' ? 'FLAP' : player.host.kind==='mouse' ? 'SQUEAK' : 'ABILITY';
+    document.getElementById('btnPoss').textContent = 'EJECT';
+    document.getElementById('hostHpOuter').style.display = 'block';
+    document.getElementById('hostHp').style.width = (player.host.hp/player.host.maxHp*100) + '%';
+  } else {
+    hn.textContent = '🔲 EVO — THE CHIP';
+    ha.textContent = 'No body! Get near an animal + press E to possess';
+    abilBtn.textContent = '—';
+    document.getElementById('btnPoss').textContent = 'POSSESS';
+    document.getElementById('hostHpOuter').style.display = 'none';
+  }
+}
+
+// ---------- Possession ----------
+function nearestAnimal(maxD){
+  let best = null, bd = maxD;
+  for(const a of animals){
+    if(a.broken > 0) continue;
+    const d = dist2d(chip.pos, a.pos);
+    if(d < bd){ bd = d; best = a; }
+  }
+  return best;
+}
+function tryPossessOrEject(){
+  if(player.possCd > 0 || gameState!=='play') return;
+  if(player.mode === 'chip'){
+    const a = nearestAnimal(3.6);
+    if(!a){ toast('🔲 No animal in range — get closer to possess!'); return; }
+    player.mode = 'leap-in'; player.leapT = 0;
+    player.leapFrom.copy(chip.pos); player.leapTarget = a;
+    chipGroup.visible = true; SFX.zap();
+  } else if(player.mode === 'host'){
+    ejectHost(false);
+  }
+}
+function ejectHost(forced){
+  const host = player.host; if(!host) return;
+  host.possessed = false; host.moving = 0; host.stun = forced ? 0 : 0.4;
+  player.host = null; player.mode = 'leap-out'; player.leapT = 0;
+  player.leapFrom.copy(host.pos).y += host.def.h * 0.8;
+  const side = V3(Math.sin(host.heading+2.2), 0, Math.cos(host.heading+2.2));
+  player.leapOutTo.copy(host.pos).addScaledVector(side, 2.4); player.leapOutTo.y = host.pos.y;
+  chip.pos.copy(player.leapFrom); chipGroup.visible = true;
+  chip.vy = 0; player.possCd = 0.35;
+  if(!forced) SFX.pop();
+  refreshHostCard();
+}
+function finishLeapIn(){
+  const a = player.leapTarget;
+  a.possessed = true; a.moving = 0; a.hp = Math.min(a.maxHp, a.hp + 15);
+  player.host = a; player.mode = 'host'; player.possCd = 0.35;
+  chipGroup.visible = false;
+  burst(V3(a.pos.x, a.pos.y+1.2, a.pos.z), 0xc792ff, 14, 4, 4, 0.5);
+  toast(`${a.def.emoji} Possessed the ${a.def.name}! Ability: ${a.def.ability}`);
+  refreshHostCard();
+}
+
+// ---------- Input ----------
+const keys = {};
+let jumpHeld = false, jumpPressed = false, abilPressed = false;
+addEventListener('keydown', e=>{
+  if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space'].includes(e.code)) e.preventDefault();
+  audioInit();
+  if(e.repeat) return;
+  keys[e.code] = true;
+  if(e.code==='Space'){ jumpHeld = true; jumpPressed = true; }
+  if(e.code==='KeyF') abilPressed = true;
+  if(e.code==='KeyE') tryPossessOrEject();
+});
+addEventListener('keyup', e=>{ keys[e.code] = false; if(e.code==='Space') jumpHeld = false; });
+function inputVector(){
+  let x = 0, y = 0;
+  if(keys['KeyA']||keys['ArrowLeft']) x -= 1;
+  if(keys['KeyD']||keys['ArrowRight']) x += 1;
+  if(keys['KeyW']||keys['ArrowUp']) y -= 1;
+  if(keys['KeyS']||keys['ArrowDown']) y += 1;
+  if(joy.active){ x += joy.dx; y += joy.dy; }
+  const l = Math.hypot(x,y);
+  if(l > 1){ x/=l; y/=l; }
+  return {x, y};
+}
+// touch joystick (floating, left half) + buttons
+const joy = {active:false, id:null, cx:0, cy:0, dx:0, dy:0};
+const joyZone = document.getElementById('joyZone'), joyBase = document.getElementById('joyBase'), joyKnob = document.getElementById('joyKnob');
+joyZone.addEventListener('pointerdown', e=>{
+  audioInit();
+  joy.active = true; joy.id = e.pointerId; joy.cx = e.clientX; joy.cy = e.clientY; joy.dx = 0; joy.dy = 0;
+  joyBase.style.display = joyKnob.style.display = 'block';
+  joyBase.style.left = (e.clientX-55)+'px'; joyBase.style.top = (e.clientY-55)+'px';
+  joyKnob.style.left = (e.clientX-26)+'px'; joyKnob.style.top = (e.clientY-26)+'px';
+  joyZone.setPointerCapture(e.pointerId);
+});
+joyZone.addEventListener('pointermove', e=>{
+  if(!joy.active || e.pointerId!==joy.id) return;
+  let dx = (e.clientX-joy.cx)/48, dy = (e.clientY-joy.cy)/48;
+  const l = Math.hypot(dx,dy); if(l>1){ dx/=l; dy/=l; }
+  joy.dx = dx; joy.dy = dy;
+  joyKnob.style.left = (joy.cx + dx*42 - 26)+'px'; joyKnob.style.top = (joy.cy + dy*42 - 26)+'px';
+});
+function joyEnd(e){ if(e.pointerId===joy.id){ joy.active=false; joy.dx=joy.dy=0; joyBase.style.display=joyKnob.style.display='none'; } }
+joyZone.addEventListener('pointerup', joyEnd); joyZone.addEventListener('pointercancel', joyEnd);
+function bindBtn(id, down, up){
+  const el = document.getElementById(id);
+  el.addEventListener('pointerdown', e=>{ e.preventDefault(); audioInit(); el.setPointerCapture(e.pointerId); down(); });
+  el.addEventListener('pointerup', e=>{ e.preventDefault(); up && up(); });
+  el.addEventListener('pointercancel', ()=>{ up && up(); });
+}
+bindBtn('btnJump', ()=>{ jumpHeld = true; jumpPressed = true; }, ()=>{ jumpHeld = false; });
+bindBtn('btnAbil', ()=>{ abilPressed = true; });
+bindBtn('btnPoss', ()=>{ tryPossessOrEject(); });
+if('ontouchstart' in window || location.search.includes('touch=1'))
+  document.getElementById('touchUI').style.display = 'block';
+// block double-tap zoom / gestures
+document.addEventListener('gesturestart', e=>e.preventDefault());
+document.addEventListener('dblclick', e=>e.preventDefault());
+let lastTouch = 0;
+document.addEventListener('touchend', e=>{ const n = Date.now(); if(n-lastTouch < 320) e.preventDefault(); lastTouch = n; }, {passive:false});
+document.addEventListener('touchmove', e=>e.preventDefault(), {passive:false});
+
+// ---------- Abilities ----------
+function useAbility(){
+  if(player.mode !== 'host' || !player.host || player.abilCd > 0) {
+    if(player.mode==='chip') toast('🔲 You\'re just a chip — possess an animal first!');
+    return;
+  }
+  const a = player.host, k = a.kind, p = a.pos;
+  const fwd = V3(Math.sin(a.heading), 0, Math.cos(a.heading));
+  player.abilCd = 0.45;
+  if(k==='dog'){
+    SFX.bark();
+    burst(V3(p.x+fwd.x*1.2, p.y+1.2, p.z+fwd.z*1.2), 0xffffff, 6, 2.5, 1.5, 0.3, 0.7);
+    for(const e of enemies){ if(e.disabled<=0 && dist2d(p, e.pos) < 10){ e.fleeT = 3; toast('🐶 BARK! The guard flees!'); } }
+    breakCratesNear(p, 3);
+  } else if(k==='mouse'){ SFX.squeak(); }
+  else if(k==='sheep'){ SFX.baa(); burst(V3(p.x, p.y+2, p.z), 0xffb7d5, 6, 1.5, 2, 0.6, 0.8); }
+  else if(k==='fox'){ SFX.pounce(); a.dashT = 0.28; a.dashDir.copy(fwd); }
+  else if(k==='bird'){ SFX.flap(); a.vy = Math.max(a.vy, 7); burst(V3(p.x, p.y+0.4, p.z), 0xb3e5fc, 8, 2, 1, 0.4, 0.7); }
+  else if(k==='elephant'){
+    SFX.stomp(); SFX.spray();
+    stompRing(p);
+    burst(V3(p.x, p.y+0.4, p.z), 0xd7ccc8, 16, 5, 3, 0.6);
+    // water spray forward (toward fire if near)
+    const origin = V3(p.x + fwd.x*2.2, p.y+2.4, p.z + fwd.z*2.2);
+    for(let s=0;s<6;s++) setTimeout(()=>sprayStream(origin, fwd), s*70);
+    // smash barrier
+    if(!obj.barrier && dist2d(p, V3(40,0,-19.5)) < 6.5){
+      obj.barrier = true; SFX.smash();
+      world.remove(barrierGroup);
+      const ci = boxColliders.indexOf(barrierCol); if(ci>=0) boxColliders.splice(ci,1);
+      burst(V3(40,1.5,-19.5), 0x9e8d7a, 30, 7, 6, 0.9, 1.4);
+      toast('🐘 SMASH! The cracked barrier is rubble!');
+    }
+    // douse fire
+    if(obj.fire && dist2d(p, firePos) < 9.5){
+      obj.fire = false; SFX.douse();
+      world.remove(fireGroup);
+      burst(firePos.clone().setY(1), 0x90caf9, 26, 4, 5, 0.8);
+      toast('💦 Fire doused! The Power Cell is clear!');
+    }
+    // hurt enemies
+    for(const e of enemies){ if(e.disabled<=0 && dist2d(p, e.pos) < 5){ e.enemyHp -= 2; e.flash = 0.35;
+      const dx = e.pos.x-p.x, dz = e.pos.z-p.z, d = Math.hypot(dx,dz)||1; e.pos.x += dx/d*3; e.pos.z += dz/d*3;
+      if(e.enemyHp<=0) e.breakDown(); } }
+    breakCratesNear(p, 4.5);
+    camShake = Math.max(camShake, 0.35);
+  }
+}
+function breakCratesNear(p, range){
+  for(const c of crates){
+    if(c.broken) continue;
+    if(Math.hypot(p.x-c.x, p.z-c.z) < range){
+      c.broken = true; world.remove(c.group);
+      const ci = circleColliders.indexOf(c.col); if(ci>=0) circleColliders.splice(ci,1);
+      burst(V3(c.x,1,c.z), 0xb0894a, 14, 4, 4, 0.6);
+      orb(c.x, 1, c.z); SFX.smash();
+      toast('📦 Crate smashed — energy orb!');
+    }
+  }
+}
+
+// ---------- Enemy AI ----------
+function updateEnemy(e, dt){
+  if(e.disabled > 0){
+    e.disabled -= dt;
+    if(e.disabled <= 0){ e.setGrey(false); e.group.rotation.z = 0; e.enemyHp = e.maxHp; e.hp = e.maxHp; e.pos.copy(e.home); }
+    e.moving = 0; return;
+  }
+  const target = player.mode==='host' ? player.host.pos : chip.pos;
+  const d = dist2d(e.pos, target);
+  let mvx = 0, mvz = 0, spd = 0;
+  e.biteCd -= dt;
+  if(e.fleeT > 0){
+    e.fleeT -= dt;
+    const dx = e.pos.x-target.x, dz = e.pos.z-target.z, l = Math.hypot(dx,dz)||1;
+    mvx = dx/l; mvz = dz/l; spd = e.def.speed*1.15;
+  } else if(d < 13 && gameState==='play'){
+    const dx = target.x-e.pos.x, dz = target.z-e.pos.z, l = Math.hypot(dx,dz)||1;
+    mvx = dx/l; mvz = dz/l; spd = e.def.speed;
+    if(d < e.r + (player.mode==='host' ? player.host.r : chip.r) + 0.5 && e.biteCd <= 0){
+      e.biteCd = 0.85; SFX.bite();
+      if(player.mode==='host' && player.host){ player.host.damage(9, e.pos); }
+      else if(player.mode==='chip'){ player.energy -= 7; burst(V3(chip.pos.x,0.8,chip.pos.z), 0xff5252, 8, 3, 3, 0.4); toast('⚡ The guard bit the CHIP! Energy lost!'); }
+    }
+  } else {
+    const wp = e.wps[e.wpi];
+    const dx = wp.x-e.pos.x, dz = wp.z-e.pos.z, l = Math.hypot(dx,dz);
+    if(l < 1.2){ e.wpi = (e.wpi+1)%e.wps.length; }
+    else { mvx = dx/l; mvz = dz/l; spd = e.def.speed*0.4; }
+  }
+  if(spd > 0){
+    e.pos.x += mvx*spd*dt; e.pos.z += mvz*spd*dt;
+    e.heading = Math.atan2(mvx, mvz); e.moving = 1;
+    resolveCollisions(e);
+  } else e.moving = 0;
+}
+
+// ---------- Player physics ----------
+let camShake = 0;
+function stepEntity(e, dt, def, isBird, isSheep){
+  const g = groundHeightAt(e.pos.x, e.pos.z, e.pos.y);
+  let grav = 26;
+  if(isSheep && e.vy < 0) grav = 9; // floaty fall
+  e.vy -= grav*dt;
+  if(isBird && jumpHeld){
+    e.vy = Math.min(e.vy + 55*dt, 6.5);
+    if(e.pos.y > 15) e.vy = Math.min(e.vy, 0); // flight ceiling — stay in play, don't balloon away
+    if(((playTime*10)|0)%4===0) SFX.flap();
+  }
+  e.pos.y += e.vy*dt;
+  const gNow = groundHeightAt(e.pos.x, e.pos.z, e.pos.y);
+  if(e.pos.y <= gNow){ e.pos.y = gNow; e.vy = 0; e.grounded = true; } else e.grounded = false;
+  return gNow;
+}
+function updatePlayer(dt){
+  player.abilCd = Math.max(0, player.abilCd - dt);
+  player.possCd = Math.max(0, player.possCd - dt);
+  const iv = inputVector();
+  if(player.mode === 'leap-in' || player.mode === 'leap-out'){
+    player.leapT += dt / 0.45;
+    const t = Math.min(player.leapT, 1);
+    const from = player.leapFrom;
+    const to = player.mode==='leap-in' ? player.leapTarget.pos : player.leapOutTo;
+    chip.pos.x = from.x + (to.x-from.x)*t;
+    chip.pos.z = from.z + (to.z-from.z)*t;
+    const baseY = player.mode==='leap-in' ? player.leapTarget.pos.y : to.y;
+    chip.pos.y = from.y + (baseY-from.y)*t + Math.sin(t*Math.PI)*2.6;
+    chip.heading += dt*10;
+    if(player.leapT >= 1){
+      if(player.mode==='leap-in') finishLeapIn();
+      else { player.mode = 'chip'; chip.pos.y = groundHeightAt(chip.pos.x, chip.pos.z, chip.pos.y); refreshHostCard(); }
+    }
+    jumpPressed = false; abilPressed = false;
+    return;
+  }
+  if(player.mode === 'chip'){
+    const sp = 5.2;
+    chip.pos.x += iv.x*sp*dt; chip.pos.z += iv.y*sp*dt;
+    chip.moving = (iv.x||iv.y) ? 1 : 0;
+    if(chip.moving) chip.heading = Math.atan2(iv.x, iv.y);
+    resolveCollisions(chip); chip.bumped = false;
+    stepEntity(chip, dt, null, false, false);
+    chip.hopPhase += dt * (chip.moving ? 13 : 6);
+    player.energy -= 1.05*dt;
+    // auto hint near animal
+    if(nearestAnimal(3.6) && ((playTime*2)|0)!==(((playTime-dt)*2)|0)) { /* hint via host card */ }
+  }
+  if(player.mode === 'host' && player.host){
+    const a = player.host, def = a.def;
+    let sp = def.speed;
+    a.flying = false;
+    if(a.dashT > 0){ a.dashT -= dt; a.pos.x += a.dashDir.x*17*dt; a.pos.z += a.dashDir.z*17*dt; }
+    a.pos.x += iv.x*sp*dt; a.pos.z += iv.y*sp*dt;
+    a.moving = (iv.x||iv.y) ? 1 : 0;
+    if(a.moving) a.heading = Math.atan2(iv.x, iv.y);
+    const wasGrounded = a.grounded;
+    resolveCollisions(a);
+    if(a.bumped && !obj.barrier && a.kind!=='elephant' && Math.hypot(a.pos.x-40, a.pos.z+19.5) < 4.5){
+      if(!updatePlayer._barrierHint || playTime - updatePlayer._barrierHint > 4){ updatePlayer._barrierHint = playTime; toast('🪨 Cracked rock! Only an ELEPHANT stomp can smash it.'); }
+    }
+    a.bumped = false;
+    stepEntity(a, dt, def, a.kind==='bird', a.kind==='sheep');
+    if(a.kind==='bird' && !a.grounded) a.flying = true;
+    if(jumpPressed && a.grounded){
+      let jv = def.jump;
+      if(a.kind==='sheep') jv = def.jump;
+      a.vy = jv; a.grounded = false; SFX.jump();
+      if(a.kind==='bird'){ a.vy = 6; }
+    }
+    // vent hint
+    if(a.kind!=='mouse' && a.kind!=='chip'){
+      const nearVent = Math.hypot(a.pos.x+38, a.pos.z+26) < 3.4 && a.pos.z < -22;
+      if(nearVent && (!updatePlayer._ventHint || playTime - updatePlayer._ventHint > 4)){
+        updatePlayer._ventHint = playTime; toast('🚪 Too big! Only the tiny MOUSE fits this vent hole.');
+      }
+    }
+    player.energy -= 0.32*dt;
+    // fire damage
+    if(obj.fire && Math.abs(a.pos.x-firePos.x) < 3.4 && Math.abs(a.pos.z-firePos.z) < 3.2){
+      player.fireTick -= dt;
+      if(a.kind !== 'elephant'){ // the elephant is the firefighter: it can stand its ground and spray
+        a.pos.x += (a.pos.x-firePos.x)*dt*3; a.pos.z += (a.pos.z-firePos.z)*dt*3 + 2.2*dt;
+      }
+      if(player.fireTick <= 0){ player.fireTick = 0.5; a.damage(a.kind==='elephant' ? 3 : 7, firePos); toast('🔥 FIRE! Only an ELEPHANT can spray it out!'); }
+    }
+  }
+  if(abilPressed){ useAbility(); }
+  jumpPressed = false; abilPressed = false;
+  // energy death
+  if(player.energy <= 0 && gameState==='play'){
+    player.energy = 0; gameState = 'lost'; SFX.lose();
+    showEnd(false, 'Your energy hit zero and the chip shut down… The animals roam on without you.');
+  }
+}
+
+// ---------- Interactions / objectives ----------
+function updateObjectives(dt){
+  if(gameState!=='play') return;
+  const p = player.mode==='host' ? player.host.pos : chip.pos;
+  // orbs
+  for(const o of orbs){
+    if(!o.active){ o.timer -= dt; if(o.timer<=0){ o.active = true; o.mesh.visible = o.halo.visible = true; } continue; }
+    const d = Math.hypot(p.x-o.x, p.z-o.z), dy = Math.abs((p.y+0.8)-o.y);
+    if(d < 1.5 && dy < 2.2){
+      o.active = false; o.timer = 9; o.mesh.visible = o.halo.visible = false;
+      player.energy = Math.min(100, player.energy + 30); SFX.orb();
+      burst(V3(o.x,o.y,o.z), 0xffe94d, 10, 3, 3, 0.45, 0.8);
+    }
+  }
+  // vent switch (mouse only can be inside)
+  if(!obj.switch && player.mode==='host' && player.host.kind==='mouse'){
+    if(Math.hypot(p.x-switchPadPos.x, p.z-switchPadPos.z) < 1.5){
+      obj.switch = true; SFX.click();
+      swLever.rotation.x = -0.6; swBall.position.y = 0.75; world.remove(swBeam);
+      burst(V3(switchPadPos.x,1.2,switchPadPos.z), 0x69f0ae, 16, 4, 4, 0.6);
+      toast('✔ SWITCH FLIPPED! Vent objective complete!');
+      refreshObjectives();
+    }
+  }
+  // power cell
+  if(!obj.cell && obj.barrier && !obj.fire){
+    if(Math.hypot(p.x-cellPos.x, p.z-cellPos.z) < 1.9 && Math.abs(p.y-cellPos.y) < 2){
+      obj.cell = true; SFX.win(); world.remove(cellGroup); world.remove(cellBeam);
+      burst(V3(cellPos.x,1.4,cellPos.z), 0x69f0ae, 24, 5, 5, 0.8);
+      toast('✔ POWER CELL secured!');
+      refreshObjectives();
+    }
+  }
+  // beacon
+  if(!obj.beacon){
+    if(Math.hypot(p.x-beaconPos.x, p.z-beaconPos.z) < 2.7 && Math.abs(p.y-beaconPos.y) < 2.4){
+      obj.beacon = true; SFX.win(); world.remove(beacon); world.remove(beam);
+      burst(V3(beaconPos.x,beaconPos.y+1,beaconPos.z), 0xff4081, 24, 5, 5, 0.8);
+      toast('✔ BEACON recovered from the tower top!');
+      refreshObjectives();
+    }
+  }
+  // teleporter win
+  if(obj.switch && obj.cell && obj.beacon){
+    if(Math.hypot(p.x-padPos.x, p.z-padPos.z) < 3 && p.y < 2){
+      player.padTime += dt;
+      if(player.padTime > 0.8){
+        gameState = 'won'; SFX.win();
+        burst(V3(padPos.x,2,padPos.z), 0x7fe3ff, 40, 6, 9, 1.2);
+        showEnd(true, `EVO beams home with all three parts! ⏱ Time: ${playTime.toFixed(1)}s • Energy left: ${Math.ceil(player.energy)}%`);
+      }
+    } else player.padTime = 0;
+  }
+}
+function showEnd(won, text){
+  document.getElementById('endTitle').textContent = won ? '🎉 YOU ESCAPED!' : '💀 CHIP DOWN…';
+  document.getElementById('endText').textContent = text;
+  document.getElementById('endScreen').style.display = 'flex';
+}
+document.getElementById('againBtn').addEventListener('click', ()=>location.reload());
+document.getElementById('startBtn').addEventListener('click', ()=>{
+  audioInit();
+  document.getElementById('menu').style.display = 'none';
+  document.getElementById('hud').style.display = 'block';
+  gameState = 'play';
+  toast('🔲 You\'re a loose CHIP! Possess the DOG nearby — press E!', 3600);
+});
+
+// ---------- Camera ----------
+const camTarget = V3(0,0,44);
+function updateCamera(dt){
+  const p = player.mode==='host' && player.host ? player.host.pos : chip.pos;
+  camTarget.lerp(V3(p.x, p.y, p.z), 1 - Math.pow(0.0018, dt));
+  camShake = Math.max(0, camShake - dt*1.4);
+  const shx = (Math.random()-0.5)*camShake, shy = (Math.random()-0.5)*camShake;
+  const dist = player.host && player.host.kind==='elephant' ? 1.25 : 1;
+  camera.position.set(camTarget.x + shx, camTarget.y + 17.5*dist, camTarget.z + 13.2*dist + shy);
+  camera.lookAt(camTarget.x, camTarget.y + 1, camTarget.z - 2);
+}
+
+// ---------- Main loop ----------
+const clock = new THREE.Clock();
+let elapsed = 0;
+function loop(){
+  requestAnimationFrame(loop);
+  const dt = Math.min(clock.getDelta(), 0.05);
+  elapsed += dt; const t = elapsed;
+  if(gameState==='play' || gameState==='menu') playTime += gameState==='play' ? dt : 0;
+  if(gameState==='play'){
+    updatePlayer(dt);
+    for(const e of enemies) updateEnemy(e, dt);
+    updateObjectives(dt);
+  }
+  for(const a of animals) a.update(dt, t);
+  for(const e of enemies) e.update(dt, t);
+  // chip render
+  if(chipGroup.visible){
+    const hop = chip.moving ? Math.abs(Math.sin(chip.hopPhase))*0.35 : Math.abs(Math.sin(t*5))*0.06;
+    if(player.mode==='chip') chipGroup.position.set(chip.pos.x, chip.pos.y + hop, chip.pos.z);
+    else chipGroup.position.copy(chip.pos);
+    chipGroup.rotation.y = chip.heading;
+    const legs = chipGroup.userData.legs;
+    legs[0].rotation.x = Math.sin(chip.hopPhase)*0.7; legs[1].rotation.x = -Math.sin(chip.hopPhase)*0.7;
+    const gy = groundHeightAt(chip.pos.x, chip.pos.z, chip.pos.y);
+    chipShadow.position.set(chip.pos.x, gy+0.04, chip.pos.z);
+  }
+  chipShadow.visible = chipGroup.visible;
+  updatePossRing(t);
+  // ambient animation
+  for(const o of orbs){ if(o.active){ const yy = o.y + Math.sin(t*2.4+o.phase)*0.18; o.mesh.position.y = yy; o.halo.position.y = yy; o.mesh.rotation.y += dt*2; } }
+  flames.forEach((f,i)=>{ f.scale.y = 1 + Math.sin(t*11+i*1.7)*0.25; f.rotation.y += dt*3; });
+  if(!obj.beacon){ beacon.rotation.y += dt*1.6; beacon.position.y = beaconPos.y + 1.2 + Math.sin(t*2)*0.2; }
+  cellCore.rotation.y += dt*1.2;
+  if(shockRing){ shockRing.userData.t += dt; const st = shockRing.userData.t;
+    shockRing.scale.setScalar(1 + st*16); shockRing.material.opacity = Math.max(0, 0.9 - st*2.2);
+    if(st > 0.45){ scene.remove(shockRing); shockRing = null; } }
+  updateParticles(dt); updateSpray(dt);
+  // HUD
+  if(gameState==='play'){
+    document.getElementById('energyBar').style.width = player.energy + '%';
+    if(player.mode==='host') refreshHostCard();
+  }
+  updateCamera(dt);
+  renderer.render(scene, camera);
+}
+refreshObjectives(); refreshHostCard();
+// loop() is invoked at the very end of this script (after all declarations)
+
+// ---------- Possess-range indicator ring ----------
+const possRing = new THREE.Mesh(new THREE.RingGeometry(0.88, 1.12, 26),
+  new THREE.MeshBasicMaterial({color:0xe040fb, transparent:true, opacity:0.85, side:THREE.DoubleSide, depthWrite:false}));
+possRing.rotation.x = -Math.PI/2; possRing.visible = false; scene.add(possRing);
+function updatePossRing(t){
+  if(gameState!=='play' || player.mode!=='chip'){ possRing.visible = false; return; }
+  const a = nearestAnimal(4.6);
+  if(!a){ possRing.visible = false; return; }
+  possRing.visible = true;
+  const gy = groundHeightAt(a.pos.x, a.pos.z, a.pos.y);
+  possRing.position.set(a.pos.x, gy + 0.07, a.pos.z);
+  const s = (a.r + 0.55) * (1 + Math.sin(t*6)*0.07);
+  possRing.scale.setScalar(s);
+}
+
+// ---------- Test hooks (headless verification) ----------
+window.__game = {
+  player, obj, chip, animals, enemies, orbs, crates,
+  get state(){ return gameState; },
+  start(){ document.getElementById('startBtn').click(); },
+  place(x, z){ // test-only: move current entity
+    const e = player.mode==='host' ? player.host : chip;
+    e.pos.x = x; e.pos.z = z; e.pos.y = groundHeightAt(x, z, 99);
+    e.vy = 0;
+  },
+  key(code, down=true){
+    const ev = new KeyboardEvent(down?'keydown':'keyup', {code});
+    dispatchEvent(ev);
+  },
+  setEnergy(v){ player.energy = v; },
+};
+loop();
+</script>
+</body>
+</html>

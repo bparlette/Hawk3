@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Kuru Kuru Kururin — spinning-stick maze</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html,body { width:100%; height:100%; overflow:hidden; background:#123524; touch-action:none; overscroll-behavior:none;
+    font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif; -webkit-user-select:none; user-select:none; }
+  #game { position:fixed; inset:0; display:block; touch-action:none; }
+  #hud { position:fixed; top:0; left:0; right:0; z-index:1100; display:none; pointer-events:none;
+    padding:calc(6px + env(safe-area-inset-top)) 10px 6px; }
+  #hud .row { display:flex; align-items:center; gap:10px; }
+  #hearts { font-size:30px; letter-spacing:2px; color:#ff4d6d; text-shadow:0 2px 0 #7a0f24, 0 0 8px rgba(0,0,0,.35); }
+  #hearts .lost { color:rgba(0,0,0,.35); text-shadow:none; }
+  .chip { background:rgba(10,30,18,.72); color:#fff; border:2px solid rgba(255,255,255,.55); border-radius:999px;
+    padding:4px 14px; font-weight:800; font-size:17px; letter-spacing:.5px; }
+  #modeChip { color:#ffe066; }
+  #menuBtn { margin-left:auto; pointer-events:auto; cursor:pointer; background:#ffb703; color:#402600;
+    border:3px solid #fff; border-radius:999px; font-weight:900; font-size:17px; padding:8px 18px;
+    box-shadow:0 4px 0 rgba(0,0,0,.35); }
+  .overlay { position:fixed; inset:0; z-index:1200; display:flex; flex-direction:column; align-items:center;
+    justify-content:center; gap:14px; padding:22px; text-align:center;
+    background:radial-gradient(ellipse at 50% 35%, rgba(20,80,45,.88), rgba(6,26,14,.96)); color:#fff; overflow-y:auto; }
+  .overlay h1 { font-size:clamp(34px,8vw,58px); letter-spacing:1px; color:#ffe066;
+    text-shadow:0 3px 0 #b25f00, 0 6px 18px rgba(0,0,0,.5); line-height:1.05; }
+  .overlay h2 { font-size:clamp(26px,6vw,40px); color:#ffe066; text-shadow:0 3px 0 #b25f00; }
+  .overlay p { max-width:560px; font-size:17px; line-height:1.45; color:#eaffef; }
+  .cards { display:flex; gap:14px; flex-wrap:wrap; justify-content:center; }
+  .card { cursor:pointer; width:172px; border:4px solid #fff; border-radius:18px; padding:16px 12px 14px; color:#fff;
+    box-shadow:0 8px 0 rgba(0,0,0,.35); text-align:center; }
+  .card:active { transform:translateY(4px); box-shadow:0 3px 0 rgba(0,0,0,.35); }
+  .card .nm { font-size:21px; font-weight:900; margin-bottom:4px; }
+  .card .df { font-size:15px; opacity:.92; }
+  .card .bt { margin-top:8px; font-size:14px; font-weight:800; background:rgba(0,0,0,.3); border-radius:999px; padding:3px 10px; display:inline-block; }
+  .bigbtn { cursor:pointer; pointer-events:auto; background:#ff5964; color:#fff; border:4px solid #fff; border-radius:999px;
+    font-size:24px; font-weight:900; letter-spacing:.5px; padding:16px 42px; box-shadow:0 7px 0 rgba(0,0,0,.4); }
+  .bigbtn:active { transform:translateY(4px); box-shadow:0 2px 0 rgba(0,0,0,.4); }
+  .bigbtn.alt { background:#3861ff; }
+  .controls { font-size:15.5px; line-height:1.65; background:rgba(0,0,0,.32); border:2px solid rgba(255,255,255,.35);
+    border-radius:14px; padding:12px 20px; max-width:600px; }
+  .controls b { color:#ffe066; }
+  .hidden { display:none !important; }
+  #touchUI { position:fixed; inset:0; z-index:1150; pointer-events:none; display:none; }
+  .tbtn { position:absolute; bottom:calc(26px + env(safe-area-inset-bottom)); width:92px; height:92px; border-radius:50%;
+    pointer-events:auto; display:flex; align-items:center; justify-content:center; text-align:center;
+    font-weight:900; font-size:18px; color:#fff; border:4px solid rgba(255,255,255,.85);
+    box-shadow:0 6px 0 rgba(0,0,0,.35); touch-action:none; line-height:1.1; }
+  .tbtn.on { filter:brightness(1.5); transform:scale(.94); }
+  #btnSlow { right:118px; background:rgba(56,97,255,.85); }
+  #btnFast { right:16px; background:rgba(255,89,100,.85); }
+  .chip { white-space:nowrap; }
+  @media (max-width:600px) {
+    #hearts { font-size:21px; letter-spacing:0; }
+    .chip { font-size:13.5px; padding:3px 9px; }
+    #hud .row { gap:6px; }
+    #menuBtn { font-size:14px; padding:6px 12px; }
+    .tbtn { width:80px; height:80px; font-size:16px; }
+    #btnSlow { right:106px; }
+  }
+</style>
+</head>
+<body>
+<canvas id="game"></canvas>
+
+<div id="hud">
+  <div class="row">
+    <div id="hearts"></div>
+    <div class="chip" id="courseChip">COURSE 1</div>
+    <div class="chip" id="timeChip">0.00</div>
+    <div class="chip" id="modeChip">NORMAL</div>
+    <button id="menuBtn">MENU</button>
+  </div>
+</div>
+
+<div id="touchUI">
+  <div class="tbtn" id="btnSlow">SLOW</div>
+  <div class="tbtn" id="btnFast">FAST</div>
+</div>
+
+<div class="overlay" id="menu">
+  <h1>KURU KURU<br>KURURIN</h1>
+  <p>The Heririn's stick <b>never stops spinning</b>. Thread it through the maze without scraping the walls — every touch costs a heart. You have 3. Reach the GOAL as fast as you can!</p>
+  <div class="cards" id="cards"></div>
+  <div class="controls">
+    <b>Move</b> — Arrow keys / WASD, or drag the floating stick (left half of screen)<br>
+    <b>Hold SHIFT or Z</b> — SLOW, creep with precision &nbsp;•&nbsp; <b>Hold X or SPACE</b> — FAST, for open stretches<br>
+    <b>Hold C</b> — spin the stick faster (experts only) &nbsp;•&nbsp; Touch: big SLOW / FAST buttons
+  </div>
+</div>
+
+<div class="overlay hidden" id="clearScr">
+  <h2>COURSE CLEAR!</h2>
+  <p id="clearInfo" style="font-size:22px"></p>
+  <button class="bigbtn" id="nextBtn">NEXT COURSE</button>
+  <button class="bigbtn alt" id="replayBtn">REPLAY</button>
+  <button class="bigbtn alt" id="clearMenuBtn">MENU</button>
+</div>
+
+<div class="overlay hidden" id="overScr">
+  <h2>OUT OF HEARTS!</h2>
+  <p>The Heririn is too dizzy to fly. Give it another spin?</p>
+  <button class="bigbtn" id="retryBtn">RETRY COURSE</button>
+  <button class="bigbtn alt" id="overMenuBtn">MENU</button>
+</div>
+
+<script>
+'use strict';
+/* ================= KURU KURU KURURIN =================
+   The Heririn spins constantly. Thread it through the maze.
+   Walls are everything NOT carved as floor; gates subtract floor. */
+try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
+
+const HALF_LEN = 43;          // half the stick length (world units)
+const STICK_R  = 5;           // stick half-thickness
+const HUB_R    = 11;          // pilot hub radius
+const ROT      = 2.3;         // rad/s — constant, never stops
+const SPEEDS   = { slow: 58, normal: 118, fast: 196 };
+const MAX_HEARTS = 3;
+const INVULN_T = 1.4;
+
+/* Courses: floor carved as segments [x1,y1,x2,y2,width] between path centres. */
+const COURSES = [
+  { name: 'Meadow Run', diff: '★☆☆', floor: '#a5dd7e', floor2: '#97d170', wall: '#2e7d32', wallTop: '#43a047', back: '#17451f',
+    start: { x: 110, y: 110 }, goal: { x: 620, y: 470 },
+    segs: [ [110,110, 560,110, 132], [560,110, 560,300, 132], [560,300, 170,300, 122],
+            [170,300, 170,470, 122], [170,470, 620,470, 122] ],
+    springs: [ { x: 350, y: 300 } ], gates: [],
+    waypoints: [ [110,110], [560,110], [560,300], [170,300], [170,470], [620,470] ] },
+  { name: 'Spring Creek', diff: '★★☆', floor: '#f4dc9a', floor2: '#eed488', wall: '#8d5a2b', wallTop: '#b57a3a', back: '#4a2f14',
+    start: { x: 100, y: 100 }, goal: { x: 560, y: 620 },
+    segs: [ [100,100, 430,100, 118], [430,100, 430,250, 118], [430,250, 640,250, 116],
+            [640,250, 640,470, 116], [640,470, 300,470, 114], [300,470, 300,620, 114],
+            [300,620, 560,620, 114] ],
+    springs: [ { x: 250, y: 100 }, { x: 640, y: 360 }, { x: 500, y: 438 } ],
+    gates: [ { cx: 300, cy: 545, len: 56, thick: 16, axis: 'x', range: 30, speed: 1.0, phase: 0 } ],
+    waypoints: [ [100,100], [430,100], [430,250], [640,250], [640,470], [300,470], [300,620], [560,620] ] },
+  { name: 'Clockwork Keep', diff: '★★★', floor: '#c3c6e8', floor2: '#b2b5dd', wall: '#3c3f63', wallTop: '#585c8f', back: '#1d1f36',
+    start: { x: 100, y: 120 }, goal: { x: 660, y: 660 },
+    segs: [ [100,120, 640,120, 112], [640,120, 640,300, 110], [640,300, 180,300, 108],
+            [180,300, 180,500, 108], [180,500, 480,500, 108], [480,500, 480,660, 108],
+            [480,660, 660,660, 108] ],
+    springs: [ { x: 330, y: 120 }, { x: 640, y: 212 }, { x: 330, y: 500 } ],
+    gates: [ { cx: 545, cy: 120, len: 64, thick: 16, axis: 'y', range: 26, speed: 0.95, phase: 1.7 },
+             { cx: 180, cy: 400, len: 64, thick: 16, axis: 'x', range: 24, speed: 1.45, phase: 0.4 } ],
+    waypoints: [ [100,120], [640,120], [640,300], [180,300], [180,500], [480,500], [480,660], [660,660] ] },
+];
+COURSES.forEach(c => {
+  c.rects = c.segs.map(([x1, y1, x2, y2, w]) => ({
+    x: Math.min(x1, x2) - w / 2, y: Math.min(y1, y2) - w / 2,
+    w: Math.abs(x2 - x1) + w, h: Math.abs(y2 - y1) + w }));
+  let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+  c.rects.forEach(r => { x0 = Math.min(x0, r.x); y0 = Math.min(y0, r.y); x1 = Math.max(x1, r.x + r.w); y1 = Math.max(y1, r.y + r.h); });
+  c.bounds = { x: x0 - 34, y: y0 - 34, w: (x1 - x0) + 68, h: (y1 - y0) + 68 };
+  c.goalRect = { x: c.goal.x - 46, y: c.goal.y - 46, w: 92, h: 92 };
+  c.springs.forEach(s => { s.r = 15; s.cool = 0; s.squash = 0; });
+});
+
+/* ================= audio (all procedural) ================= */
+const AudioSys = {
+  ctx: null, master: null, rotorOsc: null, rotorGain: null, rotorLFO: null,
+  init() {
+    if (this.ctx) { if (this.ctx.state === 'suspended') this.ctx.resume(); return; }
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+      const ctx = this.ctx = new AC();
+      this.master = ctx.createGain(); this.master.gain.value = 0.5; this.master.connect(ctx.destination);
+      const o1 = ctx.createOscillator(); o1.type = 'sawtooth'; o1.frequency.value = 52;
+      const o2 = ctx.createOscillator(); o2.type = 'square'; o2.frequency.value = 104.5;
+      const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 320;
+      const g = this.rotorGain = ctx.createGain(); g.gain.value = 0.0;
+      const lfo = this.rotorLFO = ctx.createOscillator(); lfo.type = 'sine'; lfo.frequency.value = ROT / Math.PI;
+      const lfoG = ctx.createGain(); lfoG.gain.value = 0.016;
+      lfo.connect(lfoG); lfoG.connect(g.gain);
+      o1.connect(lp); o2.connect(lp); lp.connect(g); g.connect(this.master);
+      o1.start(); o2.start(); lfo.start();
+      this.rotorOsc = [o1, o2];
+      const buf = ctx.createBuffer(1, ctx.sampleRate * 0.5, ctx.sampleRate);
+      const s = ctx.createBufferSource(); s.buffer = buf; s.connect(ctx.destination); s.start(); s.stop(ctx.currentTime + 0.02);
+    } catch (e) { this.ctx = null; }
+  },
+  setRotor(on, speedFrac) {
+    if (!this.ctx || !this.rotorGain) return;
+    const t = this.ctx.currentTime;
+    this.rotorGain.gain.setTargetAtTime(on ? 0.038 : 0.0, t, 0.09);
+    if (this.rotorOsc) this.rotorOsc.forEach((o, i) => o.frequency.setTargetAtTime((i ? 104.5 : 52) * (0.85 + speedFrac * 0.55), t, 0.1));
+  },
+  blip(f0, f1, dur, type, vol) {
+    if (!this.ctx) return;
+    const ctx = this.ctx, t = ctx.currentTime;
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = type; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(Math.max(f1, 1), t + dur);
+    g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+    o.connect(g); g.connect(this.master); o.start(t); o.stop(t + dur + 0.02);
+  },
+  bonk() { this.blip(170, 55, 0.13, 'triangle', 0.5); },
+  boing() { this.blip(280, 760, 0.18, 'sine', 0.45); },
+  click() { this.blip(660, 660, 0.05, 'square', 0.15); },
+  fanfare() {
+    if (!this.ctx) return;
+    [523, 659, 784, 1047].forEach((f, i) => setTimeout(() => this.blip(f, f, 0.22, 'square', 0.22), i * 95));
+  }
+};
+
+/* ================= state ================= */
+const cv = document.getElementById('game'), ctx2d = cv.getContext('2d');
+let VW = 0, VH = 0, DPR = 1;
+function resize() {
+  DPR = Math.min(window.devicePixelRatio || 1, 2);
+  VW = window.innerWidth; VH = window.innerHeight;
+  cv.width = Math.round(VW * DPR); cv.height = Math.round(VH * DPR);
+  cv.style.width = VW + 'px'; cv.style.height = VH + 'px';
+}
+window.addEventListener('resize', resize); resize();
+
+const S = {
+  mode: 'menu', course: 0, hearts: MAX_HEARTS, time: 0,
+  x: 0, y: 0, vx: 0, vy: 0, angle: 0, invuln: 0, stun: 0,
+  speedMode: 'normal', best: [null, null, null], elapsed: 0
+};
+try { const b = JSON.parse(localStorage.getItem('kkk_best') || 'null'); if (Array.isArray(b)) S.best = b; } catch (e) {}
+function saveBest() { try { localStorage.setItem('kkk_best', JSON.stringify(S.best)); } catch (e) {} }
+const course = () => COURSES[S.course];
+const $ = id => document.getElementById(id);
+
+function startCourse(i) {
+  S.course = i; const c = course();
+  S.x = c.start.x; S.y = c.start.y; S.vx = 0; S.vy = 0; S.angle = -0.6;
+  S.hearts = MAX_HEARTS; S.time = 0; S.invuln = 0; S.stun = 0; S.mode = 'play';
+  $('menu').classList.add('hidden'); $('clearScr').classList.add('hidden'); $('overScr').classList.add('hidden');
+  $('hud').style.display = 'block';
+  $('courseChip').textContent = window.innerWidth < 600 ? 'COURSE ' + (i + 1) : 'COURSE ' + (i + 1) + ' · ' + c.name.toUpperCase();
+  updateHearts(); AudioSys.init(); AudioSys.click();
+}
+function toMenu() {
+  S.mode = 'menu'; $('hud').style.display = 'none'; $('touchUI').style.display = 'none';
+  $('clearScr').classList.add('hidden'); $('overScr').classList.add('hidden');
+  $('menu').classList.remove('hidden'); AudioSys.setRotor(false, 0); buildCards();
+}
+function updateHearts() {
+  let h = '';
+  for (let i = 0; i < MAX_HEARTS; i++) h += '<span class="' + (i < S.hearts ? '' : 'lost') + '">♥</span>';
+  $('hearts').innerHTML = h;
+}
+function buildCards() {
+  $('cards').innerHTML = COURSES.map((c, i) =>
+    '<div class="card" data-i="' + i + '" style="background:' + c.wall + '">' +
+    '<div class="nm">' + c.name + '</div><div class="df">Course ' + (i + 1) + ' · ' + c.diff + '</div>' +
+    '<span class="bt">' + (S.best[i] ? 'BEST ' + S.best[i].toFixed(2) + 's' : 'NO TIME YET') + '</span></div>').join('');
+  document.querySelectorAll('.card').forEach(el =>
+    el.addEventListener('click', () => { AudioSys.init(); startCourse(+el.dataset.i); }));
+}
+buildCards();
+$('nextBtn').addEventListener('click', () => startCourse(Math.min(S.course + 1, COURSES.length - 1)));
+$('replayBtn').addEventListener('click', () => startCourse(S.course));
+$('retryBtn').addEventListener('click', () => startCourse(S.course));
+$('clearMenuBtn').addEventListener('click', toMenu);
+$('overMenuBtn').addEventListener('click', toMenu);
+$('menuBtn').addEventListener('click', toMenu);
+
+/* ================= input ================= */
+const keys = new Set();
+const GAMEKEYS = ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Space', 'KeyW', 'KeyA', 'KeyS', 'KeyD', 'KeyZ', 'KeyX', 'KeyC', 'ShiftLeft', 'ShiftRight'];
+window.addEventListener('keydown', e => { if (GAMEKEYS.includes(e.code)) e.preventDefault(); keys.add(e.code); AudioSys.init(); });
+window.addEventListener('keyup', e => keys.delete(e.code));
+window.addEventListener('blur', () => keys.clear());
+document.addEventListener('gesturestart', e => e.preventDefault());
+document.addEventListener('dblclick', e => e.preventDefault());
+
+const joy = { id: null, bx: 0, by: 0, dx: 0, dy: 0 };
+let seenTouch = /touch/.test(location.search);
+window.addEventListener('pointerdown', e => { if (e.pointerType === 'touch') seenTouch = true; }, true);
+const touchBtn = { slow: false, fast: false };
+function bindBtn(id, prop) {
+  const el = $(id);
+  const on = e => { e.preventDefault(); AudioSys.init(); touchBtn[prop] = true; el.classList.add('on'); };
+  const off = e => { e.preventDefault(); touchBtn[prop] = false; el.classList.remove('on'); };
+  el.addEventListener('pointerdown', on);
+  el.addEventListener('pointerup', off); el.addEventListener('pointercancel', off); el.addEventListener('pointerleave', off);
+}
+bindBtn('btnSlow', 'slow'); bindBtn('btnFast', 'fast');
+cv.addEventListener('pointerdown', e => {
+  AudioSys.init();
+  if (joy.id === null && e.clientX < VW * 0.55) {
+    joy.id = e.pointerId; joy.bx = e.clientX; joy.by = e.clientY; joy.dx = 0; joy.dy = 0;
+    try { cv.setPointerCapture(e.pointerId); } catch (err) {}
+  }
+});
+cv.addEventListener('pointermove', e => {
+  if (e.pointerId !== joy.id) return;
+  let dx = (e.clientX - joy.bx) / 46, dy = (e.clientY - joy.by) / 46;
+  const m = Math.hypot(dx, dy); if (m > 1) { dx /= m; dy /= m; }
+  joy.dx = dx; joy.dy = dy;
+});
+const joyEnd = e => { if (e.pointerId === joy.id) { joy.id = null; joy.dx = 0; joy.dy = 0; } };
+cv.addEventListener('pointerup', joyEnd); cv.addEventListener('pointercancel', joyEnd);
+
+function readInput() {
+  let ix = 0, iy = 0;
+  if (keys.has('ArrowLeft') || keys.has('KeyA')) ix -= 1;
+  if (keys.has('ArrowRight') || keys.has('KeyD')) ix += 1;
+  if (keys.has('ArrowUp') || keys.has('KeyW')) iy -= 1;
+  if (keys.has('ArrowDown') || keys.has('KeyS')) iy += 1;
+  if (ix === 0 && iy === 0 && joy.id !== null) { ix = joy.dx; iy = joy.dy; }
+  const m = Math.hypot(ix, iy); if (m > 1) { ix /= m; iy /= m; }
+  const slow = keys.has('ShiftLeft') || keys.has('ShiftRight') || keys.has('KeyZ') || touchBtn.slow;
+  const fast = keys.has('KeyX') || keys.has('Space') || touchBtn.fast;
+  return { ix, iy, mode: slow ? 'slow' : fast ? 'fast' : 'normal', spin: keys.has('KeyC') };
+}
+
+/* ================= collision ================= */
+function gateRect(g, t) {
+  const off = Math.sin(t * g.speed + g.phase) * g.range;
+  const cx = g.cx + (g.axis === 'x' ? off : 0), cy = g.cy + (g.axis === 'y' ? off : 0);
+  return g.axis === 'x'
+    ? { x: cx - g.thick / 2, y: cy - g.len / 2, w: g.thick, h: g.len }
+    : { x: cx - g.len / 2, y: cy - g.thick / 2, w: g.len, h: g.thick };
+}
+function pointCollides(x, y, m, c, t) {
+  const b = c.bounds;
+  if (x < b.x + m || y < b.y + m || x > b.x + b.w - m || y > b.y + b.h - m) return true;
+  let onFloor = false;
+  for (const r of c.rects) if (x >= r.x + m && x <= r.x + r.w - m && y >= r.y + m && y <= r.y + r.h - m) { onFloor = true; break; }
+  if (!onFloor) return true;
+  for (const g of c.gates) { const r = gateRect(g, t); if (x >= r.x - m && x <= r.x + r.w + m && y >= r.y - m && y <= r.y + r.h + m) return true; }
+  return false;
+}
+function stickCollides(x, y, ang, c, t) {
+  const dx = Math.cos(ang), dy = Math.sin(ang);
+  for (let d = -HALF_LEN; d <= HALF_LEN; d += 6)
+    if (pointCollides(x + dx * d, y + dy * d, STICK_R, c, t)) return true;
+  if (pointCollides(x, y, HUB_R, c, t)) return true;
+  return false;
+}
+function resolveOut(c, t) {
+  for (const r of [5, 9, 14, 20, 27, 35]) for (let k = 0; k < 8; k++) {
+    const a = k * Math.PI / 4, nx = S.x + Math.cos(a) * r, ny = S.y + Math.sin(a) * r;
+    if (!stickCollides(nx, ny, S.angle, c, t)) { const px = S.x, py = S.y; S.x = nx; S.y = ny; return { x: nx - px, y: ny - py }; }
+  }
+  return { x: 0, y: 0 };
+}
+function damage(c, t) {
+  S.hearts--; updateHearts(); AudioSys.bonk();
+  const push = resolveOut(c, t);
+  const m = Math.hypot(push.x, push.y) || 1;
+  S.vx = push.x / m * 130; S.vy = push.y / m * 130; S.stun = 0.25;
+  if (S.hearts <= 0) {
+    S.mode = 'over'; AudioSys.setRotor(false, 0);
+    $('overScr').classList.remove('hidden'); $('touchUI').style.display = 'none';
+  } else S.invuln = INVULN_T;
+}
+
+/* ================= update ================= */
+function update(dt) {
+  if (S.mode !== 'play') { AudioSys.setRotor(false, 0); return; }
+  const c = course(), t = S.elapsed;
+  const inp = readInput();
+  S.speedMode = inp.mode;
+  S.angle += ROT * (inp.spin ? 1.6 : 1) * dt;
+  const spd = SPEEDS[inp.mode];
+  const k = S.stun > 0 ? 2.2 : 9;
+  S.vx += (inp.ix * spd - S.vx) * Math.min(1, k * dt);
+  S.vy += (inp.iy * spd - S.vy) * Math.min(1, k * dt);
+  if (S.stun > 0) S.stun -= dt;
+  const nx = S.x + S.vx * dt;
+  if (!stickCollides(nx, S.y, S.angle, c, t)) S.x = nx; else S.vx *= -0.25;
+  const ny = S.y + S.vy * dt;
+  if (!stickCollides(S.x, ny, S.angle, c, t)) S.y = ny; else S.vy *= -0.25;
+  for (const sp of c.springs) {
+    sp.cool -= dt; if (sp.squash > 0) sp.squash -= dt * 5;
+    const d = Math.hypot(S.x - sp.x, S.y - sp.y);
+    if (d < sp.r + HUB_R + 2 && sp.cool <= 0) {
+      const m = d || 1;
+      S.vx = (S.x - sp.x) / m * 300; S.vy = (S.y - sp.y) / m * 300;
+      sp.cool = 0.35; sp.squash = 1; AudioSys.boing();
+    }
+  }
+  if (stickCollides(S.x, S.y, S.angle, c, t)) {
+    if (S.invuln <= 0) damage(c, t);
+    else resolveOut(c, t);
+    if (S.mode !== 'play') return;
+  }
+  if (S.invuln > 0) S.invuln -= dt;
+  const g = c.goalRect;
+  if (S.x > g.x && S.x < g.x + g.w && S.y > g.y && S.y < g.y + g.h) {
+    S.mode = 'clear';
+    if (!S.best[S.course] || S.time < S.best[S.course]) { S.best[S.course] = S.time; saveBest(); }
+    $('clearInfo').textContent = c.name + ' — ' + S.time.toFixed(2) + 's · BEST ' + S.best[S.course].toFixed(2) + 's · ' + S.hearts + ' ♥ left';
+    $('nextBtn').style.display = S.course >= COURSES.length - 1 ? 'none' : '';
+    $('clearScr').classList.remove('hidden'); $('touchUI').style.display = 'none';
+    AudioSys.setRotor(false, 0); AudioSys.fanfare();
+    return;
+  }
+  S.time += dt;
+  AudioSys.setRotor(true, SPEEDS[S.speedMode] / SPEEDS.fast);
+  $('timeChip').textContent = S.time.toFixed(2);
+  $('modeChip').textContent = S.speedMode.toUpperCase();
+  if (seenTouch || ('ontouchstart' in window) || navigator.maxTouchPoints > 0) $('touchUI').style.display = 'block';
+}
+
+/* ================= render ================= */
+function drawBird(x, y, r, ang) {
+  ctx2d.save(); ctx2d.translate(x, y);
+  ctx2d.fillStyle = '#ffd23f'; ctx2d.beginPath(); ctx2d.arc(0, 0, r, 0, 7); ctx2d.fill();
+  ctx2d.fillStyle = '#ff8c42'; ctx2d.beginPath();
+  ctx2d.moveTo(r * 0.55, -r * 0.15); ctx2d.lineTo(r * 1.25, r * 0.12); ctx2d.lineTo(r * 0.55, r * 0.42); ctx2d.closePath(); ctx2d.fill();
+  ctx2d.fillStyle = '#fff'; ctx2d.beginPath(); ctx2d.arc(r * 0.3, -r * 0.3, r * 0.34, 0, 7); ctx2d.fill();
+  ctx2d.fillStyle = '#222'; ctx2d.beginPath(); ctx2d.arc(r * 0.36, -r * 0.3, r * 0.17, 0, 7); ctx2d.fill();
+  ctx2d.strokeStyle = '#e0a800'; ctx2d.lineWidth = 2; ctx2d.beginPath();
+  ctx2d.moveTo(-r * 0.5, -r * 0.75); ctx2d.quadraticCurveTo(0, -r * 1.45, r * 0.45, -r * 0.8); ctx2d.stroke();
+  ctx2d.restore();
+}
+function render() {
+  const c = COURSES[S.course];
+  const portrait = VH > VW;
+  const scale = VH / (portrait ? 700 : 640);
+  let camX = S.x, camY = S.y;
+  if (S.mode === 'menu') { camX = c.bounds.x + c.bounds.w / 2; camY = c.bounds.y + c.bounds.h / 2; }
+  const vw = VW / scale, vh = VH / scale;
+  camX = Math.max(c.bounds.x - 60 + vw / 2, Math.min(c.bounds.x + c.bounds.w + 60 - vw / 2, camX));
+  camY = Math.max(c.bounds.y - 60 + vh / 2, Math.min(c.bounds.y + c.bounds.h + 60 - vh / 2, camY));
+  if (vw >= c.bounds.w + 120) camX = c.bounds.x + c.bounds.w / 2;
+  if (vh >= c.bounds.h + 120) camY = c.bounds.y + c.bounds.h / 2;
+  ctx2d.setTransform(DPR, 0, 0, DPR, 0, 0);
+  ctx2d.fillStyle = c.back; ctx2d.fillRect(0, 0, VW, VH);
+  ctx2d.save();
+  ctx2d.translate(VW / 2, VH / 2); ctx2d.scale(scale, scale); ctx2d.translate(-camX, -camY);
+  ctx2d.fillStyle = c.wall; ctx2d.fillRect(c.bounds.x, c.bounds.y, c.bounds.w, c.bounds.h);
+  ctx2d.fillStyle = c.wallTop;
+  for (let gx = c.bounds.x; gx < c.bounds.x + c.bounds.w; gx += 46)
+    for (let gy = c.bounds.y; gy < c.bounds.y + c.bounds.h; gy += 46)
+      if (((gx + gy) / 46) % 2 === 0) ctx2d.fillRect(gx + 8, gy + 8, 30, 30);
+  c.rects.forEach((r, i) => {
+    ctx2d.fillStyle = 'rgba(0,0,0,0.22)'; ctx2d.fillRect(r.x + 4, r.y + 6, r.w, r.h);
+    ctx2d.fillStyle = i % 2 ? c.floor : c.floor2; ctx2d.fillRect(r.x, r.y, r.w, r.h);
+  });
+  ctx2d.fillStyle = 'rgba(255,255,255,0.16)';
+  c.rects.forEach(r => { for (let gx = r.x + 18; gx < r.x + r.w - 8; gx += 36) for (let gy = r.y + 18; gy < r.y + r.h - 8; gy += 36) { ctx2d.beginPath(); ctx2d.arc(gx, gy, 2.4, 0, 7); ctx2d.fill(); } });
+  const g = c.goalRect;
+  ctx2d.fillStyle = '#2fbf71'; ctx2d.fillRect(g.x, g.y, g.w, g.h);
+  ctx2d.fillStyle = '#fff';
+  for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) if ((i + j) % 2 === 0) ctx2d.fillRect(g.x + i * 23, g.y + j * 23, 23, 23);
+  ctx2d.fillStyle = 'rgba(6,60,30,0.85)';
+  ctx2d.beginPath(); ctx2d.roundRect(c.goal.x - 44, c.goal.y - 17, 88, 34, 9); ctx2d.fill();
+  ctx2d.fillStyle = '#b8ffc9'; ctx2d.font = '900 25px Trebuchet MS'; ctx2d.textAlign = 'center';
+  ctx2d.fillText('GOAL', c.goal.x, c.goal.y + 9);
+  ctx2d.strokeStyle = '#fff'; ctx2d.lineWidth = 3; ctx2d.beginPath(); ctx2d.arc(c.start.x, c.start.y, 17, 0, 7); ctx2d.stroke();
+  for (const sp of c.springs) {
+    const sq = sp.squash > 0 ? 1 - sp.squash * 0.3 : 1;
+    ctx2d.fillStyle = 'rgba(0,0,0,0.25)'; ctx2d.beginPath(); ctx2d.ellipse(sp.x, sp.y + 7, sp.r, sp.r * 0.4, 0, 0, 7); ctx2d.fill();
+    ctx2d.fillStyle = '#ff7b00'; ctx2d.beginPath(); ctx2d.arc(sp.x, sp.y, sp.r * sq + 2, 0, 7); ctx2d.fill();
+    ctx2d.fillStyle = '#ffd23f'; ctx2d.beginPath(); ctx2d.arc(sp.x, sp.y, sp.r * 0.55 * sq + 1, 0, 7); ctx2d.fill();
+  }
+  for (const gt of c.gates) {
+    const r = gateRect(gt, S.elapsed);
+    ctx2d.fillStyle = 'rgba(0,0,0,0.3)'; ctx2d.fillRect(r.x + 3, r.y + 5, r.w, r.h);
+    ctx2d.fillStyle = '#d90429'; ctx2d.fillRect(r.x, r.y, r.w, r.h);
+    ctx2d.fillStyle = '#fff';
+    const step = 14;
+    if (r.w > r.h) for (let x = r.x + 3; x < r.x + r.w - 5; x += step) ctx2d.fillRect(x, r.y + 3, 6, r.h - 6);
+    else for (let y = r.y + 3; y < r.y + r.h - 5; y += step) ctx2d.fillRect(r.x + 3, y, r.w - 6, 6);
+  }
+  {
+    const inMenu = S.mode === 'menu';
+    const px = inMenu ? c.start.x : S.x, py = inMenu ? c.start.y : S.y;
+    const ang = inMenu ? S.elapsed * ROT : S.angle;
+    const dx = Math.cos(ang), dy = Math.sin(ang);
+    const x1 = px - dx * HALF_LEN, y1 = py - dy * HALF_LEN, x2 = px + dx * HALF_LEN, y2 = py + dy * HALF_LEN;
+    ctx2d.strokeStyle = 'rgba(0,0,0,0.28)'; ctx2d.lineWidth = 13; ctx2d.lineCap = 'round';
+    ctx2d.beginPath(); ctx2d.moveTo(x1 + 7, y1 + 11); ctx2d.lineTo(x2 + 7, y2 + 11); ctx2d.stroke();
+    ctx2d.fillStyle = 'rgba(0,0,0,0.28)'; ctx2d.beginPath(); ctx2d.ellipse(px + 7, py + 11, 15, 8, 0, 0, 7); ctx2d.fill();
+    const flash = !inMenu && S.invuln > 0 && Math.floor(S.elapsed * 14) % 2 === 0;
+    ctx2d.globalAlpha = flash ? 0.35 : 1;
+    if (!inMenu && S.speedMode === 'fast') {
+      ctx2d.strokeStyle = 'rgba(120,200,255,0.35)'; ctx2d.lineWidth = 9;
+      for (const da of [-0.22, 0.22]) {
+        const ax = Math.cos(ang + da), ay = Math.sin(ang + da);
+        ctx2d.beginPath(); ctx2d.moveTo(px - ax * HALF_LEN, py - ay * HALF_LEN); ctx2d.lineTo(px + ax * HALF_LEN, py + ay * HALF_LEN); ctx2d.stroke();
+      }
+    }
+    ctx2d.strokeStyle = '#e8f6ff'; ctx2d.lineWidth = 11;
+    ctx2d.beginPath(); ctx2d.moveTo(x1, y1); ctx2d.lineTo(x2, y2); ctx2d.stroke();
+    ctx2d.strokeStyle = '#38b6ff'; ctx2d.lineWidth = 6;
+    ctx2d.beginPath(); ctx2d.moveTo(x1, y1); ctx2d.lineTo(x2, y2); ctx2d.stroke();
+    [[x1, y1], [x2, y2]].forEach(([ex, ey], i) => {
+      ctx2d.fillStyle = i ? '#ff5964' : '#ffd23f'; ctx2d.beginPath(); ctx2d.arc(ex, ey, 8, 0, 7); ctx2d.fill();
+      ctx2d.fillStyle = '#fff'; ctx2d.beginPath(); ctx2d.arc(ex, ey, 3.4, 0, 7); ctx2d.fill();
+    });
+    ctx2d.fillStyle = '#8a5a2b'; ctx2d.beginPath(); ctx2d.arc(px, py, HUB_R + 3.5, 0, 7); ctx2d.fill();
+    drawBird(px, py, HUB_R, ang);
+    ctx2d.globalAlpha = 1;
+  }
+  if (joy.id !== null) {
+    const wx = camX + (joy.bx - VW / 2) / scale, wy = camY + (joy.by - VH / 2) / scale;
+    ctx2d.strokeStyle = 'rgba(255,255,255,0.75)'; ctx2d.lineWidth = 3;
+    ctx2d.beginPath(); ctx2d.arc(wx, wy, 30, 0, 7); ctx2d.stroke();
+    ctx2d.fillStyle = 'rgba(255,255,255,0.85)';
+    ctx2d.beginPath(); ctx2d.arc(wx + joy.dx * 26, wy + joy.dy * 26, 13, 0, 7); ctx2d.fill();
+  }
+  ctx2d.restore();
+}
+
+/* ================= main loop ================= */
+let lastT = performance.now();
+function frame(now) {
+  const dt = Math.min((now - lastT) / 1000, 0.033); lastT = now;
+  S.elapsed += dt;
+  update(dt); render();
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+/* debug / verification hook */
+window.__kkk = {
+  get state() {
+    return { mode: S.mode, course: S.course, hearts: S.hearts, x: +S.x.toFixed(1), y: +S.y.toFixed(1),
+      angle: +S.angle.toFixed(2), speedMode: S.speedMode, curSpeed: +Math.hypot(S.vx, S.vy).toFixed(1),
+      time: +S.time.toFixed(2), invuln: +Math.max(0, S.invuln).toFixed(2), best: S.best.slice() };
+  },
+  get waypoints() { return course().waypoints.map(([x, y]) => ({ x, y })); },
+  get springs() { return course().springs.map(s => ({ x: s.x, y: s.y })); },
+  startCourse, setPos(x, y) { S.x = x; S.y = y; S.vx = 0; S.vy = 0; }
+};
+</script>
+</body>
+</html>
