@@ -65,6 +65,9 @@
     background:repeating-conic-gradient(from 0deg at 50% 50%, transparent 0deg 7deg, rgba(255,255,255,.16) 7.6deg 8.4deg, transparent 9deg 16deg);
     -webkit-mask-image:radial-gradient(circle at 50% 50%, transparent 34%, #000 78%); mask-image:radial-gradient(circle at 50% 50%, transparent 34%, #000 78%); }
   #vignette { position:fixed; inset:0; z-index:14; pointer-events:none; box-shadow:inset 0 0 120px rgba(10,0,30,.55); }
+  /* BEAUTY PASS 3 — gravity-tilt vignette: the dark edge leans toward the current "down" */
+  #tiltVig { position:fixed; inset:0; z-index:13; pointer-events:none; opacity:0; transition:opacity .3s;
+    background:linear-gradient(180deg, rgba(24,4,54,.55) 0%, rgba(24,4,54,0) 46%); }
 
   /* ============ Touch controls ============ */
   #touchUI { position:fixed; inset:0; z-index:40; pointer-events:none; display:none; }
@@ -120,6 +123,7 @@
 </head>
 <body>
 <div id="game"></div>
+<div id="tiltVig"></div>
 <div id="vignette"></div>
 <div id="speedlines"></div>
 
@@ -212,10 +216,15 @@ renderer.setPixelRatio(Math.min(devicePixelRatio,2));
 renderer.setSize(innerWidth,innerHeight);
 renderer.shadowMap.enabled=true;
 renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+/* BEAUTY PASS 3 — final grade: Neutral tone curve + warm exposure (Palm City L1
+   keyframe-grade idea, adapted: one warm grade matched across every framing;
+   Neutral chosen over ACES — ACES bleached Kat's blonde hair to white) */
+renderer.toneMapping=THREE.NeutralToneMapping;
+renderer.toneMappingExposure=1.06;
 container.appendChild(renderer.domElement);
 
 const scene=new THREE.Scene();
-scene.fog=new THREE.Fog(0xcfe4ff,180,620);
+scene.fog=new THREE.Fog(0xeedcb9,190,640); // BEAUTY PASS 1 — warm haze, colour-matched to the horizon
 const camera=new THREE.PerspectiveCamera(62,innerWidth/innerHeight,0.1,1500);
 camera.position.set(-30,18,46); camera.lookAt(0,4,0);
 
@@ -223,8 +232,9 @@ camera.position.set(-30,18,46); camera.lookAt(0,4,0);
 (function makeSky(){
   const c=document.createElement('canvas'); c.width=64; c.height=512;
   const g=c.getContext('2d'); const gr=g.createLinearGradient(0,0,0,512);
-  gr.addColorStop(0,'#2f6fd0'); gr.addColorStop(0.38,'#7db8f0');
-  gr.addColorStop(0.62,'#cfe4ff'); gr.addColorStop(0.8,'#ffe3ae'); gr.addColorStop(1,'#ffb35c');
+  gr.addColorStop(0,'#274f9e'); gr.addColorStop(0.3,'#5f9fe8');
+  gr.addColorStop(0.55,'#a8cff5'); gr.addColorStop(0.72,'#dcefff');
+  gr.addColorStop(0.86,'#ffe9bb'); gr.addColorStop(1,'#ffc978');
   g.fillStyle=gr; g.fillRect(0,0,64,512);
   const tex=new THREE.CanvasTexture(c);
   const sky=new THREE.Mesh(new THREE.SphereGeometry(900,24,16),
@@ -233,15 +243,22 @@ camera.position.set(-30,18,46); camera.lookAt(0,4,0);
   const sun=new THREE.Mesh(new THREE.CircleGeometry(46,24),
     new THREE.MeshBasicMaterial({color:0xfff3b0,fog:false,transparent:true,opacity:.95}));
   sun.position.set(320,300,-640); sun.lookAt(0,0,0); scene.add(sun);
+  // BEAUTY PASS 1 — Lanternport L2 trick: an additive halo sells the sun's glow for free
+  const gc=document.createElement('canvas'); gc.width=gc.height=128;
+  const gg=gc.getContext('2d'); const rg=gg.createRadialGradient(64,64,4,64,64,62);
+  rg.addColorStop(0,'rgba(255,244,200,.9)'); rg.addColorStop(0.4,'rgba(255,214,140,.38)'); rg.addColorStop(1,'rgba(255,214,140,0)');
+  gg.fillStyle=rg; gg.fillRect(0,0,128,128);
+  const sunGlow=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(gc),transparent:true,opacity:.85,depthWrite:false,fog:false,blending:THREE.AdditiveBlending}));
+  sunGlow.position.copy(sun.position); sunGlow.scale.set(360,360,1); scene.add(sunGlow);
 })();
 
 const hemi=new THREE.HemisphereLight(0xbfe0ff,0x8a6a4a,0.95); scene.add(hemi);
 const sunLight=new THREE.DirectionalLight(0xfff1cf,1.9);
 sunLight.position.set(120,190,70); sunLight.castShadow=true;
 sunLight.shadow.mapSize.set(2048,2048);
-sunLight.shadow.camera.left=-160; sunLight.shadow.camera.right=160;
-sunLight.shadow.camera.top=160; sunLight.shadow.camera.bottom=-160;
-sunLight.shadow.camera.far=560; sunLight.shadow.bias=-0.0006;
+sunLight.shadow.camera.left=-95; sunLight.shadow.camera.right=95;
+sunLight.shadow.camera.top=95; sunLight.shadow.camera.bottom=-95;
+sunLight.shadow.camera.far=560; sunLight.shadow.bias=-0.0004; sunLight.shadow.normalBias=0.6;
 scene.add(sunLight); scene.add(sunLight.target);
 
 // toon gradient map (4-step cel shading)
@@ -259,11 +276,23 @@ const cloudTex=(()=>{ const c=document.createElement('canvas'); c.width=c.height
   const g=c.getContext('2d'); const gr=g.createRadialGradient(64,64,6,64,64,62);
   gr.addColorStop(0,'rgba(255,255,255,.95)'); gr.addColorStop(0.55,'rgba(255,255,255,.55)'); gr.addColorStop(1,'rgba(255,255,255,0)');
   g.fillStyle=gr; g.fillRect(0,0,128,128); return new THREE.CanvasTexture(c); })();
+// BEAUTY PASS 1 — warm-lit cloud variant (sun-side cream) mixed into the layer
+const cloudTexWarm=(()=>{ const c=document.createElement('canvas'); c.width=c.height=128;
+  const g=c.getContext('2d'); const gr=g.createRadialGradient(64,64,6,64,64,62);
+  gr.addColorStop(0,'rgba(255,236,205,.95)'); gr.addColorStop(0.55,'rgba(255,205,150,.5)'); gr.addColorStop(1,'rgba(255,205,150,0)');
+  g.fillStyle=gr; g.fillRect(0,0,128,128); return new THREE.CanvasTexture(c); })();
 const clouds=[];
-for(let i=0;i<46;i++){
-  const s=new THREE.Sprite(new THREE.SpriteMaterial({map:cloudTex,transparent:true,opacity:rand(.35,.75),depthWrite:false}));
+for(let i=0;i<60;i++){
+  const s=new THREE.Sprite(new THREE.SpriteMaterial({map:Math.random()<0.4?cloudTexWarm:cloudTex,transparent:true,opacity:rand(.35,.75),depthWrite:false}));
   s.position.set(rand(-420,420),rand(-95,-38),rand(-420,420));
   const sc=rand(50,130); s.scale.set(sc,sc*0.42,1); s.userData.speed=rand(.4,1.6);
+  scene.add(s); clouds.push(s);
+}
+// BEAUTY PASS 1 — high cirrus: huge, faint, slow streaks above the city
+for(let i=0;i<16;i++){
+  const s=new THREE.Sprite(new THREE.SpriteMaterial({map:cloudTex,transparent:true,opacity:rand(.10,.22),depthWrite:false}));
+  s.position.set(rand(-520,520),rand(120,240),rand(-520,520));
+  const sc=rand(190,330); s.scale.set(sc,sc*0.16,1); s.userData.speed=rand(.15,.5);
   scene.add(s); clouds.push(s);
 }
 
@@ -353,6 +382,10 @@ const MAT={
 };
 const awningMats=[MAT.red,MAT.teal,MAT.gold,MAT.pink,MAT.blue];
 
+const winLitMat=new THREE.MeshBasicMaterial({color:0xffd98a});
+const winDarkMat=new THREE.MeshBasicMaterial({color:0x33405e});
+const winGeo=new THREE.PlaneGeometry(0.9,1.15);
+const rimMats=[MAT.stoneDark,MAT.rock,MAT.dark];
 function building(x,y,z,w,h,d,mat,awning=true){
   const b=solid(new THREE.BoxGeometry(w,h,d),mat,x,y+h/2,z,{outline:1.03});
   if(awning){
@@ -360,8 +393,20 @@ function building(x,y,z,w,h,d,mat,awning=true){
       x,y+h*0.55,z+d/2+0.4,{collide:false});
     a.rotation.x=-0.5;
   }
-  // rooftop rim + windows glow strip
-  solid(new THREE.BoxGeometry(w*0.9,0.5,d*0.9),MAT.stoneDark,x,y+h+0.2,z,{collide:false,shadow:false});
+  // BEAUTY PASS 1 — ground skirt (dimensional base shadow line, visual only)
+  solid(new THREE.BoxGeometry(w+0.7,0.55,d+0.7),MAT.stoneDark,x,y+0.27,z,{collide:false});
+  // BEAUTY PASS 1 — window grids on both street faces (warm lit + dark mix)
+  const rows=Math.max(1,Math.floor(h/2.6)), cols=Math.max(1,Math.floor(w/2.2));
+  for(let f=0;f<2;f++){ const sz=f?1:-1;
+    for(let r2=0;r2<rows;r2++) for(let c2=0;c2<cols;c2++){
+      if(((r2*7+c2*3+(f?1:0))%5)===0) continue; // sparse, hand-placed feel
+      const wm=new THREE.Mesh(winGeo,((r2+c2+f)%3===0)?winLitMat:winDarkMat);
+      wm.position.set(x-w/2+(c2+0.5)*(w/cols), y+1.6+r2*((h-2.4)/Math.max(1,rows)), z+sz*(d/2+0.03));
+      if(sz<0) wm.rotation.y=Math.PI;
+      worldGroup.add(wm);
+    } }
+  // rooftop rim (varied tone per building) + windows glow strip
+  solid(new THREE.BoxGeometry(w*0.9,0.5,d*0.9),rimMats[Math.abs(Math.floor(x*3+z*7))%3],x,y+h+0.2,z,{collide:false,shadow:false});
   return b;
 }
 function clocktower(x,y,z,h){
@@ -380,11 +425,15 @@ function island(cx,cz,baseY,w,d,theme){
   // main platform slab (landable top AND flat underside)
   solid(new THREE.BoxGeometry(w,5,d),MAT.stone,cx,baseY-2.5,cz);
   solid(new THREE.BoxGeometry(w,1.2,d),MAT.plaza,cx,baseY+0.6,cz);
+  // BEAUTY PASS 1 — overhanging lip throws a shadow line under the plaza edge
+  solid(new THREE.BoxGeometry(w+1.6,0.5,d+1.6),MAT.stoneDark,cx,baseY+0.92,cz,{collide:false});
   // rocky underside cone (visual, sits below the flat bottom face)
-  const cone=new THREE.Mesh(new THREE.ConeGeometry(Math.min(w,d)*0.42,22,7),MAT.rock);
+  const cone=new THREE.Mesh(new THREE.ConeGeometry(Math.min(w,d)*0.42,22,9),MAT.rock);
   cone.rotation.x=Math.PI; cone.position.set(cx,baseY-16,cz); cone.castShadow=true; worldGroup.add(cone);
   const cone2=new THREE.Mesh(new THREE.ConeGeometry(Math.min(w,d)*0.2,15,6),MAT.rockDark);
   cone2.rotation.x=Math.PI; cone2.position.set(cx+6,baseY-12,cz-4); worldGroup.add(cone2);
+  const cone3=new THREE.Mesh(new THREE.ConeGeometry(Math.min(w,d)*0.13,11,6),MAT.rock);
+  cone3.rotation.x=Math.PI; cone3.position.set(cx-8,baseY-9,cz+6); cone3.castShadow=true; worldGroup.add(cone3);
   const topY=baseY+1.2;
   if(theme==='plaza'){
     clocktower(cx-w*0.28,topY,cz-d*0.24,26);
@@ -409,8 +458,10 @@ function island(cx,cz,baseY,w,d,theme){
     for(let i=0;i<6;i++){
       const tx=cx+rand(-w/2+6,w/2-6), tz=cz+rand(-d/2+6,d/2-6);
       solid(new THREE.CylinderGeometry(0.5,0.7,3.4,6),MAT.wood,tx,topY+1.7,tz,{});
-      const blob=new THREE.Mesh(new THREE.IcosahedronGeometry(rand(2.2,3.4),0),MAT.green);
+      const blob=new THREE.Mesh(new THREE.IcosahedronGeometry(rand(2.2,3.4),1),MAT.green);
       blob.position.set(tx,topY+4.6,tz); blob.castShadow=true; worldGroup.add(blob);
+      const puff=new THREE.Mesh(new THREE.IcosahedronGeometry(rand(1.3,2),1),MAT.green);
+      puff.position.set(tx+1.4,topY+5.6,tz+0.8); puff.castShadow=true; worldGroup.add(puff);
       const bb=new THREE.Box3().setFromObject(blob); colliders.push(bb);
     }
     building(cx-w*0.25,topY,cz-d*0.2,9,8,9,MAT.pink);
@@ -426,6 +477,9 @@ function island(cx,cz,baseY,w,d,theme){
     solid(new THREE.CylinderGeometry(0.16,0.16,4.4,6),MAT.dark,lx,topY+2.2,lz,{collide:false,shadow:false});
     const bulb=new THREE.Mesh(new THREE.SphereGeometry(0.42,8,8),new THREE.MeshBasicMaterial({color:0xffe9a0}));
     bulb.position.set(lx,topY+4.6,lz); worldGroup.add(bulb);
+    // BEAUTY PASS 1 — Lanternport L2: one additive halo sprite per lamp sells the glow
+    const halo=new THREE.Sprite(new THREE.SpriteMaterial({map:cloudTex,transparent:true,opacity:0.5,color:0xffd9a0,depthWrite:false,blending:THREE.AdditiveBlending}));
+    halo.position.set(lx,topY+4.6,lz); halo.scale.set(3.4,3.4,1); worldGroup.add(halo);
   }
   return topY;
 }
@@ -476,7 +530,7 @@ function addProp(kind,x,y,z){
   let mesh;
   if(kind==='crate'){ mesh=new THREE.Mesh(new THREE.BoxGeometry(1.7,1.7,1.7),MAT.wood); addOutline(mesh,1.05); }
   else if(kind==='barrel'){ mesh=new THREE.Mesh(new THREE.CylinderGeometry(0.85,0.85,1.9,10),MAT.red); addOutline(mesh,1.05); }
-  else { mesh=new THREE.Mesh(new THREE.IcosahedronGeometry(1.15,0),MAT.rock); }
+  else { mesh=new THREE.Mesh(new THREE.IcosahedronGeometry(1.15,1),MAT.rock); }
   mesh.castShadow=true;
   mesh.position.set(x,y+(kind==='crate'?0.87:(kind==='barrel'?0.97:1.02)),z); scene.add(mesh);
   const p={mesh,vel:V3(),state:'idle',orbitA:rand(0,Math.PI*2),homeY:y+1};
@@ -639,24 +693,32 @@ let scarfSegs=[], auraMesh, katParts={};
 (function buildKat(){
   const skin=toon(0xf2c49b), hairM=toon(0xf7d774), suit=toon(0x2c2c3e), goldM=toon(0xe8a83e), white=toon(0xf5f0e6);
   const add=(geo,mat,x,y,z,parent=kat)=>{ const m=new THREE.Mesh(geo,mat); m.position.set(x,y,z); m.castShadow=true; parent.add(m); return m; };
-  katParts.hips=add(new THREE.BoxGeometry(0.62,0.4,0.4),suit,0,0.95,0);
-  katParts.torso=add(new THREE.BoxGeometry(0.66,0.62,0.42),suit,0,1.42,0);
-  add(new THREE.BoxGeometry(0.7,0.16,0.46),goldM,0,1.2,0); // belt
-  katParts.head=add(new THREE.SphereGeometry(0.34,14,12),skin,0,2.02,0);
-  const hair=add(new THREE.SphereGeometry(0.38,14,12),hairM,0,2.1,-0.05); hair.scale.set(1,1.05,1);
-  add(new THREE.BoxGeometry(0.5,0.75,0.16),hairM,0,1.78,-0.3); // hair fall
-  add(new THREE.SphereGeometry(0.09,8,8),toon(0xd64541),-0.14,2.04,0.3); // eyes hint L
-  add(new THREE.SphereGeometry(0.09,8,8),toon(0xd64541), 0.14,2.04,0.3);
-  katParts.armL=add(new THREE.BoxGeometry(0.2,0.78,0.2),suit,-0.46,1.42,0);
-  katParts.armR=add(new THREE.BoxGeometry(0.2,0.78,0.2),suit, 0.46,1.42,0);
-  katParts.armL.geometry.translate(0,-0.3,0); katParts.armL.position.y=1.66;
-  katParts.armR.geometry.translate(0,-0.3,0); katParts.armR.position.y=1.66;
-  katParts.legL=add(new THREE.BoxGeometry(0.24,0.85,0.24),white,-0.17,0.5,0);
-  katParts.legR=add(new THREE.BoxGeometry(0.24,0.85,0.24),white, 0.17,0.5,0);
-  katParts.legL.geometry.translate(0,-0.4,0); katParts.legL.position.y=0.88;
-  katParts.legR.geometry.translate(0,-0.4,0); katParts.legR.position.y=0.88;
-  add(new THREE.BoxGeometry(0.28,0.16,0.42),goldM,-0.17,0.06,0.05); // boots
-  add(new THREE.BoxGeometry(0.28,0.16,0.42),goldM, 0.17,0.06,0.05);
+  // BEAUTY PASS 2 — Kat rebuilt round (Figure Factory rule: spheres/capsules on
+  // named pivots, never boxes): sphere hips, capsule torso, flared skirt, gold trim
+  const suitD=toon(0x2c2c3e,{side:THREE.DoubleSide});
+  katParts.hips=add(new THREE.SphereGeometry(0.34,14,10),suit,0,0.98,0); katParts.hips.scale.set(1.05,0.72,0.78);
+  katParts.torso=add(new THREE.CapsuleGeometry(0.27,0.34,6,14),suit,0,1.42,0); katParts.torso.scale.set(1.12,1,0.82);
+  add(new THREE.CylinderGeometry(0.3,0.54,0.36,14,1,true),suitD,0,0.8,0); // flared skirt
+  add(new THREE.TorusGeometry(0.31,0.045,8,18),goldM,0,1.22,0).rotation.x=Math.PI/2; // gold belt ring
+  add(new THREE.TorusGeometry(0.19,0.04,8,16),goldM,0,1.74,0).rotation.x=Math.PI/2;  // gold collar
+  katParts.head=add(new THREE.SphereGeometry(0.34,18,14),skin,0,2.02,0);
+  const hair=add(new THREE.SphereGeometry(0.385,18,14),hairM,0,2.12,-0.06); hair.scale.set(1,1.02,1);
+  const hairFall=add(new THREE.CapsuleGeometry(0.21,0.5,6,12),hairM,0,1.7,-0.3); hairFall.scale.set(1.25,1,0.55); // hair fall
+  add(new THREE.SphereGeometry(0.17,10,8),hairM,-0.33,1.86,-0.08).scale.set(0.55,1.5,0.7); // side lock L
+  add(new THREE.SphereGeometry(0.17,10,8),hairM, 0.33,1.86,-0.08).scale.set(0.55,1.5,0.7); // side lock R
+  add(new THREE.SphereGeometry(0.075,8,8),toon(0xd64541),-0.13,2.05,0.3).scale.z=0.45; // eyes L
+  add(new THREE.SphereGeometry(0.075,8,8),toon(0xd64541), 0.13,2.05,0.3).scale.z=0.45; // eyes R
+  const armGeo=new THREE.CapsuleGeometry(0.105,0.52,6,12); armGeo.translate(0,-0.33,0);
+  katParts.armL=add(armGeo,suit,-0.44,1.66,0);
+  katParts.armR=add(armGeo.clone(),suit, 0.44,1.66,0);
+  const handGeo=new THREE.SphereGeometry(0.1,10,8);
+  add(handGeo,skin,0,-0.68,0,katParts.armL); add(handGeo,skin,0,-0.68,0,katParts.armR); // hands ride the arm pivots
+  const legGeo=new THREE.CapsuleGeometry(0.115,0.55,6,12); legGeo.translate(0,-0.38,0);
+  katParts.legL=add(legGeo,white,-0.17,0.88,0);
+  katParts.legR=add(legGeo.clone(),white, 0.17,0.88,0);
+  const bootGeo=new THREE.SphereGeometry(0.16,10,8);
+  const bL=add(bootGeo,goldM,0,-0.82,0.05,katParts.legL); bL.scale.set(0.95,0.55,1.5); // boots ride the leg pivots
+  const bR=add(bootGeo,goldM,0,-0.82,0.05,katParts.legR); bR.scale.set(0.95,0.55,1.5);
   const katMeshes=[]; kat.traverse(o=>{ if(o.isMesh) katMeshes.push(o); });
   katMeshes.forEach(m=>addOutline(m,1.06));
   // aura (style glow)
@@ -664,9 +726,9 @@ let scarfSegs=[], auraMesh, katParts={};
     new THREE.MeshBasicMaterial({color:STYLES.normal.color,transparent:true,opacity:0.16,depthWrite:false,blending:THREE.AdditiveBlending}));
   auraMesh.position.y=1.1; kat.add(auraMesh);
   // scarf — chain of ribbon segments trailing from the neck
-  const scarfMat=new THREE.MeshBasicMaterial({color:0xe8314f,side:THREE.DoubleSide});
-  for(let i=0;i<7;i++){
-    const s=new THREE.Mesh(new THREE.PlaneGeometry(0.34,0.5),scarfMat);
+  const scarfMat=toon(0xe8314f,{side:THREE.DoubleSide});
+  for(let i=0;i<9;i++){
+    const s=new THREE.Mesh(new THREE.PlaneGeometry(0.36-i*0.02,0.46),scarfMat);
     scene.add(s); scarfSegs.push({m:s,pos:V3(0,3,16),prev:V3(0,3,16)});
   }
 })();
@@ -724,7 +786,9 @@ function updateTrail(dt,active){
 //  NEVI — crawlers, flyers, and the multi-core sky boss
 // ================================================================
 const neviList=[];
-const neviBodyMat=toon(0x17121f,{transparent:true,opacity:0.94});
+/* BEAUTY PASS 2 — Nevi read as glossy wet tar: a standard material picks up a
+   specular streak from the sun where the flat toon read as cardboard */
+const neviBodyMat=new THREE.MeshStandardMaterial({color:0x1c1528,roughness:0.32,metalness:0.15,transparent:true,opacity:0.96,emissive:0x12081f,emissiveIntensity:0.7});
 const neviAccent=toon(0x2b2140);
 const coreMat=new THREE.MeshBasicMaterial({color:0xff2438});
 const coreGlowMat=new THREE.MeshBasicMaterial({color:0xff5f6e,transparent:true,opacity:0.4});
@@ -746,31 +810,34 @@ function smokePuffs(parent,n,spread,s=1){
 }
 function spawnNevi(kind,x,y,z,opts={}){
   const g=new THREE.Group(); g.position.set(x,y,z); scene.add(g);
-  const cores=[]; let radius=1.6, hoverH=0;
+  const cores=[]; let radius=1.6, hoverH=0, legs=[], wings=[], ringM=null;
   if(kind==='crawler'){
     smokePuffs(g,6,0.9,1.1);
     const eye=makeCore(g,0,0.5,0.7,0.55); cores.push(eye);
     for(let l=0;l<4;l++){ const leg=new THREE.Mesh(new THREE.CylinderGeometry(0.09,0.05,1.3,5),neviAccent);
-      leg.position.set(l%2?0.8:-0.8,-0.7,l<2?0.6:-0.6); leg.rotation.z=l%2?-0.5:0.5; g.add(leg); }
+      leg.geometry.translate(0,-0.6,0); // pivot at the hip so the leg can swing
+      leg.position.set(l%2?0.8:-0.8,-0.15,l<2?0.6:-0.6); leg.rotation.z=l%2?-0.5:0.5; g.add(leg); legs.push(leg); }
     radius=1.5;
   } else if(kind==='flyer'){
     smokePuffs(g,5,0.8,1);
-    const wingG=new THREE.BoxGeometry(2.6,0.12,0.9);
-    const w1=new THREE.Mesh(wingG,neviAccent); w1.position.set(-1.5,0.5,0); w1.rotation.z=0.4; g.add(w1);
-    const w2=new THREE.Mesh(wingG,neviAccent); w2.position.set(1.5,0.5,0); w2.rotation.z=-0.4; g.add(w2);
+    const wgL=new THREE.BoxGeometry(2.6,0.12,0.9); wgL.translate(-1.3,0,0); // pivot at the body so wings can flap
+    const wgR=new THREE.BoxGeometry(2.6,0.12,0.9); wgR.translate(1.3,0,0);
+    const w1=new THREE.Mesh(wgL,neviAccent); w1.position.set(-0.2,0.5,0); w1.rotation.z=0.4; g.add(w1);
+    const w2=new THREE.Mesh(wgR,neviAccent); w2.position.set(0.2,0.5,0); w2.rotation.z=-0.4; g.add(w2);
+    wings=[w1,w2];
     cores.push(makeCore(g,0,0.1,0,0.6));
     hoverH=rand(2.5,5); radius=1.7;
   } else { // boss — huge multi-core sky terror
     smokePuffs(g,16,3.2,2.2);
     const ring=new THREE.Mesh(new THREE.TorusGeometry(3.6,0.35,8,22),neviAccent);
-    ring.rotation.x=Math.PI/2.4; g.add(ring);
+    ring.rotation.x=Math.PI/2.4; g.add(ring); ringM=ring;
     const spots=[[0,1.4,2.6],[2.6,0,1.4],[-2.6,0,1.4],[1.6,-1.2,-2.2],[-1.6,-1.2,-2.2],[0,2.8,-1]];
     spots.forEach(s=>cores.push(makeCore(g,s[0],s[1],s[2],0.85)));
     cores.forEach(c=>c.hp=2);
     hoverH=16; radius=4.6;
   }
   g.traverse(o=>{ if(o.isMesh && o.material===neviBodyMat) o.castShadow=true; });
-  const nv={kind,g,cores,radius,hoverH,baseY:y,phase:rand(0,6),dead:false,
+  const nv={kind,g,cores,legs,wings,ringM,radius,hoverH,baseY:y,phase:rand(0,6),dead:false,
     speed:kind==='crawler'?2.6:(kind==='flyer'?3.4:1.2), touchCd:0, shotCd:rand(2,4)};
   neviList.push(nv); neviTotal++; neviLeft++;
   if(kind==='boss') bossRef=nv;
@@ -823,7 +890,8 @@ function updateNevi(dt,t){
     if(nv.dead) continue;
     nv.g.traverse(o=>{});
     for(const c of nv.cores){ if(c.alive){ c.g.getWorldPosition(c.worldPos);
-      const s=1+Math.sin(t*5+c.phase)*0.18; c.mesh.scale.setScalar(s); } }
+      const s=1+Math.sin(t*5+c.phase)*0.18; c.mesh.scale.setScalar(s);
+      const gl=c.g.children[1]; if(gl) gl.scale.setScalar(1+Math.sin(t*5+c.phase)*0.3); } }
     const toPlayer=_v1.copy(player.pos).sub(nv.g.position); const dist=toPlayer.length();
     nv.touchCd-=dt;
     if(nv.kind==='crawler'){
@@ -831,11 +899,17 @@ function updateNevi(dt,t){
         nv.g.position.addScaledVector(toPlayer,nv.speed*dt);
         nv.g.lookAt(player.pos.x,nv.g.position.y,player.pos.z); }
       nv.g.position.y=nv.baseY+Math.abs(Math.sin(t*3.2+nv.phase))*0.22;
+      // BEAUTY PASS 2 — crawler gait: legs swing in opposed pairs, faster when hunting
+      for(let li=0;li<nv.legs.length;li++) nv.legs[li].rotation.x=Math.sin(t*9+nv.phase+li*Math.PI)*(dist<26?0.55:0.15);
     } else {
       const targetY=nv.baseY+Math.sin(t*0.9+nv.phase)*1.6;
       nv.g.position.y=lerp(nv.g.position.y,targetY,dt*1.5);
       if(dist<42 && dist>6){ toPlayer.normalize(); nv.g.position.addScaledVector(toPlayer,nv.speed*dt); }
       nv.g.rotation.y+=dt*0.7;
+      // BEAUTY PASS 2 — flyer wing flap + boss ring slow-spin (visual only)
+      if(nv.wings.length){ const f=Math.sin(t*13+nv.phase)*0.5;
+        nv.wings[0].rotation.z=0.35+f; nv.wings[1].rotation.z=-0.35-f; }
+      if(nv.ringM){ nv.ringM.rotation.z+=dt*0.4; nv.ringM.rotation.y=Math.sin(t*0.6+nv.phase)*0.2; }
       if(nv.kind==='boss'){
         nv.shotCd-=dt;
         if(nv.shotCd<=0 && dist<70){ nv.shotCd=rand(2.2,3.2);
@@ -1256,7 +1330,7 @@ function updateProps(dt){
 //  PLAYER PHYSICS — grounded / air / hover / kick / slide
 // ================================================================
 const GRAV=27;
-let walkPhase=0;
+let walkPhase=0, katSquash=0, katPrevState='ground';
 function landOn(hit,impact){
   const inVel=player.vel.clone();
   player.pos.copy(hit.point).addScaledVector(hit.normal,player.radius);
@@ -1421,14 +1495,27 @@ function stepPlayer(dt){
   const swing=player.state==='ground'?Math.sin(walkPhase*2.2)*clamp(spd/9,0,1)*0.6:0;
   katParts.legL.rotation.x=swing; katParts.legR.rotation.x=-swing;
   katParts.armL.rotation.x=-swing*0.8; katParts.armR.rotation.x=swing*0.8;
-  if(player.state==='air'||player.state==='hover'){
+  if(player.state==='kick'){ // BEAUTY PASS 2 — full-extension kick pose with follow-through
+    katParts.legL.rotation.x=-1.25; katParts.legR.rotation.x=0.55;
+    katParts.armL.rotation.x=0.7; katParts.armR.rotation.x=0.9;
+    katParts.armL.rotation.z=0.3; katParts.armR.rotation.z=-0.3;
+    katParts.torso.rotation.x=-0.15;
+  } else if(player.state==='air'||player.state==='hover'){
     const t=performance.now()*0.003;
     katParts.legL.rotation.x=0.5+Math.sin(t)*0.14; katParts.legR.rotation.x=0.28+Math.cos(t)*0.14;
     katParts.armL.rotation.x=-0.5+Math.sin(t*1.3)*0.2; katParts.armR.rotation.x=-0.5+Math.cos(t*1.3)*0.2;
     katParts.armL.rotation.z= 0.65; katParts.armR.rotation.z=-0.65;
   } else { katParts.armL.rotation.z=0.08; katParts.armR.rotation.z=-0.08; }
   if(sliding){ kat.rotation.x=0; katParts.torso.rotation.x=0.5; katParts.legL.rotation.x=-0.9; katParts.legR.rotation.x=-0.4; }
-  else katParts.torso.rotation.x=player.state==='air'?0.25:0;
+  else if(player.state!=='kick') katParts.torso.rotation.x=player.state==='air'?0.25:0;
+  // BEAUTY PASS 2 — squash & stretch (Dragon Sneeze standard): stretch along her
+  // up while falling fast, squash briefly on touchdown. Purely visual.
+  if(katPrevState!=='ground'&&player.state==='ground') katSquash=0.16;
+  katPrevState=player.state;
+  katSquash=Math.max(0,katSquash-dt);
+  const fallStretch=clamp(Math.abs(player.vel.dot(player.gravityDown))/56,0,1)*0.16;
+  const sqAmt=katSquash>0?Math.sin(katSquash/0.16*Math.PI)*0.16:0;
+  kat.scale.set(1-fallStretch*0.4+sqAmt*0.55, 1+fallStretch-sqAmt, 1-fallStretch*0.4+sqAmt*0.55);
   auraMesh.material.opacity=(player.state==='ground')?0.10:(0.2+Math.sin(performance.now()*0.006)*0.05);
   auraMesh.material.color.set(STYLES[player.style].color);
   // scarf — lagged chain from the neck
@@ -1437,7 +1524,9 @@ function stepPlayer(dt){
   for(let i=0;i<scarfSegs.length;i++){ const s=scarfSegs[i];
     _v4.copy(prev).sub(s.pos); const d=_v4.length();
     if(d>0.42) s.pos.addScaledVector(_v4.normalize(),d-0.42);
-    s.pos.y+=Math.sin(performance.now()*0.004+i)*0.0035;
+    const flut=0.0035+Math.min(0.02,player.vel.length()*0.0006);
+    s.pos.y+=Math.sin(performance.now()*0.004+i*1.3)*flut;
+    s.pos.x+=Math.cos(performance.now()*0.0031+i)*flut*0.6;
     s.pos.lerp(prev,0.35);
     s.m.position.copy(s.pos);
     s.m.lookAt(prev.x,prev.y,prev.z); s.m.rotateX(Math.PI/2);
@@ -1498,6 +1587,70 @@ function updateHUD(){
 let findKickTargetCached=null;
 
 // ================================================================
+//  BEAUTY PASS 3 — gravity-shift FX language (rendering only: reads
+//  player state, writes only particles / lights / DOM overlay)
+// ================================================================
+const tiltVigEl=document.getElementById('tiltVig');
+const katLight=new THREE.PointLight(0x8b46c7,3,17,2); scene.add(katLight);
+const bossBeacon=new THREE.Mesh(new THREE.CylinderGeometry(1.1,2.6,90,10,1,true),
+  new THREE.MeshBasicMaterial({color:0xff4655,transparent:true,opacity:0.1,side:THREE.DoubleSide,depthWrite:false,blending:THREE.AdditiveBlending}));
+if(bossRef){ bossBeacon.position.set(bossRef.g.position.x,bossRef.g.position.y+30,bossRef.g.position.z); scene.add(bossBeacon); }
+const _prevGrav=V3(0,-1,0); let _prevStateFX='ground', _lastFallFX=0;
+const _sv=new THREE.Vector3();
+function streaks(pos,dir,n,spread=2.2,speed=26){
+  for(let k=0;k<n;k++){
+    const p=pool[pCursor]; const idx=pCursor; pCursor=(pCursor+1)%PMAX;
+    p.life=p.max=rand(0.3,0.6); p.grav=0;
+    pPos[idx*3]=pos.x+rand(-spread,spread); pPos[idx*3+1]=pos.y+rand(-spread,spread); pPos[idx*3+2]=pos.z+rand(-spread,spread);
+    _c.set(0xbfe8ff); pCol[idx*3]=_c.r; pCol[idx*3+1]=_c.g; pCol[idx*3+2]=_c.b; pSize[idx]=rand(0.3,0.6);
+    p.vel.copy(dir).multiplyScalar(speed*rand(0.7,1.2));
+    p.vel.x+=rand(-2,2); p.vel.y+=rand(-2,2); p.vel.z+=rand(-2,2);
+  }
+}
+function updateBeautyFX(rawDt){
+  const prev=_prevStateFX;
+  if(player.state==='air') _lastFallFX=Math.abs(player.vel.dot(player.gravityDown));
+  // kick ignition flash
+  if(player.state==='kick'&&prev!=='kick') burst(player.pos,STYLES[player.style].color,16,7,0.4,0.55);
+  // touchdown dust on ANY landing, scaled by impact (landOn only dusts hard hits)
+  if(prev==='air'&&player.state==='ground'&&_lastFallFX>7){
+    burst(player.pos,0xd9c9a8,Math.min(22,6+(_lastFallFX|0)),5.5,0.55,0.5,2);
+    shockwave(player.pos,0xfff2cf,Math.min(9,3+_lastFallFX*0.12));
+  }
+  _prevStateFX=player.state;
+  // shift ignition: the gravity vector swung -> streak burst + ring in the new down
+  if(player.state==='air'&&player.gravityDown.angleTo(_prevGrav)>0.6){
+    streaks(player.pos,player.gravityDown,26,2.6,30);
+    shockwave(player.pos,STYLES[player.style].color,7);
+  }
+  _prevGrav.copy(player.gravityDown);
+  // while shift-falling, the air itself streams toward the new down around Kat
+  if(player.state==='air'&&player.shifted&&Math.random()<0.75)
+    streaks(player.pos,player.gravityDown,2,3.4,Math.max(14,_lastFallFX*0.9));
+  // stasis sparkles on orbiting props
+  for(const p of props) if(p.state==='orbit'&&Math.random()<rawDt*7) burst(p.mesh.position,0x9fe8ff,1,1.2,0.4,0.35);
+  // Kat's own gravity light — brightens in hover, flares on the kick
+  // held out in front of Kat at chest height: close enough to tint the ground
+  // she is falling toward, far enough not to blow out her hair (learned the hard way)
+  katLight.position.copy(player.pos).addScaledVector(player.up,1.2).addScaledVector(camForward(),2.2);
+  katLight.color.set(STYLES[player.style].color);
+  katLight.intensity=player.state==='hover'?5:(player.state==='kick'?8:2);
+  // boss beacon pulse (objective glow)
+  if(bossRef&&!bossRef.dead){ bossBeacon.visible=true;
+    bossBeacon.material.opacity=0.08+Math.sin(performance.now()*0.003)*0.035;
+    bossBeacon.position.x=bossRef.g.position.x; bossBeacon.position.z=bossRef.g.position.z;
+  } else bossBeacon.visible=false;
+  // tilt vignette: dark edge leans toward the current down on screen
+  if(player.shifted||player.state==='hover'){
+    _sv.copy(player.gravityDown).applyQuaternion(_q1.copy(camera.quaternion).invert());
+    const gx=_sv.x, gy=-_sv.y; // CSS coords (y down)
+    const ang=Math.atan2(-gx,gy)*180/Math.PI;
+    tiltVigEl.style.background=`linear-gradient(${ang}deg, rgba(24,4,54,.42) 0%, rgba(24,4,54,0) 40%)`;
+    tiltVigEl.style.opacity=player.state==='hover'?0.38:0.55;
+  } else tiltVigEl.style.opacity=0;
+}
+
+// ================================================================
 //  MAIN LOOP
 // ================================================================
 const clock=new THREE.Clock();
@@ -1519,6 +1672,7 @@ function animate(){
     for(const gm of gems){
       if(gm.taken){ gm.respawn-=dt; if(gm.respawn<=0){ gm.taken=false; gm.g.visible=true; } continue; }
       gm.g.rotation.y+=dt*1.6; gm.core.rotation.x+=dt*2;
+      gm.g.scale.setScalar(1+Math.sin(t*3+gm.phase)*0.09); // BEAUTY PASS 2 — gem breathing pulse
       gm.g.position.y+=Math.sin(t*2+gm.phase)*0.0035;
       if(gm.g.position.distanceTo(player.pos)<2.8){
         gm.taken=true; gm.g.visible=false; gm.respawn=25;
@@ -1531,6 +1685,7 @@ function animate(){
     updateHUD();
     updateLandMark();
     updateNavMarker();
+    updateBeautyFX(rawDt);
   }
   // ambient world life
   for(const b of boats){ const a=t*b.speed+b.phase;
