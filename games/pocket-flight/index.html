@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Pocket Flight — Baltimore</title>
+<link href="lib/maplibre-gl.css" rel="stylesheet">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html, body { position:fixed; inset:0; overflow:hidden; background:#0b1c2c;
+    font-family:-apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    touch-action:none; overscroll-behavior:none; user-select:none; -webkit-user-select:none; }
+  #map { position:absolute; inset:0; width:100%; height:100%; }
+  .maplibregl-ctrl-attrib { font-size:9px; opacity:.55; }
+
+  /* ---------- plane ---------- */
+  #planeWrap { position:absolute; left:50%; top:56%; width:128px; height:128px;
+    transform:translate(-50%,-50%); z-index:900; pointer-events:none; display:none;
+    filter:drop-shadow(0 0 6px rgba(255,255,255,.55)) drop-shadow(0 14px 10px rgba(0,0,0,.45)); }
+  #plane { width:100%; height:100%; will-change:transform; }
+  #planeShadow { position:absolute; left:50%; top:64%; width:64px; height:64px;
+    transform:translate(-50%,-50%); z-index:890; pointer-events:none; opacity:.35; display:none; }
+
+  /* ---------- HUD ---------- */
+  #hud { position:absolute; inset:0; z-index:1100; pointer-events:none; display:none; }
+  .pill { background:rgba(8,20,32,.62); color:#fff; border:1px solid rgba(255,255,255,.22);
+    border-radius:12px; padding:6px 12px; backdrop-filter:blur(3px); }
+  #hudTopLeft { position:absolute; top:calc(8px + env(safe-area-inset-top)); left:10px; display:flex; gap:8px; }
+  #hudTime { font-size:24px; font-weight:800; letter-spacing:.5px; font-variant-numeric:tabular-nums; }
+  #hudGate { font-size:15px; font-weight:700; display:flex; align-items:center; }
+  #hudTopRight { position:absolute; top:calc(8px + env(safe-area-inset-top)); right:10px; text-align:right;
+    font-size:14px; font-weight:700; line-height:1.35; font-variant-numeric:tabular-nums; }
+  #hudTopRight small { display:block; font-size:9px; font-weight:600; letter-spacing:1.2px; opacity:.75; }
+  #targetBar { position:absolute; top:calc(64px + env(safe-area-inset-top)); left:50%; transform:translateX(-50%);
+    display:flex; align-items:center; gap:10px; max-width:92vw; }
+  #tArrow { font-size:22px; line-height:1; color:#ffd23f; will-change:transform; text-shadow:0 1px 4px rgba(0,0,0,.6); }
+  #tName { font-size:16px; font-weight:800; white-space:nowrap; }
+  #tDist { font-size:14px; font-weight:600; opacity:.9; white-space:nowrap; font-variant-numeric:tabular-nums; }
+  #flash { position:absolute; top:34%; left:50%; transform:translate(-50%,-50%);
+    font-size:34px; font-weight:900; color:#ffd23f; text-shadow:0 2px 14px rgba(0,0,0,.75);
+    opacity:0; transition:opacity .25s; white-space:nowrap; }
+  #altWarn { color:#ff9f43; }
+
+  /* ---------- touch controls ---------- */
+  #stickZone { position:absolute; left:0; bottom:0; width:56%; height:62%; z-index:1110; pointer-events:auto; }
+  #stickBase { position:absolute; width:116px; height:116px; border-radius:50%;
+    border:2px solid rgba(255,255,255,.5); background:rgba(255,255,255,.10);
+    transform:translate(-50%,-50%); display:none; z-index:1111; pointer-events:none; }
+  #stickNub { position:absolute; width:52px; height:52px; border-radius:50%;
+    background:rgba(255,255,255,.75); transform:translate(-50%,-50%); display:none; z-index:1112; pointer-events:none; }
+  #thrBtns { position:absolute; right:14px; bottom:calc(20px + env(safe-area-inset-bottom));
+    display:flex; flex-direction:column; gap:14px; z-index:1110; pointer-events:auto; }
+  .thrBtn { width:78px; height:78px; border-radius:50%; border:2px solid rgba(255,255,255,.55);
+    background:rgba(8,20,32,.6); color:#fff; font-size:15px; font-weight:800; letter-spacing:.4px;
+    display:flex; align-items:center; justify-content:center; text-align:center; line-height:1.1;
+    touch-action:none; }
+  .thrBtn.on { background:rgba(255,210,63,.85); color:#14202e; }
+  #thrGauge { position:absolute; right:36px; bottom:calc(206px + env(safe-area-inset-bottom));
+    width:34px; text-align:center; color:#fff; font-size:11px; font-weight:700; letter-spacing:1px; z-index:1110; }
+  #thrBarWrap { width:10px; height:74px; margin:4px auto 0; background:rgba(255,255,255,.18);
+    border-radius:5px; overflow:hidden; display:flex; flex-direction:column-reverse; }
+  #thrBar { width:100%; background:#ffd23f; height:40%; }
+
+  /* ---------- overlays ---------- */
+  .overlay { position:absolute; inset:0; z-index:1200; display:flex; flex-direction:column;
+    align-items:center; justify-content:center; text-align:center; padding:24px;
+    background:linear-gradient(180deg, rgba(6,16,26,.45), rgba(6,16,26,.78)); color:#fff; }
+  .overlay h1 { font-size:44px; font-weight:900; letter-spacing:1px; text-shadow:0 3px 18px rgba(0,0,0,.8); }
+  .overlay h2 { font-size:19px; font-weight:600; opacity:.92; margin-top:6px; }
+  .bigBtn { margin-top:30px; pointer-events:auto; background:#ffd23f; color:#14202e; border:none;
+    font-size:26px; font-weight:900; letter-spacing:1px; padding:18px 64px; border-radius:999px;
+    box-shadow:0 8px 28px rgba(0,0,0,.5); cursor:pointer; touch-action:none; }
+  .bigBtn:active { transform:scale(.96); }
+  .howto { margin-top:26px; font-size:14px; line-height:1.65; opacity:.85; max-width:430px; }
+  #finishOverlay { display:none; }
+  #finalTime { font-size:52px; font-weight:900; margin-top:10px; font-variant-numeric:tabular-nums; }
+  #finalGrade { font-size:96px; font-weight:900; color:#ffd23f; line-height:1; text-shadow:0 4px 24px rgba(0,0,0,.7); }
+  .gate-label { color:#fff; font-size:11px; font-weight:700; letter-spacing:.4px;
+    background:rgba(8,20,32,.55); padding:2px 8px; border-radius:9px;
+    text-shadow:0 1px 3px rgba(0,0,0,.8); white-space:nowrap; pointer-events:none; }
+  .gate-label.active { color:#ffd23f; font-size:13px; }
+  #errBox { position:absolute; inset:auto 12px 12px 12px; z-index:1300; display:none;
+    background:rgba(120,20,20,.9); color:#fff; padding:10px 14px; border-radius:10px; font-size:13px; }
+</style>
+</head>
+<body>
+<div id="map"></div>
+
+<svg id="planeShadow" viewBox="0 0 100 100"><ellipse cx="50" cy="50" rx="34" ry="40" fill="#000"/></svg>
+<div id="planeWrap">
+  <svg id="plane" viewBox="0 0 120 120">
+    <!-- top-down prop plane, nose up -->
+    <g stroke-linejoin="round">
+      <!-- main wing -->
+      <path d="M58 44 L104 78 L100 88 L60 66 L20 88 L16 78 Z" fill="#d90429" stroke="#5f0213" stroke-width="3"/>
+      <!-- tail wing -->
+      <path d="M60 88 L82 106 L74 110 L60 100 L46 110 L38 106 Z" fill="#d90429" stroke="#5f0213" stroke-width="3"/>
+      <!-- fuselage -->
+      <path d="M60 14 C67 22 69 34 69 52 L68 96 C68 104 52 104 52 96 L51 52 C51 34 53 22 60 14 Z"
+        fill="#ffffff" stroke="#33404d" stroke-width="3"/>
+      <!-- canopy -->
+      <ellipse cx="60" cy="42" rx="6.5" ry="11" fill="#1d6fb8" stroke="#0d3a5f" stroke-width="2"/>
+      <!-- prop blur disc + hub -->
+      <ellipse cx="60" cy="15" rx="26" ry="5" fill="#222" opacity="0.28"/>
+      <rect x="30" y="12.5" width="60" height="5" rx="2.5" fill="#22262b"/>
+      <circle cx="60" cy="15" r="5" fill="#ffd23f" stroke="#8a6d00" stroke-width="1.5"/>
+    </g>
+  </svg>
+</div>
+
+<div id="hud">
+  <div id="hudTopLeft">
+    <div class="pill" id="hudTime">0:00.0</div>
+    <div class="pill" id="hudGate">GATE 0/6</div>
+  </div>
+  <div class="pill" id="hudTopRight">
+    <span id="hudSpd">0</span> KT<small>SPEED</small>
+    <span id="hudAlt">600</span> FT<small>ALTITUDE</small>
+  </div>
+  <div class="pill" id="targetBar">
+    <div id="tArrow">➤</div>
+    <div id="tName">Inner Harbor</div>
+    <div id="tDist">0 m</div>
+  </div>
+  <div id="flash"></div>
+  <div id="stickZone"></div>
+  <div id="stickBase"></div>
+  <div id="stickNub"></div>
+  <div id="thrGauge">THR<div id="thrBarWrap"><div id="thrBar"></div></div></div>
+  <div id="thrBtns">
+    <div class="thrBtn" id="thrUp">THR<br>+</div>
+    <div class="thrBtn" id="thrDn">THR<br>−</div>
+  </div>
+</div>
+
+<div class="overlay" id="startOverlay">
+  <h1>✈ POCKET FLIGHT</h1>
+  <h2>Baltimore — fly the landmark gates in order</h2>
+  <button class="bigBtn" id="flyBtn">FLY</button>
+  <div class="howto">
+    Steer with the left thumbstick · THR +/− for speed<br>
+    Desktop: ← → steer · ↑ ↓ climb / dive · W / S throttle<br>
+    Fly through each gold gate at its altitude. Fastest time wins.
+  </div>
+</div>
+
+<div class="overlay" id="finishOverlay">
+  <h1>FINISH!</h1>
+  <div id="finalGrade">S</div>
+  <div id="finalTime">0:00.0</div>
+  <button class="bigBtn" id="againBtn">FLY AGAIN</button>
+</div>
+
+<div id="errBox"></div>
+
+<script src="lib/maplibre-gl.js"></script>
+<script>
+(function(){
+'use strict';
+var errBox = document.getElementById('errBox');
+window.addEventListener('error', function(e){ errBox.style.display='block'; errBox.textContent='Error: '+(e.message||'unknown'); });
+
+/* ================= checkpoints: real Baltimore landmarks ================= */
+var GATES = [
+  { name:'Inner Harbor',     lng:-76.6110, lat:39.2855, alt:500 },
+  { name:'Camden Yards',     lng:-76.6217, lat:39.2839, alt:450 },
+  { name:'BWI Airport',      lng:-76.6684, lat:39.1774, alt:800 },
+  { name:'Fort McHenry',     lng:-76.5798, lat:39.2635, alt:400 },
+  { name:'Johns Hopkins',    lng:-76.6209, lat:39.3299, alt:600 },
+  { name:'M&T Bank Stadium', lng:-76.6228, lat:39.2780, alt:450 }
+];
+var GATE_RADIUS_M = 300, ALT_TOL_FT = 210;
+
+/* ================= flight state ================= */
+var S = {
+  started:false, finished:false,
+  lng:-76.6122, lat:39.2904, heading:168,       // start over downtown, facing the harbor
+  throttle:0.8, speed:0,                        // m/s, derived from throttle
+  alt:600,                                      // feet, abstract
+  gate:0, startT:0, elapsed:0, finishT:0,
+  bank:0, climbVis:0
+};
+var keys = {};
+var stick = { active:false, id:null, ax:0, ay:0, x:0, y:0 };
+var thrHeld = 0; // +1 / -1 while a throttle button is held
+
+function speedTarget(){ return 14 + S.throttle * 126; }        // 14..140 m/s
+function fmtTime(ms){ var t=ms/1000, m=Math.floor(t/60), s=t-m*60;
+  return m+':'+(s<10?'0':'')+s.toFixed(1); }
+function bearingTo(a,b){ var dLng=(b.lng-a.lng)*Math.PI/180, la=a.lat*Math.PI/180, lb=b.lat*Math.PI/180;
+  var y=Math.sin(dLng)*Math.cos(lb), x=Math.cos(la)*Math.sin(lb)-Math.sin(la)*Math.cos(lb)*Math.cos(dLng);
+  return (Math.atan2(y,x)*180/Math.PI+360)%360; }
+function distM(a,b){ var R=6371000, dLa=(b.lat-a.lat)*Math.PI/180, dLo=(b.lng-a.lng)*Math.PI/180;
+  var h=Math.sin(dLa/2)*Math.sin(dLa/2)+Math.cos(a.lat*Math.PI/180)*Math.cos(b.lat*Math.PI/180)*Math.sin(dLo/2)*Math.sin(dLo/2);
+  return 2*R*Math.asin(Math.sqrt(h)); }
+
+/* ================= audio ================= */
+var AC=null, engOsc=null, engOsc2=null, engGain=null;
+function initAudio(){
+  try{ if(navigator.audioSession) navigator.audioSession.type='playback'; }catch(e){}
+  if(AC) { if(AC.resume) AC.resume(); return; }
+  try{
+    AC = new (window.AudioContext||window.webkitAudioContext)();
+    engOsc = AC.createOscillator(); engOsc.type='sawtooth';
+    engOsc2 = AC.createOscillator(); engOsc2.type='square';
+    var f = AC.createBiquadFilter(); f.type='lowpass'; f.frequency.value=420; f.Q.value=2;
+    engGain = AC.createGain(); engGain.gain.value=0.0;
+    engOsc.connect(f); engOsc2.connect(f); f.connect(engGain); engGain.connect(AC.destination);
+    engOsc.start(); engOsc2.start();
+  }catch(e){ AC=null; }
+}
+function tone(freq, t0, dur, vol){
+  if(!AC) return;
+  var o=AC.createOscillator(), g=AC.createGain(), t=AC.currentTime+t0;
+  o.type='sine'; o.frequency.value=freq;
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t+0.02);
+  g.gain.exponentialRampToValueAtTime(0.0001, t+dur);
+  o.connect(g); g.connect(AC.destination); o.start(t); o.stop(t+dur+0.05);
+}
+function chime(){ tone(880,0,0.35,0.22); tone(1318,0.09,0.5,0.22); }
+function fanfare(){ [523,659,784,1046].forEach(function(f,i){ tone(f, i*0.13, 0.55, 0.22); }); }
+
+/* ================= map ================= */
+var style = {
+  version:8, name:'Pocket Flight',
+  sources:{
+    esri:{ type:'raster',
+      tiles:['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'],
+      tileSize:256, attribution:'Esri, Maxar, Earthstar Geographics' },
+    openmaptiles:{ type:'vector', url:'https://tiles.openfreemap.org/planet' }
+  },
+  layers:[
+    { id:'bg', type:'background', paint:{ 'background-color':'#0b1c2c' } },
+    { id:'satellite', type:'raster', source:'esri',
+      paint:{ 'raster-saturation':0.12, 'raster-contrast':0.06 } },
+    { id:'buildings-3d', type:'fill-extrusion', source:'openmaptiles', 'source-layer':'building',
+      minzoom:13.5, filter:['!',['has','hide_3d']],
+      paint:{ 'fill-extrusion-color':['interpolate',['linear'],['get','render_height'],
+          0,'#a7b3c2', 25,'#c3cedb', 60,'#dde5ee', 120,'#f2f6fb'],
+        'fill-extrusion-height':['get','render_height'],
+        'fill-extrusion-base':['get','render_min_height'],
+        'fill-extrusion-opacity':0.88, 'fill-extrusion-vertical-gradient':true } }
+  ]
+};
+var map = new maplibregl.Map({
+  container:'map', style:style,
+  center:[S.lng, S.lat], zoom:15.6, pitch:62, bearing:S.heading,
+  interactive:false, maxPitch:78, antialias:true, renderWorldCopies:false,
+  attributionControl:{ compact:true }
+});
+
+var labelMarkers = [];
+window.__pfMap = map;
+function gatesGeoJSON(){
+  return { type:'FeatureCollection', features: GATES.map(function(g,i){
+    return { type:'Feature', geometry:{ type:'Point', coordinates:[g.lng,g.lat] },
+      properties:{ idx:i, active:(i===S.gate && !S.finished) } };
+  })};
+}
+map.on('style.load', function(){ try{
+  map.addSource('route', { type:'geojson', data:{ type:'Feature',
+    geometry:{ type:'LineString', coordinates: GATES.map(function(g){ return [g.lng,g.lat]; }) } } });
+  map.addLayer({ id:'route-line', type:'line', source:'route',
+    paint:{ 'line-color':'#ffffff', 'line-width':2, 'line-opacity':0.45, 'line-dasharray':[2,2] } });
+  map.addSource('gates', { type:'geojson', data: gatesGeoJSON() });
+  map.addLayer({ id:'gate-pulse', type:'circle', source:'gates',
+    filter:['==',['get','active'],true],
+    paint:{ 'circle-radius':30, 'circle-color':'#ffd23f', 'circle-opacity':0.30,
+      'circle-stroke-width':0, 'circle-pitch-alignment':'map' } });
+  map.addLayer({ id:'gate-halo', type:'circle', source:'gates',
+    paint:{ 'circle-radius':['case',['boolean',['get','active'],false],23,14],
+      'circle-color':'#ffffff', 'circle-opacity':0.35, 'circle-stroke-width':0,
+      'circle-pitch-alignment':'map' } });
+  map.addLayer({ id:'gate-ring', type:'circle', source:'gates',
+    paint:{ 'circle-radius':['case',['boolean',['get','active'],false],17,10],
+      'circle-color':['case',['boolean',['get','active'],false],'#ffd23f','#ffffff'],
+      'circle-opacity':0.95, 'circle-stroke-color':'#14202e', 'circle-stroke-width':2.5,
+      'circle-pitch-alignment':'map' } });
+  GATES.forEach(function(g,i){
+    var el=document.createElement('div');
+    el.className='gate-label'+(i===0?' active':''); el.textContent=(i+1)+' '+g.name;
+    var m=new maplibregl.Marker({ element:el, anchor:'bottom', offset:[0,-16] })
+      .setLngLat([g.lng,g.lat]).addTo(map);
+    labelMarkers.push(m);
+  });
+  window.__pfReady = true;
+}catch(e){ errBox.style.display='block'; errBox.textContent='Load error: '+e.message; } });
+function refreshGates(){
+  var src = map.getSource('gates'); if(src) src.setData(gatesGeoJSON());
+  labelMarkers.forEach(function(m,i){ m.getElement().className='gate-label'+(i===S.gate&&!S.finished?' active':''); });
+}
+
+/* ================= HUD ================= */
+var el = {};
+['hud','hudTime','hudGate','hudSpd','hudAlt','tArrow','tName','tDist','flash',
+ 'plane','planeShadow','thrBar','startOverlay','finishOverlay','finalTime','finalGrade']
+ .forEach(function(id){ el[id]=document.getElementById(id); });
+var flashTimer=null;
+function flash(msg, ms){
+  el.flash.textContent=msg; el.flash.style.opacity=1;
+  clearTimeout(flashTimer);
+  flashTimer=setTimeout(function(){ el.flash.style.opacity=0; }, ms||1400);
+}
+
+/* ================= input ================= */
+window.addEventListener('keydown', function(e){
+  if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown',' '].indexOf(e.key)>=0) e.preventDefault();
+  keys[e.key.toLowerCase()]=true;
+});
+window.addEventListener('keyup', function(e){ keys[e.key.toLowerCase()]=false; });
+document.addEventListener('gesturestart', function(e){ e.preventDefault(); });
+document.addEventListener('dblclick', function(e){ e.preventDefault(); });
+
+var stickZone=document.getElementById('stickZone'),
+    stickBase=document.getElementById('stickBase'),
+    stickNub=document.getElementById('stickNub');
+stickZone.addEventListener('pointerdown', function(e){
+  initAudio();
+  if(stick.active) return;
+  stick.active=true; stick.id=e.pointerId; stick.ax=e.clientX; stick.ay=e.clientY; stick.x=0; stick.y=0;
+  stickBase.style.left=e.clientX+'px'; stickBase.style.top=e.clientY+'px'; stickBase.style.display='block';
+  stickNub.style.left=e.clientX+'px'; stickNub.style.top=e.clientY+'px'; stickNub.style.display='block';
+  stickZone.setPointerCapture(e.pointerId);
+});
+stickZone.addEventListener('pointermove', function(e){
+  if(!stick.active || e.pointerId!==stick.id) return;
+  var dx=e.clientX-stick.ax, dy=e.clientY-stick.ay, R=56, d=Math.hypot(dx,dy);
+  if(d>R){ dx=dx/d*R; dy=dy/d*R; }
+  stick.x=dx/R; stick.y=dy/R;
+  stickNub.style.left=(stick.ax+dx)+'px'; stickNub.style.top=(stick.ay+dy)+'px';
+});
+function stickEnd(e){
+  if(e.pointerId!==stick.id) return;
+  stick.active=false; stick.x=0; stick.y=0;
+  stickBase.style.display='none'; stickNub.style.display='none';
+}
+stickZone.addEventListener('pointerup', stickEnd);
+stickZone.addEventListener('pointercancel', stickEnd);
+
+function bindThr(id, dir){
+  var b=document.getElementById(id);
+  function on(e){ e.preventDefault(); initAudio(); thrHeld=dir; b.classList.add('on');
+    try{ b.setPointerCapture(e.pointerId); }catch(err){} }
+  function off(){ if(thrHeld===dir) thrHeld=0; b.classList.remove('on'); }
+  b.addEventListener('pointerdown', on);
+  b.addEventListener('pointerup', off);
+  b.addEventListener('pointercancel', off);
+  b.addEventListener('lostpointercapture', off);
+}
+bindThr('thrUp', 1); bindThr('thrDn', -1);
+
+/* ================= game flow ================= */
+function startGame(){
+  initAudio();
+  S.started=true; S.finished=false; S.gate=0;
+  S.lng=-76.6122; S.lat=39.2904; S.heading=168; S.alt=600; S.throttle=0.8; S.speed=0;
+  S.startT=performance.now(); S.elapsed=0;
+  el.startOverlay.style.display='none'; el.finishOverlay.style.display='none';
+  el.hud.style.display='block';
+  document.getElementById('planeWrap').style.display='block';
+  el.planeShadow.style.display='block';
+  refreshGates();
+  flash('FLY TO: INNER HARBOR', 1600);
+}
+function finishGame(){
+  S.finished=true; S.finishT=S.elapsed;
+  fanfare();
+  var t=S.finishT/1000, g = t<=360?'S': t<=480?'A': t<=660?'B':'C';
+  el.finalTime.textContent=fmtTime(S.finishT);
+  el.finalGrade.textContent=g;
+  el.finishOverlay.style.display='flex';
+  if(engGain) engGain.gain.linearRampToValueAtTime(0.0, AC.currentTime+0.4);
+}
+document.getElementById('flyBtn').addEventListener('click', startGame);
+document.getElementById('againBtn').addEventListener('click', startGame);
+
+/* ================= main loop ================= */
+var lastT=performance.now(), pulseT=0;
+function tick(now){
+  requestAnimationFrame(tick);
+  var dt=Math.min((now-lastT)/1000, 0.05); lastT=now;
+  pulseT+=dt;
+
+  if(S.started && !S.finished){
+    /* --- input --- */
+    var turn=0, climb=0;
+    if(keys['arrowleft']||keys['a']) turn-=1;
+    if(keys['arrowright']||keys['d']) turn+=1;
+    if(keys['arrowup']) climb+=1;
+    if(keys['arrowdown']) climb-=1;
+    if(stick.active){ turn+=stick.x; climb+=-stick.y; }
+    turn=Math.max(-1,Math.min(1,turn)); climb=Math.max(-1,Math.min(1,climb));
+    if(keys['w']) S.throttle+=dt*0.55;
+    if(keys['s']) S.throttle-=dt*0.55;
+    if(thrHeld) S.throttle+=thrHeld*dt*0.55;
+    S.throttle=Math.max(0,Math.min(1,S.throttle));
+
+    /* --- physics (arcade) --- */
+    S.speed += (speedTarget()-S.speed)*Math.min(1, dt*1.6);
+    var speedN=S.speed/140;
+    var turnRate=(40-speedN*14);                       // deg/s
+    S.heading=(S.heading + turn*turnRate*dt + 360)%360;
+    S.alt=Math.max(150, Math.min(1200, S.alt + climb*250*dt));
+    var hr=S.heading*Math.PI/180, dLat=S.speed*dt*Math.cos(hr)/111320,
+        dLng=S.speed*dt*Math.sin(hr)/(111320*Math.cos(S.lat*Math.PI/180));
+    S.lat+=dLat; S.lng+=dLng;
+    S.elapsed=Math.max(0, now-S.startT);
+
+    /* --- banking / plane visuals --- */
+    var targetBank=turn*40;
+    S.bank += (targetBank-S.bank)*Math.min(1, dt*7);
+    S.climbVis += (climb-S.climbVis)*Math.min(1, dt*5);
+    el.plane.style.transform='rotate('+S.bank.toFixed(1)+'deg) translateY('+(-S.climbVis*7).toFixed(1)+'px) scale('+(1+speedN*0.05)+')';
+    el.planeShadow.style.opacity=(0.42 - (S.alt-150)/1050*0.28).toFixed(2);
+
+    /* --- gate check --- */
+    var g=GATES[S.gate];
+    if(g){
+      var d=distM(S, g);
+      if(d<GATE_RADIUS_M && Math.abs(S.alt-g.alt)<=ALT_TOL_FT){
+        chime();
+        S.gate++;
+        if(S.gate>=GATES.length){ refreshGates(); finishGame(); }
+        else { refreshGates(); flash('GATE CLEARED!  → '+GATES[S.gate].name.toUpperCase(), 1500); }
+      }
+    }
+
+    /* --- HUD --- */
+    el.hudTime.textContent=fmtTime(S.elapsed);
+    el.hudGate.textContent='GATE '+Math.min(S.gate+ (S.finished?0:1),6)+'/6';
+    if(S.finished) el.hudGate.textContent='GATE 6/6';
+    el.hudSpd.textContent=Math.round(S.speed*1.944);
+    var altBad = g && Math.abs(S.alt-g.alt)>ALT_TOL_FT;
+    el.hudAlt.innerHTML=Math.round(S.alt)+(g?' <span style="opacity:.65;font-size:11px">/ '+g.alt+'</span>':'');
+    el.hudAlt.style.color = altBad ? '#ff9f43' : '#fff';
+    el.thrBar.style.height=Math.round(S.throttle*100)+'%';
+    if(g){
+      var brg=bearingTo(S,g), rel=(brg-S.heading+360)%360;
+      el.tArrow.style.transform='rotate('+(rel-90)+'deg)';
+      el.tArrow.style.color = (rel<12||rel>348) ? '#7CFC98' : '#ffd23f';
+      el.tName.textContent=(S.gate+1)+'. '+g.name;
+      el.tDist.textContent=(d>1000 ? (d/1000).toFixed(1)+' km' : Math.round(d)+' m')+' · '+g.alt+' FT';
+    }
+
+    /* --- engine sound --- */
+    if(AC && engOsc){
+      var f0=42 + S.throttle*38 + speedN*30;
+      engOsc.frequency.setTargetAtTime(f0, AC.currentTime, 0.08);
+      engOsc2.frequency.setTargetAtTime(f0*0.5+2, AC.currentTime, 0.08);
+      engGain.gain.setTargetAtTime(0.045+S.throttle*0.03, AC.currentTime, 0.1);
+    }
+  }
+
+  /* --- camera (always follows plane state, menu shows slow orbit) --- */
+  var altN=(S.alt-150)/1050;
+  var zoom=16.6 - altN*2.1;                 // 16.6 low .. 14.5 high
+  var pitch=58 + altN*14;                   // 58..72
+  if(!S.started){
+    map.jumpTo({ center:[-76.6122,39.2904], zoom:15.4, pitch:60,
+      bearing:(now/1200)%360 });
+  } else {
+    map.jumpTo({ center:[S.lng,S.lat], zoom:zoom, pitch:pitch, bearing:S.heading });
+  }
+  if(map.getLayer && map.getLayer('gate-pulse')){
+    map.setPaintProperty('gate-pulse','circle-radius', 36+13*Math.sin(pulseT*3.2));
+    map.setPaintProperty('gate-pulse','circle-opacity', 0.26+0.13*Math.sin(pulseT*3.2));
+  }
+}
+requestAnimationFrame(tick);
+
+/* debug hooks for automated verification */
+window.__pf = {
+  state:function(){ return { started:S.started, finished:S.finished, gate:S.gate,
+    lng:S.lng, lat:S.lat, heading:S.heading, alt:S.alt, throttle:S.throttle,
+    speed:S.speed, elapsed:S.elapsed }; },
+  gates:GATES
+};
+})();
+</script>
+</body>
+</html>
