@@ -73,17 +73,29 @@
     background:rgba(20,16,50,.30); display:none; transform:translate(-50%,-50%); }
   #stickKnob { position:absolute; width:54px; height:54px; border-radius:50%; background:rgba(255,255,255,.75);
     border:3px solid rgba(30,20,70,.5); display:none; transform:translate(-50%,-50%); box-shadow:0 3px 8px rgba(0,0,0,.4); }
-  .tbtn { position:absolute; pointer-events:auto; width:66px; height:66px; border-radius:50%; border:3px solid rgba(255,255,255,.85);
+  .tbtn { position:absolute; pointer-events:auto; width:72px; height:72px; border-radius:50%; border:3px solid rgba(255,255,255,.85);
     background:rgba(24,18,60,.55); color:#fff; font-weight:900; font-style:italic; font-size:12px; letter-spacing:.02em;
     display:flex; align-items:center; justify-content:center; text-align:center; text-shadow:1px 1px 0 #000;
-    box-shadow:0 3px 0 rgba(0,0,0,.45); touch-action:none; }
+    box-shadow:0 3px 0 rgba(0,0,0,.45); touch-action:none; z-index:1100; }
   .tbtn:active, .tbtn.held { background:rgba(255,190,60,.75); transform:scale(.93); }
-  #btnShift { right:22px; bottom:118px; width:76px; height:76px; font-size:13px; }
-  #btnKick  { right:110px; bottom:44px; }
-  #btnStasis{ right:26px; bottom:214px; }
-  #btnSlide { right:118px; bottom:140px; }
-  #btnStyle { right:196px; bottom:52px; width:58px; height:58px; font-size:11px; }
-  #btnJump  { right:196px; bottom:132px; width:58px; height:58px; font-size:11px; }
+  #btnShift { right:20px; bottom:150px; width:96px; height:96px; font-size:16px; border-color:#ffd94d;
+    background:rgba(90,50,140,.65); }
+  #btnKick  { right:130px; bottom:52px; width:84px; height:84px; font-size:13px; }
+  #btnStasis{ right:24px; bottom:266px; width:80px; height:80px; }
+  #btnSlide { right:134px; bottom:156px; width:76px; height:76px; }
+  #btnStyle { right:230px; bottom:56px; width:72px; height:72px; font-size:11px; }
+  #btnJump  { right:230px; bottom:142px; width:72px; height:72px; font-size:11px; }
+  /* contextual one-line coach for touch players */
+  #touchHint { position:fixed; left:50%; bottom:10px; transform:translateX(-50%); z-index:45; display:none;
+    color:#fff; font-size:13px; font-weight:800; font-style:italic; text-shadow:1px 1px 0 #000; text-align:center;
+    background:rgba(12,10,34,.55); border:2px solid rgba(255,255,255,.5); border-radius:10px; padding:5px 14px;
+    pointer-events:none; width:max-content; max-width:94vw; }
+  body.touch #touchHint{display:block}
+#navMarker{position:fixed;z-index:1050;display:none;align-items:center;gap:5px;transform:translate(-50%,-50%);
+  background:rgba(10,10,30,.62);border:1.5px solid #ff8fa8;border-radius:999px;padding:3px 9px 3px 6px;
+  color:#ffd7e2;font:700 12px/1 system-ui,sans-serif;pointer-events:none;white-space:nowrap}
+#navMarker.gem{border-color:#ff9ecb;color:#ffd7ec}
+#navArrow{display:inline-block;font-size:11px}
 
   /* ============ Screens ============ */
   .screen { position:fixed; inset:0; z-index:60; display:flex; flex-direction:column; align-items:center; justify-content:center;
@@ -146,6 +158,9 @@
   <div class="tbtn" id="btnStyle">STYLE</div>
   <div class="tbtn" id="btnJump">JUMP</div>
 </div>
+
+<div id="navMarker"><span id="navArrow">\u27a4</span><span id="navLabel"></span></div>
+<div id="touchHint">Drag LEFT side to move &nbsp;•&nbsp; drag RIGHT side to aim &nbsp;•&nbsp; SHIFT = hover</div>
 
 <div id="hint">Click the game to lock the mouse &nbsp;•&nbsp; WASD move &nbsp;•&nbsp; SHIFT hover / shift &nbsp;•&nbsp; CLICK kick &nbsp;•&nbsp; E stasis &nbsp;•&nbsp; Q slide &nbsp;•&nbsp; 1/2/3 styles &nbsp;•&nbsp; R reset gravity</div>
 
@@ -540,6 +555,68 @@ function updateRings(dt,camUp){
 }
 
 // ================================================================
+//  LANDING MARKER — shows exactly where a shift-fall will land
+// ================================================================
+const landMark=new THREE.Group();
+const lmRing=new THREE.Mesh(new THREE.RingGeometry(1.15,1.52,40),
+  new THREE.MeshBasicMaterial({color:0x7dff8a,transparent:true,opacity:0.95,side:THREE.DoubleSide,depthWrite:false}));
+const lmDot=new THREE.Mesh(new THREE.CircleGeometry(0.34,20),
+  new THREE.MeshBasicMaterial({color:0x7dff8a,transparent:true,opacity:0.85,side:THREE.DoubleSide,depthWrite:false}));
+landMark.add(lmRing); landMark.add(lmDot); landMark.visible=false; scene.add(landMark);
+const lmLinePos=new Float32Array(6);
+const lmLineGeo=new THREE.BufferGeometry();
+lmLineGeo.setAttribute('position',new THREE.BufferAttribute(lmLinePos,3));
+const lmLine=new THREE.Line(lmLineGeo,new THREE.LineBasicMaterial({color:0x7dff8a,transparent:true,opacity:0.38}));
+lmLine.frustumCulled=false; lmLine.visible=false; scene.add(lmLine);
+let landMarkDist=-1;
+function updateLandMark(){
+  let dir=null;
+  if(player.state==='hover') dir=camForward();
+  else if(player.state==='air'&&player.shifted) dir=player.gravityDown;
+  if(!dir){ landMark.visible=false; lmLine.visible=false; landMarkDist=-1; return; }
+  const hit=raycastWorld(player.pos,dir,230);
+  if(!hit){ landMark.visible=false; lmLine.visible=false; landMarkDist=-1; return; }
+  landMarkDist=hit.dist;
+  landMark.visible=true; lmLine.visible=true;
+  landMark.position.copy(hit.point).addScaledVector(hit.normal,0.07);
+  landMark.quaternion.setFromUnitVectors(_v1.set(0,0,1),hit.normal);
+  const s=1+Math.sin(performance.now()*0.008)*0.13; landMark.scale.set(s,s,s);
+  const col=hit.dist>150?0xffb52e:0x7dff8a;
+  lmRing.material.color.setHex(col); lmDot.material.color.setHex(col); lmLine.material.color.setHex(col);
+  lmLinePos[0]=player.pos.x; lmLinePos[1]=player.pos.y; lmLinePos[2]=player.pos.z;
+  lmLinePos[3]=hit.point.x; lmLinePos[4]=hit.point.y; lmLinePos[5]=hit.point.z;
+  lmLineGeo.attributes.position.needsUpdate=true;
+}
+
+// ================================================================
+//  NAV MARKER — always know where the next objective is
+// ================================================================
+const _nv=new THREE.Vector3();
+function updateNavMarker(){
+  const el=$('navMarker');
+  if(!gameStarted||gameOver){ el.style.display='none'; return; }
+  let tp=null,label='',gem=false;
+  if(player.gauge<38){ let bd=1e9;
+    for(const gm of gems){ if(gm.taken) continue; const d=gm.g.position.distanceTo(player.pos); if(d<bd){ bd=d; tp=gm.g.position; } }
+    if(tp){ label='GEM '+Math.round(bd)+'m'; gem=true; } }
+  if(!tp){ let bd=1e9;
+    for(const nv of neviList){ if(nv.dead) continue;
+      for(const c of nv.cores){ if(!c.alive) continue; const d=c.worldPos.distanceTo(player.pos); if(d<bd){ bd=d; tp=c.worldPos; } } }
+    if(tp) label='NEVI '+Math.round(bd)+'m'; }
+  if(!tp){ el.style.display='none'; return; }
+  _nv.copy(tp).project(camera);
+  let x=_nv.x, y=_nv.y;
+  if(_nv.z>1){ x=-x; y=-0.8; }
+  x=clamp(x,-0.93,0.93); y=clamp(y,-0.86,0.86);
+  el.style.display='flex';
+  el.className=gem?'gem':'';
+  el.style.left=((x*0.5+0.5)*100)+'%';
+  el.style.top=((-y*0.5+0.5)*100)+'%';
+  $('navArrow').style.transform='rotate('+Math.atan2(-y,x)+'rad)';
+  $('navLabel').textContent=label;
+}
+
+// ================================================================
 //  PLAYER — Kat (primitives + toon + outline), scarf, Dusty the cat
 // ================================================================
 const STYLES={
@@ -554,7 +631,8 @@ const player={
   health:100, gauge:100, gaugeLock:false,
   style:'normal', radius:0.85, height:1.9,
   groundNormal:V3(0,1,0), coyote:0, kickTarget:null, kickFrom:null,
-  combo:0, comboTimer:0, score:0, hurtCd:0, dead:false
+  combo:0, comboTimer:0, score:0, hurtCd:0, dead:false,
+  lastGroundPos:V3(0,topHub+1.05,16), lastGroundNormal:V3(0,1,0)
 };
 const kat=new THREE.Group(); scene.add(kat);
 let scarfSegs=[], auraMesh, katParts={};
@@ -712,7 +790,7 @@ const shots=[];
 const shotMat=new THREE.MeshBasicMaterial({color:0xff3860});
 function spawnShot(from,target){
   const m=new THREE.Mesh(new THREE.SphereGeometry(0.42,10,8),shotMat); m.position.copy(from); scene.add(m);
-  const vel=target.clone().sub(from).normalize().multiplyScalar(20);
+  const vel=target.clone().sub(from).normalize().multiplyScalar(18);
   shots.push({m,vel,life:5});
 }
 function updateShots(dt){
@@ -760,7 +838,7 @@ function updateNevi(dt,t){
       nv.g.rotation.y+=dt*0.7;
       if(nv.kind==='boss'){
         nv.shotCd-=dt;
-        if(nv.shotCd<=0 && dist<70){ nv.shotCd=rand(1.6,2.6);
+        if(nv.shotCd<=0 && dist<70){ nv.shotCd=rand(2.2,3.2);
           const from=nv.g.position.clone(); from.y-=2;
           spawnShot(from,player.pos.clone()); AudioSys.blip(160,0.25,'sawtooth',0.15,60); }
       }
@@ -886,6 +964,9 @@ bindBtn('btnJump', ()=>{ AudioSys.init(); onJump(); });
 const stickBase=document.getElementById('stickBase'), stickKnob=document.getElementById('stickKnob');
 addEventListener('pointerdown',e=>{
   if(!gameStarted||e.target!==renderer.domElement) return;
+  // touch input: suppress compatibility mouse events, or a camera drag
+  // would also fire mousedown -> phantom Gravity Kick on real phones
+  if(e.pointerType==='touch') e.preventDefault();
   AudioSys.init();
   if(e.clientX<innerWidth*0.45 && stick.id===null){
     stick.id=e.pointerId; stick.cx=e.clientX; stick.cy=e.clientY; stick.dx=0; stick.dy=0;
@@ -899,7 +980,7 @@ addEventListener('pointermove',e=>{
     stick.dx=clamp((e.clientX-stick.cx)/48,-1,1); stick.dy=clamp((e.clientY-stick.cy)/48,-1,1);
     stickKnob.style.left=(stick.cx+stick.dx*44)+'px'; stickKnob.style.top=(stick.cy+stick.dy*44)+'px';
   } else if(e.pointerId===camTouch.id){
-    camYaw-=(e.clientX-camTouch.x)*0.006; camPitch=clamp(camPitch+(e.clientY-camTouch.y)*0.006,-1.1,1.25);
+    camYaw-=(e.clientX-camTouch.x)*0.0072; camPitch=clamp(camPitch+(e.clientY-camTouch.y)*0.0072,-1.1,1.25);
     camTouch.x=e.clientX; camTouch.y=e.clientY;
   }
 });
@@ -931,16 +1012,34 @@ function readInput(){
 // ================================================================
 const camUp=V3(0,1,0), camPos=V3(-30,18,46);
 const _camFwd=V3(), _camLook=V3();
+// smooth, fixed-duration up-vector transition (no uncontrolled roll)
+let camUpAnim=null;
+function startCamUpAnim(to){ camUpAnim={from:camUp.clone(),to:to.clone().normalize(),t:0,dur:0.85}; }
+// rotate camYaw so the camera's tangent-plane forward matches a world
+// direction, expressed in the frame whose up is `up`
+const _aqA=new THREE.Quaternion(), _avA=V3();
+function alignCamYawTo(worldDir,up){
+  _aqA.setFromUnitVectors(UP_Y,up).invert();
+  _avA.copy(worldDir).applyQuaternion(_aqA);
+  if(Math.abs(_avA.x)+Math.abs(_avA.z)>0.02) camYaw=Math.atan2(_avA.x,_avA.z);
+}
 function cameraBasis(){
   // forward on the player's tangent plane from camYaw
   const fwd=_v1.set(Math.sin(camYaw),0,Math.cos(camYaw));
   const base=new THREE.Quaternion().setFromUnitVectors(UP_Y,player.up);
   fwd.applyQuaternion(base);
-  const right=_v2.crossVectors(player.up,fwd).normalize(); // right = up x fwd
+  const right=_v2.crossVectors(fwd,player.up).normalize(); // screen-right = fwd x up
   return {fwd,right};
 }
 function updateCamera(dt){
-  camUp.lerp(player.up,1-Math.pow(0.0015,dt)).normalize();
+  if(camUpAnim){
+    camUpAnim.t+=dt;
+    const raw=clamp(camUpAnim.t/camUpAnim.dur,0,1), k=1-Math.pow(1-raw,3);
+    camUp.copy(camUpAnim.from).lerp(camUpAnim.to,k).normalize();
+    if(raw>=1) camUpAnim=null;
+  } else {
+    camUp.lerp(player.up,1-Math.pow(0.0015,dt)).normalize();
+  }
   const {fwd}=cameraBasis();
   _camFwd.copy(fwd);
   const back=_v3.copy(_camFwd).multiplyScalar(-Math.cos(camPitch))
@@ -960,6 +1059,8 @@ function updateCamera(dt){
   camera.up.copy(camUp);
   _camLook.copy(player.pos).addScaledVector(camUp,1.6)
     .addScaledVector(_camFwd,player.state==='hover'?14:2);
+  // while shift-falling, look INTO the fall so the landing surface is in frame
+  if(player.state==='air'&&player.shifted) _camLook.addScaledVector(player.gravityDown,3.4);
   camera.lookAt(_camLook);
   // dynamic FOV while falling fast
   const fallSpeed=Math.abs(player.vel.dot(player.gravityDown));
@@ -1017,6 +1118,15 @@ function onShiftPress(){
     player.gravityDown.copy(f).normalize();
     player.shifted=!player.gravityDown.equals(V3(0,-1,0));
     player.state='air';
+    // reframe into the new gravity frame: ease the up-vector over a fixed
+    // beat and keep the camera facing continuous, so the fall reads as a
+    // controlled "down" instead of the world spinning
+    { const nUp=f.clone().multiplyScalar(-1);
+      const oldFwd=cameraBasis().fwd.clone(); // tangent facing in the OLD frame
+      const proj=oldFwd.addScaledVector(nUp,-oldFwd.dot(nUp));
+      if(proj.lengthSq()>0.01) alignCamYawTo(proj.normalize(),nUp);
+      camPitch=lerp(camPitch,0.5,0.65);
+      startCamUpAnim(nUp); }
     player.vel.copy(player.gravityDown).multiplyScalar(16);
     burst(player.pos,STYLES[player.style].color,14,5,0.4,0.5);
     AudioSys.blip(500,0.25,'sine',0.15,1400);
@@ -1054,6 +1164,7 @@ function setStyle(s){
   const badge=$('styleBadge'); badge.textContent=st.name; badge.style.background=st.css;
   $('gaugeArc').setAttribute('stroke',st.css==='#8b46c7'?'#c77dff':st.css);
   burst(player.pos,st.color,12,4,0.4,0.45); AudioSys.ui();
+  popup(st.name+'!', s==='lunar'?'floaty falls \u2022 wormhole kick':s==='jupiter'?'heavy falls \u2022 surge kick':'balanced falls \u2022 classic kick');
 }
 function cycleStyle(){
   const order=['normal','lunar','jupiter'];
@@ -1064,9 +1175,9 @@ function findKickTarget(){
   for(const nv of neviList){ if(nv.dead) continue;
     for(const c of nv.cores){ if(!c.alive) continue;
       _v1.copy(c.worldPos).sub(player.pos); const d=_v1.length();
-      if(d>62) continue; _v1.normalize();
-      const dot=_v1.dot(f); if(dot<0.45) continue;
-      const score=d-dot*22; if(score<bestScore){ bestScore=score; best={nv,core:c,dist:d}; }
+      if(d>72) continue; _v1.normalize();
+      const dot=_v1.dot(f); if(dot<0.28) continue;
+      const score=d-dot*26; if(score<bestScore){ bestScore=score; best={nv,core:c,dist:d}; }
     } }
   return best;
 }
@@ -1101,13 +1212,13 @@ function onStasis(){
   const orb=orbiting();
   if(orb.length){ // launch them at the aim point
     const f=camForward();
-    orb.forEach((p,i)=>{ p.state='fly'; p.vel.copy(f).multiplyScalar(40); p.vel.y+=i*0.7; p.life=2.2; });
+    orb.forEach((p,i)=>{ p.state='fly'; p.mesh.scale.set(1,1,1); p.vel.copy(f).multiplyScalar(40); p.vel.addScaledVector(player.up,3+i*0.8); p.life=2.2; });
     AudioSys.blip(240,0.2,'sawtooth',0.16,760); return;
   }
   let n=0;
   for(const p of props){
     if(n>=4) break;
-    if(p.state==='idle'&&p.mesh.position.distanceTo(player.pos)<13){ p.state='orbit'; p.orbitA=rand(0,6.28); n++; }
+    if(p.state==='idle'&&p.mesh.position.distanceTo(player.pos)<18){ p.state='orbit'; p.orbitA=rand(0,6.28); p.mesh.scale.set(1,1,1); n++; }
   }
   if(n) AudioSys.blip(520,0.18,'sine',0.16,940);
 }
@@ -1124,7 +1235,7 @@ function updateProps(dt){
       let consumed=false;
       if(p.state==='fly'){
         for(const nv of neviList){ if(nv.dead) continue;
-          for(const c of nv.cores){ if(c.alive&&c.worldPos.distanceTo(p.mesh.position)<2.4){
+          for(const c of nv.cores){ if(c.alive&&c.worldPos.distanceTo(p.mesh.position)<3.2){
             coreHit(c,nv); addScore(150,'STASIS SMASH!'); consumed=true; break; } }
           if(consumed) break; }
       }
@@ -1133,6 +1244,10 @@ function updateProps(dt){
         if(hit) p.mesh.position.y=hit.point.y+ (p.mesh.geometry.type==='BoxGeometry'?0.87:0.95);
         burst(p.mesh.position,0xcbb98f,6,3,0.35,0.4);
       }
+    } else { // idle: props Kat can lift pulse so the player can SEE stasis range
+      const d=p.mesh.position.distanceTo(player.pos);
+      const sc=d<18?1+Math.sin(performance.now()*0.009+p.mesh.position.x*1.7)*0.13:1;
+      p.mesh.scale.set(sc,sc,sc);
     }
   }
 }
@@ -1143,12 +1258,26 @@ function updateProps(dt){
 const GRAV=27;
 let walkPhase=0;
 function landOn(hit,impact){
+  const inVel=player.vel.clone();
   player.pos.copy(hit.point).addScaledVector(hit.normal,player.radius);
   player.groundNormal.copy(hit.normal);
   // keep only tangent velocity
   const vn=player.vel.dot(hit.normal);
   player.vel.addScaledVector(hit.normal,-vn);
   player.state='ground'; diveKick=false;
+  // wall / underside landing: settle Kat facing her travel direction and
+  // ease the camera behind her in the new frame — no view snap
+  if(hit.normal.angleTo(UP_Y)>0.35){
+    const tang=inVel.addScaledVector(hit.normal,-inVel.dot(hit.normal));
+    if(tang.lengthSq()>4){ tang.normalize();
+      _aqA.setFromUnitVectors(UP_Y,hit.normal).invert();
+      const lv=tang.clone().applyQuaternion(_aqA);
+      player.heading=Math.atan2(lv.x,lv.z);
+      alignCamYawTo(tang,hit.normal);
+      camPitch=lerp(camPitch,0.34,0.6);
+    }
+    startCamUpAnim(hit.normal);
+  }
   if(impact>20){
     burst(player.pos,0xd9c9a8,12,5,0.5,0.5,3);
     if(player.style==='jupiter'){ AudioSys.thud(1); shake=Math.min(0.6,shake+0.3); shockwave(player.pos,0xff8c42,9); }
@@ -1169,13 +1298,15 @@ function stepPlayer(dt){
 
   const qAlign=_q1.setFromUnitVectors(UP_Y,player.up);
   const fwd=_v1.set(Math.sin(camYaw),0,Math.cos(camYaw)).applyQuaternion(qAlign).clone();
-  const right=_v2.crossVectors(player.up,fwd).normalize().clone();
+  const right=_v2.crossVectors(fwd,player.up).normalize().clone();
   const moveDir=fwd.clone().multiplyScalar(input.y).addScaledVector(right,input.x);
   const hasMove=moveDir.lengthSq()>0.01; if(hasMove) moveDir.normalize();
 
   if(player.state==='ground'){
-    player.gauge=Math.min(100,player.gauge+34*dt);
-    if(player.gauge>30) player.gaugeLock=false;
+    player.gauge=Math.min(100,player.gauge+48*dt);
+    if(player.gauge>20) player.gaugeLock=false;
+    player.lastGroundPos.copy(player.pos);
+    player.lastGroundNormal.copy(player.groundNormal);
     const maxSpeed=sliding?17.5:(player.style==='lunar'?10.5:9);
     const accel=sliding?26:40;
     _v3.copy(moveDir).multiplyScalar(hasMove?maxSpeed:0);
@@ -1195,17 +1326,25 @@ function stepPlayer(dt){
   }
   else if(player.state==='hover'){
     player.vel.set(0,0,0);
-    player.gauge-=6*dt;
-    if(player.gauge<=0){ player.gauge=0; player.gaugeLock=true; resetGravity(); popup('GRAVITY LOST!',''); }
+    player.gauge-=3.5*dt;
+    if(player.gauge<=0){ player.gauge=0;
+      if(!player.gaugeLock){ player.gaugeLock=true;
+        // fall back toward the surface under Kat — never snap to world-down
+        player.gravityDown.copy(player.up).multiplyScalar(-1);
+        player.shifted=!player.gravityDown.equals(V3(0,-1,0));
+        player.state='air';
+        popup('GRAVITY LOST!','land to recharge'); } }
   }
   else if(player.state==='kick'){
     const t=player.kickTarget;
     if(!t||!t.core.alive||t.nv.dead){ player.state='air'; player.kickTarget=null; }
     else{
       _v3.copy(t.core.worldPos).sub(player.pos); const d=_v3.length(); _v3.normalize();
-      player.vel.copy(_v3).multiplyScalar(48);
+      _v1.copy(_v3).applyQuaternion(_q1.copy(qAlign).invert());
+      player.heading=Math.atan2(_v1.x,_v1.z); // auto-face the locked target
+      player.vel.copy(_v3).multiplyScalar(54);
       player.pos.addScaledVector(player.vel,dt);
-      if(d<2.5){
+      if(d<3.4){
         hitStop=0.085; shake=Math.min(0.45,shake+0.18);
         const surge=player.style==='jupiter';
         coreHit(t.core,t.nv,surge);
@@ -1228,14 +1367,18 @@ function stepPlayer(dt){
     if(_v3.length()>17) { _v3.setLength(17); player.vel.copy(_v3).addScaledVector(player.gravityDown,along); }
     const maxFall=player.style==='jupiter'?66:56;
     if(along>maxFall) player.vel.addScaledVector(player.gravityDown,along-maxFall>0?-(along-maxFall):0);
-    if(player.shifted){ player.gauge-=9*dt;
-      if(player.gauge<=0){ player.gauge=0; player.gaugeLock=true; resetGravity(); popup('GRAVITY LOST!',''); } }
+    if(player.shifted){ player.gauge-=5*dt;
+      if(player.gauge<=0){ player.gauge=0;
+        // out of gauge mid-fall: the fall CONTINUES along the current
+        // gravity (you land where you aimed) — you just can't re-shift
+        // until you've recharged on the ground
+        if(!player.gaugeLock){ player.gaugeLock=true; popup('GRAVITY LOST!','land to recharge'); } } }
     player.pos.addScaledVector(player.vel,dt);
     resolveSphere(player.pos,player.radius);
     // dive-kick proximity hits
     if(diveKick){
       outer: for(const nv of neviList){ if(nv.dead) continue;
-        for(const c of nv.cores){ if(c.alive&&c.worldPos.distanceTo(player.pos)<2.3){
+        for(const c of nv.cores){ if(c.alive&&c.worldPos.distanceTo(player.pos)<3.2){
           hitStop=0.07; coreHit(c,nv,player.style==='jupiter'); addScore(200,'DIVING KICK!');
           player.vel.copy(player.up).multiplyScalar(10); diveKick=false; break outer; } } }
     }
@@ -1245,11 +1388,19 @@ function stepPlayer(dt){
     if(hit&&along>0) landOn(hit,along);
   }
 
-  // fell out of the world?
-  if(player.pos.y<-150||player.pos.length()>850){
-    damagePlayer(0); player.health=Math.max(10,player.health-10);
-    player.pos.set(0,topHub+1.05,16); player.vel.set(0,0,0); resetGravity(); player.state='air';
-    popup('DIZZY…','back to the plaza!');
+  // fell out of the world? — return to the last solid ground, NO penalty
+  if(player.pos.y<-120||player.pos.length()>520){
+    if(!gameOver){
+      player.pos.copy(player.lastGroundPos); player.vel.set(0,0,0);
+      player.up.copy(player.lastGroundNormal); player.groundNormal.copy(player.lastGroundNormal);
+      player.gravityDown.copy(player.lastGroundNormal).multiplyScalar(-1);
+      player.shifted=!player.gravityDown.equals(V3(0,-1,0));
+      player.state='ground'; diveKick=false;
+      player.gauge=Math.max(player.gauge,45);
+      startCamUpAnim(player.lastGroundNormal);
+      burst(player.pos,0x7de8ff,16,6,0.5,0.5);
+      popup('BACK ON SOLID GROUND!','no harm done');
+    }
   }
 
   // heading: face movement, else camera forward
@@ -1334,6 +1485,15 @@ function updateHUD(){
   $('speedlines').style.opacity=(player.state==='air'&&fall>24)?clamp((fall-24)/30,0,0.85):0;
   AudioSys.setWind(player.state==='air'?clamp(fall/56,0,1):0);
   AudioSys.setHum(player.state==='hover');
+  // touch coach line + a SHIFT button that says what it will do
+  const shBtn=$('btnShift');
+  const wantLabel=player.state==='hover'?'FALL!':'SHIFT';
+  if(shBtn.textContent!==wantLabel) shBtn.textContent=wantLabel;
+  const thEl=$('touchHint');
+  const hintTxt=player.state==='hover'?'Aim at a surface — green ring = your landing • SHIFT = FALL!'
+    :player.state==='air'?(player.shifted?'Falling! SHIFT = hover & catch yourself':'SHIFT = hover • drag right side to aim')
+    :'Drag LEFT side to move • drag RIGHT side to aim • SHIFT = hover';
+  if(thEl.textContent!==hintTxt) thEl.textContent=hintTxt;
 }
 let findKickTargetCached=null;
 
@@ -1360,15 +1520,17 @@ function animate(){
       if(gm.taken){ gm.respawn-=dt; if(gm.respawn<=0){ gm.taken=false; gm.g.visible=true; } continue; }
       gm.g.rotation.y+=dt*1.6; gm.core.rotation.x+=dt*2;
       gm.g.position.y+=Math.sin(t*2+gm.phase)*0.0035;
-      if(gm.g.position.distanceTo(player.pos)<2.4){
+      if(gm.g.position.distanceTo(player.pos)<2.8){
         gm.taken=true; gm.g.visible=false; gm.respawn=25;
-        player.gauge=Math.min(100,player.gauge+26); player.gaugeLock=player.gaugeLock&&player.gauge<30;
+        player.gauge=Math.min(100,player.gauge+35); player.gaugeLock=player.gaugeLock&&player.gauge<20;
         addScore(50,''); AudioSys.gem(); burst(gm.g.position,0xff5fa8,14,5,0.5,0.5);
       }
     }
     if(shake>0){ shake-=rawDt*1.4;
       camera.position.x+=rand(-1,1)*shake*0.35; camera.position.y+=rand(-1,1)*shake*0.35; }
     updateHUD();
+    updateLandMark();
+    updateNavMarker();
   }
   // ambient world life
   for(const b of boats){ const a=t*b.speed+b.phase;
@@ -1403,7 +1565,9 @@ window.__GR={
     gravityDown:player.gravityDown.toArray().map(v=>+v.toFixed(2)),
     up:player.up.toArray().map(v=>+v.toFixed(2)),
     pos:player.pos.toArray().map(v=>+v.toFixed(1)),
-    shifted:player.shifted,neviLeft,score:player.score,style:player.style}),
+    shifted:player.shifted,neviLeft,score:player.score,style:player.style,
+    markerDist:+landMarkDist.toFixed(1),gaugeLock:player.gaugeLock,
+    orbiting:props.filter(p=>p.state==='orbit').length}),
   press:(code)=>{ window.dispatchEvent(new KeyboardEvent('keydown',{code})); },
   release:(code)=>{ window.dispatchEvent(new KeyboardEvent('keyup',{code})); },
   shift:()=>onShiftPress(), kick:()=>onKick(), stasis:()=>onStasis(),
@@ -1411,7 +1575,8 @@ window.__GR={
   setStyle:(s)=>setStyle(s),
   camDir:()=>camera.getWorldDirection(new THREE.Vector3()).toArray().map(v=>+v.toFixed(2)),
   camPos:()=>camera.position.toArray().map(v=>+v.toFixed(1)),
-  place:(x,y,z)=>{ player.pos.set(x,y,z); player.vel.set(0,0,0); resetGravity(); player.state='air'; }
+  place:(x,y,z)=>{ player.pos.set(x,y,z); player.vel.set(0,0,0); resetGravity(); player.state='air'; },
+  setGauge:v=>{ player.gauge=v; }
 };
 </script>
 </body>
