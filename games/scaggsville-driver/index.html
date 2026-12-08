@@ -15,8 +15,13 @@
   .maplibregl-ctrl-logo, .maplibregl-ctrl-group { display:none !important; }
 
   /* ---------- CAR ---------- */
-  #carWrap { position:absolute; left:50%; top:54%; width:54px; height:92px; margin:-46px 0 0 -27px; z-index:1050;
-    pointer-events:none; filter:drop-shadow(0 10px 10px rgba(0,0,0,.55)); }
+  #carWrap { position:absolute; left:50%; top:calc(50% + 144px); width:54px; height:92px; margin:-46px 0 0 -27px; z-index:1050;
+    pointer-events:none; filter:drop-shadow(0 16px 14px rgba(0,0,0,.62)); }
+  /* atmosphere: distance haze toward the horizon + a light vignette (depth pass, 2026-12-08) */
+  #haze { position:absolute; left:0; right:0; top:0; height:46%; z-index:1005; pointer-events:none;
+    background:linear-gradient(to bottom, rgba(198,220,242,.40), rgba(198,220,242,.13) 45%, rgba(198,220,242,0) 100%); }
+  #vig { position:absolute; inset:0; z-index:1006; pointer-events:none;
+    background:radial-gradient(ellipse at 50% 42%, rgba(0,0,0,0) 58%, rgba(4,10,18,.30) 100%); }
   #car { width:100%; height:100%; transform-origin:50% 50%; }
   .speedline { position:absolute; top:0; bottom:0; width:3px; z-index:1040; pointer-events:none; opacity:0;
     background:linear-gradient(to bottom, transparent, rgba(255,255,255,.5), transparent); border-radius:2px; }
@@ -102,6 +107,8 @@
 </head>
 <body>
 <div id="map"></div>
+<div id="haze"></div>
+<div id="vig"></div>
 
 <div id="carWrap" class="hidden">
   <svg id="car" viewBox="0 0 64 110">
@@ -234,7 +241,7 @@ function shapeSteer(x){
   const t = (a - STEER_DEADZONE) / (1 - STEER_DEADZONE);
   return Math.sign(x) * Math.pow(t, STEER_CURVE);
 }
-const ZOOM_BASE = 19.5, ZOOM_MIN = 17.8, ZOOM_MAX = 20;   // raised 2026-12-08 (owner: "zoom in further") — Esri tiles probed along the whole route: z19 AND z20 return real native imagery everywhere sampled (z20 gradient-detail 1.1–1.9× an upscale of z19), so 20 is the honest ceiling
+const ZOOM_BASE = 19.0, ZOOM_MIN = 17.8, ZOOM_MAX = 20;   // 19.5 → 19.0 on 2026-12-08 (owner: "zoom out a little") to go with the pitched 3D depth view; Esri tiles probed along the whole route: z19 AND z20 return real native imagery everywhere sampled, so 20 stays the honest ceiling
 const GRADES = [ [343,"S"], [429,"A"], [558,"B"], [Infinity,"C"] ];  // seconds — rescaled ×1.43 from the old 12.46 km calibration (240/300/390) for the corrected 17.77 km route
 
 /* ---------- helpers ---------- */
@@ -316,10 +323,10 @@ function thunk(){
 }
 
 /* ---------- map ---------- */
-let map=null, mapReady=false;
+let map=null, mapReady=false, styleReady=false;
 function initMap(){
   map = new maplibregl.Map({
-    container:"map", center:[S.lng,S.lat], zoom:ZOOM_BASE, pitch:45, bearing:S.heading,
+    container:"map", center:[S.lng,S.lat], zoom:ZOOM_BASE, pitch:50, bearing:S.heading,
     attributionControl:{ compact:true }, interactive:false, fadeDuration:0,
     style:{ version:8,
       sources:{
@@ -336,6 +343,15 @@ function initMap(){
     }
   });
   window.__map = map;
+  /* style.load (not the tile-dependent "load" event): fog + depth layers only need the
+     style, and they must not wait on satellite tiles — in sandboxed browsers whose tile
+     requests hang, "load" may never fire at all */
+  map.on("style.load", ()=>{
+    styleReady=true;
+    /* distance haze: fog fades the far tiles toward the horizon (depth pass, 2026-12-08) */
+    try { map.setFog({ color:"#d9e7f3", "high-color":"#a9c8e6", "horizon-blend":0.12, range:[0.9,7] }); } catch(e){}
+    maybeAddDepth();
+  });
   map.on("load", ()=>{
     mapReady=true;
     map.addSource("route", { type:"geojson", data:{ type:"Feature",
@@ -368,6 +384,7 @@ const B_KX = 111320 * Math.cos(B_ORIGIN.lat * R), B_KY = 111320;
 const bldCell = (x, y) => Math.floor(x / 100) + ":" + Math.floor(y / 100);
 function loadBuildings(){
   fetch("buildings.json").then(r => r.json()).then(data => {
+    BLD.raw = data.polys;
     data.polys.forEach((flat, idx) => {
       const pts = [];
       for (let i = 0; i + 1 < flat.length; i += 2)
@@ -384,7 +401,88 @@ function loadBuildings(){
     });
     BLD.ready = true;
     window.__buildings = { count: BLD.polys.length };
+    maybeAddDepth();
   }).catch(() => { window.__buildings = { count: 0, error: "load failed" }; });
+}
+
+/* ---------- depth pass (2026-12-08 — owner: "add depth, make it feel more real than image") ----------
+   Rendering only — gameplay/collision untouched. The SAME baked footprints that collide are
+   extruded into 3D houses (heights derived from footprint area + a stable per-footprint hash,
+   since the bake carries no OSM height tags), each with a sun-offset ground shadow so it sits
+   ON the ground. Tree canopies (trees.json — OSM wood/park polygons + seeded road-edge scatter;
+   OSM has essentially no mapped individual trees along this route) render as low green
+   extrusions with their own shadows. Camera pitch 50° + top padding put the car low on screen
+   with the road ahead visible; fog + DOM haze/vignette sell the distance. Layers are added on
+   style.load so they never wait on satellite tile loads. */
+const DEPTH = { bldDone:false, treeDone:false, trees:null };
+const BLD_COLORS = ["#c9b6a2","#b7a48d","#a99c8f","#c2b096","#9e9284","#bcae9e","#a79a8b","#cdbba7"];
+const TREE_COLORS = ["#4d7d3c","#587f36","#406c32","#648a43"];
+function hash01(a, b){ const h = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return h - Math.floor(h); }
+function ringAreaM2(pts){
+  let a = 0;
+  for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) a += (pts[j][0] + pts[i][0]) * (pts[j][1] - pts[i][1]);
+  return Math.abs(a / 2);
+}
+function shadowRing(ring, h){
+  const dlng = (-0.42 * h) / B_KX, dlat = (0.55 * h) / B_KY;   // sun from the south → shadow falls NW
+  return ring.map(p => [p[0] + dlng, p[1] + dlat]);
+}
+function depthBeforeId(){ return map.getLayer("route") ? "route" : undefined; }
+function maybeAddDepth(){
+  if (!map || !styleReady) return;
+  if (!DEPTH.bldDone && BLD.ready && BLD.raw) {
+    const feats = [], shadows = [];
+    BLD.raw.forEach((flat, i) => {
+      const ring = [];
+      for (let k = 0; k + 1 < flat.length; k += 2) ring.push([flat[k], flat[k + 1]]);
+      const seed = hash01(flat[0], flat[1]);
+      const h = clamp(3.2 + Math.sqrt(ringAreaM2(BLD.polys[i].pts)) * 0.11 + seed * 1.2, 3.2, 11);
+      const c = BLD_COLORS[Math.floor(hash01(flat[1], flat[0]) * BLD_COLORS.length) % BLD_COLORS.length];
+      feats.push({ type:"Feature", properties:{ h:+h.toFixed(2), c }, geometry:{ type:"Polygon", coordinates:[ring] } });
+      shadows.push({ type:"Feature", properties:{}, geometry:{ type:"Polygon", coordinates:[shadowRing(ring, h)] } });
+    });
+    map.addSource("b3d", { type:"geojson", data:{ type:"FeatureCollection", features:feats } });
+    map.addSource("bshadow", { type:"geojson", data:{ type:"FeatureCollection", features:shadows } });
+    map.addLayer({ id:"bshadow", type:"fill", source:"bshadow",
+      paint:{ "fill-color":"#06121c", "fill-opacity":0.30 } }, depthBeforeId());
+    map.addLayer({ id:"b3d", type:"fill-extrusion", source:"b3d",
+      paint:{ "fill-extrusion-color":["get","c"], "fill-extrusion-height":["get","h"],
+              "fill-extrusion-base":0, "fill-extrusion-opacity":0.97,
+              "fill-extrusion-vertical-gradient":true } }, depthBeforeId());
+    DEPTH.bldDone = true;
+  }
+  if (!DEPTH.treeDone && DEPTH.trees) {
+    const feats = [], shadows = [];
+    DEPTH.trees.forEach(t => {
+      const [lng, lat, r, h, ci] = t;
+      const ring = [], sring = [];
+      const rot = hash01(lng, lat) * 0.8;
+      for (let k = 0; k <= 8; k++) {
+        const a = rot + k / 8 * Math.PI * 2;
+        ring.push([lng + Math.cos(a) * r / B_KX, lat + Math.sin(a) * r / B_KY]);
+      }
+      feats.push({ type:"Feature", properties:{ h, c:TREE_COLORS[ci % TREE_COLORS.length] },
+                   geometry:{ type:"Polygon", coordinates:[ring] } });
+      shadows.push({ type:"Feature", properties:{}, geometry:{ type:"Polygon", coordinates:[shadowRing(ring, h)] } });
+    });
+    map.addSource("t3d", { type:"geojson", data:{ type:"FeatureCollection", features:feats } });
+    map.addSource("tshadow", { type:"geojson", data:{ type:"FeatureCollection", features:shadows } });
+    map.addLayer({ id:"tshadow", type:"fill", source:"tshadow",
+      paint:{ "fill-color":"#06121c", "fill-opacity":0.26 } }, depthBeforeId());
+    map.addLayer({ id:"t3d", type:"fill-extrusion", source:"t3d",
+      paint:{ "fill-extrusion-color":["get","c"], "fill-extrusion-height":["get","h"],
+              "fill-extrusion-base":0, "fill-extrusion-opacity":0.95,
+              "fill-extrusion-vertical-gradient":true } }, depthBeforeId());
+    DEPTH.treeDone = true;
+  }
+  window.__depth = { buildings: DEPTH.bldDone ? BLD.polys.length : 0,
+                     trees: DEPTH.treeDone ? DEPTH.trees.length : 0 };
+}
+function loadTrees(){
+  fetch("trees.json").then(r => r.json()).then(data => {
+    DEPTH.trees = data.trees || [];
+    maybeAddDepth();
+  }).catch(() => { DEPTH.trees = []; });
 }
 function bldPointInPoly(pts, x, y){
   let inside = false;
@@ -467,7 +565,7 @@ function collideBuildings(dt){
       thunk();
       const fx = $("impactFx");
       fx.style.left = (innerWidth / 2 + nx * 34) + "px";
-      fx.style.top = (innerHeight * 0.54 - ny * 34) + "px";
+      fx.style.top = (innerHeight * 0.5 + 144 - ny * 34) + "px";
       fx.style.transition = "none"; fx.style.opacity = ".95"; fx.style.transform = "scale(.55)";
       requestAnimationFrame(() => { fx.style.transition = "opacity .38s, transform .38s"; fx.style.opacity = "0"; fx.style.transform = "scale(1.25)"; });
     }
@@ -653,12 +751,12 @@ function frame(now){
 
   S.elapsed=(now-S.t0)/1000;
 
-  /* camera — street level: zoom ≈19.5, eases out a touch with speed, player-adjustable 17.8–20 */
+  /* camera — street level: zoom ≈19.0, pitched 50° with the car low on screen (top padding), eases out a touch with speed, player-adjustable 17.8–20 */
   S.zoom = clamp(ZOOM_BASE - Math.min(1,S.speed/MAXV)*0.5 + S.zoomOff, ZOOM_MIN, ZOOM_MAX);
   if (map){
     /* camera tracks immediately — jumpTo is safe before the style 'load' event;
        only the route/marker layer updates wait for mapReady */
-    map.jumpTo({ center:[S.lng,S.lat], bearing:S.heading, zoom:S.zoom, pitch:45 });
+    map.jumpTo({ center:[S.lng,S.lat], bearing:S.heading, zoom:S.zoom, pitch:50, padding:{ top:220, bottom:0, left:0, right:0 } });
     if (mapReady && frame._cp !== S.cp){ frame._cp = S.cp;
       const src = map.getSource("cpm");
       if (src) src.setData({ type:"Feature", geometry:{ type:"Point",
@@ -702,6 +800,7 @@ window.__game = S;
 window.__cps = CHECKPOINTS;
 try { initMap(); } catch(e){ /* map failed to init — game logic still runs */ }
 loadBuildings();
+loadTrees();
 requestAnimationFrame(frame);
 </script>
 </body>
