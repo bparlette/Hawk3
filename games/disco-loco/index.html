@@ -53,12 +53,14 @@
   #feverOuter { height:13px; border:3px solid #fff; border-radius:999px; background:rgba(10,2,24,.55); overflow:hidden; }
   #feverBar { height:100%; width:0%; background:linear-gradient(90deg,#ffb300,#ff2e7e,#a855f7); }
   #toast {
-    top:32%; left:50%; transform:translate(-50%,-50%) scale(1);
-    font-size:44px; font-weight:900; color:#fff; letter-spacing:1px; text-align:center;
+    top:30%; left:50%; transform:translate(-50%,-50%) scale(1);
+    width:90vw; max-width:350px;
+    font-size:clamp(22px, 6.4vw, 34px); font-weight:900; color:#fff; letter-spacing:1px;
+    text-align:center; line-height:1.15; white-space:normal;
     text-shadow:0 3px 0 rgba(120,0,60,.55), 0 0 22px rgba(255,46,126,.85), 0 6px 18px rgba(0,0,0,.5);
-    opacity:0; transition:opacity .18s ease, transform .18s ease; white-space:nowrap;
+    opacity:0; transition:opacity .18s ease, transform .18s ease;
   }
-  #toast.show { opacity:1; transform:translate(-50%,-50%) scale(1.12); }
+  #toast.show { opacity:1; transform:translate(-50%,-50%) scale(1.06); }
 
   /* ---------- Overlays ---------- */
   .overlay {
@@ -318,24 +320,36 @@ function drawBackground(t) {
   ctx.globalAlpha = 1;
   drawSkyline(skylineB, 1.6, 'rgba(38,8,74,.85)');
   drawSkyline(skylineA, 3.2, 'rgba(20,3,44,.95)');
-  /* disco ball */
-  const bx = W / 2, by = H * 0.108, br = Math.min(W, H) * 0.046;
-  ctx.strokeStyle = 'rgba(255,255,255,.35)'; ctx.lineWidth = 2;
+  /* shimmering mirror ball + pastel rotating beams */
+  const bx = W / 2, by = H * 0.108, br = Math.min(W, H) * 0.048;
+  ctx.strokeStyle = 'rgba(255,255,255,.4)'; ctx.lineWidth = 2;
   ctx.beginPath(); ctx.moveTo(bx, 0); ctx.lineTo(bx, by - br); ctx.stroke();
+  const beamAlpha = feverT > 0 ? 0.15 : 0.065;
+  for (let i = 0; i < 5; i++) {
+    const a = t * (feverT > 0 ? 1.4 : 0.55) + i * (6.283 / 5);
+    const cols = [
+      `rgba(255,46,126,${beamAlpha})`,
+      `rgba(34,211,238,${beamAlpha})`,
+      `rgba(255,217,77,${beamAlpha})`
+    ];
+    ctx.fillStyle = cols[i % 3];
+    ctx.beginPath(); ctx.moveTo(bx, by);
+    ctx.lineTo(bx + Math.cos(a - 0.15) * W, by + Math.sin(a - 0.15) * W + H * 0.5);
+    ctx.lineTo(bx + Math.cos(a + 0.15) * W, by + Math.sin(a + 0.15) * W + H * 0.5);
+    ctx.closePath(); ctx.fill();
+  }
   const dg = ctx.createRadialGradient(bx - br * 0.3, by - br * 0.3, br * 0.2, bx, by, br);
-  dg.addColorStop(0, '#fdfaff'); dg.addColorStop(0.6, '#c4b5fd'); dg.addColorStop(1, '#7c3aed');
+  dg.addColorStop(0, '#fdfaff'); dg.addColorStop(0.55, '#d8b4fe'); dg.addColorStop(1, '#7c3aed');
   ctx.fillStyle = dg; ctx.beginPath(); ctx.arc(bx, by, br, 0, 6.29); ctx.fill();
   ctx.strokeStyle = 'rgba(90,40,160,.45)'; ctx.lineWidth = 1;
   for (let i = -2; i <= 2; i++) { ctx.beginPath(); ctx.arc(bx, by, br, 0, 6.29); ctx.moveTo(bx - br, by + i * br / 2.6); ctx.lineTo(bx + br, by + i * br / 2.6); ctx.stroke(); }
-  if (feverT > 0) {
-    for (let i = 0; i < 5; i++) {
-      const a = t * 1.4 + i * (6.283 / 5);
-      ctx.fillStyle = ['rgba(255,46,126,.13)', 'rgba(34,211,238,.13)', 'rgba(255,217,77,.13)'][i % 3];
-      ctx.beginPath(); ctx.moveTo(bx, by);
-      ctx.lineTo(bx + Math.cos(a - 0.16) * W, by + Math.sin(a - 0.16) * W + H * 0.5);
-      ctx.lineTo(bx + Math.cos(a + 0.16) * W, by + Math.sin(a + 0.16) * W + H * 0.5);
-      ctx.closePath(); ctx.fill();
-    }
+  // mirror-ball rotating specular glints
+  ctx.fillStyle = 'rgba(255,255,255,.85)';
+  for (let g = 0; g < 6; g++) {
+    const ga = (t * 1.8 + g * 1.05) % 6.283;
+    const gx = bx + Math.cos(ga) * br * 0.65;
+    const gy = by + Math.sin(ga * 0.7 + g) * br * 0.52;
+    if (Math.sin(ga) > -0.2) ctx.fillRect(gx - 2, gy - 2, 4, 4);
   }
   /* glow on the horizon */
   const hg = ctx.createRadialGradient(W / 2, horizonY(), 10, W / 2, horizonY(), W * 0.62);
@@ -356,6 +370,14 @@ function drawFloor(t) {
   const rg = ctx.createLinearGradient(0, hy, 0, H);
   rg.addColorStop(0, '#7e22ce'); rg.addColorStop(1, '#d946ef');
   ctx.fillStyle = rg; ctx.fill();
+  /* glossy center runway light reflection */
+  const glossG = ctx.createLinearGradient(0, hy, 0, H);
+  glossG.addColorStop(0, 'rgba(255,255,255,.16)'); glossG.addColorStop(1, 'rgba(255,220,255,.04)');
+  ctx.fillStyle = glossG;
+  ctx.beginPath();
+  ctx.moveTo(projX(-0.34, 90), projY(90)); ctx.lineTo(projX(0.34, 90), projY(90));
+  ctx.lineTo(projX(0.50, 0), projY(0)); ctx.lineTo(projX(-0.50, 0), projY(0));
+  ctx.closePath(); ctx.fill();
   /* disco light pools sweeping past */
   const poolGap = 9;
   for (let i = 0; i < 9; i++) {
@@ -390,8 +412,8 @@ function shadowEllipse(x, y, wdt, alpha) {
 }
 
 function drawHeelShoe(cx, baseY, s, color, flip) {
-  /* chunky cartoon pump, side profile sitting on the floor */
-  const w = 34 * s, h = 30 * s;
+  /* chunky cartoon pump, crisp ink rim + stiletto glint */
+  const w = 36 * s, h = 32 * s;
   ctx.save(); ctx.translate(cx, baseY); if (flip) ctx.scale(-1, 1);
   ctx.fillStyle = color;
   ctx.beginPath();
@@ -404,8 +426,11 @@ function drawHeelShoe(cx, baseY, s, color, flip) {
   ctx.lineTo(w * 0.02, -h * 0.10);
   ctx.quadraticCurveTo(-w * 0.30, -h * 0.02, -w * 0.50, -h * 0.10);
   ctx.closePath(); ctx.fill();
-  ctx.fillStyle = 'rgba(255,255,255,.35)';
-  ctx.beginPath(); ctx.ellipse(-w * 0.05, -h * 0.38, w * 0.20, h * 0.07, -0.25, 0, 6.29); ctx.fill();
+  ctx.lineWidth = Math.max(1.2, 2.2 * s); ctx.strokeStyle = 'rgba(30,4,52,.78)'; ctx.stroke();
+  ctx.fillStyle = '#ffd94d';
+  ctx.fillRect(w * 0.07, -h * 0.86, w * 0.14, h * 0.14);             // gold heel tip
+  ctx.fillStyle = 'rgba(255,255,255,.45)';
+  ctx.beginPath(); ctx.ellipse(-w * 0.05, -h * 0.38, w * 0.22, h * 0.08, -0.25, 0, 6.29); ctx.fill();
   ctx.restore();
 }
 
@@ -413,10 +438,15 @@ function drawHeelPickup(o, d, t) {
   const s = projS(d), x = projX(o.x, d), y = projY(d);
   const bob = Math.sin(t * 3.2 + o.seed) * 3.5 * s;
   shadowEllipse(x, y, 30 * s, 0.30);
-  const gl = ctx.createRadialGradient(x, y - 16 * s, 2, x, y - 16 * s, 34 * s);
-  gl.addColorStop(0, 'rgba(255,240,180,.5)'); gl.addColorStop(1, 'rgba(255,240,180,0)');
-  ctx.fillStyle = gl; ctx.beginPath(); ctx.arc(x, y - 16 * s + bob, 34 * s, 0, 6.29); ctx.fill();
-  drawHeelShoe(x, y + bob, s * 1.25, HEEL_COLORS[o.ci], false);
+  const gl = ctx.createRadialGradient(x, y - 16 * s, 2, x, y - 16 * s, 36 * s);
+  gl.addColorStop(0, 'rgba(255,240,180,.55)'); gl.addColorStop(1, 'rgba(255,240,180,0)');
+  ctx.fillStyle = gl; ctx.beginPath(); ctx.arc(x, y - 16 * s + bob, 36 * s, 0, 6.29); ctx.fill();
+  drawHeelShoe(x, y + bob, s * 1.28, HEEL_COLORS[o.ci], false);
+  // orbiting sparkle star
+  const sp = 0.5 + 0.5 * Math.sin(t * 6 + o.seed);
+  const sx = x + Math.cos(t * 2.5 + o.seed) * 20 * s, sy = y - 24 * s + bob + Math.sin(t * 2.5 + o.seed) * 6 * s;
+  ctx.fillStyle = 'rgba(255,255,220,' + (0.45 + 0.5 * sp) + ')';
+  ctx.beginPath(); ctx.arc(sx, sy, (2.2 + 1.8 * sp) * s, 0, 6.29); ctx.fill();
 }
 
 function drawMedal(o, d, t) {
@@ -424,7 +454,7 @@ function drawMedal(o, d, t) {
   shadowEllipse(x, projY(d), 20 * s, 0.26);
   const sq = Math.abs(Math.cos(t * 3.4 + o.seed));
   ctx.save(); ctx.translate(x, y); ctx.scale(0.35 + 0.65 * sq, 1);
-  const r = 17 * s;
+  const r = 17.5 * s;
   const g = ctx.createRadialGradient(-r * 0.3, -r * 0.3, r * 0.2, 0, 0, r);
   g.addColorStop(0, '#fff3b0'); g.addColorStop(0.6, '#ffd94d'); g.addColorStop(1, '#e8930c');
   ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, r, 0, 6.29); ctx.fill();
@@ -438,6 +468,14 @@ function drawMedal(o, d, t) {
   }
   ctx.closePath(); ctx.fill();
   ctx.restore();
+  // floating spin shine gleam
+  const gAlpha = Math.max(0, Math.sin(t * 5 + o.seed));
+  if (gAlpha > 0.2) {
+    ctx.strokeStyle = `rgba(255,248,200,${gAlpha * 0.85})`; ctx.lineWidth = 2 * s;
+    const gr = 22 * s;
+    ctx.beginPath(); ctx.moveTo(x - gr * 0.35, y - gr * 0.75); ctx.lineTo(x + gr * 0.35, y - gr * 0.75);
+    ctx.moveTo(x, y - gr * 1.1); ctx.lineTo(x, y - gr * 0.4); ctx.stroke();
+  }
 }
 
 function drawWall(o, d) {
@@ -477,7 +515,12 @@ function drawSpeaker(o, d, t) {
   g.addColorStop(0, '#3f3f46'); g.addColorStop(1, '#18181b');
   ctx.fillStyle = g; rr(x - w / 2, y - h, w, h, 7 * s); ctx.fill();
   ctx.strokeStyle = '#ff2e7e'; ctx.lineWidth = 2.6 * s; ctx.stroke();
-  const pulse = 1 + 0.06 * Math.sin(t * 6 + o.seed);
+  const pulse = 1 + 0.08 * Math.sin(t * 7 + o.seed);
+  // subtle pulsing sound-wave arcs beside speakers
+  const waveP = (t * 2 + o.seed) % 1;
+  ctx.strokeStyle = `rgba(34,211,238,${(1 - waveP) * 0.35})`; ctx.lineWidth = 2 * s;
+  ctx.beginPath(); ctx.arc(x, y - h * 0.32, w * (0.38 + waveP * 0.34), -0.7, 0.7); ctx.stroke();
+  ctx.beginPath(); ctx.arc(x, y - h * 0.32, w * (0.38 + waveP * 0.34), Math.PI - 0.7, Math.PI + 0.7); ctx.stroke();
   for (const [cy, r] of [[0.30, 0.30], [0.72, 0.19]]) {
     ctx.fillStyle = '#09090b'; ctx.beginPath(); ctx.arc(x, y - h * cy, w * r * pulse, 0, 6.29); ctx.fill();
     ctx.strokeStyle = '#22d3ee'; ctx.lineWidth = 2 * s; ctx.stroke();
@@ -750,7 +793,78 @@ function syncHud() {
   feverBar.style.width = (feverT > 0 ? clamp(feverT / 5 * 100, 0, 100) : fever) + '%';
 }
 
+/* ---------- soothing ASMR WebAudio (STYLE-LAW §6: zero voices, iOS-safe) ---------- */
+let actx = null, audioUnlocked = false, discoPadGain = null, nextChordAt = 0, chordIdx = 0;
+const CHORDS = [
+  [174.61, 220.00, 261.63, 329.63], // Fm7 soft
+  [233.08, 293.66, 349.23, 415.30], // Bb7 warm
+  [155.56, 196.00, 233.08, 293.66], // EbMaj7
+  [130.81, 155.56, 196.00, 233.08]  // Cm7
+];
+function unlockAudio() {
+  try {
+    if (navigator.audioSession) navigator.audioSession.type = 'playback';
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    if (!actx) {
+      actx = new AC();
+      const b = actx.createBuffer(1, 1, 22050), s = actx.createBufferSource();
+      s.buffer = b; s.connect(actx.destination); s.start(0);
+      const nlen = actx.sampleRate * 2, nb = actx.createBuffer(1, nlen, actx.sampleRate), ch = nb.getChannelData(0);
+      let b0 = 0; for (let i = 0; i < nlen; i++) { b0 = b0 * 0.992 + (Math.random() * 2 - 1) * 0.008; ch[i] = b0 * 1.1; }
+      const ns = actx.createBufferSource(); ns.buffer = nb; ns.loop = true;
+      const lp = actx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 180;
+      discoPadGain = actx.createGain(); discoPadGain.gain.value = 0.0001;
+      ns.connect(lp); lp.connect(discoPadGain); discoPadGain.connect(actx.destination); ns.start();
+    }
+    if (actx.state === 'suspended') actx.resume();
+    audioUnlocked = true;
+  } catch (e) {}
+}
+function playRhodes(freq, dur, vol, delay) {
+  if (!actx || actx.state !== 'running') return;
+  try {
+    const t0 = actx.currentTime + (delay || 0), o = actx.createOscillator(), g = actx.createGain();
+    const lp = actx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 1200;
+    o.type = 'sine'; o.frequency.setValueAtTime(freq, t0);
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.linearRampToValueAtTime(vol || 0.014, t0 + 0.03);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + (dur || 0.95));
+    o.connect(lp); lp.connect(g); g.connect(actx.destination); o.start(t0); o.stop(t0 + (dur || 0.95) + 0.03);
+  } catch (e) {}
+}
+function tickDiscoGroove(nowMs) {
+  if (!actx || actx.state !== 'running') return;
+  try {
+    if (discoPadGain) discoPadGain.gain.setTargetAtTime((mode === 'run' || mode === 'podium') ? 0.011 : 0.0001, actx.currentTime, 0.25);
+    if ((mode === 'run' || mode === 'podium') && nowMs >= nextChordAt) {
+      const ch = CHORDS[chordIdx % CHORDS.length];
+      ch.forEach((f, idx) => playRhodes(f, 0.85, 0.009, idx * 0.025));
+      chordIdx++;
+      nextChordAt = nowMs + (feverT > 0 ? 640 : 880);
+    }
+  } catch (e) {}
+}
+function playHeelSfx(st) {
+  const pent = [440, 523.25, 587.33, 659.25, 783.99, 880];
+  playRhodes(pent[st % pent.length], 0.16, 0.028, 0);
+}
+function playMedalSfx() {
+  [659.25, 880.00, 1174.66].forEach((f, i) => playRhodes(f, 0.24, 0.024, i * 0.04));
+}
+function playFeverSfx() {
+  [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => playRhodes(f, 0.36, 0.028, i * 0.045));
+}
+function playBumpSfx(smashed) {
+  playRhodes(smashed ? 784 : 138, 0.20, smashed ? 0.028 : 0.04, 0);
+}
+function playEndSfx(finished) {
+  const seq = finished ? [523.25, 659.25, 783.99, 1046.5] : [261.63, 220.00, 174.61];
+  seq.forEach((f, i) => playRhodes(f, 0.36, 0.028, i * 0.09));
+}
+
 function startRun() {
+  unlockAudio();
   buildTrack();
   playerZ = 0; playerX = 0; targetX = 0;
   stack = 0; heelsCollected = 0; medallions = 0; score = 0;
@@ -767,6 +881,7 @@ function startRun() {
 function endRun(finished, title) {
   mode = finished ? 'done' : 'over';
   endT = 0;
+  playEndSfx(finished);
   if (finished) {
     score += podiumStep * 60;
     const cx = projX(playerX, 0);
@@ -811,6 +926,7 @@ function crossObject(o) {
         o.done = true;
         if (stack < STACK_CAP) stack++;
         heelsCollected++; score += 10;
+        playHeelSfx(stack);
         burst(projX(o.x, 0), gy - 14, ['#ffd94d', '#ff5da2'], 5, 90);
         if (stack === 10) toast('TALL! 👠×10', 800);
         if (stack === 20) toast('SKYSCRAPER! 👠×20', 900);
@@ -820,11 +936,12 @@ function crossObject(o) {
     case 'medal': {
       if (Math.abs(o.x - playerX) < 0.40) {
         o.done = true; medallions++; score += 25;
+        playMedalSfx();
         burst(projX(o.x, 0), gy - 30, ['#ffd94d', '#fff3b0'], 9, 120);
         floater(px, gy - 150, '+25 ⭐', '#ffd94d');
         if (feverT <= 0) {
           fever = Math.min(100, fever + 25);
-          if (fever >= 100) { feverT = 5; fever = 0; toast('🪩 FEVER MODE! 🪩', 1200); burst(px, gy - 120, HEEL_COLORS, 26, 220); }
+          if (fever >= 100) { feverT = 5; fever = 0; playFeverSfx(); toast('🪩 FEVER MODE! 🪩', 1200); burst(px, gy - 120, HEEL_COLORS, 26, 220); }
         }
       }
       break;
@@ -832,9 +949,10 @@ function crossObject(o) {
     case 'wall': {
       if (playerX + 0.20 > o.x0 && playerX - 0.20 < o.x1) {
         o.done = true;
-        if (feverT > 0) { smashes++; score += 25; burst((projX(o.x0, 0) + projX(o.x1, 0)) / 2, gy - o.h * HEEL_PX / 2, HEEL_COLORS, 24, 230); floater(px, gy - 170, 'SMASH +25', '#7CFC00'); shakeT = Math.max(shakeT, 0.22); }
+        if (feverT > 0) { smashes++; score += 25; playBumpSfx(true); burst((projX(o.x0, 0) + projX(o.x1, 0)) / 2, gy - o.h * HEEL_PX / 2, HEEL_COLORS, 24, 230); floater(px, gy - 170, 'SMASH +25', '#7CFC00'); shakeT = Math.max(shakeT, 0.22); }
         else if (stack > o.h) {
           stack -= o.h;
+          playBumpSfx(false);
           burst(px, gy - 10, HEEL_COLORS, 14, 150);
           floater(px, gy - 60, '-' + o.h + ' 👠', '#ff5da2');
           shakeT = Math.max(shakeT, 0.18);
@@ -845,10 +963,11 @@ function crossObject(o) {
     case 'speaker': {
       if (Math.abs(o.x - playerX) < 0.42) {
         o.done = true;
-        if (feverT > 0) { smashes++; score += 50; burst(projX(o.x, 0), gy - 50, ['#22d3ee', '#ffd94d', '#ffffff'], 22, 240); floater(px, gy - 150, 'SMASH +50', '#7CFC00'); shakeT = Math.max(shakeT, 0.2); }
+        if (feverT > 0) { smashes++; score += 50; playBumpSfx(true); burst(projX(o.x, 0), gy - 50, ['#22d3ee', '#ffd94d', '#ffffff'], 22, 240); floater(px, gy - 150, 'SMASH +50', '#7CFC00'); shakeT = Math.max(shakeT, 0.2); }
         else {
           const lose = Math.min(3, stack); stack -= lose;
           stumbleT = 0.55;
+          playBumpSfx(false);
           burst(projX(o.x, 0), gy - 46, ['#52525b', '#ff2e7e'], 14, 170);
           floater(px, gy - 130, lose ? '-' + lose + ' 👠' : 'OUCH!', '#ff5da2');
           shakeT = Math.max(shakeT, 0.25);
@@ -944,6 +1063,7 @@ function draw(t) {
 /* ---------- main loop ---------- */
 let lastNow = performance.now();
 function frame(now) {
+  tickDiscoGroove(now);
   const dt = Math.min(0.033, (now - lastNow) / 1000);
   lastNow = now;
   update(dt, now / 1000);
@@ -959,6 +1079,7 @@ function pointerToTargetX(clientX) {
   return clamp(rel * 1.06, -1.12, 1.12);
 }
 cv.addEventListener('pointerdown', e => {
+  unlockAudio();
   dragging = true;
   try { cv.setPointerCapture(e.pointerId); } catch (err) {}
   if (mode === 'run' || mode === 'podium') targetX = pointerToTargetX(e.clientX);
@@ -978,6 +1099,7 @@ window.addEventListener('keydown', e => {
 });
 document.addEventListener('gesturestart', e => e.preventDefault());
 document.addEventListener('dblclick', e => e.preventDefault());
+document.addEventListener('touchstart', unlockAudio, { passive: true });
 el('playBtn').addEventListener('click', startRun);
 el('againBtn').addEventListener('click', startRun);
 el('menuBest').textContent = 'BEST ' + best;
@@ -994,6 +1116,7 @@ window.__dbg = {
   get podiumStep() { return podiumStep; },
   get feverT() { return feverT; },
   get finishZ() { return FINISH_Z; },
+  get audioUnlocked() { return audioUnlocked; },
   start: startRun,
   setX(v) { targetX = clamp(v, -1.12, 1.12); },
   objects: () => objects.filter(o => !o.done).slice(0, 400).map(o => ({ type: o.type, x: o.x !== undefined ? o.x : (o.x0 + o.x1) / 2, z: o.z, h: o.h || o.req || 0 }))
