@@ -310,7 +310,7 @@ function spawnFoe(){
   else               foes.push({ kind:'waffle', x, y: -46, hp: 10 + level * 2, t: 0, vy: 34 + level * 2 });
 }
 function spawnBoss(){
-  const hp = 60 + level * 45;
+  const hp = 45 + level * 38;
   boss = { x: VW/2, y: -90, hp, maxHp: hp, t: 0, atkT: 2.4, flashT: 0 };
   showBanner('⚠ BOSS PIG ⚠', 1600);
 }
