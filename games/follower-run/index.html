@@ -6,7 +6,7 @@
 <title>Follower Run</title>
 <style>
   *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-  html,body{width:100%;height:100%;overflow:hidden;background:#7ec8ff;touch-action:none;overscroll-behavior:none;
+  html,body{width:100%;height:100%;overflow:hidden;background:#cfe8fb;touch-action:none;overscroll-behavior:none;
     font-family:"Arial Rounded MT Bold","Helvetica Rounded",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
     -webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
   #game{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
@@ -18,24 +18,23 @@
     text-shadow:0 3px 0 #e84393,0 6px 14px rgba(30,20,90,.45)}
   #followers small{display:block;font-size:13px;font-weight:800;letter-spacing:3px;color:#fff;
     text-shadow:0 2px 6px rgba(30,20,90,.5);margin-bottom:2px}
-  #rankPill{display:inline-block;margin-top:6px;padding:5px 18px 7px;border-radius:999px;background:#6c2bd9;
-    color:#fff;font-size:21px;font-weight:900;box-shadow:0 4px 0 #4a1d99,0 8px 16px rgba(30,20,90,.35);
-    border:3px solid #fff}
-  #progressWrap{position:absolute;top:calc(env(safe-area-inset-top,0px) + 128px);left:50%;transform:translateX(-50%);
-    width:62%;height:12px;border-radius:999px;background:rgba(255,255,255,.45);border:2px solid rgba(255,255,255,.9);overflow:hidden}
-  #progressBar{height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,#2ee66b,#ffe14d)}
-  #distLabel{position:absolute;top:calc(env(safe-area-inset-top,0px) + 144px);left:50%;transform:translateX(-50%);
-    color:#fff;font-size:12px;font-weight:800;letter-spacing:2px;text-shadow:0 2px 5px rgba(30,20,90,.55)}
+  #rankTag{margin-top:2px;font-size:42px;font-weight:900;line-height:1;color:#c1442e;
+    text-shadow:0 2px 0 rgba(255,255,255,.7),0 5px 12px rgba(20,50,100,.28)}
+  #rankBarWrap{width:210px;max-width:70%;height:14px;margin:7px auto 0;background:#d9dee3;border-radius:4px;overflow:hidden;
+    box-shadow:inset 0 2px 3px rgba(20,40,80,.18)}
+  #rankBar{height:100%;width:0%;background:#c1442e;border-radius:4px;transition:width .25s ease,background .25s ease}
+  #distLabel{margin-top:6px;color:#4a6b8a;font-size:12px;font-weight:800;letter-spacing:2px;
+    text-shadow:0 1px 3px rgba(255,255,255,.85)}
   #toast{position:absolute;top:30%;left:50%;transform:translate(-50%,-50%) scale(.8);font-size:44px;font-weight:900;
     color:#fff;opacity:0;text-shadow:0 3px 0 #1fae54,0 8px 18px rgba(0,0,0,.4);white-space:nowrap}
   #toast.pop{animation:toastPop .8s ease-out forwards}
   @keyframes toastPop{0%{opacity:0;transform:translate(-50%,-50%) scale(.6)}20%{opacity:1;transform:translate(-50%,-60%) scale(1.15)}
     60%{opacity:1}100%{opacity:0;transform:translate(-50%,-95%) scale(1)}}
   #hint{position:absolute;bottom:calc(env(safe-area-inset-bottom,0px) + 14px);left:50%;transform:translateX(-50%);
-    color:#fff;font-size:13px;font-weight:800;letter-spacing:1px;text-shadow:0 2px 6px rgba(30,20,90,.6);white-space:nowrap}
+    color:#527a9e;font-size:13px;font-weight:800;letter-spacing:1px;text-shadow:0 1px 3px rgba(255,255,255,.9);white-space:nowrap}
   /* ---------- Overlays ---------- */
   .overlay{position:fixed;inset:0;z-index:1200;display:flex;flex-direction:column;align-items:center;justify-content:center;
-    text-align:center;padding:24px;background:rgba(24,10,60,.45);backdrop-filter:blur(2px);touch-action:none}
+    text-align:center;padding:24px;background:rgba(23,42,84,.42);backdrop-filter:blur(2px);touch-action:none}
   .hidden{display:none!important}
   .title{font-size:52px;font-weight:900;color:#fff;line-height:1.02;
     text-shadow:0 4px 0 #e84393,0 10px 22px rgba(0,0,0,.45)}
@@ -48,8 +47,8 @@
   .bigBtn:active{transform:translateY(4px);box-shadow:0 2px 0 #147a3a,0 6px 14px rgba(0,0,0,.4)}
   .statBig{font-size:64px;font-weight:900;color:#fff;text-shadow:0 4px 0 #e84393,0 10px 22px rgba(0,0,0,.45);line-height:1}
   .statLabel{color:#ffe14d;font-size:13px;font-weight:800;letter-spacing:3px;margin-top:4px;text-shadow:0 2px 5px rgba(0,0,0,.5)}
-  #finalRank{margin-top:14px;padding:6px 22px 8px;border-radius:999px;background:#6c2bd9;color:#fff;font-size:28px;
-    font-weight:900;border:3px solid #fff;box-shadow:0 5px 0 #4a1d99}
+  #finalRank{margin-top:14px;padding:6px 22px 8px;border-radius:999px;background:#c1442e;color:#fff;font-size:28px;
+    font-weight:900;border:3px solid #fff;box-shadow:0 5px 0 rgba(0,0,0,.22)}
   #bestLine{color:#fff;font-size:15px;font-weight:800;margin-top:14px;text-shadow:0 2px 5px rgba(0,0,0,.55)}
 </style>
 </head>
@@ -59,18 +58,18 @@
 <div id="hud">
   <div id="counterWrap">
     <div id="followers"><small>FOLLOWERS</small><span id="fCount">10</span></div>
-    <div id="rankPill">#nobody</div>
+    <div id="rankTag">#nobody</div>
+    <div id="rankBarWrap"><div id="rankBar"></div></div>
+    <div id="distLabel">0 m</div>
   </div>
-  <div id="progressWrap"><div id="progressBar"></div></div>
-  <div id="distLabel">0 m</div>
   <div id="toast"></div>
   <div id="hint">&#8592; SWIPE OR DRAG TO SWITCH LANES &#8594;</div>
 </div>
 
 <div id="menu" class="overlay">
   <div class="title">FOLLOWER<br><span class="alt">RUN</span></div>
-  <div class="sub">Sprint the social street! Grab &#10084; likes and follower tokens, dive through the best gates, dodge the CANCEL barriers and haters.</div>
-  <div class="ladder">#nobody &rarr; #rising &rarr; #viral<br>&rarr; #trending &rarr; #famous</div>
+  <div class="sub">Sprint the white runway over the water! Grab like tiles and follower tiles, pick the best gates, dodge the dislike tiles.</div>
+  <div class="ladder">#nobody &rarr; #drip &rarr; #viral<br>&rarr; #trending &rarr; #famous</div>
   <button id="startBtn" class="bigBtn">&#9654; START RUN</button>
   <div class="sub" style="font-size:13px">Swipe / drag &nbsp;&bull;&nbsp; &#8592; &#8594; arrow keys on desktop</div>
 </div>
@@ -107,11 +106,11 @@ var FINISH = 3000;              // metres of track (~85-95 s at cruise speed)
 var VIEW = 110;                 // how far ahead we draw
 var START_FOLLOWERS = 10;
 var RANKS = [
-  { at: 0,    tag: '#nobody'   },
-  { at: 150,  tag: '#rising'   },
-  { at: 400,  tag: '#viral'    },
-  { at: 800,  tag: '#trending' },
-  { at: 1500, tag: '#famous'   }
+  { at: 0,    tag: '#nobody',   color: '#c1442e' },
+  { at: 150,  tag: '#drip',     color: '#97831f' },
+  { at: 400,  tag: '#viral',    color: '#7c3aed' },
+  { at: 800,  tag: '#trending', color: '#2fd35f' },
+  { at: 1500, tag: '#famous',   color: '#ff2e88' }
 ];
 var MAX_PARTICLES = 260;
 
@@ -128,6 +127,7 @@ var shake = 0, flash = 0, invuln = 0;
 var organicAcc = 0;
 var items = [];
 var particles = [];
+var floaters = [];
 var clouds = [];
 var best = 0;
 try { best = parseInt(localStorage.getItem('followerRunBest') || '0', 10) || 0; } catch (e) { best = 0; }
@@ -136,6 +136,11 @@ function rankFor(f){
   var r = RANKS[0].tag;
   for (var i = 0; i < RANKS.length; i++) if (f >= RANKS[i].at) r = RANKS[i].tag;
   return r;
+}
+function rankIdxFor(f){
+  var idx = 0;
+  for (var i = 0; i < RANKS.length; i++) if (f >= RANKS[i].at) idx = i;
+  return idx;
 }
 
 /* ---------- Nano Banana sprite art ----------
@@ -286,13 +291,13 @@ function sparkle(x, y){ burst(x, y, ['#fff','#ffe14d','#ff8ac2'], 10, 130, 120);
 
 /* ---------- DOM ---------- */
 var elF = document.getElementById('fCount');
-var elRank = document.getElementById('rankPill');
-var elBar = document.getElementById('progressBar');
+var elRank = document.getElementById('rankTag');
+var elBar = document.getElementById('rankBar');
 var elDist = document.getElementById('distLabel');
 var elToast = document.getElementById('toast');
 var elMenu = document.getElementById('menu');
 var elOver = document.getElementById('over');
-var lastShownF = -1, lastShownRank = '';
+var lastShownF = -1, lastShownRank = '', lastRankIdx = 0;
 function toast(txt, color){
   elToast.textContent = txt;
   elToast.style.textShadow = '0 3px 0 ' + (color || '#1fae54') + ',0 8px 18px rgba(0,0,0,.4)';
@@ -300,10 +305,42 @@ function toast(txt, color){
 }
 function syncHud(){
   if (followers !== lastShownF){ elF.textContent = followers; lastShownF = followers; }
-  var r = rankFor(followers);
-  if (r !== lastShownRank){ elRank.textContent = r; lastShownRank = r; }
-  elBar.style.width = Math.min(100, distance / FINISH * 100) + '%';
+  var idx = rankIdxFor(followers), rk = RANKS[idx];
+  if (rk.tag !== lastShownRank){
+    if (phase === 'play' && idx > lastRankIdx) toast(rk.tag.toUpperCase() + '!', rk.color);
+    elRank.textContent = rk.tag;
+    elRank.style.color = rk.color;
+    elBar.style.background = rk.color;
+    lastShownRank = rk.tag;
+  }
+  lastRankIdx = idx;
+  var next = RANKS[idx + 1];
+  var pct = next ? (followers - rk.at) / (next.at - rk.at) : 1;
+  elBar.style.width = Math.max(0, Math.min(1, pct)) * 100 + '%';
   elDist.textContent = Math.floor(distance) + ' m  /  ' + FINISH + ' m';
+}
+/* ---------- big floating gain/loss numbers (the original's +5000 language) ---------- */
+function addFloater(x, y, text, color){
+  if (floaters.length > 14) floaters.shift();
+  floaters.push({ x: x, y: y, text: text, color: color, t: 0, life: 0.95 });
+}
+function drawFloaters(){
+  for (var i = 0; i < floaters.length; i++){
+    var fl = floaters[i], k = fl.t / fl.life;
+    var size = 31 * (k < 0.18 ? 0.7 + (k / 0.18) * 0.45 : 1.15 - (k - 0.18) * 0.18);
+    ctx.save();
+    ctx.globalAlpha = k > 0.7 ? Math.max(0, 1 - (k - 0.7) / 0.3) : 1;
+    ctx.font = '900 ' + size + 'px "Arial Rounded MT Bold","Helvetica Rounded",system-ui,sans-serif';
+    ctx.textAlign = 'center';
+    ctx.shadowColor = 'rgba(10,40,20,.35)'; ctx.shadowBlur = 6; ctx.shadowOffsetY = 3;
+    ctx.lineWidth = size * 0.18; ctx.strokeStyle = 'rgba(255,255,255,.92)';
+    var yy = fl.y - k * 52;
+    ctx.strokeText(fl.text, fl.x, yy);
+    ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
+    ctx.fillStyle = fl.color;
+    ctx.fillText(fl.text, fl.x, yy);
+    ctx.restore();
+  }
 }
 
 /* ---------- game flow ---------- */
@@ -311,6 +348,7 @@ function start(){
   followers = START_FOLLOWERS; distance = 0; lane = 0; playerX = 0;
   outfit = 0; speed = 30; runTime = 0; shake = 0; flash = 0; invuln = 0; organicAcc = 0;
   particles = [];
+  floaters = [];
   buildTrack();
   phase = 'play';
   elMenu.classList.add('hidden');
@@ -323,7 +361,9 @@ function endRun(){
   endPose = followers >= 150 ? 'celebrate' : 'flop';   /* a #nobody finish flops; anything better celebrates */
   if (followers > best){ best = followers; try { localStorage.setItem('followerRunBest', String(best)); } catch (e) {} }
   document.getElementById('finalCount').textContent = followers;
-  document.getElementById('finalRank').textContent = rankFor(followers);
+  var frEl = document.getElementById('finalRank');
+  frEl.textContent = rankFor(followers);
+  frEl.style.background = RANKS[rankIdxFor(followers)].color;
   document.getElementById('bestLine').textContent = 'Best: ' + best + ' followers';
   elOver.classList.remove('hidden');
   confetti(W / 2, H * 0.35);
@@ -341,6 +381,7 @@ document.getElementById('againBtn').addEventListener('click', function(){ start(
 function applyGate(op, x, y){
   if (op.t === 'add') followers += op.v; else followers = followers * op.v;
   toast(op.label + (op.t === 'mul' ? ' FOLLOWERS!' : ''), '#1fae54');
+  addFloater(x, y - 24, op.label, '#2ee66b');
   confetti(x, y);
 }
 function hitObstacle(){
@@ -349,6 +390,7 @@ function hitObstacle(){
   followers = Math.max(0, followers - loss);
   shake = 0.45; flash = 0.55; invuln = 1.1;
   toast('-' + loss + ' CANCELLED!', '#e03131');
+  addFloater(W / 2 + playerX * W * 0.285, H * 0.60, '-' + loss, '#ff3b30');
   burst(W / 2 + playerX * W * 0.28, H * 0.72, ['#ff3b30','#888','#555'], 18, 260, 180);
 }
 function checkItems(){
@@ -364,8 +406,9 @@ function checkItems(){
         it.done = true;
         var gain = it.type === 'heart' ? 15 : 30;
         followers += gain;
+        var crel = Math.max(0, rel);
+        addFloater(laneX(crel, it.lane), groundY(crel) - 88 * scaleAt(crel), '+' + gain, '#2ee66b');
         sparkle(laneX(0, it.lane), H * 0.66);
-        if (it.type === 'token') toast('+' + gain, '#e84393');
       }
     } else if (it.type === 'gate'){
       if (rel <= 0.4){
@@ -417,6 +460,10 @@ function update(dt){
     if (p.t >= p.life){ particles.splice(i, 1); continue; }
     p.vy += p.g * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.rot += p.vr * dt;
   }
+  for (var fi = floaters.length - 1; fi >= 0; fi--){
+    floaters[fi].t += dt;
+    if (floaters[fi].t >= floaters[fi].life) floaters.splice(fi, 1);
+  }
 }
 
 /* ---------- drawing helpers ---------- */
@@ -437,90 +484,161 @@ function heartPath(x, y, s){
 }
 
 /* ---------- scene ---------- */
-var BUILD_COLORS = ['#ffd6e8','#c9e7ff','#fff3b0','#d8ffd0','#e6dcff','#ffe3c2'];
+/* ---------- scene: white runway over water (the original's Voodoo language) ---------- */
+function hash2(a, b){ var x = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return x - Math.floor(x); }
 function drawScene(){
   var hz = horizonY();
-  /* sky */
-  var sky = ctx.createLinearGradient(0, 0, 0, hz * 1.6);
-  sky.addColorStop(0, '#3fa9f5'); sky.addColorStop(0.6, '#7ec8ff'); sky.addColorStop(1, '#cfeeff');
+  var scroll = phase === 'menu' ? animT * 8 : distance;
+  /* sky: pale blue, near-empty like the original */
+  var sky = ctx.createLinearGradient(0, 0, 0, hz * 1.7);
+  sky.addColorStop(0, '#aedcff'); sky.addColorStop(0.65, '#d6efff'); sky.addColorStop(1, '#eef9ff');
   ctx.fillStyle = sky; ctx.fillRect(0, 0, W, hz + 2);
-  /* sun */
-  ctx.fillStyle = '#ffe14d'; ctx.beginPath(); ctx.arc(W * 0.84, H * 0.09, 26, 0, 6.29); ctx.fill();
-  ctx.fillStyle = 'rgba(255,225,77,.35)'; ctx.beginPath(); ctx.arc(W * 0.84, H * 0.09, 40, 0, 6.29); ctx.fill();
-  /* clouds */
-  ctx.fillStyle = 'rgba(255,255,255,.92)';
+  /* faint clouds, just enough for depth */
+  ctx.fillStyle = 'rgba(255,255,255,.5)';
   for (var c = 0; c < clouds.length; c++){
-    var cl = clouds[c], cx = cl.x * W, cy = cl.y * H, cs = cl.s;
+    var cl = clouds[c], cx = cl.x * W, cy = cl.y * H, cs = cl.s * 0.8;
     ctx.beginPath();
-    ctx.arc(cx, cy, 16 * cs, 0, 6.29); ctx.arc(cx + 18 * cs, cy + 3 * cs, 12 * cs, 0, 6.29);
-    ctx.arc(cx - 18 * cs, cy + 4 * cs, 11 * cs, 0, 6.29); ctx.fill();
+    ctx.arc(cx, cy, 15 * cs, 0, 6.29); ctx.arc(cx + 17 * cs, cy + 3 * cs, 11 * cs, 0, 6.29);
+    ctx.arc(cx - 17 * cs, cy + 4 * cs, 10 * cs, 0, 6.29); ctx.fill();
   }
-  /* ground base */
-  ctx.fillStyle = '#8be08a'; ctx.fillRect(0, hz, W, H - hz);
-  /* buildings: repeating blocks scrolling with distance, both sides */
-  var seg = 46;
-  var off = (phase === 'play' ? distance : animT * 8) % seg;
-  for (var side = -1; side <= 1; side += 2){
-    for (var k = 14; k >= 0; k--){
-      var relB = k * seg - off;
-      if (relB <= 1) continue;
-      var f = scaleAt(relB);
-      var bw = 150 * f + 8, bh = (120 + ((k * 37 + (side > 0 ? 13 : 0)) % 90)) * f + 6;
-      var gy = groundY(relB);
-      var bx = W / 2 + side * (roadHalfAt(relB) + bw * 0.62 + 10 * f);
-      if (side < 0) bx -= bw;
-      ctx.fillStyle = BUILD_COLORS[(k + (side > 0 ? 3 : 0)) % BUILD_COLORS.length];
-      ctx.fillRect(bx, gy - bh, bw, bh);
-      ctx.fillStyle = 'rgba(255,255,255,.75)';
-      var cols = Math.max(1, Math.floor(bw / (16 * f + 4))), rows = Math.max(1, Math.floor(bh / (20 * f + 5)));
-      for (var wx = 0; wx < cols; wx++) for (var wy = 0; wy < rows; wy++)
-        ctx.fillRect(bx + 5 + wx * (bw - 8) / cols, gy - bh + 6 + wy * (bh - 10) / rows, Math.max(2, bw / cols * 0.45), Math.max(2, bh / rows * 0.4));
+  /* water base: everything below the horizon */
+  var wat = ctx.createLinearGradient(0, hz, 0, H);
+  wat.addColorStop(0, '#7cc0f8'); wat.addColorStop(0.25, '#4ea6ef'); wat.addColorStop(1, '#2b78d8');
+  ctx.fillStyle = wat; ctx.fillRect(0, hz, W, H - hz);
+  /* water sparkles: deterministic world-space flecks scrolling with distance */
+  ctx.fillStyle = '#ffffff';
+  for (var row = 0; row < 16; row++){
+    var cellZ = Math.floor(scroll / 7) + row;
+    var relW = row * 7 + 3.5 - (scroll % 7);
+    if (relW < 0.5 || relW > VIEW) continue;
+    var fW = scaleAt(relW), gyW = groundY(relW);
+    for (var sd = -1; sd <= 1; sd += 2){
+      for (var q = 0; q < 3; q++){
+        var hsh = hash2(cellZ * 3 + q * 11, sd * 7 + row);
+        var u = 9.5 + hsh * 30 + q * 10;              /* metres from the centreline */
+        var sx = W / 2 + sd * u * (roadHalfAt(relW) / 7.4);
+        if (sx < -20 || sx > W + 20) continue;
+        var sw = (5 + hsh * 9) * fW + 1.2, sh = sw * 0.32;
+        ctx.globalAlpha = (0.14 + 0.30 * hash2(q * 3, cellZ)) * (0.78 + 0.22 * Math.sin(animT * 2 + hsh * 9));
+        ctx.beginPath(); ctx.ellipse(sx, gyW, sw, sh, (hsh - 0.5) * 0.7, 0, 6.29); ctx.fill();
+      }
     }
   }
-  /* sidewalks */
-  ctx.fillStyle = '#e8e4da';
-  ctx.beginPath();
-  ctx.moveTo(W / 2 - roadHalfAt(0) - W * 0.09, H); ctx.lineTo(W / 2 - roadHalfAt(VIEW), hz);
-  ctx.lineTo(W / 2 + roadHalfAt(VIEW), hz); ctx.lineTo(W / 2 + roadHalfAt(0) + W * 0.09, H);
-  ctx.closePath(); ctx.fill();
-  /* road */
-  var roadGrad = ctx.createLinearGradient(0, hz, 0, H);
-  roadGrad.addColorStop(0, '#9aa3ad'); roadGrad.addColorStop(1, '#5d6672');
-  ctx.fillStyle = roadGrad;
-  ctx.beginPath();
-  ctx.moveTo(W / 2 - roadHalfAt(0), H); ctx.lineTo(W / 2 - roadHalfAt(VIEW), hz);
-  ctx.lineTo(W / 2 + roadHalfAt(VIEW), hz); ctx.lineTo(W / 2 + roadHalfAt(0), H);
-  ctx.closePath(); ctx.fill();
-  /* lane lines (dashed, converging) */
-  ctx.strokeStyle = 'rgba(255,255,255,.9)';
-  for (var ln = -0.5; ln <= 0.5; ln += 1){
-    for (var s2 = 0; s2 < 12; s2++){
-      var r1 = ((s2 * 10 - ((phase === 'play' ? distance : animT * 8) % 10)) + 120) % 120;
-      var r2 = r1 + 4.5;
-      if (r1 < 1 || r2 > VIEW) continue;
-      ctx.lineWidth = Math.max(1, 5 * scaleAt(r1));
-      ctx.beginPath();
-      ctx.moveTo(laneX(r1, ln * 1.24), groundY(r1));
-      ctx.lineTo(laneX(r2, ln * 1.24), groundY(r2));
-      ctx.stroke();
-    }
+  ctx.globalAlpha = 1;
+  /* runway: white trapezoid with soft segment bands scrolling underfoot */
+  var steps = 26;
+  for (var si = 0; si < steps; si++){
+    var rA = si / steps * VIEW, rB = (si + 1) / steps * VIEW;
+    var band = Math.floor((scroll + (rA + rB) / 2) / 10) % 2;
+    ctx.fillStyle = band ? '#f3f4f5' : '#ffffff';
+    ctx.beginPath();
+    ctx.moveTo(W / 2 - roadHalfAt(rA), groundY(rA));
+    ctx.lineTo(W / 2 - roadHalfAt(rB), groundY(rB));
+    ctx.lineTo(W / 2 + roadHalfAt(rB), groundY(rB));
+    ctx.lineTo(W / 2 + roadHalfAt(rA), groundY(rA));
+    ctx.closePath(); ctx.fill();
   }
-  /* finish line */
+  /* runway apron: the white surface runs off the bottom of the screen */
+  ctx.fillStyle = Math.floor((scroll + VIEW / 52) / 10) % 2 ? '#f3f4f5' : '#ffffff';
+  ctx.beginPath();
+  ctx.moveTo(W / 2 - roadHalfAt(0) * 1.07, H);
+  ctx.lineTo(W / 2 - roadHalfAt(0), groundY(0));
+  ctx.lineTo(W / 2 + roadHalfAt(0), groundY(0));
+  ctx.lineTo(W / 2 + roadHalfAt(0) * 1.07, H);
+  ctx.closePath(); ctx.fill();
+  /* runway edges */
+  ctx.strokeStyle = 'rgba(150,168,188,.85)';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(W / 2 - roadHalfAt(0) * 1.07, H); ctx.lineTo(W / 2 - roadHalfAt(VIEW), hz);
+  ctx.moveTo(W / 2 + roadHalfAt(0) * 1.07, H); ctx.lineTo(W / 2 + roadHalfAt(VIEW), hz);
+  ctx.stroke();
+  /* finish: water beyond the line, magenta podium on it */
   var relF = FINISH - distance;
-  if (phase !== 'menu' && relF > 0 && relF < VIEW){
-    var fy = groundY(relF), fh = roadHalfAt(relF);
-    var sq = fh * 2 / 8;
-    for (var fx = 0; fx < 8; fx++) for (var fy2 = 0; fy2 < 2; fy2++){
-      ctx.fillStyle = (fx + fy2) % 2 ? '#222' : '#fff';
-      ctx.fillRect(W / 2 - fh + fx * sq, fy + fy2 * sq * 0.5, sq, sq * 0.5);
+  if (phase !== 'menu' && relF < VIEW && relF > -8){
+    if (relF > 0.5){
+      ctx.fillStyle = '#55adf2';
+      ctx.beginPath();
+      ctx.moveTo(W / 2 - roadHalfAt(relF), groundY(relF));
+      ctx.lineTo(W / 2 - roadHalfAt(VIEW), hz);
+      ctx.lineTo(W / 2 + roadHalfAt(VIEW), hz);
+      ctx.lineTo(W / 2 + roadHalfAt(relF), groundY(relF));
+      ctx.closePath(); ctx.fill();
     }
-    ctx.fillStyle = '#fff'; ctx.font = '900 ' + Math.max(10, 30 * scaleAt(relF)) + 'px sans-serif';
-    ctx.textAlign = 'center';
-    ctx.fillText('FINISH', W / 2, fy - 8 * scaleAt(relF));
+    var pr = Math.max(0, relF);
+    var pcx = W / 2, pcy = groundY(pr), prx = roadHalfAt(pr) * 1.04, pry = prx * 0.30, psc = scaleAt(pr);
+    ctx.fillStyle = '#a3129b';                       /* podium side: the depth edge */
+    ctx.beginPath(); ctx.ellipse(pcx, pcy + 9 * psc + 3, prx, pry, 0, 0, 6.29); ctx.fill();
+    ctx.fillStyle = '#e021c8';                       /* podium top */
+    ctx.beginPath(); ctx.ellipse(pcx, pcy, prx, pry, 0, 0, 6.29); ctx.fill();
+    ctx.fillStyle = 'rgba(255,255,255,.20)';         /* top sheen */
+    ctx.beginPath(); ctx.ellipse(pcx, pcy - pry * 0.25, prx * 0.82, pry * 0.62, 0, 0, 6.29); ctx.fill();
+    ctx.strokeStyle = 'rgba(255,255,255,.9)';        /* white rim along the front */
+    ctx.lineWidth = Math.max(1.5, 3.5 * psc);
+    ctx.beginPath(); ctx.ellipse(pcx, pcy, prx, pry, 0, 0.15 * Math.PI, 0.85 * Math.PI); ctx.stroke();
   }
 }
 
 /* ---------- items ---------- */
+/* ---------- items: chunky tiles in the original's language ----------
+   Likes = black tiles, followers = purple tiles, hazards = red tiles,
+   gates = gold doors, outfit events = coloured doors on a magenta disc. */
+function blobShadow(x, gy, rx, ry, alpha){
+  ctx.fillStyle = 'rgba(15,35,70,' + alpha + ')';
+  ctx.beginPath(); ctx.ellipse(x, gy, rx, ry, 0, 0, 6.29); ctx.fill();
+  ctx.fillStyle = 'rgba(15,35,70,' + (alpha * 0.55) + ')';
+  ctx.beginPath(); ctx.ellipse(x, gy, rx * 0.62, ry * 0.62, 0, 0, 6.29); ctx.fill();
+}
+/* A chunky standing tile: soft blob shadow on the ground line, a darker
+   thickness edge under a bright face, glyph drawn in tile-centre space. */
+function drawTile(x, gy, w, h, face, edge, tilt, lift, glyph){
+  blobShadow(x, gy + 2, w * 0.54, Math.max(2, w * 0.12), 0.20);
+  ctx.save();
+  ctx.translate(x, gy - lift - h / 2);
+  if (tilt) ctx.rotate(tilt);
+  ctx.fillStyle = edge; rr(-w / 2, -h / 2 + h * 0.07, w, h * 0.93, w * 0.17); ctx.fill();
+  ctx.fillStyle = face; rr(-w / 2, -h / 2, w, h * 0.93, w * 0.17); ctx.fill();
+  ctx.fillStyle = 'rgba(255,255,255,.18)';
+  rr(-w / 2 + w * 0.08, -h / 2 + h * 0.05, w * 0.84, h * 0.15, w * 0.07); ctx.fill();
+  if (glyph) glyph(w, h);
+  ctx.restore();
+}
+/* White thumbs-up/down with the original icon's blue drop shadow. */
+function thumbGlyph(w, h, down){
+  var s = Math.min(w, h) * 0.58;
+  for (var pass = 0; pass < 2; pass++){
+    ctx.save();
+    if (pass === 0) ctx.translate(s * 0.06, s * 0.07);
+    ctx.scale(s, down ? -s : s);
+    ctx.fillStyle = pass === 0 ? 'rgba(59,130,246,.85)' : '#ffffff';
+    ctx.strokeStyle = ctx.fillStyle;
+    rr(-0.04, -0.08, 0.44, 0.52, 0.10); ctx.fill();            /* fist */
+    ctx.lineWidth = 0.22; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(-0.02, -0.06);
+    ctx.quadraticCurveTo(-0.12, -0.32, 0.02, -0.48); ctx.stroke();  /* thumb */
+    rr(-0.44, -0.05, 0.22, 0.49, 0.05); ctx.fill();            /* cuff */
+    ctx.restore();
+  }
+}
+function personGlyph(w, h){
+  var s = Math.min(w, h);
+  ctx.fillStyle = '#fff';
+  ctx.beginPath(); ctx.arc(-s * 0.05, -s * 0.20, s * 0.17, 0, 6.29); ctx.fill();   /* head */
+  ctx.beginPath();                                                                /* shoulders */
+  ctx.moveTo(-s * 0.33, s * 0.30);
+  ctx.quadraticCurveTo(-s * 0.33, -s * 0.02, -s * 0.05, -s * 0.02);
+  ctx.quadraticCurveTo(s * 0.23, -s * 0.02, s * 0.23, s * 0.30);
+  ctx.closePath(); ctx.fill();
+  var px = s * 0.28, py = -s * 0.24, pr = s * 0.105;                               /* plus */
+  ctx.fillRect(px - pr, py - pr * 0.32, pr * 2, pr * 0.64);
+  ctx.fillRect(px - pr * 0.32, py - pr, pr * 0.64, pr * 2);
+}
+function banGlyph(w, h){
+  var s = Math.min(w, h), r = s * 0.30;
+  ctx.strokeStyle = '#fff'; ctx.lineWidth = s * 0.13; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.arc(0, 0, r, 0, 6.29); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(-r * 0.72, r * 0.72); ctx.lineTo(r * 0.72, -r * 0.72); ctx.stroke();
+}
 function drawItems(){
   for (var i = items.length - 1; i >= 0; i--){
     var it = items[i];
@@ -530,117 +648,67 @@ function drawItems(){
     var sc = scaleAt(rel);
     var x = laneX(rel, it.lane), gy = groundY(rel);
     if (it.type === 'heart' || it.type === 'token'){
-      var bobY = Math.sin(animT * 4 + (it.bob || 0)) * 4 * sc;
-      var cy = gy - 46 * sc + bobY, s = 17 * sc + 3;
-      ctx.fillStyle = 'rgba(0,0,0,.18)';
-      ctx.beginPath(); ctx.ellipse(x, gy - 2, s * 0.9, s * 0.28, 0, 0, 6.29); ctx.fill();
+      var bobY = Math.sin(animT * 4 + (it.bob || 0)) * 3 * sc;
+      var ts = 60 * sc + 10;                       /* chunky tile size */
+      var tilt = Math.sin(animT * 2.2 + (it.bob || 0)) * 0.045;
       if (it.type === 'heart'){
-        /* Pulsing heart sprite (centre-registered pulse cycle). */
-        var hs = SPR['hearts_pulse'], himg = null;
-        if (hs && hs.ready) himg = hs.imgs[Math.floor(animT * 3 + (it.bob || 0) * 1.3) % 8];
-        if (himg && himg.naturalWidth){
-          var hw = s * 3.1;
-          ctx.drawImage(himg, x - hw / 2, cy - hw / 2, hw, hw);
-        } else {
-          ctx.fillStyle = '#ff3d7e'; heartPath(x, cy, s); ctx.fill();
-          ctx.fillStyle = 'rgba(255,255,255,.55)'; heartPath(x - s * 0.3, cy - s * 0.28, s * 0.38); ctx.fill();
-        }
+        /* LIKE tile: black, with the pulsing heart sprite on its face */
+        drawTile(x, gy, ts, ts, '#191a1f', '#000000', tilt, bobY, function(w, h){
+          var hs = SPR['hearts_pulse'], himg = null;
+          if (hs && hs.ready) himg = hs.imgs[Math.floor(animT * 3 + (it.bob || 0) * 1.3) % 8];
+          if (himg && himg.naturalWidth){
+            var hw = w * 1.02;
+            ctx.drawImage(himg, -hw / 2, -hw / 2, hw, hw);
+          } else {
+            ctx.fillStyle = '#ff3d7e'; heartPath(0, 0, w * 0.30); ctx.fill();
+          }
+        });
       } else {
-        /* Follower-badge sprite (coin/shield/diamond/orb by track position). */
-        var bimg = propFor(BADGE_PROPS, it.dist * 0.731 + 7);
-        if (bimg){
-          var bs = s * 2.3, bh2 = bs * bimg.naturalHeight / bimg.naturalWidth;
-          ctx.drawImage(bimg, x - bs / 2, cy - bh2 / 2, bs, bh2);
-        } else {
-          ctx.fillStyle = '#39c2ff'; ctx.beginPath(); ctx.arc(x, cy, s, 0, 6.29); ctx.fill();
-          ctx.lineWidth = Math.max(1.5, 3 * sc); ctx.strokeStyle = '#fff'; ctx.stroke();
-          ctx.fillStyle = '#fff';
-          ctx.beginPath(); ctx.arc(x, cy - s * 0.3, s * 0.32, 0, 6.29); ctx.fill();
-          ctx.beginPath(); ctx.arc(x, cy + s * 0.52, s * 0.55, 3.35, 6.08); ctx.fill();
-          ctx.font = '900 ' + (s * 1.05) + 'px sans-serif'; ctx.textAlign = 'center';
-          ctx.fillText('+', x + s * 0.62, cy - s * 0.45);
-        }
+        /* FOLLOWER tile: purple, white person-plus glyph */
+        drawTile(x, gy, ts, ts, '#7b2ff7', '#571cc0', tilt, bobY, function(w, h){ personGlyph(w, h); });
       }
-    } else if (it.type === 'gate' || it.type === 'outfit'){
-      var isOut = it.type === 'outfit';
-      var aw = roadHalfAt(rel) * 0.62, ah = 120 * sc + 14;
-      var top = gy - ah;
-      /* Banner-gate sprite for follower gates (outfit arches keep the
-         drawn arch — no prop matches them). The op label is printed
-         over the banner so the choice stays readable. */
-      var bnr = isOut ? null : propFor(BANNER_PROPS, it.dist * 0.517 + 3);
-      if (bnr){
-        var bw2 = aw * 2 + 16 * sc, bh3 = bw2 * bnr.naturalHeight / bnr.naturalWidth;
-        ctx.drawImage(bnr, x - bw2 / 2, gy - bh3, bw2, bh3);
-        /* dark pill behind the label — the banner pattern is busy and
-           plain white text washes out on it */
-        var bfs = Math.max(9, 26 * sc), blw = 0, bcx = x, bcy = gy - bh3 * 0.58;
-        ctx.font = '900 ' + bfs + 'px sans-serif';
-        blw = ctx.measureText(it.op.label).width;
-        ctx.fillStyle = 'rgba(22,16,44,.58)';
-        rr(bcx - blw / 2 - 8 * sc, bcy - bfs * 0.72, blw + 16 * sc, bfs * 1.3, bfs * 0.5); ctx.fill();
-        ctx.fillStyle = '#fff'; ctx.textAlign = 'center';
-        ctx.shadowColor = 'rgba(0,0,0,.5)'; ctx.shadowOffsetY = 2;
-        ctx.fillText(it.op.label, bcx, bcy);
-        ctx.shadowOffsetY = 0;
-        continue;
+    } else if (it.type === 'gate'){
+      /* paired gold doors with the choice printed big */
+      var gw = roadHalfAt(rel) * 0.62 * 1.45, gh = 116 * sc + 16;
+      blobShadow(x, gy + 2, gw * 0.54, Math.max(2, gw * 0.10), 0.20);
+      ctx.fillStyle = '#cf8f35'; rr(x - gw / 2, gy - gh + gh * 0.05, gw, gh, 10 * sc + 2); ctx.fill();
+      ctx.fillStyle = '#f2b45c'; rr(x - gw / 2, gy - gh, gw, gh * 0.95, 10 * sc + 2); ctx.fill();
+      ctx.strokeStyle = 'rgba(255,255,255,.55)'; ctx.lineWidth = Math.max(1.5, 3 * sc);
+      rr(x - gw / 2 + 7 * sc, gy - gh + 7 * sc, gw - 14 * sc, gh * 0.95 - 14 * sc, 7 * sc); ctx.stroke();
+      ctx.fillStyle = '#5b3413'; ctx.textAlign = 'center';
+      ctx.font = '900 ' + Math.max(11, 30 * sc) + 'px sans-serif';
+      ctx.fillText(it.op.label, x, gy - gh * 0.52);
+      if (gw > 95){                      /* sub-label only when the door is wide enough to hold it */
+        ctx.font = '800 ' + Math.max(7, 12.5 * sc) + 'px sans-serif';
+        ctx.fillStyle = 'rgba(91,52,19,.8)';
+        ctx.fillText('FOLLOWERS', x, gy - gh * 0.52 + Math.max(10, 20 * sc));
       }
-      ctx.fillStyle = isOut ? '#ff9f1a' : '#17b978';
-      ctx.fillRect(x - aw - 6 * sc, top, 9 * sc + 3, ah);            /* posts */
-      ctx.fillRect(x + aw - 3 * sc - 6, top, 9 * sc + 3, ah);
-      rr(x - aw - 8 * sc, top - 26 * sc, aw * 2 + 16 * sc, 34 * sc + 8, 8 * sc); ctx.fill();
-      ctx.strokeStyle = '#fff'; ctx.lineWidth = Math.max(1.5, 3 * sc); ctx.stroke();
+    } else if (it.type === 'outfit'){
+      /* coloured door on a magenta disc — the dance-door set-piece echo */
+      var dw = roadHalfAt(rel) * 0.62 * 1.5, dh = 148 * sc + 16;
+      var dcol = it.level === 1 ? '#a02fd6' : it.level === 2 ? '#e021c8' : '#f5a623';
+      ctx.fillStyle = 'rgba(224,33,200,.85)';
+      ctx.beginPath(); ctx.ellipse(x, gy + 2, dw * 0.72, dw * 0.20, 0, 0, 6.29); ctx.fill();
+      blobShadow(x, gy + 2, dw * 0.5, dw * 0.11, 0.18);
+      ctx.fillStyle = '#7c1d99'; rr(x - dw / 2, gy - dh + dh * 0.04, dw, dh, 8 * sc + 2); ctx.fill();
+      ctx.fillStyle = dcol; rr(x - dw / 2, gy - dh, dw, dh * 0.96, 8 * sc + 2); ctx.fill();
+      ctx.strokeStyle = 'rgba(255,255,255,.5)'; ctx.lineWidth = Math.max(1.5, 3 * sc);
+      rr(x - dw / 2 + 7 * sc, gy - dh + 7 * sc, dw - 14 * sc, dh * 0.96 - 14 * sc, 6 * sc); ctx.stroke();
+      ctx.fillStyle = '#ffd21f';
+      ctx.beginPath(); ctx.arc(x + dw * 0.32, gy - dh * 0.48, Math.max(2, 5 * sc), 0, 6.29); ctx.fill();
+      var dlabel = it.level === 1 ? 'CAP' : it.level === 2 ? 'SHADES' : 'CHAIN';
+      ctx.font = '900 ' + Math.max(9, 17 * sc) + 'px sans-serif';
+      var dlw = ctx.measureText(dlabel).width;
+      ctx.fillStyle = 'rgba(22,16,44,.72)';
+      rr(x - dlw / 2 - 10 * sc, gy - dh - Math.max(12, 30 * sc), dlw + 20 * sc, Math.max(14, 26 * sc), 8 * sc); ctx.fill();
       ctx.fillStyle = '#fff'; ctx.textAlign = 'center';
-      ctx.font = '900 ' + Math.max(9, 26 * sc) + 'px sans-serif';
-      var label = isOut ? (it.level === 1 ? 'CAP' : it.level === 2 ? 'SHADES' : 'CHAIN') : it.op.label;
-      ctx.fillText(label, x, top - 26 * sc + (24 * sc + 7));
-      if (!isOut){
-        ctx.font = '900 ' + Math.max(8, 15 * sc) + 'px sans-serif';
-        ctx.fillText('FOLLOWERS', x, top + 26 * sc + 14);
-      }
-    } else { /* cancel / hater obstacle */
-      var ow = roadHalfAt(rel) * 0.58, oh = (it.type === 'cancel' ? 62 : 74) * sc + 10;
-      ctx.fillStyle = 'rgba(0,0,0,.22)';
-      ctx.beginPath(); ctx.ellipse(x, gy - 1, ow * 0.62, 6 * sc + 2, 0, 0, 6.29); ctx.fill();
-      if (it.type === 'cancel'){
-        /* Cancel-sign sprite (easel sign, grounded on the road line). */
-        var cimg = propFor(CANCEL_PROPS, it.dist * 0.619 + 5);
-        if (cimg){
-          var chh = 68 * sc + 10, cww = chh * cimg.naturalWidth / cimg.naturalHeight;
-          ctx.drawImage(cimg, x - cww / 2, gy - chh, cww, chh);
-        } else {
-          rr(x - ow / 2, gy - oh, ow, oh * 0.72, 6 * sc); ctx.fillStyle = '#e03131'; ctx.fill();
-          ctx.strokeStyle = '#fff'; ctx.lineWidth = Math.max(2, 4 * sc); ctx.stroke();
-          ctx.fillStyle = '#fff'; ctx.textAlign = 'center';
-          ctx.font = '900 ' + Math.max(9, 24 * sc) + 'px sans-serif';
-          ctx.fillText('CANCEL', x, gy - oh * 0.55);
-          ctx.fillStyle = '#8d99ae';
-          ctx.fillRect(x - ow / 2, gy - oh * 0.26, ow * 0.16, oh * 0.26);
-          ctx.fillRect(x + ow / 2 - ow * 0.16, gy - oh * 0.26, ow * 0.16, oh * 0.26);
-        }
+      ctx.fillText(dlabel, x, gy - dh - Math.max(12, 30 * sc) + Math.max(10, 19 * sc));
+    } else { /* cancel / hater: the red dislike family */
+      var os = 62 * sc + 10;
+      if (it.type === 'hater'){
+        drawTile(x, gy, os, os, '#e03131', '#b02318', 0, 0, function(w, h){ thumbGlyph(w, h, true); });
       } else {
-        /* Hater-block sprite (angry cube, grounded); label kept above it. */
-        var himg = propFor(HATER_PROPS, it.dist * 0.419 + 11);
-        if (himg){
-          var hhh = 74 * sc + 10, hww = hhh * himg.naturalWidth / himg.naturalHeight;
-          ctx.drawImage(himg, x - hww / 2, gy - hhh, hww, hhh);
-          ctx.fillStyle = '#565b63'; ctx.font = '900 ' + Math.max(8, 14 * sc) + 'px sans-serif'; ctx.textAlign = 'center';
-          ctx.fillText('HATER', x, gy - hhh - 6 * sc);
-        } else {
-          rr(x - ow / 2, gy - oh, ow, oh, 10 * sc); ctx.fillStyle = '#7a7f87'; ctx.fill();
-          ctx.strokeStyle = '#565b63'; ctx.lineWidth = Math.max(2, 4 * sc); ctx.stroke();
-          ctx.fillStyle = '#fff';
-          ctx.beginPath(); ctx.arc(x - ow * 0.2, gy - oh * 0.58, 4.5 * sc + 1, 0, 6.29); ctx.fill();
-          ctx.beginPath(); ctx.arc(x + ow * 0.2, gy - oh * 0.58, 4.5 * sc + 1, 0, 6.29); ctx.fill();
-          ctx.strokeStyle = '#fff'; ctx.lineWidth = Math.max(2, 3.5 * sc);
-          ctx.beginPath(); /* angry brows + frown */
-          ctx.moveTo(x - ow * 0.3, gy - oh * 0.78); ctx.lineTo(x - ow * 0.1, gy - oh * 0.68);
-          ctx.moveTo(x + ow * 0.3, gy - oh * 0.78); ctx.lineTo(x + ow * 0.1, gy - oh * 0.68);
-          ctx.moveTo(x - ow * 0.16, gy - oh * 0.22); ctx.quadraticCurveTo(x, gy - oh * 0.36, x + ow * 0.16, gy - oh * 0.22);
-          ctx.stroke();
-          ctx.fillStyle = '#565b63'; ctx.font = '900 ' + Math.max(8, 14 * sc) + 'px sans-serif'; ctx.textAlign = 'center';
-          ctx.fillText('HATER', x, gy - oh - 6 * sc);
-        }
+        drawTile(x, gy, os, os, '#f0441e', '#c22e10', 0, 0, function(w, h){ banGlyph(w, h); });
       }
     }
   }
@@ -683,9 +751,8 @@ function drawPlayer(){
   var bob = Math.abs(Math.sin(animT * 13)) * -6;
   var y = ground + bob;
   var s = Math.min(W, 430) / 390;         /* character scale */
-  /* shadow */
-  ctx.fillStyle = 'rgba(0,0,0,.25)';
-  ctx.beginPath(); ctx.ellipse(px, ground + 6, 34 * s, 8 * s, 0, 0, 6.29); ctx.fill();
+  /* soft blob shadow, offset left like the original's */
+  blobShadow(px - 9 * s, ground + 6, 37 * s, 8.5 * s, 0.22);
   var blink = invuln > 0 && Math.floor(animT * 14) % 2 === 0;
   ctx.save();
   if (blink) ctx.globalAlpha = 0.35;
@@ -761,6 +828,7 @@ function frame(ts){
   drawItems();
   drawPlayer();
   drawParticles();
+  drawFloaters();
   ctx.restore();
   if (flash > 0){ ctx.fillStyle = 'rgba(255,30,40,' + (flash * 0.45) + ')'; ctx.fillRect(0, 0, W, H); }
   requestAnimationFrame(frame);
