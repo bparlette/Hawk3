@@ -185,7 +185,13 @@ var S = {
 try { S.best = parseInt(localStorage.getItem("peekPatrolBest") || "0", 10) || 0; } catch (e) { S.best = 0; }
 
 function crowdSizeForRound(round) {
-  return Math.min(24 + (round - 1) * 12, 108);
+  /* Deliberately smaller crowds than the original 24→108 ramp (Cherie:
+     "our assets are a little small" — the originals run big and chunky).
+     12→48 keeps faces ~114px in round 1 and ~59px at the cap (vs ~42px
+     at 108). Difficulty is carried instead by the decoy share (same
+     counts, so a bigger fraction of a smaller crowd), the unchanged
+     shrinking timer, and 2-trait decoys from round 6. */
+  return Math.min(12 + (round - 1) * 6, 48);
 }
 function timeLimitForRound(round) {
   return Math.max(8, 20 - (round - 1) * 1.2);
@@ -559,7 +565,7 @@ function draw(now) {
     drawContactShadow(66, 112, 47);
     circle(66, 110, 47); ctx.fillStyle = "#ffe3f6"; ctx.fill();
     ctx.lineWidth = 5; ctx.strokeStyle = "#ff4fc3"; circle(66, 110, 47); ctx.stroke();
-    drawGuest(66, 106, 38, S.target);
+    drawGuest(66, 106, 42, S.target);
   }
   ctx.fillStyle = "#a1128f"; ctx.textAlign = "left";
   ctx.font = "900 25px 'Trebuchet MS', sans-serif";
