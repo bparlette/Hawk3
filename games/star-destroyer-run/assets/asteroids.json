@@ -1,0 +1,91 @@
+{
+  "source": "/home/hatch/workspace/user/files/818596A2-C22F-40F7-B698-6B00C4209231-photo-C2BA1641-B2AD-47E8-8ACA-97034953F88D.jpg",
+  "method": "connected components T=242, hole-filled silhouettes, binary alpha (see build_props.py)",
+  "props": {
+    "asteroid_round": {
+      "file": "asteroid_round.png",
+      "size": [
+        239,
+        238
+      ],
+      "sourceBbox": [
+        129,
+        87,
+        368,
+        325
+      ],
+      "opaquePx": 42600,
+      "components": 1,
+      "sourcePx_T242": 42600,
+      "notes": "single T=242 component"
+    },
+    "asteroid_jagged": {
+      "file": "asteroid_jagged.png",
+      "size": [
+        226,
+        231
+      ],
+      "sourceBbox": [
+        550,
+        92,
+        776,
+        323
+      ],
+      "opaquePx": 38379,
+      "components": 1,
+      "sourcePx_T242": 38379,
+      "notes": "single T=242 component"
+    },
+    "asteroid_small": {
+      "file": "asteroid_small.png",
+      "size": [
+        162,
+        139
+      ],
+      "sourceBbox": [
+        992,
+        137,
+        1154,
+        276
+      ],
+      "opaquePx": 16547,
+      "components": 1,
+      "sourcePx_T242": 16547,
+      "notes": "single T=242 component"
+    },
+    "junk_panel": {
+      "file": "junk_panel.png",
+      "size": [
+        392,
+        233
+      ],
+      "sourceBbox": [
+        200,
+        432,
+        592,
+        665
+      ],
+      "opaquePx": 41578,
+      "components": 1,
+      "sourcePx_T242": 40479,
+      "notes": "single T=242 component \u2014 both panel wings and all struts/wires connect at T=242"
+    },
+    "junk_satellite": {
+      "file": "junk_satellite.png",
+      "size": [
+        376,
+        272
+      ],
+      "sourceBbox": [
+        751,
+        398,
+        1127,
+        670
+      ],
+      "opaquePx": 54860,
+      "components": 3,
+      "sourcePx_T242": 54827,
+      "notes": "body is one T=242 component; 2 stray tip fragments ([1, 2] px) reunited; sensitive mask OR-ed inside tip box (838, 390, 890, 445) recovering 29 pale fork-tip px above T=242; remainder of the pale fork strokes sit above even the sensitive threshold in the JPEG and are not recoverable"
+    }
+  }
+}
