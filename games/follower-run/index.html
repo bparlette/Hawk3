@@ -572,10 +572,16 @@ function drawItems(){
       if (bnr){
         var bw2 = aw * 2 + 16 * sc, bh3 = bw2 * bnr.naturalHeight / bnr.naturalWidth;
         ctx.drawImage(bnr, x - bw2 / 2, gy - bh3, bw2, bh3);
+        /* dark pill behind the label — the banner pattern is busy and
+           plain white text washes out on it */
+        var bfs = Math.max(9, 26 * sc), blw = 0, bcx = x, bcy = gy - bh3 * 0.58;
+        ctx.font = '900 ' + bfs + 'px sans-serif';
+        blw = ctx.measureText(it.op.label).width;
+        ctx.fillStyle = 'rgba(22,16,44,.58)';
+        rr(bcx - blw / 2 - 8 * sc, bcy - bfs * 0.72, blw + 16 * sc, bfs * 1.3, bfs * 0.5); ctx.fill();
         ctx.fillStyle = '#fff'; ctx.textAlign = 'center';
-        ctx.font = '900 ' + Math.max(9, 26 * sc) + 'px sans-serif';
         ctx.shadowColor = 'rgba(0,0,0,.5)'; ctx.shadowOffsetY = 2;
-        ctx.fillText(it.op.label, x, gy - bh3 * 0.58);
+        ctx.fillText(it.op.label, bcx, bcy);
         ctx.shadowOffsetY = 0;
         continue;
       }
