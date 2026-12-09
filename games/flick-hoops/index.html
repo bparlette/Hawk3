@@ -384,6 +384,12 @@ function drawCourt(){
   ctx.moveTo(inset, FLOOR_TOP); ctx.lineTo(VW-inset, FLOOR_TOP);
   ctx.lineTo(VW, VH); ctx.lineTo(0, VH);
   ctx.closePath(); ctx.fill();
+  // soft pool of light on the floor under the action (grounds the scene;
+  // the actors' contact shadows sit inside it)
+  const lg = ctx.createRadialGradient(VW*0.44, FLOOR_TOP+44, 8, VW*0.44, FLOOR_TOP+44, 215);
+  lg.addColorStop(0, 'rgba(255,252,230,0.13)'); lg.addColorStop(1, 'rgba(255,252,230,0)');
+  ctx.fillStyle = lg;
+  ctx.fillRect(0, FLOOR_TOP, VW, VH - FLOOR_TOP);
   ctx.strokeStyle = COL_ORANGE; ctx.lineWidth = 4; ctx.lineCap = 'round';
   ctx.beginPath(); ctx.moveTo(inset, FLOOR_TOP); ctx.lineTo(VW-inset, FLOOR_TOP); ctx.stroke();
 }
@@ -427,9 +433,18 @@ function drawHoop(){
   // sprite — in dark teal, because the sprite's board is cream, not dark.
   if (spriteReady(SPRITES.hoop)){
     const HS = 0.37, SCW = 312, SCH = 470;   // scale + source crop (pole excluded)
-    if (!swishActive())   // the swish strip carries its own hoop while it plays
+    if (!swishActive()){   // the swish strip carries its own hoop while it plays
+      // soft cast shadow on the wall behind, offset down-left (same light
+      // direction as the canvas assembly's shadow): a radial-gradient
+      // blob, so it has no visible edge — it grounds the sprite instead
+      // of letting it float on the flat aqua
+      const sg = ctx.createRadialGradient(hoop.x + 26, hy - 6, 6, hoop.x + 26, hy - 6, 104);
+      sg.addColorStop(0, 'rgba(30,107,121,0.16)'); sg.addColorStop(1, 'rgba(30,107,121,0)');
+      ctx.fillStyle = sg;
+      ctx.fillRect(hoop.x - 78, hy - 110, 208, 208);
       ctx.drawImage(SPRITES.hoop.img, 0, 0, SCW, SCH,
                     hoop.x - 109 * HS, hy - 268 * HS, SCW * HS, SCH * HS);
+    }
     ctx.fillStyle = '#26707f'; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
     ctx.font = '900 30px system-ui,sans-serif';
     ctx.fillText(String(score), hoop.x + 56, hy - 46);
@@ -535,6 +550,16 @@ function drawPlayer(){
   const F = PLAYER_FRAMES[fi];
   const dw = F.w * PLAYER_K, dh = F.h * PLAYER_K;
   const cx = VW * 0.30, feetY = FLOOR_TOP + 6;
+  // soft contact shadow on the floor line, grounded at his feet: it
+  // shrinks and lightens by the frame's airborne lift (atlas
+  // groundOffset, encoded in the frame's y/h vs the ground line), so
+  // the jump-shot poses visibly leave the ground and land again
+  const liftPx = (PLAYER_GROUND_Y - F.y - F.h) * PLAYER_K;
+  const shS = 1 - Math.min(0.38, liftPx * 0.022);
+  ctx.fillStyle = 'rgba(23,74,86,' + (0.30 * shS).toFixed(3) + ')';
+  ctx.beginPath();
+  ctx.ellipse(cx, FLOOR_TOP + 8, dw * 0.40 * shS, (6 * shS + 2), 0, 0, Math.PI * 2);
+  ctx.fill();
   ctx.drawImage(img, F.x, F.y, F.w, F.h,
                 cx - dw / 2, feetY - (PLAYER_GROUND_Y - F.y) * PLAYER_K, dw, dh);
 }
