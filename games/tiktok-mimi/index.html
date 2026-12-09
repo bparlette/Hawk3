@@ -93,25 +93,6 @@
   #nextBtn:active { transform: scale(.95); }
   #frameWrap { flex: 1; position: relative; min-height: 0; background: #000; }
   #gameFrame { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
-  /* ---------- overlays ---------- */
-  .veil {
-    position: absolute; inset: 0; z-index: 1300; display: none;
-    align-items: center; justify-content: center; padding: 20px;
-    background: rgba(24, 6, 48, .66);
-  }
-  .veil.on { display: flex; }
-  .veil .card {
-    width: min(84vw, 300px); text-align: center; color: #3b1470;
-    background: linear-gradient(165deg, #fffdf6, #ffe9f4);
-    border: 5px solid #fff; border-radius: 26px; padding: 20px 18px 18px;
-    box-shadow: 0 12px 0 rgba(90, 20, 90, .35), 0 26px 50px rgba(0,0,0,.5);
-  }
-  .veil .card img { width: 108px; height: 122px; object-fit: cover; object-position: top center; border-radius: 16px; box-shadow: 0 6px 16px rgba(0,0,0,.3); }
-  .veil .kicker { font-size: 12px; font-weight: 900; letter-spacing: 2px; color: #e83e8c; }
-  .veil .big { font-size: 24px; font-weight: 900; margin: 6px 0 2px; }
-  .veil .sub { font-size: 13.5px; font-weight: 700; color: #7a5aa8; }
-  @keyframes shimmer { 0% { opacity: .55; } 50% { opacity: 1; } 100% { opacity: .55; } }
-  .shimmer { animation: shimmer 1.1s ease-in-out infinite; }
 </style>
 </head>
 <body>
@@ -135,22 +116,6 @@
     </div>
     <div id="frameWrap">
       <iframe id="gameFrame" title="TikTok MiMi game" allow="autoplay" sandbox="allow-scripts allow-same-origin allow-pointer-lock"></iframe>
-      <div class="veil" id="nextVeil">
-        <div class="card">
-          <div class="kicker">✦ NEXT UP ✦</div>
-          <div style="height:10px"></div>
-          <img id="nextImg" alt="">
-          <div class="big" id="nextName">—</div>
-          <div class="sub">Get ready…</div>
-        </div>
-      </div>
-      <div class="veil" id="buildVeil">
-        <div class="card">
-          <div class="kicker shimmer">🔨 STILL BUILDING</div>
-          <div class="big" id="buildName">—</div>
-          <div class="sub">This one's still on the workbench — skipping ahead…</div>
-        </div>
-      </div>
     </div>
   </div>
 </div>
@@ -200,11 +165,7 @@ const playView = document.getElementById("playView");
 const frame = document.getElementById("gameFrame");
 const gameNameEl = document.getElementById("gameName");
 const stepLabel = document.getElementById("stepLabel");
-const nextVeil = document.getElementById("nextVeil");
-const nextImg = document.getElementById("nextImg");
-const nextName = document.getElementById("nextName");
-const buildVeil = document.getElementById("buildVeil");
-const buildName = document.getElementById("buildName");
+
 
 GAMES.forEach((g, i) => {
   const b = document.createElement("button");
@@ -219,10 +180,10 @@ GAMES.forEach((g, i) => {
 let order = [];        // rotation order of game indices
 let pos = -1;          // position within order
 let pollTimer = null;
-let advanceTimer = null;
 let sawLive = false;   // saw __dbg in a non-end state for the current game
 let loadStamp = 0;
 let playing = false;
+let skipChain = 0;     // consecutive missing games skipped in a row
 
 function currentGame() { return GAMES[order[pos]]; }
 
@@ -242,19 +203,14 @@ function goHome() {
   frame.src = "about:blank";
   playView.classList.remove("on");
   gridView.style.display = "";
-  nextVeil.classList.remove("on");
-  buildVeil.classList.remove("on");
 }
 
 function stopTimers() {
   if (pollTimer) { clearInterval(pollTimer); pollTimer = null; }
-  if (advanceTimer) { clearTimeout(advanceTimer); advanceTimer = null; }
 }
 
 async function advance(first) {
   stopTimers();
-  nextVeil.classList.remove("on");
-  buildVeil.classList.remove("on");
   pos = (pos + 1) % order.length;
   const g = currentGame();
   gameNameEl.textContent = g.name;
@@ -262,20 +218,19 @@ async function advance(first) {
   sawLive = false;
   loadStamp = Date.now();
 
-  /* Missing game (still building / not yet deployed)? Show the skip card. */
+  /* Missing game (still building / not yet deployed)? Skip it silently
+     and move straight to the following game — no card, no delay. */
   let missing = false;
   try {
     const r = await fetch(urlOf(g), { method: "GET", cache: "no-store" });
     missing = !r.ok;
   } catch (e) { missing = false; /* network hiccup: try loading anyway */ }
   if (!playing) return;
-  if (missing) {
-    frame.src = "about:blank";
-    buildName.textContent = g.name;
-    buildVeil.classList.add("on");
-    advanceTimer = setTimeout(() => { if (playing) advance(); }, 2400);
-    return;
+  if (missing && skipChain < order.length) {
+    skipChain++;
+    return advance();
   }
+  skipChain = 0;
   frame.src = urlOf(g);
   pollTimer = setInterval(pollEnd, 650);
 }
@@ -288,12 +243,9 @@ function pollEnd() {
   const g = currentGame();
   if (dbgEnded(g.slug, d)) {
     if (!sawLive && Date.now() - loadStamp < 6000) return; // stale state guard
-    stopTimers();
-    const nxt = GAMES[order[(pos + 1) % order.length]];
-    nextImg.src = shotOf(nxt);
-    nextName.textContent = nxt.name;
-    nextVeil.classList.add("on");
-    advanceTimer = setTimeout(() => { if (playing) advance(); }, 2300);
+    /* Straight transition: swap to the next game's menu immediately.
+       The player starts it from that game's own instructions/play button. */
+    advance();
   } else {
     sawLive = true;
   }
