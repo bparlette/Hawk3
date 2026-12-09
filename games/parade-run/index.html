@@ -7,7 +7,7 @@
 <style>
   * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
   html, body {
-    width:100%; height:100%; overflow:hidden; background:#7ec8f7;
+    width:100%; height:100%; overflow:hidden; background:#1b8fe8;
     touch-action:none; overscroll-behavior:none;
     font-family:"Arial Rounded MT Bold","Helvetica Rounded",Arial,sans-serif;
     -webkit-user-select:none; user-select:none;
@@ -21,22 +21,15 @@
     text-align:center;
   }
   #paradeCount {
-    display:inline-block; min-width:96px; padding:6px 22px 2px;
+    display:inline-block; min-width:80px; padding:5px 17px 1px;
     background:linear-gradient(180deg,#ff5da2,#ff2e7e);
-    color:#fff; font-size:52px; font-weight:900; line-height:1.05; letter-spacing:1px;
+    color:#fff; font-size:42px; font-weight:900; line-height:1.05; letter-spacing:1px;
     border:4px solid #fff; border-radius:999px;
     box-shadow:0 6px 0 rgba(0,0,0,.18), 0 10px 24px rgba(0,0,0,.25);
     text-shadow:0 3px 0 rgba(0,0,0,.22);
   }
   #paradeLabel { margin-top:4px; color:#fff; font-size:14px; font-weight:900; letter-spacing:3px;
     text-shadow:0 2px 4px rgba(0,0,0,.45); }
-  #distWrap {
-    top:calc(14px + env(safe-area-inset-top)); right:12px; text-align:right;
-    background:rgba(20,30,60,.55); border:3px solid rgba(255,255,255,.85); border-radius:16px;
-    padding:6px 12px; color:#fff;
-  }
-  #distVal { font-size:26px; font-weight:900; line-height:1; }
-  #distWrap .lbl { font-size:11px; font-weight:900; letter-spacing:2px; opacity:.85; }
   #scoreWrap {
     top:calc(14px + env(safe-area-inset-top)); left:12px;
     background:rgba(20,30,60,.55); border:3px solid rgba(255,255,255,.85); border-radius:16px;
@@ -44,9 +37,48 @@
   }
   #scoreVal { font-size:26px; font-weight:900; line-height:1; }
   #scoreWrap .lbl { font-size:11px; font-weight:900; letter-spacing:2px; opacity:.85; }
+  #gemWrap {
+    top:calc(86px + env(safe-area-inset-top)); left:12px;
+    display:flex; align-items:center; gap:7px;
+    background:rgba(20,30,60,.55); border:3px solid rgba(255,255,255,.85); border-radius:16px;
+    padding:6px 12px; color:#fff;
+  }
+  #gemIcon {
+    width:17px; height:17px; background:linear-gradient(180deg,#e08cff,#a020f0);
+    transform:rotate(45deg); border-radius:4px; border:2px solid rgba(255,255,255,.85);
+    box-shadow:0 0 8px rgba(200,90,255,.8);
+  }
+  #gemVal { font-size:24px; font-weight:900; line-height:1; }
+  /* GOAL sequence bar — pinned top-right like the original */
+  #goalWrap {
+    top:calc(14px + env(safe-area-inset-top)); right:12px; text-align:center;
+    background:rgba(38,38,48,.82); border:3px solid rgba(255,255,255,.85); border-radius:16px;
+    padding:7px 10px 6px; color:#fff;
+    box-shadow:0 6px 18px rgba(0,0,0,.3);
+  }
+  #goalTitle { font-size:11px; font-weight:900; letter-spacing:.5px; margin-bottom:4px; white-space:nowrap;
+    text-shadow:0 2px 0 rgba(0,0,0,.35); }
+  #goalChips { display:flex; gap:4px; justify-content:center; }
+  .gchip {
+    width:24px; height:30px; border-radius:7px; border:3px solid rgba(255,255,255,.9);
+    display:flex; align-items:center; justify-content:center;
+    color:#fff; font-size:21px; font-weight:900; text-shadow:0 2px 3px rgba(0,0,0,.5);
+    transition:transform .15s, opacity .15s;
+  }
+  .gchip.done { opacity:.45; transform:scale(.88); }
+  .gchip.next { animation:chipPulse .7s ease-in-out infinite alternate; }
+  @keyframes chipPulse { from { transform:scale(1); } to { transform:scale(1.13); } }
+  #goalLbl { margin-top:4px; font-size:12px; font-weight:900; letter-spacing:3px; opacity:.92; }
+  #distWrap {
+    top:calc(118px + env(safe-area-inset-top)); right:12px; text-align:right;
+    background:rgba(20,30,60,.45); border-radius:12px;
+    padding:4px 10px; color:#fff;
+  }
+  #distVal { font-size:19px; font-weight:900; line-height:1; }
+  #distWrap .lbl { font-size:9px; font-weight:900; letter-spacing:2px; opacity:.85; }
   #popText {
     top:22%; left:50%; transform:translate(-50%,-50%) scale(1);
-    font-size:54px; font-weight:900; color:#fff; opacity:0;
+    font-size:54px; font-weight:900; color:#fff; opacity:0; text-align:center; white-space:nowrap;
     text-shadow:0 4px 0 rgba(0,0,0,.25), 0 0 22px rgba(255,255,255,.6);
     transition:opacity .15s;
   }
@@ -67,7 +99,7 @@
     -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;
     filter:drop-shadow(0 4px 0 rgba(0,0,0,.28)); }
   .subtitle { margin-top:14px; color:#fff; font-size:18px; font-weight:700; line-height:1.45;
-    text-shadow:0 2px 6px rgba(0,0,0,.6); max-width:330px; }
+    text-shadow:0 2px 6px rgba(0,0,0,.6); max-width:340px; }
   .bigbtn {
     margin-top:28px; pointer-events:auto; cursor:pointer; border:4px solid #fff; border-radius:999px;
     background:linear-gradient(180deg,#3ddc5a,#17b53a); color:#fff;
@@ -93,16 +125,22 @@
 
 <!-- HUD -->
 <div class="hud" id="scoreWrap"><div id="scoreVal">0</div><div class="lbl">SCORE</div></div>
+<div class="hud" id="gemWrap"><div id="gemIcon"></div><div id="gemVal">0</div></div>
 <div class="hud" id="paradeWrap"><div id="paradeCount">12</div><div id="paradeLabel">PARADE</div></div>
+<div class="hud" id="goalWrap">
+  <div id="goalTitle">⭐ NEXT: <span id="goalNextName">—</span></div>
+  <div id="goalChips"></div>
+  <div id="goalLbl">GOAL</div>
+</div>
 <div class="hud" id="distWrap"><div id="distVal">0m</div><div class="lbl">DISTANCE</div></div>
 <div class="hud" id="popText">+10</div>
 
 <!-- MENU -->
 <div class="overlay" id="menu">
   <div class="title">PARADE<br><span class="r">RUN</span></div>
-  <div class="subtitle">Lead the parade down Rainbow Avenue!<br>
-    Run through the <b>RAINBOW</b> gates to grow your crowd.<br>
-    Dodge the <b style="color:#c9ced6">GRAY</b> gates &amp; barriers — they thin the parade.</div>
+  <div class="subtitle">Lead the parade across the water!<br>
+    March through gates in the <b>GOAL</b> colour order shown top-right — right colour grows the parade, wrong colour breaks the sequence.<br>
+    Grab the <b style="color:#e08cff">purple gems</b>, dodge the saws, and reach the chequered finish!</div>
   <button class="bigbtn" id="startBtn">▶ START</button>
   <div class="hint">Swipe or drag ◀ ▶ to change lanes &nbsp;•&nbsp; Arrow keys on desktop</div>
 </div>
@@ -114,6 +152,8 @@
     <div class="row"><span>Final Score</span><b id="finalScore">0</b></div>
     <div class="row"><span>Max Parade</span><b id="finalMax">0</b></div>
     <div class="row"><span>Distance</span><b id="finalDist">0m</b></div>
+    <div class="row"><span>Gems</span><b id="finalGems">0</b></div>
+    <div class="row"><span>Sequences</span><b id="finalSeq">0</b></div>
     <div class="row best"><span>Best Score</span><b id="finalBest">0</b></div>
   </div>
   <button class="bigbtn" id="againBtn">↻ RUN AGAIN</button>
@@ -123,12 +163,16 @@
 <script>
 "use strict";
 /* ============================================================
-   PARADE RUN — an original colour-matching lane runner.
-   Rainbow = good (grow the parade). Gray = bad (lose marchers).
-   Pseudo-3D: road + actors projected from depth toward a
-   vanishing point. Actors/barriers use finished Nano Banana
-   sprite PNGs from assets/ when loaded; canvas-drawn art is
-   the fallback for anything missing.
+   PARADE RUN — restyled to the real Pride Run look (Voodoo):
+   a WHITE track floating over bright blue water, the parade
+   laying PAINT TRAILS in their team colours, a GOAL colour-
+   sequence bar pinned top-right, purple gem pickups, spinning
+   saw-blade hazards and a chequered finish line.
+   Gates are COLOUR gates: marching through the colour the GOAL
+   bar asks for next scores + grows the parade; any other colour
+   breaks the sequence and costs marchers (the +/- economy).
+   Actors use finished Nano Banana sprite PNGs from assets/;
+   canvas-drawn art is the fallback for anything missing.
    ============================================================ */
 const canvas = document.getElementById('game');
 const ctx = canvas.getContext('2d');
@@ -144,19 +188,37 @@ function resize() {
 window.addEventListener('resize', resize);
 resize();
 
+/* ---------------- Team / goal colours ---------------- */
+const TEAM = [
+  { name: 'RED',    hex: '#ff4040' },
+  { name: 'ORANGE', hex: '#ff8a1e' },
+  { name: 'YELLOW', hex: '#ffe74c' },
+  { name: 'GREEN',  hex: '#3ddc5a' },
+  { name: 'BLUE',   hex: '#2ea6ff' },
+  { name: 'PURPLE', hex: '#b45cff' }
+];
+
 /* ---------------- Game state ---------------- */
 const START_PARADE = 12;
+const FINISH_Z = 420;          // metres — the chequered line
 let phase = 'menu';            // 'menu' | 'play' | 'over'
 let parade = START_PARADE;     // current marcher count (incl. leader)
 let maxParade = START_PARADE;
+let mColors = [];              // team colour index per marcher (0 = leader)
 let distance = 0;              // metres
-let score = 0;                 // parade * distance (live)
-let peakScore = 0;             // highest live score reached — the final score if the parade wipes out
+let score = 0;                 // parade * distance + bonus (live)
+let bonus = 0;                 // gems + sequence bonuses
+let peakScore = 0;             // highest live score reached
 let speed = 11;                // m/s, ramps slowly
 let lane = 1;                  // 0,1,2 — target lane
 let playerX = 0;               // smoothed lane position (-1..1 in lane units, 0 = centre lane)
 let runTime = 0;
 let stumbleT = 0;              // seconds left of the leader's hit-stumble animation
+let gems = 0;
+let goal = [1, 2, 3];          // GOAL colour sequence (TEAM indices)
+let seq = 0;                   // how many goal colours matched in a row
+let sequencesDone = 0;
+let finished = false;
 let best = 0;
 try { best = parseInt(localStorage.getItem('paradeRunBest') || '0', 10) || 0; } catch (e) { best = 0; }
 
@@ -165,17 +227,40 @@ const PALETTE = ['#ff4040','#ff9f1c','#ffe74c','#3ddc5a','#2ea6ff','#b45cff','#f
 const SKIN = ['#ffd9b3','#f2b880','#c68850','#8a5a2e','#ffe3c2'];
 const FIG_W = 15, FIG_H = 30;  // base figure size at leader depth
 
+function seedTeam() {
+  mColors = [];
+  for (let i = 0; i < parade; i++) mColors.push((i * 2 + 2) % TEAM.length); // leader starts YELLOW-ish cycle
+  mColors[0] = 2; // leader = YELLOW
+}
+function newGoal() {
+  const idx = [0, 1, 2, 3, 4, 5];
+  for (let i = idx.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = idx[i]; idx[i] = idx[j]; idx[j] = t; }
+  goal = idx.slice(0, 3);
+  seq = 0;
+  renderGoal();
+}
+function teamGrow(n, colorIdx) {
+  for (let i = 0; i < n; i++) mColors.push(colorIdx);
+}
+function teamShrink(n) {
+  for (let i = 0; i < n && mColors.length > parade; i++) mColors.pop();
+  while (mColors.length > Math.max(parade, 0)) mColors.pop();
+  while (mColors.length < parade) mColors.push(Math.floor(Math.random() * TEAM.length));
+}
+
 /* ---------------- World objects ----------------
-   Gate row: a PAIR of gates spanning the whole road, split between
-   two lanes (split = 1 -> left gate covers lane 0, right covers 1-2;
-   split = 2 -> left covers 0-1, right covers 2). One side is RAINBOW
-   (good), the other GRAY (bad). Crossing applies that side's effect.
-   Barrier: a gray block / cone in ONE lane; hitting it costs marchers
-   (a full-width effect is never spawned, so a barrier is always
-   dodgeable — but hitting a block while parade == 1 ends the run). */
-let objects = [];              // {kind:'gate'|'barrier', z, ...}
+   Gate row: a PAIR of colour gates spanning the whole road, split
+   between two lanes (split = 1 -> left covers lane 0, right 1-2;
+   split = 2 -> left covers 0-1, right covers 2). Each side has a
+   COLOUR; the side matching the GOAL bar's next colour carries a
+   good effect (+marchers), every other colour a bad one.
+   Barrier: block / cone / SAW in ONE lane; hitting it costs
+   marchers (never full-width, so always dodgeable).
+   Gem: purple diamond pickup in one lane. */
+let objects = [];              // {kind:'gate'|'barrier'|'gem', z, ...}
 let nextGateZ = 55;            // first gate comes quickly so the loop reads fast
-let nextBarrierZ = 170;        // barriers start later, gentler
+let nextBarrierZ = 170;        // hazards start later, gentler
+let nextGemZ = 30;
 let gateSerial = 0;
 
 function goodEffect() {
@@ -191,47 +276,67 @@ function badEffect() {
   return          { label: '−10', apply: n => n - 10 };
 }
 function spawnGate(z) {
-  const good = goodEffect(), bad = badEffect();
-  const goodLeft = Math.random() < 0.5;
-  // The first two gate rows give the RAINBOW side the wider half of the
-  // road, so a brand-new leader almost always grows before the real
-  // colour-dodging starts.
+  const target = goal[seq];
+  const others = [0, 1, 2, 3, 4, 5].filter(c => c !== target);
+  const pickOther = () => others[Math.floor(Math.random() * others.length)];
+  let leftColor, rightColor;
+  if (Math.random() < 0.72) {
+    // one side IS the colour the GOAL bar wants next — steer for it
+    if (Math.random() < 0.5) { leftColor = target; rightColor = pickOther(); }
+    else { rightColor = target; leftColor = pickOther(); }
+  } else {
+    // neither side matches: pick the cheaper mistake
+    leftColor = pickOther();
+    do { rightColor = pickOther(); } while (rightColor === leftColor);
+  }
+  const mkSide = color => color === target
+    ? Object.assign({ color: color, correct: true }, goodEffect())
+    : Object.assign({ color: color, correct: false }, badEffect());
   let split = Math.random() < 0.5 ? 1 : 2;
-  if (gateSerial < 2) split = goodLeft ? 2 : 1;
+  if (gateSerial < 2) { // early rows: give the correct side the wider half
+    const correctLeft = leftColor === target;
+    split = correctLeft ? 2 : 1;
+  }
   objects.push({
-    kind: 'gate', z: z, passed: false,
-    split: split,
-    left:  goodLeft ? { good: true,  label: good.label, apply: good.apply }
-                    : { good: false, label: bad.label,  apply: bad.apply },
-    right: goodLeft ? { good: false, label: bad.label,  apply: bad.apply }
-                    : { good: true,  label: good.label, apply: good.apply },
+    kind: 'gate', z: z, passed: false, split: split,
+    left: mkSide(leftColor), right: mkSide(rightColor),
     serial: gateSerial++
   });
 }
 function spawnBarrier(z) {
+  const r = Math.random();
+  const style = r < 0.42 ? 'saw' : (r < 0.72 ? 'block' : 'cone');
   objects.push({
     kind: 'barrier', z: z, passed: false,
     lane: Math.floor(Math.random() * 3),
-    style: Math.random() < 0.5 ? 'block' : 'cone',
-    cost: 0 // set by style below
+    style: style,
+    cost: style === 'cone' ? 4 : 8
   });
-  const b = objects[objects.length - 1];
-  b.cost = b.style === 'block' ? 8 : 4;
+}
+function spawnGemLine(z) {
+  const gl = Math.floor(Math.random() * 3);
+  const n = 4 + Math.floor(Math.random() * 3);
+  for (let i = 0; i < n; i++) objects.push({ kind: 'gem', z: z + i * 3.2, lane: gl, taken: false, passed: false });
 }
 function ensureSpawns() {
-  while (nextGateZ < distance + DRAW_DIST + 40) { spawnGate(nextGateZ); nextGateZ += 42 + Math.random() * 14; }
-  while (nextBarrierZ < distance + DRAW_DIST + 40) {
-    // never park a barrier right on top of a gate row
+  const gateLimit = Math.min(distance + DRAW_DIST + 40, FINISH_Z - 16);
+  while (nextGateZ < gateLimit) { spawnGate(nextGateZ); nextGateZ += 42 + Math.random() * 14; }
+  while (nextBarrierZ < distance + DRAW_DIST + 40 && nextBarrierZ < FINISH_Z - 8) {
     let z = nextBarrierZ, ok = true;
     for (const o of objects) if (o.kind === 'gate' && Math.abs(o.z - z) < 12) { ok = false; break; }
     if (ok) spawnBarrier(z);
     nextBarrierZ += 55 + Math.random() * 45;
   }
-  // prune far-behind objects (reuse-friendly: filter only occasionally)
-  if (objects.length > 60) objects = objects.filter(o => o.z > distance - 15);
+  while (nextGemZ < distance + DRAW_DIST + 40 && nextGemZ < FINISH_Z - 6) {
+    let z = nextGemZ, ok = true;
+    for (const o of objects) if ((o.kind === 'gate' || o.kind === 'barrier') && Math.abs(o.z - z) < 7) { ok = false; break; }
+    if (ok) spawnGemLine(z);
+    nextGemZ += 34 + Math.random() * 30;
+  }
+  if (objects.length > 80) objects = objects.filter(o => o.z > distance - 15);
 }
 
-/* ---------------- Particles (confetti, capped) ---------------- */
+/* ---------------- Particles (confetti + gem sparkles, capped) ---------------- */
 const MAX_PARTICLES = 160;
 const particles = [];
 function burstConfetti(x, y, n, good) {
@@ -241,6 +346,16 @@ function burstConfetti(x, y, n, good) {
       g: 620, life: 0.9 + Math.random() * 0.5, t: 0,
       size: 4 + Math.random() * 5, rot: Math.random() * 6.28, vr: (Math.random() - 0.5) * 12,
       color: good ? PALETTE[(Math.random() * PALETTE.length) | 0] : '#9aa0ab'
+    });
+  }
+}
+function burstGems(x, y) {
+  for (let i = 0; i < 7 && particles.length < MAX_PARTICLES; i++) {
+    particles.push({
+      x: x, y: y, vx: (Math.random() - 0.5) * 190, vy: -Math.random() * 190 - 30,
+      g: 480, life: 0.45 + Math.random() * 0.25, t: 0,
+      size: 3.5 + Math.random() * 3.5, rot: Math.random() * 6.28, vr: (Math.random() - 0.5) * 14,
+      color: Math.random() < 0.5 ? '#e08cff' : '#b44dff'
     });
   }
 }
@@ -275,6 +390,18 @@ function depthScale(y) {
   return 0.18 + 0.95 * t;
 }
 function hash(n) { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
+function roundRect(x, y, w, h, r) {
+  r = Math.min(r, w / 2, h / 2);
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+function blobShadow(x, y, rx) {
+  ctx.fillStyle = 'rgba(15,35,70,.20)';
+  ctx.beginPath(); ctx.ellipse(x, y, rx, rx * 0.30, 0, 0, 6.29); ctx.fill();
+}
 
 /* ---------------- Nano Banana sprite art ----------------
    Finished sprite PNGs live in assets/. Every strip is all-or-
@@ -329,152 +456,204 @@ function drawSprite(name, frameIdx, cx, groundY, subjectH) {
 }
 const STUMBLE_LEN = 0.8;       // seconds; 6 stumble frames play once per hit
 
-/* ---------------- Drawing ---------------- */
-function drawSky() {
-  const g = ctx.createLinearGradient(0, 0, 0, horizonY() * 1.25);
-  g.addColorStop(0, '#3fa9f5'); g.addColorStop(0.7, '#8fd4ff'); g.addColorStop(1, '#dff6ff');
-  ctx.fillStyle = g; ctx.fillRect(0, 0, W, horizonY() + 2);
-  // sun
-  ctx.fillStyle = '#fff6ae';
-  ctx.beginPath(); ctx.arc(W * 0.84, H * 0.09, 26, 0, 6.29); ctx.fill();
-  ctx.fillStyle = '#ffe74c';
-  ctx.beginPath(); ctx.arc(W * 0.84, H * 0.09, 19, 0, 6.29); ctx.fill();
-  // clouds (drift slowly with runTime)
-  ctx.fillStyle = 'rgba(255,255,255,.92)';
-  for (let i = 0; i < 4; i++) {
-    const cx = ((hash(i * 7) * W * 1.3 - runTime * (4 + i * 2)) % (W + 160) + W + 160) % (W + 160) - 80;
-    const cy = 24 + hash(i * 13) * horizonY() * 0.5, s = 13 + hash(i * 3) * 12;
+/* ---------------- The world: water, islands, white track ---------------- */
+function drawWater() {
+  const g = ctx.createLinearGradient(0, 0, 0, H);
+  g.addColorStop(0, '#39b6ff'); g.addColorStop(0.45, '#1b9bf2'); g.addColorStop(1, '#2ea6ff');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  // light caustic squiggles drifting past on the water
+  ctx.strokeStyle = 'rgba(255,255,255,.17)';
+  ctx.lineCap = 'round';
+  for (let i = 0; i < 24; i++) {
+    const px = hash(i * 13.71) * W;
+    const py = ((hash(i * 7.37) * (H + 90) + distance * 26 * (0.4 + hash(i * 3.1))) % (H + 90)) - 45;
+    const s = 7 + hash(i * 5.3) * 13;
+    ctx.lineWidth = 1.6 + hash(i * 9.7) * 1.8;
     ctx.beginPath();
-    ctx.arc(cx, cy, s, 0, 6.29); ctx.arc(cx + s, cy + 3, s * 0.75, 0, 6.29); ctx.arc(cx - s, cy + 3, s * 0.7, 0, 6.29);
-    ctx.fill();
+    ctx.moveTo(px - s, py);
+    ctx.quadraticCurveTo(px - s * 0.3, py - s * 0.42, px + s * 0.2, py);
+    ctx.quadraticCurveTo(px + s * 0.7, py + s * 0.42, px + s, py - s * 0.1);
+    ctx.stroke();
+  }
+  // soft glow at the vanishing point
+  const rg = ctx.createRadialGradient(vpX(), horizonY(), 4, vpX(), horizonY(), W * 0.42);
+  rg.addColorStop(0, 'rgba(255,255,255,.35)'); rg.addColorStop(1, 'rgba(255,255,255,0)');
+  ctx.fillStyle = rg; ctx.fillRect(0, 0, W, horizonY() + H * 0.2);
+}
+function drawPalm(x, y, s) {
+  // sand island + one palm, base at (x, y), size s in px
+  ctx.fillStyle = '#f2d492';
+  ctx.beginPath(); ctx.ellipse(x, y, s * 1.5, s * 0.34, 0, 0, 6.29); ctx.fill();
+  ctx.fillStyle = '#e8c87e';
+  ctx.beginPath(); ctx.ellipse(x, y + s * 0.08, s * 1.1, s * 0.2, 0, 0, 6.29); ctx.fill();
+  const topX = x + s * 0.34, topY = y - s * 1.55;
+  ctx.strokeStyle = '#8a6b42'; ctx.lineWidth = Math.max(1.4, s * 0.13); ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.moveTo(x, y); ctx.quadraticCurveTo(x + s * 0.06, y - s * 0.85, topX, topY); ctx.stroke();
+  ctx.strokeStyle = '#2fa84f'; ctx.lineWidth = Math.max(1.4, s * 0.11);
+  for (let k = 0; k < 5; k++) {
+    const a = -0.35 - k * 0.52;
+    ctx.beginPath(); ctx.moveTo(topX, topY);
+    ctx.quadraticCurveTo(topX + Math.cos(a) * s * 0.85, topY + Math.sin(a) * s * 0.5 - s * 0.22,
+                         topX + Math.cos(a) * s * 1.35, topY + Math.sin(a) * s * 0.72 + s * 0.34);
+    ctx.stroke();
   }
 }
-function drawBuildings() {
-  // Side buildings in repeating 18 m segments scrolling toward the camera.
-  const seg = 18, off = distance % seg;
-  for (let i = 0; i < 9; i++) {
+function drawIslands() {
+  const seg = 45, off = distance % seg;
+  for (let i = 0; i < 5; i++) {
     const rel = (i + 1) * seg - off;
-    if (rel <= 2) continue;
-    const yBase = projY(rel), yTop = projY(Math.max(0, rel - seg * 0.92));
-    const half = roadHalfAt(yBase), sc = depthScale(yBase);
+    if (rel < 7) continue;
     const idx = Math.floor(distance / seg) + i;
-    for (let side = -1; side <= 1; side += 2) {
-      const h1 = hash(idx * 2 + (side > 0 ? 500 : 0));
-      const bw = (46 + h1 * 30) * sc + 6, bh = Math.max(6, (yBase - yTop) * (1.1 + h1 * 1.3));
-      const bx = vpX() + side * (half + bw * 0.52 + 4 * sc);
-      ctx.fillStyle = PALETTE[(idx * 2 + (side > 0 ? 3 : 0)) % PALETTE.length];
-      ctx.globalAlpha = 0.92;
-      ctx.fillRect(bx - bw / 2, yBase - bh, bw, bh);
-      ctx.globalAlpha = 1;
-      // windows
-      ctx.fillStyle = 'rgba(255,255,235,.9)';
-      const cols = 3, rows = Math.max(1, Math.floor(bh / (13 * sc + 4)));
-      for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
-        if (hash(idx * 31 + r * 7 + c * 3 + (side > 0 ? 9 : 0)) < 0.35) continue;
-        ctx.fillRect(bx - bw / 2 + 4 + c * (bw - 8) / cols, yBase - bh + 5 + r * (bh - 8) / rows, (bw - 10) / cols, (bh - 10) / rows * 0.55);
-      }
-      // little flag on top
-      ctx.strokeStyle = '#555'; ctx.lineWidth = Math.max(1, 1.6 * sc);
-      ctx.beginPath(); ctx.moveTo(bx, yBase - bh); ctx.lineTo(bx, yBase - bh - 12 * sc); ctx.stroke();
-      ctx.fillStyle = PALETTE[(idx + 5) % PALETTE.length];
-      ctx.beginPath();
-      ctx.moveTo(bx, yBase - bh - 12 * sc); ctx.lineTo(bx + 11 * sc, yBase - bh - 9 * sc); ctx.lineTo(bx, yBase - bh - 6 * sc);
-      ctx.closePath(); ctx.fill();
-    }
+    if (hash(idx * 3.31) < 0.38) continue;         // sparse
+    const y = projY(rel), sc = depthScale(y), half = roadHalfAt(y);
+    const side = hash(idx * 7.77) < 0.5 ? -1 : 1;
+    const ix = vpX() + side * (half + (52 + hash(idx * 5.9) * 66) * sc + 16 * sc);
+    if (ix < -50 || ix > W + 50) continue;
+    drawPalm(ix, y, (15 + hash(idx * 9.1) * 12) * sc + 3);
   }
 }
-function drawRoad() {
+function trackQuad(yTop, yBot, extraTop, extraBot) {
+  // trapezoid between two screen Ys using road half-width (+extra)
+  const ht = roadHalfAt(yTop) + (extraTop || 0), hb = roadHalfAt(yBot) + (extraBot || 0);
+  ctx.beginPath();
+  ctx.moveTo(vpX() - ht, yTop); ctx.lineTo(vpX() + ht, yTop);
+  ctx.lineTo(vpX() + hb, yBot); ctx.lineTo(vpX() - hb, yBot);
+  ctx.closePath();
+}
+function drawTrack() {
   const hy = horizonY(), by = roadBottomY();
-  const hHalf = roadHalfAt(hy), bHalf = roadHalfAt(by);
-  // grass / sidewalks
-  ctx.fillStyle = '#58c24d'; ctx.fillRect(0, hy, W, H - hy);
-  ctx.fillStyle = '#ffd76e';
-  ctx.beginPath();
-  ctx.moveTo(vpX() - hHalf - 10, hy); ctx.lineTo(vpX() + hHalf + 10, hy);
-  ctx.lineTo(vpX() + bHalf + 26, by); ctx.lineTo(vpX() - bHalf - 26, by);
-  ctx.closePath(); ctx.fill();
-  // asphalt
+  // the track's soft shadow on the water — this is what sells the depth
+  ctx.fillStyle = 'rgba(8,42,96,.28)';
+  trackQuad(hy + 7, by + 16, 15, 30); ctx.fill();
+  ctx.fillStyle = 'rgba(8,42,96,.16)';
+  trackQuad(hy + 13, by + 26, 24, 48); ctx.fill();
+  // white deck, gentle sheen (brighter far away, like the original)
   const g = ctx.createLinearGradient(0, hy, 0, by);
-  g.addColorStop(0, '#8d97a8'); g.addColorStop(1, '#596273');
+  g.addColorStop(0, '#ffffff'); g.addColorStop(0.55, '#ffffff'); g.addColorStop(1, '#eef5fa');
   ctx.fillStyle = g;
-  ctx.beginPath();
-  ctx.moveTo(vpX() - hHalf, hy); ctx.lineTo(vpX() + hHalf, hy);
-  ctx.lineTo(vpX() + bHalf, by); ctx.lineTo(vpX() - bHalf, by);
-  ctx.closePath(); ctx.fill();
-  // edge lines
-  ctx.strokeStyle = '#fff'; ctx.lineWidth = 3;
-  ctx.beginPath(); ctx.moveTo(vpX() - hHalf, hy); ctx.lineTo(vpX() - bHalf, by); ctx.stroke();
-  ctx.beginPath(); ctx.moveTo(vpX() + hHalf, hy); ctx.lineTo(vpX() + bHalf, by); ctx.stroke();
-  // lane dashes converging to the vanishing point
-  ctx.strokeStyle = 'rgba(255,255,255,.92)';
-  const dashLen = 6;
-  for (let l = 0; l < 2; l++) {
-    const laneEdge = l === 0 ? -1 / 3 : 1 / 3;
-    for (let d = 0; d < DRAW_DIST; d += dashLen) {
-      const rel = d + (dashLen - (distance % dashLen));
-      if (rel > DRAW_DIST) continue;
-      const y1 = projY(rel), y2 = projY(Math.max(0, rel - dashLen * 0.5));
-      ctx.lineWidth = Math.max(1, 4.5 * depthScale(y1));
-      ctx.beginPath();
-      ctx.moveTo(vpX() + laneEdge * roadHalfAt(y1) * 2, y1);
-      ctx.lineTo(vpX() + laneEdge * roadHalfAt(y2) * 2, y2);
-      ctx.stroke();
+  trackQuad(hy, by, 0, 0); ctx.fill();
+  // dark slate-purple edge rails (stepped tapered polygons)
+  ctx.fillStyle = '#463e5e';
+  for (let side = -1; side <= 1; side += 2) {
+    const steps = 4, inner = [], outer = [];
+    for (let s = 0; s <= steps; s++) {
+      const t = s / steps, y = hy + (by - hy) * t;
+      const half = roadHalfAt(y), thick = 2.5 + 8.5 * t;
+      inner.push([vpX() + side * half, y]);
+      outer.push([vpX() + side * (half + thick), y]);
     }
+    ctx.beginPath();
+    ctx.moveTo(inner[0][0], inner[0][1]);
+    for (let s = 1; s <= steps; s++) ctx.lineTo(inner[s][0], inner[s][1]);
+    for (let s = steps; s >= 0; s--) ctx.lineTo(outer[s][0], outer[s][1]);
+    ctx.closePath(); ctx.fill();
   }
-  drawBunting();
-}
-function drawBunting() {
-  // Colourful bunting strung across the street every 30 m.
-  const spacing = 30, off = distance % spacing;
-  for (let i = 1; i <= 4; i++) {
-    const rel = i * spacing - off;
-    if (rel < 4) continue;
-    const y = projY(rel), half = roadHalfAt(y), sc = depthScale(y);
-    const sag = 14 * sc + 2, x1 = vpX() - half - 8 * sc, x2 = vpX() + half + 8 * sc;
-    ctx.strokeStyle = 'rgba(60,40,20,.55)'; ctx.lineWidth = Math.max(1, 1.6 * sc);
-    ctx.beginPath(); ctx.moveTo(x1, y - 46 * sc);
-    ctx.quadraticCurveTo(vpX(), y - 46 * sc + sag * 2, x2, y - 46 * sc); ctx.stroke();
-    const n = 9;
-    for (let k = 0; k < n; k++) {
-      const t = (k + 0.5) / n, bx = x1 + (x2 - x1) * t;
-      const byy = (y - 46 * sc) + sag * 2 * (1 - Math.pow(2 * t - 1, 2)) * 0.9 + sag * 0.35;
-      ctx.fillStyle = PALETTE[k % PALETTE.length];
-      ctx.beginPath();
-      ctx.moveTo(bx - 4.5 * sc, byy); ctx.lineTo(bx + 4.5 * sc, byy); ctx.lineTo(bx, byy + 9 * sc);
-      ctx.closePath(); ctx.fill();
-    }
+  // rail top highlight
+  ctx.strokeStyle = 'rgba(140,130,180,.65)'; ctx.lineWidth = 1.6;
+  for (let side = -1; side <= 1; side += 2) {
+    ctx.beginPath();
+    ctx.moveTo(vpX() + side * (roadHalfAt(hy) + 2.5), hy);
+    ctx.lineTo(vpX() + side * (roadHalfAt(by) + 11), by);
+    ctx.stroke();
   }
 }
+
+/* ---------------- Paint trails ----------------
+   World-anchored ribbon history per front marcher (leader + first
+   6 followers). A paint point is laid at the marcher's feet and
+   then scrolls down-screen toward the camera as the parade
+   advances — the wide colour ribbons of the original. Points are
+   stored as {z (distance when laid), lane (centred lane units)};
+   at draw time age = distance - z drives the screen Y. */
+const TRAIL_N = 7, TRAIL_AGE = 30;
+let trails = [];               // trails[i] = [{z, lane}]
+let lastTrailZ = 0;
+function marcherPos(i) {
+  // Screen pos of marcher i (0 = leader), mirroring drawCrowd's layout.
+  const leaderY = H * 0.84;
+  if (i === 0) return { x: laneCenterX(playerX + 1, leaderY), y: leaderY, sc: depthScale(leaderY) * 1.12 };
+  const k = i - 1, perRow = 5;
+  const row = Math.floor(k / perRow), col = k % perRow;
+  const back = 1.6 + row * 1.35;
+  const y = leaderY - back * H * 0.017;
+  const sc = depthScale(leaderY) * (1 - row * 0.09);
+  const spread = (roadHalfAt(leaderY) * 2 / 3) * 0.42;
+  const off = (col - (perRow - 1) / 2) * spread * 0.52 + Math.sin(k * 12.9898) * 4;
+  const x = laneCenterX(playerX + 1, leaderY) + off * (1 - row * 0.06);
+  return { x: x, y: y, sc: sc };
+}
+function sampleTrails() {
+  if (phase !== 'play' || distance - lastTrailZ < 0.5) return;
+  lastTrailZ = distance;
+  const n = Math.min(parade, TRAIL_N);
+  const unitPx = roadHalfAt(H * 0.84) * 2 / 3;
+  for (let i = 0; i < TRAIL_N; i++) {
+    if (!trails[i]) trails[i] = [];
+    if (i < n) {
+      const p = marcherPos(i);
+      trails[i].push({ z: distance, lane: (p.x - vpX()) / unitPx });
+    }
+    while (trails[i].length && distance - trails[i][0].z > TRAIL_AGE) trails[i].shift();
+  }
+}
+function drawTrails() {
+  const n = Math.min(parade, TRAIL_N);
+  for (let i = n - 1; i >= 0; i--) {          // back ribbons first
+    const pts = trails[i];
+    if (!pts || pts.length < 2) continue;
+    const feetY = marcherPos(i).y;
+    const col = TEAM[(mColors[i] !== undefined ? mColors[i] : i) % TEAM.length].hex;
+    // screen point for a laid paint point: starts at the feet,
+    // accelerates down-screen toward the camera as it ages
+    const pt = p => {
+      const a = Math.max(0, distance - p.z);
+      const t = Math.min(1, a / TRAIL_AGE);
+      const y = feetY + (H * 1.06 - feetY) * Math.pow(t, 1.55);
+      const cl = Math.max(-1.32, Math.min(1.32, p.lane));
+      const x = vpX() + cl * (roadHalfAt(y) * 2 / 3);
+      const w = FIG_W * depthScale(y) * 1.6 + 3;
+      return { x: x, y: y, w: w };
+    };
+    const sp = pts.map(pt);
+    // the ribbon's head is the marcher's current foot position
+    const head = marcherPos(i);
+    sp.push({ x: head.x, y: head.y, w: FIG_W * head.sc * 1.5 });
+    ctx.fillStyle = col; ctx.globalAlpha = 0.92;
+    ctx.beginPath();
+    for (let j = 0; j < sp.length; j++) {
+      if (j === 0) ctx.moveTo(sp[j].x - sp[j].w / 2, sp[j].y); else ctx.lineTo(sp[j].x - sp[j].w / 2, sp[j].y);
+    }
+    for (let j = sp.length - 1; j >= 0; j--) ctx.lineTo(sp[j].x + sp[j].w / 2, sp[j].y);
+    ctx.closePath(); ctx.fill();
+    ctx.globalAlpha = 1;
+  }
+}
+
+/* ---------------- Drawn figure fallback ---------------- */
 function drawFigure(x, y, sc, colorIdx, bobPhase, isLeader) {
   const w = FIG_W * sc, h = FIG_H * sc;
   const bob = Math.sin(runTime * 11 + bobPhase) * 2.2 * sc;
   const yy = y + bob;
   const color = PALETTE[colorIdx % PALETTE.length];
   const skin = SKIN[colorIdx % SKIN.length];
-  // legs (running scissor)
   ctx.strokeStyle = '#2b3550'; ctx.lineWidth = Math.max(1.4, 3.4 * sc); ctx.lineCap = 'round';
   const lp = Math.sin(runTime * 11 + bobPhase) * 5 * sc;
   ctx.beginPath();
   ctx.moveTo(x - w * 0.16, yy - h * 0.38); ctx.lineTo(x - w * 0.16 + lp, yy);
   ctx.moveTo(x + w * 0.16, yy - h * 0.38); ctx.lineTo(x + w * 0.16 - lp, yy);
   ctx.stroke();
-  // body
   ctx.fillStyle = color;
   roundRect(x - w / 2, yy - h * 0.78, w, h * 0.44, w * 0.3); ctx.fill();
-  // arms pumping
   ctx.strokeStyle = color; ctx.lineWidth = Math.max(1.4, 3.2 * sc);
   ctx.beginPath();
   ctx.moveTo(x - w / 2, yy - h * 0.68); ctx.lineTo(x - w / 2 - 3 * sc, yy - h * 0.5 + lp * 0.7);
   ctx.moveTo(x + w / 2, yy - h * 0.68); ctx.lineTo(x + w / 2 + 3 * sc, yy - h * 0.5 - lp * 0.7);
   ctx.stroke();
-  // head
   ctx.fillStyle = skin;
   ctx.beginPath(); ctx.arc(x, yy - h * 0.92, w * 0.34, 0, 6.29); ctx.fill();
-  // cap / hair in parade colour
   ctx.fillStyle = color;
   ctx.beginPath(); ctx.arc(x, yy - h * 0.97, w * 0.35, 3.14, 6.29); ctx.fill();
   if (isLeader) {
-    // leader: gold star badge + taller hat so they read as the front
     ctx.fillStyle = '#ffd21f';
     ctx.fillRect(x - w * 0.14, yy - h * 1.22, w * 0.28, h * 0.2);
     ctx.fillRect(x - w * 0.22, yy - h * 1.04, w * 0.44, h * 0.06);
@@ -482,17 +661,9 @@ function drawFigure(x, y, sc, colorIdx, bobPhase, isLeader) {
     ctx.strokeStyle = '#fff'; ctx.lineWidth = Math.max(1, 1.2 * sc); ctx.stroke();
   }
 }
-function roundRect(x, y, w, h, r) {
-  r = Math.min(r, w / 2, h / 2);
-  ctx.beginPath();
-  ctx.moveTo(x + r, y);
-  ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
-  ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r);
-  ctx.closePath();
-}
-const RAINBOW = ['#ff4040','#ff9f1c','#ffe74c','#3ddc5a','#2ea6ff','#b45cff'];
+
+/* ---------------- Colour gates ---------------- */
 function drawGateSide(gate, side) {
-  // side: 'left' covers lanes [0 .. split-1], 'right' covers [split .. 2]
   const rel = gate.z - distance;
   if (rel < -2 || rel > DRAW_DIST) return;
   const y = projY(Math.max(0, rel)), sc = depthScale(y), half = roadHalfAt(y);
@@ -500,46 +671,94 @@ function drawGateSide(gate, side) {
   const laneFrom = side === 'left' ? 0 : gate.split;
   const laneTo = side === 'left' ? gate.split - 1 : 2;
   const cxA = laneCenterX(laneFrom, y), cxB = laneCenterX(laneTo, y);
-  const postW = Math.max(2.5, 9 * sc), span = Math.abs(cxB - cxA) + (half * 2 / 3);
+  const span = Math.abs(cxB - cxA) + (half * 2 / 3);
   const x1 = Math.min(cxA, cxB) - span / 2, x2 = x1 + span;
+  const col = TEAM[info.color].hex;
   const topY = y - 74 * sc, postTop = y - 70 * sc;
-  // posts
+  const postW = Math.max(2.5, 9 * sc);
+  // posts in the gate colour (darkened base stripe for depth)
   for (const px of [x1, x2]) {
-    if (info.good) {
-      const sh = (y - postTop) / 6;
-      for (let s = 0; s < 6; s++) { ctx.fillStyle = RAINBOW[s]; ctx.fillRect(px - postW / 2, postTop + s * sh, postW, sh + 1); }
-    } else {
-      ctx.fillStyle = '#7d838e'; ctx.fillRect(px - postW / 2, postTop, postW, y - postTop);
-      ctx.fillStyle = '#5c616a'; ctx.fillRect(px - postW / 2, postTop, postW, 4 * sc);
-    }
+    ctx.fillStyle = col; ctx.fillRect(px - postW / 2, postTop, postW, y - postTop);
+    ctx.fillStyle = 'rgba(0,0,0,.22)'; ctx.fillRect(px - postW / 2, y - 5 * sc, postW, 5 * sc);
   }
-  // banner
+  // banner: solid gate colour, subtle top light
   const bh = 30 * sc + 8;
-  if (info.good) {
-    const bw = x2 - x1, sh = bh / 6;
-    for (let s = 0; s < 6; s++) { ctx.fillStyle = RAINBOW[s]; ctx.fillRect(x1, topY + s * sh, bw, sh + 1); }
-  } else {
-    ctx.fillStyle = '#6d727c'; ctx.fillRect(x1, topY, x2 - x1, bh);
-    ctx.fillStyle = '#565b64'; ctx.fillRect(x1, topY + bh - 4, x2 - x1, 4);
+  ctx.fillStyle = col; ctx.fillRect(x1, topY, x2 - x1, bh);
+  ctx.fillStyle = 'rgba(255,255,255,.28)'; ctx.fillRect(x1, topY, x2 - x1, bh * 0.34);
+  ctx.fillStyle = 'rgba(0,0,0,.16)'; ctx.fillRect(x1, topY + bh - 4, x2 - x1, 4);
+  if (info.correct && phase === 'play') {
+    // the gate the GOAL bar wants glows so the choice reads at speed
+    ctx.strokeStyle = 'rgba(255,255,255,.95)'; ctx.lineWidth = Math.max(2, 3.4 * sc);
+    ctx.strokeRect(x1 - 2, topY - 2, (x2 - x1) + 4, bh + 4);
   }
-  // label
-  ctx.fillStyle = '#fff';
+  // label: the marcher effect, on a dark pill so it reads on any colour
   ctx.font = '900 ' + Math.round(21 * sc + 7) + 'px "Arial Rounded MT Bold", Arial, sans-serif';
   ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  ctx.shadowColor = 'rgba(0,0,0,.4)'; ctx.shadowBlur = 0; ctx.shadowOffsetY = 2;
+  const tw = ctx.measureText(info.label).width;
+  ctx.fillStyle = 'rgba(18,22,32,.55)';
+  roundRect((x1 + x2) / 2 - tw / 2 - 8 * sc, topY + bh / 2 - (13 * sc + 4), tw + 16 * sc, 26 * sc + 8, 8 * sc); ctx.fill();
+  ctx.fillStyle = '#fff';
+  ctx.shadowColor = 'rgba(0,0,0,.4)'; ctx.shadowOffsetY = 2;
   ctx.fillText(info.label, (x1 + x2) / 2, topY + bh / 2 + 1);
   ctx.shadowOffsetY = 0;
 }
+
+/* ---------------- Hazards: blocks, cones, SAWS ---------------- */
 const BLOCK_PROPS = ['parade_ob_00', 'parade_ob_01', 'parade_ob_02', 'parade_ob_10', 'parade_ob_12'];
 const CONE_PROPS = ['parade_ob_05', 'parade_ob_06', 'parade_ob_07', 'parade_ob_08'];
+function drawSaw(b, x, y, sc) {
+  const laneW = roadHalfAt(y) * 2 / 3;
+  const r = 27 * sc + 5;
+  blobShadow(x, y + 2, laneW * 0.42);
+  // purple mounting bar across the lane (as in the original)
+  ctx.fillStyle = '#5b4a8a';
+  roundRect(x - laneW * 0.52, y - 5 * sc, laneW * 1.04, 8 * sc + 2, 3 * sc); ctx.fill();
+  ctx.fillStyle = 'rgba(255,255,255,.25)';
+  roundRect(x - laneW * 0.52, y - 5 * sc, laneW * 1.04, 3 * sc, 3 * sc); ctx.fill();
+  // dark slot the blade sits in
+  ctx.fillStyle = '#2c2f38';
+  roundRect(x - r * 0.9, y - 4 * sc, r * 1.8, 5 * sc + 1, 2 * sc); ctx.fill();
+  // spinning blade
+  ctx.save();
+  ctx.translate(x, y - r * 0.52);
+  ctx.rotate(runTime * 7 + b.z * 1.7);
+  ctx.fillStyle = '#3c414b';
+  ctx.beginPath();
+  const teeth = 12;
+  for (let k = 0; k < teeth; k++) {
+    const a0 = (k / teeth) * 6.283, a1 = ((k + 0.42) / teeth) * 6.283, am = ((k + 0.21) / teeth) * 6.283;
+    ctx.lineTo(Math.cos(a0) * r * 0.82, Math.sin(a0) * r * 0.82);
+    ctx.lineTo(Math.cos(am) * r, Math.sin(am) * r);
+    ctx.lineTo(Math.cos(a1) * r * 0.82, Math.sin(a1) * r * 0.82);
+  }
+  ctx.closePath(); ctx.fill();
+  ctx.fillStyle = '#59606c';
+  ctx.beginPath(); ctx.arc(0, 0, r * 0.8, 0, 6.29); ctx.fill();
+  ctx.fillStyle = '#454b56';
+  ctx.beginPath(); ctx.arc(0, 0, r * 0.52, 0, 6.29); ctx.fill();
+  ctx.restore();
+  // red hub (static, on top of the spin)
+  ctx.fillStyle = '#ff4040';
+  ctx.beginPath(); ctx.arc(x, y - r * 0.52, r * 0.27, 0, 6.29); ctx.fill();
+  ctx.fillStyle = '#c22424';
+  ctx.beginPath(); ctx.arc(x, y - r * 0.52, r * 0.13, 0, 6.29); ctx.fill();
+  // cost pill
+  ctx.font = '900 ' + Math.round(12 * sc + 5) + 'px Arial, sans-serif';
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  const label = '−' + b.cost, tw = ctx.measureText(label).width;
+  ctx.fillStyle = 'rgba(18,22,32,.78)';
+  roundRect(x - tw / 2 - 6 * sc, y - r * 1.62 - 9 * sc, tw + 12 * sc, 18 * sc + 3, 6 * sc); ctx.fill();
+  ctx.fillStyle = '#fff';
+  ctx.fillText(label, x, y - r * 1.62 + 1);
+}
 function drawBarrier(b) {
   const rel = b.z - distance;
   if (rel < -2 || rel > DRAW_DIST) return;
   const y = projY(Math.max(0, rel)), sc = depthScale(y);
   const x = laneCenterX(b.lane, y), w = roadHalfAt(y) * 2 / 3 * 0.82;
+  if (b.style === 'saw') { drawSaw(b, x, y, sc); return; }
   if (b.style === 'block') {
-    // Finished barrier prop, grounded on the road line; the marcher
-    // cost stays readable as a pill printed on the barrier face.
+    blobShadow(x, y + 2, w * 0.5);
     const prop = SPR[BLOCK_PROPS[Math.floor(hash(b.z * 3.71) * BLOCK_PROPS.length)]];
     if (prop && prop.ready && prop.img.naturalWidth) {
       const bh = 34 * sc + 5, bw = bh * prop.img.naturalWidth / prop.img.naturalHeight;
@@ -561,14 +780,13 @@ function drawBarrier(b) {
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     ctx.fillText('−' + b.cost, x, y - bh * 0.42);
   } else {
-    // Finished cone prop, grounded on the road line.
+    blobShadow(x, y + 2, 13 * sc + 3);
     const prop = SPR[CONE_PROPS[Math.floor(hash(b.z * 5.13) * CONE_PROPS.length)]];
     if (prop && prop.ready && prop.img.naturalWidth) {
       const ch = 30 * sc + 5, cw = ch * prop.img.naturalWidth / prop.img.naturalHeight;
       ctx.drawImage(prop.img, x - cw / 2, y - ch, cw, ch);
       return;
     }
-    // traffic cone — gray, dull (colour language: gray = bad)
     const ch = 26 * sc + 4, cw = 15 * sc + 3;
     ctx.fillStyle = '#6d727c';
     ctx.beginPath();
@@ -577,43 +795,141 @@ function drawBarrier(b) {
     ctx.fillStyle = '#565b64'; ctx.fillRect(x - cw * 0.75, y - 2.5 * sc, cw * 1.5, 3.5 * sc);
   }
 }
+
+/* ---------------- Gems ---------------- */
+function drawGemShape(x, y, r, spin) {
+  // classic brilliant cut: flat crown on top, point at the bottom
+  const sx = 0.72 + 0.28 * Math.abs(Math.sin(spin));
+  ctx.save();
+  ctx.translate(x, y); ctx.scale(sx, 1);
+  ctx.beginPath();
+  ctx.moveTo(-r * 0.55, -r * 0.55); ctx.lineTo(r * 0.55, -r * 0.55);
+  ctx.lineTo(r * 0.85, -r * 0.05); ctx.lineTo(0, r);
+  ctx.lineTo(-r * 0.85, -r * 0.05);
+  ctx.closePath();
+  ctx.fillStyle = '#b44dff'; ctx.fill();
+  // crown (light top band)
+  ctx.beginPath();
+  ctx.moveTo(-r * 0.55, -r * 0.55); ctx.lineTo(r * 0.55, -r * 0.55);
+  ctx.lineTo(r * 0.85, -r * 0.05); ctx.lineTo(-r * 0.85, -r * 0.05);
+  ctx.closePath();
+  ctx.fillStyle = '#e08cff'; ctx.fill();
+  // table facet
+  ctx.beginPath();
+  ctx.moveTo(-r * 0.34, -r * 0.55); ctx.lineTo(r * 0.34, -r * 0.55);
+  ctx.lineTo(r * 0.5, -r * 0.05); ctx.lineTo(-r * 0.5, -r * 0.05);
+  ctx.closePath();
+  ctx.fillStyle = '#f3c6ff'; ctx.fill();
+  ctx.strokeStyle = 'rgba(255,255,255,.8)'; ctx.lineWidth = Math.max(1, r * 0.08);
+  ctx.beginPath(); ctx.moveTo(-r * 0.85, -r * 0.05); ctx.lineTo(r * 0.85, -r * 0.05); ctx.stroke();
+  ctx.restore();
+}
+function drawGem(g) {
+  if (g.taken) return;
+  const rel = g.z - distance;
+  if (rel < -2 || rel > DRAW_DIST) return;
+  const y = projY(Math.max(0, rel)), sc = depthScale(y);
+  const x = laneCenterX(g.lane, y);
+  const r = 11 * sc + 2.5;
+  const bobY = y - r * 1.15 + Math.sin(runTime * 3.4 + g.z * 1.3) * 2.2 * sc;
+  blobShadow(x, y + 1, r * 0.95);
+  drawGemShape(x, bobY, r, runTime * 2.6 + g.z);
+}
+function drawGemField() {
+  // decorative gem rows beyond the finish, as in the original's goal area
+  for (let row = 0; row < 3; row++) {
+    for (let c = 0; c < 7; c++) {
+      const z = FINISH_Z + 7 + row * 5;
+      const rel = z - distance;
+      if (rel < 0 || rel > DRAW_DIST) continue;
+      const y = projY(rel), sc = depthScale(y), half = roadHalfAt(y);
+      const x = vpX() + (c - 3) * half * 0.27;
+      const r = 10 * sc + 2;
+      blobShadow(x, y + 1, r * 0.95);
+      drawGemShape(x, y - r * 1.15, r, runTime * 2.2 + c + row * 2);
+    }
+  }
+}
+
+/* ---------------- Finish line ---------------- */
+function drawFinish() {
+  const rel = FINISH_Z - distance;
+  if (rel > DRAW_DIST + 30) return;
+  // backdrop wall at the vanishing point (the original's grey wall)
+  const wallRel = Math.max(0, FINISH_Z + 26 - distance);
+  if (wallRel < DRAW_DIST + 30) {
+    const wy = projY(Math.min(wallRel, DRAW_DIST)), wsc = depthScale(wy), whalf = roadHalfAt(wy);
+    const g = ctx.createLinearGradient(0, wy - 150 * wsc, 0, wy);
+    g.addColorStop(0, '#eef3f8'); g.addColorStop(1, '#ccd6e2');
+    ctx.fillStyle = g;
+    ctx.fillRect(vpX() - whalf * 1.3, wy - 150 * wsc, whalf * 2.6, 150 * wsc + 2);
+  }
+  drawGemField();
+  if (rel < -2) return;
+  const y = projY(Math.max(0, rel)), sc = depthScale(y), half = roadHalfAt(y);
+  // chequered band: two rows of squares in perspective
+  const rows = 2, cols = 10, bandDepth = 2.4;
+  for (let rI = 0; rI < rows; rI++) {
+    const y1 = projY(Math.max(0, rel - rI * bandDepth)), y2 = projY(Math.max(0, rel - (rI + 1) * bandDepth));
+    const h1 = roadHalfAt(y1), h2 = roadHalfAt(y2);
+    for (let c = 0; c < cols; c++) {
+      const f0 = c / cols, f1 = (c + 1) / cols;
+      ctx.fillStyle = (c + rI) % 2 === 0 ? '#16181d' : '#f7f9fb';
+      ctx.beginPath();
+      ctx.moveTo(vpX() - h1 + 2 * h1 * f0, y1); ctx.lineTo(vpX() - h1 + 2 * h1 * f1, y1);
+      ctx.lineTo(vpX() - h2 + 2 * h2 * f1, y2); ctx.lineTo(vpX() - h2 + 2 * h2 * f0, y2);
+      ctx.closePath(); ctx.fill();
+    }
+  }
+  // bunting arch on poles at the line
+  const poleTop = y - 118 * sc;
+  ctx.strokeStyle = '#463e5e'; ctx.lineWidth = Math.max(2, 5 * sc);
+  for (let side = -1; side <= 1; side += 2) {
+    ctx.beginPath(); ctx.moveTo(vpX() + side * (half + 4 * sc), y); ctx.lineTo(vpX() + side * (half + 4 * sc), poleTop); ctx.stroke();
+  }
+  const sag = 16 * sc + 3;
+  ctx.strokeStyle = 'rgba(255,255,255,.9)'; ctx.lineWidth = Math.max(1.2, 2 * sc);
+  ctx.beginPath(); ctx.moveTo(vpX() - half - 4 * sc, poleTop);
+  ctx.quadraticCurveTo(vpX(), poleTop + sag * 2, vpX() + half + 4 * sc, poleTop); ctx.stroke();
+  const n = 11;
+  for (let k = 0; k < n; k++) {
+    const t = (k + 0.5) / n, bx = vpX() - half + (2 * half) * t;
+    const byy = poleTop + sag * 2 * (1 - Math.pow(2 * t - 1, 2)) + sag * 0.3;
+    ctx.fillStyle = PALETTE[k % PALETTE.length];
+    ctx.beginPath();
+    ctx.moveTo(bx - 6.5 * sc, byy); ctx.lineTo(bx + 6.5 * sc, byy); ctx.lineTo(bx, byy + 13 * sc);
+    ctx.closePath(); ctx.fill();
+  }
+}
+
+/* ---------------- The parade ---------------- */
 function drawCrowd() {
-  // Followers pack behind the leader (further away = higher on screen).
   const leaderY = H * 0.84;
   const drawn = Math.min(parade - 1, 30);
-  // draw far rows first
   const perRow = 5;
+  const ffps = phase === 'play' ? 8 + speed * 0.35 : 10;
   for (let i = drawn - 1; i >= 0; i--) {
-    const row = Math.floor(i / perRow), col = i % perRow;
-    const back = 1.6 + row * 1.35;                       // metres behind leader
-    const y = projY(back * 0.55) * 0 + (leaderY - back * H * 0.017);
-    const sc = depthScale(leaderY) * (1 - row * 0.09);
-    const spread = (roadHalfAt(leaderY) * 2 / 3) * 0.42;
-    const off = (col - (perRow - 1) / 2) * spread * 0.52 + Math.sin(i * 12.9898) * 4;
-    const x = laneCenterX(playerX + 1, leaderY) + off * (1 - row * 0.06);
-    // Sprite marcher (4 casts cycle by index, phase-shifted so the
-    // crowd is not in lockstep); drawn figure is the fallback.
-    const ffps = phase === 'play' ? 8 + speed * 0.35 : 10;
+    const p = marcherPos(i + 1);
+    blobShadow(p.x, p.y + 2, FIG_W * p.sc * 0.66);
     const ffr = Math.floor(runTime * ffps + i * 1.7) % 8;
-    if (!drawSprite(FOLLOWER_STRIPS[i % 4], ffr, x, y, FIG_H * sc * 1.09)) {
-      drawFigure(x, y, sc, i + 1, i * 1.37, false);
+    if (!drawSprite(FOLLOWER_STRIPS[i % 4], ffr, p.x, p.y, FIG_H * p.sc * 1.18)) {
+      drawFigure(p.x, p.y, p.sc, i + 1, i * 1.37, false);
     }
   }
   // leader: stumble strip while a hit reaction is running, else the
   // back-view run cycle; drawn figure is the fallback for both.
-  const lx = laneCenterX(playerX + 1, leaderY);
-  const lsc = depthScale(leaderY) * 1.12;
+  const lp = marcherPos(0), lx = lp.x, lsc = lp.sc;
+  blobShadow(lx, leaderY + 2, FIG_W * lsc * 0.7);
   let leaderDrawn = false;
   if (stumbleT > 0) {
     const sf = Math.min(5, Math.floor((STUMBLE_LEN - stumbleT) / STUMBLE_LEN * 6));
-    leaderDrawn = drawSprite('parade_lead_stumble', sf, lx, leaderY, FIG_H * lsc * 1.24);
+    leaderDrawn = drawSprite('parade_lead_stumble', sf, lx, leaderY, FIG_H * lsc * 1.35);
   }
   if (!leaderDrawn) {
     const lfps = phase === 'play' ? 8 + speed * 0.35 : 10;
-    leaderDrawn = drawSprite('parade_lead_back', Math.floor(runTime * lfps) % 8, lx, leaderY, FIG_H * lsc * 1.24);
+    leaderDrawn = drawSprite('parade_lead_back', Math.floor(runTime * lfps) % 8, lx, leaderY, FIG_H * lsc * 1.35);
   }
   if (!leaderDrawn) drawFigure(lx, leaderY, lsc, 0, 0, true);
-  // "+N" badge when the crowd outgrows what we draw
   if (parade - 1 > drawn) {
     const bx = lx + 44, by = leaderY - 66;
     ctx.fillStyle = '#ff2e7e'; ctx.strokeStyle = '#fff'; ctx.lineWidth = 3;
@@ -638,6 +954,7 @@ function drawParticles() {
 /* ---------------- HUD / overlays ---------------- */
 const el = id => document.getElementById(id);
 const paradeEl = el('paradeCount'), distEl = el('distVal'), scoreEl = el('scoreVal'), popEl = el('popText');
+const gemEl = el('gemVal'), chipsEl = el('goalChips'), nextNameEl = el('goalNextName');
 let popTimer = 0;
 function showPop(text, good) {
   popEl.textContent = text;
@@ -646,20 +963,47 @@ function showPop(text, good) {
   popEl.style.transform = 'translate(-50%,-50%) scale(1.15)';
   popTimer = 0.7;
 }
+function renderGoal() {
+  chipsEl.innerHTML = '';
+  goal.forEach((ci, i) => {
+    const d = document.createElement('div');
+    d.className = 'gchip' + (i < seq ? ' done' : (i === seq ? ' next' : ''));
+    d.style.background = TEAM[ci].hex;
+    d.textContent = i < seq ? '✓' : '';
+    chipsEl.appendChild(d);
+  });
+  nextNameEl.textContent = seq < goal.length ? TEAM[goal[seq]].name : '—';
+  nextNameEl.style.color = seq < goal.length ? TEAM[goal[seq]].hex : '#fff';
+}
 function syncHUD() {
   paradeEl.textContent = parade;
   distEl.textContent = Math.floor(distance) + 'm';
   scoreEl.textContent = Math.floor(score);
+  gemEl.textContent = gems;
 }
-function gameOver() {
+function showOver(win) {
   phase = 'over';
   const finalScore = Math.floor(peakScore);
   if (finalScore > best) { best = finalScore; try { localStorage.setItem('paradeRunBest', String(best)); } catch (e) {} }
+  el('overTitle').textContent = win ? '🏁 FINISH!' : 'PARADE OVER!';
   el('finalScore').textContent = finalScore;
   el('finalMax').textContent = maxParade;
   el('finalDist').textContent = Math.floor(distance) + 'm';
+  el('finalGems').textContent = gems;
+  el('finalSeq').textContent = sequencesDone;
   el('finalBest').textContent = best;
   el('over').classList.remove('hidden');
+}
+function gameOver() { showOver(false); }
+function finishRun() {
+  finished = true;
+  bonus += parade * 10;                       // surviving-parade finish bonus
+  score = parade * distance + bonus;
+  if (score > peakScore) peakScore = score;
+  burstConfetti(W / 2, H * 0.5, 60, true);
+  burstConfetti(W * 0.25, H * 0.6, 30, true);
+  burstConfetti(W * 0.75, H * 0.6, 30, true);
+  showOver(true);
 }
 
 /* ---------------- Core update ---------------- */
@@ -667,57 +1011,88 @@ function applyGate(gate) {
   const side = lane < gate.split ? gate.left : gate.right;
   const before = parade;
   parade = Math.max(0, side.apply(parade));
+  const delta = parade - before;
+  if (delta > 0) teamGrow(delta, side.color);
   if (parade > maxParade) maxParade = parade;
+  teamShrink(0);
   const lx = laneCenterX(playerX + 1, H * 0.84);
-  if (side.good) {
+  if (side.correct) {
+    seq++;
+    bonus += 40 * seq;
     burstConfetti(lx, H * 0.62, 42, true);
-    showPop(side.label, true);
+    if (seq >= goal.length) {
+      sequencesDone++;
+      bonus += 300;
+      parade += 5;
+      teamGrow(5, goal[sequencesDone % goal.length]);
+      if (parade > maxParade) maxParade = parade;
+      teamShrink(0);
+      showPop('SEQUENCE! +300', true);
+      burstConfetti(lx, H * 0.5, 50, true);
+      newGoal();
+    } else {
+      showPop('MATCH! ' + side.label, true);
+      renderGoal();
+    }
   } else {
     burstConfetti(lx, H * 0.62, 16, false);
-    showPop(side.label, false);
+    showPop(seq > 0 ? 'BROKEN! ' + side.label : side.label, false);
+    seq = 0;
+    renderGoal();
     stumbleT = STUMBLE_LEN;
   }
   if (parade <= 0) gameOver();
-  return parade !== before;
 }
 function applyBarrier(b) {
   parade = Math.max(0, parade - b.cost);
+  teamShrink(0);
   stumbleT = STUMBLE_LEN;
   showPop('−' + b.cost, false);
   burstConfetti(laneCenterX(playerX + 1, H * 0.84), H * 0.66, 12, false);
   if (parade <= 0) gameOver();
+}
+function applyGem(g) {
+  g.taken = true;
+  gems++;
+  bonus += 25;
+  burstGems(laneCenterX(g.lane, H * 0.84), H * 0.8);
 }
 function update(dt) {
   runTime += dt;
   if (stumbleT > 0) stumbleT -= dt;
   if (popTimer > 0) { popTimer -= dt; if (popTimer <= 0) { popEl.style.opacity = '0'; popEl.style.transform = 'translate(-50%,-50%) scale(1)'; } }
   updateParticles(dt);
-  // smooth lane slide
   playerX += ((lane - 1) - playerX) * Math.min(1, dt * 11);
   if (phase !== 'play') return;
-  speed = Math.min(26, speed + dt * 0.14);           // gentle ramp
+  speed = Math.min(26, speed + dt * 0.14);
   distance += speed * dt;
-  score = parade * distance;
+  score = parade * distance + bonus;
   if (score > peakScore) peakScore = score;
+  sampleTrails(dt);
   ensureSpawns();
+  const lanePos = playerX + 1;
   for (const o of objects) {
     if (o.passed || o.z > distance) continue;
     o.passed = true;
     if (o.kind === 'gate') applyGate(o);
-    else if (o.lane === lane) applyBarrier(o);        // barriers only bite in their lane
+    else if (o.kind === 'barrier') { if (o.lane === lane) applyBarrier(o); }
+    else if (o.kind === 'gem') { if (Math.abs(lanePos - o.lane) < 0.55) applyGem(o); }
     if (phase !== 'play') break;
   }
+  if (phase === 'play' && distance >= FINISH_Z) finishRun();
   syncHUD();
 }
 function render() {
-  drawSky();
-  drawBuildings();
-  drawRoad();
-  // world objects far -> near
+  drawWater();
+  drawIslands();
+  drawTrack();
+  drawTrails();
+  drawFinish();
   const sorted = objects.slice().sort((a, b) => b.z - a.z);
   for (const o of sorted) {
     if (o.kind === 'gate') { drawGateSide(o, 'left'); drawGateSide(o, 'right'); }
-    else drawBarrier(o);
+    else if (o.kind === 'barrier') drawBarrier(o);
+    else drawGem(o);
   }
   drawCrowd();
   drawParticles();
@@ -738,9 +1113,12 @@ function move(dir) {
 }
 function start() {
   parade = START_PARADE; maxParade = START_PARADE;
-  distance = 0; score = 0; peakScore = 0; speed = 11; lane = 1; playerX = 0;
-  objects = []; particles.length = 0;
-  nextGateZ = 55; nextBarrierZ = 170; gateSerial = 0;
+  distance = 0; score = 0; bonus = 0; peakScore = 0; speed = 11; lane = 1; playerX = 0;
+  gems = 0; sequencesDone = 0; finished = false; stumbleT = 0;
+  objects = []; particles.length = 0; trails = []; lastTrailZ = 0;
+  nextGateZ = 55; nextBarrierZ = 170; nextGemZ = 30; gateSerial = 0;
+  seedTeam();
+  newGoal();
   ensureSpawns();
   phase = 'play';
   el('menu').classList.add('hidden');
@@ -787,6 +1165,8 @@ document.addEventListener('touchend', e => {
 }, { passive: false });
 document.addEventListener('touchmove', e => e.preventDefault(), { passive: false });
 
+seedTeam();
+renderGoal();
 syncHUD();
 
 /* ---------------- Headless test hook ---------------- */
@@ -799,8 +1179,33 @@ window.__dbg = {
   get maxParade() { return maxParade; },
   get speed() { return speed; },
   get best() { return best; },
+  get gems() { return gems; },
+  get seq() { return seq; },
+  get sequences() { return sequencesDone; },
+  get finished() { return finished; },
+  get goal() { return goal.map(c => TEAM[c].name); },
   get sprites() { const o = {}; for (const k in SPR) o[k] = !!SPR[k].ready; return o; },
   get stumbleT() { return stumbleT; },
+  nextGate() {
+    let bestG = null;
+    for (const o of objects) if (o.kind === 'gate' && !o.passed && (!bestG || o.z < bestG.z)) bestG = o;
+    if (!bestG) return null;
+    return {
+      z: bestG.z, split: bestG.split,
+      leftColor: TEAM[bestG.left.color].name, rightColor: TEAM[bestG.right.color].name,
+      leftCorrect: bestG.left.correct, rightCorrect: bestG.right.correct,
+      target: TEAM[goal[seq]].name
+    };
+  },
+  nextSaw() {
+    let bestB = null;
+    for (const o of objects) if (o.kind === 'barrier' && o.style === 'saw' && !o.passed && (!bestB || o.z < bestB.z)) bestB = o;
+    return bestB ? { z: bestB.z, lane: bestB.lane, cost: bestB.cost } : null;
+  },
+  warp(d) { // test helper: jump forward without triggering crossed objects
+    for (const o of objects) if (o.z < d + 1) o.passed = true;
+    distance = d; trails = [];
+  },
   start: start,
   move: move,
   hitBarrier: () => { stumbleT = STUMBLE_LEN; }
