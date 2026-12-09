@@ -77,9 +77,9 @@
   #distVal { font-size:19px; font-weight:900; line-height:1; }
   #distWrap .lbl { font-size:9px; font-weight:900; letter-spacing:2px; opacity:.85; }
   #popText {
-    top:22%; left:50%; transform:translate(-50%,-50%) scale(1);
-    font-size:54px; font-weight:900; color:#fff; opacity:0; text-align:center; white-space:nowrap;
-    text-shadow:0 4px 0 rgba(0,0,0,.25), 0 0 22px rgba(255,255,255,.6);
+    top:19%; left:50%; transform:translate(-50%,-50%) scale(1);
+    font-size:48px; font-weight:900; color:#fff; opacity:0; text-align:center; white-space:nowrap;
+    text-shadow:0 4px 0 rgba(0,0,0,.28), 0 0 22px rgba(255,255,255,.65);
     transition:opacity .15s;
   }
 
@@ -571,14 +571,14 @@ let lastTrailZ = 0;
 function marcherPos(i) {
   // Screen pos of marcher i (0 = leader), mirroring drawCrowd's layout.
   const leaderY = H * 0.84;
-  if (i === 0) return { x: laneCenterX(playerX + 1, leaderY), y: leaderY, sc: depthScale(leaderY) * 1.12 };
+  if (i === 0) return { x: laneCenterX(playerX + 1, leaderY), y: leaderY, sc: depthScale(leaderY) * 1.24 };
   const k = i - 1, perRow = 5;
   const row = Math.floor(k / perRow), col = k % perRow;
-  const back = 1.6 + row * 1.35;
-  const y = leaderY - back * H * 0.017;
-  const sc = depthScale(leaderY) * (1 - row * 0.09);
-  const spread = (roadHalfAt(leaderY) * 2 / 3) * 0.42;
-  const off = (col - (perRow - 1) / 2) * spread * 0.52 + Math.sin(k * 12.9898) * 4;
+  const back = 2.0 + row * 1.62;
+  const y = leaderY - back * H * 0.0175;
+  const sc = depthScale(leaderY) * 1.14 * (1 - row * 0.085);
+  const spread = (roadHalfAt(leaderY) * 2 / 3) * 0.56;
+  const off = (col - (perRow - 1) / 2) * spread * 0.54 + Math.sin(k * 12.9898) * 4.5;
   const x = laneCenterX(playerX + 1, leaderY) + off * (1 - row * 0.06);
   return { x: x, y: y, sc: sc };
 }
@@ -662,6 +662,34 @@ function drawFigure(x, y, sc, colorIdx, bobPhase, isLeader) {
   }
 }
 
+/* ---------------- Roadside fluttering flagpoles ---------------- */
+function drawRoadsideFlags() {
+  const seg = 34, firstIdx = Math.max(0, Math.floor(distance / seg));
+  const lastIdx = Math.min(Math.floor((FINISH_Z - 14) / seg), Math.floor((distance + DRAW_DIST) / seg));
+  for (let idx = firstIdx; idx <= lastIdx; idx++) {
+    const z = idx * seg + 14;
+    const rel = z - distance;
+    if (rel < 1 || rel > DRAW_DIST) continue;
+    const y = projY(rel), sc = depthScale(y), half = roadHalfAt(y) + 5 * sc;
+    const ph = 42 * sc + 8, pw = Math.max(1.8, 3.2 * sc);
+    for (let side = -1; side <= 1; side += 2) {
+      const px = vpX() + side * half;
+      ctx.fillStyle = '#3b3450';
+      ctx.fillRect(px - pw / 2, y - ph, pw, ph);
+      ctx.fillStyle = '#fff';
+      ctx.beginPath(); ctx.arc(px, y - ph, pw * 1.1, 0, 6.29); ctx.fill();
+      const wave = Math.sin(runTime * 7 + idx * 1.4 + side) * 3.5 * sc;
+      const fw = 18 * sc + 4, fh = 11 * sc + 2.5;
+      ctx.fillStyle = PALETTE[(idx + (side > 0 ? 2 : 0)) % PALETTE.length];
+      ctx.beginPath();
+      ctx.moveTo(px, y - ph + pw);
+      ctx.quadraticCurveTo(px - side * fw * 0.55, y - ph + pw + wave, px - side * fw, y - ph + pw + fh * 0.45 + wave);
+      ctx.lineTo(px, y - ph + pw + fh);
+      ctx.closePath(); ctx.fill();
+    }
+  }
+}
+
 /* ---------------- Colour gates ---------------- */
 function drawGateSide(gate, side) {
   const rel = gate.z - distance;
@@ -674,22 +702,33 @@ function drawGateSide(gate, side) {
   const span = Math.abs(cxB - cxA) + (half * 2 / 3);
   const x1 = Math.min(cxA, cxB) - span / 2, x2 = x1 + span;
   const col = TEAM[info.color].hex;
-  const topY = y - 74 * sc, postTop = y - 70 * sc;
-  const postW = Math.max(2.5, 9 * sc);
-  // posts in the gate colour (darkened base stripe for depth)
+  const topY = y - 78 * sc, postTop = y - 74 * sc;
+  const postW = Math.max(3, 10 * sc);
+  // glossy arched posts with cream finials
   for (const px of [x1, x2]) {
-    ctx.fillStyle = col; ctx.fillRect(px - postW / 2, postTop, postW, y - postTop);
-    ctx.fillStyle = 'rgba(0,0,0,.22)'; ctx.fillRect(px - postW / 2, y - 5 * sc, postW, 5 * sc);
+    ctx.fillStyle = col;
+    roundRect(px - postW / 2, postTop, postW, y - postTop, postW * 0.4); ctx.fill();
+    ctx.fillStyle = 'rgba(255,255,255,.35)';
+    ctx.fillRect(px - postW * 0.28, postTop + 4 * sc, postW * 0.28, y - postTop - 8 * sc);
+    ctx.fillStyle = 'rgba(0,0,0,.22)';
+    ctx.fillRect(px - postW / 2, y - 5 * sc, postW, 5 * sc);
+    ctx.fillStyle = '#fff';
+    ctx.beginPath(); ctx.arc(px, postTop, postW * 0.68, 0, 6.29); ctx.fill();
+    ctx.fillStyle = col;
+    ctx.beginPath(); ctx.arc(px, postTop, postW * 0.42, 0, 6.29); ctx.fill();
   }
-  // banner: solid gate colour, subtle top light
-  const bh = 30 * sc + 8;
-  ctx.fillStyle = col; ctx.fillRect(x1, topY, x2 - x1, bh);
-  ctx.fillStyle = 'rgba(255,255,255,.28)'; ctx.fillRect(x1, topY, x2 - x1, bh * 0.34);
-  ctx.fillStyle = 'rgba(0,0,0,.16)'; ctx.fillRect(x1, topY + bh - 4, x2 - x1, 4);
+  // glossy cloth banner with subtle scalloped lower fringe
+  const bh = 32 * sc + 8;
+  ctx.fillStyle = col;
+  roundRect(x1 - 2 * sc, topY, (x2 - x1) + 4 * sc, bh, 5 * sc); ctx.fill();
+  ctx.fillStyle = 'rgba(255,255,255,.32)';
+  roundRect(x1 - 1 * sc, topY, (x2 - x1) + 2 * sc, bh * 0.36, 4 * sc); ctx.fill();
+  ctx.fillStyle = 'rgba(0,0,0,.18)';
+  ctx.fillRect(x1, topY + bh - 4, x2 - x1, 4);
   if (info.correct && phase === 'play') {
-    // the gate the GOAL bar wants glows so the choice reads at speed
-    ctx.strokeStyle = 'rgba(255,255,255,.95)'; ctx.lineWidth = Math.max(2, 3.4 * sc);
-    ctx.strokeRect(x1 - 2, topY - 2, (x2 - x1) + 4, bh + 4);
+    // the gate the GOAL bar wants glows cleanly so the choice reads at speed
+    ctx.strokeStyle = 'rgba(255,255,255,.96)'; ctx.lineWidth = Math.max(2, 3.6 * sc);
+    roundRect(x1 - 2, topY - 2, (x2 - x1) + 4, bh + 4, 6 * sc); ctx.stroke();
   }
   // label: the marcher effect, on a dark pill so it reads on any colour
   ctx.font = '900 ' + Math.round(21 * sc + 7) + 'px "Arial Rounded MT Bold", Arial, sans-serif';
@@ -910,28 +949,28 @@ function drawCrowd() {
   const ffps = phase === 'play' ? 8 + speed * 0.35 : 10;
   for (let i = drawn - 1; i >= 0; i--) {
     const p = marcherPos(i + 1);
-    blobShadow(p.x, p.y + 2, FIG_W * p.sc * 0.66);
+    blobShadow(p.x, p.y + 2, FIG_W * p.sc * 0.72);
     const ffr = Math.floor(runTime * ffps + i * 1.7) % 8;
-    if (!drawSprite(FOLLOWER_STRIPS[i % 4], ffr, p.x, p.y, FIG_H * p.sc * 1.18)) {
-      drawFigure(p.x, p.y, p.sc, i + 1, i * 1.37, false);
+    if (!drawSprite(FOLLOWER_STRIPS[i % 4], ffr, p.x, p.y, FIG_H * p.sc * 1.38)) {
+      drawFigure(p.x, p.y, p.sc * 1.15, i + 1, i * 1.37, false);
     }
   }
   // leader: stumble strip while a hit reaction is running, else the
   // back-view run cycle; drawn figure is the fallback for both.
   const lp = marcherPos(0), lx = lp.x, lsc = lp.sc;
-  blobShadow(lx, leaderY + 2, FIG_W * lsc * 0.7);
+  blobShadow(lx, leaderY + 2, FIG_W * lsc * 0.78);
   let leaderDrawn = false;
   if (stumbleT > 0) {
     const sf = Math.min(5, Math.floor((STUMBLE_LEN - stumbleT) / STUMBLE_LEN * 6));
-    leaderDrawn = drawSprite('parade_lead_stumble', sf, lx, leaderY, FIG_H * lsc * 1.35);
+    leaderDrawn = drawSprite('parade_lead_stumble', sf, lx, leaderY, FIG_H * lsc * 1.56);
   }
   if (!leaderDrawn) {
     const lfps = phase === 'play' ? 8 + speed * 0.35 : 10;
-    leaderDrawn = drawSprite('parade_lead_back', Math.floor(runTime * lfps) % 8, lx, leaderY, FIG_H * lsc * 1.35);
+    leaderDrawn = drawSprite('parade_lead_back', Math.floor(runTime * lfps) % 8, lx, leaderY, FIG_H * lsc * 1.56);
   }
-  if (!leaderDrawn) drawFigure(lx, leaderY, lsc, 0, 0, true);
+  if (!leaderDrawn) drawFigure(lx, leaderY, lsc * 1.18, 0, 0, true);
   if (parade - 1 > drawn) {
-    const bx = lx + 44, by = leaderY - 66;
+    const bx = lx + 56, by = leaderY - (stumbleT > 0 ? 106 : 90);
     ctx.fillStyle = '#ff2e7e'; ctx.strokeStyle = '#fff'; ctx.lineWidth = 3;
     ctx.beginPath(); ctx.arc(bx, by, 21, 0, 6.29); ctx.fill(); ctx.stroke();
     ctx.fillStyle = '#fff'; ctx.font = '900 16px Arial, sans-serif';
@@ -994,9 +1033,10 @@ function showOver(win) {
   el('finalBest').textContent = best;
   el('over').classList.remove('hidden');
 }
-function gameOver() { showOver(false); }
+function gameOver() { playFinishSfx(false); showOver(false); }
 function finishRun() {
   finished = true;
+  playFinishSfx(true);
   bonus += parade * 10;                       // surviving-parade finish bonus
   score = parade * distance + bonus;
   if (score > peakScore) peakScore = score;
@@ -1027,14 +1067,17 @@ function applyGate(gate) {
       teamGrow(5, goal[sequencesDone % goal.length]);
       if (parade > maxParade) maxParade = parade;
       teamShrink(0);
+      playSeqDone();
       showPop('SEQUENCE! +300', true);
       burstConfetti(lx, H * 0.5, 50, true);
       newGoal();
     } else {
+      playGateMatch(seq);
       showPop('MATCH! ' + side.label, true);
       renderGoal();
     }
   } else {
+    playStumble();
     burstConfetti(lx, H * 0.62, 16, false);
     showPop(seq > 0 ? 'BROKEN! ' + side.label : side.label, false);
     seq = 0;
@@ -1047,6 +1090,7 @@ function applyBarrier(b) {
   parade = Math.max(0, parade - b.cost);
   teamShrink(0);
   stumbleT = STUMBLE_LEN;
+  playStumble();
   showPop('−' + b.cost, false);
   burstConfetti(laneCenterX(playerX + 1, H * 0.84), H * 0.66, 12, false);
   if (parade <= 0) gameOver();
@@ -1055,6 +1099,7 @@ function applyGem(g) {
   g.taken = true;
   gems++;
   bonus += 25;
+  playGemSfx();
   burstGems(laneCenterX(g.lane, H * 0.84), H * 0.8);
 }
 function update(dt) {
@@ -1086,6 +1131,7 @@ function render() {
   drawWater();
   drawIslands();
   drawTrack();
+  drawRoadsideFlags();
   drawTrails();
   drawFinish();
   const sorted = objects.slice().sort((a, b) => b.z - a.z);
@@ -1097,8 +1143,70 @@ function render() {
   drawCrowd();
   drawParticles();
 }
+
+/* ---------------- Soothing ASMR WebAudio (STYLE-LAW §6: zero voices, iOS-safe) ---------------- */
+let actx = null, audioUnlocked = false, breezeGain = null, nextMarchAt = 0, marchStep = 0;
+const MARCH_NOTES = [523.25, 659.25, 783.99, 659.25];
+function unlockAudio() {
+  try {
+    if (navigator.audioSession) navigator.audioSession.type = 'playback';
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    if (!actx) {
+      actx = new AC();
+      const b = actx.createBuffer(1, 1, 22050), s = actx.createBufferSource();
+      s.buffer = b; s.connect(actx.destination); s.start(0);
+      const nlen = actx.sampleRate * 2, nb = actx.createBuffer(1, nlen, actx.sampleRate), ch = nb.getChannelData(0);
+      let b0 = 0; for (let i = 0; i < nlen; i++) { b0 = b0 * 0.990 + (Math.random() * 2 - 1) * 0.010; ch[i] = b0 * 1.1; }
+      const ns = actx.createBufferSource(); ns.buffer = nb; ns.loop = true;
+      const lp = actx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 210;
+      breezeGain = actx.createGain(); breezeGain.gain.value = 0.0001;
+      ns.connect(lp); lp.connect(breezeGain); breezeGain.connect(actx.destination); ns.start();
+    }
+    if (actx.state === 'suspended') actx.resume();
+    audioUnlocked = true;
+  } catch (e) {}
+}
+function playChime(f0, f1, dur, vol, type, delay) {
+  if (!actx || actx.state !== 'running') return;
+  try {
+    const t0 = actx.currentTime + (delay || 0), o = actx.createOscillator(), g = actx.createGain();
+    const lp = actx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 1800;
+    o.type = type || 'sine'; o.frequency.setValueAtTime(f0, t0);
+    if (f1 && f1 !== f0) o.frequency.exponentialRampToValueAtTime(f1, t0 + dur * 0.8);
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.linearRampToValueAtTime(vol || 0.024, t0 + 0.012);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    o.connect(lp); lp.connect(g); g.connect(actx.destination); o.start(t0); o.stop(t0 + dur + 0.02);
+  } catch (e) {}
+}
+function tickMarchAudio(now) {
+  if (!actx || actx.state !== 'running') return;
+  try {
+    if (breezeGain) breezeGain.gain.setTargetAtTime(phase === 'play' ? 0.012 : 0.0001, actx.currentTime, 0.25);
+    if (phase === 'play' && now >= nextMarchAt) {
+      playChime(MARCH_NOTES[marchStep % MARCH_NOTES.length], null, 0.16, 0.011, 'sine', 0);
+      marchStep++;
+      nextMarchAt = now + 340;
+    }
+  } catch (e) {}
+}
+function playGateMatch(seqIdx) {
+  const f = [523.25, 659.25, 783.99, 1046.5][Math.min(seqIdx, 3)];
+  playChime(f, f * 1.12, 0.22, 0.032, 'sine');
+}
+function playSeqDone() {
+  [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => playChime(f, f, 0.34, 0.03, 'sine', i * 0.055));
+}
+function playStumble() { playChime(175, 84, 0.20, 0.045, 'triangle'); }
+function playGemSfx() { playChime(987.77, 1318.5, 0.15, 0.026, 'sine'); }
+function playFinishSfx(win) {
+  const seq = win ? [523.25, 659.25, 783.99, 1046.5, 1318.5] : [349.23, 293.66, 220.0];
+  seq.forEach((f, i) => playChime(f, f, 0.36, 0.03, 'sine', i * 0.085));
+}
 let lastT = 0;
 function loop(t) {
+  tickMarchAudio(t);
   const dt = Math.min(0.05, (t - lastT) / 1000 || 0.016);
   lastT = t;
   update(dt);
@@ -1112,6 +1220,7 @@ function move(dir) {
   lane = Math.max(0, Math.min(2, lane + dir));
 }
 function start() {
+  unlockAudio();
   parade = START_PARADE; maxParade = START_PARADE;
   distance = 0; score = 0; bonus = 0; peakScore = 0; speed = 11; lane = 1; playerX = 0;
   gems = 0; sequencesDone = 0; finished = false; stumbleT = 0;
@@ -1136,7 +1245,8 @@ window.addEventListener('keydown', e => {
 
 // Swipe / drag lane changes via Pointer Events (no buttons over the road).
 let pDown = null, pLastX = 0;
-canvas.addEventListener('pointerdown', e => { pDown = { x: e.clientX, id: e.pointerId }; pLastX = e.clientX; });
+canvas.addEventListener('pointerdown', e => { unlockAudio(); pDown = { x: e.clientX, id: e.pointerId }; pLastX = e.clientX; });
+canvas.addEventListener('touchstart', unlockAudio, { passive: true });
 canvas.addEventListener('pointermove', e => {
   if (!pDown || e.pointerId !== pDown.id || phase !== 'play') return;
   const dx = e.clientX - pLastX;
@@ -1185,6 +1295,7 @@ window.__dbg = {
   get finished() { return finished; },
   get goal() { return goal.map(c => TEAM[c].name); },
   get sprites() { const o = {}; for (const k in SPR) o[k] = !!SPR[k].ready; return o; },
+  get audioUnlocked() { return audioUnlocked; },
   get stumbleT() { return stumbleT; },
   nextGate() {
     let bestG = null;
