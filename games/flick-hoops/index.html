@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Flick Hoops</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{width:100%;height:100%;overflow:hidden;background:#a5ded6;touch-action:none;overscroll-behavior:none}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#1e6b79;
+       display:flex;align-items:center;justify-content:center}
+  #wrap{position:relative;width:100vw;height:100dvh;max-width:520px;margin:0 auto}
+  canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+  .overlay{position:absolute;inset:0;z-index:1200;display:flex;flex-direction:column;
+           align-items:center;justify-content:center;gap:16px;text-align:center;
+           background:linear-gradient(180deg,#b7e6de,#a5ded6);padding:24px;touch-action:none}
+  .overlay h1{font-size:44px;letter-spacing:1px;color:#f26522}
+  .overlay h2{font-size:34px;color:#f26522}
+  .overlay p{font-size:17px;line-height:1.45;color:#2b5d66;max-width:300px}
+  .bigbtn{z-index:1300;pointer-events:auto;cursor:pointer;border:none;border-radius:999px;
+          background:#f26522;color:#fff;
+          font-size:22px;font-weight:800;padding:15px 42px;letter-spacing:.5px;
+          box-shadow:0 4px 0 #c74e15;touch-action:none}
+  .bigbtn:active{transform:translateY(3px);box-shadow:0 1px 0 #c74e15}
+  .hidden{display:none!important}
+  #banner{position:absolute;left:0;right:0;top:34%;z-index:1150;pointer-events:none;
+          text-align:center;font-size:40px;font-weight:900;color:#1e6b79;
+          opacity:0;transition:opacity .18s}
+  #hint{position:absolute;left:0;right:0;bottom:calc(12px + env(safe-area-inset-bottom));
+        z-index:1100;pointer-events:none;text-align:center;font-size:14px;font-weight:600;color:rgba(30,107,121,.75)}
+</style>
+</head>
+<body>
+<div id="wrap">
+  <canvas id="game"></canvas>
+
+  <div id="banner"></div>
+  <div id="hint" class="hidden">Drag up &amp; release to shoot</div>
+
+  <div id="menu" class="overlay">
+    <h1>FLICK<br>HOOPS</h1>
+    <p>Drag anywhere and release to flick the ball. Follow the dotted arc, drop it through the rim — swishes pay extra.</p>
+    <p>Consecutive makes grow your multiplier. Your first miss of a run is forgiven!</p>
+    <button class="bigbtn" id="startBtn">TAP TO PLAY</button>
+    <p id="menuBest" style="font-size:15px;color:#2b7d8e"></p>
+  </div>
+
+  <div id="over" class="overlay hidden">
+    <h2>GAME OVER</h2>
+    <p id="overScore" style="font-size:26px;font-weight:800;color:#1e6b79"></p>
+    <p id="overBest"></p>
+    <button class="bigbtn" id="retryBtn">PLAY AGAIN</button>
+  </div>
+</div>
+
+<script>
+"use strict";
+/* ================= Flick Hoops — original drag-flick basketball =================
+   Virtual space: 390 x 844 (portrait phone). Canvas is scaled to fill the
+   wrapper exactly (letterbox-free on portrait phones); all physics run in
+   virtual pixels / seconds. */
+
+// ---------- constants ----------
+const VW = 390, VH = 844;
+const FLOOR_Y = VH - 46;
+const GRAV = 1550;                 // px/s^2
+const BALL_R = 18;
+const RIM_HALF = 29;               // rim opening half-width (58 wide vs 36 ball)
+const RIM_TIP_R = 4;
+const DRAG_SCALE = 5.2;            // drag px -> launch px/s
+const MAX_SPEED = 1750;
+
+// ---------- visual-only constants (FRVR-style restyle; physics above unchanged) ----------
+const VIS_BALL_R = 55;             // drawn ball radius (~110px across, as in the original)
+const BOARD_W = 280;               // backboard: ~72% of screen width
+const BOARD_H = 253;               // backboard: ~30% of screen height
+const BOARD_BELOW_RIM = 30;        // board extends this far below the rim line
+const FLOOR_TOP = VH - 110;        // court trapezoid top edge (floor = bottom ~13%)
+const COL_AQUA_TOP = '#b7e6de', COL_AQUA_BOT = '#a5ded6';
+const COL_FLOOR = '#1e6b79', COL_BOARD = '#2b7d8e', COL_BOARD_DARK = '#26707f';
+const COL_ORANGE = '#f26522', COL_BROWN = '#4a2c14', COL_YELLOW = '#ffdd00';
+
+// ---------- sprite drop-in layer (real art replaces canvas art when present) ----------
+// Finished transparent PNGs dropped into assets/ next to this page are picked
+// up automatically — no code change needed for the swap:
+//   assets/hoop.png         backboard + rim + net assembly
+//   assets/ball_spin.png    ball (single square image, or a horizontal frame strip)
+//   assets/player_sheet.png shooter character sheet (first frame cell is used)
+// While a file is absent the loader keeps retrying, and every draw path falls
+// back to the original canvas-drawn art, unchanged. Physics, scoring and
+// __dbg are untouched by this layer.
+const SPRITES = {
+  hoop:   { src: 'assets/hoop.png',         img: null },
+  ball:   { src: 'assets/ball_spin.png',   img: null },
+  player: { src: 'assets/player_sheet.png', img: null }
+};
+function spriteReady(entry){ return !!(entry && entry.img && entry.img.complete && entry.img.naturalWidth > 0); }
+function loadSprite(entry){
+  const img = new Image();
+  img.onload = () => { entry.img = img; };
+  img.onerror = () => { setTimeout(() => loadSprite(entry), 2500); };  // arm for a later file drop
+  img.src = entry.src;
+}
+for (const key in SPRITES) loadSprite(SPRITES[key]);
+
+const canvas = document.getElementById('game');
+const ctx = canvas.getContext('2d');
+let scaleX = 1, scaleY = 1, dpr = 1;
+
+function resize(){
+  const w = canvas.clientWidth || window.innerWidth;
+  const h = canvas.clientHeight || window.innerHeight;
+  dpr = Math.min(2, window.devicePixelRatio || 1);
+  canvas.width  = Math.round(w * dpr);
+  canvas.height = Math.round(h * dpr);
+  scaleX = canvas.width / VW;
+  scaleY = canvas.height / VH;
+}
+window.addEventListener('resize', resize);
+
+// ---------- state ----------
+let phase = 'menu';                // 'menu' | 'aim' | 'flight' | 'over'
+let score = 0, streak = 0, multiplier = 1;
+let makes = 0;                     // total baskets this run (drawn on the board)
+let best = 0;
+try { best = parseInt(localStorage.getItem('flickHoopsBest') || '0', 10) || 0; } catch(e){ best = 0; }
+
+let forgivenUsed = false;          // first miss of a run is free
+let ball = { x: VW/2, y: VH-190, vx: 0, vy: 0, rot: 0, spinning: false };
+let hoop = { x: 250, y: 360 };     // hoop.y = rim line, hoop.x = rim centre
+let touched = false;               // rim/board contact on current shot (kills swish)
+let scoredThisShot = false;
+let shotTimer = 0, resolveTimer = -1, resolveKind = null;
+let netSway = 0, netKick = 0;
+let floaters = [];                 // {x,y,text,color,t,big}
+
+function boardX(){ return hoop.x + RIM_HALF + 7; }        // backboard face x
+function rimLeftX(){ return hoop.x - RIM_HALF; }
+
+function placeHoop(first){
+  // Vary x and height after every make. Keep the board on-court and the
+  // shot reachable from a fresh ball spawn.
+  hoop.x = 120 + Math.random() * 185;                     // 120..305
+  hoop.y = 250 + Math.random() * 240;                     // 250..490
+  if (first){ hoop.x = 245; hoop.y = 340; }
+}
+function spawnBall(){
+  ball.x = 55 + Math.random() * 180;                      // left-ish half
+  if (Math.abs(ball.x - hoop.x) < 70) ball.x = Math.max(45, hoop.x - 130);
+  ball.y = FLOOR_TOP - VIS_BALL_R + 1;   // resting ball sits on the floor line (visual)
+  ball.vx = 0; ball.vy = 0; ball.rot = 0;
+  touched = false; scoredThisShot = false;
+  shotTimer = 0; resolveTimer = -1; resolveKind = null;
+}
+function saveBest(){
+  if (score > best){ best = score; try { localStorage.setItem('flickHoopsBest', String(best)); } catch(e){} }
+}
+
+// ---------- HUD / overlays ----------
+const $ = id => document.getElementById(id);
+const menuEl=$('menu'), overEl=$('over'), bannerEl=$('banner'), hintEl=$('hint');
+let bannerTimer = null;
+function showBanner(text, color){
+  bannerEl.textContent = text;
+  if (color) bannerEl.style.color = color;
+  bannerEl.style.opacity = '1';
+  clearTimeout(bannerTimer);
+  bannerTimer = setTimeout(()=>{ bannerEl.style.opacity='0'; }, 1300);
+}
+/* Score / best / streak are drawn ON the backboard in canvas (drawHoop) —
+   there is no separate HUD strip anymore. */
+function startRun(){
+  score = 0; streak = 0; multiplier = 1; makes = 0; forgivenUsed = false;
+  floaters = [];
+  placeHoop(true); spawnBall();
+  phase = 'aim';
+  menuEl.classList.add('hidden'); overEl.classList.add('hidden');
+  hintEl.classList.remove('hidden');
+}
+function gameOver(){
+  phase = 'over';
+  saveBest();
+  $('overScore').textContent = 'Score: ' + score;
+  $('overBest').textContent = 'Best: ' + best + (score >= best && score > 0 ? '  — new best!' : '');
+  overEl.classList.remove('hidden'); hintEl.classList.add('hidden');
+}
+$('startBtn').addEventListener('click', startRun);
+$('retryBtn').addEventListener('click', startRun);
+$('menuBest').textContent = best > 0 ? ('Best score: ' + best) : '';
+
+// ---------- shooting ----------
+function clampSpeed(vx, vy){
+  const s = Math.hypot(vx, vy);
+  if (s > MAX_SPEED){ vx *= MAX_SPEED/s; vy *= MAX_SPEED/s; }
+  return [vx, vy];
+}
+function launch(vx, vy){
+  if (phase !== 'aim') return false;
+  [vx, vy] = clampSpeed(vx, vy);
+  if (vy > -120) return false;                 // must be a real upward flick
+  ball.vx = vx; ball.vy = vy;
+  touched = false; scoredThisShot = false;
+  shotTimer = 0; resolveTimer = -1;
+  phase = 'flight';
+  dragging = null;
+  hintEl.classList.add('hidden');
+  return true;
+}
+
+// drag state (Pointer Events, single active pointerId)
+let dragging = null;   // {id, sx, sy, cx, cy}
+function toVirtual(e){
+  const r = canvas.getBoundingClientRect();
+  return { x: (e.clientX - r.left) / r.width * VW, y: (e.clientY - r.top) / r.height * VH };
+}
+function dragVelocity(){
+  if (!dragging) return [0,0];
+  return clampSpeed((dragging.cx - dragging.sx) * DRAG_SCALE,
+                    (dragging.cy - dragging.sy) * DRAG_SCALE);
+}
+canvas.addEventListener('pointerdown', e => {
+  if (phase !== 'aim' || dragging) return;
+  const p = toVirtual(e);
+  dragging = { id: e.pointerId, sx: p.x, sy: p.y, cx: p.x, cy: p.y };
+  try { canvas.setPointerCapture(e.pointerId); } catch(err){}
+  e.preventDefault();
+});
+canvas.addEventListener('pointermove', e => {
+  if (!dragging || e.pointerId !== dragging.id) return;
+  const p = toVirtual(e);
+  dragging.cx = p.x; dragging.cy = p.y;
+  e.preventDefault();
+});
+function endDrag(e, cancelled){
+  if (!dragging || e.pointerId !== dragging.id) return;
+  const [vx, vy] = dragVelocity();
+  dragging = null;
+  if (!cancelled) launch(vx, vy);
+  e.preventDefault();
+}
+canvas.addEventListener('pointerup',     e => endDrag(e, false));
+canvas.addEventListener('pointercancel', e => endDrag(e, true));
+
+// block browser gestures / double-tap zoom
+document.addEventListener('touchmove', e => e.preventDefault(), { passive:false });
+document.addEventListener('gesturestart', e => e.preventDefault());
+document.addEventListener('dblclick', e => e.preventDefault());
+let lastTouchEnd = 0;
+document.addEventListener('touchend', e => {
+  const now = Date.now();
+  if (now - lastTouchEnd <= 300) e.preventDefault();
+  lastTouchEnd = now;
+}, { passive:false });
+
+// ---------- physics ----------
+function circleSegBounce(cx, cy, x1, y1, x2, y2, extraR, rest){
+  // Ball vs segment (backboard). Returns true on contact.
+  const dx = x2-x1, dy = y2-y1, len2 = dx*dx + dy*dy || 1;
+  let t = ((cx-x1)*dx + (cy-y1)*dy) / len2; t = Math.max(0, Math.min(1, t));
+  const px = x1 + dx*t, py = y1 + dy*t;
+  let nx = cx-px, ny = cy-py;
+  const d = Math.hypot(nx, ny), minD = BALL_R + extraR;
+  if (d >= minD || d === 0) return false;
+  nx/=d; ny/=d;
+  ball.x = px + nx*minD; ball.y = py + ny*minD;
+  const vn = ball.vx*nx + ball.vy*ny;
+  if (vn < 0){ ball.vx -= (1+rest)*vn*nx; ball.vy -= (1+rest)*vn*ny; }
+  return true;
+}
+function rimTipBounce(tx, ty){
+  let nx = ball.x-tx, ny = ball.y-ty;
+  const d = Math.hypot(nx, ny), minD = BALL_R + RIM_TIP_R;
+  if (d >= minD || d === 0) return false;
+  nx/=d; ny/=d;
+  ball.x = tx + nx*minD; ball.y = ty + ny*minD;
+  const vn = ball.vx*nx + ball.vy*ny;
+  if (vn < 0){
+    ball.vx -= 1.55*vn*nx; ball.vy -= 1.55*vn*ny;   // bouncy rim, ~0.55 restitution
+    ball.vx *= 0.92; ball.vy *= 0.92;
+  }
+  return true;
+}
+
+function scheduleResolve(kind, delay){ if (resolveTimer < 0){ resolveKind = kind; resolveTimer = delay; } }
+
+function onScore(){
+  scoredThisShot = true;
+  const swish = !touched;
+  streak += 1;
+  multiplier = Math.min(5, 1 + Math.floor((streak - 1) / 2));  // grows every 2 makes
+  const earned = (2 + (swish ? 1 : 0)) * multiplier;
+  score += earned;
+  makes += 1;
+  saveBest();
+  netKick = 1;
+  // big white "+N" floater rising from just under the net, as in the original
+  floaters.push({ x: hoop.x, y: hoop.y + 58, color: '#ffffff',
+                  text: '+' + earned, t: 0, big: true });
+  if (swish) showBanner('SWISH!', '#1e6b79');
+  scheduleResolve('make', 0.55);
+}
+function onMiss(){
+  if (!forgivenUsed){
+    forgivenUsed = true;
+    streak = 0; multiplier = 1;
+    showBanner('Saved!', '#1e6b79');
+    floaters.push({ x: ball.x, y: ball.y - 40, color:'#1e6b79', text:'First miss forgiven', t:0 });
+    scheduleResolve('saved', 0.5);
+  } else {
+    scheduleResolve('miss', 0.35);
+  }
+}
+function resolveShot(){
+  const kind = resolveKind; resolveKind = null; resolveTimer = -1;
+  if (kind === 'make'){ placeHoop(false); spawnBall(); phase = 'aim'; }
+  else if (kind === 'saved'){ spawnBall(); phase = 'aim'; }
+  else if (kind === 'miss'){ gameOver(); }
+}
+
+function stepPhysics(dt){
+  if (phase !== 'flight') return;
+  shotTimer += dt;
+  const prevY = ball.y, prevX = ball.x;
+  ball.vy += GRAV * dt;
+  ball.x += ball.vx * dt;
+  ball.y += ball.vy * dt;
+  ball.rot += ball.vx * dt / BALL_R;
+
+  // walls / ceiling
+  if (ball.x < BALL_R){ ball.x = BALL_R; ball.vx = Math.abs(ball.vx)*0.62; }
+  if (ball.x > VW-BALL_R){ ball.x = VW-BALL_R; ball.vx = -Math.abs(ball.vx)*0.62; }
+  if (ball.y < BALL_R){ ball.y = BALL_R; ball.vy = Math.abs(ball.vy)*0.55; }
+
+  // backboard (segment just right of the rim, above the rim line)
+  const bx = boardX();
+  if (circleSegBounce(ball.x, ball.y, bx, hoop.y - 82, bx, hoop.y + 2, 3, 0.55)) touched = true;
+  // rim tips: left tip is free; right tip sits at the board face
+  if (rimTipBounce(rimLeftX(), hoop.y)) touched = true;
+  if (rimTipBounce(bx - 3, hoop.y)) touched = true;
+
+  // score: centre crosses the rim line downward, inside the opening,
+  // and it was above the line last step (can't score from underneath)
+  if (!scoredThisShot && ball.vy > 0 &&
+      prevY <= hoop.y && ball.y > hoop.y &&
+      ball.x > rimLeftX() + 4 && ball.x < bx - 7){
+    onScore();
+  }
+
+  // floor
+  if (ball.y + BALL_R > FLOOR_Y){
+    ball.y = FLOOR_Y - BALL_R;
+    if (Math.abs(ball.vy) > 90) ball.vy = -ball.vy * 0.52; else ball.vy = 0;
+    ball.vx *= 0.82;
+    if (!scoredThisShot) onMiss(); else scheduleResolve('make', 0.25);
+  }
+  // safety: a shot that never resolves still ends
+  if (shotTimer > 4.5 && resolveTimer < 0){
+    if (scoredThisShot) scheduleResolve('make', 0.1); else onMiss();
+  }
+  if (resolveTimer >= 0){
+    resolveTimer -= dt;
+    if (resolveTimer <= 0) resolveShot();
+  }
+}
+
+// ---------- drawing ----------
+function drawCourt(){
+  // flat pale aqua background, empty otherwise
+  const g = ctx.createLinearGradient(0,0,0,VH);
+  g.addColorStop(0, COL_AQUA_TOP); g.addColorStop(1, COL_AQUA_BOT);
+  ctx.fillStyle = g; ctx.fillRect(0,0,VW,VH);
+  // perspective trapezoid floor across the bottom ~13%, deep teal,
+  // thin orange line along its top edge — nothing else on the floor
+  const inset = 28;
+  ctx.fillStyle = COL_FLOOR;
+  ctx.beginPath();
+  ctx.moveTo(inset, FLOOR_TOP); ctx.lineTo(VW-inset, FLOOR_TOP);
+  ctx.lineTo(VW, VH); ctx.lineTo(0, VH);
+  ctx.closePath(); ctx.fill();
+  ctx.strokeStyle = COL_ORANGE; ctx.lineWidth = 4; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.moveTo(inset, FLOOR_TOP); ctx.lineTo(VW-inset, FLOOR_TOP); ctx.stroke();
+}
+function drawCrownIcon(x, y, s){
+  // small white crown glyph (line icon, filled silhouette reads at small size)
+  ctx.fillStyle = '#ffffff';
+  ctx.beginPath();
+  ctx.moveTo(x, y+s*0.85);
+  ctx.lineTo(x, y+s*0.25); ctx.lineTo(x+s*0.28, y+s*0.55);
+  ctx.lineTo(x+s*0.5, y); ctx.lineTo(x+s*0.72, y+s*0.55);
+  ctx.lineTo(x+s, y+s*0.25); ctx.lineTo(x+s, y+s*0.85);
+  ctx.closePath(); ctx.fill();
+  ctx.fillRect(x, y+s*0.95, s, s*0.14);
+}
+function drawBasketIcon(x, y, s){
+  // small white basket/hoop glyph: rim ellipse + tapering net lines
+  ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 1.8;
+  ctx.beginPath(); ctx.ellipse(x+s/2, y+s*0.18, s/2, s*0.14, 0, 0, Math.PI*2); ctx.stroke();
+  for (let i=0;i<=2;i++){
+    const fx = x + (i/2)*s, txp = x + s*0.5 + (i-1)*s*0.22;
+    ctx.beginPath(); ctx.moveTo(fx, y+s*0.24); ctx.lineTo(txp, y+s*0.95); ctx.stroke();
+  }
+  ctx.beginPath(); ctx.moveTo(x+s*0.18, y+s*0.6); ctx.lineTo(x+s*0.82, y+s*0.6); ctx.stroke();
+}
+function drawHoop(){
+  const bx = boardX(), hy = hoop.y;
+  netSway *= 0.94; netSway += netKick * 0.6; netKick *= 0.88;
+  // ONE assembly: board + square + rim + net all move with hoop.x / hoop.y.
+  const bl = hoop.x - BOARD_W/2, bt = hy + BOARD_BELOW_RIM - BOARD_H;
+  const br = bl + BOARD_W, bb = bt + BOARD_H;
+
+  // Sprite drop-in: hoop.png replaces the whole canvas-drawn assembly.
+  // It is scaled to the board width and stretched over the board rect,
+  // extended down to the net bottom (rim + 42), so drop-in art should be
+  // framed with the board top at the image top, the net bottom at the
+  // image bottom, the rim centred horizontally and its rim line at
+  // (BOARD_H - BOARD_BELOW_RIM) / (BOARD_H + 12) of the image height —
+  // that lands the image's rim exactly on the physics rim (hoop.x/hoop.y),
+  // which does not move. The score/best/makes overlays are game UI, not
+  // art, so they are still drawn on top of the sprite.
+  if (spriteReady(SPRITES.hoop)){
+    ctx.fillStyle = 'rgba(30,107,121,0.16)';
+    ctx.beginPath();
+    ctx.moveTo(bl, bt); ctx.lineTo(br, bt);
+    ctx.lineTo(br - 84, bb + 168); ctx.lineTo(bl - 84, bb + 168);
+    ctx.closePath(); ctx.fill();
+    ctx.drawImage(SPRITES.hoop.img, bl, bt, BOARD_W, BOARD_H + 12);
+    ctx.fillStyle = '#ffffff'; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+    ctx.font = '900 ' + Math.round(BOARD_H * 0.15) + 'px system-ui,sans-serif';
+    ctx.fillText(String(score), hoop.x + BOARD_W * 0.14, bt + BOARD_H * 0.24);
+    if (multiplier > 1){
+      ctx.fillStyle = COL_YELLOW; ctx.textAlign = 'center';
+      ctx.font = '900 30px system-ui,sans-serif';
+      ctx.fillText('×' + multiplier, hoop.x, hy - 36 + 11);
+    }
+    const ix2 = Math.max(8, bl + 18);
+    ctx.textAlign = 'left'; ctx.fillStyle = '#ffffff';
+    ctx.font = '700 17px system-ui,sans-serif';
+    drawCrownIcon(ix2, bb - 58, 20);
+    ctx.fillText(String(Math.max(best, score)), ix2 + 28, bb - 42);
+    drawBasketIcon(ix2, bb - 32, 20);
+    ctx.fillText(String(makes), ix2 + 28, bb - 16);
+    return;
+  }
+
+  // long soft diagonal shadow down-left onto the background
+  ctx.fillStyle = 'rgba(30,107,121,0.16)';
+  ctx.beginPath();
+  ctx.moveTo(bl, bt); ctx.lineTo(br, bt);
+  ctx.lineTo(br - 84, bb + 168); ctx.lineTo(bl - 84, bb + 168);
+  ctx.closePath(); ctx.fill();
+
+  // board body: dark teal with a subtle two-tone vertical split
+  ctx.fillStyle = COL_BOARD; ctx.fillRect(bl, bt, BOARD_W, BOARD_H);
+  ctx.fillStyle = COL_BOARD_DARK; ctx.fillRect(hoop.x, bt, BOARD_W/2, BOARD_H);
+  // borders: dark-brown outer, orange inner
+  ctx.strokeStyle = COL_BROWN; ctx.lineWidth = 7; ctx.strokeRect(bl, bt, BOARD_W, BOARD_H);
+  ctx.strokeStyle = COL_ORANGE; ctx.lineWidth = 4; ctx.strokeRect(bl+11, bt+11, BOARD_W-22, BOARD_H-22);
+
+  // current score: huge bold white numeral, upper-center/right of the board
+  ctx.fillStyle = '#ffffff'; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+  ctx.font = '900 ' + Math.round(BOARD_H * 0.15) + 'px system-ui,sans-serif';
+  ctx.fillText(String(score), hoop.x + BOARD_W * 0.14, bt + BOARD_H * 0.24);
+
+  // yellow shooting square; the rim bar hangs off its bottom edge
+  const sqW = BOARD_W * 0.34, sqH = 72;
+  ctx.strokeStyle = COL_YELLOW; ctx.lineWidth = 5;
+  ctx.strokeRect(hoop.x - sqW/2, hy - sqH, sqW, sqH);
+  // streak multiplier inside the square, like the original's multiplier box
+  if (multiplier > 1){
+    ctx.fillStyle = COL_YELLOW; ctx.textAlign = 'center';
+    ctx.font = '900 30px system-ui,sans-serif';
+    ctx.fillText('×' + multiplier, hoop.x, hy - sqH/2 + 11);
+  }
+
+  // lower-left: crown + BEST, basket icon + baskets made this run
+  const ix = Math.max(8, bl + 18);
+  ctx.textAlign = 'left'; ctx.fillStyle = '#ffffff';
+  ctx.font = '700 17px system-ui,sans-serif';
+  drawCrownIcon(ix, bb - 58, 20);
+  ctx.fillText(String(Math.max(best, score)), ix + 28, bb - 42);
+  drawBasketIcon(ix, bb - 32, 20);
+  ctx.fillText(String(makes), ix + 28, bb - 16);
+
+  // net: white criss-cross diamond mesh tapering down from the rim
+  ctx.strokeStyle = 'rgba(255,255,255,0.9)'; ctx.lineWidth = 1.8;
+  const sway = netSway * 7, netBot = hy + 42, netHalfBot = 15;
+  for (let i=0;i<=4;i++){
+    const fx = rimLeftX() + (i/4)*(2*RIM_HALF);
+    const txp = hoop.x - netHalfBot + (i/4)*(2*netHalfBot) + sway;
+    ctx.beginPath(); ctx.moveTo(fx, hy+3); ctx.lineTo(txp, netBot); ctx.stroke();
+    const fx2 = rimLeftX() + (i/4)*(2*RIM_HALF);
+    const tx2 = hoop.x + netHalfBot - (i/4)*(2*netHalfBot) + sway;
+    ctx.beginPath(); ctx.moveTo(fx2, hy+3); ctx.lineTo(tx2, netBot); ctx.stroke();
+  }
+  ctx.beginPath();
+  ctx.moveTo(hoop.x - 21 + sway*0.5, hy + 22); ctx.lineTo(hoop.x + 21 + sway*0.5, hy + 22);
+  ctx.stroke();
+
+  // rim bar (exact physics opening: rimLeftX .. board face)
+  ctx.strokeStyle = COL_ORANGE; ctx.lineWidth = 6; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.moveTo(rimLeftX(), hy); ctx.lineTo(bx-2, hy); ctx.stroke();
+  ctx.fillStyle = COL_ORANGE;
+  ctx.beginPath(); ctx.arc(rimLeftX(), hy, RIM_TIP_R+1, 0, Math.PI*2); ctx.fill();
+}
+function drawPlayer(){
+  // Sprite drop-in: player_sheet.png is the shooter, standing on the floor
+  // at bottom-center-left near the ball spawn. A wide sheet is treated as a
+  // horizontal strip and its first frame cell is used. Absent = no character
+  // (the original game has none), so there is nothing to fall back to.
+  if (!spriteReady(SPRITES.player)) return;
+  const img = SPRITES.player.img;
+  let cellW = img.naturalWidth;
+  if (img.naturalWidth > img.naturalHeight * 1.2){
+    const frames = Math.max(1, Math.round(img.naturalWidth / img.naturalHeight));
+    cellW = img.naturalWidth / frames;
+  }
+  const H = 190, W = H * cellW / img.naturalHeight;
+  const cx = VW * 0.30, feetY = FLOOR_TOP + 6;
+  ctx.drawImage(img, 0, 0, cellW, img.naturalHeight, cx - W/2, feetY - H, W, H);
+}
+function drawBall(){
+  // soft shadow on the floor (under the resting ball it sits on the floor line)
+  if (phase === 'aim'){
+    ctx.fillStyle = 'rgba(30,107,121,0.22)';
+    ctx.beginPath(); ctx.ellipse(ball.x, FLOOR_TOP + 5, VIS_BALL_R * 0.88, 7, 0, 0, Math.PI*2); ctx.fill();
+  } else {
+    const hgt = Math.max(0, FLOOR_Y - BALL_R - ball.y);
+    const sc = Math.max(0.25, 1 - hgt/700);
+    ctx.fillStyle = 'rgba(30,107,121,0.22)';
+    ctx.beginPath(); ctx.ellipse(ball.x, FLOOR_Y + 10, VIS_BALL_R * sc, 6 * sc + 1, 0, 0, Math.PI*2); ctx.fill();
+  }
+  // Sprite drop-in: ball_spin.png replaces the canvas-drawn ball.
+  // A wide image is treated as a horizontal spin strip (frame advances with
+  // the ball's existing spin angle); a square image is drawn whole and
+  // rotated by that same spin angle.
+  if (spriteReady(SPRITES.ball)){
+    const img = SPRITES.ball.img, R = VIS_BALL_R;
+    ctx.save(); ctx.translate(ball.x, ball.y);
+    if (img.naturalWidth > img.naturalHeight * 1.2){
+      const frames = Math.max(1, Math.round(img.naturalWidth / img.naturalHeight));
+      const cellW = img.naturalWidth / frames;
+      const fi = Math.abs(Math.floor(ball.rot * 2)) % frames;
+      ctx.drawImage(img, fi * cellW, 0, cellW, img.naturalHeight, -R, -R, R * 2, R * 2);
+    } else {
+      ctx.rotate(ball.rot * BALL_R / VIS_BALL_R);
+      ctx.drawImage(img, -R, -R, R * 2, R * 2);
+    }
+    ctx.restore();
+    return;
+  }
+  // drawn big (VIS_BALL_R) over the unchanged physics core (BALL_R);
+  // rotation scaled so the surface speed matches the physics spin
+  ctx.save(); ctx.translate(ball.x, ball.y); ctx.rotate(ball.rot * BALL_R / VIS_BALL_R);
+  const R = VIS_BALL_R;
+  const g = ctx.createRadialGradient(-R*0.38, -R*0.38, R*0.1, 0, 0, R + 2);
+  g.addColorStop(0, '#ffffff'); g.addColorStop(0.25, '#ff9a4d');
+  g.addColorStop(0.62, COL_ORANGE); g.addColorStop(1, '#d14d12');
+  ctx.fillStyle = g;
+  ctx.beginPath(); ctx.arc(0, 0, R, 0, Math.PI*2); ctx.fill();
+  ctx.strokeStyle = COL_BROWN; ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.arc(0, 0, R - 1.5, 0, Math.PI*2); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(-R, 0); ctx.lineTo(R, 0); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(0, -R); ctx.lineTo(0, R); ctx.stroke();
+  ctx.beginPath(); ctx.arc(-R*1.15, 0, R*0.95, -0.9, 0.9); ctx.stroke();
+  ctx.beginPath(); ctx.arc( R*1.15, 0, R*0.95, Math.PI-0.9, Math.PI+0.9); ctx.stroke();
+  ctx.restore();
+}
+function drawPreview(){
+  if (!dragging || phase !== 'aim') return;
+  const [vx, vy] = dragVelocity();
+  if (vy > -120) return;
+  let x = ball.x, y = ball.y, pvx = vx, pvy = vy;
+  const dt = 0.045;
+  // small white/pale dots, matching the flat look
+  ctx.fillStyle = 'rgba(255,255,255,0.85)';
+  for (let i=0;i<26;i++){
+    pvy += GRAV*dt; x += pvx*dt; y += pvy*dt;
+    if (y > FLOOR_Y) break;
+    if (i % 2 === 0){ ctx.beginPath(); ctx.arc(x, y, 3.5, 0, Math.PI*2); ctx.fill(); }
+  }
+}
+function drawFloaters(dt){
+  for (const f of floaters){
+    f.t += dt; f.y -= (f.big ? 55 : 42) * dt;
+    ctx.globalAlpha = Math.max(0, 1 - f.t/1.15);
+    ctx.fillStyle = f.color;
+    ctx.font = f.big ? '900 36px system-ui,sans-serif' : '700 16px system-ui,sans-serif';
+    ctx.textAlign = 'center'; ctx.fillText(f.text, f.x, f.y);
+  }
+  ctx.globalAlpha = 1;
+  floaters = floaters.filter(f => f.t < 1.15);
+}
+
+// ---------- main loop ----------
+let lastTs = 0;
+function frame(ts){
+  requestAnimationFrame(frame);
+  const dt = Math.min(0.033, lastTs ? (ts-lastTs)/1000 : 0.016);
+  lastTs = ts;
+  stepPhysics(dt);
+  ctx.setTransform(scaleX, 0, 0, scaleY, 0, 0);
+  drawCourt();
+  drawHoop();
+  drawPlayer();
+  drawPreview();
+  drawBall();
+  drawFloaters(dt);
+}
+resize();
+placeHoop(true); spawnBall();
+requestAnimationFrame(frame);
+setTimeout(resize, 50);
+
+// ---------- debug hook (headless play-test) ----------
+window.__dbg = {
+  get phase(){ return phase; },
+  get score(){ return score; },
+  get streak(){ return streak; },
+  get makes(){ return makes; },
+  get multiplier(){ return multiplier; },
+  get best(){ return best; },
+  get forgivenUsed(){ return forgivenUsed; },
+  get dragging(){ return !!dragging; },
+  ball: ball,                                   // live ref: x, y, vx, vy
+  get ballPos(){ return { x: ball.x, y: ball.y, vx: ball.vx, vy: ball.vy }; },
+  get hoop(){ return { x: hoop.x, y: hoop.y, rimLeft: rimLeftX(), boardX: boardX() }; },
+  get touchedRimOrBoard(){ return touched; },
+  get scoredThisShot(){ return scoredThisShot; },
+  shoot(vx, vy){ return launch(vx, vy); },     // launch with given velocity (virtual px/s)
+  start(){ startRun(); },
+  constants: { VW, VH, FLOOR_Y, GRAV, BALL_R, RIM_HALF }
+};
+</script>
+</body>
+</html>

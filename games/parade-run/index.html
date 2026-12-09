@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>Parade Run</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html, body {
+    width:100%; height:100%; overflow:hidden; background:#7ec8f7;
+    touch-action:none; overscroll-behavior:none;
+    font-family:"Arial Rounded MT Bold","Helvetica Rounded",Arial,sans-serif;
+    -webkit-user-select:none; user-select:none;
+  }
+  #game { position:fixed; inset:0; width:100%; height:100%; display:block; touch-action:none; z-index:1; }
+
+  /* ---------- HUD (z-index >= 1100 per house standard) ---------- */
+  .hud { position:fixed; z-index:1100; pointer-events:none; }
+  #paradeWrap {
+    top:calc(10px + env(safe-area-inset-top)); left:50%; transform:translateX(-50%);
+    text-align:center;
+  }
+  #paradeCount {
+    display:inline-block; min-width:96px; padding:6px 22px 2px;
+    background:linear-gradient(180deg,#ff5da2,#ff2e7e);
+    color:#fff; font-size:52px; font-weight:900; line-height:1.05; letter-spacing:1px;
+    border:4px solid #fff; border-radius:999px;
+    box-shadow:0 6px 0 rgba(0,0,0,.18), 0 10px 24px rgba(0,0,0,.25);
+    text-shadow:0 3px 0 rgba(0,0,0,.22);
+  }
+  #paradeLabel { margin-top:4px; color:#fff; font-size:14px; font-weight:900; letter-spacing:3px;
+    text-shadow:0 2px 4px rgba(0,0,0,.45); }
+  #distWrap {
+    top:calc(14px + env(safe-area-inset-top)); right:12px; text-align:right;
+    background:rgba(20,30,60,.55); border:3px solid rgba(255,255,255,.85); border-radius:16px;
+    padding:6px 12px; color:#fff;
+  }
+  #distVal { font-size:26px; font-weight:900; line-height:1; }
+  #distWrap .lbl { font-size:11px; font-weight:900; letter-spacing:2px; opacity:.85; }
+  #scoreWrap {
+    top:calc(14px + env(safe-area-inset-top)); left:12px;
+    background:rgba(20,30,60,.55); border:3px solid rgba(255,255,255,.85); border-radius:16px;
+    padding:6px 12px; color:#fff;
+  }
+  #scoreVal { font-size:26px; font-weight:900; line-height:1; }
+  #scoreWrap .lbl { font-size:11px; font-weight:900; letter-spacing:2px; opacity:.85; }
+  #popText {
+    top:22%; left:50%; transform:translate(-50%,-50%) scale(1);
+    font-size:54px; font-weight:900; color:#fff; opacity:0;
+    text-shadow:0 4px 0 rgba(0,0,0,.25), 0 0 22px rgba(255,255,255,.6);
+    transition:opacity .15s;
+  }
+
+  /* ---------- Overlays ---------- */
+  .overlay {
+    position:fixed; inset:0; z-index:1200; display:flex; flex-direction:column;
+    align-items:center; justify-content:center; text-align:center; padding:24px;
+    background:radial-gradient(ellipse at 50% 35%, rgba(30,20,70,.18), rgba(20,10,50,.55));
+    touch-action:none;
+  }
+  .overlay.hidden { display:none; }
+  .title {
+    font-size:64px; font-weight:900; letter-spacing:1px; line-height:.98; color:#fff;
+    text-shadow:0 5px 0 #e0218a, 0 10px 0 rgba(0,0,0,.18), 0 14px 30px rgba(0,0,0,.4);
+  }
+  .title .r { background:linear-gradient(90deg,#ff4040,#ff9f1c,#ffe74c,#3ddc5a,#2ea6ff,#b45cff);
+    -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;
+    filter:drop-shadow(0 4px 0 rgba(0,0,0,.28)); }
+  .subtitle { margin-top:14px; color:#fff; font-size:18px; font-weight:700; line-height:1.45;
+    text-shadow:0 2px 6px rgba(0,0,0,.6); max-width:330px; }
+  .bigbtn {
+    margin-top:28px; pointer-events:auto; cursor:pointer; border:4px solid #fff; border-radius:999px;
+    background:linear-gradient(180deg,#3ddc5a,#17b53a); color:#fff;
+    font-family:inherit; font-size:28px; font-weight:900; letter-spacing:1px;
+    padding:14px 46px 12px; box-shadow:0 7px 0 #0d7a27, 0 12px 26px rgba(0,0,0,.35);
+    text-shadow:0 2px 0 rgba(0,0,0,.25); touch-action:none;
+  }
+  .bigbtn:active { transform:translateY(4px); box-shadow:0 3px 0 #0d7a27; }
+  .stats {
+    margin-top:18px; background:rgba(15,20,45,.72); border:3px solid rgba(255,255,255,.8);
+    border-radius:20px; padding:16px 30px; color:#fff; min-width:250px;
+  }
+  .stats .row { display:flex; justify-content:space-between; gap:34px; font-size:19px; font-weight:800; padding:3px 0; }
+  .stats .row b { font-size:22px; }
+  .stats .best { color:#ffe74c; }
+  #overTitle { font-size:46px; }
+  .hint { margin-top:16px; color:rgba(255,255,255,.9); font-size:14px; font-weight:700;
+    text-shadow:0 2px 4px rgba(0,0,0,.6); }
+</style>
+</head>
+<body>
+<canvas id="game"></canvas>
+
+<!-- HUD -->
+<div class="hud" id="scoreWrap"><div id="scoreVal">0</div><div class="lbl">SCORE</div></div>
+<div class="hud" id="paradeWrap"><div id="paradeCount">12</div><div id="paradeLabel">PARADE</div></div>
+<div class="hud" id="distWrap"><div id="distVal">0m</div><div class="lbl">DISTANCE</div></div>
+<div class="hud" id="popText">+10</div>
+
+<!-- MENU -->
+<div class="overlay" id="menu">
+  <div class="title">PARADE<br><span class="r">RUN</span></div>
+  <div class="subtitle">Lead the parade down Rainbow Avenue!<br>
+    Run through the <b>RAINBOW</b> gates to grow your crowd.<br>
+    Dodge the <b style="color:#c9ced6">GRAY</b> gates &amp; barriers — they thin the parade.</div>
+  <button class="bigbtn" id="startBtn">▶ START</button>
+  <div class="hint">Swipe or drag ◀ ▶ to change lanes &nbsp;•&nbsp; Arrow keys on desktop</div>
+</div>
+
+<!-- GAME OVER -->
+<div class="overlay hidden" id="over">
+  <div class="title" id="overTitle">PARADE OVER!</div>
+  <div class="stats">
+    <div class="row"><span>Final Score</span><b id="finalScore">0</b></div>
+    <div class="row"><span>Max Parade</span><b id="finalMax">0</b></div>
+    <div class="row"><span>Distance</span><b id="finalDist">0m</b></div>
+    <div class="row best"><span>Best Score</span><b id="finalBest">0</b></div>
+  </div>
+  <button class="bigbtn" id="againBtn">↻ RUN AGAIN</button>
+  <div class="hint">Swipe or drag ◀ ▶ to change lanes</div>
+</div>
+
+<script>
+"use strict";
+/* ============================================================
+   PARADE RUN — an original colour-matching lane runner.
+   Rainbow = good (grow the parade). Gray = bad (lose marchers).
+   Pseudo-3D: road + actors projected from depth toward a
+   vanishing point. All art is canvas-drawn; no external assets.
+   ============================================================ */
+const canvas = document.getElementById('game');
+const ctx = canvas.getContext('2d');
+
+let W = 0, H = 0, DPR = 1;
+function resize() {
+  DPR = Math.min(window.devicePixelRatio || 1, 2);
+  W = window.innerWidth; H = window.innerHeight;
+  canvas.width = Math.round(W * DPR); canvas.height = Math.round(H * DPR);
+  canvas.style.width = W + 'px'; canvas.style.height = H + 'px';
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+}
+window.addEventListener('resize', resize);
+resize();
+
+/* ---------------- Game state ---------------- */
+const START_PARADE = 12;
+let phase = 'menu';            // 'menu' | 'play' | 'over'
+let parade = START_PARADE;     // current marcher count (incl. leader)
+let maxParade = START_PARADE;
+let distance = 0;              // metres
+let score = 0;                 // parade * distance (live)
+let peakScore = 0;             // highest live score reached — the final score if the parade wipes out
+let speed = 11;                // m/s, ramps slowly
+let lane = 1;                  // 0,1,2 — target lane
+let playerX = 0;               // smoothed lane position (-1..1 in lane units, 0 = centre lane)
+let runTime = 0;
+let best = 0;
+try { best = parseInt(localStorage.getItem('paradeRunBest') || '0', 10) || 0; } catch (e) { best = 0; }
+
+const DRAW_DIST = 120;         // metres visible ahead
+const PALETTE = ['#ff4040','#ff9f1c','#ffe74c','#3ddc5a','#2ea6ff','#b45cff','#ff5da2','#00d2c8'];
+const SKIN = ['#ffd9b3','#f2b880','#c68850','#8a5a2e','#ffe3c2'];
+const FIG_W = 15, FIG_H = 30;  // base figure size at leader depth
+
+/* ---------------- World objects ----------------
+   Gate row: a PAIR of gates spanning the whole road, split between
+   two lanes (split = 1 -> left gate covers lane 0, right covers 1-2;
+   split = 2 -> left covers 0-1, right covers 2). One side is RAINBOW
+   (good), the other GRAY (bad). Crossing applies that side's effect.
+   Barrier: a gray block / cone in ONE lane; hitting it costs marchers
+   (a full-width effect is never spawned, so a barrier is always
+   dodgeable — but hitting a block while parade == 1 ends the run). */
+let objects = [];              // {kind:'gate'|'barrier', z, ...}
+let nextGateZ = 55;            // first gate comes quickly so the loop reads fast
+let nextBarrierZ = 170;        // barriers start later, gentler
+let gateSerial = 0;
+
+function goodEffect() {
+  const r = Math.random();
+  if (r < 0.38) return { label: '+5',  apply: n => n + 5 };
+  if (r < 0.76) return { label: '+10', apply: n => n + 10 };
+  return           { label: '×2',  apply: n => n * 2 };
+}
+function badEffect() {
+  const r = Math.random();
+  if (r < 0.5) return { label: '−4', apply: n => n - 4 };
+  if (r < 0.85) return { label: '−6', apply: n => n - 6 };
+  return          { label: '−10', apply: n => n - 10 };
+}
+function spawnGate(z) {
+  const good = goodEffect(), bad = badEffect();
+  const goodLeft = Math.random() < 0.5;
+  // The first two gate rows give the RAINBOW side the wider half of the
+  // road, so a brand-new leader almost always grows before the real
+  // colour-dodging starts.
+  let split = Math.random() < 0.5 ? 1 : 2;
+  if (gateSerial < 2) split = goodLeft ? 2 : 1;
+  objects.push({
+    kind: 'gate', z: z, passed: false,
+    split: split,
+    left:  goodLeft ? { good: true,  label: good.label, apply: good.apply }
+                    : { good: false, label: bad.label,  apply: bad.apply },
+    right: goodLeft ? { good: false, label: bad.label,  apply: bad.apply }
+                    : { good: true,  label: good.label, apply: good.apply },
+    serial: gateSerial++
+  });
+}
+function spawnBarrier(z) {
+  objects.push({
+    kind: 'barrier', z: z, passed: false,
+    lane: Math.floor(Math.random() * 3),
+    style: Math.random() < 0.5 ? 'block' : 'cone',
+    cost: 0 // set by style below
+  });
+  const b = objects[objects.length - 1];
+  b.cost = b.style === 'block' ? 8 : 4;
+}
+function ensureSpawns() {
+  while (nextGateZ < distance + DRAW_DIST + 40) { spawnGate(nextGateZ); nextGateZ += 42 + Math.random() * 14; }
+  while (nextBarrierZ < distance + DRAW_DIST + 40) {
+    // never park a barrier right on top of a gate row
+    let z = nextBarrierZ, ok = true;
+    for (const o of objects) if (o.kind === 'gate' && Math.abs(o.z - z) < 12) { ok = false; break; }
+    if (ok) spawnBarrier(z);
+    nextBarrierZ += 55 + Math.random() * 45;
+  }
+  // prune far-behind objects (reuse-friendly: filter only occasionally)
+  if (objects.length > 60) objects = objects.filter(o => o.z > distance - 15);
+}
+
+/* ---------------- Particles (confetti, capped) ---------------- */
+const MAX_PARTICLES = 160;
+const particles = [];
+function burstConfetti(x, y, n, good) {
+  for (let i = 0; i < n && particles.length < MAX_PARTICLES; i++) {
+    particles.push({
+      x: x, y: y, vx: (Math.random() - 0.5) * 340, vy: -Math.random() * 320 - 60,
+      g: 620, life: 0.9 + Math.random() * 0.5, t: 0,
+      size: 4 + Math.random() * 5, rot: Math.random() * 6.28, vr: (Math.random() - 0.5) * 12,
+      color: good ? PALETTE[(Math.random() * PALETTE.length) | 0] : '#9aa0ab'
+    });
+  }
+}
+function updateParticles(dt) {
+  for (let i = particles.length - 1; i >= 0; i--) {
+    const p = particles[i]; p.t += dt;
+    if (p.t >= p.life) { particles.splice(i, 1); continue; }
+    p.vy += p.g * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.rot += p.vr * dt;
+  }
+}
+
+/* ---------------- Projection ----------------
+   rel = metres ahead of the camera. Screen Y runs from the horizon
+   (far) to the road bottom (near) with a cubic ease so far objects
+   bunch at the vanishing point — real runner perspective. */
+function horizonY() { return H * 0.36; }
+function roadBottomY() { return H * 1.02; }
+function projY(rel) {
+  const p = Math.max(0, Math.min(1, 1 - rel / DRAW_DIST));
+  return horizonY() + (roadBottomY() - horizonY()) * p * p * p;
+}
+function roadHalfAt(y) {
+  const t = Math.max(0, Math.min(1, (y - horizonY()) / (roadBottomY() - horizonY())));
+  return 26 + (W * 0.52 - 26) * t;
+}
+function vpX() { return W / 2; }
+function laneCenterX(laneF, y) { // laneF may be fractional (smooth sliding)
+  return vpX() + (laneF - 1) * (roadHalfAt(y) * 2 / 3);
+}
+function depthScale(y) {
+  const t = Math.max(0, Math.min(1, (y - horizonY()) / (roadBottomY() - horizonY())));
+  return 0.18 + 0.95 * t;
+}
+function hash(n) { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
+
+/* ---------------- Drawing ---------------- */
+function drawSky() {
+  const g = ctx.createLinearGradient(0, 0, 0, horizonY() * 1.25);
+  g.addColorStop(0, '#3fa9f5'); g.addColorStop(0.7, '#8fd4ff'); g.addColorStop(1, '#dff6ff');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, horizonY() + 2);
+  // sun
+  ctx.fillStyle = '#fff6ae';
+  ctx.beginPath(); ctx.arc(W * 0.84, H * 0.09, 26, 0, 6.29); ctx.fill();
+  ctx.fillStyle = '#ffe74c';
+  ctx.beginPath(); ctx.arc(W * 0.84, H * 0.09, 19, 0, 6.29); ctx.fill();
+  // clouds (drift slowly with runTime)
+  ctx.fillStyle = 'rgba(255,255,255,.92)';
+  for (let i = 0; i < 4; i++) {
+    const cx = ((hash(i * 7) * W * 1.3 - runTime * (4 + i * 2)) % (W + 160) + W + 160) % (W + 160) - 80;
+    const cy = 24 + hash(i * 13) * horizonY() * 0.5, s = 13 + hash(i * 3) * 12;
+    ctx.beginPath();
+    ctx.arc(cx, cy, s, 0, 6.29); ctx.arc(cx + s, cy + 3, s * 0.75, 0, 6.29); ctx.arc(cx - s, cy + 3, s * 0.7, 0, 6.29);
+    ctx.fill();
+  }
+}
+function drawBuildings() {
+  // Side buildings in repeating 18 m segments scrolling toward the camera.
+  const seg = 18, off = distance % seg;
+  for (let i = 0; i < 9; i++) {
+    const rel = (i + 1) * seg - off;
+    if (rel <= 2) continue;
+    const yBase = projY(rel), yTop = projY(Math.max(0, rel - seg * 0.92));
+    const half = roadHalfAt(yBase), sc = depthScale(yBase);
+    const idx = Math.floor(distance / seg) + i;
+    for (let side = -1; side <= 1; side += 2) {
+      const h1 = hash(idx * 2 + (side > 0 ? 500 : 0));
+      const bw = (46 + h1 * 30) * sc + 6, bh = Math.max(6, (yBase - yTop) * (1.1 + h1 * 1.3));
+      const bx = vpX() + side * (half + bw * 0.52 + 4 * sc);
+      ctx.fillStyle = PALETTE[(idx * 2 + (side > 0 ? 3 : 0)) % PALETTE.length];
+      ctx.globalAlpha = 0.92;
+      ctx.fillRect(bx - bw / 2, yBase - bh, bw, bh);
+      ctx.globalAlpha = 1;
+      // windows
+      ctx.fillStyle = 'rgba(255,255,235,.9)';
+      const cols = 3, rows = Math.max(1, Math.floor(bh / (13 * sc + 4)));
+      for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+        if (hash(idx * 31 + r * 7 + c * 3 + (side > 0 ? 9 : 0)) < 0.35) continue;
+        ctx.fillRect(bx - bw / 2 + 4 + c * (bw - 8) / cols, yBase - bh + 5 + r * (bh - 8) / rows, (bw - 10) / cols, (bh - 10) / rows * 0.55);
+      }
+      // little flag on top
+      ctx.strokeStyle = '#555'; ctx.lineWidth = Math.max(1, 1.6 * sc);
+      ctx.beginPath(); ctx.moveTo(bx, yBase - bh); ctx.lineTo(bx, yBase - bh - 12 * sc); ctx.stroke();
+      ctx.fillStyle = PALETTE[(idx + 5) % PALETTE.length];
+      ctx.beginPath();
+      ctx.moveTo(bx, yBase - bh - 12 * sc); ctx.lineTo(bx + 11 * sc, yBase - bh - 9 * sc); ctx.lineTo(bx, yBase - bh - 6 * sc);
+      ctx.closePath(); ctx.fill();
+    }
+  }
+}
+function drawRoad() {
+  const hy = horizonY(), by = roadBottomY();
+  const hHalf = roadHalfAt(hy), bHalf = roadHalfAt(by);
+  // grass / sidewalks
+  ctx.fillStyle = '#58c24d'; ctx.fillRect(0, hy, W, H - hy);
+  ctx.fillStyle = '#ffd76e';
+  ctx.beginPath();
+  ctx.moveTo(vpX() - hHalf - 10, hy); ctx.lineTo(vpX() + hHalf + 10, hy);
+  ctx.lineTo(vpX() + bHalf + 26, by); ctx.lineTo(vpX() - bHalf - 26, by);
+  ctx.closePath(); ctx.fill();
+  // asphalt
+  const g = ctx.createLinearGradient(0, hy, 0, by);
+  g.addColorStop(0, '#8d97a8'); g.addColorStop(1, '#596273');
+  ctx.fillStyle = g;
+  ctx.beginPath();
+  ctx.moveTo(vpX() - hHalf, hy); ctx.lineTo(vpX() + hHalf, hy);
+  ctx.lineTo(vpX() + bHalf, by); ctx.lineTo(vpX() - bHalf, by);
+  ctx.closePath(); ctx.fill();
+  // edge lines
+  ctx.strokeStyle = '#fff'; ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.moveTo(vpX() - hHalf, hy); ctx.lineTo(vpX() - bHalf, by); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(vpX() + hHalf, hy); ctx.lineTo(vpX() + bHalf, by); ctx.stroke();
+  // lane dashes converging to the vanishing point
+  ctx.strokeStyle = 'rgba(255,255,255,.92)';
+  const dashLen = 6;
+  for (let l = 0; l < 2; l++) {
+    const laneEdge = l === 0 ? -1 / 3 : 1 / 3;
+    for (let d = 0; d < DRAW_DIST; d += dashLen) {
+      const rel = d + (dashLen - (distance % dashLen));
+      if (rel > DRAW_DIST) continue;
+      const y1 = projY(rel), y2 = projY(Math.max(0, rel - dashLen * 0.5));
+      ctx.lineWidth = Math.max(1, 4.5 * depthScale(y1));
+      ctx.beginPath();
+      ctx.moveTo(vpX() + laneEdge * roadHalfAt(y1) * 2, y1);
+      ctx.lineTo(vpX() + laneEdge * roadHalfAt(y2) * 2, y2);
+      ctx.stroke();
+    }
+  }
+  drawBunting();
+}
+function drawBunting() {
+  // Colourful bunting strung across the street every 30 m.
+  const spacing = 30, off = distance % spacing;
+  for (let i = 1; i <= 4; i++) {
+    const rel = i * spacing - off;
+    if (rel < 4) continue;
+    const y = projY(rel), half = roadHalfAt(y), sc = depthScale(y);
+    const sag = 14 * sc + 2, x1 = vpX() - half - 8 * sc, x2 = vpX() + half + 8 * sc;
+    ctx.strokeStyle = 'rgba(60,40,20,.55)'; ctx.lineWidth = Math.max(1, 1.6 * sc);
+    ctx.beginPath(); ctx.moveTo(x1, y - 46 * sc);
+    ctx.quadraticCurveTo(vpX(), y - 46 * sc + sag * 2, x2, y - 46 * sc); ctx.stroke();
+    const n = 9;
+    for (let k = 0; k < n; k++) {
+      const t = (k + 0.5) / n, bx = x1 + (x2 - x1) * t;
+      const byy = (y - 46 * sc) + sag * 2 * (1 - Math.pow(2 * t - 1, 2)) * 0.9 + sag * 0.35;
+      ctx.fillStyle = PALETTE[k % PALETTE.length];
+      ctx.beginPath();
+      ctx.moveTo(bx - 4.5 * sc, byy); ctx.lineTo(bx + 4.5 * sc, byy); ctx.lineTo(bx, byy + 9 * sc);
+      ctx.closePath(); ctx.fill();
+    }
+  }
+}
+function drawFigure(x, y, sc, colorIdx, bobPhase, isLeader) {
+  const w = FIG_W * sc, h = FIG_H * sc;
+  const bob = Math.sin(runTime * 11 + bobPhase) * 2.2 * sc;
+  const yy = y + bob;
+  const color = PALETTE[colorIdx % PALETTE.length];
+  const skin = SKIN[colorIdx % SKIN.length];
+  // legs (running scissor)
+  ctx.strokeStyle = '#2b3550'; ctx.lineWidth = Math.max(1.4, 3.4 * sc); ctx.lineCap = 'round';
+  const lp = Math.sin(runTime * 11 + bobPhase) * 5 * sc;
+  ctx.beginPath();
+  ctx.moveTo(x - w * 0.16, yy - h * 0.38); ctx.lineTo(x - w * 0.16 + lp, yy);
+  ctx.moveTo(x + w * 0.16, yy - h * 0.38); ctx.lineTo(x + w * 0.16 - lp, yy);
+  ctx.stroke();
+  // body
+  ctx.fillStyle = color;
+  roundRect(x - w / 2, yy - h * 0.78, w, h * 0.44, w * 0.3); ctx.fill();
+  // arms pumping
+  ctx.strokeStyle = color; ctx.lineWidth = Math.max(1.4, 3.2 * sc);
+  ctx.beginPath();
+  ctx.moveTo(x - w / 2, yy - h * 0.68); ctx.lineTo(x - w / 2 - 3 * sc, yy - h * 0.5 + lp * 0.7);
+  ctx.moveTo(x + w / 2, yy - h * 0.68); ctx.lineTo(x + w / 2 + 3 * sc, yy - h * 0.5 - lp * 0.7);
+  ctx.stroke();
+  // head
+  ctx.fillStyle = skin;
+  ctx.beginPath(); ctx.arc(x, yy - h * 0.92, w * 0.34, 0, 6.29); ctx.fill();
+  // cap / hair in parade colour
+  ctx.fillStyle = color;
+  ctx.beginPath(); ctx.arc(x, yy - h * 0.97, w * 0.35, 3.14, 6.29); ctx.fill();
+  if (isLeader) {
+    // leader: gold star badge + taller hat so they read as the front
+    ctx.fillStyle = '#ffd21f';
+    ctx.fillRect(x - w * 0.14, yy - h * 1.22, w * 0.28, h * 0.2);
+    ctx.fillRect(x - w * 0.22, yy - h * 1.04, w * 0.44, h * 0.06);
+    ctx.beginPath(); ctx.arc(x, yy - h * 0.6, w * 0.13, 0, 6.29); ctx.fill();
+    ctx.strokeStyle = '#fff'; ctx.lineWidth = Math.max(1, 1.2 * sc); ctx.stroke();
+  }
+}
+function roundRect(x, y, w, h, r) {
+  r = Math.min(r, w / 2, h / 2);
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+const RAINBOW = ['#ff4040','#ff9f1c','#ffe74c','#3ddc5a','#2ea6ff','#b45cff'];
+function drawGateSide(gate, side) {
+  // side: 'left' covers lanes [0 .. split-1], 'right' covers [split .. 2]
+  const rel = gate.z - distance;
+  if (rel < -2 || rel > DRAW_DIST) return;
+  const y = projY(Math.max(0, rel)), sc = depthScale(y), half = roadHalfAt(y);
+  const info = side === 'left' ? gate.left : gate.right;
+  const laneFrom = side === 'left' ? 0 : gate.split;
+  const laneTo = side === 'left' ? gate.split - 1 : 2;
+  const cxA = laneCenterX(laneFrom, y), cxB = laneCenterX(laneTo, y);
+  const postW = Math.max(2.5, 9 * sc), span = Math.abs(cxB - cxA) + (half * 2 / 3);
+  const x1 = Math.min(cxA, cxB) - span / 2, x2 = x1 + span;
+  const topY = y - 74 * sc, postTop = y - 70 * sc;
+  // posts
+  for (const px of [x1, x2]) {
+    if (info.good) {
+      const sh = (y - postTop) / 6;
+      for (let s = 0; s < 6; s++) { ctx.fillStyle = RAINBOW[s]; ctx.fillRect(px - postW / 2, postTop + s * sh, postW, sh + 1); }
+    } else {
+      ctx.fillStyle = '#7d838e'; ctx.fillRect(px - postW / 2, postTop, postW, y - postTop);
+      ctx.fillStyle = '#5c616a'; ctx.fillRect(px - postW / 2, postTop, postW, 4 * sc);
+    }
+  }
+  // banner
+  const bh = 30 * sc + 8;
+  if (info.good) {
+    const bw = x2 - x1, sh = bh / 6;
+    for (let s = 0; s < 6; s++) { ctx.fillStyle = RAINBOW[s]; ctx.fillRect(x1, topY + s * sh, bw, sh + 1); }
+  } else {
+    ctx.fillStyle = '#6d727c'; ctx.fillRect(x1, topY, x2 - x1, bh);
+    ctx.fillStyle = '#565b64'; ctx.fillRect(x1, topY + bh - 4, x2 - x1, 4);
+  }
+  // label
+  ctx.fillStyle = '#fff';
+  ctx.font = '900 ' + Math.round(21 * sc + 7) + 'px "Arial Rounded MT Bold", Arial, sans-serif';
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.shadowColor = 'rgba(0,0,0,.4)'; ctx.shadowBlur = 0; ctx.shadowOffsetY = 2;
+  ctx.fillText(info.label, (x1 + x2) / 2, topY + bh / 2 + 1);
+  ctx.shadowOffsetY = 0;
+}
+function drawBarrier(b) {
+  const rel = b.z - distance;
+  if (rel < -2 || rel > DRAW_DIST) return;
+  const y = projY(Math.max(0, rel)), sc = depthScale(y);
+  const x = laneCenterX(b.lane, y), w = roadHalfAt(y) * 2 / 3 * 0.82;
+  if (b.style === 'block') {
+    const bh = 30 * sc + 4;
+    ctx.fillStyle = '#787e89'; roundRect(x - w / 2, y - bh, w, bh, 4 * sc); ctx.fill();
+    ctx.fillStyle = '#5b606a'; roundRect(x - w / 2, y - bh, w, bh * 0.3, 4 * sc); ctx.fill();
+    ctx.fillStyle = '#a9aeb8';
+    ctx.font = '900 ' + Math.round(15 * sc + 5) + 'px Arial, sans-serif';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText('−' + b.cost, x, y - bh * 0.42);
+  } else {
+    // traffic cone — gray, dull (colour language: gray = bad)
+    const ch = 26 * sc + 4, cw = 15 * sc + 3;
+    ctx.fillStyle = '#6d727c';
+    ctx.beginPath();
+    ctx.moveTo(x, y - ch); ctx.lineTo(x + cw / 2, y); ctx.lineTo(x - cw / 2, y); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#9aa0ab'; ctx.fillRect(x - cw * 0.3, y - ch * 0.55, cw * 0.6, ch * 0.16);
+    ctx.fillStyle = '#565b64'; ctx.fillRect(x - cw * 0.75, y - 2.5 * sc, cw * 1.5, 3.5 * sc);
+  }
+}
+function drawCrowd() {
+  // Followers pack behind the leader (further away = higher on screen).
+  const leaderY = H * 0.84;
+  const drawn = Math.min(parade - 1, 30);
+  // draw far rows first
+  const perRow = 5;
+  for (let i = drawn - 1; i >= 0; i--) {
+    const row = Math.floor(i / perRow), col = i % perRow;
+    const back = 1.6 + row * 1.35;                       // metres behind leader
+    const y = projY(back * 0.55) * 0 + (leaderY - back * H * 0.017);
+    const sc = depthScale(leaderY) * (1 - row * 0.09);
+    const spread = (roadHalfAt(leaderY) * 2 / 3) * 0.42;
+    const off = (col - (perRow - 1) / 2) * spread * 0.52 + Math.sin(i * 12.9898) * 4;
+    const x = laneCenterX(playerX + 1, leaderY) + off * (1 - row * 0.06);
+    drawFigure(x, y, sc, i + 1, i * 1.37, false);
+  }
+  // leader
+  const lx = laneCenterX(playerX + 1, leaderY);
+  drawFigure(lx, leaderY, depthScale(leaderY) * 1.12, 0, 0, true);
+  // "+N" badge when the crowd outgrows what we draw
+  if (parade - 1 > drawn) {
+    const bx = lx + 44, by = leaderY - 66;
+    ctx.fillStyle = '#ff2e7e'; ctx.strokeStyle = '#fff'; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.arc(bx, by, 21, 0, 6.29); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#fff'; ctx.font = '900 16px Arial, sans-serif';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText('+' + (parade - 1 - drawn), bx, by + 1);
+  }
+}
+function drawParticles() {
+  for (const p of particles) {
+    ctx.save();
+    ctx.translate(p.x, p.y); ctx.rotate(p.rot);
+    ctx.globalAlpha = Math.max(0, 1 - p.t / p.life);
+    ctx.fillStyle = p.color;
+    ctx.fillRect(-p.size / 2, -p.size / 4, p.size, p.size / 2);
+    ctx.restore();
+  }
+  ctx.globalAlpha = 1;
+}
+
+/* ---------------- HUD / overlays ---------------- */
+const el = id => document.getElementById(id);
+const paradeEl = el('paradeCount'), distEl = el('distVal'), scoreEl = el('scoreVal'), popEl = el('popText');
+let popTimer = 0;
+function showPop(text, good) {
+  popEl.textContent = text;
+  popEl.style.color = good ? '#7dff8a' : '#ff8a8a';
+  popEl.style.opacity = '1';
+  popEl.style.transform = 'translate(-50%,-50%) scale(1.15)';
+  popTimer = 0.7;
+}
+function syncHUD() {
+  paradeEl.textContent = parade;
+  distEl.textContent = Math.floor(distance) + 'm';
+  scoreEl.textContent = Math.floor(score);
+}
+function gameOver() {
+  phase = 'over';
+  const finalScore = Math.floor(peakScore);
+  if (finalScore > best) { best = finalScore; try { localStorage.setItem('paradeRunBest', String(best)); } catch (e) {} }
+  el('finalScore').textContent = finalScore;
+  el('finalMax').textContent = maxParade;
+  el('finalDist').textContent = Math.floor(distance) + 'm';
+  el('finalBest').textContent = best;
+  el('over').classList.remove('hidden');
+}
+
+/* ---------------- Core update ---------------- */
+function applyGate(gate) {
+  const side = lane < gate.split ? gate.left : gate.right;
+  const before = parade;
+  parade = Math.max(0, side.apply(parade));
+  if (parade > maxParade) maxParade = parade;
+  const lx = laneCenterX(playerX + 1, H * 0.84);
+  if (side.good) {
+    burstConfetti(lx, H * 0.62, 42, true);
+    showPop(side.label, true);
+  } else {
+    burstConfetti(lx, H * 0.62, 16, false);
+    showPop(side.label, false);
+  }
+  if (parade <= 0) gameOver();
+  return parade !== before;
+}
+function applyBarrier(b) {
+  parade = Math.max(0, parade - b.cost);
+  showPop('−' + b.cost, false);
+  burstConfetti(laneCenterX(playerX + 1, H * 0.84), H * 0.66, 12, false);
+  if (parade <= 0) gameOver();
+}
+function update(dt) {
+  runTime += dt;
+  if (popTimer > 0) { popTimer -= dt; if (popTimer <= 0) { popEl.style.opacity = '0'; popEl.style.transform = 'translate(-50%,-50%) scale(1)'; } }
+  updateParticles(dt);
+  // smooth lane slide
+  playerX += ((lane - 1) - playerX) * Math.min(1, dt * 11);
+  if (phase !== 'play') return;
+  speed = Math.min(26, speed + dt * 0.14);           // gentle ramp
+  distance += speed * dt;
+  score = parade * distance;
+  if (score > peakScore) peakScore = score;
+  ensureSpawns();
+  for (const o of objects) {
+    if (o.passed || o.z > distance) continue;
+    o.passed = true;
+    if (o.kind === 'gate') applyGate(o);
+    else if (o.lane === lane) applyBarrier(o);        // barriers only bite in their lane
+    if (phase !== 'play') break;
+  }
+  syncHUD();
+}
+function render() {
+  drawSky();
+  drawBuildings();
+  drawRoad();
+  // world objects far -> near
+  const sorted = objects.slice().sort((a, b) => b.z - a.z);
+  for (const o of sorted) {
+    if (o.kind === 'gate') { drawGateSide(o, 'left'); drawGateSide(o, 'right'); }
+    else drawBarrier(o);
+  }
+  drawCrowd();
+  drawParticles();
+}
+let lastT = 0;
+function loop(t) {
+  const dt = Math.min(0.05, (t - lastT) / 1000 || 0.016);
+  lastT = t;
+  update(dt);
+  render();
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+
+/* ---------------- Controls ---------------- */
+function move(dir) {
+  lane = Math.max(0, Math.min(2, lane + dir));
+}
+function start() {
+  parade = START_PARADE; maxParade = START_PARADE;
+  distance = 0; score = 0; peakScore = 0; speed = 11; lane = 1; playerX = 0;
+  objects = []; particles.length = 0;
+  nextGateZ = 55; nextBarrierZ = 170; gateSerial = 0;
+  ensureSpawns();
+  phase = 'play';
+  el('menu').classList.add('hidden');
+  el('over').classList.add('hidden');
+  syncHUD();
+}
+el('startBtn').addEventListener('click', start);
+el('againBtn').addEventListener('click', start);
+
+window.addEventListener('keydown', e => {
+  if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') { move(-1); e.preventDefault(); }
+  else if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') { move(1); e.preventDefault(); }
+  else if ((e.key === ' ' || e.key === 'Enter') && phase !== 'play') start();
+});
+
+// Swipe / drag lane changes via Pointer Events (no buttons over the road).
+let pDown = null, pLastX = 0;
+canvas.addEventListener('pointerdown', e => { pDown = { x: e.clientX, id: e.pointerId }; pLastX = e.clientX; });
+canvas.addEventListener('pointermove', e => {
+  if (!pDown || e.pointerId !== pDown.id || phase !== 'play') return;
+  const dx = e.clientX - pLastX;
+  if (dx > 42) { move(1); pLastX = e.clientX; }
+  else if (dx < -42) { move(-1); pLastX = e.clientX; }
+});
+function pEnd(e) {
+  if (!pDown || e.pointerId !== pDown.id) return;
+  if (phase === 'play') {
+    const dx = e.clientX - pDown.x;
+    if (dx > 30) move(1); else if (dx < -30) move(-1);
+  }
+  pDown = null;
+}
+canvas.addEventListener('pointerup', pEnd);
+canvas.addEventListener('pointercancel', () => { pDown = null; });
+
+// Block double-tap zoom / gesture zoom (house standard).
+document.addEventListener('gesturestart', e => e.preventDefault());
+document.addEventListener('dblclick', e => e.preventDefault());
+let lastTouchEnd = 0;
+document.addEventListener('touchend', e => {
+  const now = Date.now();
+  if (now - lastTouchEnd <= 320) e.preventDefault();
+  lastTouchEnd = now;
+}, { passive: false });
+document.addEventListener('touchmove', e => e.preventDefault(), { passive: false });
+
+syncHUD();
+
+/* ---------------- Headless test hook ---------------- */
+window.__dbg = {
+  get phase() { return phase; },
+  get parade() { return parade; },
+  get distance() { return distance; },
+  get score() { return Math.floor(phase === 'over' ? peakScore : score); },
+  get lane() { return lane; },
+  get maxParade() { return maxParade; },
+  get speed() { return speed; },
+  get best() { return best; },
+  start: start,
+  move: move
+};
+</script>
+</body>
+</html>

@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Peek Patrol</title>
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0; width: 100%; height: 100%;
+    overflow: hidden; background: #2a0a4a;
+    font-family: "Trebuchet MS", "Segoe UI", Verdana, sans-serif;
+    touch-action: none; overscroll-behavior: none;
+    -webkit-user-select: none; user-select: none;
+  }
+  #game {
+    display: block; width: 100vw; height: 100dvh;
+    touch-action: none;
+  }
+  .overlay {
+    position: fixed; inset: 0; z-index: 1200;
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(24, 4, 48, 0.62);
+    touch-action: none;
+  }
+  .overlay.hidden { display: none; }
+  .card {
+    width: min(86vw, 330px);
+    background: linear-gradient(160deg, #fff7ff, #ffe3f6);
+    border: 5px solid #ffffff; border-radius: 28px;
+    box-shadow: 0 14px 0 rgba(90, 10, 110, 0.45), 0 24px 50px rgba(0,0,0,0.45);
+    padding: 26px 22px 24px; text-align: center; color: #3b1160;
+  }
+  .card h1 {
+    margin: 0 0 6px; font-size: 40px; line-height: 1.02; letter-spacing: 1px;
+    color: #a1128f; text-shadow: 0 3px 0 #ffd23f;
+  }
+  .card h2 { margin: 0 0 8px; font-size: 30px; color: #a1128f; }
+  .card p { margin: 8px 0; font-size: 16px; line-height: 1.4; font-weight: 600; }
+  .card .small { font-size: 13px; color: #7a4a9e; }
+  .bigbtn {
+    margin-top: 14px; border: 0; cursor: pointer;
+    font-family: inherit; font-size: 22px; font-weight: 900; letter-spacing: 1px;
+    color: #ffffff; background: linear-gradient(180deg, #ff4fc3, #c2189e);
+    padding: 14px 34px; border-radius: 999px;
+    box-shadow: 0 6px 0 #7c0f66, 0 10px 22px rgba(0,0,0,0.3);
+    touch-action: none;
+  }
+  .bigbtn:active { transform: translateY(4px); box-shadow: 0 2px 0 #7c0f66; }
+  #finalScore { font-size: 44px; font-weight: 900; color: #e07b00; margin: 4px 0; }
+</style>
+</head>
+<body>
+<canvas id="game" width="390" height="844"></canvas>
+
+<div id="menu" class="overlay">
+  <div class="card">
+    <h1>PEEK<br>PATROL</h1>
+    <p>Spot the guest in the portrait.<br>Find them in the crowd and tap them — fast!</p>
+    <p class="small">Right tap = big points &nbsp;•&nbsp; Wrong tap = &minus;3 seconds<br>Watch out for look-alike decoys!</p>
+    <p class="small" id="menuBest">Best: 0</p>
+    <button class="bigbtn" id="startBtn" type="button">START PARTY</button>
+  </div>
+</div>
+
+<div id="over" class="overlay hidden">
+  <div class="card">
+    <h2>TIME'S UP!</h2>
+    <p>The party clock ran out.</p>
+    <div id="finalScore">0</div>
+    <p class="small" id="overStats">Rounds cleared: 0</p>
+    <p class="small" id="overBest">Best: 0</p>
+    <button class="bigbtn" id="againBtn" type="button">PLAY AGAIN</button>
+  </div>
+</div>
+
+<script>
+"use strict";
+/* ============================================================
+   PEEK PATROL — an original find-the-face party game.
+   Every guest is a data-driven trait object; the portrait and
+   the crowd guest are the SAME object, so hit-testing is exact.
+   ============================================================ */
+var W = 390, H = 844;
+var CROWD_TOP = 178;                 // crowd fills the lower ~78%
+var canvas = document.getElementById("game");
+var ctx = canvas.getContext("2d");
+
+/* ---------- trait pools ---------- */
+var SKINS      = ["#ffe0bd", "#f7cfa0", "#e8b07d", "#c98a54", "#9c6640", "#6f4525"];
+var HAIR_COLORS= ["#201612", "#5a3418", "#a5671f", "#e8b93c", "#d94f2a", "#e8e3da", "#3f7fd9", "#e04fa0"];
+var SHIRTS     = ["#ff4757", "#ffa502", "#2ed573", "#1e90ff", "#eccc68", "#ff6b81", "#7bed9f", "#70a1ff", "#e84118", "#00b8d4"];
+var HAT_COLORS = ["#ff4757", "#1e90ff", "#ffd23f", "#2ed573", "#a55eea"];
+/* hairStyle: 0 bald, 1 short, 2 spiky, 3 long, 4 bun, 5 mohawk
+   hat:       0 none, 1 cap, 2 party cone, 3 beanie
+   glasses:   0 none, 1 round, 2 square, 3 shades
+   facialHair:0 none, 1 moustache, 2 beard, 3 goatee
+   mouth:     0 smile, 1 grin, 2 open                        */
+
+function ri(n) { return Math.floor(Math.random() * n); }
+function pick(arr) { return arr[ri(arr.length)]; }
+
+function randomTraits() {
+  return {
+    skin: ri(SKINS.length),
+    hairStyle: ri(6),
+    hairColor: ri(HAIR_COLORS.length),
+    hat: ri(4),
+    hatColor: ri(HAT_COLORS.length),
+    glasses: ri(4),
+    facialHair: ri(4),
+    shirt: ri(SHIRTS.length),
+    mouth: ri(3)
+  };
+}
+function traitKey(t) {
+  return [t.skin, t.hairStyle, t.hairColor, t.hat, t.hatColor,
+          t.glasses, t.facialHair, t.shirt, t.mouth].join(",");
+}
+function cloneTraits(t) {
+  return { skin: t.skin, hairStyle: t.hairStyle, hairColor: t.hairColor,
+           hat: t.hat, hatColor: t.hatColor, glasses: t.glasses,
+           facialHair: t.facialHair, shirt: t.shirt, mouth: t.mouth };
+}
+/* A decoy = the target with exactly ONE (or, late game, TWO) traits changed. */
+var MUTABLE = ["glasses", "hat", "facialHair", "hairColor", "hairStyle", "mouth", "skin", "shirt"];
+var TRAIT_RANGE = { skin: 6, hairStyle: 6, hairColor: 8, hat: 4, hatColor: 5, glasses: 4, facialHair: 4, shirt: 10, mouth: 3 };
+function makeDecoy(target, changes) {
+  var d = cloneTraits(target);
+  var fields = MUTABLE.slice();
+  for (var i = 0; i < changes; i++) {
+    var idx = ri(fields.length);
+    var f = fields.splice(idx, 1)[0];
+    var v = ri(TRAIT_RANGE[f]);
+    if (v === d[f]) v = (v + 1) % TRAIT_RANGE[f];
+    d[f] = v;
+  }
+  return d;
+}
+
+/* ---------- game state ---------- */
+var S = {
+  phase: "menu",          // 'menu' | 'play' | 'over'
+  round: 0,
+  score: 0,
+  best: 0,
+  timeLeft: 0,
+  timeLimit: 20,
+  crowd: [],              // [{traits, x, y, r, isTarget}]
+  target: null,           // the crowd entry that is the target
+  shake: 0, badFlash: 0, goodFlash: 0,
+  particles: [], floaters: [],
+  foundCount: 0
+};
+try { S.best = parseInt(localStorage.getItem("peekPatrolBest") || "0", 10) || 0; } catch (e) { S.best = 0; }
+
+function crowdSizeForRound(round) {
+  return Math.min(24 + (round - 1) * 12, 108);
+}
+function timeLimitForRound(round) {
+  return Math.max(8, 20 - (round - 1) * 1.2);
+}
+function decoyCountForRound(round) {
+  if (round < 2) return 0;
+  return Math.min(2 + (round - 2) * 2, 12);
+}
+
+function buildRound(round) {
+  S.round = round;
+  S.timeLimit = timeLimitForRound(round);
+  S.timeLeft = S.timeLimit;
+
+  var n = crowdSizeForRound(round);
+  var targetTraits = randomTraits();
+  var used = {};
+  used[traitKey(targetTraits)] = true;
+
+  var guests = [{ traits: targetTraits, isTarget: true }];
+
+  /* decoys: near-duplicates of the target */
+  var nDecoys = decoyCountForRound(round);
+  var guard = 0;
+  while (guests.length < 1 + nDecoys && guard++ < 400) {
+    var dec = makeDecoy(targetTraits, round >= 6 ? 2 : 1);
+    var k = traitKey(dec);
+    if (used[k]) continue;
+    used[k] = true;
+    guests.push({ traits: dec, isTarget: false });
+  }
+  /* ordinary guests: fully random, unique combos */
+  guard = 0;
+  while (guests.length < n && guard++ < 3000) {
+    var t = randomTraits();
+    var kk = traitKey(t);
+    if (used[kk]) continue;
+    used[kk] = true;
+    guests.push({ traits: t, isTarget: false });
+  }
+
+  /* jittered grid layout over the crowd area */
+  var areaW = W, areaH = H - CROWD_TOP;
+  var cols = Math.max(2, Math.round(Math.sqrt(guests.length * areaW / areaH)));
+  var rows = Math.ceil(guests.length / cols);
+  var cellW = areaW / cols, cellH = areaH / rows;
+  var r = Math.min(cellW, cellH) * 0.44;
+
+  /* shuffle guests into slots */
+  for (var i = guests.length - 1; i > 0; i--) {
+    var j = ri(i + 1), tmp = guests[i]; guests[i] = guests[j]; guests[j] = tmp;
+  }
+  S.crowd = guests.map(function (g, idx) {
+    var cx = (idx % cols), cy = Math.floor(idx / cols);
+    var jx = (Math.random() * 2 - 1) * cellW * 0.13;
+    var jy = (Math.random() * 2 - 1) * cellH * 0.13;
+    return {
+      traits: g.traits, isTarget: g.isTarget,
+      x: Math.round(cellW * (cx + 0.5) + jx),
+      y: Math.round(CROWD_TOP + cellH * (cy + 0.5) + jy),
+      r: Math.round(r)
+    };
+  });
+  S.target = null;
+  for (var m = 0; m < S.crowd.length; m++) if (S.crowd[m].isTarget) S.target = S.crowd[m];
+}
+
+/* an ambient crowd behind the menu / game-over cards */
+function buildAmbient() {
+  var keepPhase = S.phase, keepRound = S.round, keepTime = S.timeLeft, keepLimit = S.timeLimit;
+  buildRound(3);
+  S.phase = keepPhase; S.round = keepRound; S.timeLeft = keepTime; S.timeLimit = keepLimit;
+}
+
+/* ---------- flow ---------- */
+var menuEl = document.getElementById("menu");
+var overEl = document.getElementById("over");
+function startGame() {
+  S.score = 0; S.foundCount = 0;
+  S.particles = []; S.floaters = [];
+  S.shake = 0; S.badFlash = 0; S.goodFlash = 0;
+  buildRound(1);
+  S.phase = "play";
+  menuEl.classList.add("hidden");
+  overEl.classList.add("hidden");
+}
+function gameOver() {
+  S.phase = "over";
+  S.timeLeft = 0;
+  if (S.score > S.best) {
+    S.best = S.score;
+    try { localStorage.setItem("peekPatrolBest", String(S.best)); } catch (e) {}
+  }
+  document.getElementById("finalScore").textContent = String(S.score);
+  document.getElementById("overStats").textContent = "Guests found: " + S.foundCount + "  •  Reached round " + S.round;
+  document.getElementById("overBest").textContent = "Best: " + S.best;
+  overEl.classList.remove("hidden");
+}
+document.getElementById("menuBest").textContent = "Best: " + S.best;
+document.getElementById("startBtn").addEventListener("click", function (e) { e.stopPropagation(); startGame(); });
+document.getElementById("againBtn").addEventListener("click", function (e) { e.stopPropagation(); startGame(); });
+
+/* ---------- input: Pointer Events, exact hit-testing ---------- */
+function toLogical(e) {
+  var rect = canvas.getBoundingClientRect();
+  return {
+    x: (e.clientX - rect.left) * W / rect.width,
+    y: (e.clientY - rect.top) * H / rect.height
+  };
+}
+function burst(x, y) {
+  var cols = ["#ffd23f", "#ff4fc3", "#4fd8ff", "#7bed9f", "#ffffff"];
+  for (var i = 0; i < 26; i++) {
+    var a = Math.random() * Math.PI * 2, sp = 60 + Math.random() * 190;
+    S.particles.push({ x: x, y: y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 70,
+                       life: 0.7 + Math.random() * 0.4, t: 0, c: pick(cols), s: 3 + Math.random() * 4 });
+  }
+}
+function handleTap(p) {
+  if (S.phase !== "play" || !S.target) return;
+  /* nearest guest whose face circle contains the tap */
+  var hit = null;
+  for (var i = 0; i < S.crowd.length; i++) {
+    var g = S.crowd[i];
+    var dx = p.x - g.x, dy = p.y - g.y;
+    if (dx * dx + dy * dy <= g.r * g.r) { hit = g; break; }
+  }
+  if (hit && hit.isTarget) {
+    /* points scale with time remaining (+ a small round bonus) */
+    var pts = 100 + Math.ceil(S.timeLeft) * 15 + (S.round - 1) * 25;
+    S.score += pts;
+    S.foundCount++;
+    S.goodFlash = 0.55;
+    burst(hit.x, hit.y);
+    S.floaters.push({ x: hit.x, y: hit.y - hit.r - 8, text: "+" + pts, t: 0, life: 0.9 });
+    buildRound(S.round + 1);
+  } else {
+    /* wrong guest OR empty space: -3 seconds, shake, red flash */
+    S.timeLeft -= 3;
+    S.shake = 0.4; S.badFlash = 0.5;
+    S.floaters.push({ x: Math.max(40, Math.min(W - 40, p.x)), y: Math.max(CROWD_TOP + 20, p.y - 14),
+                      text: "-3s", t: 0, life: 0.8, bad: true });
+    if (S.timeLeft <= 0) gameOver();
+  }
+}
+canvas.addEventListener("pointerdown", function (e) {
+  e.preventDefault();
+  handleTap(toLogical(e));
+}, { passive: false });
+document.addEventListener("gesturestart", function (e) { e.preventDefault(); });
+document.addEventListener("dblclick", function (e) { e.preventDefault(); });
+document.addEventListener("touchmove", function (e) { e.preventDefault(); }, { passive: false });
+
+/* ---------- drawing ---------- */
+function rr(x, y, w, h, rad) {
+  ctx.beginPath();
+  ctx.moveTo(x + rad, y);
+  ctx.arcTo(x + w, y, x + w, y + h, rad);
+  ctx.arcTo(x + w, y + h, x, y + h, rad);
+  ctx.arcTo(x, y + h, x, y, rad);
+  ctx.arcTo(x, y, x + w, y, rad);
+  ctx.closePath();
+}
+function circle(x, y, r) { ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); }
+
+var confetti = [];
+(function () {
+  var cols = ["#ffd23f", "#ff4fc3", "#4fd8ff", "#7bed9f", "#ff8a5c"];
+  for (var i = 0; i < 90; i++) confetti.push({ x: Math.random() * W, y: Math.random() * H, r: 2 + Math.random() * 3.5, c: pick(cols), ph: Math.random() * 6.28 });
+})();
+
+function drawFace(x, y, r, t) {
+  var skin = SKINS[t.skin], hair = HAIR_COLORS[t.hairColor];
+  ctx.save();
+  ctx.lineWidth = Math.max(2, r * 0.07);
+  ctx.strokeStyle = "#2b1245";
+  /* shoulders / shirt */
+  ctx.fillStyle = SHIRTS[t.shirt];
+  ctx.beginPath();
+  ctx.ellipse(x, y + r * 1.02, r * 0.78, r * 0.5, 0, Math.PI, Math.PI * 2, true);
+  ctx.closePath(); ctx.fill(); ctx.stroke();
+  /* long hair behind the face */
+  if (t.hairStyle === 3 && t.hat === 0) {
+    ctx.fillStyle = hair;
+    rr(x - r * 1.02, y - r * 0.55, r * 2.04, r * 1.6, r * 0.5); ctx.fill(); ctx.stroke();
+  }
+  /* head */
+  circle(x, y, r); ctx.fillStyle = skin; ctx.fill(); ctx.stroke();
+  /* beard (behind mouth) */
+  if (t.facialHair === 2) {
+    ctx.fillStyle = hair;
+    ctx.beginPath(); ctx.arc(x, y + r * 0.18, r * 0.86, Math.PI * 0.15, Math.PI * 0.85); ctx.closePath(); ctx.fill();
+  }
+  /* hair on top */
+  if (t.hat === 0) {
+    ctx.fillStyle = hair;
+    if (t.hairStyle === 1) {           /* short crop */
+      ctx.beginPath(); ctx.arc(x, y - r * 0.18, r * 0.94, Math.PI * 1.02, Math.PI * 1.98); ctx.closePath(); ctx.fill(); ctx.stroke();
+    } else if (t.hairStyle === 2) {    /* spiky */
+      ctx.beginPath();
+      for (var s = 0; s < 5; s++) {
+        var bx = x - r * 0.8 + s * r * 0.4;
+        ctx.moveTo(bx, y - r * 0.62); ctx.lineTo(bx + r * 0.2, y - r * 1.22); ctx.lineTo(bx + r * 0.4, y - r * 0.62);
+      }
+      ctx.closePath(); ctx.fill(); ctx.stroke();
+    } else if (t.hairStyle === 3) {    /* long: top cap */
+      ctx.beginPath(); ctx.arc(x, y - r * 0.22, r * 0.96, Math.PI, Math.PI * 2); ctx.closePath(); ctx.fill(); ctx.stroke();
+    } else if (t.hairStyle === 4) {    /* bun */
+      ctx.beginPath(); ctx.arc(x, y - r * 0.3, r * 0.9, Math.PI * 1.05, Math.PI * 1.95); ctx.closePath(); ctx.fill(); ctx.stroke();
+      circle(x, y - r * 1.12, r * 0.34); ctx.fill(); ctx.stroke();
+    } else if (t.hairStyle === 5) {    /* mohawk */
+      rr(x - r * 0.16, y - r * 1.3, r * 0.32, r * 0.85, r * 0.14); ctx.fill(); ctx.stroke();
+    }
+  }
+  /* hats */
+  if (t.hat === 1) {                   /* cap */
+    ctx.fillStyle = HAT_COLORS[t.hatColor];
+    ctx.beginPath(); ctx.arc(x, y - r * 0.32, r * 0.92, Math.PI, Math.PI * 2); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.ellipse(x + r * 0.55, y - r * 0.32, r * 0.62, r * 0.16, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+  } else if (t.hat === 2) {            /* party cone */
+    ctx.fillStyle = HAT_COLORS[t.hatColor];
+    ctx.beginPath(); ctx.moveTo(x - r * 0.42, y - r * 0.72); ctx.lineTo(x, y - r * 1.62); ctx.lineTo(x + r * 0.42, y - r * 0.72); ctx.closePath(); ctx.fill(); ctx.stroke();
+    circle(x, y - r * 1.66, r * 0.16); ctx.fillStyle = "#ffffff"; ctx.fill(); ctx.stroke();
+  } else if (t.hat === 3) {            /* beanie */
+    ctx.fillStyle = HAT_COLORS[t.hatColor];
+    ctx.beginPath(); ctx.arc(x, y - r * 0.28, r * 0.95, Math.PI * 1.02, Math.PI * 1.98); ctx.closePath(); ctx.fill(); ctx.stroke();
+    rr(x - r * 0.98, y - r * 0.42, r * 1.96, r * 0.26, r * 0.12); ctx.fill(); ctx.stroke();
+  }
+  /* eyes */
+  var ey = y - r * 0.08, ex = r * 0.36;
+  ctx.fillStyle = "#241430";
+  circle(x - ex, ey, r * 0.085); ctx.fill();
+  circle(x + ex, ey, r * 0.085); ctx.fill();
+  /* brows */
+  ctx.strokeStyle = hair; ctx.lineWidth = Math.max(2, r * 0.09);
+  ctx.beginPath();
+  ctx.moveTo(x - ex - r * 0.14, ey - r * 0.3); ctx.lineTo(x - ex + r * 0.14, ey - r * 0.34);
+  ctx.moveTo(x + ex - r * 0.14, ey - r * 0.34); ctx.lineTo(x + ex + r * 0.14, ey - r * 0.3);
+  ctx.stroke();
+  /* nose */
+  ctx.strokeStyle = "rgba(43,18,69,0.55)"; ctx.lineWidth = Math.max(1.5, r * 0.05);
+  ctx.beginPath(); ctx.moveTo(x + r * 0.05, ey + r * 0.12); ctx.lineTo(x - r * 0.04, ey + r * 0.34); ctx.stroke();
+  /* goatee */
+  if (t.facialHair === 3) {
+    ctx.fillStyle = hair;
+    ctx.beginPath(); ctx.ellipse(x, y + r * 0.78, r * 0.26, r * 0.2, 0, 0, Math.PI * 2); ctx.fill();
+  }
+  /* mouth */
+  ctx.strokeStyle = "#7c2d3e"; ctx.fillStyle = "#7c2d3e"; ctx.lineWidth = Math.max(2, r * 0.06);
+  if (t.mouth === 0) {
+    ctx.beginPath(); ctx.arc(x, y + r * 0.34, r * 0.34, Math.PI * 0.15, Math.PI * 0.85); ctx.stroke();
+  } else if (t.mouth === 1) {
+    ctx.fillStyle = "#ffffff";
+    rr(x - r * 0.3, y + r * 0.38, r * 0.6, r * 0.26, r * 0.1); ctx.fill(); ctx.stroke();
+  } else {
+    circle(x, y + r * 0.52, r * 0.17); ctx.fill();
+  }
+  /* moustache (over the mouth) */
+  if (t.facialHair === 1) {
+    ctx.fillStyle = hair;
+    ctx.beginPath(); ctx.ellipse(x, y + r * 0.34, r * 0.42, r * 0.15, 0, 0, Math.PI * 2); ctx.fill();
+  }
+  /* glasses */
+  if (t.glasses > 0) {
+    ctx.lineWidth = Math.max(2, r * 0.07); ctx.strokeStyle = "#1d1d2e";
+    var gw = r * 0.34, gh = t.glasses === 2 ? r * 0.3 : r * 0.32;
+    if (t.glasses === 3) { ctx.fillStyle = "rgba(20,16,40,0.88)"; }
+    if (t.glasses === 2) {
+      rr(x - ex - gw, ey - gh * 0.6, gw * 2, gh * 1.5, r * 0.06); if (t.glasses === 3) ctx.fill(); ctx.stroke();
+      rr(x + ex - gw, ey - gh * 0.6, gw * 2, gh * 1.5, r * 0.06); if (t.glasses === 3) ctx.fill(); ctx.stroke();
+    } else {
+      circle(x - ex, ey, gw); if (t.glasses === 3) ctx.fill(); ctx.stroke();
+      circle(x + ex, ey, gw); if (t.glasses === 3) ctx.fill(); ctx.stroke();
+    }
+    ctx.beginPath(); ctx.moveTo(x - ex + gw, ey); ctx.lineTo(x + ex - gw, ey); ctx.stroke();
+  }
+  ctx.restore();
+}
+
+function draw(now) {
+  ctx.save();
+  if (S.shake > 0) ctx.translate((Math.random() * 2 - 1) * 9 * S.shake * 2.5, (Math.random() * 2 - 1) * 6 * S.shake * 2.5);
+  /* backdrop: deep purple -> magenta */
+  var grad = ctx.createLinearGradient(0, 0, 0, H);
+  grad.addColorStop(0, "#2a0a4a"); grad.addColorStop(0.45, "#5b1166"); grad.addColorStop(1, "#a1128f");
+  ctx.fillStyle = grad; ctx.fillRect(-20, -20, W + 40, H + 40);
+  /* confetti dots */
+  for (var i = 0; i < confetti.length; i++) {
+    var c = confetti[i];
+    ctx.globalAlpha = 0.35 + 0.25 * Math.sin(now / 700 + c.ph);
+    ctx.fillStyle = c.c; circle(c.x, c.y, c.r); ctx.fill();
+  }
+  ctx.globalAlpha = 1;
+
+  /* crowd */
+  for (var k = 0; k < S.crowd.length; k++) {
+    var g = S.crowd[k];
+    drawFace(g.x, g.y, g.r, g.traits);
+  }
+
+  /* confetti burst particles */
+  for (var p = S.particles.length - 1; p >= 0; p--) {
+    var pt = S.particles[p];
+    ctx.globalAlpha = Math.max(0, 1 - pt.t / pt.life);
+    ctx.fillStyle = pt.c; ctx.fillRect(pt.x - pt.s / 2, pt.y - pt.s / 2, pt.s, pt.s);
+  }
+  ctx.globalAlpha = 1;
+
+  /* ---- top HUD ---- */
+  /* score / round pill, top-left */
+  ctx.fillStyle = "rgba(20,4,40,0.72)"; rr(10, 10, 148, 38, 19); ctx.fill();
+  ctx.fillStyle = "#ffffff"; ctx.font = "900 17px 'Trebuchet MS', sans-serif"; ctx.textAlign = "left"; ctx.textBaseline = "middle";
+  ctx.fillText("★ " + S.score + "  •  R" + Math.max(1, S.round), 20, 30);
+  /* timer pill, top-right */
+  var urgent = S.phase === "play" && S.timeLeft <= 5.05;
+  ctx.fillStyle = urgent ? "#e01e37" : "rgba(20,4,40,0.72)"; rr(268, 10, 112, 38, 19); ctx.fill();
+  ctx.fillStyle = "#ffffff"; ctx.textAlign = "center";
+  ctx.fillText("⏱ " + Math.max(0, Math.ceil(S.timeLeft)) + "s", 324, 30);
+
+  /* target bar */
+  ctx.fillStyle = "#ffffff"; rr(10, 56, W - 20, 108, 26); ctx.fill();
+  ctx.lineWidth = 5; ctx.strokeStyle = "#ffd23f"; rr(10, 56, W - 20, 108, 26); ctx.stroke();
+  if (S.target) {
+    circle(66, 110, 47); ctx.fillStyle = "#ffe3f6"; ctx.fill();
+    ctx.lineWidth = 5; ctx.strokeStyle = "#ff4fc3"; circle(66, 110, 47); ctx.stroke();
+    drawFace(66, 106, 38, S.target.traits);
+  }
+  ctx.fillStyle = "#a1128f"; ctx.textAlign = "left";
+  ctx.font = "900 25px 'Trebuchet MS', sans-serif";
+  ctx.fillText("FIND THIS", 128, 94);
+  ctx.fillText("GUEST!", 128, 122);
+  ctx.fillStyle = "#7a4a9e"; ctx.font = "700 13px 'Trebuchet MS', sans-serif";
+  ctx.fillText(S.phase === "play" ? "Tap them in the crowd!" : "Peek Patrol", 128, 146);
+
+  /* flashes */
+  if (S.badFlash > 0) { ctx.fillStyle = "rgba(255,30,50," + (S.badFlash * 0.45) + ")"; ctx.fillRect(-20, -20, W + 40, H + 40); }
+  if (S.goodFlash > 0) { ctx.fillStyle = "rgba(255,210,63," + (S.goodFlash * 0.4) + ")"; ctx.fillRect(-20, -20, W + 40, H + 40); }
+
+  /* floating score / penalty text */
+  ctx.textAlign = "center";
+  for (var f = 0; f < S.floaters.length; f++) {
+    var fl = S.floaters[f];
+    ctx.globalAlpha = Math.max(0, 1 - fl.t / fl.life);
+    ctx.font = "900 24px 'Trebuchet MS', sans-serif";
+    ctx.fillStyle = fl.bad ? "#ff5b6a" : "#ffd23f";
+    ctx.fillText(fl.text, fl.x, fl.y - fl.t * 46);
+  }
+  ctx.globalAlpha = 1;
+  ctx.restore();
+}
+
+/* ---------- main loop ---------- */
+var last = performance.now();
+function loop(now) {
+  var dt = Math.min(0.05, (now - last) / 1000); last = now;
+  if (S.phase === "play") {
+    S.timeLeft -= dt;
+    if (S.timeLeft <= 0) { S.timeLeft = 0; gameOver(); }
+  }
+  if (S.shake > 0) S.shake = Math.max(0, S.shake - dt);
+  if (S.badFlash > 0) S.badFlash = Math.max(0, S.badFlash - dt);
+  if (S.goodFlash > 0) S.goodFlash = Math.max(0, S.goodFlash - dt);
+  for (var i = S.particles.length - 1; i >= 0; i--) {
+    var pt = S.particles[i]; pt.t += dt; pt.x += pt.vx * dt; pt.y += pt.vy * dt; pt.vy += 340 * dt;
+    if (pt.t >= pt.life) S.particles.splice(i, 1);
+  }
+  for (var j = S.floaters.length - 1; j >= 0; j--) {
+    S.floaters[j].t += dt;
+    if (S.floaters[j].t >= S.floaters[j].life) S.floaters.splice(j, 1);
+  }
+  draw(now);
+  requestAnimationFrame(loop);
+}
+
+/* ---------- verification hook ---------- */
+window.__dbg = {
+  get phase() { return S.phase; },
+  get round() { return S.round; },
+  get score() { return S.score; },
+  get best() { return S.best; },
+  get timeLeft() { return S.timeLeft; },
+  get timeLimit() { return S.timeLimit; },
+  get crowdSize() { return S.crowd.length; },
+  get crowd() { return S.crowd.length; },
+  get target() {
+    if (!S.target) return null;
+    return { x: S.target.x, y: S.target.y, r: S.target.r };
+  },
+  get targetPos() {
+    if (!S.target) return null;
+    return { x: S.target.x, y: S.target.y, r: S.target.r };
+  },
+  start: function () { startGame(); }
+};
+
+buildAmbient();
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>

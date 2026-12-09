@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>Star Destroyer Run</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{width:100%;height:100%;overflow:hidden;background:#1c0538;touch-action:none;overscroll-behavior:none;position:fixed;inset:0}
+  body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#fff;user-select:none;-webkit-user-select:none}
+  #game{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;background:#1c0538}
+  .overlay{position:absolute;inset:0;z-index:1200;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;background:radial-gradient(ellipse at 30% 20%,rgba(150,60,255,.5),transparent 55%),radial-gradient(ellipse at 78% 78%,rgba(255,60,180,.32),transparent 55%),radial-gradient(ellipse at center,rgba(58,16,110,.72),rgba(16,2,38,.94));touch-action:none}
+  .hidden{display:none!important}
+  h1{font-size:52px;line-height:.95;letter-spacing:1px;color:#fff;text-shadow:0 0 22px rgba(0,229,255,.8),0 4px 0 #4b1086,0 7px 0 rgba(20,2,46,.9),0 10px 24px rgba(0,0,0,.6);font-weight:900;text-transform:uppercase}
+  h1 span{color:#ffd21f;text-shadow:0 0 22px rgba(255,150,0,.9),0 4px 0 #a34d00,0 7px 0 rgba(20,2,46,.9)}
+  .sub{margin:16px 0 6px;font-size:17px;font-weight:700;color:#f3e9ff;max-width:330px;line-height:1.45;text-shadow:0 2px 6px rgba(0,0,0,.7)}
+  .small{font-size:13px;font-weight:600;color:#d9c6ff;line-height:1.5;max-width:330px;text-shadow:0 2px 5px rgba(0,0,0,.7)}
+  .btn{margin-top:24px;z-index:1300;pointer-events:auto;background:linear-gradient(180deg,#ffe95c,#ffb300);color:#3a1500;border:3px solid #fff3b0;border-radius:22px;padding:18px 46px;font-size:24px;font-weight:900;letter-spacing:1px;box-shadow:0 7px 0 #b35c00,0 14px 30px rgba(255,160,0,.5);cursor:pointer;touch-action:none;text-transform:uppercase;min-width:250px}
+  .btn:active{transform:translateY(4px) scale(.98);box-shadow:0 3px 0 #b35c00,0 8px 18px rgba(255,160,0,.5)}
+  #hud{position:absolute;top:0;left:0;right:0;z-index:1100;display:flex;justify-content:space-between;align-items:flex-start;padding:calc(10px + env(safe-area-inset-top)) 12px 4px;pointer-events:none;font-weight:900;text-shadow:0 2px 0 rgba(27,3,54,.9),0 3px 8px rgba(0,0,0,.7)}
+  #hud .leftCol{display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+  #hud .rightCol{text-align:right;display:flex;flex-direction:column;gap:3px;align-items:flex-end}
+  #hearts{color:#ff3b6b;font-size:27px;letter-spacing:3px;line-height:1;filter:drop-shadow(0 2px 0 rgba(90,0,30,.9)) drop-shadow(0 0 8px rgba(255,59,107,.8))}
+  #coinHud{display:inline-block;background:linear-gradient(180deg,#5b21a8,#3b0f6e);border:3px solid #ffd21f;border-radius:999px;padding:4px 14px 5px;font-size:17px;color:#ffe95c;line-height:1.2;box-shadow:0 3px 0 rgba(20,2,46,.8),inset 0 0 10px rgba(255,210,31,.25)}
+  #scoreHud{font-size:26px;line-height:1;color:#fff}
+  #waveHud{font-size:15px;color:#7df3ff;letter-spacing:1px}
+  #chainHud{color:#ffd21f;font-size:16px}
+  #pauseBtn{position:absolute;top:128px;right:12px;z-index:1150;pointer-events:auto;background:linear-gradient(180deg,#7b2ff7,#4b1086);color:#fff;border:3px solid rgba(255,255,255,.55);border-radius:14px;padding:8px 13px;font-weight:900;font-size:15px;box-shadow:0 4px 0 rgba(20,2,46,.85);touch-action:none}
+  #pauseBtn:active{transform:translateY(3px)}
+  #overStats{font-size:20px;font-weight:800;line-height:1.7;margin-top:12px;color:#fff;background:rgba(43,10,84,.65);border:3px solid rgba(255,255,255,.35);border-radius:20px;padding:12px 26px}
+</style>
+</head>
+<body>
+<canvas id="game"></canvas>
+
+<div id="hud" class="hidden">
+  <div class="leftCol"><div id="hearts">♥♥♥</div><div id="coinHud">🪙 0</div></div>
+  <div class="rightCol"><div id="scoreHud">SCORE 0</div><div id="waveHud">WAVE 1</div><div id="chainHud"></div></div>
+</div>
+<button id="pauseBtn" class="hidden">II</button>
+
+<div id="menu" class="overlay">
+  <h1>Star<br>Destroyer<br><span>Run</span></h1>
+  <p class="sub">Blast the descending fleets, chain their explosions, grab the coins — and bring down the destroyer every 5th wave.</p>
+  <p class="small">DRAG to move (ship rides above your finger) · WASD / arrows on desktop · Auto-fire is always on<br>💥 Kills can detonate neighbours — bigger chains, bigger points</p>
+  <button class="btn" id="startBtn">▶ Start Game</button>
+  <p class="small" id="menuBest" style="margin-top:16px"></p>
+</div>
+
+<div id="over" class="overlay hidden">
+  <h1 style="color:#ff5d7a;text-shadow:0 0 18px #f03,0 4px 0 #6e0f2e,0 7px 0 rgba(20,2,46,.9)">Ship<br>Down</h1>
+  <div id="overStats"></div>
+  <button class="btn" id="againBtn">↻ Play Again</button>
+</div>
+
+<div id="paused" class="overlay hidden">
+  <h1 style="font-size:32px">Paused</h1>
+  <button class="btn" id="resumeBtn">▶ Resume</button>
+</div>
+
+<script>
+'use strict';
+(function(){
+var canvas=document.getElementById('game'), ctx=canvas.getContext('2d');
+var W=390,H=844,DPR=1;
+function resize(){
+  DPR=Math.min(2,window.devicePixelRatio||1);
+  W=window.innerWidth||390; H=window.innerHeight||844;
+  canvas.width=Math.round(W*DPR); canvas.height=Math.round(H*DPR);
+  canvas.style.width=W+'px'; canvas.style.height=H+'px';
+  ctx.setTransform(DPR,0,0,DPR,0,0);
+  if(player){ player.x=clamp(player.x,20,W-20); player.y=clamp(player.y,H*0.35,H-24); }
+}
+function clamp(v,a,b){return v<a?a:(v>b?b:v);}
+function rand(a,b){return a+Math.random()*(b-a);}
+
+// ---------- Sprite drop-in layer ----------
+// Real sprite art (transparent PNGs) dropped into assets/ next to this page
+// replaces the canvas-drawn ships automatically — no code change needed.
+// Missing / not-yet-loaded images fall back to the canvas art below.
+var SPRITES={};
+(function(){
+  var defs={player:'ship_player.png',enemy1:'ship_enemy_1.png',enemy2:'ship_enemy_2.png',enemy3:'ship_enemy_3.png',boss:'ship_boss.png'};
+  for(var key in defs){ var im=new Image(); im.src='assets/'+defs[key]; SPRITES[key]=im; }
+})();
+function spriteReady(im){ return !!(im && im.complete && im.naturalWidth>0); }
+
+// ---------- State ----------
+var phase='menu'; // 'menu' | 'play' | 'over'
+var paused=false;
+var score=0, coinsCollected=0, hull=3, wave=0;
+var best=0; try{ best=parseInt(localStorage.getItem('starDestroyerRunBest')||'0',10)||0; }catch(e){}
+var player={x:195,y:700,r:14,fireT:0,invuln:0,tx:195,ty:700};
+var bullets=[], ebullets=[], enemies=[], coinsArr=[], parts=[], pendingBoom=[], stars=[];
+var keys={}, activePointer=null, pointerTarget=null;
+var waveToSpawn=0, waveSpawnT=0, wavePattern=0, waveSpawnIdx=0, waveActive=false, bossActive=false;
+var chainCount=0, chainTimer=0, shake=0, timeAlive=0, elapsed=0;
+
+for(var i=0;i<90;i++) stars.push({x:Math.random()*2000,y:Math.random()*2000,s:Math.random()*2+0.4,v:rand(30,130)});
+
+var el=function(id){return document.getElementById(id);};
+var hudEl=el('hud'), menuEl=el('menu'), overEl=el('over'), pausedEl=el('paused');
+
+// ---------- Debug hook ----------
+var dbg={phase:phase,score:0,coins:0,hull:3,wave:0,enemies:0,enemyCount:0,player:{x:player.x,y:player.y},px:player.x,py:player.y,paused:false,
+  start:function(){ startGame(); },
+  stop:function(){ gameOver(); }};
+window.__dbg=dbg;
+function syncDbg(){
+  dbg.phase=phase; dbg.score=score; dbg.coins=coinsCollected; dbg.hull=hull; dbg.wave=wave;
+  dbg.enemies=enemies.length; dbg.enemyCount=enemies.length; dbg.paused=paused;
+  dbg.player.x=player.x; dbg.player.y=player.y; dbg.px=player.x; dbg.py=player.y;
+}
+
+// ---------- Input: Pointer Events (pointerId-tracked drag) ----------
+function toLocal(e){ return {x:e.clientX, y:e.clientY}; }
+canvas.addEventListener('pointerdown',function(e){
+  e.preventDefault();
+  if(activePointer!==null) return;
+  activePointer=e.pointerId;
+  try{ canvas.setPointerCapture(e.pointerId); }catch(err){}
+  var p=toLocal(e); pointerTarget=p;
+  player.tx=p.x; player.ty=p.y-80; // offset: ship rides above the finger
+},{passive:false});
+canvas.addEventListener('pointermove',function(e){
+  if(e.pointerId!==activePointer) return;
+  e.preventDefault();
+  var p=toLocal(e); pointerTarget=p;
+  player.tx=p.x; player.ty=p.y-80;
+},{passive:false});
+function endPointer(e){
+  if(e.pointerId===activePointer){ activePointer=null; pointerTarget=null; }
+}
+canvas.addEventListener('pointerup',endPointer);
+canvas.addEventListener('pointercancel',endPointer);
+window.addEventListener('pointerup',endPointer);
+document.addEventListener('gesturestart',function(e){e.preventDefault();});
+document.addEventListener('dblclick',function(e){e.preventDefault();},{passive:false});
+document.addEventListener('touchmove',function(e){ if(e.target===canvas) e.preventDefault(); },{passive:false});
+
+window.addEventListener('keydown',function(e){
+  keys[e.key.toLowerCase()]=true;
+  if(['arrowup','arrowdown','arrowleft','arrowright',' '].indexOf(e.key.toLowerCase())>=0) e.preventDefault();
+  if((e.key===' '||e.key==='Enter') && phase!=='play') startGame();
+});
+window.addEventListener('keyup',function(e){ keys[e.key.toLowerCase()]=false; });
+document.addEventListener('visibilitychange',function(){
+  if(document.hidden && phase==='play' && !paused){ paused=true; pausedEl.classList.remove('hidden'); syncDbg(); }
+});
+
+// ---------- Game flow ----------
+function startGame(){
+  score=0; coinsCollected=0; hull=3; wave=0; chainCount=0; chainTimer=0; timeAlive=0;
+  bullets.length=0; ebullets.length=0; enemies.length=0; coinsArr.length=0; parts.length=0; pendingBoom.length=0;
+  player.x=W/2; player.y=H-130; player.tx=player.x; player.ty=player.y; player.invuln=0; player.fireT=0;
+  phase='play'; paused=false; bossActive=false;
+  menuEl.classList.add('hidden'); overEl.classList.add('hidden'); pausedEl.classList.add('hidden');
+  hudEl.classList.remove('hidden'); el('pauseBtn').classList.remove('hidden');
+  nextWave(); syncDbg(); updateHud();
+}
+function gameOver(){
+  if(phase!=='play') return;
+  phase='over';
+  if(score>best){ best=score; try{ localStorage.setItem('starDestroyerRunBest',String(best)); }catch(e){} }
+  el('overStats').innerHTML='SCORE <b>'+score+'</b><br>WAVE REACHED <b>'+wave+'</b><br>COINS <b>'+coinsCollected+'</b><br>BEST <b>'+best+'</b>';
+  overEl.classList.remove('hidden'); hudEl.classList.add('hidden'); el('pauseBtn').classList.add('hidden');
+  explode(player.x,player.y,1,true);
+  syncDbg();
+}
+el('startBtn').addEventListener('click',startGame);
+el('againBtn').addEventListener('click',startGame);
+el('resumeBtn').addEventListener('click',function(){ paused=false; pausedEl.classList.add('hidden'); syncDbg(); });
+el('pauseBtn').addEventListener('click',function(){ if(phase==='play'){ paused=!paused; pausedEl.classList.toggle('hidden',!paused); syncDbg(); }});
+el('menuBest').textContent = best>0 ? ('BEST: '+best) : '';
+
+function nextWave(){
+  wave++; waveActive=true; bossActive=false; waveSpawnIdx=0;
+  if(wave%5===0){ waveToSpawn=1; wavePattern=99; }
+  else { waveToSpawn=Math.min(26, 6+wave*2); wavePattern=wave%3; }
+  waveSpawnT=0.1; updateHud(); syncDbg();
+}
+function updateHud(){
+  el('scoreHud').textContent='SCORE '+score;
+  el('coinHud').textContent='🪙 '+coinsCollected;
+  el('waveHud').textContent= bossActive ? '⚠ DESTROYER' : ('WAVE '+wave);
+  var h=''; for(var i=0;i<3;i++) h+= (i<hull?'♥':'♡');
+  el('hearts').textContent=h;
+  el('chainHud').textContent= chainCount>=2 ? ('CHAIN ×'+chainCount) : '';
+}
+
+// ---------- Spawning ----------
+function spawnEnemy(){
+  var idx=waveSpawnIdx++;
+  if(wavePattern===99){
+    var bhp=70+wave*14;
+    enemies.push({type:'boss',x:W/2,y:-70,r:52,hp:bhp,maxHp:bhp,t:0,shootT:1.2,pattern:99,score:1500});
+    bossActive=true; updateHud(); return;
+  }
+  var cols=5, col=idx%cols, row=Math.floor(idx/cols);
+  var x=40+col*((W-80)/Math.max(1,cols-1)) + rand(-6,6);
+  if(wavePattern===1) x=W/2 + Math.sin(idx*0.9)* (W*0.32); // sine column entry
+  if(wavePattern===2) x=rand(36,W-36); // divers spread
+  var hp = (wave>=4 && idx%5===4) ? 3 : 1;
+  enemies.push({type:'fighter',x:x,y:-30-row*6,r:13,hp:hp,maxHp:hp,t:rand(0,6.28),
+    pattern:wavePattern, baseX:x, shootT:rand(1.2,3.2), score: hp>1?150:100, diveT:rand(2,4), spr: idx%2});
+}
+
+function spawnCoin(x,y,burst){
+  if(coinsArr.length>90) return;
+  coinsArr.push({x:x+rand(-8,8),y:y,vx:burst?rand(-90,90):rand(-15,15),vy:burst?rand(-40,90):rand(50,90),r:8,t:0});
+}
+function addPart(x,y,col,n,spd){
+  for(var i=0;i<n && parts.length<260;i++){
+    var a=rand(0,6.283), s=rand(spd*0.25,spd);
+    parts.push({x:x,y:y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:rand(0.3,0.75),max:0.75,col:col,size:rand(2,5)});
+  }
+}
+
+// ---------- Chain explosions ----------
+// A kill queues a real delayed blast: after 90ms it damages everything in
+// radius 58. Victims die and queue their own blast at chain+1, and points
+// are multiplied by the chain level — that is the chain mechanic.
+function explode(x,y,chain,big){
+  addPart(x,y, chain>=2 ? '#ffd94d' : '#ff8c42', big?26:14, big?260:190);
+  addPart(x,y,'#7ee7ff',6,140);
+  pendingBoom.push({x:x,y:y,r:big?78:58,chain:chain,t:0.09});
+  if(chain>=2){ chainCount=Math.max(chainCount,chain); chainTimer=1.0; }
+  shake=Math.min(8,shake+ (big?6:2));
+}
+function killEnemy(en,chain){
+  var mult=Math.max(1,chain);
+  score+= en.score*mult;
+  if(en.type==='boss'){
+    score+=1000; bossActive=false;
+    explode(en.x,en.y,chain,true); explode(en.x-30,en.y+10,chain,false); explode(en.x+30,en.y-8,chain,false);
+    for(var i=0;i<12;i++) spawnCoin(en.x,en.y,true);
+  } else {
+    explode(en.x,en.y,chain,false);
+    if(Math.random()<0.62) spawnCoin(en.x,en.y,false);
+  }
+  en.dead=true; updateHud();
+}
+function hurtPlayer(){
+  if(player.invuln>0 || phase!=='play') return;
+  hull--; player.invuln=1.6; shake=10; addPart(player.x,player.y,'#ff5d7a',18,220);
+  updateHud(); syncDbg();
+  if(hull<=0) gameOver();
+}
+
+// ---------- Update ----------
+function update(dt){
+  elapsed+=dt;
+  // stars always scroll (menu backdrop too)
+  for(var si=0;si<stars.length;si++){ var s=stars[si]; s.y+=s.v*dt*(phase==='play'?1.7:0.6); if(s.y>H+4){s.y=-4;s.x=Math.random()*W;} if(s.x>W)s.x=Math.random()*W; }
+  if(phase!=='play'||paused){ syncDbg(); return; }
+  timeAlive+=dt;
+  if(player.invuln>0) player.invuln-=dt;
+  if(chainTimer>0){ chainTimer-=dt; if(chainTimer<=0){ chainCount=0; updateHud(); } }
+  if(shake>0) shake=Math.max(0,shake-dt*26);
+
+  // keyboard movement adjusts the drag target
+  var ks=340*dt, moved=false;
+  if(keys['arrowleft']||keys['a']){ player.tx-=ks; moved=true; }
+  if(keys['arrowright']||keys['d']){ player.tx+=ks; moved=true; }
+  if(keys['arrowup']||keys['w']){ player.ty-=ks; moved=true; }
+  if(keys['arrowdown']||keys['s']){ player.ty+=ks; moved=true; }
+  if(moved && activePointer===null){ /* keyboard drives target directly */ }
+  player.tx=clamp(player.tx,18,W-18); player.ty=clamp(player.ty,60,H-20);
+  var lerp=Math.min(1,dt*20);
+  player.x+=(player.tx-player.x)*lerp; player.y+=(player.ty-player.y)*lerp;
+
+  // auto-fire
+  player.fireT-=dt;
+  if(player.fireT<=0 && bullets.length<80){
+    player.fireT=0.13;
+    bullets.push({x:player.x-8,y:player.y-16,vy:-560},{x:player.x+8,y:player.y-16,vy:-560});
+    if(wave>=6) bullets.push({x:player.x,y:player.y-22,vy:-600});
+  }
+
+  // wave spawning / progression
+  if(waveToSpawn>0){
+    waveSpawnT-=dt;
+    if(waveSpawnT<=0){ waveSpawnT= wavePattern===99?0:0.42; spawnEnemy(); waveToSpawn--; }
+  } else if(enemies.length===0 && pendingBoom.length===0 && phase==='play'){
+    score+=200; nextWave(); // wave-clear bonus
+  }
+
+  // pending chain blasts
+  for(var pi=pendingBoom.length-1;pi>=0;pi--){
+    var pb=pendingBoom[pi]; pb.t-=dt;
+    if(pb.t<=0){
+      pendingBoom.splice(pi,1);
+      for(var ei=0;ei<enemies.length;ei++){ var en=enemies[ei];
+        if(en.dead) continue;
+        var dx=en.x-pb.x, dy=en.y-pb.y;
+        if(dx*dx+dy*dy <= (pb.r+en.r)*(pb.r+en.r)){
+          en.hp-=1;
+          if(en.hp<=0 && !en.dead) killEnemy(en,pb.chain+1);
+          else addPart(en.x,en.y,'#ffd94d',5,120);
+        }
+      }
+    }
+  }
+
+  // enemies
+  for(var i=enemies.length-1;i>=0;i--){ var e=enemies[i]; e.t+=dt;
+    if(e.type==='boss'){
+      if(e.y<92) e.y+=55*dt;
+      e.x=W/2 + Math.sin(e.t*0.65)*(W*0.30);
+      e.shootT-=dt;
+      if(e.shootT<=0 && e.y>0){ e.shootT=Math.max(0.65,1.25-wave*0.04);
+        for(var a=-2;a<=2;a++){ var ang=Math.PI/2 + a*0.28; ebullets.push({x:e.x+ a*16,y:e.y+44,vx:Math.cos(ang)*210,vy:Math.sin(ang)*210,r:5}); }
+      }
+    } else if(e.pattern===0){ // straight
+      e.y+= (95+wave*7)*dt;
+    } else if(e.pattern===1){ // sine weave
+      e.y+= (85+wave*6)*dt; e.x=e.baseX + Math.sin(e.t*3.1)*44;
+    } else { // dive: cruise, then dive at the player
+      e.diveT-=dt;
+      if(e.diveT>0){ e.y+=90*dt; e.x+=Math.sin(e.t*2)*22*dt; }
+      else { var ddx=player.x-e.x, ddy=player.y-e.y, dl=Math.sqrt(ddx*ddx+ddy*ddy)||1;
+        e.x+=ddx/dl*215*dt; e.y+=ddy/dl*215*dt; }
+    }
+    // enemy fire (wave 3+; tougher ships and divers sooner)
+    if(wave>=3 && e.type==='fighter' && e.y>0 && e.y<H*0.6){
+      e.shootT-=dt;
+      if(e.shootT<=0){ e.shootT=rand(1.6,3.4);
+        var ax=player.x-e.x, ay=player.y-e.y, al=Math.sqrt(ax*ax+ay*ay)||1, spd=190+wave*8;
+        ebullets.push({x:e.x,y:e.y+14,vx:ax/al*spd,vy:ay/al*spd,r:4});
+      }
+    }
+    if(e.y>H+40 || e.x<-60 || e.x>W+60){ enemies.splice(i,1); continue; }
+    // collide with player
+    var pdx=player.x-e.x, pdy=player.y-e.y, pr=(player.r+e.r-3);
+    if(pdx*pdx+pdy*pdy < pr*pr){ if(!e.dead){ killEnemy(e,1); } enemies.splice(i,1); hurtPlayer(); continue; }
+    if(e.dead) enemies.splice(i,1);
+  }
+
+  // player bullets
+  for(var bi=bullets.length-1;bi>=0;bi--){ var b=bullets[bi]; b.y+=b.vy*dt;
+    if(b.y<-20){ bullets.splice(bi,1); continue; }
+    var hit=false;
+    for(var ej=0;ej<enemies.length;ej++){ var en2=enemies[ej]; if(en2.dead) continue;
+      var bx=b.x-en2.x, by=b.y-en2.y, rr=en2.r+5;
+      if(bx*bx+by*by<rr*rr){ en2.hp--; hit=true; addPart(b.x,b.y,'#aef',3,90);
+        if(en2.hp<=0) killEnemy(en2,1); break; }
+    }
+    if(hit) bullets.splice(bi,1);
+  }
+  // enemy bullets
+  for(var qi=ebullets.length-1;qi>=0;qi--){ var q=ebullets[qi]; q.x+=q.vx*dt; q.y+=q.vy*dt;
+    if(q.y>H+20||q.y<-20||q.x<-20||q.x>W+20){ ebullets.splice(qi,1); continue; }
+    var qdx=player.x-q.x, qdy=player.y-q.y;
+    if(qdx*qdx+qdy*qdy < (player.r+q.r-2)*(player.r+q.r-2)){ ebullets.splice(qi,1); hurtPlayer(); }
+  }
+  // coins: fall, magnet drift, collect
+  for(var ci=coinsArr.length-1;ci>=0;ci--){ var c=coinsArr[ci]; c.t+=dt;
+    var cdx=player.x-c.x, cdy=player.y-c.y, cd=Math.sqrt(cdx*cdx+cdy*cdy)||1;
+    if(cd<125){ c.vx+=cdx/cd*620*dt; c.vy+=cdy/cd*620*dt; }
+    else { c.vy+= (95-c.vy)*dt*2; c.vx*=0.98; }
+    c.x+=c.vx*dt; c.y+=c.vy*dt;
+    if(cd<30){ coinsArr.splice(ci,1); coinsCollected++; score+=25; addPart(player.x,player.y-10,'#ffd94d',4,80); updateHud(); continue; }
+    if(c.y>H+20) coinsArr.splice(ci,1);
+  }
+  // particles
+  for(var fi=parts.length-1;fi>=0;fi--){ var p=parts[fi]; p.life-=dt; p.x+=p.vx*dt; p.y+=p.vy*dt; p.vx*=0.96; p.vy*=0.96;
+    if(p.life<=0) parts.splice(fi,1); }
+
+  updateHud(); syncDbg();
+}
+
+// ---------- Draw ----------
+function rr(x,y,w,h,r){
+  r=Math.min(r,w/2,h/2);
+  ctx.beginPath();
+  ctx.moveTo(x+r,y); ctx.lineTo(x+w-r,y); ctx.arcTo(x+w,y,x+w,y+r,r); ctx.lineTo(x+w,y+h-r); ctx.arcTo(x+w,y+h,x+w-r,y+h,r); ctx.lineTo(x+r,y+h); ctx.arcTo(x,y+h,x,y+h-r,r); ctx.lineTo(x,y+r); ctx.arcTo(x,y,x+r,y,r); ctx.closePath();
+}
+function drawShip(x,y,invuln){
+  if(invuln>0 && Math.floor(elapsed*16)%2===0) ctx.globalAlpha=0.35;
+  ctx.save(); ctx.translate(x,y);
+  // chunky cyan engine flame (animated flicker) — drawn first, behind the hull
+  var fl=30+Math.sin(elapsed*34)*5+Math.random()*5;
+  ctx.fillStyle='#19d3ff'; ctx.beginPath(); ctx.moveTo(-7,20); ctx.lineTo(0,20+fl); ctx.lineTo(7,20); ctx.closePath(); ctx.fill();
+  ctx.fillStyle='#bffcff'; ctx.beginPath(); ctx.moveTo(-3.5,20); ctx.lineTo(0,20+fl*0.62); ctx.lineTo(3.5,20); ctx.closePath(); ctx.fill();
+  ctx.fillStyle='rgba(255,255,255,.9)'; ctx.beginPath(); ctx.moveTo(-1.6,20); ctx.lineTo(0,20+fl*0.34); ctx.lineTo(1.6,20); ctx.closePath(); ctx.fill();
+  // sprite art (when present) replaces the hull; flame stays behind it and
+  // the invulnerability blink above (globalAlpha) applies to the sprite too
+  if(spriteReady(SPRITES.player)){ ctx.drawImage(SPRITES.player,-26,-28,52,52); ctx.restore(); ctx.globalAlpha=1; return; }
+  // chunky cartoon hull: white body, red wings/nose accents, dark outline
+  ctx.lineJoin='round'; ctx.lineWidth=3.5; ctx.strokeStyle='#1b0636';
+  ctx.fillStyle='#e8323f'; ctx.beginPath(); ctx.moveTo(-6,-2); ctx.lineTo(-24,10); ctx.lineTo(-25,19); ctx.lineTo(-9,17); ctx.closePath(); ctx.fill(); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(6,-2); ctx.lineTo(24,10); ctx.lineTo(25,19); ctx.lineTo(9,17); ctx.closePath(); ctx.fill(); ctx.stroke();
+  ctx.fillStyle='#ffffff'; ctx.beginPath(); ctx.moveTo(0,-25); ctx.lineTo(7,-8); ctx.lineTo(9,8); ctx.lineTo(6,20); ctx.lineTo(-6,20); ctx.lineTo(-9,8); ctx.lineTo(-7,-8); ctx.closePath(); ctx.fill(); ctx.stroke();
+  ctx.fillStyle='#e8323f'; ctx.beginPath(); ctx.moveTo(0,-25); ctx.lineTo(4,-14); ctx.lineTo(-4,-14); ctx.closePath(); ctx.fill();
+  ctx.fillStyle='#ffd21f'; ctx.fillRect(-22,13,7,4); ctx.fillRect(15,13,7,4);
+  // cyan cockpit pod
+  ctx.fillStyle='#19d3ff'; ctx.beginPath(); ctx.ellipse(0,-4,4.6,8,0,0,6.283); ctx.fill(); ctx.lineWidth=2; ctx.stroke();
+  ctx.fillStyle='#e8fdff'; ctx.beginPath(); ctx.ellipse(-1.4,-7,1.6,3,0.3,0,6.283); ctx.fill();
+  ctx.restore(); ctx.globalAlpha=1;
+}
+function drawFighter(e){
+  ctx.save(); ctx.translate(e.x,e.y);
+  var tough=e.maxHp>1;
+  // sprite art (when present): tough ships use enemy_3; normal ships use the
+  // stable per-enemy enemy_1/enemy_2 pick made at spawn. HP bar still drawn.
+  var sprIm= tough ? SPRITES.enemy3 : (e.spr===1 ? SPRITES.enemy2 : SPRITES.enemy1);
+  if(spriteReady(sprIm)){
+    ctx.drawImage(sprIm,-22,-22,44,44);
+    if(tough){ ctx.fillStyle='rgba(20,2,46,.85)'; rr(-11,-19,22,6,3); ctx.fill(); ctx.fillStyle='#ff5df2'; rr(-10,-18,20*(e.hp/e.maxHp),4,2); ctx.fill(); }
+    ctx.restore(); return;
+  }
+  ctx.lineJoin='round'; ctx.lineWidth=3; ctx.strokeStyle='#1b0636';
+  ctx.fillStyle= tough? '#c026ff' : '#ff5722';
+  ctx.beginPath(); ctx.moveTo(0,19); ctx.lineTo(-6,4); ctx.lineTo(-19,-9); ctx.lineTo(-20,-16); ctx.lineTo(-7,-13); ctx.lineTo(0,-6); ctx.lineTo(7,-13); ctx.lineTo(20,-16); ctx.lineTo(19,-9); ctx.lineTo(6,4); ctx.closePath(); ctx.fill(); ctx.stroke();
+  ctx.fillStyle= tough? '#ffcf3f' : '#ffd21f';
+  ctx.beginPath(); ctx.moveTo(0,19); ctx.lineTo(-4,6); ctx.lineTo(4,6); ctx.closePath(); ctx.fill();
+  ctx.fillStyle='#ffeaa7'; ctx.beginPath(); ctx.arc(0,-2,4.6,0,6.283); ctx.fill(); ctx.lineWidth=2; ctx.stroke();
+  ctx.fillStyle='#7df3ff'; ctx.beginPath(); ctx.arc(0,-2,2.2,0,6.283); ctx.fill();
+  if(tough){ ctx.fillStyle='rgba(20,2,46,.85)'; rr(-11,-19,22,6,3); ctx.fill(); ctx.fillStyle='#ff5df2'; rr(-10,-18,20*(e.hp/e.maxHp),4,2); ctx.fill(); }
+  ctx.restore();
+}
+function drawBoss(e){
+  ctx.save(); ctx.translate(e.x,e.y);
+  // sprite art (when present) replaces the hull; the HP bar below still draws
+  if(spriteReady(SPRITES.boss)){ ctx.drawImage(SPRITES.boss,-88,-46,176,112); }
+  else {
+  ctx.lineJoin='round'; ctx.lineWidth=4; ctx.strokeStyle='#1b0636';
+  ctx.fillStyle='#7b1e5e'; ctx.beginPath(); ctx.moveTo(0,62); ctx.lineTo(-18,26); ctx.lineTo(-68,34); ctx.lineTo(-86,-6); ctx.lineTo(-56,-34); ctx.lineTo(-22,-24); ctx.lineTo(0,-42); ctx.lineTo(22,-24); ctx.lineTo(56,-34); ctx.lineTo(86,-6); ctx.lineTo(68,34); ctx.lineTo(18,26); ctx.closePath(); ctx.fill(); ctx.stroke();
+  ctx.fillStyle='#c2185b'; ctx.beginPath(); ctx.moveTo(-56,-30); ctx.lineTo(-22,-20); ctx.lineTo(0,-36); ctx.lineTo(22,-20); ctx.lineTo(56,-30); ctx.lineTo(66,-8); ctx.lineTo(40,-2); ctx.lineTo(-40,-2); ctx.lineTo(-66,-8); ctx.closePath(); ctx.fill();
+  ctx.fillStyle='#e8323f'; ctx.beginPath(); ctx.moveTo(0,42); ctx.lineTo(-12,8); ctx.lineTo(0,-24); ctx.lineTo(12,8); ctx.closePath(); ctx.fill(); ctx.lineWidth=3; ctx.stroke();
+  ctx.fillStyle='#ffd21f'; ctx.beginPath(); ctx.arc(0,2,9,0,6.283); ctx.fill(); ctx.stroke();
+  ctx.fillStyle='#fff3b0'; ctx.beginPath(); ctx.arc(0,2,4,0,6.283); ctx.fill();
+  ctx.fillStyle='#19d3ff'; ctx.beginPath(); ctx.arc(-62,-14,5,0,6.283); ctx.arc(62,-14,5,0,6.283); ctx.fill();
+  ctx.fillStyle='#ff3b6b'; rr(-36,26,10,10,3); ctx.fill(); rr(26,26,10,10,3); ctx.fill();
+  }
+  ctx.restore();
+  // bold chunky segmented HP bar at top
+  var bw=Math.min(280,W-32), bx=W/2-bw/2, by=88, bh=20, frac=Math.max(0,e.hp/e.maxHp);
+  ctx.fillStyle='rgba(20,2,46,.85)'; rr(bx-3,by-3,bw+6,bh+6,11); ctx.fill();
+  ctx.strokeStyle='#fff'; ctx.lineWidth=2.5; rr(bx-3,by-3,bw+6,bh+6,11); ctx.stroke();
+  if(frac>0){ ctx.save(); rr(bx,by,bw,bh,8); ctx.clip();
+    ctx.fillStyle= frac>0.35 ? '#3dff6e' : '#ff3b6b'; ctx.fillRect(bx,by,bw*frac,bh);
+    ctx.fillStyle='rgba(255,255,255,.28)'; ctx.fillRect(bx,by,bw*frac,7);
+    ctx.fillStyle='rgba(20,2,46,.55)';
+    for(var sg=1;sg<10;sg++) ctx.fillRect(bx+sg*bw/10-1,by,2,bh);
+    ctx.restore(); }
+  ctx.fillStyle='#fff'; ctx.font='900 13px system-ui'; ctx.textAlign='center'; ctx.fillText('★ DESTROYER ★',W/2,by-8);
+}
+function drawStarMark(r){
+  ctx.beginPath();
+  for(var k=0;k<10;k++){ var ang=-Math.PI/2+k*Math.PI/5, rad=(k%2===0)?r:r*0.48;
+    var px=Math.cos(ang)*rad, py=Math.sin(ang)*rad;
+    if(k===0) ctx.moveTo(px,py); else ctx.lineTo(px,py); }
+  ctx.closePath();
+}
+function draw(){
+  // deep purple nebula backdrop (layered violet/magenta blobs, slow drift)
+  var bg=ctx.createLinearGradient(0,0,0,H);
+  bg.addColorStop(0,'#3a0d63'); bg.addColorStop(0.45,'#2a0750'); bg.addColorStop(1,'#150231');
+  ctx.fillStyle=bg; ctx.fillRect(0,0,W,H);
+  var drift=(elapsed*9)%(H+340);
+  ctx.fillStyle='rgba(147,51,234,.34)'; ctx.beginPath(); ctx.ellipse(W*0.22,-170+drift,140,210,0.3,0,6.283); ctx.fill();
+  ctx.fillStyle='rgba(217,70,239,.20)'; ctx.beginPath(); ctx.ellipse(W*0.85,-240+((elapsed*6)%(H+420)),120,190,-0.2,0,6.283); ctx.fill();
+  ctx.fillStyle='rgba(109,40,217,.30)'; ctx.beginPath(); ctx.ellipse(W*0.62,H*0.55+Math.sin(elapsed*0.24)*16,170,120,0.5,0,6.283); ctx.fill();
+  ctx.fillStyle='rgba(255,64,170,.13)'; ctx.beginPath(); ctx.ellipse(W*0.12,H*0.82,120,90,0,0,6.283); ctx.fill();
+  ctx.fillStyle='rgba(34,211,238,.10)'; ctx.beginPath(); ctx.ellipse(W*0.9,H*0.22,100,140,0.2,0,6.283); ctx.fill();
+  ctx.save();
+  if(shake>0) ctx.translate(rand(-shake,shake),rand(-shake,shake));
+  // bright starfield (parallax scroll preserved) — round dots + sparkle stars
+  for(var i=0;i<stars.length;i++){ var s=stars[i]; var sx=s.x%W;
+    ctx.globalAlpha=0.5+(s.s/2.4)*0.5;
+    ctx.fillStyle= (i%7===0)?'#ffe95c':((i%5===0)?'#7df3ff':'#ffffff');
+    ctx.beginPath(); ctx.arc(sx,s.y,Math.max(0.8,s.s*0.75),0,6.283); ctx.fill();
+    if(s.s>2.1){ ctx.globalAlpha*=0.85; ctx.fillRect(sx-s.s*2.2,s.y-0.8,s.s*4.4,1.6); ctx.fillRect(sx-0.8,s.y-s.s*2.2,1.6,s.s*4.4); }
+  }
+  ctx.globalAlpha=1;
+  // big gold coins: spin + gentle bob, star inner mark
+  for(var ci=0;ci<coinsArr.length;ci++){ var c=coinsArr[ci]; var sq=Math.abs(Math.sin(c.t*5));
+    ctx.save(); ctx.translate(c.x,c.y+Math.sin(c.t*3.2)*2.5); ctx.scale(0.3+0.7*sq,1);
+    ctx.fillStyle='rgba(255,170,0,.28)'; ctx.beginPath(); ctx.arc(0,0,15,0,6.283); ctx.fill();
+    ctx.lineWidth=2.5; ctx.strokeStyle='#8a4d00';
+    ctx.fillStyle='#ffd21f'; ctx.beginPath(); ctx.arc(0,0,12,0,6.283); ctx.fill(); ctx.stroke();
+    ctx.fillStyle='#ffb300'; ctx.beginPath(); ctx.arc(0,0,8.6,0,6.283); ctx.fill();
+    ctx.fillStyle='#fff3b0'; drawStarMark(5.6); ctx.fill();
+    ctx.fillStyle='rgba(255,255,255,.75)'; ctx.beginPath(); ctx.ellipse(-4,-5,2.4,1.4,-0.6,0,6.283); ctx.fill();
+    ctx.restore(); }
+  // bullets: player = bright cyan/white bolts; enemy = orange/red orbs
+  for(var bi=0;bi<bullets.length;bi++){ var bb=bullets[bi];
+    ctx.fillStyle='rgba(25,211,255,.35)'; rr(bb.x-4.5,bb.y-11,9,20,4.5); ctx.fill();
+    ctx.fillStyle='#19d3ff'; rr(bb.x-3,bb.y-10,6,18,3); ctx.fill();
+    ctx.fillStyle='#ffffff'; rr(bb.x-1.4,bb.y-9,2.8,15,1.4); ctx.fill(); }
+  for(var qi=0;qi<ebullets.length;qi++){ var qq=ebullets[qi];
+    ctx.fillStyle='rgba(255,87,34,.32)'; ctx.beginPath(); ctx.arc(qq.x,qq.y,qq.r+3.5,0,6.283); ctx.fill();
+    ctx.fillStyle='#ff5722'; ctx.beginPath(); ctx.arc(qq.x,qq.y,qq.r+0.8,0,6.283); ctx.fill();
+    ctx.fillStyle='#ffb03a'; ctx.beginPath(); ctx.arc(qq.x,qq.y,qq.r*0.55,0,6.283); ctx.fill();
+    ctx.fillStyle='#fff3b0'; ctx.beginPath(); ctx.arc(qq.x-1,qq.y-1,1.4,0,6.283); ctx.fill(); }
+  // enemies
+  for(var ei=0;ei<enemies.length;ei++){ if(enemies[ei].type==='boss') drawBoss(enemies[ei]); else drawFighter(enemies[ei]); }
+  // chain blast rings
+  for(var pi=0;pi<pendingBoom.length;pi++){ var pb=pendingBoom[pi]; ctx.strokeStyle='rgba(255,180,60,.8)'; ctx.lineWidth=2; ctx.beginPath(); ctx.arc(pb.x,pb.y,pb.r*(1-pb.t/0.09*0.5),0,6.283); ctx.stroke(); }
+  // particles
+  for(var fi=0;fi<parts.length;fi++){ var p=parts[fi]; ctx.globalAlpha=Math.max(0,p.life/p.max); ctx.fillStyle=p.col; ctx.fillRect(p.x-p.size/2,p.y-p.size/2,p.size,p.size); }
+  ctx.globalAlpha=1;
+  if(phase!=='over') drawShip(player.x,player.y,player.invuln);
+  ctx.restore();
+  if(chainCount>=2 && chainTimer>0){ ctx.font='900 30px system-ui'; ctx.textAlign='center'; ctx.lineWidth=6; ctx.strokeStyle='#4b1086'; ctx.strokeText('CHAIN ×'+chainCount,W/2,150); ctx.fillStyle='#ffd21f'; ctx.fillText('CHAIN ×'+chainCount,W/2,150); }
+}
+
+var lastT=0;
+function loop(ts){
+  requestAnimationFrame(loop);
+  var dt=Math.min(0.033,(ts-lastT)/1000||0.016); lastT=ts;
+  update(dt); draw();
+}
+window.addEventListener('resize',resize);
+resize(); syncDbg();
+requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
