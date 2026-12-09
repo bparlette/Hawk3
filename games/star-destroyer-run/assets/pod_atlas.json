@@ -1,0 +1,1329 @@
+{
+  "frames": {
+    "pod_cruise_0": {
+      "image": "pod_cruise.png",
+      "frame": {
+        "x": 10,
+        "y": 7,
+        "w": 139,
+        "h": 98
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 139,
+        "h": 98
+      },
+      "sourceSize": {
+        "w": 139,
+        "h": 98
+      },
+      "centroidInFrame": [
+        67.6,
+        50.9
+      ],
+      "sourceBbox": [
+        13,
+        40,
+        152,
+        138
+      ]
+    },
+    "pod_cruise_1": {
+      "image": "pod_cruise.png",
+      "frame": {
+        "x": 166,
+        "y": 7,
+        "w": 139,
+        "h": 99
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 139,
+        "h": 99
+      },
+      "sourceSize": {
+        "w": 139,
+        "h": 99
+      },
+      "centroidInFrame": [
+        67.6,
+        51.3
+      ],
+      "sourceBbox": [
+        178,
+        34,
+        317,
+        133
+      ]
+    },
+    "pod_cruise_2": {
+      "image": "pod_cruise.png",
+      "frame": {
+        "x": 322,
+        "y": 7,
+        "w": 139,
+        "h": 98
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 139,
+        "h": 98
+      },
+      "sourceSize": {
+        "w": 139,
+        "h": 98
+      },
+      "centroidInFrame": [
+        67.6,
+        51.1
+      ],
+      "sourceBbox": [
+        343,
+        26,
+        482,
+        124
+      ]
+    },
+    "pod_cruise_3": {
+      "image": "pod_cruise.png",
+      "frame": {
+        "x": 478,
+        "y": 7,
+        "w": 139,
+        "h": 98
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 139,
+        "h": 98
+      },
+      "sourceSize": {
+        "w": 139,
+        "h": 98
+      },
+      "centroidInFrame": [
+        67.6,
+        51.0
+      ],
+      "sourceBbox": [
+        508,
+        20,
+        647,
+        118
+      ]
+    },
+    "pod_cruise_4": {
+      "image": "pod_cruise.png",
+      "frame": {
+        "x": 634,
+        "y": 7,
+        "w": 139,
+        "h": 98
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 139,
+        "h": 98
+      },
+      "sourceSize": {
+        "w": 139,
+        "h": 98
+      },
+      "centroidInFrame": [
+        67.6,
+        51.0
+      ],
+      "sourceBbox": [
+        673,
+        26,
+        812,
+        124
+      ]
+    },
+    "pod_cruise_5": {
+      "image": "pod_cruise.png",
+      "frame": {
+        "x": 791,
+        "y": 7,
+        "w": 139,
+        "h": 98
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 139,
+        "h": 98
+      },
+      "sourceSize": {
+        "w": 139,
+        "h": 98
+      },
+      "centroidInFrame": [
+        67.5,
+        50.6
+      ],
+      "sourceBbox": [
+        838,
+        37,
+        977,
+        135
+      ]
+    },
+    "pod_cruise_6": {
+      "image": "pod_cruise.png",
+      "frame": {
+        "x": 947,
+        "y": 7,
+        "w": 138,
+        "h": 98
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 138,
+        "h": 98
+      },
+      "sourceSize": {
+        "w": 138,
+        "h": 98
+      },
+      "centroidInFrame": [
+        67.4,
+        50.8
+      ],
+      "sourceBbox": [
+        1003,
+        46,
+        1141,
+        144
+      ]
+    },
+    "pod_cruise_7": {
+      "image": "pod_cruise.png",
+      "frame": {
+        "x": 1103,
+        "y": 7,
+        "w": 138,
+        "h": 98
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 138,
+        "h": 98
+      },
+      "sourceSize": {
+        "w": 138,
+        "h": 98
+      },
+      "centroidInFrame": [
+        67.4,
+        51.0
+      ],
+      "sourceBbox": [
+        1168,
+        38,
+        1306,
+        136
+      ]
+    },
+    "pod_bank_left_0": {
+      "image": "pod_bank_left.png",
+      "frame": {
+        "x": 10,
+        "y": 11,
+        "w": 139,
+        "h": 98
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 139,
+        "h": 98
+      },
+      "sourceSize": {
+        "w": 139,
+        "h": 98
+      },
+      "centroidInFrame": [
+        67.6,
+        51.0
+      ],
+      "sourceBbox": [
+        13,
+        40,
+        152,
+        138
+      ]
+    },
+    "pod_bank_left_1": {
+      "image": "pod_bank_left.png",
+      "frame": {
+        "x": 166,
+        "y": 11,
+        "w": 139,
+        "h": 98
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 139,
+        "h": 98
+      },
+      "sourceSize": {
+        "w": 139,
+        "h": 98
+      },
+      "centroidInFrame": [
+        67.6,
+        50.7
+      ],
+      "sourceBbox": [
+        178,
+        35,
+        317,
+        133
+      ]
+    },
+    "pod_bank_left_2": {
+      "image": "pod_bank_left.png",
+      "frame": {
+        "x": 323,
+        "y": 11,
+        "w": 139,
+        "h": 99
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 139,
+        "h": 99
+      },
+      "sourceSize": {
+        "w": 139,
+        "h": 99
+      },
+      "centroidInFrame": [
+        67.5,
+        51.0
+      ],
+      "sourceBbox": [
+        343,
+        27,
+        482,
+        126
+      ]
+    },
+    "pod_bank_left_3": {
+      "image": "pod_bank_left.png",
+      "frame": {
+        "x": 478,
+        "y": 11,
+        "w": 139,
+        "h": 98
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 139,
+        "h": 98
+      },
+      "sourceSize": {
+        "w": 139,
+        "h": 98
+      },
+      "centroidInFrame": [
+        67.6,
+        50.5
+      ],
+      "sourceBbox": [
+        508,
+        22,
+        647,
+        120
+      ]
+    },
+    "pod_bank_left_4": {
+      "image": "pod_bank_left.png",
+      "frame": {
+        "x": 634,
+        "y": 11,
+        "w": 139,
+        "h": 99
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 139,
+        "h": 99
+      },
+      "sourceSize": {
+        "w": 139,
+        "h": 99
+      },
+      "centroidInFrame": [
+        67.5,
+        51.0
+      ],
+      "sourceBbox": [
+        673,
+        27,
+        812,
+        126
+      ]
+    },
+    "pod_bank_left_5": {
+      "image": "pod_bank_left.png",
+      "frame": {
+        "x": 792,
+        "y": 11,
+        "w": 137,
+        "h": 103
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 137,
+        "h": 103
+      },
+      "sourceSize": {
+        "w": 137,
+        "h": 103
+      },
+      "centroidInFrame": [
+        65.6,
+        50.8
+      ],
+      "sourceBbox": [
+        840,
+        35,
+        977,
+        138
+      ]
+    },
+    "pod_bank_left_6": {
+      "image": "pod_bank_left.png",
+      "frame": {
+        "x": 951,
+        "y": 11,
+        "w": 134,
+        "h": 107
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 134,
+        "h": 107
+      },
+      "sourceSize": {
+        "w": 134,
+        "h": 107
+      },
+      "centroidInFrame": [
+        63.3,
+        51.5
+      ],
+      "sourceBbox": [
+        1008,
+        39,
+        1142,
+        146
+      ]
+    },
+    "pod_bank_left_7": {
+      "image": "pod_bank_left.png",
+      "frame": {
+        "x": 1109,
+        "y": 11,
+        "w": 131,
+        "h": 107
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 131,
+        "h": 107
+      },
+      "sourceSize": {
+        "w": 131,
+        "h": 107
+      },
+      "centroidInFrame": [
+        61.3,
+        50.6
+      ],
+      "sourceBbox": [
+        1174,
+        38,
+        1305,
+        145
+      ]
+    },
+    "pod_bank_right_0": {
+      "image": "pod_bank_right.png",
+      "frame": {
+        "x": 10,
+        "y": 7,
+        "w": 139,
+        "h": 98
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 139,
+        "h": 98
+      },
+      "sourceSize": {
+        "w": 139,
+        "h": 98
+      },
+      "centroidInFrame": [
+        67.6,
+        51.0
+      ],
+      "sourceBbox": [
+        13,
+        40,
+        152,
+        138
+      ]
+    },
+    "pod_bank_right_1": {
+      "image": "pod_bank_right.png",
+      "frame": {
+        "x": 166,
+        "y": 7,
+        "w": 139,
+        "h": 98
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 139,
+        "h": 98
+      },
+      "sourceSize": {
+        "w": 139,
+        "h": 98
+      },
+      "centroidInFrame": [
+        67.6,
+        50.6
+      ],
+      "sourceBbox": [
+        178,
+        35,
+        317,
+        133
+      ]
+    },
+    "pod_bank_right_2": {
+      "image": "pod_bank_right.png",
+      "frame": {
+        "x": 322,
+        "y": 8,
+        "w": 139,
+        "h": 99
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 139,
+        "h": 99
+      },
+      "sourceSize": {
+        "w": 139,
+        "h": 99
+      },
+      "centroidInFrame": [
+        67.6,
+        50.3
+      ],
+      "sourceBbox": [
+        343,
+        28,
+        482,
+        127
+      ]
+    },
+    "pod_bank_right_3": {
+      "image": "pod_bank_right.png",
+      "frame": {
+        "x": 478,
+        "y": 8,
+        "w": 138,
+        "h": 94
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 138,
+        "h": 94
+      },
+      "sourceSize": {
+        "w": 138,
+        "h": 94
+      },
+      "centroidInFrame": [
+        67.6,
+        50.4
+      ],
+      "sourceBbox": [
+        508,
+        25,
+        646,
+        119
+      ]
+    },
+    "pod_bank_right_4": {
+      "image": "pod_bank_right.png",
+      "frame": {
+        "x": 635,
+        "y": 8,
+        "w": 135,
+        "h": 93
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 135,
+        "h": 93
+      },
+      "sourceSize": {
+        "w": 135,
+        "h": 93
+      },
+      "centroidInFrame": [
+        67.4,
+        50.0
+      ],
+      "sourceBbox": [
+        674,
+        29,
+        809,
+        122
+      ]
+    },
+    "pod_bank_right_5": {
+      "image": "pod_bank_right.png",
+      "frame": {
+        "x": 791,
+        "y": 8,
+        "w": 134,
+        "h": 94
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 134,
+        "h": 94
+      },
+      "sourceSize": {
+        "w": 134,
+        "h": 94
+      },
+      "centroidInFrame": [
+        67.3,
+        49.8
+      ],
+      "sourceBbox": [
+        839,
+        36,
+        973,
+        130
+      ]
+    },
+    "pod_bank_right_6": {
+      "image": "pod_bank_right.png",
+      "frame": {
+        "x": 948,
+        "y": 7,
+        "w": 129,
+        "h": 98
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 129,
+        "h": 98
+      },
+      "sourceSize": {
+        "w": 129,
+        "h": 98
+      },
+      "centroidInFrame": [
+        65.5,
+        50.9
+      ],
+      "sourceBbox": [
+        1005,
+        38,
+        1134,
+        136
+      ]
+    },
+    "pod_bank_right_7": {
+      "image": "pod_bank_right.png",
+      "frame": {
+        "x": 1104,
+        "y": 8,
+        "w": 129,
+        "h": 98
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 129,
+        "h": 98
+      },
+      "sourceSize": {
+        "w": 129,
+        "h": 98
+      },
+      "centroidInFrame": [
+        65.7,
+        50.2
+      ],
+      "sourceBbox": [
+        1170,
+        38,
+        1299,
+        136
+      ]
+    },
+    "pod_scared_0": {
+      "image": "pod_scared.png",
+      "frame": {
+        "x": 12,
+        "y": 9,
+        "w": 137,
+        "h": 102
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 137,
+        "h": 102
+      },
+      "sourceSize": {
+        "w": 137,
+        "h": 102
+      },
+      "centroidInFrame": [
+        65.9,
+        51.1
+      ],
+      "sourceBbox": [
+        15,
+        39,
+        152,
+        141
+      ]
+    },
+    "pod_scared_1": {
+      "image": "pod_scared.png",
+      "frame": {
+        "x": 166,
+        "y": 9,
+        "w": 136,
+        "h": 93
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 93
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 93
+      },
+      "centroidInFrame": [
+        67.6,
+        50.9
+      ],
+      "sourceBbox": [
+        178,
+        40,
+        314,
+        133
+      ]
+    },
+    "pod_scared_2": {
+      "image": "pod_scared.png",
+      "frame": {
+        "x": 324,
+        "y": 9,
+        "w": 137,
+        "h": 103
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 137,
+        "h": 103
+      },
+      "sourceSize": {
+        "w": 137,
+        "h": 103
+      },
+      "centroidInFrame": [
+        65.5,
+        50.8
+      ],
+      "sourceBbox": [
+        343,
+        23,
+        480,
+        126
+      ]
+    },
+    "pod_scared_3": {
+      "image": "pod_scared.png",
+      "frame": {
+        "x": 478,
+        "y": 10,
+        "w": 137,
+        "h": 93
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 137,
+        "h": 93
+      },
+      "sourceSize": {
+        "w": 137,
+        "h": 93
+      },
+      "centroidInFrame": [
+        68.0,
+        50.3
+      ],
+      "sourceBbox": [
+        508,
+        24,
+        645,
+        117
+      ]
+    },
+    "pod_scared_4": {
+      "image": "pod_scared.png",
+      "frame": {
+        "x": 635,
+        "y": 9,
+        "w": 135,
+        "h": 93
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 135,
+        "h": 93
+      },
+      "sourceSize": {
+        "w": 135,
+        "h": 93
+      },
+      "centroidInFrame": [
+        67.1,
+        50.6
+      ],
+      "sourceBbox": [
+        674,
+        28,
+        809,
+        121
+      ]
+    },
+    "pod_scared_5": {
+      "image": "pod_scared.png",
+      "frame": {
+        "x": 790,
+        "y": 10,
+        "w": 136,
+        "h": 93
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 93
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 93
+      },
+      "centroidInFrame": [
+        67.7,
+        50.5
+      ],
+      "sourceBbox": [
+        838,
+        41,
+        974,
+        134
+      ]
+    },
+    "pod_scared_6": {
+      "image": "pod_scared.png",
+      "frame": {
+        "x": 948,
+        "y": 10,
+        "w": 137,
+        "h": 101
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 137,
+        "h": 101
+      },
+      "sourceSize": {
+        "w": 137,
+        "h": 101
+      },
+      "centroidInFrame": [
+        65.9,
+        50.3
+      ],
+      "sourceBbox": [
+        1005,
+        45,
+        1142,
+        146
+      ]
+    },
+    "pod_scared_7": {
+      "image": "pod_scared.png",
+      "frame": {
+        "x": 1103,
+        "y": 9,
+        "w": 138,
+        "h": 98
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 138,
+        "h": 98
+      },
+      "sourceSize": {
+        "w": 138,
+        "h": 98
+      },
+      "centroidInFrame": [
+        67.4,
+        51.1
+      ],
+      "sourceBbox": [
+        1168,
+        38,
+        1306,
+        136
+      ]
+    },
+    "pod_celebrate_0": {
+      "image": "pod_celebrate.png",
+      "frame": {
+        "x": 10,
+        "y": 7,
+        "w": 139,
+        "h": 98
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 139,
+        "h": 98
+      },
+      "sourceSize": {
+        "w": 139,
+        "h": 98
+      },
+      "centroidInFrame": [
+        67.6,
+        51.0
+      ],
+      "sourceBbox": [
+        13,
+        40,
+        152,
+        138
+      ]
+    },
+    "pod_celebrate_1": {
+      "image": "pod_celebrate.png",
+      "frame": {
+        "x": 166,
+        "y": 8,
+        "w": 138,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 138,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 138,
+        "h": 96
+      },
+      "centroidInFrame": [
+        67.7,
+        50.0
+      ],
+      "sourceBbox": [
+        178,
+        44,
+        316,
+        140
+      ]
+    },
+    "pod_celebrate_2": {
+      "image": "pod_celebrate.png",
+      "frame": {
+        "x": 323,
+        "y": 7,
+        "w": 139,
+        "h": 99
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 139,
+        "h": 99
+      },
+      "sourceSize": {
+        "w": 139,
+        "h": 99
+      },
+      "centroidInFrame": [
+        67.4,
+        50.8
+      ],
+      "sourceBbox": [
+        343,
+        31,
+        482,
+        130
+      ]
+    },
+    "pod_celebrate_3": {
+      "image": "pod_celebrate.png",
+      "frame": {
+        "x": 479,
+        "y": 7,
+        "w": 139,
+        "h": 98
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 139,
+        "h": 98
+      },
+      "sourceSize": {
+        "w": 139,
+        "h": 98
+      },
+      "centroidInFrame": [
+        67.5,
+        50.6
+      ],
+      "sourceBbox": [
+        508,
+        20,
+        647,
+        118
+      ]
+    },
+    "pod_celebrate_4": {
+      "image": "pod_celebrate.png",
+      "frame": {
+        "x": 634,
+        "y": 7,
+        "w": 138,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 138,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 138,
+        "h": 96
+      },
+      "centroidInFrame": [
+        67.7,
+        50.9
+      ],
+      "sourceBbox": [
+        673,
+        25,
+        811,
+        121
+      ]
+    },
+    "pod_celebrate_5": {
+      "image": "pod_celebrate.png",
+      "frame": {
+        "x": 790,
+        "y": 7,
+        "w": 138,
+        "h": 97
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 138,
+        "h": 97
+      },
+      "sourceSize": {
+        "w": 138,
+        "h": 97
+      },
+      "centroidInFrame": [
+        67.5,
+        50.8
+      ],
+      "sourceBbox": [
+        838,
+        38,
+        976,
+        135
+      ]
+    },
+    "pod_celebrate_6": {
+      "image": "pod_celebrate.png",
+      "frame": {
+        "x": 947,
+        "y": 7,
+        "w": 138,
+        "h": 98
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 138,
+        "h": 98
+      },
+      "sourceSize": {
+        "w": 138,
+        "h": 98
+      },
+      "centroidInFrame": [
+        67.4,
+        50.9
+      ],
+      "sourceBbox": [
+        1003,
+        46,
+        1141,
+        144
+      ]
+    },
+    "pod_celebrate_7": {
+      "image": "pod_celebrate.png",
+      "frame": {
+        "x": 1103,
+        "y": 7,
+        "w": 138,
+        "h": 98
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 138,
+        "h": 98
+      },
+      "sourceSize": {
+        "w": 138,
+        "h": 98
+      },
+      "centroidInFrame": [
+        67.4,
+        51.1
+      ],
+      "sourceBbox": [
+        1168,
+        38,
+        1306,
+        136
+      ]
+    }
+  },
+  "animations": {
+    "pod_cruise": {
+      "frames": [
+        "pod_cruise_0",
+        "pod_cruise_1",
+        "pod_cruise_2",
+        "pod_cruise_3",
+        "pod_cruise_4",
+        "pod_cruise_5",
+        "pod_cruise_6",
+        "pod_cruise_7"
+      ],
+      "fps": 8,
+      "usage": "loop at fps; gentle bob cycle"
+    },
+    "pod_bank_left": {
+      "frames": [
+        "pod_bank_left_0",
+        "pod_bank_left_1",
+        "pod_bank_left_2",
+        "pod_bank_left_3",
+        "pod_bank_left_4",
+        "pod_bank_left_5",
+        "pod_bank_left_6",
+        "pod_bank_left_7"
+      ],
+      "fps": null,
+      "usage": "POSE PROGRESSION, not a timed loop: frame index = tilt step (0 = level, last = full left bank). Map the craft's bank/tilt parameter 0..1 across the frames and hold/interpolate."
+    },
+    "pod_bank_right": {
+      "frames": [
+        "pod_bank_right_0",
+        "pod_bank_right_1",
+        "pod_bank_right_2",
+        "pod_bank_right_3",
+        "pod_bank_right_4",
+        "pod_bank_right_5",
+        "pod_bank_right_6",
+        "pod_bank_right_7"
+      ],
+      "fps": null,
+      "usage": "POSE PROGRESSION, not a timed loop: frame index = tilt step (0 = level, last = full right bank). Map the craft's bank/tilt parameter 0..1 across the frames and hold/interpolate."
+    },
+    "pod_scared": {
+      "frames": [
+        "pod_scared_0",
+        "pod_scared_1",
+        "pod_scared_2",
+        "pod_scared_3",
+        "pod_scared_4",
+        "pod_scared_5",
+        "pod_scared_6",
+        "pod_scared_7"
+      ],
+      "fps": 10,
+      "usage": "play at fps while the scare/wobble state lasts, then return to cruise"
+    },
+    "pod_celebrate": {
+      "frames": [
+        "pod_celebrate_0",
+        "pod_celebrate_1",
+        "pod_celebrate_2",
+        "pod_celebrate_3",
+        "pod_celebrate_4",
+        "pod_celebrate_5",
+        "pod_celebrate_6",
+        "pod_celebrate_7"
+      ],
+      "fps": 10,
+      "usage": "play at fps on win/celebration, loop or hold last frame"
+    }
+  },
+  "meta": {
+    "app": "sprite-forge neon-clones pass",
+    "format": "RGBA8888",
+    "scale": "1",
+    "anchor": "center-registered on the pod body's opaque-pixel centroid (craft tilts around its center); NOT ground-registered",
+    "images": [
+      "pod_cruise.png",
+      "pod_bank_left.png",
+      "pod_bank_right.png",
+      "pod_scared.png",
+      "pod_celebrate.png"
+    ]
+  }
+}

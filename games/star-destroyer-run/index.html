@@ -49,6 +49,7 @@
 
 <div id="over" class="overlay hidden">
   <h1 id="overTitle" style="color:#ff5d7a;text-shadow:0 0 18px #f03,0 4px 0 #6e0f2e,0 7px 0 rgba(20,2,46,.9)">Pod<br>Down</h1>
+  <img id="overPod" class="hidden" alt="" style="width:170px;height:auto;margin-top:10px">
   <div id="overStats"></div>
   <button class="btn" id="againBtn">↻ Fly Again</button>
 </div>
@@ -82,13 +83,36 @@ if(window.fetch){
   }).catch(function(){});
 }
 
+// ---------- Pod sprite (Nano Banana sheets + atlas, vector fallback) ----------
+var podImgs={}, podAnimData=null, podCurAnim='vector';
+['pod_cruise.png','pod_bank_left.png','pod_bank_right.png','pod_scared.png','pod_celebrate.png'].forEach(function(fn){
+  var im=new Image(); im.src='assets/'+fn; podImgs[fn]=im;
+});
+if(window.fetch){
+  fetch('assets/pod_atlas.json').then(function(r){ return r.ok?r.json():null; }).then(function(d){
+    if(!d||!d.frames||!d.animations) return;
+    var out={};
+    for(var name in d.animations){
+      var list=d.animations[name].frames, arr=[];
+      for(var i=0;i<list.length;i++){
+        var fd=d.frames[list[i]]; if(!fd) { arr=null; break; }
+        arr.push({img:fd.image, x:fd.frame.x, y:fd.frame.y, w:fd.frame.w, h:fd.frame.h,
+          cx:fd.centroidInFrame[0], cy:fd.centroidInFrame[1]});
+      }
+      if(arr&&arr.length) out[name]=arr;
+    }
+    if(out['pod_cruise']) podAnimData=out;
+  }).catch(function(){});
+}
+var POD_SCALE=105/139; // sprite draw scale -> ~105 px wide, chunky like the original
+
 // ---------- State ----------
 var COIN_GOAL=50;
 var phase='menu'; // 'menu' | 'play' | 'over'
 var paused=false;
 var score=0, coinsCollected=0, hearts=3, progress=0, nearMisses=0;
 var best=0; try{ best=parseInt(localStorage.getItem('starDestroyerRunBest')||'0',10)||0; }catch(e){}
-var pod={x:195,y:640,r:30,tx:195,ty:640,vx:0,vy:0,tilt:0,invuln:0,bob:0};
+var pod={x:195,y:640,r:45,cr:47,tx:195,ty:640,vx:0,vy:0,tilt:0,invuln:0,bob:0,scaredT:0};
 var coinsArr=[], obstacles=[], parts=[], floaters=[], streaks=[];
 var keys={}, activePointer=null, pointerTarget=null;
 var coinTimer=0.6, obsTimer=1.4, elapsed=0, shake=0, hitFlash=0, won=false;
@@ -106,15 +130,15 @@ function resize(){
   canvas.width=Math.round(W*DPR); canvas.height=Math.round(H*DPR);
   canvas.style.width=W+'px'; canvas.style.height=H+'px';
   ctx.setTransform(DPR,0,0,DPR,0,0);
-  pod.x=clamp(pod.x,44,W-30); pod.y=clamp(pod.y,H*0.3,H-40);
-  pod.tx=clamp(pod.tx,44,W-30); pod.ty=clamp(pod.ty,H*0.3,H-40);
+  pod.x=clamp(pod.x,58,W-58); pod.y=clamp(pod.y,H*0.3,H-40);
+  pod.tx=clamp(pod.tx,58,W-58); pod.ty=clamp(pod.ty,H*0.3,H-40);
 }
 window.addEventListener('resize',resize);
 
 // ---------- Debug hook ----------
 var dbg={phase:'menu',score:0,coins:0,coinsGoal:COIN_GOAL,hearts:3,progress:0,nearMisses:0,
   player:{x:pod.x,y:pod.y},px:pod.x,py:pod.y,coinCount:0,obstacleCount:0,coinPos:null,obstaclePos:null,
-  coinSprite:false,coinAtlas:false,paused:false,
+  coinSprite:false,coinAtlas:false,paused:false,podSprite:false,podAnim:'vector',
   start:function(){ startGame(); }, stop:function(){ gameOver(false); }};
 window.__dbg=dbg;
 function syncDbg(){
@@ -125,10 +149,11 @@ function syncDbg(){
   dbg.coinPos=coinsArr.length?{x:Math.round(coinsArr[0].x),y:Math.round(coinsArr[0].y)}:null;
   dbg.obstaclePos=obstacles.length?{x:Math.round(obstacles[0].x),y:Math.round(obstacles[0].y)}:null;
   dbg.coinSprite=coinImgReady; dbg.coinAtlas=!!coinFrames;
+  dbg.podSprite=!!podAnimData; dbg.podAnim=podCurAnim;
 }
 
 // ---------- Input: Pointer Events (pointerId-tracked drag) ----------
-function setTarget(x,y){ pointerTarget={x:x,y:y}; pod.tx=clamp(x,44,W-30); pod.ty=clamp(y-115,H*0.28,H-36); }
+function setTarget(x,y){ pointerTarget={x:x,y:y}; pod.tx=clamp(x,58,W-58); pod.ty=clamp(y-115,H*0.28,H-36); }
 canvas.addEventListener('pointerdown',function(e){
   e.preventDefault();
   if(activePointer!==null) return;
@@ -158,13 +183,13 @@ document.addEventListener('dblclick',function(e){ e.preventDefault(); });
 document.addEventListener('visibilitychange',function(){ if(document.hidden&&phase==='play'&&!paused) togglePause(true); });
 
 // ---------- Spawning ----------
-function spawnCoin(x,y){ coinsArr.push({x:x,y:y,r:17,t:rand(0,6.28),taken:false}); }
+function spawnCoin(x,y){ coinsArr.push({x:clamp(x,28,W-28),y:y,r:24,t:rand(0,6.28),taken:false}); }
 function spawnCoinPattern(){
-  var kind=Math.floor(rand(0,4)), cx=rand(70,W-56), topY=-40, i;
-  if(kind===0){ for(i=0;i<5;i++) spawnCoin(cx, topY-i*46); }                              // vertical line
-  else if(kind===1){ for(i=0;i<6;i++) spawnCoin(cx+Math.sin(i*0.9)*44, topY-i*44); }        // snake
-  else if(kind===2){ for(i=0;i<7;i++) spawnCoin(cx+(i-3)*42, topY-Math.abs(i-3)*-26); }     // shallow V / arc row
-  else { for(i=0;i<8;i++){ var a=i/8*Math.PI*2; spawnCoin(cx+Math.cos(a)*52, topY-60+Math.sin(a)*52); } } // ring
+  var kind=Math.floor(rand(0,4)), cx=rand(84,W-84), topY=-48, i;
+  if(kind===0){ for(i=0;i<5;i++) spawnCoin(cx, topY-i*58); }                              // vertical line
+  else if(kind===1){ for(i=0;i<6;i++) spawnCoin(cx+Math.sin(i*0.9)*52, topY-i*56); }        // snake
+  else if(kind===2){ for(i=0;i<7;i++) spawnCoin(cx+(i-3)*54, topY-Math.abs(i-3)*-32); }     // shallow V / arc row
+  else { for(i=0;i<8;i++){ var a=i/8*Math.PI*2; spawnCoin(cx+Math.cos(a)*72, topY-84+Math.sin(a)*72); } } // ring
 }
 function makeAsteroid(x,y,r){
   var verts=[], nv=9+Math.floor(rand(0,4));
@@ -174,9 +199,9 @@ function makeAsteroid(x,y,r){
     kind:Math.random()<0.72?'rock':'junk', grazed:false, hitDone:false,
     panel:rand(0,6.28)};
 }
-function spawnObstacle(){
-  var r=rand(17,36);
-  obstacles.push(makeAsteroid(rand(r+16,W-r-16), -r-30, r));
+function spawnObstacle(yOff){
+  var r=rand(22,47);
+  obstacles.push(makeAsteroid(rand(r+16,W-r-16), (yOff||0)-r-30, r));
 }
 
 // ---------- Particles / floaters ----------
@@ -201,15 +226,28 @@ function refreshMenuBest(){ el('menuBest').textContent = best>0 ? 'BEST SCORE '+
 function startGame(){
   score=0; coinsCollected=0; hearts=3; progress=0; nearMisses=0; won=false;
   coinsArr.length=0; obstacles.length=0; parts.length=0; floaters.length=0; streaks.length=0;
-  pod.x=W/2; pod.y=H*0.72; pod.tx=pod.x; pod.ty=pod.y; pod.vx=0; pod.vy=0; pod.invuln=0; pod.tilt=0;
+  pod.x=W/2; pod.y=H*0.72; pod.tx=pod.x; pod.ty=pod.y; pod.vx=0; pod.vy=0; pod.invuln=0; pod.tilt=0; pod.scaredT=0;
+  stopCelebrate();
   coinTimer=0.5; obsTimer=1.6; elapsed=0; shake=0; hitFlash=0;
   phase='play'; paused=false;
   menuEl.classList.add('hidden'); overEl.classList.add('hidden'); pausedEl.classList.add('hidden');
   hudEl.classList.remove('hidden'); el('pauseBtn').classList.remove('hidden');
   syncHUD();
 }
+var celebTimer=null, celebFrame=0;
+function startCelebrate(){
+  stopCelebrate();
+  var im=el('overPod'); if(!im) return;
+  celebFrame=0; im.src='assets/pod_celebrate_00.png'; im.classList.remove('hidden');
+  celebTimer=setInterval(function(){ celebFrame=(celebFrame+1)%8; im.src='assets/pod_celebrate_0'+celebFrame+'.png'; },100);
+}
+function stopCelebrate(){
+  if(celebTimer){ clearInterval(celebTimer); celebTimer=null; }
+  var im=el('overPod'); if(im) im.classList.add('hidden');
+}
 function gameOver(didWin){
   won=didWin; phase='over';
+  if(didWin) startCelebrate(); else stopCelebrate();
   if(score>best){ best=score; try{ localStorage.setItem('starDestroyerRunBest',''+best); }catch(e){} }
   hudEl.classList.add('hidden'); el('pauseBtn').classList.add('hidden'); pausedEl.classList.add('hidden');
   var t=el('overTitle');
@@ -259,7 +297,7 @@ function update(dt){
   var kx=0,ky=0;
   if(keys['arrowleft']||keys['a'])kx-=1; if(keys['arrowright']||keys['d'])kx+=1;
   if(keys['arrowup']||keys['w'])ky-=1; if(keys['arrowdown']||keys['s'])ky+=1;
-  if(kx||ky){ pod.tx=clamp(pod.x+kx*130,44,W-30); pod.ty=clamp(pod.y+ky*130,H*0.28,H-36); }
+  if(kx||ky){ pod.tx=clamp(pod.x+kx*130,58,W-58); pod.ty=clamp(pod.y+ky*130,H*0.28,H-36); }
 
   // pod follows target with capped speed -> weighty, smooth feel
   var dx=pod.tx-pod.x, dy=pod.ty-pod.y;
@@ -268,15 +306,16 @@ function update(dt){
   var desY=dist>1?dy/dist*Math.min(dist*9,maxV):0;
   pod.vx=lerp(pod.vx,desX,1-Math.pow(0.0001,dt));
   pod.vy=lerp(pod.vy,desY,1-Math.pow(0.0001,dt));
-  pod.x=clamp(pod.x+pod.vx*dt,26,W-26);
+  pod.x=clamp(pod.x+pod.vx*dt,58,W-58);
   pod.y=clamp(pod.y+pod.vy*dt,60,H-30);
   pod.tilt=lerp(pod.tilt, clamp(pod.vx*0.00045,-0.30,0.30), 1-Math.pow(0.001,dt));
   if(pod.invuln>0)pod.invuln-=dt;
+  if(pod.scaredT>0)pod.scaredT-=dt;
   shake=Math.max(0,shake-dt*26); hitFlash=Math.max(0,hitFlash-dt*2.4);
 
   // plume particles
   if(Math.random()<0.85){
-    parts.push({x:pod.x+rand(-6,6), y:pod.y+pod.r+34+rand(0,26), vx:rand(-24,24)-pod.vx*0.12, vy:rand(160,300),
+    parts.push({x:pod.x+rand(-8,8), y:pod.y+pod.r+30+rand(0,30), vx:rand(-24,24)-pod.vx*0.12, vy:rand(160,300),
       life:rand(.25,.5), t:0, color:Math.random()<0.6?'#22d3ee':'#a5f3fc', size:rand(2,4.5)});
   }
   // speed streaks at high velocity
@@ -284,19 +323,19 @@ function update(dt){
 
   // spawns (difficulty ramp with progress)
   coinTimer-=dt; if(coinTimer<=0){ spawnCoinPattern(); coinTimer=rand(1.05,1.6)-progress*0.002; }
-  obsTimer-=dt; if(obsTimer<=0){ spawnObstacle(); if(progress>55&&Math.random()<0.4) spawnObstacle(); obsTimer=rand(0.95,1.35)-progress*0.006; }
+  obsTimer-=dt; if(obsTimer<=0){ spawnObstacle(0); if(progress>55&&Math.random()<0.4) spawnObstacle(-230); obsTimer=rand(0.95,1.35)-progress*0.006; }
 
   // coins
   for(var c=coinsArr.length-1;c>=0;c--){
     var cn=coinsArr[c]; cn.t+=dt;
     cn.y += spd*0.92*dt;
     var cdx=pod.x-cn.x, cdy=pod.y-cn.y, cd=Math.hypot(cdx,cdy);
-    if(cd<96){ cn.x+=cdx/cd*190*dt; cn.y+=cdy/cd*190*dt; } // magnet drift
-    if(cd<pod.r+cn.r-4){
+    if(cd<130){ cn.x+=cdx/cd*230*dt; cn.y+=cdy/cd*230*dt; } // magnet drift
+    if(cd<pod.cr+cn.r-4){
       coinsArr.splice(c,1); coinsCollected++;
       burst(cn.x,cn.y,'#ffd21f',10,170); burst(cn.x,cn.y,'#fff6bf',5,110);
       floater(cn.x,cn.y-24,'+1','#ffe95c',17);
-      if(coinsCollected===COIN_GOAL) floater(pod.x,pod.y-70,'ALL 50 COINS!','#7df3ff',22);
+      if(coinsCollected===COIN_GOAL) floater(pod.x,pod.y-94,'ALL 50 COINS!','#7df3ff',22);
       continue;
     }
     if(cn.y>H+40) coinsArr.splice(c,1);
@@ -307,19 +346,19 @@ function update(dt){
     ob.y += (spd*0.97+26)*dt; ob.rot+=ob.vr*dt; ob.sway+=dt*1.7;
     ob.x += Math.sin(ob.sway)*ob.swayAmp*dt;
     var odx=pod.x-ob.x, ody=pod.y-ob.y, od=Math.hypot(odx,ody);
-    var hitDist=pod.r+ob.r*0.82;
+    var hitDist=pod.cr+ob.r*0.82;
     if(od<hitDist && pod.invuln<=0 && !ob.hitDone){
       ob.hitDone=true; hearts--; pod.invuln=1.6; shake=13; hitFlash=0.55;
       burst(pod.x,pod.y,'#ff5d7a',16,240); burst(ob.x,ob.y,'#c9b8a3',10,180);
-      floater(pod.x,pod.y-64,'OUCH!','#ff8fa8',21);
+      floater(pod.x,pod.y-88,'OUCH!','#ff8fa8',21);
       obstacles.splice(o,1);
       if(hearts<=0){ updateParts(dt); syncHUD(); gameOver(false); return; }
       continue;
     }
     // near miss: passed the pod's row, close but untouched
-    if(!ob.grazed && !ob.hitDone && ob.y>pod.y+pod.r && od<pod.r+ob.r+30){
-      ob.grazed=true; nearMisses++;
-      floater(pod.x+ (ob.x>pod.x?-52:52), pod.y-56,'CLOSE! +25','#7df3ff',18);
+    if(!ob.grazed && !ob.hitDone && ob.y>pod.y+pod.cr && od<pod.cr+ob.r+36){
+      ob.grazed=true; nearMisses++; pod.scaredT=0.8;
+      floater(pod.x+ (ob.x>pod.x?-66:66), pod.y-78,'CLOSE! +25','#7df3ff',18);
       burst(pod.x,pod.y-10,'#7df3ff',6,120);
     }
     if(ob.y-ob.r>H+50) obstacles.splice(o,1);
@@ -385,7 +424,7 @@ function roundRect(x,y,w,h,r){
   ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath();
 }
 function drawCoin(cn){
-  var size=40, t=cn.t*9;
+  var size=56, t=cn.t*9;
   if(coinImgReady&&coinFrames){
     var idx=Math.floor(t)%12, f=coinFrames[idx], fr=f.frame, ss=f.sourceSize;
     var dw=size*(fr.w/ss.w), dh=size*(fr.h/ss.h);
@@ -395,13 +434,13 @@ function drawCoin(cn){
   // fallback: drawn spinning gold coin with star
   var sq=Math.abs(Math.cos(t));
   ctx.save(); ctx.translate(cn.x,cn.y); ctx.scale(0.25+0.75*sq,1);
-  var g=ctx.createRadialGradient(-5,-6,2,0,0,19);
+  var g=ctx.createRadialGradient(-7,-8,2,0,0,27);
   g.addColorStop(0,'#fff3a0'); g.addColorStop(0.6,'#ffd21f'); g.addColorStop(1,'#e79b00');
-  ctx.fillStyle=g; ctx.beginPath(); ctx.arc(0,0,18,0,6.29); ctx.fill();
-  ctx.lineWidth=3; ctx.strokeStyle='#b35c00'; ctx.stroke();
+  ctx.fillStyle=g; ctx.beginPath(); ctx.arc(0,0,25,0,6.29); ctx.fill();
+  ctx.lineWidth=4; ctx.strokeStyle='#b35c00'; ctx.stroke();
   ctx.fillStyle='#e79b00';
   ctx.beginPath();
-  for(var i=0;i<5;i++){ var a=-Math.PI/2+i*1.2566; ctx.lineTo(Math.cos(a)*10,Math.sin(a)*10); var a2=a+0.628; ctx.lineTo(Math.cos(a2)*4.4,Math.sin(a2)*4.4); }
+  for(var i=0;i<5;i++){ var a=-Math.PI/2+i*1.2566; ctx.lineTo(Math.cos(a)*14,Math.sin(a)*14); var a2=a+0.628; ctx.lineTo(Math.cos(a2)*6.2,Math.sin(a2)*6.2); }
   ctx.closePath(); ctx.fill();
   ctx.restore();
 }
@@ -456,8 +495,29 @@ function drawPlume(x,y,r,scale){
   flame(r*0.22,L*0.52,'rgba(255,255,255,.98)');
   ctx.restore();
 }
+function drawPodSprite(blink){
+  // pick strip + frame: scared (timed) > bank (frame = tilt step 0..1) > cruise (loop)
+  var anim='pod_cruise', idx=Math.floor(elapsed*8)%8;
+  if(pod.scaredT>0){ anim='pod_scared'; idx=Math.min(7,Math.floor((0.8-pod.scaredT)*10)); }
+  else if(pod.tilt>0.03){ anim='pod_bank_right'; idx=Math.round(clamp(pod.tilt/0.30,0,1)*7); }
+  else if(pod.tilt<-0.03){ anim='pod_bank_left'; idx=Math.round(clamp(-pod.tilt/0.30,0,1)*7); }
+  var frames=podAnimData&&podAnimData[anim];
+  if(!frames||!frames.length) return false;
+  var f=frames[idx%frames.length];
+  var img=podImgs[f.img];
+  if(!img||!img.complete||!img.naturalWidth) return false;
+  podCurAnim=anim;
+  ctx.save(); ctx.translate(pod.x,pod.y);
+  if(blink) ctx.globalAlpha=0.35;
+  drawPlume(0,0,pod.r,1); // code-drawn plume stays underneath the sprite's nozzle
+  ctx.drawImage(img, f.x,f.y,f.w,f.h, -f.cx*POD_SCALE, -f.cy*POD_SCALE, f.w*POD_SCALE, f.h*POD_SCALE);
+  ctx.restore();
+  return true;
+}
 function drawPod(){
   var blink = pod.invuln>0 && Math.floor(elapsed*14)%2===0;
+  if(podAnimData && drawPodSprite(blink)) return;
+  podCurAnim='vector';
   ctx.save(); ctx.translate(pod.x,pod.y); ctx.rotate(pod.tilt);
   if(blink) ctx.globalAlpha=0.35;
   drawPlume(0,0,pod.r,1);
