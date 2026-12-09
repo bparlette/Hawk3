@@ -42,7 +42,7 @@
 
   <div id="menu" class="overlay">
     <h1>FLICK<br>HOOPS</h1>
-    <p>Drag anywhere and release to flick the ball. Follow the dotted arc, drop it through the rim — swishes pay extra.</p>
+    <p>Drag anywhere and release to flick the ball. Follow the dotted arc, drop it through the rim — swishes pay extra, and bank shots, rim rattles and sky-high arcs pay bonus points.</p>
     <p>Consecutive makes grow your multiplier. Your first miss of a run is forgiven!</p>
     <button class="bigbtn" id="startBtn">TAP TO PLAY</button>
     <p id="menuBest" style="font-size:15px;color:#2b7d8e"></p>
@@ -242,6 +242,13 @@ let ball = { x: VW/2, y: VH-190, vx: 0, vy: 0, rot: 0, spinning: false };
 let hoop = { x: 250, y: 360 };     // hoop.y = rim line, hoop.x = rim centre
 let touched = false;               // rim/board contact on current shot (kills swish)
 let scoredThisShot = false;
+// trick-shot tracking for the current shot (reset at launch): debounced
+// board/rim contact events, whether the board was hit, and the flight apex
+let shotBounces = 0, shotHitBoard = false, shotMinY = Infinity;
+let lastBoardHitT = -9, lastRimHitT = -9;   // debounce clocks (shotTimer seconds)
+let lastShotInfo = null;                    // scoring breakdown of the last make
+const CONTACT_DEBOUNCE = 0.08;              // s — one kiss isn't counted 5 times
+const HIGH_ARC_PX = 150, SKY_ARC_PX = 240;  // apex clearance above the rim line (ball-centre px)
 let shotTimer = 0, resolveTimer = -1, resolveKind = null;
 let netSway = 0, netKick = 0;
 let floaters = [];                 // {x,y,text,color,t,big}
@@ -331,6 +338,8 @@ function launch(vx, vy){
   ball.x = a.x; ball.y = a.y; ball.rot = 0;
   ball.vx = vx; ball.vy = vy;
   touched = false; scoredThisShot = false;
+  shotBounces = 0; shotHitBoard = false; shotMinY = ball.y;
+  lastBoardHitT = -9; lastRimHitT = -9;
   shotTimer = 0; resolveTimer = -1;
   phase = 'flight';
   flightT0 = nowS;
@@ -417,21 +426,61 @@ function rimTipBounce(tx, ty){
 
 function scheduleResolve(kind, delay){ if (resolveTimer < 0){ resolveKind = kind; resolveTimer = delay; } }
 
+// One board/rim contact: always kills the swish (touched), and counts as a
+// scoring "bounce" at most once per CONTACT_DEBOUNCE per surface family —
+// the bounce functions report contact on every frame of a kiss, so without
+// the debounce a single board tap would count ~5 times. Contacts after the
+// ball has already dropped through (in the net) never count.
+function noteContact(kind){
+  touched = true;
+  if (scoredThisShot) return;
+  if (kind === 'board'){
+    if (shotTimer - lastBoardHitT >= CONTACT_DEBOUNCE){ shotBounces += 1; shotHitBoard = true; lastBoardHitT = shotTimer; }
+  } else {
+    if (shotTimer - lastRimHitT >= CONTACT_DEBOUNCE){ shotBounces += 1; lastRimHitT = shotTimer; }
+  }
+}
+
 function onScore(){
   scoredThisShot = true;
   netAnimT0 = nowS; netAmp = touched ? 0.6 : 1;   // front-net ripple (clean swishes ripple hardest)
   const swish = !touched;
   streak += 1;
   multiplier = Math.min(5, 1 + Math.floor((streak - 1) / 2));  // grows every 2 makes
-  const earned = (2 + (swish ? 1 : 0)) * multiplier;
+  // ---- trick-shot bonuses: FLAT points added AFTER the streak multiplier
+  // (not multiplied — keeps the numbers readable and the floater math honest).
+  // Bank: the make touched the backboard (+1). Bounce escalation: each
+  // debounced board/rim contact beyond the first pays progressively more
+  // (2 contacts +1, 3 contacts +3, 4 contacts +6 — triangular numbers).
+  // High arc: apex clearance above the rim line pays +1 (HIGH) / +2 (SKY).
+  // A swish by definition has no contacts, so bounce bonuses never apply
+  // to it; the arc bonus can stack on any make, swishes included.
+  const bankBonus = (!swish && shotHitBoard) ? 1 : 0;
+  const bounceBonus = shotBounces >= 2 ? (shotBounces * (shotBounces - 1)) / 2 : 0;
+  const arcClearance = Math.round(hoop.y - shotMinY);
+  const arcBonus = arcClearance >= SKY_ARC_PX ? 2 : (arcClearance >= HIGH_ARC_PX ? 1 : 0);
+  const earned = (2 + (swish ? 1 : 0)) * multiplier + bankBonus + bounceBonus + arcBonus;
   score += earned;
   makes += 1;
   saveBest();
+  lastShotInfo = { swish, bounces: shotBounces, hitBoard: shotHitBoard,
+                   bankBonus, bounceBonus, arcBonus, arcClearance,
+                   base: 2 + (swish ? 1 : 0), multiplier, earned };
   netKick = 1;
   playScore(swish, multiplier);
-  // big white "+N" floater drifting gently below the net (clear of yellow multiplier pill, FRVR-style)
+  // big white "+N" floater drifting gently below the net (clear of yellow
+  // multiplier pill, FRVR-style) — and it SAYS why it paid: the headline
+  // bonus rides on the points line, a second bonus gets its own gold line
+  const labels = [];
+  if (bounceBonus > 0) labels.push('BOUNCES ×' + shotBounces + '!');
+  else if (bankBonus > 0) labels.push('BANK!');
+  if (arcBonus >= 2) labels.push('SKY HIGH!');
+  else if (arcBonus === 1) labels.push('HIGH ARC!');
   floaters.push({ x: hoop.x, y: hoop.y + 66, color: '#ffffff',
-                  text: '+' + earned, t: 0, big: true });
+                  text: '+' + earned + (labels.length ? ' ' + labels[0] : ''), t: 0, big: true });
+  if (labels.length > 1)
+    floaters.push({ x: hoop.x, y: hoop.y + 104, color: '#ffd94d',
+                    text: labels[1], t: 0, big: true });
   if (swish) showBanner('SWISH!', '#1e6b79');
   scheduleResolve('make', 0.55);
 }
@@ -463,6 +512,7 @@ function stepPhysics(dt){
   ball.x += ball.vx * dt;
   ball.y += ball.vy * dt;
   ball.rot += ball.vx * dt / BALL_R;
+  if (ball.y < shotMinY) shotMinY = ball.y;   // flight apex (for the arc bonus)
 
   // walls / ceiling
   if (ball.x < BALL_R){ ball.x = BALL_R; ball.vx = Math.abs(ball.vx)*0.62; playBounce(Math.abs(ball.vx)); }
@@ -471,10 +521,10 @@ function stepPhysics(dt){
 
   // backboard (segment just right of the rim, above the rim line)
   const bx = boardX();
-  if (circleSegBounce(ball.x, ball.y, bx, hoop.y - 82, bx, hoop.y + 2, 3, 0.55)){ touched = true; playRim(); }
+  if (circleSegBounce(ball.x, ball.y, bx, hoop.y - 82, bx, hoop.y + 2, 3, 0.55)){ noteContact('board'); playRim(); }
   // rim tips: left tip is free; right tip sits at the board face
-  if (rimTipBounce(rimLeftX(), hoop.y)){ touched = true; playRim(); }
-  if (rimTipBounce(bx - 3, hoop.y)){ touched = true; playRim(); }
+  if (rimTipBounce(rimLeftX(), hoop.y)){ noteContact('rim'); playRim(); }
+  if (rimTipBounce(bx - 3, hoop.y)){ noteContact('rim'); playRim(); }
 
   // score: centre crosses the rim line downward, inside the opening,
   // and it was above the line last step (can't score from underneath)
@@ -903,6 +953,9 @@ window.__dbg = {
   get hoop(){ return { x: hoop.x, y: hoop.y, rimLeft: rimLeftX(), boardX: boardX() }; },
   get touchedRimOrBoard(){ return touched; },
   get scoredThisShot(){ return scoredThisShot; },
+  get shot(){ return { bounces: shotBounces, hitBoard: shotHitBoard,
+                       arcClearance: Math.round(hoop.y - shotMinY) }; },
+  get lastShot(){ return lastShotInfo; },
   get sprites(){ return { hoop: spriteReady(SPRITES.hoop), ball: spriteReady(SPRITES.ball), player: spriteReady(SPRITES.player), net: false }; },  // net:false — the side-view strip was removed on purpose (procedural front-net ripple instead)
   get swishPlaying(){ return netRippleActive(); },
   get netRippling(){ return netRippleActive(); },
