@@ -542,8 +542,12 @@ function drawMarkers(now) {
   // Round-complete banner (drawn on canvas, taps ignored in this phase)
   if (state.phase === "roundComplete") {
     ctx.fillStyle = "rgba(8,14,30,0.55)"; ctx.fillRect(0, CH * 0.40, CW, CH * 0.20);
-    ctx.fillStyle = "#FFD94D"; ctx.font = "800 34px system-ui, sans-serif"; ctx.textAlign = "center";
-    ctx.fillText(state.level ? state.level.name + " Complete!" : "Round " + state.round + " Complete!", CW / 2, CH / 2 - 6);
+    ctx.fillStyle = "#FFD94D"; ctx.textAlign = "center";
+    const bannerText = state.level ? state.level.name + " Complete!" : "Round " + state.round + " Complete!";
+    ctx.font = "800 34px system-ui, sans-serif";
+    const bw = ctx.measureText(bannerText).width;
+    if (bw > CW * 0.94) ctx.font = "800 " + Math.floor(34 * (CW * 0.94) / bw) + "px system-ui, sans-serif"; // shrink-to-fit long level names
+    ctx.fillText(bannerText, CW / 2, CH / 2 - 6);
     ctx.fillStyle = "#FFFFFF"; ctx.font = "700 17px system-ui, sans-serif";
     ctx.fillText(state.round >= TOTAL_ROUNDS ? "Finishing…" : "Next round coming up…", CW / 2, CH / 2 + 28);
   }
