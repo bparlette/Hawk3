@@ -42,3 +42,22 @@ Improve **every one of the 112 games** visually and **dramatically** — beauty,
 - Commits on bparlette/Hawk main under `games/tapcade-20/` (batched, descriptive).
 - `games/tapcade-20/beauty-compares/` — before/after PNGs, named `<deck>-<game>-before-after.png`.
 - A running `games/tapcade-20/BEAUTY-PASS.md` log: per game — method used (paint/sprite/pixel/vector), what changed, compare link.
+
+## Quality baseline — the three arcade homepages (Cherie, Dec 8, 2026)
+
+Before starting, study these three arcade pages. **They are the quality baseline** — the look, polish, and presentation standard this pass is measured against:
+
+- **TikTok MiMi** — https://bparlette.github.io/Hawk3/games/tiktok-mimi/
+- **Ad Marathon** — https://bparlette.github.io/Hawk-Ads/brad-demos/ad-marathon.html
+- **Cat Arcade** — https://bparlette.github.io/Hawk/brad-demos/g/arcade/
+
+(Ad Marathon and Cat Arcade received their MiMi-style homepages the same night as this tasking; check them live, not from memory.)
+
+What "baseline" means concretely:
+
+- **Presentation:** logo masthead with a real share card (Open Graph), a clean grid of games with **gameplay images** (not menu art) and name bars — if Tapcade's deck/game picker is plainer than these grids, bringing the picker up to this standard is part of the pass.
+- **Play frame:** games fill the phone screen edge-to-edge; chrome is ONE thin control row, never stacked headers and button rows eating the game.
+- **Art direction:** chunky, friendly, readable at phone size; soft shadows, consistent lighting, layered depth — the same laws as the quality bar above, with these pages as the worked examples.
+- **Motion/transitions:** straight swaps between games, no interstitial "next up" cards or dead air.
+
+If any Tapcade game or the Tapcade shell falls visibly below these three pages, that gap is the work. In the per-deck reports, name where Tapcade now matches the baseline and where it still doesn't.
