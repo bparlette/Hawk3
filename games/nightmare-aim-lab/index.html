@@ -64,9 +64,10 @@
 
 <div class="overlay" id="menuOverlay">
   <h1>NIGHTMARE<br><span>AIM LAB</span></h1>
-  <div class="creatures">🎃 👻 👁 🦇 💀</div>
+  <div class="creatures">🎃 👻 🧛 🕷 🏆</div>
   <p>Spooky things are flying straight at you! <b>Tap / click them to pop them</b> before they reach you.</p>
   <p>Pop them <b>while they're small</b> for more points and a faster reaction time. Chain pops to build your <b>combo</b> — a miss or a creature that reaches you breaks it. If <b>3 creatures get you</b>, it's over. You have <b>60 seconds</b>.</p>
+  <p>The <b>gold trophy</b> pays <b>triple</b> but vanishes fast. The <b>nurse</b> is <b>not</b> a target — shooting her costs <b>150 points</b> and your combo!</p>
   <button class="bigbtn" id="startBtn">START</button>
   <div id="bestLine"></div>
 </div>
@@ -90,7 +91,9 @@
 /* ================= Nightmare Aim Lab =================
    Spooky aim trainer: creatures fly at the camera (scale up as they
    approach). Pop them early for more points. 3 leaks = game over,
-   or survive the 60-second session. All art is canvas-drawn. */
+   or survive the 60-second session. Targets are Nano Banana sprite
+   strips (assets/) with a full appear -> idle -> shatter arc; the
+   original canvas drawings remain as the fallback if art fails. */
 const canvas = document.getElementById('game');
 const ctx = canvas.getContext('2d');
 let W = 0, H = 0, DPR = 1;
@@ -115,6 +118,7 @@ let score = 0, hits = 0, misses = 0, lives = 3;
 let combo = 0, bestCombo = 0;
 let reactionSum = 0;
 let targets = [];             // live creatures
+let dying = [];               // sprite targets playing their shatter / sink-out
 let particles = [];           // pop bursts
 let floaters = [];            // floating "212ms" texts
 let startTime = 0, lastSpawn = 0, nextId = 1;
@@ -134,28 +138,117 @@ function showBest(){
 }
 showBest();
 
+/* ---------------- Nano Banana sprite strips ----------------
+   Each strip is one full arc: rise/appear -> idle wobble -> hit ->
+   shatter/dissolve -> dust. Bands were pinned by eye from the
+   finished sheets (contact-sheet checked):
+   - the four monsters + ghost: rise 0-2, wobble 3-6, break 7-11
+   - gold trophy: rise 0-2, idle 3-7, break 8-13
+   - nurse decoy: rise 0-2, sleepy idle 3-8, startle 9-12 (her
+     "shatter" band is the hands-up startle — she never breaks) */
+const STRIP_BANDS = {
+  pumpkin: { appear: [0,1,2], idle: [3,4,5,6],       shatter: [7,8,9,10,11] },
+  ghost:   { appear: [0,1,2], idle: [3,4,5,6],       shatter: [7,8,9,10,11] },
+  vampire: { appear: [0,1,2], idle: [3,4,5,6],       shatter: [7,8,9,10,11] },
+  spider:  { appear: [0,1,2], idle: [3,4,5,6],       shatter: [7,8,9,10,11] },
+  gold:    { appear: [0,1,2], idle: [3,4,5,6,7],    shatter: [8,9,10,11,12,13] },
+  decoy:   { appear: [0,1,2], idle: [3,4,5,6,7,8],  shatter: [9,10,11,12] }
+};
+const STRIPS = {};   // name -> { img, frames:[{x,y,w,h,cx,below}], fps, refH, ready }
+let atlasReady = false;
+(function loadStrips(){
+  fetch('assets/aim_atlas.json').then(r => r.json()).then(atlas => {
+    for (const name of Object.keys(STRIP_BANDS)) {
+      const def = atlas.strips['target_' + name];
+      if (!def) continue;
+      const bboxes = (def.meta && def.meta.sourceBboxes) || [];
+      const groundY = (def.meta && def.meta.groundLineSourceY) ||
+                      (bboxes.length ? Math.max.apply(null, bboxes.map(b => b[3])) : 0);
+      const frames = def.animations['target_' + name].map((fname, i) => {
+        const f = def.frames[fname].frame;
+        const bb = bboxes[i] || [0, 0, f.w, f.h];
+        return { x: f.x, y: f.y, w: f.w, h: f.h,
+                 cx: (bb[0] + bb[2]) / 2 - bb[0],   // subject centre inside its cell
+                 below: groundY - bb[3] };          // cell bottom's height above the ground line
+      });
+      const img = new Image();
+      const strip = { img: img, frames: frames, fps: (def.meta && def.meta.fps) || 11,
+                      refH: Math.max.apply(null, frames.map(f => f.h)), ready: false };
+      img.onload = () => { strip.ready = true; };
+      img.src = 'assets/' + def.meta.image;
+      STRIPS[name] = strip;
+    }
+    atlasReady = true;
+  }).catch(() => { /* atlas unreachable: canvas fallback stays live */ });
+})();
+function stripReady(name){ const s = STRIPS[name]; return !!(s && s.ready); }
+
+/* Which strip frame a target shows right now.
+   Returns a frame index, or -2 when a dying animation has finished. */
+function stripFrame(t, now){
+  const s = STRIPS[t.kind], bands = STRIP_BANDS[t.kind];
+  if (!s || !bands) return -1;
+  const fd = 1000 / s.fps;                                     // ~91ms at the sheets' 11fps
+  if (t.state === 'dying') {
+    if (t.deathMode === 'sink') {
+      // timeout: run the arc backwards — idle, then the rise in reverse — while sinking away
+      const seq = bands.idle.slice().reverse().concat(bands.appear.slice().reverse());
+      const i = Math.floor((now - t.stateT) / (fd / 1.5));
+      return i >= seq.length ? -2 : seq[i];
+    }
+    // hit: shatter band once, fast (the nurse's band is her startle — played gentler)
+    const rate = t.kind === 'decoy' ? 1.15 : 1.8;
+    const i = Math.floor((now - t.stateT) / (fd / rate));
+    return i >= bands.shatter.length ? -2 : bands.shatter[i];
+  }
+  const age = now - t.born;
+  const apDur = bands.appear.length * fd;
+  if (age < apDur) return bands.appear[Math.floor(age / fd)];
+  // idle wobble: ping-pong the band so the loop never jump-cuts back to frame one
+  const n = bands.idle.length, k = Math.floor((age - apDur) / fd) % (2 * n - 2);
+  return bands.idle[k < n ? k : 2 * n - 2 - k];
+}
+
 /* ---------------- Difficulty ---------------- */
 function elapsedFrac(now){ return Math.min(1, (now - startTime) / SESSION_MS); }
 function spawnInterval(now){ return 880 - 500 * elapsedFrac(now); }        // 880ms -> 380ms
 function approachMs(now){ return 3000 - 1350 * elapsedFrac(now); }         // 3000ms -> 1650ms to reach you
 
 /* ---------------- Spawning ---------------- */
-function spawn(now){
-  const type = TYPES[(Math.random() * TYPES.length) | 0];
+const SPRITE_TYPES = ['pumpkin', 'ghost', 'vampire', 'spider'];
+const GOLD_CHANCE = 0.06, DECOY_CHANCE = 0.11;
+let goldCount = 0, decoyCount = 0;
+function pickKind(now){
+  const secs = (now - startTime) / 1000, roll = Math.random();
+  // gold + the nurse only join once the player has warmed up (fair timing)
+  if (secs > 3 && roll < GOLD_CHANCE && stripReady('gold')) return 'gold';
+  if (secs > 6 && roll < GOLD_CHANCE + DECOY_CHANCE && stripReady('decoy')) return 'decoy';
+  const ready = SPRITE_TYPES.filter(stripReady);
+  if (ready.length) return ready[(Math.random() * ready.length) | 0];
+  return TYPES[(Math.random() * TYPES.length) | 0];            // canvas fallback set
+}
+function spawnKind(kind, now){
   const baseR = 24 + Math.random() * 12;                       // radius at scale 1
   const margin = 56;
   targets.push({
     id: nextId++,
-    type: type,
+    type: kind,
+    kind: kind,
     x: margin + Math.random() * Math.max(10, W - margin * 2),
     y: 110 + Math.random() * Math.max(10, H - 240),
     baseR: baseR,
     born: now,
-    life: approachMs(now) * (0.85 + Math.random() * 0.35),
+    // the gold trophy is a sprinter: triple pay, ~3/4 of the usual time to take the shot
+    life: approachMs(now) * (0.85 + Math.random() * 0.35) * (kind === 'gold' ? 0.75 : 1),
     wob: Math.random() * Math.PI * 2,
-    spin: (Math.random() - 0.5) * 0.6
+    spin: (Math.random() - 0.5) * 0.6,
+    state: 'live',
+    stateT: now
   });
+  if (kind === 'gold') goldCount++;
+  if (kind === 'decoy') decoyCount++;
 }
+function spawn(now){ spawnKind(pickKind(now), now); }
 function targetScale(t, now){
   const p = Math.min(1, (now - t.born) / t.life);
   return 0.28 + Math.pow(p, 1.25) * 1.85;                        // small -> huge at camera
@@ -166,7 +259,8 @@ function targetR(t, now){ return t.baseR * targetScale(t, now); }
 function start(){
   score = 0; hits = 0; misses = 0; lives = 3;
   combo = 0; bestCombo = 0; reactionSum = 0;
-  targets = []; particles = []; floaters = [];
+  targets = []; dying = []; particles = []; floaters = [];
+  goldCount = 0; decoyCount = 0;
   vignette = 0; shake = 0;
   startTime = performance.now();
   lastSpawn = startTime - 9999;                                  // spawn immediately
@@ -218,7 +312,7 @@ canvas.addEventListener('pointerdown', e => {
     const dx = p.x - t.x, dy = p.y - t.y, r = targetR(t, now);
     if (dx*dx + dy*dy <= r*r && prog > bestP) { best = t; bestP = prog; }
   }
-  if (best) popTarget(best, now);
+  if (best) { if (best.kind === 'decoy') decoyHit(best, now); else popTarget(best, now); }
   else {
     misses++;
     combo = 0;                                                   // miss breaks combo
@@ -231,9 +325,15 @@ document.addEventListener('gesturestart', e => e.preventDefault());
 document.addEventListener('dblclick', e => e.preventDefault());
 document.addEventListener('touchmove', e => e.preventDefault(), { passive: false });
 
-function popTarget(t, now){
+/* Move a sprite target out of play and let its strip finish the story:
+   'shatter' after a hit, 'sink' (arc played backwards) after a timeout. */
+function startDeath(t, now, mode){
   const idx = targets.indexOf(t);
   if (idx >= 0) targets.splice(idx, 1);
+  if (STRIPS[t.kind]) { t.state = 'dying'; t.deathMode = mode; t.stateT = now; dying.push(t); }
+}
+function popTarget(t, now){
+  startDeath(t, now, 'shatter');
   const reaction = now - t.born;
   reactionSum += reaction;
   hits++;
@@ -241,23 +341,40 @@ function popTarget(t, now){
   if (combo > bestCombo) bestCombo = combo;
   const prog = Math.min(1, reaction / t.life);
   const mult = 1 + Math.min(combo - 1, 20) * 0.1;                // ×1.0 -> ×3.0
-  const pts = Math.round((50 + (1 - prog) * 150) * mult);        // early pop = up to 200 base
+  let pts = Math.round((50 + (1 - prog) * 150) * mult);          // early pop = up to 200 base
+  if (t.kind === 'gold') pts *= 3;                               // gold trophy pays triple
   score += pts;
   const r = targetR(t, now);
-  const colors = { pumpkin:'#ff9f1c', ghost:'#e8e6ff', eyeball:'#ff4d6d', bat:'#b388ff', skull:'#f5f0dc' };
+  const colors = { pumpkin:'#ff9f1c', ghost:'#e8e6ff', eyeball:'#ff4d6d', bat:'#b388ff', skull:'#f5f0dc',
+                   vampire:'#ff5964', spider:'#c77dff', gold:'#ffd60a' };
   for (let i = 0; i < 16; i++) {
     const a = Math.random() * Math.PI * 2, sp = 60 + Math.random() * 220;
     particles.push({ x: t.x, y: t.y, vx: Math.cos(a)*sp, vy: Math.sin(a)*sp - 40,
                      r: 2 + Math.random()*4, color: colors[t.type] || '#fff', born: now, life: 420 + Math.random()*260 });
   }
   floaters.push({ x: t.x, y: t.y - r - 6, text: Math.round(reaction) + 'ms', color: '#ffd60a', born: now, life: 800 });
-  floaters.push({ x: t.x, y: t.y + 6, text: '+' + pts, color: '#ffffff', born: now, life: 800 });
+  floaters.push({ x: t.x, y: t.y + 6, text: '+' + pts, color: t.kind === 'gold' ? '#ffd60a' : '#ffffff', born: now, life: 800 });
+  if (t.kind === 'gold') floaters.push({ x: t.x, y: t.y - r - 26, text: 'GOLD!', color: '#ffd60a', born: now, life: 800 });
+  updateHud();
+}
+
+/* The nurse is a decoy: shooting her costs 150 points (never below
+   zero) and breaks the combo. She is not a hit and not a miss, and
+   her strip answers with the hands-up startle, never a shatter. */
+function decoyHit(t, now){
+  startDeath(t, now, 'shatter');
+  const penalty = Math.min(score, 150);
+  score -= penalty;
+  combo = 0;
+  const r = targetR(t, now);
+  floaters.push({ x: t.x, y: t.y - r - 6, text: "DON'T SHOOT!", color: '#ff8fab', born: now, life: 950 });
+  floaters.push({ x: t.x, y: t.y + 6, text: '−' + penalty, color: '#ff4d6d', born: now, life: 950 });
   updateHud();
 }
 
 function leak(t, now){
-  const idx = targets.indexOf(t);
-  if (idx >= 0) targets.splice(idx, 1);
+  if (t.kind === 'decoy') { startDeath(t, now, 'sink'); return; }  // nurse just leaves — no penalty
+  startDeath(t, now, 'sink');
   lives--;
   combo = 0;
   vignette = 1; shake = 10;
@@ -407,7 +524,45 @@ function drawSkull(r){
   ctx.strokeStyle = 'rgba(20,16,46,.5)';
   ctx.beginPath(); ctx.moveTo(-r*0.2, -r*0.85); ctx.quadraticCurveTo(-r*0.05, -r*0.55, -r*0.28, -r*0.35); ctx.stroke(); // crack
 }
+/* Draw one sprite-strip target. Frames are ground-line registered
+   from the atlas source boxes: the subject's centre-x sits on t.x and
+   the strip's ground line sits just under the hit circle, so the
+   spring base lands in the same place for every frame of the arc.
+   Returns -2 when a dying animation has run out (caller removes it). */
+function drawSpriteTarget(t, now){
+  const s = STRIPS[t.kind];
+  const fi = stripFrame(t, now);
+  if (fi === -2) return -2;
+  const f = s.frames[fi];
+  if (!f) return 0;
+  const p = Math.min(1, (now - t.born) / t.life);
+  const r = t.baseR * targetScale(t, now);
+  const k = (r * 2.3) / s.refH;                                  // strip px -> screen px, uniform per strip
+  const cxp = t.x + Math.sin(now / 300 + t.wob) * 5;
+  const cyp = t.y + Math.cos(now / 340 + t.wob) * 4;
+  let alpha = 1, sinkDrop = 0;
+  if (t.state === 'dying' && t.deathMode === 'sink') {
+    const dp = Math.min(1, (now - t.stateT) / 450);
+    sinkDrop = dp * r * 0.9; alpha = 1 - dp;                     // sinks away as the reversed arc plays
+  } else if (t.state !== 'dying' && p > 0.9) {
+    alpha = 0.75 + 0.25 * Math.sin(now / 40);                    // danger flicker near the camera
+  }
+  const groundY = cyp + r * 0.92 + sinkDrop;
+  ctx.save();
+  ctx.globalAlpha = alpha;
+  // readability ring behind the art — gold for the trophy, green for the nurse, danger-red when close
+  ctx.strokeStyle = t.kind === 'gold' ? 'rgba(255,214,10,.85)'
+                  : t.kind === 'decoy' ? 'rgba(80,255,150,.55)'
+                  : (p > 0.75 && t.state !== 'dying') ? 'rgba(255,51,85,.8)' : 'rgba(255,255,255,.35)';
+  ctx.lineWidth = Math.max(2, r * 0.07);
+  ctx.beginPath(); ctx.arc(cxp, cyp, r + Math.max(3, r * 0.12), 0, 7); ctx.stroke();
+  ctx.drawImage(s.img, f.x, f.y, f.w, f.h,
+                cxp - f.cx * k, groundY - (f.h + f.below) * k, f.w * k, f.h * k);
+  ctx.restore();
+  return 0;
+}
 function drawTarget(t, now){
+  if (STRIPS[t.kind]) { drawSpriteTarget(t, now); return; }
   const p = Math.min(1, (now - t.born) / t.life);
   const s = targetScale(t, now), r = t.baseR * s;
   const wobX = Math.sin(now / 300 + t.wob) * 5;
@@ -451,6 +606,10 @@ function frame(now){
   // targets sorted small (far) first so the closest draws on top
   const sorted = targets.slice().sort((a, b) => a.born - b.born);
   for (const t of sorted) drawTarget(t, now);
+  // dying sprite targets finish their shatter / sink-out on top, then are dropped
+  for (let i = dying.length - 1; i >= 0; i--) {
+    if (drawSpriteTarget(dying[i], now) === -2) dying.splice(i, 1);
+  }
 
   // particles
   particles = particles.filter(pt => now - pt.born < pt.life);
@@ -506,8 +665,19 @@ window.__dbg = {
   get timeLeft(){ return phase === 'play' ? Math.max(0, SESSION_MS - (performance.now() - startTime)) / 1000 : (phase === 'over' ? 0 : SESSION_MS / 1000); },
   get targets(){
     const now = performance.now();
-    return targets.map(t => ({ x: t.x, y: t.y, r: targetR(t, now), ageMs: now - t.born, type: t.type }));
+    return targets.map(t => ({ x: t.x, y: t.y, r: targetR(t, now), ageMs: now - t.born, type: t.type,
+                               kind: t.kind, state: t.state, viaSprite: !!STRIPS[t.kind],
+                               frame: STRIPS[t.kind] ? stripFrame(t, now) : -1 }));
   },
+  get dying(){
+    const now = performance.now();
+    return dying.map(t => ({ kind: t.kind, mode: t.deathMode, frame: stripFrame(t, now) }));
+  },
+  get assetsReady(){ return atlasReady; },
+  get stripsReady(){ return Object.keys(STRIPS).filter(k => STRIPS[k].ready); },
+  get goldCount(){ return goldCount; },
+  get decoyCount(){ return decoyCount; },
+  spawnAs(kind){ if (phase === 'play') spawnKind(kind, performance.now()); },
   get avgReactionMs(){ return hits ? reactionSum / hits : 0; },
   get bestCombo(){ return bestCombo; },
   get bestScore(){ return bestScore; },
