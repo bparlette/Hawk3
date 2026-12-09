@@ -16,19 +16,19 @@
   .hidden { display:none !important; }
 
   /* ---------- Title ---------- */
-  #titleScr { justify-content:flex-start; padding-top:9vh; pointer-events:none; }
+  #titleScr { justify-content:flex-start; padding-top:5.5vh; pointer-events:none; }
   #titleScr > * { pointer-events:auto; }
   .kicker { color:#b388ff; font-weight:900; letter-spacing:4px; font-size:14px; text-shadow:0 2px 0 #2a0a4a, 0 0 18px rgba(150,80,255,.55); }
-  h1.jagged { color:#f4efff; font-size:56px; font-weight:900; line-height:.95; letter-spacing:1px; margin-top:6px;
+  h1.jagged { color:#f4efff; font-size:52px; font-weight:900; line-height:.95; letter-spacing:1px; margin-top:4px;
     transform:rotate(-2deg);
     text-shadow:0 3px 0 #4a148c, 0 6px 0 rgba(20,0,40,.85), 0 0 34px rgba(140,60,255,.45); }
   h1.jagged .tilt { display:inline-block; transform:rotate(2.5deg) translateY(3px); }
-  .tagline { color:#cfc3ee; font-size:14.5px; line-height:1.45; margin-top:16px; max-width:320px;
+  .tagline { color:#cfc3ee; font-size:14px; line-height:1.4; margin-top:12px; max-width:320px;
     text-shadow:0 1px 3px #000; }
   .tagline b { color:#ffd54a; }
   .tagline .no { color:#ff8a80; font-weight:900; }
-  .splatBtn { margin-top:26px; border:none; cursor:pointer; color:#fff; font-family:inherit; font-weight:900;
-    font-size:26px; letter-spacing:3px; padding:20px 54px 22px;
+  .splatBtn { margin-top:16px; border:none; cursor:pointer; color:#fff; font-family:inherit; font-weight:900;
+    font-size:25px; letter-spacing:3px; padding:16px 48px 18px;
     background:radial-gradient(ellipse at 50% 42%, #a63fd6 0%, #8e24c8 55%, #6d129e 100%);
     border-radius:52% 48% 55% 45% / 58% 55% 45% 42%;
     box-shadow:0 6px 0 #3d0759, 0 12px 28px rgba(0,0,0,.6), inset 0 -8px 18px rgba(0,0,0,.35), inset 0 6px 12px rgba(255,255,255,.25);
@@ -131,6 +131,143 @@ function resize() {
 }
 addEventListener('resize', resize);
 
+/* ---------------- art assets (with full procedural fallbacks) ---------------- */
+function loadImg(src) {
+  const img = new Image();
+  img._ready = false;
+  img.onload = () => { img._ready = img.naturalWidth > 0; };
+  img.src = src;
+  return img;
+}
+function imgOk(img) { return !!(img && img._ready && img.naturalWidth > 0); }
+const BG_IMG = loadImg('assets/bedroom_bg.jpg');
+const BARON_IMGS = {
+  idle:   loadImg('assets/baron_idle.png'),
+  flinch: loadImg('assets/baron_flinch.png'),
+  rage:   loadImg('assets/baron_rage.png'),
+  sleep:  loadImg('assets/baron_sleep.png')
+};
+const TOY_IMGS = {
+  ball:   loadImg('assets/toy_ball.png'),
+  block:  loadImg('assets/toy_block.png'),
+  bottle: loadImg('assets/toy_bottle.png'),
+  duck:   loadImg('assets/toy_duck.png'),
+  gold:   loadImg('assets/toy_gold.png'),
+  sheep:  loadImg('assets/toy_sheep.png')
+};
+function allAssetsReady() {
+  if (!imgOk(BG_IMG)) return false;
+  for (const k in BARON_IMGS) if (!imgOk(BARON_IMGS[k])) return false;
+  for (const k in TOY_IMGS)  if (!imgOk(TOY_IMGS[k]))  return false;
+  return true;
+}
+
+/* ---------------- soothing ASMR WebAudio (STYLE-LAW §6: zero voices, iOS-safe) ---------------- */
+let actx = null, audioUnlocked = false, nightGain = null, nextLullabyAt = 0, lullabyIdx = 0;
+const LULLABY_NOTES = [246.94, 293.66, 369.99, 440.00, 392.00, 369.99, 329.63, 293.66]; // B minor dreamy music box
+function unlockAudio() {
+  try {
+    if (navigator.audioSession) navigator.audioSession.type = 'playback';
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    if (!actx) {
+      actx = new AC();
+      const b = actx.createBuffer(1, 1, 22050), s = actx.createBufferSource();
+      s.buffer = b; s.connect(actx.destination); s.start(0);
+      // Warm moonlit bedroom air pad
+      const nlen = actx.sampleRate * 2, nb = actx.createBuffer(1, nlen, actx.sampleRate), ch = nb.getChannelData(0);
+      let b0 = 0; for (let i = 0; i < nlen; i++) { b0 = b0 * 0.992 + (Math.random() * 2 - 1) * 0.008; ch[i] = b0 * 1.1; }
+      const ns = actx.createBufferSource(); ns.buffer = nb; ns.loop = true;
+      const lp = actx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 170;
+      nightGain = actx.createGain(); nightGain.gain.value = 0.0001;
+      ns.connect(lp); lp.connect(nightGain); nightGain.connect(actx.destination); ns.start();
+    }
+    if (actx.state === 'suspended') actx.resume();
+    audioUnlocked = true;
+  } catch (e) {}
+}
+function playMusicBoxNote(freq, vol, dur) {
+  if (!actx || actx.state !== 'running') return;
+  try {
+    const t0 = actx.currentTime;
+    const o1 = actx.createOscillator(), o2 = actx.createOscillator(), g = actx.createGain();
+    const lp = actx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 1800;
+    o1.type = 'sine'; o1.frequency.setValueAtTime(freq, t0);
+    o2.type = 'triangle'; o2.frequency.setValueAtTime(freq * 2, t0);
+    const g2 = actx.createGain(); g2.gain.value = 0.16;
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.linearRampToValueAtTime(vol || 0.022, t0 + 0.015);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + (dur || 0.65));
+    o1.connect(lp); o2.connect(g2); g2.connect(lp); lp.connect(g); g.connect(actx.destination);
+    o1.start(t0); o2.start(t0); o1.stop(t0 + (dur || 0.65) + 0.03); o2.stop(t0 + (dur || 0.65) + 0.03);
+  } catch (e) {}
+}
+function tickLullaby(now) {
+  if (!actx || actx.state !== 'running') return;
+  try {
+    if (nightGain) nightGain.gain.setTargetAtTime(phase === 'play' ? 0.014 : 0.004, actx.currentTime, 0.25);
+    if (phase === 'play' && now >= nextLullabyAt) {
+      playMusicBoxNote(LULLABY_NOTES[lullabyIdx % LULLABY_NOTES.length], 0.016, 0.72);
+      lullabyIdx++;
+      nextLullabyAt = now + (bossPhase() === 3 ? 520 : 680);
+    }
+  } catch (e) {}
+}
+function playToyPop(isGold, comboN) {
+  if (!actx || actx.state !== 'running') return;
+  try {
+    const t0 = actx.currentTime;
+    if (isGold) {
+      [587.33, 739.99, 880.00, 1174.66].forEach((f, idx) => {
+        const o = actx.createOscillator(), g = actx.createGain();
+        o.type = 'sine'; o.frequency.setValueAtTime(f, t0 + idx * 0.04);
+        g.gain.setValueAtTime(0.0001, t0 + idx * 0.04);
+        g.gain.linearRampToValueAtTime(0.032, t0 + idx * 0.04 + 0.012);
+        g.gain.exponentialRampToValueAtTime(0.0001, t0 + idx * 0.04 + 0.34);
+        o.connect(g); g.connect(actx.destination); o.start(t0 + idx * 0.04); o.stop(t0 + idx * 0.04 + 0.36);
+      });
+      return;
+    }
+    const baseF = 340 * Math.pow(1.045, Math.min(comboN || 0, 10));
+    const o = actx.createOscillator(), g = actx.createGain();
+    o.type = 'sine';
+    o.frequency.setValueAtTime(baseF * 0.72, t0);
+    o.frequency.exponentialRampToValueAtTime(baseF * 1.45, t0 + 0.065);
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.linearRampToValueAtTime(0.055, t0 + 0.008);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.14);
+    o.connect(g); g.connect(actx.destination); o.start(t0); o.stop(t0 + 0.15);
+  } catch (e) {}
+}
+function playVelvetSplat() {
+  if (!actx || actx.state !== 'running') return;
+  try {
+    const t0 = actx.currentTime, o = actx.createOscillator(), g = actx.createGain();
+    const lp = actx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 320;
+    o.type = 'triangle';
+    o.frequency.setValueAtTime(145, t0);
+    o.frequency.exponentialRampToValueAtTime(64, t0 + 0.22);
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.linearRampToValueAtTime(0.06, t0 + 0.014);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.25);
+    o.connect(lp); lp.connect(g); g.connect(actx.destination); o.start(t0); o.stop(t0 + 0.26);
+  } catch (e) {}
+}
+function playSheepSigh() {
+  if (!actx || actx.state !== 'running') return;
+  try {
+    const t0 = actx.currentTime, o = actx.createOscillator(), g = actx.createGain();
+    o.type = 'sine'; o.frequency.setValueAtTime(310, t0); o.frequency.exponentialRampToValueAtTime(190, t0 + 0.26);
+    g.gain.setValueAtTime(0.0001, t0); g.gain.linearRampToValueAtTime(0.036, t0 + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.28);
+    o.connect(g); g.connect(actx.destination); o.start(t0); o.stop(t0 + 0.3);
+  } catch (e) {}
+}
+function playDreamEnd(won) {
+  if (!actx || actx.state !== 'running') return;
+  const seq = won ? [587.33, 493.88, 392.00, 293.66] : [293.66, 246.94, 196.00];
+  seq.forEach((f, i) => setTimeout(() => playMusicBoxNote(f, 0.03, 0.7), i * 160));
+}
+
 /* ---------------- state ---------------- */
 let phase = 'title';           // title | intro | play | win | over
 let score = 0, lives = 3;
@@ -148,6 +285,7 @@ let endT = 0;                  // when win/over sequence began
 let resultsShown = false;
 
 let toys = [];                 // live thrown toys
+let poppingToys = [];          // ~125ms dissolve hold animations after pop
 let particles = [];
 let floaters = [];
 let splats = [];               // purple splats on the camera
@@ -166,25 +304,25 @@ const PHASE_CFG = [
 
 /* ---------------- toys ---------------- */
 const TOY_TYPES = {
-  ball:   { base: 100, r: 27 },
-  block:  { base: 110, r: 25 },
-  bottle: { base: 120, r: 23 },
-  duck:   { base: 130, r: 25 },
-  gold:   { base: 250, r: 25 },
-  sheep:  { base: 0,   r: 27 }
+  ball:   { base: 100, r: 28, erx: 1.00, ery: 1.00 },
+  block:  { base: 110, r: 27, erx: 1.04, ery: 1.04 },
+  bottle: { base: 120, r: 26, erx: 0.80, ery: 1.15 },
+  duck:   { base: 130, r: 27, erx: 1.04, ery: 1.04 },
+  gold:   { base: 250, r: 27, erx: 1.08, ery: 1.04 },
+  sheep:  { base: 0,   r: 28, erx: 1.15, ery: 0.96 }
 };
 const NORMAL_TOYS = ['ball', 'block', 'bottle', 'duck'];
 
 function spawnToy(type, now) {
   const cfg = PHASE_CFG[bossPhase()];
   const side = Math.random() < 0.5 ? -1 : 1;
-  const sx = 195 + side * 74, sy = 428;                    // boss paw
+  const sx = 206 + side * 72, sy = 442;                    // boss paw on bed
   const ex = 58 + Math.random() * 274, ey = 545 + Math.random() * 165; // toward camera
   const cxp = (sx + ex) / 2 + (Math.random() * 90 - 45);
   const cyp = Math.min(sy, ey) - 130 - Math.random() * 70; // arc peak
   const flight = cfg.flight * (type === 'sheep' ? 1.5 : 1) * (0.9 + Math.random() * 0.25);
   toys.push({
-    type, born: now, flight, sx, sy, cx: cxp, cy: cyp, ex, ey,
+    type, born: now, visibleAt: 0, flight, sx, sy, cx: cxp, cy: cyp, ex, ey,
     spin: (Math.random() * 2 - 1) * 2.6, rot: Math.random() * 6.28,
     letter: 'BOO'[Math.floor(Math.random() * 3)]
   });
@@ -249,17 +387,20 @@ function refreshBestLines() {
 }
 function toIntro() { phase = 'intro'; show('introScr'); }
 function startFight() {
+  unlockAudio();
   score = 0; lives = 3; combo = 0; bestCombo = 0;
   pops = 0; taps = 0; leaks = 0; decoyPops = 0; reactionSum = 0;
   bossHp = BOSS_MAX_HP; lastPhase = 1; newBestFlag = false; resultsShown = false;
-  toys = []; particles = []; floaters = []; splats = []; pendingThrows = [];
+  toys = []; poppingToys = []; particles = []; floaters = []; splats = []; pendingThrows = [];
   shake = 0; redFlash = 0;
   fightStart = performance.now();
   nextThrowAt = fightStart + 500;
+  nextLullabyAt = fightStart + 180;
   phase = 'play'; hideAll();
 }
 function endFight(won, now) {
   phase = won ? 'win' : 'over'; endT = now; resultsShown = false;
+  playDreamEnd(won);
   if (score > bestScore) {
     bestScore = score; newBestFlag = true;
     try { localStorage.setItem('nightmareAimLabBest', String(bestScore)); } catch (e) {}
@@ -278,9 +419,10 @@ function showResults() {
   refreshBestLines();
   show('overScr');
 }
-$('playBtn').addEventListener('click', toIntro);
+$('playBtn').addEventListener('click', () => { unlockAudio(); toIntro(); });
 $('fightBtn').addEventListener('click', startFight);
 $('againBtn').addEventListener('click', startFight);
+document.addEventListener('touchstart', unlockAudio, { passive: true });
 
 /* ---------------- input ---------------- */
 function toGame(e) {
@@ -289,15 +431,18 @@ function toGame(e) {
 }
 cv.addEventListener('pointermove', e => { const g = toGame(e); pointer.x = g.x; pointer.y = g.y; pointer.seen = true; });
 cv.addEventListener('pointerdown', e => {
+  unlockAudio();
   const g = toGame(e); pointer.x = g.x; pointer.y = g.y; pointer.seen = true;
   if (phase !== 'play') return;
   const now = performance.now();
   taps++;
-  // front-most (closest to camera) toy first
+  // front-most (closest to camera) toy first — ellipse hit-testing matched to silhouette
   const sorted = [...toys].sort((a, b) => toyPos(b, now).p - toyPos(a, now).p);
   for (const t of sorted) {
-    const pos = toyPos(t, now), r = toyR(t, pos.p);
-    if (Math.hypot(g.x - pos.x, g.y - pos.y) <= r + 6) { popToy(t, pos, now); return; }
+    const pos = toyPos(t, now), r = toyR(t, pos.p), cfg = TOY_TYPES[t.type];
+    const rx = r * cfg.erx + 8, ry = r * cfg.ery + 8;
+    const dx = g.x - pos.x, dy = g.y - pos.y;
+    if ((dx * dx) / (rx * rx) + (dy * dy) / (ry * ry) <= 1.0) { popToy(t, pos, now); return; }
   }
   // empty tap: combo breaks, little purple ripple
   combo = 0;
@@ -306,19 +451,28 @@ cv.addEventListener('pointerdown', e => {
 
 function popToy(t, pos, now) {
   toys.splice(toys.indexOf(t), 1);
+  // ~125ms dissolve hold frame
+  poppingToys.push({
+    type: t.type, letter: t.letter, x: pos.x, y: pos.y, p: pos.p,
+    rotAt: t.rot + (now - t.born) * 0.001 * t.spin,
+    poppedAt: now, dur: 125
+  });
   if (t.type === 'sheep') {
     decoyPops++;
     score = Math.max(0, score - 150);
     combo = 0;
+    playSheepSigh();
     burst(pos.x, pos.y, ['#cfd8dc', '#eceff1', '#90a4ae'], 12, 2.4);
     floater(pos.x, pos.y - 34, "DON'T POP THE SLEEPY!", '#ff8a80', 15);
     floater(pos.x, pos.y - 12, '-150', '#ff5252', 20);
     return;
   }
   pops++;
-  const reaction = now - t.born;
+  const visibleStart = t.visibleAt || t.born;
+  const reaction = Math.max(40, now - visibleStart);
   reactionSum += reaction;
   combo++; if (combo > bestCombo) bestCombo = combo;
+  playToyPop(t.type === 'gold', combo);
   const early = 1.5 - 0.9 * pos.p;
   const pts = Math.round(TOY_TYPES[t.type].base * early * (1 + (combo - 1) * 0.04));
   score += pts;
@@ -338,6 +492,7 @@ function leakToy(t, pos, now) {
     return;
   }
   leaks++; lives--; combo = 0;
+  playVelvetSplat();
   addSplat(pos.x, pos.y, toyR(t, 1) * 1.5, now);
   shake = 11; redFlash = 1;
   floater(pos.x, pos.y - 60, 'SPLAT!', '#e040fb', 22);
@@ -369,6 +524,31 @@ function ellipse(c, x, y, rx, ry) { c.beginPath(); c.ellipse(x, y, rx, ry, 0, 0,
 
 /* ---------- the bedroom ---------- */
 function drawRoom(now, dim) {
+  if (imgOk(BG_IMG)) {
+    const iw = BG_IMG.naturalWidth, ih = BG_IMG.naturalHeight;
+    const sc = Math.max(W / iw, H / ih), dw = iw * sc, dh = ih * sc;
+    ctx.drawImage(BG_IMG, (W - dw) / 2, (H - dh) / 2, dw, dh);
+    // Subtle animated moonlight dust motes + nightstand lamp pulse
+    ctx.save();
+    ctx.fillStyle = 'rgba(220,235,255,.55)';
+    for (let i = 0; i < 18; i++) {
+      const mx = 52 + ((i * 61 + now * 0.007 * (1 + (i % 3))) % 240);
+      const my = 185 + ((i * 79 + Math.sin(now * 0.0006 + i) * 14) % 340);
+      ctx.globalAlpha = 0.14 + 0.14 * Math.sin(now * 0.001 + i * 1.7);
+      ellipse(ctx, mx, my, 1.5, 1.5); ctx.fill();
+    }
+    ctx.restore();
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    const pulse = 0.24 + 0.04 * Math.sin(now * 0.0022);
+    const lg = ctx.createRadialGradient(354, 486, 6, 354, 486, 118);
+    lg.addColorStop(0, 'rgba(255,175,85,' + pulse + ')'); lg.addColorStop(1, 'rgba(255,175,85,0)');
+    ctx.fillStyle = lg; ctx.fillRect(230, 360, 240, 240);
+    ctx.restore();
+    if (dim) { ctx.fillStyle = 'rgba(3,2,12,.45)'; ctx.fillRect(0, 0, W, H); }
+    return;
+  }
+  // Procedural fallback bedroom (used only if backdrop is not loaded yet)
   // back wall
   let g = ctx.createLinearGradient(0, 0, 0, H);
   g.addColorStop(0, '#0a1226'); g.addColorStop(0.55, '#0e1a36'); g.addColorStop(1, '#081020');
@@ -492,21 +672,51 @@ function drawBallDeco(x, y, r) {
   ctx.fillStyle = '#1565c0'; ctx.beginPath(); ctx.ellipse(x, y, r * 0.16, r, 0, 0, 6.2832); ctx.fill();
 }
 
-/* ---------- BARON BUTTONS (our own plush) ---------- */
+/* ---------- BARON BUTTONS (artwork + procedural fallback) ---------- */
 function drawBoss(cx, baseY, s, now, mode) {
   // mode: 'idle' | 'sleep' | 'deflate'
   const t = now * 0.001;
-  let squash = 1, stretch = 1, eyeMode = 'normal';
+  let squash = 1, stretch = 1, eyeMode = 'normal', lean = 0;
   const flinchAge = now - bossFlinchT;
   if (mode === 'deflate') {
     const p = Math.min(1, (now - endT) / 1500);
-    squash = 1 - 0.55 * p; stretch = 1 + 0.16 * p; eyeMode = 'xx';
-  } else if (flinchAge < 150) { squash = 0.93; stretch = 1.03; eyeMode = 'blink'; }
+    squash = 1 - 0.34 * p; stretch = 1 + 0.14 * p; eyeMode = 'xx';
+  } else if (flinchAge < 185) { squash = 0.92; stretch = 1.05; eyeMode = 'blink'; }
   const roarAge = now - bossRoarT;
-  const roaring = mode === 'idle' && roarAge < 480;
-  if (roaring) { squash = 1.05; stretch = 0.97; }
+  const roaring = mode === 'idle' && roarAge < 520;
+  if (roaring) { squash = 1.06; stretch = 0.96; }
+  const throwLAge = now - bossArmL, throwRAge = now - bossArmR;
+  const throwing = mode === 'idle' && (throwLAge < 220 || throwRAge < 220);
+  if (throwing) {
+    const k = throwLAge < throwRAge ? -1 : 1;
+    const p = 1 - Math.min(throwLAge, throwRAge) / 220;
+    lean = k * 0.07 * Math.sin(p * Math.PI);
+  }
   const bob = mode === 'idle' ? Math.sin(t * 1.7) * 3 : 0;
-  const breathe = 1 + Math.sin(t * 2.1) * 0.008;
+  const breathe = 1 + Math.sin(t * 2.1) * 0.012;
+
+  const sprite = (mode === 'sleep' || mode === 'deflate')
+    ? BARON_IMGS.sleep
+    : (flinchAge < 185 ? BARON_IMGS.flinch : ((roaring || throwing) ? BARON_IMGS.rage : BARON_IMGS.idle));
+
+  if (imgOk(sprite)) {
+    const targetH = 290 * s;
+    const targetW = targetH * sprite.naturalWidth / sprite.naturalHeight;
+    ctx.save();
+    ctx.translate(cx, baseY + bob);
+    ctx.rotate(lean);
+    ctx.scale(stretch * breathe, squash * breathe);
+    ctx.drawImage(sprite, -targetW * 0.5, -targetH, targetW, targetH);
+    ctx.restore();
+    // warm rim light from the lamp (right edge)
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    const rg = ctx.createRadialGradient(cx + 88 * s, baseY - 150 * s, 8, cx + 88 * s, baseY - 150 * s, 145 * s);
+    rg.addColorStop(0, 'rgba(255,160,70,.14)'); rg.addColorStop(1, 'rgba(255,160,70,0)');
+    ctx.fillStyle = rg; ctx.fillRect(cx + 88 * s - 160 * s, baseY - 310 * s, 320 * s, 340 * s);
+    ctx.restore();
+    return;
+  }
 
   ctx.save();
   ctx.translate(cx, baseY + bob);
@@ -640,23 +850,38 @@ function drawBoss(cx, baseY, s, now, mode) {
   ctx.fillStyle = rg; ctx.fillRect(cx + 88 * s - 160 * s, baseY - 310 * s, 320 * s, 340 * s);
   ctx.restore();
 }
-function bossShadow(baseY, s, mode) {
+function bossShadow(baseY, s, mode, cxOpt) {
+  const bx = cxOpt || 206;
   const p = mode === 'deflate' ? Math.min(1, (performance.now() - endT) / 1500) : 0;
-  ctx.fillStyle = 'rgba(2,6,16,.5)';
-  ellipse(ctx, 197, baseY + 16, (96 + 26 * p) * s, 15 * s); ctx.fill();
-  ctx.fillStyle = 'rgba(2,6,16,.3)';
-  ellipse(ctx, 197, baseY + 16, (128 + 34 * p) * s, 21 * s); ctx.fill();
+  ctx.fillStyle = 'rgba(2,6,16,.46)';
+  ellipse(ctx, bx, baseY + 4, (82 + 22 * p) * s, 13 * s); ctx.fill();
+  ctx.fillStyle = 'rgba(2,6,16,.24)';
+  ellipse(ctx, bx, baseY + 5, (108 + 28 * p) * s, 18 * s); ctx.fill();
 }
 
-/* ---------- thrown toys (all original canvas art) ---------- */
-function drawToy(t, pos, now) {
-  const s = toyScale(pos.p), r = TOY_TYPES[t.type].r * s;
+/* ---------- thrown toys (generated sprite art + procedural fallback) ---------- */
+function drawToySpriteOrVector(type, letter, rotAngle, scaleFactor, now, bornTime, pVal) {
+  const s = toyScale(pVal) * (scaleFactor || 1);
+  const R = TOY_TYPES[type].r;
+  const img = TOY_IMGS[type];
   ctx.save();
-  ctx.translate(pos.x, pos.y);
-  ctx.rotate(t.rot + (now - t.born) * 0.001 * t.spin);
+  ctx.rotate(rotAngle);
   ctx.scale(s, s);
-  const R = TOY_TYPES[t.type].r;
-  if (t.type === 'ball') {
+  if (imgOk(img)) {
+    if (type === 'gold') {
+      const pulse = 1 + Math.sin(now * 0.012) * 0.08;
+      ctx.scale(pulse, pulse);
+      const gg = ctx.createRadialGradient(0, 0, 2, 0, 0, R * 1.65);
+      gg.addColorStop(0, 'rgba(255,213,74,.55)'); gg.addColorStop(1, 'rgba(255,213,74,0)');
+      ctx.fillStyle = gg; ctx.fillRect(-R * 1.65, -R * 1.65, R * 3.3, R * 3.3);
+    }
+    const dh = R * 2.28;
+    const dw = dh * img.naturalWidth / img.naturalHeight;
+    ctx.drawImage(img, -dw * 0.5, -dh * 0.5, dw, dh);
+    ctx.restore();
+    return;
+  }
+  if (type === 'ball') {
     ctx.fillStyle = '#d84343'; ellipse(ctx, 0, 0, R, R); ctx.fill();
     ctx.save(); ctx.beginPath(); ctx.ellipse(0, 0, R, R, 0, 0, 6.2832); ctx.clip();
     ctx.fillStyle = '#f6c453'; ctx.fillRect(-R * 0.42, -R, R * 0.84, R * 2);
@@ -665,13 +890,13 @@ function drawToy(t, pos, now) {
     ctx.strokeStyle = 'rgba(60,10,10,.5)'; ctx.lineWidth = 1.6;
     ctx.beginPath(); ctx.ellipse(0, 0, R, R, 0, 0, 6.2832); ctx.stroke();
     ctx.beginPath(); ctx.arc(-R * 0.4, R * 0.25, R * 0.34, 0.15, Math.PI - 0.15); ctx.stroke(); // stitched grin
-  } else if (t.type === 'block') {
+  } else if (type === 'block') {
     ctx.fillStyle = '#7e57c2'; rr(ctx, -R, -R, R * 2, R * 2, 5); ctx.fill();
     ctx.fillStyle = '#5e35b1'; rr(ctx, -R, R * 0.45, R * 2, R * 0.55, 5); ctx.fill();
     ctx.strokeStyle = 'rgba(255,255,255,.75)'; ctx.lineWidth = 2; rr(ctx, -R * 0.68, -R * 0.68, R * 1.36, R * 1.36, 4); ctx.stroke();
     ctx.fillStyle = '#fff'; ctx.font = '900 ' + Math.round(R * 1.15) + 'px "Trebuchet MS",sans-serif';
-    ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(t.letter, 0, 1);
-  } else if (t.type === 'bottle') {
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(letter, 0, 1);
+  } else if (type === 'bottle') {
     ctx.fillStyle = '#f3e5f5'; rr(ctx, -R * 0.52, -R * 0.3, R * 1.04, R * 1.3, 8); ctx.fill();
     ctx.fillStyle = '#fffde7'; rr(ctx, -R * 0.52, R * 0.25, R * 1.04, R * 0.75, 8); ctx.fill();
     ctx.fillStyle = '#ba68c8'; rr(ctx, -R * 0.3, -R * 0.62, R * 0.6, R * 0.36, 4); ctx.fill();
@@ -679,7 +904,7 @@ function drawToy(t, pos, now) {
     ctx.beginPath(); ctx.moveTo(-R * 0.16, -R * 0.62); ctx.lineTo(R * 0.16, -R * 0.62); ctx.lineTo(R * 0.05, -R * 1.05); ctx.lineTo(-R * 0.05, -R * 1.05); ctx.closePath(); ctx.fill();
     ctx.strokeStyle = 'rgba(90,40,110,.35)'; ctx.lineWidth = 1.6;
     [-0.05, 0.3, 0.65].forEach(k => { ctx.beginPath(); ctx.moveTo(-R * 0.52, R * k); ctx.lineTo(-R * 0.2, R * k); ctx.stroke(); });
-  } else if (t.type === 'duck') {
+  } else if (type === 'duck') {
     ctx.fillStyle = '#fdd835';
     ellipse(ctx, -2, 4, R * 0.95, R * 0.72); ctx.fill();
     ellipse(ctx, R * 0.48, -R * 0.42, R * 0.52, R * 0.52); ctx.fill();
@@ -692,7 +917,7 @@ function drawToy(t, pos, now) {
     ctx.stroke();
     ctx.strokeStyle = 'rgba(120,80,0,.4)'; ctx.lineWidth = 1.6;
     ctx.beginPath(); ctx.arc(-R * 0.2, 2, R * 0.5, 0.4, 2.4); ctx.stroke();
-  } else if (t.type === 'gold') {
+  } else if (type === 'gold') {
     const pulse = 1 + Math.sin(now * 0.012) * 0.07;
     ctx.scale(pulse, pulse);
     const gg = ctx.createRadialGradient(0, 0, 2, 0, 0, R * 1.5);
@@ -703,7 +928,7 @@ function drawToy(t, pos, now) {
     ellipse(ctx, R * 0.28, -R * 0.08, 2.4, 3.2); ctx.fill();
     ctx.strokeStyle = '#5d4037'; ctx.lineWidth = 2;
     ctx.beginPath(); ctx.arc(0, R * 0.12, R * 0.36, 0.3, Math.PI - 0.3); ctx.stroke();
-  } else if (t.type === 'sheep') {
+  } else if (type === 'sheep') {
     ctx.fillStyle = '#cfd8dc';
     [[-R * 0.55, 2, R * 0.5], [0, -R * 0.3, R * 0.62], [R * 0.55, 2, R * 0.5], [-R * 0.25, R * 0.28, R * 0.52], [R * 0.3, R * 0.3, R * 0.5]]
       .forEach(([x, y, rad]) => { ellipse(ctx, x, y, rad, rad * 0.85); ctx.fill(); });
@@ -714,6 +939,14 @@ function drawToy(t, pos, now) {
     ctx.beginPath(); ctx.arc(R * 0.62, R * 0.34, R * 0.1, 0.3, Math.PI - 0.6); ctx.stroke();   // little mouth
   }
   ctx.restore();
+}
+function drawToy(t, pos, now) {
+  if (!t.visibleAt && pos.p >= 0.03) t.visibleAt = now;
+  const s = toyScale(pos.p), r = TOY_TYPES[t.type].r * s;
+  ctx.save();
+  ctx.translate(pos.x, pos.y);
+  drawToySpriteOrVector(t.type, t.letter, t.rot + (now - t.born) * 0.001 * t.spin, 1, now, t.born, pos.p);
+  ctx.restore();
   if (t.type === 'sheep') { // floating Zzz above the sheep (unrotated)
     ctx.fillStyle = 'rgba(179,229,252,.9)';
     ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
@@ -722,6 +955,23 @@ function drawToy(t, pos, now) {
     ctx.fillText('z', pos.x + 16, pos.y - r - 8 + bob);
     ctx.font = '900 ' + Math.round(18 + pos.p * 10) + 'px "Trebuchet MS",sans-serif';
     ctx.fillText('Z', pos.x + 30, pos.y - r - 22 + bob);
+  }
+}
+function drawPoppingToys(now) {
+  poppingToys = poppingToys.filter(pt => now - pt.poppedAt < pt.dur);
+  for (const pt of poppingToys) {
+    const u = Math.min(1, (now - pt.poppedAt) / pt.dur);
+    const sc = 1 + u * 0.42;
+    ctx.save();
+    ctx.globalAlpha = 1 - u * u;
+    ctx.translate(pt.x, pt.y);
+    drawToySpriteOrVector(pt.type, pt.letter, pt.rotAt, sc, now, pt.poppedAt, pt.p);
+    // bright dream-pop flash ring during the 125ms dissolve hold
+    const fr = toyR(pt, pt.p) * (0.9 + u * 0.6);
+    ctx.strokeStyle = pt.type === 'gold' ? 'rgba(255,230,110,' + (1 - u) + ')' : 'rgba(245,235,255,' + (1 - u) + ')';
+    ctx.lineWidth = 3.5;
+    ellipse(ctx, 0, 0, fr, fr); ctx.stroke();
+    ctx.restore();
   }
 }
 function toyShadow(t, pos) {
@@ -836,6 +1086,7 @@ function drawZzz(x, y, now, s) {
 /* ---------------- main loop ---------------- */
 function frame() {
   const now = performance.now();
+  tickLullaby(now);
   ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
   ctx.clearRect(0, 0, innerWidth, innerHeight);
   ctx.translate(viewOX, viewOY); ctx.scale(viewScale, viewScale);
@@ -850,13 +1101,15 @@ function frame() {
     let g2 = ctx.createRadialGradient(195, 430, 60, 195, 470, 520);
     g2.addColorStop(0, 'rgba(90,60,140,.4)'); g2.addColorStop(1, 'rgba(4,2,12,0)');
     ctx.fillStyle = g2; ctx.fillRect(0, 0, W, H);
-    drawBoss(195, 1120, 2.9, now, 'idle');
+    drawBoss(195, 1140, 2.75, now, 'idle');
   } else {
     const mode = phase === 'win' ? 'deflate' : (phase === 'title' ? 'sleep' : 'idle');
-    bossShadow(540, 1, mode);
-    drawBoss(195, 540, 1, now, mode);
-    if (phase === 'title') drawZzz(268, 268, now, 1);
-    if (phase === 'win') drawZzz(272, 330, now, 1.1);
+    const by = phase === 'title' ? 632 : 566;
+    const bs = phase === 'title' ? 0.90 : 1;
+    bossShadow(by, bs, mode, 206);
+    drawBoss(206, by, bs, now, mode);
+    if (phase === 'title') drawZzz(286, 396, now, 1);
+    if (phase === 'win') drawZzz(284, 344, now, 1.1);
   }
 
   if (phase === 'title') drawGrins(now);
@@ -871,10 +1124,11 @@ function frame() {
         if (phase !== 'play') break;
       }
     }
-    // toy shadows then toys, far → near
+    // toy shadows then toys, far → near, plus ~125ms dissolve-hold pops
     const sorted = [...toys].sort((a, b) => toyPos(a, now).p - toyPos(b, now).p);
     sorted.forEach(t => toyShadow(t, toyPos(t, now)));
     sorted.forEach(t => drawToy(t, toyPos(t, now), now));
+    drawPoppingToys(now);
 
     // particles
     particles = particles.filter(p => now - p.born < p.life);
@@ -968,6 +1222,8 @@ window.__dbg = {
   get avgReactionMs() { return pops ? reactionSum / pops : 0; },
   get bestScore() { return bestScore; },
   get resultsShown() { return resultsShown; },
+  get assetsReady() { return allAssetsReady(); },
+  get audioUnlocked() { return audioUnlocked; },
   get toys() {
     const now = performance.now();
     return toys.map(t => {
