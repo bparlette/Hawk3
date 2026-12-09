@@ -29,8 +29,8 @@
           font-family:"Arial Rounded MT Bold","Hiragino Maru Gothic ProN",system-ui,sans-serif;
           text-shadow:0 2px 0 rgba(255,248,238,.95),0 0 16px rgba(255,248,238,.95),0 0 30px rgba(255,248,238,.8);
           opacity:0;transition:opacity .18s}
-  #hint{position:absolute;left:0;right:0;bottom:calc(12px + env(safe-area-inset-bottom));
-        z-index:1100;pointer-events:none;text-align:center;font-size:14px;font-weight:600;color:rgba(30,107,121,.75)}
+  #hint{position:absolute;left:0;right:0;bottom:calc(14px + env(safe-area-inset-bottom));
+        z-index:1100;pointer-events:none;text-align:center;font-size:14px;font-weight:700;color:rgba(255,255,255,.82);text-shadow:0 1px 4px rgba(10,36,44,.6)}
 </style>
 </head>
 <body>
@@ -131,6 +131,105 @@ function resize(){
 }
 window.addEventListener('resize', resize);
 
+// ---------- soothing ASMR WebAudio (STYLE-LAW §6: zero voices, soft tactile textures, iOS-safe) ----------
+let actx = null, audioUnlocked = false, roomGain = null;
+function unlockAudio(){
+  try{
+    if (navigator.audioSession) navigator.audioSession.type = 'playback';
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    if (!actx){
+      actx = new AC();
+      const buf = actx.createBuffer(1, 1, 22050), src = actx.createBufferSource();
+      src.buffer = buf; src.connect(actx.destination); src.start(0);
+      // Warm ultra-quiet filtered court room tone
+      const nlen = actx.sampleRate * 2, nb = actx.createBuffer(1, nlen, actx.sampleRate), ch = nb.getChannelData(0);
+      let b0 = 0; for (let i=0;i<nlen;i++){ b0 = b0*0.97 + (Math.random()*2-1)*0.03; ch[i] = b0*1.4; }
+      const nsrc = actx.createBufferSource(); nsrc.buffer = nb; nsrc.loop = true;
+      const lp = actx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 180;
+      roomGain = actx.createGain(); roomGain.gain.value = 0.0001;
+      nsrc.connect(lp); lp.connect(roomGain); roomGain.connect(actx.destination);
+      nsrc.start();
+    }
+    if (actx.state === 'suspended') actx.resume();
+    audioUnlocked = true;
+  }catch(e){}
+}
+function syncRoomTone(){
+  if (!actx || !roomGain) return;
+  try{
+    const on = (phase === 'aim' || phase === 'flight') && actx.state === 'running';
+    roomGain.gain.setTargetAtTime(on ? 0.014 : 0.0001, actx.currentTime, 0.25);
+  }catch(e){}
+}
+function playFlick(){
+  if (!actx || actx.state !== 'running') return;
+  try{
+    const now = actx.currentTime, len = Math.floor(actx.sampleRate * 0.14);
+    const b = actx.createBuffer(1, len, actx.sampleRate), ch = b.getChannelData(0);
+    for (let i=0;i<len;i++) ch[i] = (Math.random()*2-1) * Math.sin(Math.PI*i/len);
+    const s = actx.createBufferSource(); s.buffer = b;
+    const bp = actx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.setValueAtTime(340, now); bp.frequency.exponentialRampToValueAtTime(690, now+0.13); bp.Q.value = 1.4;
+    const g = actx.createGain(); g.gain.setValueAtTime(0.045, now); g.gain.exponentialRampToValueAtTime(0.0001, now+0.14);
+    s.connect(bp); bp.connect(g); g.connect(actx.destination); s.start(now);
+  }catch(e){}
+}
+function playBounce(strength){
+  if (!actx || actx.state !== 'running') return;
+  try{
+    const now = actx.currentTime, amp = Math.min(0.08, Math.max(0.015, (strength || 300) / 7000));
+    const o = actx.createOscillator(), g = actx.createGain();
+    o.type = 'sine'; o.frequency.setValueAtTime(102, now); o.frequency.exponentialRampToValueAtTime(48, now+0.11);
+    g.gain.setValueAtTime(amp, now); g.gain.exponentialRampToValueAtTime(0.0001, now+0.12);
+    o.connect(g); g.connect(actx.destination); o.start(now); o.stop(now+0.13);
+  }catch(e){}
+}
+function playRim(){
+  if (!actx || actx.state !== 'running') return;
+  try{
+    const now = actx.currentTime;
+    const o = actx.createOscillator(), g = actx.createGain();
+    o.type = 'triangle'; o.frequency.setValueAtTime(195, now); o.frequency.exponentialRampToValueAtTime(118, now+0.09);
+    g.gain.setValueAtTime(0.036, now); g.gain.exponentialRampToValueAtTime(0.0001, now+0.10);
+    o.connect(g); g.connect(actx.destination); o.start(now); o.stop(now+0.11);
+  }catch(e){}
+}
+function playScore(swish, mult){
+  if (!actx || actx.state !== 'running') return;
+  try{
+    const now = actx.currentTime;
+    // Silky nylon net brush
+    const len = Math.floor(actx.sampleRate * 0.24), b = actx.createBuffer(1, len, actx.sampleRate), ch = b.getChannelData(0);
+    for (let i=0;i<len;i++) ch[i] = (Math.random()*2-1) * Math.sin(Math.PI*i/len);
+    const s = actx.createBufferSource(); s.buffer = b;
+    const bp = actx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.setValueAtTime(1400, now); bp.frequency.exponentialRampToValueAtTime(620, now+0.22); bp.Q.value = 0.9;
+    const ng = actx.createGain(); ng.gain.setValueAtTime(swish ? 0.065 : 0.042, now); ng.gain.exponentialRampToValueAtTime(0.0001, now+0.24);
+    s.connect(bp); bp.connect(ng); ng.connect(actx.destination); s.start(now);
+    // Soft celesta chime chord scaling gently with streak multiplier
+    const roots = [523.25, 587.33, 659.25, 783.99, 880.00];
+    const root = roots[Math.min(roots.length-1, (mult||1)-1)];
+    const notes = swish ? [root, root*1.25, root*1.5] : [root, root*1.5];
+    notes.forEach((f, idx) => {
+      const t0 = now + idx*0.045, o = actx.createOscillator(), g = actx.createGain();
+      o.type = 'sine'; o.frequency.setValueAtTime(f, t0);
+      g.gain.setValueAtTime(0.0001, t0); g.gain.linearRampToValueAtTime(0.045, t0+0.015); g.gain.exponentialRampToValueAtTime(0.0001, t0+0.34);
+      o.connect(g); g.connect(actx.destination); o.start(t0); o.stop(t0+0.36);
+    });
+  }catch(e){}
+}
+function playMiss(forgiven){
+  if (!actx || actx.state !== 'running') return;
+  try{
+    const now = actx.currentTime, notes = forgiven ? [392, 349.23] : [329.63, 261.63];
+    notes.forEach((f, idx) => {
+      const t0 = now + idx*0.10, o = actx.createOscillator(), g = actx.createGain();
+      o.type = 'sine'; o.frequency.setValueAtTime(f, t0);
+      g.gain.setValueAtTime(0.0001, t0); g.gain.linearRampToValueAtTime(0.036, t0+0.02); g.gain.exponentialRampToValueAtTime(0.0001, t0+0.28);
+      o.connect(g); g.connect(actx.destination); o.start(t0); o.stop(t0+0.30);
+    });
+  }catch(e){}
+}
+
 // ---------- state ----------
 let phase = 'menu';                // 'menu' | 'aim' | 'flight' | 'over'
 let score = 0, streak = 0, multiplier = 1;
@@ -211,8 +310,9 @@ function gameOver(){
   $('overBest').textContent = 'Best: ' + best + (score >= best && score > 0 ? '  — new best!' : '');
   overEl.classList.remove('hidden'); hintEl.classList.add('hidden');
 }
-$('startBtn').addEventListener('click', startRun);
-$('retryBtn').addEventListener('click', startRun);
+$('startBtn').addEventListener('click', () => { unlockAudio(); startRun(); });
+$('retryBtn').addEventListener('click', () => { unlockAudio(); startRun(); });
+window.addEventListener('touchstart', unlockAudio, { passive: true });
 $('menuBest').textContent = best > 0 ? ('Best score: ' + best) : '';
 
 // ---------- shooting ----------
@@ -236,6 +336,7 @@ function launch(vx, vy){
   flightT0 = nowS;
   dragging = null;
   hintEl.classList.add('hidden');
+  playFlick();
   return true;
 }
 
@@ -251,6 +352,7 @@ function dragVelocity(){
                     (dragging.cy - dragging.sy) * DRAG_SCALE);
 }
 canvas.addEventListener('pointerdown', e => {
+  unlockAudio();
   if (phase !== 'aim' || dragging) return;
   const p = toVirtual(e);
   dragging = { id: e.pointerId, sx: p.x, sy: p.y, cx: p.x, cy: p.y };
@@ -326,8 +428,9 @@ function onScore(){
   makes += 1;
   saveBest();
   netKick = 1;
-  // big white "+N" floater rising from just under the net, as in the original
-  floaters.push({ x: hoop.x, y: hoop.y + 58, color: '#ffffff',
+  playScore(swish, multiplier);
+  // big white "+N" floater drifting gently below the net (clear of yellow multiplier pill, FRVR-style)
+  floaters.push({ x: hoop.x, y: hoop.y + 66, color: '#ffffff',
                   text: '+' + earned, t: 0, big: true });
   if (swish) showBanner('SWISH!', '#1e6b79');
   scheduleResolve('make', 0.55);
@@ -336,10 +439,12 @@ function onMiss(){
   if (!forgivenUsed){
     forgivenUsed = true;
     streak = 0; multiplier = 1;
+    playMiss(true);
     showBanner('Saved!', '#1e6b79');
     floaters.push({ x: ball.x, y: ball.y - 40, color:'#1e6b79', text:'First miss forgiven', t:0 });
     scheduleResolve('saved', 0.5);
   } else {
+    playMiss(false);
     scheduleResolve('miss', 0.35);
   }
 }
@@ -360,16 +465,16 @@ function stepPhysics(dt){
   ball.rot += ball.vx * dt / BALL_R;
 
   // walls / ceiling
-  if (ball.x < BALL_R){ ball.x = BALL_R; ball.vx = Math.abs(ball.vx)*0.62; }
-  if (ball.x > VW-BALL_R){ ball.x = VW-BALL_R; ball.vx = -Math.abs(ball.vx)*0.62; }
-  if (ball.y < BALL_R){ ball.y = BALL_R; ball.vy = Math.abs(ball.vy)*0.55; }
+  if (ball.x < BALL_R){ ball.x = BALL_R; ball.vx = Math.abs(ball.vx)*0.62; playBounce(Math.abs(ball.vx)); }
+  if (ball.x > VW-BALL_R){ ball.x = VW-BALL_R; ball.vx = -Math.abs(ball.vx)*0.62; playBounce(Math.abs(ball.vx)); }
+  if (ball.y < BALL_R){ ball.y = BALL_R; ball.vy = Math.abs(ball.vy)*0.55; playBounce(Math.abs(ball.vy)); }
 
   // backboard (segment just right of the rim, above the rim line)
   const bx = boardX();
-  if (circleSegBounce(ball.x, ball.y, bx, hoop.y - 82, bx, hoop.y + 2, 3, 0.55)) touched = true;
+  if (circleSegBounce(ball.x, ball.y, bx, hoop.y - 82, bx, hoop.y + 2, 3, 0.55)){ touched = true; playRim(); }
   // rim tips: left tip is free; right tip sits at the board face
-  if (rimTipBounce(rimLeftX(), hoop.y)) touched = true;
-  if (rimTipBounce(bx - 3, hoop.y)) touched = true;
+  if (rimTipBounce(rimLeftX(), hoop.y)){ touched = true; playRim(); }
+  if (rimTipBounce(bx - 3, hoop.y)){ touched = true; playRim(); }
 
   // score: centre crosses the rim line downward, inside the opening,
   // and it was above the line last step (can't score from underneath)
@@ -382,7 +487,7 @@ function stepPhysics(dt){
   // floor
   if (ball.y + BALL_R > FLOOR_Y){
     ball.y = FLOOR_Y - BALL_R;
-    if (Math.abs(ball.vy) > 90) ball.vy = -ball.vy * 0.52; else ball.vy = 0;
+    if (Math.abs(ball.vy) > 90){ playBounce(Math.abs(ball.vy)); ball.vy = -ball.vy * 0.52; } else ball.vy = 0;
     ball.vx *= 0.82;
     if (!scoredThisShot) onMiss(); else scheduleResolve('make', 0.25);
   }
@@ -504,12 +609,40 @@ function drawHoop(){
   drawBasketIcon(ix, bb - 32, 20, '#ffffff');
   ctx.fillText(String(makes), ix + 28, bb - 16);
 
+  // cast ball's soft shadow onto the backboard face (down-left offset matching board's own light direction)
+  if (phase === 'flight'){
+    const sx = ball.x - 12, sy = ball.y + 16;
+    if (sx > bl - VIS_BALL_R && sx < bl + BOARD_W + VIS_BALL_R && sy > bt - VIS_BALL_R && sy < bb + VIS_BALL_R){
+      ctx.save();
+      roundRectPath(bl, bt, BOARD_W, BOARD_H, 24);
+      ctx.clip();
+      const dist = Math.hypot(ball.x - hoop.x, ball.y - (bt + BOARD_H * 0.5));
+      const prox = Math.max(0.25, 1 - dist / 280);
+      ctx.fillStyle = 'rgba(15,52,61,' + (0.34 * prox).toFixed(3) + ')';
+      ctx.beginPath();
+      ctx.ellipse(sx, sy, VIS_BALL_R * (0.88 + 0.16 * prox), VIS_BALL_R * (0.82 + 0.16 * prox), -0.35, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+  }
+
+  // soft vertical white motion swoosh column under rim on a make (FRVR signature feel)
+  const nd = netDeform();
+  if (netRippleActive()){
+    const swT = (nowS - netAnimT0) / NET_DUR;
+    const swAlpha = Math.max(0, 0.34 * (1 - swT) * netAmp);
+    const swCol = ctx.createLinearGradient(0, hy + 4, 0, hy + 128);
+    swCol.addColorStop(0, 'rgba(255,255,255,' + swAlpha.toFixed(3) + ')');
+    swCol.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.fillStyle = swCol;
+    ctx.fillRect(hoop.x - RIM_HALF * 0.85, hy + 4, RIM_HALF * 1.7, 124);
+  }
+
   // net: white criss-cross diamond mesh tapering down from the rim.
   // The BACK mesh draws here, behind the ball; drawNetFront() redraws
   // the near strands over the ball, so a make visibly drops THROUGH the
   // net while the ripple (netDeform) plays. The hoop assembly itself is
   // always front-facing — nothing rotates, ever.
-  const nd = netDeform();
   ctx.strokeStyle = 'rgba(255,255,255,0.55)'; ctx.lineWidth = 1.8;
   strokeNet(nd, false);
 
@@ -716,11 +849,17 @@ function drawPreview(){
 }
 function drawFloaters(dt){
   for (const f of floaters){
-    f.t += dt; f.y -= (f.big ? 55 : 42) * dt;
+    f.t += dt;
+    if (f.big) f.y += 24 * dt; else f.y -= 42 * dt; // +N drifts gently down under net like FRVR, clear of yellow pill
     ctx.globalAlpha = Math.max(0, 1 - f.t/1.15);
-    ctx.fillStyle = f.color;
     ctx.font = f.big ? '900 36px system-ui,sans-serif' : '700 16px system-ui,sans-serif';
-    ctx.textAlign = 'center'; ctx.fillText(f.text, f.x, f.y);
+    ctx.textAlign = 'center';
+    ctx.lineJoin = 'round';
+    ctx.lineWidth = f.big ? 5 : 3;
+    ctx.strokeStyle = 'rgba(23,74,86,0.72)';
+    ctx.strokeText(f.text, f.x, f.y);
+    ctx.fillStyle = f.color;
+    ctx.fillText(f.text, f.x, f.y);
   }
   ctx.globalAlpha = 1;
   floaters = floaters.filter(f => f.t < 1.15);
@@ -734,6 +873,7 @@ function frame(ts){
   lastTs = ts;
   nowS = ts / 1000;
   stepPhysics(dt);
+  syncRoomTone();
   ctx.setTransform(scaleX, 0, 0, scaleY, 0, 0);
   drawCourt();
   drawHoop();
@@ -766,6 +906,7 @@ window.__dbg = {
   get sprites(){ return { hoop: spriteReady(SPRITES.hoop), ball: spriteReady(SPRITES.ball), player: spriteReady(SPRITES.player), net: false }; },  // net:false — the side-view strip was removed on purpose (procedural front-net ripple instead)
   get swishPlaying(){ return netRippleActive(); },
   get netRippling(){ return netRippleActive(); },
+  get audioUnlocked(){ return audioUnlocked; },
   releaseAnchor: releaseAnchor,
   shoot(vx, vy){ return launch(vx, vy); },     // launch with given velocity (virtual px/s)
   start(){ startRun(); },
