@@ -707,8 +707,14 @@ function drawMarkers(now) {
       if (p < 1) { const c1 = 1.70158, c3 = c1 + 1; scale = 0.45 + 0.55 * (1 + c3 * Math.pow(p - 1, 3) + c1 * Math.pow(p - 1, 2)); }
     }
     const R = Math.max(d.r + 8, 30) * scale;
+    const sparkAge = d.foundAt ? (now - d.foundAt) / 450 : 2;
     [[PX, PY1], [PX, PY2]].forEach(([ox, oy]) => {
       ctx.save(); ctx.translate(ox, oy);
+      if (sparkAge >= 0 && sparkAge < 1) {
+        ctx.strokeStyle = `rgba(255, 228, 92, ${(1 - sparkAge).toFixed(2)})`;
+        ctx.lineWidth = 4 * (1 - sparkAge * 0.6);
+        ctx.beginPath(); ctx.arc(d.x, d.y, R * (1 + sparkAge * 0.75), 0, Math.PI * 2); ctx.stroke();
+      }
       starPath(d.x, d.y, R, Math.sin(now / 600 + d.x * 0.05) * 0.04);
       ctx.strokeStyle = "rgba(255,255,255,0.95)"; ctx.lineWidth = 9; ctx.lineJoin = "round"; ctx.stroke();
       ctx.strokeStyle = "#FFC400"; ctx.lineWidth = 4.5; ctx.stroke();
@@ -818,9 +824,11 @@ function startRound(round, seed) {
   state.phase = "playing";
   publishDbg();
   updateHud(performance.now());
+  syncSunPad();
 }
 
 function startGame() {
+  unlockAudio();
   state.penaltySec = 0; state.pausedMs = 0; state.totalSec = 0; state.score = 0;
   state.runStartMs = performance.now();
   document.getElementById("menuOverlay").classList.add("hidden");
@@ -832,6 +840,8 @@ function finishRun(now) {
   state.totalSec = elapsedSec(now);
   state.score = computeScore(state.totalSec, TOTAL_ROUNDS);
   state.phase = "gameOver";
+  playHarpClear();
+  syncSunPad();
   let best = null;
   try {
     const prev = parseFloat(localStorage.getItem(BEST_KEY) || "NaN");
@@ -885,19 +895,73 @@ function publishDbg() {
     canvasW: CW, canvasH: CH, panelW: PW, panelH: PH,
     panelX: PX, panelY1: PY1, panelY2: PY2,
     objectCount: state.scene ? state.scene.objects.length : 0,
-    totalSec: state.totalSec
+    totalSec: state.totalSec,
+    audioUnlocked
   };
 }
-window.__dbg = { phase: "menu", round: 1, foundCount: 0, diffs: [], elapsed: 0, penaltySec: 0 };
+window.__dbg = { phase: "menu", round: 1, foundCount: 0, diffs: [], elapsed: 0, penaltySec: 0, audioUnlocked: false };
+
+// ---------------- Soothing ASMR WebAudio (STYLE-LAW §6: zero voices, iOS-safe) ----------------
+let actx = null, audioUnlocked = false, sunGain = null;
+function unlockAudio() {
+  try {
+    if (navigator.audioSession) navigator.audioSession.type = "playback";
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    if (!actx) {
+      actx = new AC();
+      const b = actx.createBuffer(1, 1, 22050), s = actx.createBufferSource();
+      s.buffer = b; s.connect(actx.destination); s.start(0);
+      const nlen = actx.sampleRate * 2, nb = actx.createBuffer(1, nlen, actx.sampleRate), ch = nb.getChannelData(0);
+      let b0 = 0; for (let i = 0; i < nlen; i++) { b0 = b0 * 0.992 + (Math.random() * 2 - 1) * 0.008; ch[i] = b0 * 1.1; }
+      const ns = actx.createBufferSource(); ns.buffer = nb; ns.loop = true;
+      const lp = actx.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 175;
+      sunGain = actx.createGain(); sunGain.gain.value = 0.0001;
+      ns.connect(lp); lp.connect(sunGain); sunGain.connect(actx.destination); ns.start();
+    }
+    if (actx.state === "suspended") actx.resume();
+    audioUnlocked = true;
+    syncSunPad();
+  } catch (e) {}
+}
+function syncSunPad() {
+  if (!actx || !sunGain) return;
+  try { sunGain.gain.setTargetAtTime(state.phase === "playing" && actx.state === "running" ? 0.01 : 0.0001, actx.currentTime, 0.25); } catch (e) {}
+}
+function playBell(f0, f1, dur, vol, type, delay) {
+  if (!actx || actx.state !== "running") return;
+  try {
+    const t0 = actx.currentTime + (delay || 0), o = actx.createOscillator(), g = actx.createGain();
+    const lp = actx.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 1900;
+    o.type = type || "sine"; o.frequency.setValueAtTime(f0, t0);
+    if (f1 && f1 !== f0) o.frequency.exponentialRampToValueAtTime(f1, t0 + dur * 0.8);
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.linearRampToValueAtTime(vol || 0.025, t0 + 0.012);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    o.connect(lp); lp.connect(g); g.connect(actx.destination); o.start(t0); o.stop(t0 + dur + 0.02);
+  } catch (e) {}
+}
+function playFoundPop(n) {
+  const pent = [523.25, 587.33, 659.25, 783.99, 880.00];
+  const f = pent[Math.min(Math.max(0, n - 1), 4)];
+  playBell(f, f * 1.12, 0.22, 0.032, "sine", 0);
+}
+function playWoodTock() { playBell(210, 140, 0.08, 0.028, "triangle", 0); }
+function playHarpClear() {
+  [523.25, 659.25, 783.99, 1046.50].forEach((f, i) => playBell(f, f, 0.36, 0.028, "sine", i * 0.065));
+}
 
 // ---------------- Input ----------------
 function markFound(d, now) {
   d.found = true; d.foundAt = now; state.foundCount++;
+  playFoundPop(state.foundCount);
   publishDbg(); updateHud(now);
   if (state.foundCount >= state.diffs.length) {
+    playHarpClear();
     state.phase = "roundComplete";
     state.roundCompleteAt = now; state.pauseStartMs = now;
     publishDbg();
+    syncSunPad();
   }
 }
 
@@ -932,15 +996,18 @@ function handleTap(cx, cy) {
     }
   }
   // Wrong tap: +5s penalty + red X
+  playWoodTock();
   state.penaltySec += WRONG_PENALTY_SEC;
   state.wrongMark = { x: px, y: py, panel: panelIdx, t: now };
   publishDbg(); updateHud(now);
 }
 canvas.addEventListener("pointerdown", e => {
   e.preventDefault();
+  unlockAudio();
   const rect = canvas.getBoundingClientRect();
   handleTap(e.clientX - rect.left, e.clientY - rect.top);
 }, { passive: false });
+document.addEventListener("touchstart", unlockAudio, { passive: true });
 canvas.addEventListener("contextmenu", e => e.preventDefault());
 document.addEventListener("gesturestart", e => e.preventDefault());
 document.addEventListener("dblclick", e => e.preventDefault(), { passive: false });
