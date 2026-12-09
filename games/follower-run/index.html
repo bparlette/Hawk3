@@ -35,6 +35,13 @@
   /* ---------- Overlays ---------- */
   .overlay{position:fixed;inset:0;z-index:1200;display:flex;flex-direction:column;align-items:center;justify-content:center;
     text-align:center;padding:24px;background:rgba(23,42,84,.42);backdrop-filter:blur(2px);touch-action:none}
+  #over{justify-content:flex-start;padding-top:calc(env(safe-area-inset-top,0px) + 28px);
+    background:linear-gradient(180deg,rgba(18,34,78,.80) 0%,rgba(23,42,84,.58) 44%,rgba(23,42,84,0) 68%);
+    backdrop-filter:none}
+  #over .statBig{font-size:52px}
+  #over .bigBtn{margin-top:14px;padding:13px 44px;font-size:21px}
+  #over #bestLine{margin-top:8px}
+  #over #finalRank{margin-top:8px;font-size:23px;padding:4px 18px 6px}
   .hidden{display:none!important}
   .title{font-size:52px;font-weight:900;color:#fff;line-height:1.02;
     text-shadow:0 4px 0 #e84393,0 10px 22px rgba(0,0,0,.45)}
@@ -207,12 +214,88 @@ function drawSprite(name, frameIdx, cx, groundY, subjectH){
 var endPose = 'celebrate';      /* 'celebrate' | 'flop' — set in endRun */
 var overT = 0;                  /* seconds since the run ended */
 
+/* ---------- soothing ASMR WebAudio (STYLE-LAW §6: zero voices, iOS-safe) ---------- */
+var actx = null, audioUnlocked = false, surfGain = null, droneX = -1.25, droneY = 0;
+function unlockAudio(){
+  try{
+    if (navigator.audioSession) navigator.audioSession.type = 'playback';
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    if (!actx){
+      actx = new AC();
+      var b = actx.createBuffer(1, 1, 22050), s = actx.createBufferSource();
+      s.buffer = b; s.connect(actx.destination); s.start(0);
+      // Soft sunny runway ocean-breeze bed
+      var nlen = actx.sampleRate * 2, nb = actx.createBuffer(1, nlen, actx.sampleRate), ch = nb.getChannelData(0);
+      var b0 = 0; for (var i=0;i<nlen;i++){ b0 = b0*0.975 + (Math.random()*2-1)*0.025; ch[i] = b0*1.4; }
+      var ns = actx.createBufferSource(); ns.buffer = nb; ns.loop = true;
+      var lp = actx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 320;
+      surfGain = actx.createGain(); surfGain.gain.value = 0.0001;
+      ns.connect(lp); lp.connect(surfGain); surfGain.connect(actx.destination); ns.start();
+    }
+    if (actx.state === 'suspended') actx.resume();
+    audioUnlocked = true;
+  }catch(e){}
+}
+function syncSurfTone(){
+  if (!actx || !surfGain) return;
+  try{
+    surfGain.gain.setTargetAtTime(phase === 'play' && actx.state === 'running' ? 0.014 : 0.0001, actx.currentTime, 0.25);
+  }catch(e){}
+}
+var ASMR_SCALE = [587.33, 659.25, 783.99, 880.00, 1046.50, 1174.66];
+var pickupNoteIdx = 0, lastPickupT = -9;
+function playPickupChime(isToken){
+  if (!actx || actx.state !== 'running') return;
+  try{
+    var now = actx.currentTime;
+    if (animT - lastPickupT < 0.8) pickupNoteIdx = Math.min(ASMR_SCALE.length - 1, pickupNoteIdx + 1);
+    else pickupNoteIdx = 0;
+    lastPickupT = animT;
+    var f = ASMR_SCALE[pickupNoteIdx] * (isToken ? 1.122 : 1.0);
+    var o = actx.createOscillator(), g = actx.createGain();
+    o.type = 'sine'; o.frequency.setValueAtTime(f, now);
+    g.gain.setValueAtTime(0.0001, now); g.gain.linearRampToValueAtTime(0.045, now + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, now + 0.24);
+    o.connect(g); g.connect(actx.destination); o.start(now); o.stop(now + 0.26);
+  }catch(e){}
+}
+function playSparkleChord(notes){
+  if (!actx || actx.state !== 'running') return;
+  try{
+    var now = actx.currentTime;
+    notes.forEach(function(f, idx){
+      var t0 = now + idx * 0.05, o = actx.createOscillator(), g = actx.createGain();
+      o.type = 'sine'; o.frequency.setValueAtTime(f, t0);
+      g.gain.setValueAtTime(0.0001, t0); g.gain.linearRampToValueAtTime(0.042, t0 + 0.015); g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.36);
+      o.connect(g); g.connect(actx.destination); o.start(t0); o.stop(t0 + 0.38);
+    });
+  }catch(e){}
+}
+function playSoftBonk(){
+  if (!actx || actx.state !== 'running') return;
+  try{
+    var now = actx.currentTime, o = actx.createOscillator(), g = actx.createGain();
+    o.type = 'triangle'; o.frequency.setValueAtTime(145, now); o.frequency.exponentialRampToValueAtTime(68, now + 0.18);
+    g.gain.setValueAtTime(0.065, now); g.gain.exponentialRampToValueAtTime(0.0001, now + 0.20);
+    o.connect(g); g.connect(actx.destination); o.start(now); o.stop(now + 0.21);
+  }catch(e){}
+}
+function playLaneSwish(){
+  if (!actx || actx.state !== 'running') return;
+  try{
+    var now = actx.currentTime, o = actx.createOscillator(), g = actx.createGain();
+    o.type = 'sine'; o.frequency.setValueAtTime(340, now); o.frequency.exponentialRampToValueAtTime(510, now + 0.07);
+    g.gain.setValueAtTime(0.0001, now); g.gain.linearRampToValueAtTime(0.018, now + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, now + 0.08);
+    o.connect(g); g.connect(actx.destination); o.start(now); o.stop(now + 0.09);
+  }catch(e){}
+}
+
 /* ---------- deterministic track generation ---------- */
 function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
 function buildTrack(){
   items = [];
   var rnd = mulberry32(20261208);
-  var d = 170, step = 0;
+  var d = 95, step = 0;
   var gatePairs = [
     [{t:'add',v:50,label:'+50'},{t:'mul',v:2,label:'\u00D72'}],
     [{t:'mul',v:3,label:'\u00D73'},{t:'add',v:20,label:'+20'}],
@@ -220,22 +303,22 @@ function buildTrack(){
     [{t:'mul',v:2,label:'\u00D72'},{t:'add',v:75,label:'+75'}],
     [{t:'add',v:20,label:'+20'},{t:'mul',v:3,label:'\u00D73'}]
   ];
-  while (d < FINISH - 160){
+  while (d < FINISH - 150){
     var kind = step % 5;
     if (kind === 0 || kind === 3){
-      /* pickup trail in one lane */
+      /* dense rhythmic pickup trail in one lane */
       var pl = Math.floor(rnd() * 3) - 1;
-      var n = 4 + Math.floor(rnd() * 3);
+      var n = 5 + Math.floor(rnd() * 3);
       for (var i = 0; i < n; i++){
-        items.push({ type: rnd() < 0.55 ? 'heart' : 'token', lane: pl, dist: d + i * 13, done: false, bob: rnd() * 6.28 });
+        items.push({ type: rnd() < 0.55 ? 'heart' : 'token', lane: pl, dist: d + i * 11, done: false, bob: rnd() * 6.28 });
       }
-      d += n * 13 + 55;
+      d += n * 11 + 30;
     } else if (kind === 1){
       /* paired gates: left arch (lane -1) vs right arch (lane +1); centre lane passes clean */
       var pair = gatePairs[Math.floor(rnd() * gatePairs.length)];
       items.push({ type: 'gate', lane: -1, dist: d, op: pair[0], done: false });
       items.push({ type: 'gate', lane: 1,  dist: d, op: pair[1], done: false });
-      d += 95;
+      d += 64;
     } else if (kind === 2){
       /* obstacle row: one or two blocked lanes, always a gap */
       var blocked = Math.floor(rnd() * 3) - 1;
@@ -244,13 +327,14 @@ function buildTrack(){
         var b2 = blocked === 1 ? -1 : blocked + 1;
         items.push({ type: rnd() < 0.5 ? 'hater' : 'cancel', lane: b2, dist: d, done: false });
       }
-      d += 85;
+      d += 58;
     } else {
-      /* scattered pickups across two lanes */
+      /* dense parallel lanes cluster matching original's tile-rich runway */
       var l1 = Math.floor(rnd() * 3) - 1;
-      for (var j = 0; j < 3; j++) items.push({ type: j % 2 ? 'token' : 'heart', lane: l1, dist: d + j * 14, done: false, bob: rnd() * 6.28 });
-      items.push({ type: 'heart', lane: -l1, dist: d + 20, done: false, bob: 1 });
-      d += 110;
+      for (var j = 0; j < 4; j++) items.push({ type: j % 2 ? 'token' : 'heart', lane: l1, dist: d + j * 11, done: false, bob: rnd() * 6.28 });
+      items.push({ type: 'heart', lane: -l1, dist: d + 12, done: false, bob: 1 });
+      items.push({ type: 'token', lane: -l1, dist: d + 24, done: false, bob: 2 });
+      d += 68;
     }
     step++;
   }
@@ -353,33 +437,38 @@ function start(){
   phase = 'play';
   elMenu.classList.add('hidden');
   elOver.classList.add('hidden');
+  document.getElementById('hud').classList.remove('hidden');
   syncHud();
 }
 function endRun(){
   phase = 'over';
   overT = 0;
   endPose = followers >= 150 ? 'celebrate' : 'flop';   /* a #nobody finish flops; anything better celebrates */
+  playSparkleChord(endPose === 'celebrate' ? [523.25, 659.25, 783.99, 1046.50] : [392.00, 329.63, 261.63]);
   if (followers > best){ best = followers; try { localStorage.setItem('followerRunBest', String(best)); } catch (e) {} }
   document.getElementById('finalCount').textContent = followers;
   var frEl = document.getElementById('finalRank');
   frEl.textContent = rankFor(followers);
   frEl.style.background = RANKS[rankIdxFor(followers)].color;
   document.getElementById('bestLine').textContent = 'Best: ' + best + ' followers';
+  document.getElementById('hud').classList.add('hidden');
   elOver.classList.remove('hidden');
-  confetti(W / 2, H * 0.35);
+  confetti(W / 2, H * 0.48);
 }
 function move(dir){
   if (dir !== 'left' && dir !== 'right') return;
   var nl = lane + (dir === 'left' ? -1 : 1);
   if (nl < -1) nl = -1; if (nl > 1) nl = 1;
+  if (nl !== lane) playLaneSwish();
   lane = nl;
 }
-document.getElementById('startBtn').addEventListener('click', function(){ start(); });
-document.getElementById('againBtn').addEventListener('click', function(){ start(); });
+document.getElementById('startBtn').addEventListener('click', function(){ unlockAudio(); start(); });
+document.getElementById('againBtn').addEventListener('click', function(){ unlockAudio(); start(); });
 
 /* ---------- interactions ---------- */
 function applyGate(op, x, y){
   if (op.t === 'add') followers += op.v; else followers = followers * op.v;
+  playSparkleChord([587.33, 739.99, 880.00, 1174.66]);
   toast(op.label + (op.t === 'mul' ? ' FOLLOWERS!' : ''), '#1fae54');
   addFloater(x, y - 24, op.label, '#2ee66b');
   confetti(x, y);
@@ -388,6 +477,7 @@ function hitObstacle(){
   if (invuln > 0) return;
   var loss = Math.max(40, Math.floor(followers * 0.25));
   followers = Math.max(0, followers - loss);
+  playSoftBonk();
   shake = 0.45; flash = 0.55; invuln = 1.1;
   toast('-' + loss + ' CANCELLED!', '#e03131');
   addFloater(W / 2 + playerX * W * 0.285, H * 0.60, '-' + loss, '#ff3b30');
@@ -406,6 +496,7 @@ function checkItems(){
         it.done = true;
         var gain = it.type === 'heart' ? 15 : 30;
         followers += gain;
+        playPickupChime(it.type === 'token');
         var crel = Math.max(0, rel);
         addFloater(laneX(crel, it.lane), groundY(crel) - 88 * scaleAt(crel), '+' + gain, '#2ee66b');
         sparkle(laneX(0, it.lane), H * 0.66);
@@ -420,6 +511,7 @@ function checkItems(){
         it.done = true;
         if (sameLane && outfit < it.level){
           outfit = it.level;
+          playSparkleChord([659.25, 830.61, 987.77, 1318.51]);
           toast(it.level === 1 ? 'NEW CAP!' : it.level === 2 ? 'SHADES ON!' : 'GOLD CHAIN!', '#e67e22');
           confetti(W / 2, H * 0.6);
         }
@@ -452,6 +544,10 @@ function update(dt){
   } else {
     playerX += (0 - playerX) * Math.min(1, dt * 6);
   }
+  syncSurfTone();
+  var targetDroneX = clampVal(playerX - 0.85, -1.55, 1.35);
+  droneX += (targetDroneX - droneX) * Math.min(1, dt * 3.8);
+  droneY = Math.sin(animT * 3.2) * 9;
   if (shake > 0) shake -= dt;
   if (flash > 0) flash -= dt;
   if (phase === 'over') overT += dt;
@@ -589,18 +685,20 @@ function blobShadow(x, gy, rx, ry, alpha){
   ctx.fillStyle = 'rgba(15,35,70,' + (alpha * 0.55) + ')';
   ctx.beginPath(); ctx.ellipse(x, gy, rx * 0.62, ry * 0.62, 0, 0, 6.29); ctx.fill();
 }
-/* A chunky standing tile: soft blob shadow on the ground line, a darker
-   thickness edge under a bright face, glyph drawn in tile-centre space. */
+/* A chunky standing tile: soft blob shadow on the ground line, flatter
+   lean-back perspective extrusion (matching original Voodoo tiles),
+   and crisp glyph drawn in tile-centre space. */
 function drawTile(x, gy, w, h, face, edge, tilt, lift, glyph){
-  blobShadow(x, gy + 2, w * 0.54, Math.max(2, w * 0.12), 0.20);
+  blobShadow(x - w * 0.10, gy + 2, w * 0.58, Math.max(2.5, w * 0.14), 0.22);
   ctx.save();
-  ctx.translate(x, gy - lift - h / 2);
+  ctx.translate(x, gy - lift - h * 0.42);
   if (tilt) ctx.rotate(tilt);
-  ctx.fillStyle = edge; rr(-w / 2, -h / 2 + h * 0.07, w, h * 0.93, w * 0.17); ctx.fill();
-  ctx.fillStyle = face; rr(-w / 2, -h / 2, w, h * 0.93, w * 0.17); ctx.fill();
-  ctx.fillStyle = 'rgba(255,255,255,.18)';
-  rr(-w / 2 + w * 0.08, -h / 2 + h * 0.05, w * 0.84, h * 0.15, w * 0.07); ctx.fill();
-  if (glyph) glyph(w, h);
+  ctx.transform(1, 0, -0.10, 0.78, 0, 0); /* flatter 2.5D lean-back posture matching original panels */
+  ctx.fillStyle = edge; rr(-w / 2, -h / 2 + h * 0.12, w, h * 0.94, w * 0.17); ctx.fill();
+  ctx.fillStyle = face; rr(-w / 2, -h / 2, w, h * 0.90, w * 0.17); ctx.fill();
+  ctx.fillStyle = 'rgba(255,255,255,.20)';
+  rr(-w / 2 + w * 0.08, -h / 2 + h * 0.05, w * 0.84, h * 0.14, w * 0.07); ctx.fill();
+  if (glyph) glyph(w, h * 0.90);
   ctx.restore();
 }
 /* White thumbs-up/down with the original icon's blue drop shadow. */
@@ -720,6 +818,87 @@ function drawItems(){
    by change progress); at the finish, the celebrate strip — or the
    flop strip when the run ends as a #nobody. Returns false when the
    strip is not loaded yet, so the caller falls back to drawn art. */
+function drawSpriteAccessories(px, ground, subjH, s, mode){
+  if (outfit <= 0 || mode === 'flop') return;
+  ctx.save();
+  var tilt = mode === 'lean' ? (lane - playerX) * 0.14 : 0;
+  var spriteTopY = ground + 4 - subjH;
+  /* Anchor offsets calibrated to sprite PNGs (celebrate raised arm shifts head down slightly) */
+  var headCx = px + (mode === 'celebrate' ? 2 * s : 6 * s);
+  var crownY = spriteTopY + (mode === 'celebrate' ? 23 * s : 11 * s);
+  var ringX  = px - (mode === 'celebrate' ? 5 * s : 4 * s);
+  var ringY  = spriteTopY + (mode === 'celebrate' ? 54 * s : 49 * s);
+
+  ctx.translate(headCx, crownY);
+  if (tilt) ctx.rotate(tilt);
+
+  if (outfit >= 1){
+    /* Crisp gold VIP crown perched cleanly atop her baseball cap */
+    ctx.fillStyle = '#ffd21f'; ctx.strokeStyle = '#6b3e00'; ctx.lineWidth = 1.8 * s; ctx.lineJoin = 'round';
+    ctx.beginPath();
+    ctx.moveTo(-10 * s, 2 * s);
+    ctx.lineTo(-12 * s, -9 * s);
+    ctx.lineTo(-4 * s, -3 * s);
+    ctx.lineTo(0, -12 * s);
+    ctx.lineTo(4 * s, -3 * s);
+    ctx.lineTo(12 * s, -9 * s);
+    ctx.lineTo(10 * s, 2 * s);
+    ctx.closePath();
+    ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#ff2e88';
+    ctx.beginPath(); ctx.arc(0, -2.5 * s, 2.2 * s, 0, 6.29); ctx.fill();
+  }
+  if (outfit >= 2){
+    /* Gold sunglass temple fin + neon star sparkle peeking along right cheek profile */
+    ctx.fillStyle = '#111827'; ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 1.4 * s;
+    rr(6 * s, 12 * s, 14 * s, 5.5 * s, 2.5 * s); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(-2 * s, 14 * s); ctx.lineTo(7 * s, 14 * s);
+    ctx.strokeStyle = '#ffd21f'; ctx.lineWidth = 2.2 * s; ctx.stroke();
+  }
+  if (outfit >= 3){
+    /* 24k gold collar chain draped cleanly along hoodie neck above backpack */
+    ctx.strokeStyle = '#ffd21f'; ctx.lineWidth = 3.2 * s; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.arc(1 * s, 21 * s, 10 * s, 0.25, Math.PI - 0.25); ctx.stroke();
+    ctx.fillStyle = '#fff5a0'; ctx.strokeStyle = '#9a5b00'; ctx.lineWidth = 1.2 * s;
+    ctx.beginPath(); ctx.arc(4 * s, 30 * s, 3.6 * s, 0, 6.29); ctx.fill(); ctx.stroke();
+  }
+  ctx.restore();
+
+  if (outfit >= 3){
+    /* Crisp golden halo aligned right around her backpack LED ring */
+    ctx.save();
+    ctx.strokeStyle = 'rgba(255,220,70,0.85)'; ctx.lineWidth = 2.6 * s;
+    ctx.beginPath(); ctx.arc(ringX, ringY, 10.5 * s, 0, 6.29); ctx.stroke();
+    ctx.restore();
+  }
+}
+function drawCameraDrone(s){
+  if (phase === 'menu') return;
+  var dx = clampVal(W / 2 + droneX * W * 0.28, 38, W - 38);
+  var dy = H * 0.56 + droneY;
+  blobShadow(dx - 8 * s, H * 0.72, 16 * s, 4 * s, 0.14);
+  ctx.save();
+  ctx.translate(dx, dy);
+  ctx.rotate(Math.sin(animT * 2.4) * 0.08);
+  /* visible slate spinning propeller discs + arms so it reads cleanly over white runway */
+  [[-15, -9], [15, -9]].forEach(function(r){
+    ctx.fillStyle = '#334155'; ctx.fillRect((r[0] - 1.5) * s, (r[1]) * s, 3 * s, 7 * s);
+    ctx.fillStyle = 'rgba(51,65,85,0.28)'; ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 1.6 * s;
+    ctx.beginPath(); ctx.ellipse(r[0] * s, r[1] * s, 10 * s, 2.8 * s, 0, 0, 6.29); ctx.fill(); ctx.stroke();
+  });
+  /* cute glossy ring-light camera drone body */
+  rr(-14 * s, -4 * s, 28 * s, 17 * s, 7 * s);
+  ctx.fillStyle = '#f8fafc'; ctx.fill();
+  ctx.lineWidth = 2 * s; ctx.strokeStyle = '#1e293b'; ctx.stroke();
+  ctx.beginPath(); ctx.arc(2 * s, 4.5 * s, 6 * s, 0, 6.29);
+  ctx.fillStyle = '#0f172a'; ctx.fill();
+  ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2 * s; ctx.stroke();
+  if (Math.floor(animT * 2.5) % 2 === 0){
+    ctx.fillStyle = '#ff2e63';
+    ctx.beginPath(); ctx.arc(-7 * s, 1 * s, 2.2 * s, 0, 6.29); ctx.fill();
+  }
+  ctx.restore();
+}
 function drawPlayerSprite(px, ground, s){
   var subjH = 134 * s, name, frameIdx;
   if (phase === 'over'){
@@ -733,16 +912,22 @@ function drawPlayerSprite(px, ground, s){
     } else {
       frameIdx = Math.floor(animT * 5) % 4;                       /* then bounce-loop it */
     }
-    return drawSprite(name, frameIdx, px, ground + 4, subjH);
+    var okO = drawSprite(name, frameIdx, px, ground + 4, subjH);
+    if (okO) drawSpriteAccessories(px, ground, subjH, s, endPose === 'flop' ? 'flop' : 'celebrate');
+    return okO;
   }
   if (phase === 'play' && Math.abs(lane - playerX) > 0.12){
     var prog = 1 - Math.min(1, Math.abs(lane - playerX));
     var half = lane > playerX ? [1, 3, 5, 7] : [0, 2, 4, 6];
     frameIdx = half[Math.min(3, Math.floor(prog * 4))];
-    return drawSprite('influencer_lean', frameIdx, px, ground + 4, subjH);
+    var okL = drawSprite('influencer_lean', frameIdx, px, ground + 4, subjH);
+    if (okL) drawSpriteAccessories(px, ground, subjH, s, 'lean');
+    return okL;
   }
   var fps = phase === 'play' ? 15 : 10;
-  return drawSprite('influencer_run', Math.floor(animT * fps) % 12, px, ground + 4, subjH);
+  var okR = drawSprite('influencer_run', Math.floor(animT * fps) % 12, px, ground + 4, subjH);
+  if (okR) drawSpriteAccessories(px, ground, subjH, s, 'run');
+  return okR;
 }
 function drawPlayer(){
   var px = W / 2 + playerX * (W * 0.285);
@@ -826,6 +1011,7 @@ function frame(ts){
   if (shake > 0) ctx.translate((Math.random() - 0.5) * shake * 26, (Math.random() - 0.5) * shake * 18);
   drawScene();
   drawItems();
+  drawCameraDrone(Math.min(W, 430) / 390);
   drawPlayer();
   drawParticles();
   drawFloaters();
@@ -840,6 +1026,7 @@ requestAnimationFrame(frame);
 /* ---------- input: swipe / drag (Pointer Events) + keyboard ---------- */
 var pStartX = null, pLastX = null, pMoved = false;
 function onDown(e){
+  unlockAudio();
   pStartX = e.clientX; pLastX = e.clientX; pMoved = false;
 }
 function onMove(e){
@@ -874,7 +1061,8 @@ document.addEventListener('touchend', function(e){
   lastTouchEnd = now;
 }, { passive: false });
 
-/* ---------- headless test hook ---------- */
+/* ---------- clamp helper & headless test hook ---------- */
+function clampVal(v, a, b){ return v < a ? a : (v > b ? b : v); }
 window.__dbg = {
   get phase(){ return phase; },
   get followers(){ return followers; },
@@ -883,9 +1071,12 @@ window.__dbg = {
   get lane(){ return lane; },
   get outfit(){ return outfit; },
   get endPose(){ return endPose; },
+  get audioUnlocked(){ return audioUnlocked; },
   get sprites(){ var o = {}; for (var k in SPR) o[k] = !!SPR[k].ready; return o; },
   start: start,
-  move: move
+  move: move,
+  setOutfit: function(lvl){ outfit = clampVal(lvl|0, 0, 3); },
+  forceFinish: function(f){ followers = Math.max(0, f|0); distance = FINISH; syncHud(); endRun(); overT = 1.0; }
 };
 </script>
 </body>
