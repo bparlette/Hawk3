@@ -3,7 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<title>TikTok MiMi — 10 Tiny Games</title>
+<title>TikTok MiMi — Games Arcade</title>
+<meta name="description" content="Ten tiny games in one arcade — pick your starter, then it rotates through the rest.">
+<meta name="theme-color" content="#7b2ff7">
+<link rel="icon" type="image/png" href="assets/logo.png">
+<link rel="apple-touch-icon" href="assets/logo.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="TikTok MiMi — Games Arcade">
+<meta property="og:description" content="Ten tiny games in one arcade — pick your starter, then it rotates through the rest.">
+<meta property="og:url" content="https://bparlette.github.io/Hawk3/games/tiktok-mimi/">
+<meta property="og:image" content="https://bparlette.github.io/Hawk3/games/tiktok-mimi/assets/og-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TikTok MiMi Games Arcade — ten tiny games in one arcade">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="TikTok MiMi — Games Arcade">
+<meta name="twitter:description" content="Ten tiny games in one arcade — pick your starter, then it rotates through the rest.">
+<meta name="twitter:image" content="https://bparlette.github.io/Hawk3/games/tiktok-mimi/assets/og-card.jpg">
 <style>
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body {
@@ -21,8 +37,14 @@
   }
   /* ---------- grid view ---------- */
   #gridView { flex: 1; overflow-y: auto; padding: 18px 14px 26px; }
-  .masthead { text-align: center; padding: 8px 4px 14px; }
+  .masthead { text-align: center; padding: 2px 4px 12px; }
+  .masthead .badge {
+    display: block; margin: 0 auto 10px; width: 156px; height: 156px;
+    border-radius: 26px;
+    box-shadow: 0 10px 24px rgba(0,0,0,.45);
+  }
   .masthead .logo {
+    margin: 0;
     font-size: 44px; font-weight: 900; letter-spacing: .5px; line-height: 1;
     color: #fff;
     text-shadow: 0 3px 0 #ff5e8a, 0 6px 0 rgba(0,0,0,.18), 0 12px 26px rgba(0,0,0,.45);
@@ -100,7 +122,8 @@
   <!-- GRID -->
   <div id="gridView">
     <div class="masthead">
-      <div class="logo">TikTok <span class="mi">MiMi</span></div>
+      <img class="badge" src="assets/logo.png" alt="TikTok MiMi Games Arcade" width="512" height="512">
+      <h1 class="logo">TikTok <span class="mi">MiMi</span></h1>
       <div class="tag">🎮 10 tiny games — pick one, we rotate the rest!</div>
     </div>
     <div class="grid" id="grid"></div>
