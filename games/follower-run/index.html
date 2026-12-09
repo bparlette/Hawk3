@@ -138,6 +138,70 @@ function rankFor(f){
   return r;
 }
 
+/* ---------- Nano Banana sprite art ----------
+   Finished sprite PNGs live in assets/. Strips are all-or-nothing:
+   until every frame of a strip loads, the canvas-drawn art is used
+   instead, so the game plays identically if art is late/missing. */
+var SPR = {};
+function loadStrip(name, count){
+  var strip = { imgs: [], ready: false, n: 0 };
+  for (var i = 0; i < count; i++){
+    (function(img){
+      img.onload = function(){ strip.n++; if (strip.n === count) strip.ready = true; };
+      img.src = 'assets/' + name + '_' + (i < 10 ? '0' : '') + i + '.png';
+      strip.imgs.push(img);
+    })(new Image());
+  }
+  SPR[name] = strip;
+  return strip;
+}
+function loadProp(name){
+  var o = { img: new Image(), ready: false };
+  o.img.onload = function(){ o.ready = true; };
+  o.img.src = 'assets/' + name + '.png';
+  SPR[name] = o;
+  return o;
+}
+loadStrip('influencer_run', 12);
+loadStrip('influencer_lean', 8);
+loadStrip('influencer_celebrate', 4);
+loadStrip('influencer_flop', 4);
+loadStrip('hearts_pulse', 8);
+var BADGE_PROPS  = ['influencer_extra_00', 'influencer_extra_01', 'influencer_extra_02', 'influencer_extra_03'];
+var HATER_PROPS  = ['influencer_extra_08', 'influencer_extra_09', 'influencer_extra_10', 'influencer_extra_11'];
+var CANCEL_PROPS = ['influencer_extra_12', 'influencer_extra_13', 'influencer_extra_14', 'influencer_extra_15'];
+var BANNER_PROPS = ['influencer_extra_20', 'influencer_extra_21', 'influencer_extra_22', 'influencer_extra_23', 'influencer_extra_24'];
+BADGE_PROPS.concat(HATER_PROPS, CANCEL_PROPS, BANNER_PROPS).forEach(loadProp);
+function hash01(n){ var x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
+function propFor(list, seed){
+  var o = SPR[list[Math.floor(hash01(seed) * list.length)]];
+  return (o && o.ready && o.img.naturalWidth) ? o.img : null;
+}
+/* Per-frame grounding measured from the finished PNGs:
+   frames[i] = [subjectCenterX, groundLineY, subjectTopY] in source
+   pixels, so feet land exactly on the caller's ground line.
+   (hearts_pulse is centre-registered instead: its pulse grows
+   around the canvas centre, so it is drawn centred, not grounded.) */
+var SPR_META = {
+  'influencer_run': { w: 109, h: 173, frames: [[54.5,162,12], [54.5,161,12], [54,165,12], [54,165,12], [54.5,161,12], [54,165,12], [54,161,12], [54.5,163,12], [54.5,164,12], [54.5,163,12], [54.5,165,12], [54.5,165,12]] },
+  'influencer_lean': { w: 136, h: 162, frames: [[68,154,9], [68,154,8], [68,154,8], [68,154,8], [68,154,8], [68,154,8], [68,154,8], [68,154,9]] },
+  'influencer_celebrate': { w: 113, h: 188, frames: [[56,178,18], [56,174,9], [56.5,178,15], [56,173,25]] },
+  'influencer_flop': { w: 171, h: 163, frames: [[85,153,9], [85.5,152,32], [85.5,154,65], [85.5,155,78]] },
+  'hearts_pulse': { w: 175, h: 175, frames: [[87,108,66], [87,115,59], [87,123,51], [87.5,134,40], [87.5,164,11], [87,138,36], [87,116,59], [87,108,66]] }
+};
+function drawSprite(name, frameIdx, cx, groundY, subjectH){
+  var strip = SPR[name], meta = SPR_META[name];
+  if (!strip || !strip.ready || !meta) return false;
+  var i = ((frameIdx % meta.frames.length) + meta.frames.length) % meta.frames.length;
+  var m = meta.frames[i], img = strip.imgs[i];
+  if (!img || !img.naturalWidth) return false;
+  var scale = subjectH / (m[1] - m[2]);
+  ctx.drawImage(img, cx - m[0] * scale, groundY - m[1] * scale, meta.w * scale, meta.h * scale);
+  return true;
+}
+var endPose = 'celebrate';      /* 'celebrate' | 'flop' — set in endRun */
+var overT = 0;                  /* seconds since the run ended */
+
 /* ---------- deterministic track generation ---------- */
 function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
 function buildTrack(){
@@ -255,6 +319,8 @@ function start(){
 }
 function endRun(){
   phase = 'over';
+  overT = 0;
+  endPose = followers >= 150 ? 'celebrate' : 'flop';   /* a #nobody finish flops; anything better celebrates */
   if (followers > best){ best = followers; try { localStorage.setItem('followerRunBest', String(best)); } catch (e) {} }
   document.getElementById('finalCount').textContent = followers;
   document.getElementById('finalRank').textContent = rankFor(followers);
@@ -345,6 +411,7 @@ function update(dt){
   }
   if (shake > 0) shake -= dt;
   if (flash > 0) flash -= dt;
+  if (phase === 'over') overT += dt;
   for (var i = particles.length - 1; i >= 0; i--){
     var p = particles[i]; p.t += dt;
     if (p.t >= p.life){ particles.splice(i, 1); continue; }
@@ -468,21 +535,50 @@ function drawItems(){
       ctx.fillStyle = 'rgba(0,0,0,.18)';
       ctx.beginPath(); ctx.ellipse(x, gy - 2, s * 0.9, s * 0.28, 0, 0, 6.29); ctx.fill();
       if (it.type === 'heart'){
-        ctx.fillStyle = '#ff3d7e'; heartPath(x, cy, s); ctx.fill();
-        ctx.fillStyle = 'rgba(255,255,255,.55)'; heartPath(x - s * 0.3, cy - s * 0.28, s * 0.38); ctx.fill();
+        /* Pulsing heart sprite (centre-registered pulse cycle). */
+        var hs = SPR['hearts_pulse'], himg = null;
+        if (hs && hs.ready) himg = hs.imgs[Math.floor(animT * 3 + (it.bob || 0) * 1.3) % 8];
+        if (himg && himg.naturalWidth){
+          var hw = s * 3.1;
+          ctx.drawImage(himg, x - hw / 2, cy - hw / 2, hw, hw);
+        } else {
+          ctx.fillStyle = '#ff3d7e'; heartPath(x, cy, s); ctx.fill();
+          ctx.fillStyle = 'rgba(255,255,255,.55)'; heartPath(x - s * 0.3, cy - s * 0.28, s * 0.38); ctx.fill();
+        }
       } else {
-        ctx.fillStyle = '#39c2ff'; ctx.beginPath(); ctx.arc(x, cy, s, 0, 6.29); ctx.fill();
-        ctx.lineWidth = Math.max(1.5, 3 * sc); ctx.strokeStyle = '#fff'; ctx.stroke();
-        ctx.fillStyle = '#fff';
-        ctx.beginPath(); ctx.arc(x, cy - s * 0.3, s * 0.32, 0, 6.29); ctx.fill();
-        ctx.beginPath(); ctx.arc(x, cy + s * 0.52, s * 0.55, 3.35, 6.08); ctx.fill();
-        ctx.font = '900 ' + (s * 1.05) + 'px sans-serif'; ctx.textAlign = 'center';
-        ctx.fillText('+', x + s * 0.62, cy - s * 0.45);
+        /* Follower-badge sprite (coin/shield/diamond/orb by track position). */
+        var bimg = propFor(BADGE_PROPS, it.dist * 0.731 + 7);
+        if (bimg){
+          var bs = s * 2.3, bh2 = bs * bimg.naturalHeight / bimg.naturalWidth;
+          ctx.drawImage(bimg, x - bs / 2, cy - bh2 / 2, bs, bh2);
+        } else {
+          ctx.fillStyle = '#39c2ff'; ctx.beginPath(); ctx.arc(x, cy, s, 0, 6.29); ctx.fill();
+          ctx.lineWidth = Math.max(1.5, 3 * sc); ctx.strokeStyle = '#fff'; ctx.stroke();
+          ctx.fillStyle = '#fff';
+          ctx.beginPath(); ctx.arc(x, cy - s * 0.3, s * 0.32, 0, 6.29); ctx.fill();
+          ctx.beginPath(); ctx.arc(x, cy + s * 0.52, s * 0.55, 3.35, 6.08); ctx.fill();
+          ctx.font = '900 ' + (s * 1.05) + 'px sans-serif'; ctx.textAlign = 'center';
+          ctx.fillText('+', x + s * 0.62, cy - s * 0.45);
+        }
       }
     } else if (it.type === 'gate' || it.type === 'outfit'){
       var isOut = it.type === 'outfit';
       var aw = roadHalfAt(rel) * 0.62, ah = 120 * sc + 14;
       var top = gy - ah;
+      /* Banner-gate sprite for follower gates (outfit arches keep the
+         drawn arch — no prop matches them). The op label is printed
+         over the banner so the choice stays readable. */
+      var bnr = isOut ? null : propFor(BANNER_PROPS, it.dist * 0.517 + 3);
+      if (bnr){
+        var bw2 = aw * 2 + 16 * sc, bh3 = bw2 * bnr.naturalHeight / bnr.naturalWidth;
+        ctx.drawImage(bnr, x - bw2 / 2, gy - bh3, bw2, bh3);
+        ctx.fillStyle = '#fff'; ctx.textAlign = 'center';
+        ctx.font = '900 ' + Math.max(9, 26 * sc) + 'px sans-serif';
+        ctx.shadowColor = 'rgba(0,0,0,.5)'; ctx.shadowOffsetY = 2;
+        ctx.fillText(it.op.label, x, gy - bh3 * 0.58);
+        ctx.shadowOffsetY = 0;
+        continue;
+      }
       ctx.fillStyle = isOut ? '#ff9f1a' : '#17b978';
       ctx.fillRect(x - aw - 6 * sc, top, 9 * sc + 3, ah);            /* posts */
       ctx.fillRect(x + aw - 3 * sc - 6, top, 9 * sc + 3, ah);
@@ -501,34 +597,79 @@ function drawItems(){
       ctx.fillStyle = 'rgba(0,0,0,.22)';
       ctx.beginPath(); ctx.ellipse(x, gy - 1, ow * 0.62, 6 * sc + 2, 0, 0, 6.29); ctx.fill();
       if (it.type === 'cancel'){
-        rr(x - ow / 2, gy - oh, ow, oh * 0.72, 6 * sc); ctx.fillStyle = '#e03131'; ctx.fill();
-        ctx.strokeStyle = '#fff'; ctx.lineWidth = Math.max(2, 4 * sc); ctx.stroke();
-        ctx.fillStyle = '#fff'; ctx.textAlign = 'center';
-        ctx.font = '900 ' + Math.max(9, 24 * sc) + 'px sans-serif';
-        ctx.fillText('CANCEL', x, gy - oh * 0.55);
-        ctx.fillStyle = '#8d99ae';
-        ctx.fillRect(x - ow / 2, gy - oh * 0.26, ow * 0.16, oh * 0.26);
-        ctx.fillRect(x + ow / 2 - ow * 0.16, gy - oh * 0.26, ow * 0.16, oh * 0.26);
+        /* Cancel-sign sprite (easel sign, grounded on the road line). */
+        var cimg = propFor(CANCEL_PROPS, it.dist * 0.619 + 5);
+        if (cimg){
+          var chh = 68 * sc + 10, cww = chh * cimg.naturalWidth / cimg.naturalHeight;
+          ctx.drawImage(cimg, x - cww / 2, gy - chh, cww, chh);
+        } else {
+          rr(x - ow / 2, gy - oh, ow, oh * 0.72, 6 * sc); ctx.fillStyle = '#e03131'; ctx.fill();
+          ctx.strokeStyle = '#fff'; ctx.lineWidth = Math.max(2, 4 * sc); ctx.stroke();
+          ctx.fillStyle = '#fff'; ctx.textAlign = 'center';
+          ctx.font = '900 ' + Math.max(9, 24 * sc) + 'px sans-serif';
+          ctx.fillText('CANCEL', x, gy - oh * 0.55);
+          ctx.fillStyle = '#8d99ae';
+          ctx.fillRect(x - ow / 2, gy - oh * 0.26, ow * 0.16, oh * 0.26);
+          ctx.fillRect(x + ow / 2 - ow * 0.16, gy - oh * 0.26, ow * 0.16, oh * 0.26);
+        }
       } else {
-        rr(x - ow / 2, gy - oh, ow, oh, 10 * sc); ctx.fillStyle = '#7a7f87'; ctx.fill();
-        ctx.strokeStyle = '#565b63'; ctx.lineWidth = Math.max(2, 4 * sc); ctx.stroke();
-        ctx.fillStyle = '#fff';
-        ctx.beginPath(); ctx.arc(x - ow * 0.2, gy - oh * 0.58, 4.5 * sc + 1, 0, 6.29); ctx.fill();
-        ctx.beginPath(); ctx.arc(x + ow * 0.2, gy - oh * 0.58, 4.5 * sc + 1, 0, 6.29); ctx.fill();
-        ctx.strokeStyle = '#fff'; ctx.lineWidth = Math.max(2, 3.5 * sc);
-        ctx.beginPath(); /* angry brows + frown */
-        ctx.moveTo(x - ow * 0.3, gy - oh * 0.78); ctx.lineTo(x - ow * 0.1, gy - oh * 0.68);
-        ctx.moveTo(x + ow * 0.3, gy - oh * 0.78); ctx.lineTo(x + ow * 0.1, gy - oh * 0.68);
-        ctx.moveTo(x - ow * 0.16, gy - oh * 0.22); ctx.quadraticCurveTo(x, gy - oh * 0.36, x + ow * 0.16, gy - oh * 0.22);
-        ctx.stroke();
-        ctx.fillStyle = '#565b63'; ctx.font = '900 ' + Math.max(8, 14 * sc) + 'px sans-serif'; ctx.textAlign = 'center';
-        ctx.fillText('HATER', x, gy - oh - 6 * sc);
+        /* Hater-block sprite (angry cube, grounded); label kept above it. */
+        var himg = propFor(HATER_PROPS, it.dist * 0.419 + 11);
+        if (himg){
+          var hhh = 74 * sc + 10, hww = hhh * himg.naturalWidth / himg.naturalHeight;
+          ctx.drawImage(himg, x - hww / 2, gy - hhh, hww, hhh);
+          ctx.fillStyle = '#565b63'; ctx.font = '900 ' + Math.max(8, 14 * sc) + 'px sans-serif'; ctx.textAlign = 'center';
+          ctx.fillText('HATER', x, gy - hhh - 6 * sc);
+        } else {
+          rr(x - ow / 2, gy - oh, ow, oh, 10 * sc); ctx.fillStyle = '#7a7f87'; ctx.fill();
+          ctx.strokeStyle = '#565b63'; ctx.lineWidth = Math.max(2, 4 * sc); ctx.stroke();
+          ctx.fillStyle = '#fff';
+          ctx.beginPath(); ctx.arc(x - ow * 0.2, gy - oh * 0.58, 4.5 * sc + 1, 0, 6.29); ctx.fill();
+          ctx.beginPath(); ctx.arc(x + ow * 0.2, gy - oh * 0.58, 4.5 * sc + 1, 0, 6.29); ctx.fill();
+          ctx.strokeStyle = '#fff'; ctx.lineWidth = Math.max(2, 3.5 * sc);
+          ctx.beginPath(); /* angry brows + frown */
+          ctx.moveTo(x - ow * 0.3, gy - oh * 0.78); ctx.lineTo(x - ow * 0.1, gy - oh * 0.68);
+          ctx.moveTo(x + ow * 0.3, gy - oh * 0.78); ctx.lineTo(x + ow * 0.1, gy - oh * 0.68);
+          ctx.moveTo(x - ow * 0.16, gy - oh * 0.22); ctx.quadraticCurveTo(x, gy - oh * 0.36, x + ow * 0.16, gy - oh * 0.22);
+          ctx.stroke();
+          ctx.fillStyle = '#565b63'; ctx.font = '900 ' + Math.max(8, 14 * sc) + 'px sans-serif'; ctx.textAlign = 'center';
+          ctx.fillText('HATER', x, gy - oh - 6 * sc);
+        }
       }
     }
   }
 }
 
 /* ---------- character (colourful runner with a phone) ---------- */
+/* Sprite state machine: run cycle normally; lean strip while a lane
+   change is in flight (half of the strip picked by direction, frame
+   by change progress); at the finish, the celebrate strip — or the
+   flop strip when the run ends as a #nobody. Returns false when the
+   strip is not loaded yet, so the caller falls back to drawn art. */
+function drawPlayerSprite(px, ground, s){
+  var subjH = 134 * s, name, frameIdx;
+  if (phase === 'over'){
+    name = endPose === 'flop' ? 'influencer_flop' : 'influencer_celebrate';
+    var strip = SPR[name];
+    if (!strip || !strip.ready) return false;
+    if (endPose === 'flop'){
+      frameIdx = Math.min(3, Math.floor(overT / 0.28));           /* fall once, stay down */
+    } else if (overT < 1.15){
+      frameIdx = Math.min(3, Math.floor(overT / 0.29));           /* play the celebration once */
+    } else {
+      frameIdx = Math.floor(animT * 5) % 4;                       /* then bounce-loop it */
+    }
+    return drawSprite(name, frameIdx, px, ground + 4, subjH);
+  }
+  if (phase === 'play' && Math.abs(lane - playerX) > 0.12){
+    var prog = 1 - Math.min(1, Math.abs(lane - playerX));
+    var half = lane > playerX ? [1, 3, 5, 7] : [0, 2, 4, 6];
+    frameIdx = half[Math.min(3, Math.floor(prog * 4))];
+    return drawSprite('influencer_lean', frameIdx, px, ground + 4, subjH);
+  }
+  var fps = phase === 'play' ? 15 : 10;
+  return drawSprite('influencer_run', Math.floor(animT * fps) % 12, px, ground + 4, subjH);
+}
 function drawPlayer(){
   var px = W / 2 + playerX * (W * 0.285);
   var ground = H * 0.94;
@@ -542,6 +683,9 @@ function drawPlayer(){
   var blink = invuln > 0 && Math.floor(animT * 14) % 2 === 0;
   ctx.save();
   if (blink) ctx.globalAlpha = 0.35;
+  /* Sprite takes over when loaded; the drawn character below is the
+     fallback (and the only path that renders the outfit upgrades). */
+  if (drawPlayerSprite(px, ground, s)) { ctx.restore(); return; }
   ctx.translate(px, y); ctx.scale(s, s);
   /* legs (running) */
   ctx.strokeStyle = '#2b3a8f'; ctx.lineWidth = 11; ctx.lineCap = 'round';
@@ -664,6 +808,8 @@ window.__dbg = {
   get distance(){ return Math.floor(distance); },
   get lane(){ return lane; },
   get outfit(){ return outfit; },
+  get endPose(){ return endPose; },
+  get sprites(){ var o = {}; for (var k in SPR) o[k] = !!SPR[k].ready; return o; },
   start: start,
   move: move
 };
