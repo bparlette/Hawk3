@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>Disco Loco 3D</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html, body {
+    width:100%; height:100%; overflow:hidden; background:#1b0533;
+    touch-action:none; overscroll-behavior:none;
+    font-family:"Arial Rounded MT Bold","Helvetica Rounded",Arial,sans-serif;
+    -webkit-user-select:none; user-select:none;
+  }
+  #game { position:fixed; inset:0; width:100%; height:100%; display:block; touch-action:none; z-index:1; }
+
+  /* ---------- HUD (z-index >= 1100 per house standard) ---------- */
+  .hud { position:fixed; z-index:1100; pointer-events:none; }
+  #heelWrap { top:calc(10px + env(safe-area-inset-top)); left:12px; text-align:center; }
+  #heelPill {
+    display:inline-block; min-width:92px; padding:7px 16px 4px;
+    background:linear-gradient(180deg,#ff5da2,#ff2e7e);
+    color:#fff; font-size:40px; font-weight:900; line-height:1.05; letter-spacing:1px;
+    border:4px solid #fff; border-radius:999px;
+    box-shadow:0 6px 0 rgba(0,0,0,.25), 0 10px 24px rgba(0,0,0,.35);
+    text-shadow:0 3px 0 rgba(0,0,0,.22);
+  }
+  #heelLabel { margin-top:4px; color:#ffd9ec; font-size:12px; font-weight:900; letter-spacing:3px;
+    text-shadow:0 2px 4px rgba(0,0,0,.6); }
+  #scoreWrap {
+    top:calc(14px + env(safe-area-inset-top)); right:12px; text-align:right;
+    background:rgba(24,6,48,.62); border:3px solid rgba(255,255,255,.85); border-radius:16px;
+    padding:6px 12px; color:#fff;
+  }
+  #scoreVal { font-size:26px; font-weight:900; line-height:1; }
+  #scoreWrap .lbl { font-size:11px; font-weight:900; letter-spacing:2px; opacity:.85; }
+  #medalVal { font-size:16px; font-weight:900; color:#ffd94d; margin-top:2px; }
+  #progWrap {
+    top:calc(10px + env(safe-area-inset-top)); left:50%; transform:translateX(-50%);
+    width:118px; text-align:center;
+  }
+  #progBarOuter { height:14px; border:3px solid #fff; border-radius:999px; background:rgba(10,2,24,.55);
+    overflow:hidden; box-shadow:0 4px 10px rgba(0,0,0,.35); }
+  #progBar { height:100%; width:0%; background:linear-gradient(90deg,#22d3ee,#a855f7,#ff2e7e); border-radius:999px; }
+  #progLabel { margin-top:3px; color:#fff; font-size:11px; font-weight:900; letter-spacing:2px;
+    text-shadow:0 2px 4px rgba(0,0,0,.6); }
+  #feverWrap {
+    bottom:calc(16px + env(safe-area-inset-bottom)); left:50%; transform:translateX(-50%);
+    width:210px; text-align:center;
+  }
+  #feverLabel { color:#ffe95e; font-size:13px; font-weight:900; letter-spacing:3px; margin-bottom:4px;
+    text-shadow:0 0 10px rgba(255,180,0,.9), 0 2px 3px rgba(0,0,0,.6); }
+  #feverOuter { height:13px; border:3px solid #fff; border-radius:999px; background:rgba(10,2,24,.55); overflow:hidden; }
+  #feverBar { height:100%; width:0%; background:linear-gradient(90deg,#ffb300,#ff2e7e,#a855f7); }
+  #toast {
+    top:32%; left:50%; transform:translate(-50%,-50%) scale(1);
+    font-size:44px; font-weight:900; color:#fff; letter-spacing:1px; text-align:center;
+    text-shadow:0 3px 0 rgba(120,0,60,.55), 0 0 22px rgba(255,46,126,.85), 0 6px 18px rgba(0,0,0,.5);
+    opacity:0; transition:opacity .18s ease, transform .18s ease; white-space:nowrap;
+  }
+  #toast.show { opacity:1; transform:translate(-50%,-50%) scale(1.12); }
+
+  /* ---------- Overlays ---------- */
+  .overlay {
+    position:fixed; inset:0; z-index:1200; display:flex; flex-direction:column;
+    align-items:center; justify-content:center; text-align:center; padding:24px;
+    touch-action:none;
+  }
+  #menu { background:radial-gradient(ellipse at 50% 30%, rgba(168,85,247,.38), rgba(16,2,32,.78) 70%); }
+  #results { background:radial-gradient(ellipse at 50% 35%, rgba(255,46,126,.30), rgba(16,2,32,.82) 72%); display:none; }
+  .title {
+    font-size:56px; font-weight:900; line-height:.98; color:#fff; letter-spacing:1px;
+    text-shadow:0 4px 0 #b3005e, 0 0 30px rgba(255,46,126,.9), 0 10px 26px rgba(0,0,0,.55);
+  }
+  .title .l2 { color:#ffd94d; text-shadow:0 4px 0 #a86e00, 0 0 30px rgba(255,200,0,.9), 0 10px 26px rgba(0,0,0,.55); }
+  .subtitle { margin-top:12px; color:#ffd9ec; font-size:16px; font-weight:800; line-height:1.45; max-width:320px;
+    text-shadow:0 2px 5px rgba(0,0,0,.7); }
+  .bigbtn {
+    margin-top:26px; pointer-events:auto; cursor:pointer;
+    background:linear-gradient(180deg,#ffd94d,#ff9d00); color:#4d2600;
+    font-size:26px; font-weight:900; letter-spacing:1px;
+    border:4px solid #fff; border-radius:999px; padding:14px 42px 11px;
+    box-shadow:0 7px 0 rgba(120,60,0,.55), 0 14px 30px rgba(0,0,0,.45);
+  }
+  .bigbtn:active { transform:translateY(4px); box-shadow:0 3px 0 rgba(120,60,0,.55); }
+  .bestline { margin-top:16px; color:#fff; font-size:15px; font-weight:900; letter-spacing:1px;
+    text-shadow:0 2px 4px rgba(0,0,0,.7); }
+  .howto { margin-top:18px; color:#e9d5ff; font-size:13.5px; font-weight:700; line-height:1.65; max-width:330px;
+    text-shadow:0 2px 4px rgba(0,0,0,.75); }
+  #resTitle { font-size:44px; font-weight:900; color:#fff; line-height:1.05;
+    text-shadow:0 4px 0 #b3005e, 0 0 26px rgba(255,46,126,.9), 0 10px 24px rgba(0,0,0,.55); }
+  #resScore { margin-top:10px; font-size:64px; font-weight:900; color:#ffd94d; line-height:1;
+    text-shadow:0 4px 0 #a86e00, 0 0 26px rgba(255,200,0,.75), 0 8px 20px rgba(0,0,0,.5); }
+  #resRows { margin-top:14px; color:#fff; font-size:17px; font-weight:800; line-height:1.75;
+    text-shadow:0 2px 4px rgba(0,0,0,.7); }
+  #resBest { margin-top:8px; color:#ffd9ec; font-size:15px; font-weight:900; letter-spacing:1px;
+    text-shadow:0 2px 4px rgba(0,0,0,.7); }
+</style>
+</head>
+<body>
+<canvas id="game"></canvas>
+
+<div class="hud" id="heelWrap">
+  <div id="heelPill">👠 <span id="heelVal">0</span></div>
+  <div id="heelLabel">HEELS</div>
+</div>
+<div class="hud" id="progWrap">
+  <div id="progBarOuter"><div id="progBar"></div></div>
+  <div id="progLabel">CATWALK</div>
+</div>
+<div class="hud" id="scoreWrap">
+  <div class="lbl">SCORE</div>
+  <div id="scoreVal">0</div>
+  <div id="medalVal">⭐ 0</div>
+</div>
+<div class="hud" id="feverWrap">
+  <div id="feverLabel">🪩 FEVER</div>
+  <div id="feverOuter"><div id="feverBar"></div></div>
+</div>
+<div class="hud" id="toast"></div>
+
+<div class="overlay" id="menu">
+  <div class="title">DISCO<br><span class="l2">LOCO 3D</span></div>
+  <div class="subtitle">Strut the catwalk. Stack the heels. Tower over every wall — then climb the podium and strike a pose!</div>
+  <div class="bigbtn" id="playBtn">▶ STRUT IT</div>
+  <div class="bestline" id="menuBest">BEST 0</div>
+  <div class="howto">👆 Drag to steer down the runway<br>
+  👠 Step on heels to grow your stack<br>
+  🧱 Walls shave off heels — be taller than the wall!<br>
+  ⭐ Medallions charge FEVER: smash through everything<br>
+  🏆 At the podium, every heel left climbs one step</div>
+</div>
+
+<div class="overlay" id="results">
+  <div id="resTitle">SHOWSTOPPER!</div>
+  <div id="resScore">0</div>
+  <div id="resRows"></div>
+  <div id="resBest"></div>
+  <div class="bigbtn" id="againBtn">↻ ENCORE</div>
+</div>
+
+<script>
+'use strict';
+/* ============================================================
+   DISCO LOCO 3D — a disco heel-stack catwalk runner.
+   Original code & canvas art. High Heels-style loop with
+   Disco Loco flavour (medallions, speakers, Fever Mode).
+   ============================================================ */
+const cv = document.getElementById('game');
+const ctx = cv.getContext('2d');
+let W = 0, H = 0, DPR = 1;
+
+function resize() {
+  DPR = Math.min(window.devicePixelRatio || 1, 2);
+  W = window.innerWidth; H = window.innerHeight;
+  cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+}
+window.addEventListener('resize', resize);
+resize();
+
+/* ---------- helpers ---------- */
+function rr(x, y, w, h, r) {
+  r = Math.min(r, w / 2, h / 2);
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+function clamp(v, a, b) { return v < a ? a : (v > b ? b : v); }
+function lerp(a, b, t) { return a + (b - a) * t; }
+/* deterministic RNG so the catwalk layout is stable & testable */
+let _seed = 1234567;
+function srand(s) { _seed = s >>> 0; }
+function rnd() { _seed = (_seed * 1664525 + 1013904223) >>> 0; return _seed / 4294967296; }
+function rrnd(a, b) { return a + rnd() * (b - a); }
+
+/* ---------- projection (2.5D behind-runner) ---------- */
+function horizonY() { return H * 0.355; }
+function projS(d) { return 1 / (1 + Math.max(0, d) * 0.082); }        // depth scale
+function projY(d) { return horizonY() + (H * 0.925 - horizonY()) * projS(d); }
+function halfW(d) { return (W * 0.46) * (0.34 + 0.66 * projS(d)); }    // runway half-width px
+function projX(x, d) { return W / 2 + x * halfW(d); }
+
+const HEEL_PX = 10.5;      // screen px per stacked heel at scale 1
+const STACK_CAP = 26;
+const FINISH_Z = 720;
+
+/* ---------- game state ---------- */
+let mode = 'menu';         // menu | run | podium | done | over
+let best = 0;
+try { best = parseInt(localStorage.getItem('discoLocoBest') || '0', 10) || 0; } catch (e) { best = 0; }
+
+let playerZ = 0, playerX = 0, targetX = 0, speed = 0;
+let stack = 0, heelsCollected = 0, medallions = 0, score = 0;
+let fever = 0, feverT = 0;             // meter 0..100, active timer
+let stepPhase = 0, stumbleT = 0, strideT = 0, shakeT = 0;
+let podiumStep = 0, climbLift = 0, endT = 0, fallT = 0;
+let smashes = 0, runTime = 0;
+let objects = [], floaters = [], particles = [], confetti = [];
+let toastT = 0;
+
+const HEEL_COLORS = ['#ff2e7e', '#ffd94d', '#a855f7', '#22d3ee', '#ff7a1a', '#7CFC00'];
+
+/* ---------- track generation ---------- */
+function buildTrack() {
+  srand(20261208);
+  objects = [];
+  let z = 34;
+  let budget = 0;               // heels available since last wall
+  let wallH = 2;
+  const addHeel = (x, zz) => objects.push({ type: 'heel', x, z: zz, done: false, seed: rnd() * 6.28, ci: (objects.length + (zz | 0)) % HEEL_COLORS.length });
+  const addMedal = (x, zz) => objects.push({ type: 'medal', x, z: zz, done: false, seed: rnd() * 6.28 });
+  const heelLine = (x, zz, n, gap) => { for (let i = 0; i < n; i++) addHeel(x, zz + i * gap); budget += n; };
+  const heelZig = (zz, n) => { for (let i = 0; i < n; i++) addHeel(Math.sin(i * 0.9) * 0.62, zz + i * 3.4); budget += n; };
+  const medalArc = (zz) => { for (let i = 0; i < 5; i++) addMedal(Math.sin(i / 4 * Math.PI) * 0.8 - 0.0, zz + i * 3.2); };
+
+  while (z < FINISH_Z - 90) {
+    const r = rnd();
+    if (r < 0.34) heelLine(rrnd(-0.8, 0.8), z, 4 + (rnd() * 3 | 0), 3.1);
+    else if (r < 0.58) heelZig(z, 5);
+    else if (r < 0.74) { heelLine(rrnd(-0.7, 0.7), z, 3, 3.1); medalArc(z + 12); }
+    else heelLine(rrnd(-0.85, 0.85), z, 6, 2.8);
+    z += rrnd(20, 30);
+
+    /* obstacle slot */
+    const prog = z / FINISH_Z;
+    const kind = rnd();
+    if (kind < 0.46) {
+      /* wall — guarantee enough heels before it */
+      wallH = Math.min(3 + (prog * 9 | 0) + (rnd() * 3 | 0), 13);
+      if (budget < wallH + 3) heelLine(rrnd(-0.6, 0.6), z - 14, wallH + 3 - budget, 2.6);
+      const partial = rnd() < 0.4;
+      if (partial) {
+        const side = rnd() < 0.5 ? -1 : 1;
+        objects.push({ type: 'wall', x0: side < 0 ? -1.32 : 0.18, x1: side < 0 ? -0.18 : 1.32, h: wallH, z, done: false });
+      } else {
+        objects.push({ type: 'wall', x0: -1.32, x1: 1.32, h: wallH, z, done: false });
+      }
+      budget = 0;
+      z += rrnd(26, 36);
+    } else if (kind < 0.72) {
+      /* speaker stacks — dodge or lose heels */
+      const n = 1 + (rnd() * 2 | 0);
+      for (let i = 0; i < n; i++) objects.push({ type: 'speaker', x: rrnd(-0.95, 0.95), z: z + i * 7, done: false, seed: rnd() * 6.28 });
+      z += rrnd(22, 30);
+    } else {
+      /* gap in the catwalk — stride it with enough stack */
+      const req = Math.min(3 + (prog * 6 | 0) + (rnd() * 2 | 0), 10);
+      if (budget < req + 2) { heelLine(rrnd(-0.6, 0.6), z - 13, req + 2 - budget, 2.6); budget = req + 2; }
+      objects.push({ type: 'gap', x0: -1.32, x1: 1.32, z, len: 7, req, done: false });
+      budget = 0;
+      z += rrnd(26, 34);
+    }
+    /* decorative light posts */
+    objects.push({ type: 'post', x: -1.52, z: z - 8, done: false, seed: rnd() * 6.28 });
+    objects.push({ type: 'post', x: 1.52, z: z - 8, done: false, seed: rnd() * 6.28 });
+  }
+  /* podium staircase: 12 steps past the finish */
+  for (let i = 0; i < 12; i++) objects.push({ type: 'step', x: 0, z: FINISH_Z + 6 + i * 3.1, idx: i, done: false });
+  objects.sort((a, b) => a.z - b.z);
+}
+buildTrack();
+
+/* ============================================================
+   DRAWING
+   ============================================================ */
+const skylineA = [], skylineB = [];
+(function () {
+  srand(777);
+  let x = 0; while (x < 1600) { const w = rrnd(50, 120); skylineA.push({ x, w, h: rrnd(40, 130) }); x += w + rrnd(4, 26); }
+  x = 0; while (x < 1600) { const w = rrnd(70, 150); skylineB.push({ x, w, h: rrnd(70, 200) }); x += w + rrnd(6, 30); }
+})();
+
+function drawSkyline(layer, par, color) {
+  const base = horizonY() + 4;
+  const span = 1600;
+  const off = (playerZ * par) % span;
+  ctx.fillStyle = color;
+  for (const b of layer) {
+    for (let k = -1; k <= 1; k++) {
+      const bx = b.x - off + k * span;
+      if (bx + b.w < -20 || bx > W + 20) continue;
+      const bw = b.w * (W / 900), bh = b.h * (H / 800);
+      ctx.fillRect(bx * (W / 900) * 0 + bx, base - bh, bw, bh);
+    }
+  }
+  /* lit windows */
+  ctx.fillStyle = 'rgba(255,214,90,.5)';
+  for (const b of layer) {
+    for (let k = -1; k <= 1; k++) {
+      const bx = b.x - off + k * span;
+      if (bx + b.w < -20 || bx > W + 20) continue;
+      const bh = b.h * (H / 800);
+      for (let wy = 0; wy < 4; wy++) for (let wx = 0; wx < 3; wx++) {
+        if (((b.x * 7 + wy * 13 + wx * 29) % 5) < 2) ctx.fillRect(bx + 6 + wx * (b.w / 3.4), base - bh + 8 + wy * (bh / 4.6), 4, 5);
+      }
+    }
+  }
+}
+
+function drawBackground(t) {
+  const sky = ctx.createLinearGradient(0, 0, 0, horizonY() + 30);
+  if (feverT > 0) { sky.addColorStop(0, '#3b0764'); sky.addColorStop(0.7, '#a21caf'); sky.addColorStop(1, '#ff2e7e'); }
+  else { sky.addColorStop(0, '#160338'); sky.addColorStop(0.7, '#5b21b6'); sky.addColorStop(1, '#c026d3'); }
+  ctx.fillStyle = sky; ctx.fillRect(0, 0, W, horizonY() + 30);
+  /* stars */
+  ctx.fillStyle = 'rgba(255,255,255,.75)';
+  for (let i = 0; i < 34; i++) {
+    const sx = (i * 173.3) % W, sy = (i * 97.7) % (horizonY() * 0.8);
+    const tw = 0.5 + 0.5 * Math.sin(t * 2 + i * 1.7);
+    ctx.globalAlpha = 0.25 + 0.55 * tw;
+    ctx.fillRect(sx, sy, 2.4, 2.4);
+  }
+  ctx.globalAlpha = 1;
+  drawSkyline(skylineB, 1.6, 'rgba(38,8,74,.85)');
+  drawSkyline(skylineA, 3.2, 'rgba(20,3,44,.95)');
+  /* disco ball */
+  const bx = W / 2, by = H * 0.075, br = Math.min(W, H) * 0.052;
+  ctx.strokeStyle = 'rgba(255,255,255,.35)'; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(bx, 0); ctx.lineTo(bx, by - br); ctx.stroke();
+  const dg = ctx.createRadialGradient(bx - br * 0.3, by - br * 0.3, br * 0.2, bx, by, br);
+  dg.addColorStop(0, '#fdfaff'); dg.addColorStop(0.6, '#c4b5fd'); dg.addColorStop(1, '#7c3aed');
+  ctx.fillStyle = dg; ctx.beginPath(); ctx.arc(bx, by, br, 0, 6.29); ctx.fill();
+  ctx.strokeStyle = 'rgba(90,40,160,.45)'; ctx.lineWidth = 1;
+  for (let i = -2; i <= 2; i++) { ctx.beginPath(); ctx.arc(bx, by, br, 0, 6.29); ctx.moveTo(bx - br, by + i * br / 2.6); ctx.lineTo(bx + br, by + i * br / 2.6); ctx.stroke(); }
+  if (feverT > 0) {
+    for (let i = 0; i < 5; i++) {
+      const a = t * 1.4 + i * (6.283 / 5);
+      ctx.fillStyle = ['rgba(255,46,126,.13)', 'rgba(34,211,238,.13)', 'rgba(255,217,77,.13)'][i % 3];
+      ctx.beginPath(); ctx.moveTo(bx, by);
+      ctx.lineTo(bx + Math.cos(a - 0.16) * W, by + Math.sin(a - 0.16) * W + H * 0.5);
+      ctx.lineTo(bx + Math.cos(a + 0.16) * W, by + Math.sin(a + 0.16) * W + H * 0.5);
+      ctx.closePath(); ctx.fill();
+    }
+  }
+  /* glow on the horizon */
+  const hg = ctx.createRadialGradient(W / 2, horizonY(), 10, W / 2, horizonY(), W * 0.62);
+  hg.addColorStop(0, 'rgba(255,120,220,.35)'); hg.addColorStop(1, 'rgba(255,120,220,0)');
+  ctx.fillStyle = hg; ctx.fillRect(0, horizonY() - H * 0.2, W, H * 0.42);
+}
+
+function drawFloor(t) {
+  const hy = horizonY();
+  const fg = ctx.createLinearGradient(0, hy, 0, H);
+  fg.addColorStop(0, '#4c1d95'); fg.addColorStop(0.35, '#6d28d9'); fg.addColorStop(1, '#9333ea');
+  ctx.fillStyle = fg; ctx.fillRect(0, hy, W, H - hy);
+  /* runway slab */
+  ctx.beginPath();
+  ctx.moveTo(projX(-1.34, 90), projY(90)); ctx.lineTo(projX(1.34, 90), projY(90));
+  ctx.lineTo(projX(1.34, 0), projY(0)); ctx.lineTo(projX(-1.34, 0), projY(0));
+  ctx.closePath();
+  const rg = ctx.createLinearGradient(0, hy, 0, H);
+  rg.addColorStop(0, '#7e22ce'); rg.addColorStop(1, '#d946ef');
+  ctx.fillStyle = rg; ctx.fill();
+  /* disco light pools sweeping past */
+  const poolGap = 9;
+  for (let i = 0; i < 9; i++) {
+    const wz = Math.floor(playerZ / poolGap) * poolGap + i * poolGap;
+    const d = wz - playerZ; if (d < 0 || d > 70) continue;
+    const s = projS(d), cy = projY(d);
+    ctx.fillStyle = (i % 2 ? 'rgba(34,211,238,.20)' : 'rgba(255,217,77,.20)');
+    ctx.beginPath(); ctx.ellipse(W / 2, cy, halfW(d) * 1.02, 26 * s + 3, 0, 0, 6.29); ctx.fill();
+  }
+  /* transverse light strips */
+  const stripGap = 6;
+  for (let i = 0; i < 13; i++) {
+    const wz = Math.floor(playerZ / stripGap) * stripGap + i * stripGap;
+    const d = wz - playerZ; if (d < 0 || d > 72) continue;
+    const y = projY(d), s = projS(d);
+    ctx.fillStyle = 'rgba(255,255,255,.20)';
+    ctx.fillRect(projX(-1.34, d), y, halfW(d) * 2.68, Math.max(1.4, 5 * s));
+  }
+  /* neon edges */
+  for (const side of [-1.34, 1.34]) {
+    ctx.strokeStyle = side < 0 ? '#22d3ee' : '#ff2e7e';
+    ctx.lineWidth = 3; ctx.shadowColor = ctx.strokeStyle; ctx.shadowBlur = 9;
+    ctx.beginPath();
+    ctx.moveTo(projX(side, 60), projY(60)); ctx.lineTo(projX(side, 0), projY(0));
+    ctx.stroke(); ctx.shadowBlur = 0;
+  }
+}
+
+function shadowEllipse(x, y, wdt, alpha) {
+  ctx.fillStyle = 'rgba(24,2,40,' + alpha + ')';
+  ctx.beginPath(); ctx.ellipse(x, y, wdt, wdt * 0.30, 0, 0, 6.29); ctx.fill();
+}
+
+function drawHeelShoe(cx, baseY, s, color, flip) {
+  /* chunky cartoon pump, side profile sitting on the floor */
+  const w = 34 * s, h = 30 * s;
+  ctx.save(); ctx.translate(cx, baseY); if (flip) ctx.scale(-1, 1);
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.moveTo(-w * 0.52, -h * 0.30);
+  ctx.quadraticCurveTo(-w * 0.1, -h * 0.52, w * 0.18, -h * 0.40);   // toe box top
+  ctx.quadraticCurveTo(w * 0.52, -h * 0.30, w * 0.54, -h * 0.06);   // toe tip
+  ctx.lineTo(w * 0.30, -h * 0.02);
+  ctx.lineTo(w * 0.22, -h * 0.86);                                   // stiletto
+  ctx.lineTo(w * 0.06, -h * 0.86);
+  ctx.lineTo(w * 0.02, -h * 0.10);
+  ctx.quadraticCurveTo(-w * 0.30, -h * 0.02, -w * 0.50, -h * 0.10);
+  ctx.closePath(); ctx.fill();
+  ctx.fillStyle = 'rgba(255,255,255,.35)';
+  ctx.beginPath(); ctx.ellipse(-w * 0.05, -h * 0.38, w * 0.20, h * 0.07, -0.25, 0, 6.29); ctx.fill();
+  ctx.restore();
+}
+
+function drawHeelPickup(o, d, t) {
+  const s = projS(d), x = projX(o.x, d), y = projY(d);
+  const bob = Math.sin(t * 3.2 + o.seed) * 3.5 * s;
+  shadowEllipse(x, y, 30 * s, 0.30);
+  const gl = ctx.createRadialGradient(x, y - 16 * s, 2, x, y - 16 * s, 34 * s);
+  gl.addColorStop(0, 'rgba(255,240,180,.5)'); gl.addColorStop(1, 'rgba(255,240,180,0)');
+  ctx.fillStyle = gl; ctx.beginPath(); ctx.arc(x, y - 16 * s + bob, 34 * s, 0, 6.29); ctx.fill();
+  drawHeelShoe(x, y + bob, s * 1.25, HEEL_COLORS[o.ci], false);
+}
+
+function drawMedal(o, d, t) {
+  const s = projS(d), x = projX(o.x, d), y = projY(d) - 26 * s + Math.sin(t * 2.6 + o.seed) * 4 * s;
+  shadowEllipse(x, projY(d), 20 * s, 0.26);
+  const sq = Math.abs(Math.cos(t * 3.4 + o.seed));
+  ctx.save(); ctx.translate(x, y); ctx.scale(0.35 + 0.65 * sq, 1);
+  const r = 17 * s;
+  const g = ctx.createRadialGradient(-r * 0.3, -r * 0.3, r * 0.2, 0, 0, r);
+  g.addColorStop(0, '#fff3b0'); g.addColorStop(0.6, '#ffd94d'); g.addColorStop(1, '#e8930c');
+  ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, r, 0, 6.29); ctx.fill();
+  ctx.strokeStyle = '#a86e00'; ctx.lineWidth = 2.4 * s; ctx.stroke();
+  ctx.fillStyle = '#fff8d6';
+  ctx.beginPath();
+  for (let i = 0; i < 5; i++) {
+    const a = -Math.PI / 2 + i * (Math.PI * 4 / 5);
+    const px = Math.cos(a) * r * 0.58, py = Math.sin(a) * r * 0.58;
+    if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+  }
+  ctx.closePath(); ctx.fill();
+  ctx.restore();
+}
+
+function drawWall(o, d) {
+  const s = projS(d), y = projY(d);
+  const x0 = projX(o.x0, d), x1 = projX(o.x1, d);
+  const hPx = o.h * HEEL_PX * s;
+  shadowEllipse((x0 + x1) / 2, y, (x1 - x0) / 2, 0.32);
+  const g = ctx.createLinearGradient(0, y - hPx, 0, y);
+  g.addColorStop(0, '#8b5cf6'); g.addColorStop(1, '#5b21b6');
+  ctx.fillStyle = g; rr(x0, y - hPx, x1 - x0, hPx, 6 * s); ctx.fill();
+  ctx.strokeStyle = 'rgba(255,255,255,.8)'; ctx.lineWidth = 2.4 * s; ctx.stroke();
+  /* stacked-block seams */
+  ctx.strokeStyle = 'rgba(30,5,60,.4)'; ctx.lineWidth = 1.6 * s;
+  const rows = Math.max(1, Math.round(o.h / 2));
+  for (let i = 1; i < rows; i++) { const yy = y - hPx * i / rows; ctx.beginPath(); ctx.moveTo(x0 + 3, yy); ctx.lineTo(x1 - 3, yy); ctx.stroke(); }
+  /* marquee bulbs along the top */
+  const nb = Math.max(3, Math.floor((x1 - x0) / (16 * s)));
+  for (let i = 0; i <= nb; i++) {
+    ctx.fillStyle = (i % 2 ? '#ffd94d' : '#ff5da2');
+    ctx.beginPath(); ctx.arc(x0 + (x1 - x0) * i / nb, y - hPx - 4 * s, 3.6 * s, 0, 6.29); ctx.fill();
+  }
+  /* height demand */
+  ctx.fillStyle = '#fff';
+  ctx.font = '900 ' + Math.round(30 * s) + 'px "Arial Rounded MT Bold", Arial, sans-serif';
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillText(o.h + '', (x0 + x1) / 2, y - hPx / 2 + 1);
+  ctx.font = '900 ' + Math.round(13 * s) + 'px "Arial Rounded MT Bold", Arial, sans-serif';
+  ctx.fillStyle = '#ffd9ec';
+  ctx.fillText('HEELS', (x0 + x1) / 2, y - hPx / 2 + 22 * s);
+}
+
+function drawSpeaker(o, d, t) {
+  const s = projS(d), y = projY(d), x = projX(o.x, d);
+  const w = 62 * s, h = 92 * s;
+  shadowEllipse(x, y, w * 0.55, 0.34);
+  const g = ctx.createLinearGradient(0, y - h, 0, y);
+  g.addColorStop(0, '#3f3f46'); g.addColorStop(1, '#18181b');
+  ctx.fillStyle = g; rr(x - w / 2, y - h, w, h, 7 * s); ctx.fill();
+  ctx.strokeStyle = '#ff2e7e'; ctx.lineWidth = 2.6 * s; ctx.stroke();
+  const pulse = 1 + 0.06 * Math.sin(t * 6 + o.seed);
+  for (const [cy, r] of [[0.30, 0.30], [0.72, 0.19]]) {
+    ctx.fillStyle = '#09090b'; ctx.beginPath(); ctx.arc(x, y - h * cy, w * r * pulse, 0, 6.29); ctx.fill();
+    ctx.strokeStyle = '#22d3ee'; ctx.lineWidth = 2 * s; ctx.stroke();
+    ctx.fillStyle = '#52525b'; ctx.beginPath(); ctx.arc(x, y - h * cy, w * r * 0.45 * pulse, 0, 6.29); ctx.fill();
+  }
+}
+
+function drawPost(o, d, t) {
+  const s = projS(d), y = projY(d), x = projX(o.x, d);
+  ctx.strokeStyle = 'rgba(30,10,60,.9)'; ctx.lineWidth = 5 * s;
+  ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x, y - 120 * s); ctx.stroke();
+  const cols = ['#ff2e7e', '#ffd94d', '#22d3ee'];
+  for (let i = 0; i < 3; i++) {
+    const oy = y - (96 - i * 22) * s, ox = x + (o.x < 0 ? 1 : -1) * i * 7 * s;
+    ctx.fillStyle = cols[(i + (o.seed | 0)) % 3];
+    ctx.shadowColor = ctx.fillStyle; ctx.shadowBlur = 12 * s;
+    ctx.beginPath(); ctx.arc(ox, oy, 6.5 * s, 0, 6.29); ctx.fill();
+  }
+  ctx.shadowBlur = 0;
+}
+
+function drawGap(o, d) {
+  const dEnd = d - o.len;
+  const y0 = projY(d), y1 = projY(Math.max(0, dEnd));
+  ctx.beginPath();
+  ctx.moveTo(projX(-1.34, d), y0); ctx.lineTo(projX(1.34, d), y0);
+  ctx.lineTo(projX(1.34, Math.max(0, dEnd)), y1); ctx.lineTo(projX(-1.34, Math.max(0, dEnd)), y1);
+  ctx.closePath();
+  ctx.fillStyle = '#12021f'; ctx.fill();
+  /* hazard lip */
+  ctx.fillStyle = '#ffd94d';
+  const s = projS(d);
+  for (let x = -1.25; x < 1.3; x += 0.32) {
+    ctx.save(); ctx.translate(projX(x, d), y0); ctx.rotate(0.5);
+    ctx.fillRect(-7 * s, -3.4 * s, 14 * s, 6.8 * s); ctx.restore();
+  }
+  /* requirement sign */
+  const sx = projX(1.05, d), sy = y0 - 64 * s;
+  ctx.strokeStyle = '#3f3f46'; ctx.lineWidth = 4 * s;
+  ctx.beginPath(); ctx.moveTo(sx, y0); ctx.lineTo(sx, sy + 16 * s); ctx.stroke();
+  ctx.fillStyle = '#18181b'; rr(sx - 34 * s, sy - 18 * s, 68 * s, 36 * s, 8 * s); ctx.fill();
+  ctx.strokeStyle = '#ffd94d'; ctx.lineWidth = 2.2 * s; ctx.stroke();
+  ctx.fillStyle = '#ffd94d'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.font = '900 ' + Math.round(19 * s) + 'px "Arial Rounded MT Bold", Arial, sans-serif';
+  ctx.fillText(o.req + ' 👠', sx, sy + 1);
+}
+
+function drawStep(o, d) {
+  const s = projS(d), y = projY(d);
+  const x0 = projX(-0.85, d), x1 = projX(0.85, d);
+  const topY = y - (o.idx + 1) * 15 * s;
+  /* riser */
+  const g = ctx.createLinearGradient(0, topY, 0, y);
+  g.addColorStop(0, o.idx % 2 ? '#f472b6' : '#c084fc'); g.addColorStop(1, '#7e22ce');
+  ctx.fillStyle = g; ctx.fillRect(x0, topY, x1 - x0, y - topY);
+  /* tread */
+  ctx.fillStyle = o.idx % 2 ? '#ffd94d' : '#fdf4ff';
+  ctx.fillRect(x0 - 3 * s, topY - 5 * s, (x1 - x0) + 6 * s, 6 * s);
+  ctx.fillStyle = 'rgba(90,10,60,.75)';
+  ctx.font = '900 ' + Math.round(17 * s) + 'px "Arial Rounded MT Bold", Arial, sans-serif';
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillText('×' + (o.idx + 1), (x0 + x1) / 2, (topY + y) / 2);
+  if (o.idx === 11) { /* disco crown on top step */
+    ctx.fillStyle = '#ffd94d';
+    ctx.font = '' + Math.round(30 * s) + 'px Arial';
+    ctx.fillText('🪩', (x0 + x1) / 2, topY - 22 * s);
+  }
+}
+
+
+/* ---------- the dancer (back view, disco strut) ---------- */
+function drawDancer(t) {
+  const s = 1.18;                                   // chunky hero scale
+  const cx = projX(playerX, 0);
+  let feetY = projY(0) - climbLift;
+  if (mode === 'over' && fallT > 0) feetY += fallT * 130;         // gap fall
+  const stackPx = Math.min(stack, STACK_CAP) * HEEL_PX * s * 0.92;
+  const stackTopY = feetY - stackPx;
+  const lean = clamp((targetX - playerX) * 0.55, -0.30, 0.30);
+  const tip = (mode === 'over' && fallT === 0) ? clamp(endT * 1.6, 0, 1) * 0.9 : 0;  // wall crash tip-over
+
+  /* contact shadow: grounded at the stack base, stretches softer as she towers */
+  const shW = (46 + stack * 1.15) * s;
+  shadowEllipse(cx, feetY + 4, shW, clamp(0.40 - stack * 0.006, 0.22, 0.40));
+
+  ctx.save();
+  ctx.translate(cx, feetY);
+  ctx.rotate(lean * 0.4 + tip);
+  ctx.translate(-cx, -feetY);
+
+  /* the heel stack — alternating disco pumps */
+  const n = Math.min(stack, STACK_CAP);
+  const segH = n > 0 ? stackPx / n : 0;
+  for (let i = 0; i < n; i++) {
+    const y = feetY - i * segH;
+    drawHeelShoe(cx, y, (segH / HEEL_PX) * 1.02 * s * 0.92, HEEL_COLORS[i % HEEL_COLORS.length], i % 2 === 1);
+  }
+
+  const legLen = 50 * s, torsoH = 46 * s;
+  const hipY = stackTopY - legLen;
+  const strut = (mode === 'run' || mode === 'podium') ? Math.sin(stepPhase) : 0;
+  const strut2 = (mode === 'run' || mode === 'podium') ? Math.sin(stepPhase + Math.PI) : 0;
+  const stride = strideT > 0 ? 1 : 0;               // legs split wide over a gap
+
+  /* legs in sparkly bell-bottoms */
+  for (const side of [-1, 1]) {
+    const ph = side < 0 ? strut : strut2;
+    const hipX = cx + side * 9 * s;
+    const footX = cx + side * (11 + stride * 15) * s + ph * 5 * s;
+    const footY = stackTopY - Math.max(0, ph) * 5 * s - stride * 3 * s;
+    ctx.fillStyle = '#6d28d9';
+    ctx.beginPath();
+    ctx.moveTo(hipX - 6.5 * s, hipY);
+    ctx.lineTo(hipX + 6.5 * s, hipY);
+    ctx.lineTo(footX + 10 * s, footY);              // bell flare
+    ctx.lineTo(footX - 10 * s, footY);
+    ctx.closePath(); ctx.fill();
+    ctx.fillStyle = 'rgba(255,255,255,.28)';
+    ctx.beginPath(); ctx.arc(hipX + side * 2 * s, hipY + legLen * 0.4, 1.8 * s, 0, 6.29); ctx.fill();
+    /* her own shoe on the stack */
+    drawHeelShoe(footX, footY + 1, 0.92 * s, '#ff2e7e', side > 0);
+  }
+
+  /* torso — sequin top */
+  const shY = hipY - torsoH;
+  const tg = ctx.createLinearGradient(0, shY, 0, hipY);
+  tg.addColorStop(0, '#ff5da2'); tg.addColorStop(1, '#d6006d');
+  ctx.fillStyle = tg;
+  rr(cx - 15 * s, shY, 30 * s, torsoH + 4 * s, 11 * s); ctx.fill();
+  ctx.fillStyle = 'rgba(255,255,255,.5)';
+  for (let i = 0; i < 7; i++) {
+    const dx = ((i * 37) % 24) - 12, dy = ((i * 53) % 36);
+    ctx.beginPath(); ctx.arc(cx + dx * s, shY + 6 * s + dy * s, 1.7 * s, 0, 6.29); ctx.fill();
+  }
+  /* belt */
+  ctx.fillStyle = '#ffd94d'; ctx.fillRect(cx - 15 * s, hipY - 3 * s, 30 * s, 5 * s);
+
+  /* arms */
+  const feverPose = feverT > 0 || mode === 'done';
+  ctx.strokeStyle = '#8d5524'; ctx.lineCap = 'round';
+  for (const side of [-1, 1]) {
+    const shX = cx + side * 15 * s;
+    let hx, hy;
+    if (feverPose) { hx = cx + side * 26 * s; hy = shY - 20 * s + Math.sin(t * 7 + side) * 4 * s; }
+    else if (mode === 'done') { hx = cx + side * 24 * s; hy = shY - 14 * s; }
+    else { const sw = (side < 0 ? strut2 : strut) * 9 * s; hx = cx + side * 23 * s; hy = hipY - 8 * s + sw; }
+    ctx.lineWidth = 7.5 * s;
+    ctx.beginPath(); ctx.moveTo(shX, shY + 6 * s);
+    ctx.quadraticCurveTo(cx + side * 24 * s, shY + torsoH * 0.55, hx, hy); ctx.stroke();
+    ctx.fillStyle = '#8d5524'; ctx.beginPath(); ctx.arc(hx, hy, 4.6 * s, 0, 6.29); ctx.fill();
+  }
+
+  /* head + glorious afro (back view) */
+  const headY = shY - 13 * s;
+  ctx.fillStyle = '#8d5524'; ctx.beginPath(); ctx.arc(cx, headY, 10.5 * s, 0, 6.29); ctx.fill();
+  ctx.fillStyle = '#2b1608';
+  for (const [ox, oy, r] of [[0, -6, 15], [-11, 0, 11], [11, 0, 11], [-6, -13, 10], [7, -13, 10], [0, 4, 12]]) {
+    ctx.beginPath(); ctx.arc(cx + ox * s, headY + oy * s, r * s, 0, 6.29); ctx.fill();
+  }
+  ctx.fillStyle = 'rgba(255,255,255,.16)';
+  ctx.beginPath(); ctx.arc(cx - 6 * s, headY - 12 * s, 5 * s, 0, 6.29); ctx.fill();
+  /* gold headband + hoop earrings */
+  ctx.fillStyle = '#ffd94d'; ctx.fillRect(cx - 12.5 * s, headY - 8 * s, 25 * s, 3.6 * s);
+  ctx.strokeStyle = '#ffd94d'; ctx.lineWidth = 1.8 * s;
+  for (const side of [-1, 1]) { ctx.beginPath(); ctx.arc(cx + side * 12.5 * s, headY + 5 * s, 3.4 * s, 0, 6.29); ctx.stroke(); }
+  ctx.restore();
+
+  /* stack counter bubble riding beside her */
+  if (stack >= 4 && (mode === 'run' || mode === 'podium')) {
+    ctx.fillStyle = 'rgba(24,6,48,.72)';
+    const tw = 44;
+    rr(cx + 34 * s, stackTopY - legLen - torsoH - 44 * s, tw, 26, 13); ctx.fill();
+    ctx.fillStyle = '#fff'; ctx.font = '900 16px "Arial Rounded MT Bold", Arial, sans-serif';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText('👠' + stack, cx + 34 * s + tw / 2, stackTopY - legLen - torsoH - 30 * s);
+  }
+}
+
+/* ---------- particles / floaters / confetti ---------- */
+function burst(x, y, colors, n, spd) {
+  for (let i = 0; i < n; i++) {
+    const a = rnd() * 6.283, v = (0.3 + rnd() * 0.7) * spd;
+    particles.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - spd * 0.4, t: 0, life: 0.55 + rnd() * 0.4, c: colors[(rnd() * colors.length) | 0], r: 2 + rnd() * 3.4 });
+  }
+}
+function floater(x, y, text, color) { floaters.push({ x, y, text, color: color || '#fff', t: 0 }); }
+function drawFx(dt) {
+  for (let i = particles.length - 1; i >= 0; i--) {
+    const p = particles[i]; p.t += dt;
+    if (p.t > p.life) { particles.splice(i, 1); continue; }
+    p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 340 * dt;
+    ctx.globalAlpha = 1 - p.t / p.life;
+    ctx.fillStyle = p.c; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.29); ctx.fill();
+  }
+  ctx.globalAlpha = 1;
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  for (let i = floaters.length - 1; i >= 0; i--) {
+    const f = floaters[i]; f.t += dt;
+    if (f.t > 0.95) { floaters.splice(i, 1); continue; }
+    ctx.globalAlpha = 1 - Math.max(0, f.t - 0.55) / 0.4;
+    ctx.font = '900 ' + Math.round(21 - f.t * 3) + 'px "Arial Rounded MT Bold", Arial, sans-serif';
+    ctx.fillStyle = f.color;
+    ctx.strokeStyle = 'rgba(40,0,30,.65)'; ctx.lineWidth = 4;
+    const yy = f.y - f.t * 44;
+    ctx.strokeText(f.text, f.x, yy); ctx.fillText(f.text, f.x, yy);
+  }
+  ctx.globalAlpha = 1;
+  for (let i = confetti.length - 1; i >= 0; i--) {
+    const c = confetti[i]; c.t += dt;
+    if (c.t > 2.6) { confetti.splice(i, 1); continue; }
+    c.x += c.vx * dt + Math.sin(c.t * 6 + c.seed) * 26 * dt; c.y += c.vy * dt; c.vy += 60 * dt; c.rot += c.vr * dt;
+    ctx.save(); ctx.translate(c.x, c.y); ctx.rotate(c.rot);
+    ctx.fillStyle = c.c; ctx.fillRect(-4.4, -2.8, 8.8, 5.6);
+    ctx.restore();
+  }
+}
+function launchConfetti(x, y) {
+  for (let i = 0; i < 70; i++) {
+    const a = -Math.PI / 2 + (rnd() - 0.5) * 1.9, v = 150 + rnd() * 230;
+    confetti.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, t: 0, rot: rnd() * 6.28, vr: (rnd() - 0.5) * 9, c: HEEL_COLORS[(rnd() * HEEL_COLORS.length) | 0], seed: rnd() * 6.28 });
+  }
+}
+
+/* ============================================================
+   GAME LOGIC
+   ============================================================ */
+const el = id => document.getElementById(id);
+const heelVal = el('heelVal'), scoreVal = el('scoreVal'), medalVal = el('medalVal'),
+      progBar = el('progBar'), feverBar = el('feverBar'), toastEl = el('toast');
+
+let toastTimer = null;
+function toast(msg, ms) {
+  toastEl.textContent = msg;
+  toastEl.classList.add('show');
+  if (toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toastEl.classList.remove('show'), ms || 900);
+}
+
+function syncHud() {
+  heelVal.textContent = stack;
+  scoreVal.textContent = score;
+  medalVal.textContent = '⭐ ' + medallions;
+  progBar.style.width = clamp(playerZ / FINISH_Z * 100, 0, 100) + '%';
+  feverBar.style.width = (feverT > 0 ? clamp(feverT / 5 * 100, 0, 100) : fever) + '%';
+}
+
+function startRun() {
+  buildTrack();
+  playerZ = 0; playerX = 0; targetX = 0;
+  stack = 0; heelsCollected = 0; medallions = 0; score = 0;
+  fever = 0; feverT = 0; stepPhase = 0; stumbleT = 0; strideT = 0; shakeT = 0;
+  podiumStep = 0; climbLift = 0; endT = 0; fallT = 0; smashes = 0; runTime = 0;
+  floaters = []; particles = []; confetti = [];
+  mode = 'run';
+  el('menu').style.display = 'none';
+  el('results').style.display = 'none';
+  toast('STRUT! 💃', 800);
+  syncHud();
+}
+
+function endRun(finished, title) {
+  mode = finished ? 'done' : 'over';
+  endT = 0;
+  if (finished) {
+    score += podiumStep * 60;
+    const cx = projX(playerX, 0);
+    launchConfetti(cx, projY(0) - climbLift - 190);
+    if (feverT > 0) feverT = 0;
+  }
+  const isBest = score > best;
+  if (isBest) { best = score; try { localStorage.setItem('discoLocoBest', String(best)); } catch (e) {} }
+  setTimeout(() => {
+    if (mode !== 'done' && mode !== 'over') return;
+    el('resTitle').textContent = title;
+    el('resScore').textContent = score;
+    el('resRows').innerHTML =
+      '👠 Heels collected: ' + heelsCollected + ' × 10<br>' +
+      '⭐ Medallions: ' + medallions + ' × 25<br>' +
+      (finished ? '🏆 Podium step ' + podiumStep + ' of 12 × 60<br>' : '💔 The catwalk ended early<br>') +
+      (smashes ? '💥 Fever smashes: ' + smashes + '<br>' : '');
+    el('resBest').textContent = (isBest ? '★ NEW BEST! ' : 'BEST ') + best;
+    el('results').style.display = 'flex';
+    el('menuBest').textContent = 'BEST ' + best;
+  }, finished ? 1100 : 900);
+  syncHud();
+}
+
+function crashWall(o) {
+  burst(projX(playerX, 0), projY(0) - stack * HEEL_PX - 60, ['#ff2e7e', '#a855f7', '#ffffff'], 22, 190);
+  shakeT = 0.5;
+  toast('TOO TALL A WALL! 💥', 1100);
+  endRun(false, 'WALLED OUT!');
+}
+function fallGap() {
+  fallT = 0.001;
+  toast('DOWN SHE GOES! 🕳️', 1100);
+  endRun(false, 'INTO THE PIT!');
+}
+
+function crossObject(o) {
+  const px = projX(playerX, 0), gy = projY(0);
+  switch (o.type) {
+    case 'heel': {
+      if (Math.abs(o.x - playerX) < 0.36) {
+        o.done = true;
+        if (stack < STACK_CAP) stack++;
+        heelsCollected++; score += 10;
+        burst(projX(o.x, 0), gy - 14, ['#ffd94d', '#ff5da2'], 5, 90);
+        if (stack === 10) toast('TALL! 👠×10', 800);
+        if (stack === 20) toast('SKYSCRAPER! 👠×20', 900);
+      }
+      break;
+    }
+    case 'medal': {
+      if (Math.abs(o.x - playerX) < 0.40) {
+        o.done = true; medallions++; score += 25;
+        burst(projX(o.x, 0), gy - 30, ['#ffd94d', '#fff3b0'], 9, 120);
+        floater(px, gy - 150, '+25 ⭐', '#ffd94d');
+        if (feverT <= 0) {
+          fever = Math.min(100, fever + 25);
+          if (fever >= 100) { feverT = 5; fever = 0; toast('🪩 FEVER MODE! 🪩', 1200); burst(px, gy - 120, HEEL_COLORS, 26, 220); }
+        }
+      }
+      break;
+    }
+    case 'wall': {
+      if (playerX + 0.20 > o.x0 && playerX - 0.20 < o.x1) {
+        o.done = true;
+        if (feverT > 0) { smashes++; score += 25; burst((projX(o.x0, 0) + projX(o.x1, 0)) / 2, gy - o.h * HEEL_PX / 2, HEEL_COLORS, 24, 230); floater(px, gy - 170, 'SMASH +25', '#7CFC00'); shakeT = Math.max(shakeT, 0.22); }
+        else if (stack > o.h) {
+          stack -= o.h;
+          burst(px, gy - 10, HEEL_COLORS, 14, 150);
+          floater(px, gy - 60, '-' + o.h + ' 👠', '#ff5da2');
+          shakeT = Math.max(shakeT, 0.18);
+        } else crashWall(o);
+      }
+      break;
+    }
+    case 'speaker': {
+      if (Math.abs(o.x - playerX) < 0.42) {
+        o.done = true;
+        if (feverT > 0) { smashes++; score += 50; burst(projX(o.x, 0), gy - 50, ['#22d3ee', '#ffd94d', '#ffffff'], 22, 240); floater(px, gy - 150, 'SMASH +50', '#7CFC00'); shakeT = Math.max(shakeT, 0.2); }
+        else {
+          const lose = Math.min(3, stack); stack -= lose;
+          stumbleT = 0.55;
+          burst(projX(o.x, 0), gy - 46, ['#52525b', '#ff2e7e'], 14, 170);
+          floater(px, gy - 130, lose ? '-' + lose + ' 👠' : 'OUCH!', '#ff5da2');
+          shakeT = Math.max(shakeT, 0.25);
+        }
+      }
+      break;
+    }
+    case 'gap': {
+      o.done = true;
+      if (feverT > 0 || stack >= o.req) { strideT = 0.55; floater(px, gy - 170, 'STRIDE! 🦵', '#22d3ee'); }
+      else fallGap();
+      break;
+    }
+    case 'step': {
+      if (mode === 'podium') {
+        if (stack > 0) {
+          stack--; podiumStep = o.idx + 1; climbLift += 15 * 1.0;
+          o.done = true;
+          burst(px, gy - climbLift - 10, ['#ffd94d', '#f472b6'], 8, 110);
+          floater(px, gy - climbLift - 120, 'STEP ' + podiumStep + '!', '#ffd94d');
+          if (o.idx === 11) { endRun(true, 'TOP OF THE WORLD! 👑'); }
+        } else {
+          endRun(true, podiumStep >= 8 ? 'DISCO ROYALTY! 👑' : (podiumStep >= 4 ? 'RUNWAY STAR! 🌟' : 'SHOWSTOPPER! 💃'));
+        }
+      }
+      break;
+    }
+  }
+}
+
+function update(dt, t) {
+  if (mode === 'run' || mode === 'podium') {
+    runTime += dt;
+    const baseSpeed = mode === 'podium' ? 7.5 : 15.5 + Math.min(4.5, runTime * 0.06);
+    speed = baseSpeed * (feverT > 0 ? 1.22 : 1) * (stumbleT > 0 ? 0.45 : 1);
+    playerZ += speed * dt;
+    stepPhase += dt * speed * 0.62;
+    playerX += (targetX - playerX) * Math.min(1, dt * 11);
+    if (stumbleT > 0) stumbleT -= dt;
+    if (strideT > 0) strideT -= dt;
+    if (feverT > 0) { feverT -= dt; if (feverT < 0) feverT = 0; }
+    if (mode === 'run' && playerZ >= FINISH_Z) { mode = 'podium'; toast('THE PODIUM! 🏆', 1000); }
+    /* crossings */
+    for (const o of objects) {
+      if (o.done) continue;
+      const d = o.z - playerZ;
+      if (d < -3) { if (o.type !== 'post') o.done = true; continue; }
+      if (d <= 0) crossObject(o);
+      if (mode !== 'run' && mode !== 'podium') break;
+    }
+    if (mode === 'podium' && playerZ > FINISH_Z + 6 + 12 * 3.1 + 4) {
+      endRun(true, 'SHOWSTOPPER! 💃');   // safety: walked past the stairs
+    }
+  } else if (mode === 'done' || mode === 'over') {
+    endT += dt;
+    if (fallT > 0 && fallT < 1) fallT = Math.min(1, fallT + dt * 1.5);
+    if (mode === 'done' && endT < 1.2 && (endT * 10 | 0) % 3 === 0 && confetti.length < 30 && endT > 0.3) {
+      /* gentle extra sparkle while posing */
+    }
+  }
+  if (shakeT > 0) shakeT -= dt;
+  syncHud();
+}
+
+function draw(t) {
+  ctx.save();
+  if (shakeT > 0) ctx.translate((rnd() - 0.5) * 9 * shakeT * 2, (rnd() - 0.5) * 7 * shakeT * 2);
+  drawBackground(t);
+  drawFloor(t);
+  /* world objects, far → near */
+  for (let i = objects.length - 1; i >= 0; i--) {
+    const o = objects[i];
+    if (o.done) continue;
+    const d = o.z - playerZ;
+    if (d < -4 || d > 78) continue;
+    if (o.type === 'heel') drawHeelPickup(o, d, t);
+    else if (o.type === 'medal') drawMedal(o, d, t);
+    else if (o.type === 'wall') drawWall(o, d);
+    else if (o.type === 'speaker') drawSpeaker(o, d, t);
+    else if (o.type === 'post') drawPost(o, d, t);
+    else if (o.type === 'gap') drawGap(o, d);
+    else if (o.type === 'step') drawStep(o, d);
+  }
+  drawDancer(t);
+  ctx.restore();
+  drawFx(1 / 60);
+  /* vignette for depth */
+  const vg = ctx.createRadialGradient(W / 2, H * 0.52, H * 0.42, W / 2, H * 0.52, H * 0.95);
+  vg.addColorStop(0, 'rgba(10,0,24,0)'); vg.addColorStop(1, 'rgba(10,0,24,.42)');
+  ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);
+}
+
+/* ---------- main loop ---------- */
+let lastNow = performance.now();
+function frame(now) {
+  const dt = Math.min(0.033, (now - lastNow) / 1000);
+  lastNow = now;
+  update(dt, now / 1000);
+  draw(now / 1000);
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+/* ---------- input: drag / swipe steering (gptouch-style) ---------- */
+let dragging = false;
+function pointerToTargetX(clientX) {
+  const rel = (clientX - W / 2) / halfW(0);
+  return clamp(rel * 1.06, -1.12, 1.12);
+}
+cv.addEventListener('pointerdown', e => {
+  dragging = true;
+  try { cv.setPointerCapture(e.pointerId); } catch (err) {}
+  if (mode === 'run' || mode === 'podium') targetX = pointerToTargetX(e.clientX);
+  e.preventDefault();
+});
+cv.addEventListener('pointermove', e => {
+  if (!dragging) return;
+  if (mode === 'run' || mode === 'podium') targetX = pointerToTargetX(e.clientX);
+});
+const endDrag = () => { dragging = false; };
+cv.addEventListener('pointerup', endDrag);
+cv.addEventListener('pointercancel', endDrag);
+window.addEventListener('keydown', e => {
+  if (e.key === 'ArrowLeft' || e.key === 'a') targetX = clamp(targetX - 0.28, -1.12, 1.12);
+  if (e.key === 'ArrowRight' || e.key === 'd') targetX = clamp(targetX + 0.28, -1.12, 1.12);
+  if ((e.key === ' ' || e.key === 'Enter') && (mode === 'menu')) startRun();
+});
+document.addEventListener('gesturestart', e => e.preventDefault());
+document.addEventListener('dblclick', e => e.preventDefault());
+el('playBtn').addEventListener('click', startRun);
+el('againBtn').addEventListener('click', startRun);
+el('menuBest').textContent = 'BEST ' + best;
+syncHud();
+
+/* ---------- verification hooks ---------- */
+window.__dbg = {
+  get mode() { return mode; },
+  get stack() { return stack; },
+  get score() { return score; },
+  get playerZ() { return playerZ; },
+  get playerX() { return playerX; },
+  get medallions() { return medallions; },
+  get podiumStep() { return podiumStep; },
+  get feverT() { return feverT; },
+  get finishZ() { return FINISH_Z; },
+  start: startRun,
+  setX(v) { targetX = clamp(v, -1.12, 1.12); },
+  objects: () => objects.filter(o => !o.done).slice(0, 400).map(o => ({ type: o.type, x: o.x !== undefined ? o.x : (o.x0 + o.x1) / 2, z: o.z, h: o.h || o.req || 0 }))
+};
+</script>
+</body>
+</html>
