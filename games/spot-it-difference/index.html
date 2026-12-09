@@ -7,72 +7,58 @@
 <style>
   * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
   html, body {
-    width:100%; height:100%; overflow:hidden; background:#1b2a4a;
+    width:100%; height:100%; overflow:hidden; background:#F97B1D;
     font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     touch-action:none; overscroll-behavior:none; position:fixed; inset:0;
   }
   #game { display:block; width:100vw; height:100vh; height:100dvh; touch-action:none; }
-  /* ---------- HUD (never blocks taps) ---------- */
-  #hud {
-    position:fixed; top:0; left:0; right:0; z-index:1100; pointer-events:none;
-    display:flex; justify-content:space-between; align-items:center;
-    padding: calc(env(safe-area-inset-top, 0px) + 6px) 10px 6px 10px;
-    color:#fff; font-weight:700; font-size:15px;
-    text-shadow:0 1px 3px rgba(0,0,0,.65);
-  }
-  #hud .pill {
-    background:rgba(10,18,38,.55); border:1px solid rgba(255,255,255,.25);
-    border-radius:999px; padding:4px 12px; min-width:74px; text-align:center;
-  }
-  #hud .pill.warn { background:rgba(160,30,30,.75); }
-  /* ---------- Overlays ---------- */
+  /* ---------- Overlays (pop-art, after the original Tap the Difference) ---------- */
   .overlay {
     position:fixed; inset:0; z-index:1200; display:flex; flex-direction:column;
     align-items:center; justify-content:center; text-align:center;
-    background:rgba(8,14,30,.82); color:#fff; padding:24px; touch-action:none;
+    color:#fff; padding:24px; touch-action:none;
+    background-color:#FF961F;
+    background-image:
+      radial-gradient(rgba(0,0,0,.13) 1.6px, transparent 1.9px),
+      repeating-conic-gradient(from -8deg at 50% 40%, #FF9E2C 0deg 9deg, #FFB84D 9deg 18deg);
+    background-size: 15px 15px, 100% 100%;
   }
   .overlay.hidden { display:none; }
-  .overlay h1 { font-size:34px; line-height:1.1; margin-bottom:10px; letter-spacing:.5px; }
-  .overlay h1 .accent { color:#ffd94d; }
-  .overlay p { font-size:16px; line-height:1.45; max-width:340px; margin-bottom:12px; color:#dfe8ff; }
-  .overlay .rules { font-size:14px; color:#aebfe8; margin-bottom:20px; line-height:1.6; }
+  .overlay h1 {
+    font-family:"Arial Black", "Segoe UI", system-ui, sans-serif; font-style:italic; font-weight:900;
+    font-size:42px; line-height:1.05; margin-bottom:12px; letter-spacing:.5px; color:#fff;
+    -webkit-text-stroke:2px #141414; text-shadow:4px 4px 0 #141414;
+  }
+  .overlay h1 .accent { color:#FFD21F; }
+  .overlay p { font-size:17px; font-weight:700; line-height:1.45; max-width:340px; margin-bottom:12px; color:#fff; text-shadow:1px 1px 0 rgba(0,0,0,.5); }
+  .overlay .rules { font-size:14px; font-weight:600; color:#FFF3D6; margin-bottom:22px; line-height:1.65; text-shadow:1px 1px 0 rgba(0,0,0,.45); }
+  .overlay .rules b { color:#fff; }
   .bigbtn {
-    pointer-events:auto; cursor:pointer; border:none; border-radius:999px;
-    background:#ffd94d; color:#20304f; font-size:20px; font-weight:800;
-    padding:14px 38px; box-shadow:0 4px 0 #c9a227, 0 8px 18px rgba(0,0,0,.4);
+    pointer-events:auto; cursor:pointer; border:3px solid #141414; border-radius:14px;
+    background:#FFD21F; color:#141414; font-size:21px; font-weight:900; font-style:italic;
+    font-family:"Arial Black", "Segoe UI", system-ui, sans-serif;
+    padding:14px 38px; box-shadow:0 5px 0 #141414, 0 10px 18px rgba(0,0,0,.35);
     touch-action:none;
   }
-  .bigbtn:active { transform:translateY(2px); box-shadow:0 2px 0 #c9a227; }
-  #overStats { font-size:18px; line-height:1.7; margin-bottom:20px; color:#dfe8ff; }
-  #overStats b { color:#ffd94d; }
-  .dividerLabel {
-    position:fixed; left:50%; transform:translate(-50%,-50%); z-index:1100; pointer-events:none;
-    background:rgba(10,18,38,.65); color:#fff; font-size:11px; font-weight:700;
-    letter-spacing:2px; padding:3px 10px; border-radius:999px; border:1px solid rgba(255,255,255,.25);
-  }
+  .bigbtn:active { transform:translateY(3px); box-shadow:0 2px 0 #141414; }
+  #overStats { font-size:18px; font-weight:700; line-height:1.7; margin-bottom:20px; color:#fff; text-shadow:1px 1px 0 rgba(0,0,0,.5); }
+  #overStats b { color:#FFD21F; }
 </style>
 </head>
 <body>
 <canvas id="game"></canvas>
-
-<div id="hud">
-  <div class="pill" id="hudRound">Round 1/5</div>
-  <div class="pill" id="hudFound">Found 0/5</div>
-  <div class="pill" id="hudTime">0:00</div>
-</div>
-<div class="dividerLabel" id="dividerLabel" style="top:50%;">FIND 5 DIFFERENCES</div>
 
 <div class="overlay" id="menuOverlay">
   <h1>Spot It!<br><span class="accent">Tap the Difference</span></h1>
   <p>Two pictures. Almost the same&hellip; but not quite.</p>
   <div class="rules">
     &#128270; Each round hides exactly <b>5 differences</b> in the bottom picture.<br>
-    &#128070; Tap a difference in <b>either</b> picture to ring it in both.<br>
+    &#11088; Tap a difference in <b>either</b> picture to star it in both.<br>
     &#10060; A wrong tap costs <b>+5 seconds</b>.<br>
-    &#9201; Finish all 5 rounds as fast as you can!<br>
-    &#127958; Then nail the hand-made <b>Beach Bonus</b> finale!
+    &#9201; Finish all 5 picture rounds as fast as you can!<br>
+    &#127958; Then nail two hand-made bonus rounds:<br><b>Beach Bonus</b> and <b>Moth's Sky Parade</b>!
   </div>
-  <button class="bigbtn" id="startBtn">TAP TO START</button>
+  <button class="bigbtn" id="startBtn">TAP TO PLAY</button>
 </div>
 
 <div class="overlay hidden" id="overOverlay">
@@ -219,11 +205,21 @@ function generateScene(seed, round) {
     if (extra) Object.assign(o, extra);
     objs.push(o); return o;
   }
-  // Deterministic background detail (same in both panels, never a difference)
-  const bg = { hills: [], grass: [], bgFlowers: [] };
+  // Deterministic background detail (same in both panels, never a difference).
+  // Picture-book density: layered hills with tiny trees, a picket fence along
+  // the horizon, a winding path, denser grass and flowers.
+  const bg = { hills: [], grass: [], bgFlowers: [], hillTrees: [], path: [] };
   for (let i = 0; i < 3; i++) bg.hills.push({ nx: rng(), ny: 0.52 + rng() * 0.05, r: 0.35 + rng() * 0.3 });
-  for (let i = 0; i < 26; i++) bg.grass.push({ nx: rng(), ny: 0.66 + rng() * 0.32, s: 0.6 + rng() * 0.8 });
-  for (let i = 0; i < 10; i++) bg.bgFlowers.push({ nx: rng(), ny: 0.7 + rng() * 0.28, c: PALETTES.flower[Math.floor(rng() * PALETTES.flower.length)] });
+  for (let i = 0; i < 7; i++) bg.hillTrees.push({ nx: 0.05 + rng() * 0.9, ny: 0.545 + rng() * 0.045, s: 0.5 + rng() * 0.6 });
+  for (let i = 0; i < 40; i++) bg.grass.push({ nx: rng(), ny: 0.66 + rng() * 0.32, s: 0.6 + rng() * 0.8 });
+  for (let i = 0; i < 16; i++) bg.bgFlowers.push({ nx: rng(), ny: 0.7 + rng() * 0.28, c: PALETTES.flower[Math.floor(rng() * PALETTES.flower.length)] });
+  // Winding path centreline (panel fractions), bottom edge up to the house
+  bg.path = [
+    { nx: 0.40 + rng() * 0.06, ny: 1.02, w: 0.105 },
+    { nx: 0.44 + rng() * 0.06, ny: 0.86, w: 0.075 },
+    { nx: 0.38 + rng() * 0.06, ny: 0.74, w: 0.055 },
+    { nx: 0.33 + rng() * 0.05, ny: 0.645, w: 0.038 }
+  ];
 
   // Core cast — always present
   add("sun",   jit(0.15, 0.02), jit(0.16, 0.02), 1.0, 0.115);
@@ -357,25 +353,155 @@ function buildBottomObjects(scene, muts) {
 }
 
 // ---------------- Canvas / layout ----------------
+// Pop-art frame geometry (after the original Tap the Difference): an orange
+// squiggle frame surrounds everything — a header zone with the hanging
+// found-counter sign, the two picture panels stacked with white mattes and
+// black outlines, a divider pill in the gap, and a blue timer bar in the
+// footer zone. PW/PH are the panel size; PX/PY1/PY2 are panel origins.
+// All panel-space drawing and hit-testing is unchanged, just offset.
 const canvas = document.getElementById("game");
 const ctx = canvas.getContext("2d");
 let CW = 0, CH = 0, PW = 0, PH = 0, DPR = 1; // canvas w/h, panel w/h (CSS px)
+let PX = 0, PY1 = 0, PY2 = 0, HDR = 0, FTR = 0, GAP = 26; // frame geometry (CSS px)
 function resize() {
   DPR = Math.min(window.devicePixelRatio || 1, 2);
   CW = window.innerWidth; CH = window.innerHeight;
   canvas.width = Math.round(CW * DPR); canvas.height = Math.round(CH * DPR);
   canvas.style.width = CW + "px"; canvas.style.height = CH + "px";
-  PW = CW; PH = CH / 2;
-  document.getElementById("dividerLabel").style.top = PH + "px";
+  const M = Math.max(10, Math.round(CW * 0.036));
+  HDR = Math.round(CH * 0.118);
+  FTR = Math.round(CH * 0.070);
+  GAP = Math.round(CH * 0.032);
+  PX = M; PW = CW - 2 * M;
+  PH = (CH - HDR - FTR - GAP) / 2;
+  PY1 = HDR; PY2 = HDR + PH + GAP;
   if (state.level) layoutHandmadeDiffs();
   publishDbg();
 }
 window.addEventListener("resize", resize);
 
-// ---------------- Drawing (all from the scene graph; deterministic) ----------------
-function drawPanel(objs, bg, oy, now) {
+// ---------------- Pop-art chrome drawing ----------------
+function rr(x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+// Squiggle tile (deterministic), tiled over the orange frame like the original.
+const squigTile = (() => {
+  const t = document.createElement("canvas"); t.width = 132; t.height = 132;
+  const g = t.getContext("2d");
+  const rng = mulberry32(77);
+  function squig(x, y, len, rot, col, lw) {
+    g.save(); g.translate(x, y); g.rotate(rot);
+    g.strokeStyle = col; g.lineWidth = lw; g.lineCap = "round";
+    g.beginPath(); g.moveTo(0, 0);
+    g.bezierCurveTo(len * 0.25, -7, len * 0.5, 7, len * 0.75, 0);
+    g.bezierCurveTo(len * 0.85, -4, len * 0.95, 3, len, 0);
+    g.stroke(); g.restore();
+  }
+  for (let i = 0; i < 15; i++)
+    squig(rng() * 120, rng() * 124 + 4, 20 + rng() * 10, (rng() - 0.5) * 0.9, "rgba(216,84,12,0.42)", 3.4);
+  for (let i = 0; i < 6; i++)
+    squig(rng() * 120, rng() * 124 + 4, 16 + rng() * 8, (rng() - 0.5) * 0.9, "rgba(255,255,255,0.13)", 3);
+  return t;
+})();
+let squigPattern = null, dotPattern = null;
+function drawChromeBase() {
+  const grad = ctx.createLinearGradient(0, 0, 0, CH);
+  grad.addColorStop(0, "#FFB03A"); grad.addColorStop(0.55, "#FF961F"); grad.addColorStop(1, "#F97B1D");
+  ctx.fillStyle = grad; ctx.fillRect(0, 0, CW, CH);
+  if (!squigPattern) squigPattern = ctx.createPattern(squigTile, "repeat");
+  if (squigPattern) { ctx.fillStyle = squigPattern; ctx.fillRect(0, 0, CW, CH); }
+}
+// White matte + black outline + soft shadow around a picture panel.
+function panelFrame(px, oy) {
   ctx.save();
-  ctx.translate(0, oy);
+  ctx.shadowColor = "rgba(90,30,0,0.45)"; ctx.shadowBlur = 12; ctx.shadowOffsetY = 4;
+  ctx.fillStyle = "#FFFFFF";
+  ctx.fillRect(px - 6, oy - 6, PW + 12, PH + 12);
+  ctx.restore();
+  ctx.strokeStyle = "#141414"; ctx.lineWidth = 3;
+  ctx.strokeRect(px - 7.5, oy - 7.5, PW + 15, PH + 15);
+}
+// Hanging found-counter sign: black cord, white sign, halftone bands, big digits.
+function drawSign(now) {
+  const sw = 118, sh = 66, sy = 27, sx = CW / 2 - sw / 2;
+  ctx.save();
+  ctx.translate(CW / 2, 0); ctx.rotate(Math.sin(now / 1150) * 0.016); ctx.translate(-CW / 2, 0);
+  ctx.fillStyle = "#141414"; ctx.fillRect(CW / 2 - 3, -2, 6, sy + 2); // cord
+  ctx.fillStyle = "rgba(90,30,0,0.35)"; rr(sx + 4, sy + 6, sw, sh, 5); ctx.fill(); // shadow
+  ctx.fillStyle = "#FFFFFF"; rr(sx, sy, sw, sh, 5); ctx.fill();
+  ctx.strokeStyle = "#141414"; ctx.lineWidth = 5; rr(sx, sy, sw, sh, 5); ctx.stroke();
+  ctx.fillStyle = "#141414"; // halftone dot bands, top and bottom inside the sign
+  for (let x = sx + 11; x < sx + sw - 6; x += 9) {
+    ctx.beginPath(); ctx.arc(x, sy + 9, 1.7, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(x + 4, sy + sh - 9, 1.7, 0, Math.PI * 2); ctx.fill();
+  }
+  ctx.font = "900 44px \"Arial Black\", \"Segoe UI\", system-ui, sans-serif";
+  ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  ctx.fillText(String(state.foundCount).padStart(2, "0"), CW / 2, sy + sh / 2 + 3);
+  ctx.restore();
+  // Round / level tag, top-left of the frame
+  ctx.fillStyle = "#141414";
+  ctx.font = "italic 900 14px \"Segoe UI\", system-ui, sans-serif";
+  ctx.textAlign = "left"; ctx.textBaseline = "middle";
+  ctx.fillText(state.level ? "\u2605 BONUS ROUND" : "ROUND " + state.round + "/" + TOTAL_ROUNDS, PX + 2, 34);
+  ctx.textAlign = "right";
+  ctx.fillText(state.level ? state.level.name.toUpperCase() : "FIND 5!", CW - PX - 2, 34);
+  ctx.textAlign = "left";
+}
+// Blue halftone timer bar (footer): fill = this round's found progress,
+// text = elapsed time, drawn in the original's black italic style.
+function drawTimerBar() {
+  if (!dotPattern) {
+    const t = document.createElement("canvas"); t.width = 9; t.height = 9;
+    const g = t.getContext("2d"); g.fillStyle = "rgba(0,70,120,0.28)";
+    g.beginPath(); g.arc(2.4, 2.4, 1.6, 0, Math.PI * 2); g.fill();
+    g.beginPath(); g.arc(6.9, 6.9, 1.6, 0, Math.PI * 2); g.fill();
+    dotPattern = ctx.createPattern(t, "repeat");
+  }
+  const bh = 34, bx = PX, bw = PW, by = CH - FTR + (FTR - bh) / 2;
+  ctx.fillStyle = "#FFFFFF"; rr(bx - 3, by - 3, bw + 6, bh + 6, 9); ctx.fill();
+  ctx.strokeStyle = "#141414"; ctx.lineWidth = 3; rr(bx - 3, by - 3, bw + 6, bh + 6, 9); ctx.stroke();
+  const frac = state.diffs.length ? state.foundCount / state.diffs.length : 0;
+  ctx.save();
+  rr(bx, by, bw, bh, 6); ctx.clip();
+  ctx.fillStyle = "#FFFFFF"; ctx.fillRect(bx, by, bw, bh);
+  if (frac > 0) {
+    ctx.fillStyle = "#2FB9F0"; ctx.fillRect(bx, by, bw * frac, bh);
+    if (dotPattern) { ctx.fillStyle = dotPattern; ctx.fillRect(bx, by, bw * frac, bh); }
+  }
+  ctx.restore();
+  ctx.font = "italic 900 21px \"Segoe UI\", system-ui, sans-serif";
+  ctx.textAlign = "left"; ctx.textBaseline = "middle";
+  ctx.lineWidth = 4; ctx.strokeStyle = "#FFFFFF";
+  const label = fmtTime(elapsedSec(performance.now()));
+  ctx.strokeText(label, bx + 12, by + bh / 2 + 1);
+  ctx.fillStyle = "#141414"; ctx.fillText(label, bx + 12, by + bh / 2 + 1);
+  ctx.textAlign = "right"; ctx.font = "italic 800 13px \"Segoe UI\", system-ui, sans-serif";
+  ctx.fillText("TIME", bx + bw - 10, by + bh / 2 + 1);
+  ctx.textAlign = "left";
+}
+// Divider pill in the gap between the panels.
+function drawDividerPill() {
+  const txt = state.divider || "FIND 5 DIFFERENCES";
+  ctx.font = "italic 800 13px \"Segoe UI\", system-ui, sans-serif";
+  try { ctx.letterSpacing = "2px"; } catch (e) {}
+  const tw = ctx.measureText(txt).width;
+  const w = tw + 30, h = 21, x = CW / 2 - w / 2, y = PY1 + PH + GAP / 2 - h / 2;
+  ctx.fillStyle = "#141414"; rr(x, y, w, h, h / 2); ctx.fill();
+  ctx.fillStyle = "#FFD21F"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  ctx.fillText(txt, CW / 2, y + h / 2 + 1);
+  ctx.textAlign = "left";
+  try { ctx.letterSpacing = "0px"; } catch (e) {}
+}
+
+// ---------------- Drawing (all from the scene graph; deterministic) ----------------
+function drawPanel(objs, bg, px, oy) {
+  ctx.save();
+  ctx.translate(px, oy);
   ctx.beginPath(); ctx.rect(0, 0, PW, PH); ctx.clip();
   const u = PW / 390; // scale unit so art proportions hold on any width
   // Sky
@@ -385,6 +511,28 @@ function drawPanel(objs, bg, oy, now) {
   // Hills
   ctx.fillStyle = "rgba(110,190,100,0.55)";
   bg.hills.forEach(h => { ctx.beginPath(); ctx.arc(h.nx * PW, h.ny * PH + PH * 0.16, h.r * PW, Math.PI, 0); ctx.fill(); });
+  // Tiny trees sitting on the hills (backdrop depth)
+  bg.hillTrees.forEach(t => {
+    const x = t.nx * PW, y = t.ny * PH, s = t.s * u;
+    ctx.fillStyle = "#7A4A21"; ctx.fillRect(x - 1.6 * s, y - 4 * s, 3.2 * s, 7 * s);
+    ctx.fillStyle = "#2F7D3B"; ctx.beginPath(); ctx.arc(x, y - 10 * s, 8 * s, 0, Math.PI * 2); ctx.fill();
+  });
+  // Picket fence along the horizon
+  const fy = 0.638 * PH;
+  ctx.strokeStyle = "#C49A6C"; ctx.lineWidth = 2.4 * u;
+  ctx.beginPath(); ctx.moveTo(0, fy - 4 * u); ctx.lineTo(PW, fy - 4 * u); ctx.moveTo(0, fy - 10 * u); ctx.lineTo(PW, fy - 10 * u); ctx.stroke();
+  ctx.fillStyle = "#B08968";
+  for (let i = 0; i <= 13; i++) { const x = (i / 13) * PW; ctx.fillRect(x - 1.8 * u, fy - 14 * u, 3.6 * u, 15 * u); }
+  // Winding path (backdrop, identical in both panels)
+  if (bg.path && bg.path.length > 1) {
+    ctx.fillStyle = "#E9D9A8";
+    ctx.beginPath();
+    bg.path.forEach((p, i) => { const x = (p.nx - p.w / 2) * PW, y = p.ny * PH; i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); });
+    for (let i = bg.path.length - 1; i >= 0; i--) { const p = bg.path[i]; ctx.lineTo((p.nx + p.w / 2) * PW, p.ny * PH); }
+    ctx.closePath(); ctx.fill();
+    ctx.fillStyle = "rgba(160,130,70,0.35)";
+    bg.path.forEach(p => { ctx.beginPath(); ctx.arc(p.nx * PW, p.ny * PH, 2 * u, 0, Math.PI * 2); ctx.fill(); });
+  }
   // Background grass + tiny flowers (identical both panels)
   ctx.strokeStyle = "#3F7D33"; ctx.lineWidth = 2 * u; ctx.lineCap = "round";
   bg.grass.forEach(g => {
@@ -405,6 +553,13 @@ function drawObject(o, u) {
   const x = o.nx * PW, y = o.ny * PH, s = o.s * u;
   ctx.save(); ctx.translate(x, y);
   if (o.flip) ctx.scale(-1, 1);
+  // Soft contact shadow for ground-standing types (depth cue, identical
+  // treatment in both panels — only graph attributes carry differences).
+  const SH = { house: [46, 48, 10], tree: [40, 32, 8], cat: [20, 25, 7], rock: [12, 21, 6], flower: [15, 9, 3.5] }[o.type];
+  if (SH) {
+    ctx.fillStyle = "rgba(23,64,23,0.20)";
+    ctx.beginPath(); ctx.ellipse(0, SH[0] * s, SH[1] * s, SH[2] * s, 0, 0, Math.PI * 2); ctx.fill();
+  }
   switch (o.type) {
     case "sun": {
       ctx.fillStyle = o.color; ctx.strokeStyle = "#E8A91C"; ctx.lineWidth = 3 * s;
@@ -495,76 +650,102 @@ function drawObject(o, u) {
   ctx.restore();
 }
 
-function drawHandmadePanel(img, oy) {
+function drawHandmadePanel(img, px, oy) {
   const L = handmadeLayout();
   ctx.save();
-  ctx.translate(0, oy);
+  ctx.translate(px, oy);
   ctx.beginPath(); ctx.rect(0, 0, PW, PH); ctx.clip();
-  // Backdrop: the game's own chrome lighting (page navy #1B2A4A falling off
-  // to the deep overlay navy), so the picture sits in the same room as the
-  // rest of the game. Presentation only — scene pixels are never altered.
+  // Backdrop: warm pop-art paper inside the panel frame, so the certified
+  // picture sits in the same chrome as the rest of the game. Presentation
+  // only — scene pixels are never altered.
   const bg = ctx.createLinearGradient(0, 0, 0, PH);
-  bg.addColorStop(0, "#1B2A4A"); bg.addColorStop(1, "#0C1626");
+  bg.addColorStop(0, "#FFF3DC"); bg.addColorStop(1, "#FFE0B0");
   ctx.fillStyle = bg; ctx.fillRect(0, 0, PW, PH);
+  if (squigPattern) { ctx.save(); ctx.globalAlpha = 0.10; ctx.fillStyle = squigPattern; ctx.fillRect(-px, -oy, CW, CH); ctx.restore(); }
   if (img.complete && img.naturalWidth > 0) {
-    // Soft drop shadow behind the picture (depth, matching the HUD pills)
+    // Soft drop shadow behind the picture card (depth)
     ctx.save();
-    ctx.shadowColor = "rgba(0,0,0,0.5)"; ctx.shadowBlur = 18; ctx.shadowOffsetY = 5;
-    ctx.fillStyle = "#000";
-    ctx.fillRect(L.ox, L.oy, L.w, L.h);
+    ctx.shadowColor = "rgba(90,30,0,0.45)"; ctx.shadowBlur = 14; ctx.shadowOffsetY = 4;
+    ctx.fillStyle = "#FFFFFF";
+    ctx.fillRect(L.ox - 5, L.oy - 5, L.w + 10, L.h + 10);
     ctx.restore();
     // The certified picture itself: drawn 1:1, no filters, no overlays.
     ctx.drawImage(img, L.ox, L.oy, L.w, L.h);
-    // Frame in the panel-divider colour (#20304F), stroked strictly OUTSIDE
-    // the picture so not one scene pixel is covered, with a faint lit edge.
-    ctx.strokeStyle = "#20304F"; ctx.lineWidth = 3;
-    ctx.strokeRect(L.ox - 1.5, L.oy - 1.5, L.w + 3, L.h + 3);
-    ctx.strokeStyle = "rgba(255,255,255,0.14)"; ctx.lineWidth = 1;
-    ctx.strokeRect(L.ox - 4.5, L.oy - 4.5, L.w + 9, L.h + 9);
+    // White matte + black outline, stroked strictly OUTSIDE the picture so
+    // not one scene pixel is covered.
+    ctx.strokeStyle = "#FFFFFF"; ctx.lineWidth = 5;
+    ctx.strokeRect(L.ox - 2.5, L.oy - 2.5, L.w + 5, L.h + 5);
+    ctx.strokeStyle = "#141414"; ctx.lineWidth = 2.5;
+    ctx.strokeRect(L.ox - 6, L.oy - 6, L.w + 12, L.h + 12);
   } else {
-    ctx.fillStyle = "#DFE8FF"; ctx.font = "700 16px system-ui, sans-serif"; ctx.textAlign = "center";
+    ctx.fillStyle = "#8A5A12"; ctx.font = "700 16px system-ui, sans-serif"; ctx.textAlign = "center";
     ctx.fillText("Loading picture\u2026", PW / 2, PH / 2);
   }
   ctx.restore();
 }
 
+// Yellow starburst outline (the original's found marker): a 10-point star
+// stroked white-under / gold-over, transparent centre, on BOTH panels.
+function starPath(cx, cy, R, rot) {
+  const pts = 10;
+  ctx.beginPath();
+  for (let i = 0; i < pts * 2; i++) {
+    const r = i % 2 === 0 ? R : R * 0.72;
+    const a = rot + i * Math.PI / pts - Math.PI / 2;
+    const x = cx + Math.cos(a) * r, y = cy + Math.sin(a) * r;
+    i ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
+  }
+  ctx.closePath();
+}
 function drawMarkers(now) {
-  // Found rings on BOTH panels at the mirrored location
+  // Found starbursts on BOTH panels at the mirrored location
   state.diffs.forEach(d => {
     if (!d.found) return;
-    [0, PH].forEach(oy => {
-      ctx.save(); ctx.translate(0, oy);
-      ctx.strokeStyle = "#22E07A"; ctx.lineWidth = 5;
-      ctx.beginPath(); ctx.arc(d.x, d.y, d.r + 4 + Math.sin(now / 180) * 1.5, 0, Math.PI * 2); ctx.stroke();
-      ctx.strokeStyle = "rgba(255,255,255,0.9)"; ctx.lineWidth = 2;
-      ctx.beginPath(); ctx.arc(d.x, d.y, d.r + 9, 0, Math.PI * 2); ctx.stroke();
+    let scale = 1 + Math.sin(now / 320 + d.x) * 0.02;
+    if (d.foundAt) {
+      const p = Math.min(1, (now - d.foundAt) / 240);
+      if (p < 1) { const c1 = 1.70158, c3 = c1 + 1; scale = 0.45 + 0.55 * (1 + c3 * Math.pow(p - 1, 3) + c1 * Math.pow(p - 1, 2)); }
+    }
+    const R = Math.max(d.r + 8, 30) * scale;
+    [[PX, PY1], [PX, PY2]].forEach(([ox, oy]) => {
+      ctx.save(); ctx.translate(ox, oy);
+      starPath(d.x, d.y, R, Math.sin(now / 600 + d.x * 0.05) * 0.04);
+      ctx.strokeStyle = "rgba(255,255,255,0.95)"; ctx.lineWidth = 9; ctx.lineJoin = "round"; ctx.stroke();
+      ctx.strokeStyle = "#FFC400"; ctx.lineWidth = 4.5; ctx.stroke();
       ctx.restore();
     });
   });
-  // Wrong-tap red X (brief)
+  // Wrong-tap red X (brief), in the panel that was tapped
   if (state.wrongMark && now - state.wrongMark.t < 450) {
     const w = state.wrongMark, a = 1 - (now - w.t) / 450;
-    ctx.save(); ctx.globalAlpha = a; ctx.strokeStyle = "#FF3B30"; ctx.lineWidth = 6; ctx.lineCap = "round";
+    const oy = w.panel === 1 ? PY2 : PY1;
+    ctx.save(); ctx.translate(PX, oy); ctx.globalAlpha = a;
+    ctx.strokeStyle = "#FF3B30"; ctx.lineWidth = 6; ctx.lineCap = "round";
     const r = 16;
     ctx.beginPath();
-    ctx.moveTo(w.x - r, w.yCanvas - r); ctx.lineTo(w.x + r, w.yCanvas + r);
-    ctx.moveTo(w.x + r, w.yCanvas - r); ctx.lineTo(w.x - r, w.yCanvas + r); ctx.stroke();
-    ctx.fillStyle = "#FF3B30"; ctx.font = "800 20px system-ui, sans-serif"; ctx.textAlign = "center";
-    ctx.fillText("+5s", w.x, w.yCanvas - r - 10);
+    ctx.moveTo(w.x - r, w.y - r); ctx.lineTo(w.x + r, w.y + r);
+    ctx.moveTo(w.x + r, w.y - r); ctx.lineTo(w.x - r, w.y + r); ctx.stroke();
+    ctx.fillStyle = "#FF3B30"; ctx.font = "italic 900 20px system-ui, sans-serif"; ctx.textAlign = "center";
+    ctx.fillText("+5s", w.x, w.y - r - 10);
     ctx.restore();
     if (now - state.wrongMark.t < 120) { ctx.fillStyle = "rgba(255,40,40,0.10)"; ctx.fillRect(0, 0, CW, CH); }
   }
-  // Round-complete banner (drawn on canvas, taps ignored in this phase)
+  // Round-complete banner (pop-art band; taps ignored in this phase)
   if (state.phase === "roundComplete") {
-    ctx.fillStyle = "rgba(8,14,30,0.55)"; ctx.fillRect(0, CH * 0.40, CW, CH * 0.20);
-    ctx.fillStyle = "#FFD94D"; ctx.textAlign = "center";
+    const bh = CH * 0.17, by = CH / 2 - bh / 2;
+    ctx.fillStyle = "#FF961F"; ctx.fillRect(0, by, CW, bh);
+    if (squigPattern) { ctx.save(); ctx.globalAlpha = 0.5; ctx.fillStyle = squigPattern; ctx.fillRect(0, by, CW, bh); ctx.restore(); }
+    ctx.fillStyle = "#141414"; ctx.fillRect(0, by, CW, 4); ctx.fillRect(0, by + bh - 4, CW, 4);
+    ctx.textAlign = "center"; ctx.textBaseline = "middle";
     const bannerText = state.level ? state.level.name + " Complete!" : "Round " + state.round + " Complete!";
-    ctx.font = "800 34px system-ui, sans-serif";
+    ctx.font = "italic 900 32px \"Arial Black\", \"Segoe UI\", system-ui, sans-serif";
     const bw = ctx.measureText(bannerText).width;
-    if (bw > CW * 0.94) ctx.font = "800 " + Math.floor(34 * (CW * 0.94) / bw) + "px system-ui, sans-serif"; // shrink-to-fit long level names
-    ctx.fillText(bannerText, CW / 2, CH / 2 - 6);
-    ctx.fillStyle = "#FFFFFF"; ctx.font = "700 17px system-ui, sans-serif";
-    ctx.fillText(state.round >= TOTAL_ROUNDS ? "Finishing…" : "Next round coming up…", CW / 2, CH / 2 + 28);
+    if (bw > CW * 0.94) ctx.font = "italic 900 " + Math.floor(32 * (CW * 0.94) / bw) + "px \"Arial Black\", \"Segoe UI\", system-ui, sans-serif"; // shrink-to-fit long level names
+    ctx.lineWidth = 6; ctx.strokeStyle = "#141414"; ctx.strokeText(bannerText, CW / 2, CH / 2 - 14);
+    ctx.fillStyle = "#FFD21F"; ctx.fillText(bannerText, CW / 2, CH / 2 - 14);
+    ctx.fillStyle = "#141414"; ctx.font = "italic 700 16px system-ui, sans-serif";
+    ctx.fillText(state.round >= TOTAL_ROUNDS ? "Finishing\u2026" : "Next round coming up\u2026", CW / 2, CH / 2 + 24);
+    ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
   }
 }
 
@@ -585,6 +766,7 @@ const state = {
   pauseStartMs: 0,
   roundCompleteAt: 0,
   wrongMark: null,
+  divider: "FIND 5 DIFFERENCES",
   totalSec: 0,
   score: 0
 };
@@ -613,7 +795,7 @@ function startHandmadeRound(L) {
   layoutHandmadeDiffs();
   state.foundCount = 0;
   state.phase = "playing";
-  document.getElementById("dividerLabel").textContent = L.divider;
+  state.divider = L.divider;
   publishDbg();
   updateHud(performance.now());
 }
@@ -627,7 +809,7 @@ function startRound(round, seed) {
   }
   state.level = null;
   state.beach = false;
-  document.getElementById("dividerLabel").textContent = "FIND 5 DIFFERENCES";
+  state.divider = "FIND 5 DIFFERENCES";
   state.scene = generateScene(seed, round);
   const muts = buildMutations(state.scene, seed, round);
   state.bottomObjects = buildBottomObjects(state.scene, muts);
@@ -672,11 +854,9 @@ function fmtTime(sec) {
 }
 
 function updateHud(now) {
-  document.getElementById("hudRound").textContent = state.level ? state.level.hud : "Round " + state.round + "/" + TOTAL_ROUNDS;
-  document.getElementById("hudFound").textContent = "Found " + state.foundCount + "/" + (state.diffs.length || DIFFS_PER_ROUND);
-  const t = document.getElementById("hudTime");
-  t.textContent = fmtTime(elapsedSec(now));
-  t.classList.toggle("warn", state.wrongMark && now - state.wrongMark.t < 600);
+  // HUD is drawn on the canvas now (hanging sign = found counter, blue bar =
+  // time/progress, frame tags = round). Kept as a no-op so existing call
+  // sites stay valid; all state reads happen in the chrome draw functions.
 }
 
 // ---------------- Debug hook (automated verification) ----------------
@@ -703,6 +883,7 @@ function publishDbg() {
     penalty: state.penaltySec,
     score: state.phase === "gameOver" ? state.score : computeScore(elapsedSec(now), state.round - 1 + (state.phase !== "menu" ? state.foundCount / DIFFS_PER_ROUND : 0)),
     canvasW: CW, canvasH: CH, panelW: PW, panelH: PH,
+    panelX: PX, panelY1: PY1, panelY2: PY2,
     objectCount: state.scene ? state.scene.objects.length : 0,
     totalSec: state.totalSec
   };
@@ -711,7 +892,7 @@ window.__dbg = { phase: "menu", round: 1, foundCount: 0, diffs: [], elapsed: 0, 
 
 // ---------------- Input ----------------
 function markFound(d, now) {
-  d.found = true; state.foundCount++;
+  d.found = true; d.foundAt = now; state.foundCount++;
   publishDbg(); updateHud(now);
   if (state.foundCount >= state.diffs.length) {
     state.phase = "roundComplete";
@@ -723,8 +904,14 @@ function markFound(d, now) {
 function handleTap(cx, cy) {
   const now = performance.now();
   if (state.phase !== "playing") return;
-  // Convert canvas coords -> panel-relative coords (either panel works)
-  const px = cx, py = cy % PH;
+  // Convert canvas coords -> panel-relative coords (either panel works).
+  // Taps on the orange frame (header, footer, margins, gap) are ignored.
+  let py, panelIdx;
+  if (cy >= PY1 && cy < PY1 + PH) { py = cy - PY1; panelIdx = 0; }
+  else if (cy >= PY2 && cy < PY2 + PH) { py = cy - PY2; panelIdx = 1; }
+  else return;
+  const px = cx - PX;
+  if (px < 0 || px > PW) return;
   if (state.level) {
     // Hit-test in image-normalised space: exact under the letterbox fit.
     // A tap in the letterbox bars lands outside 0..1 and counts as wrong.
@@ -746,7 +933,7 @@ function handleTap(cx, cy) {
   }
   // Wrong tap: +5s penalty + red X
   state.penaltySec += WRONG_PENALTY_SEC;
-  state.wrongMark = { x: px, yCanvas: cy, t: now };
+  state.wrongMark = { x: px, y: py, panel: panelIdx, t: now };
   publishDbg(); updateHud(now);
 }
 canvas.addEventListener("pointerdown", e => {
@@ -771,20 +958,20 @@ document.getElementById("againBtn").addEventListener("click", startGame);
 function frame(now) {
   ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
   ctx.clearRect(0, 0, CW, CH);
+  drawChromeBase();
+  if (state.phase !== "menu") { drawSign(now); drawTimerBar(); drawDividerPill(); }
   if (state.level && state.phase !== "menu") {
-    drawHandmadePanel(state.level.imgA, 0);
-    drawHandmadePanel(state.level.imgB, PH);
-    // Panel divider
-    ctx.fillStyle = "#20304F"; ctx.fillRect(0, PH - 2, CW, 4);
+    panelFrame(PX, PY1);
+    drawHandmadePanel(state.level.imgA, PX, PY1);
+    panelFrame(PX, PY2);
+    drawHandmadePanel(state.level.imgB, PX, PY2);
     drawMarkers(now);
   } else if (state.scene) {
-    drawPanel(state.scene.objects, state.scene.bg, 0, now);
-    drawPanel(state.bottomObjects, state.scene.bg, PH, now);
-    // Panel divider
-    ctx.fillStyle = "#20304F"; ctx.fillRect(0, PH - 2, CW, 4);
+    panelFrame(PX, PY1);
+    drawPanel(state.scene.objects, state.scene.bg, PX, PY1);
+    panelFrame(PX, PY2);
+    drawPanel(state.bottomObjects, state.scene.bg, PX, PY2);
     drawMarkers(now);
-  } else {
-    ctx.fillStyle = "#7EC8F7"; ctx.fillRect(0, 0, CW, CH);
   }
   if (state.phase === "roundComplete" && now - state.roundCompleteAt > 1800) {
     state.pausedMs += now - state.pauseStartMs;
