@@ -1,0 +1,543 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>MYSTERY CUP! — the cupcake bake-off</title>
+<meta name="description" content="Pick a cupcake, find the surprise filling! Buffs, curses, sneak peeks and a sneaky chef. Survive 10 rounds to win the bake-off.">
+<style>
+  html,body{margin:0;padding:0;height:100%;background:#2b1608;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+  #wrap{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+  canvas{display:block}
+  .overlay{position:fixed;inset:0;z-index:1100;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;box-sizing:border-box}
+  .hidden{display:none!important}
+  h1{font-family:"Avenir Next","Trebuchet MS",system-ui,sans-serif;font-size:52px;margin:0 0 6px;color:#fff;text-shadow:0 4px 0 #c2437e,0 8px 24px rgba(0,0,0,.45);letter-spacing:1px}
+  .sub{font-family:"Avenir Next","Trebuchet MS",system-ui,sans-serif;color:#ffe9c9;font-size:19px;font-weight:600;margin:0 0 18px;text-shadow:0 2px 8px rgba(0,0,0,.5);max-width:340px;line-height:1.35}
+  .rules{font-family:system-ui,sans-serif;color:#fff3df;font-size:15px;line-height:1.5;background:rgba(59,26,8,.55);border:2px solid rgba(255,255,255,.25);border-radius:16px;padding:12px 16px;max-width:330px;margin:0 0 22px}
+  .bigbtn{font-family:"Avenir Next","Trebuchet MS",system-ui,sans-serif;font-size:26px;font-weight:800;color:#5b2400;background:linear-gradient(180deg,#ffd94d,#ffb52e);border:none;border-radius:999px;padding:16px 46px;box-shadow:0 6px 0 #c77f0a,0 12px 28px rgba(0,0,0,.4);cursor:pointer;letter-spacing:.5px}
+  .bigbtn:active{transform:translateY(4px);box-shadow:0 2px 0 #c77f0a}
+  .best{font-family:system-ui,sans-serif;color:#ffd9ec;font-size:15px;font-weight:700;margin-top:16px;text-shadow:0 2px 6px rgba(0,0,0,.5)}
+  #results h1{font-size:44px}
+  .stat{font-family:system-ui,sans-serif;color:#fff;font-size:20px;font-weight:700;margin:3px 0;text-shadow:0 2px 8px rgba(0,0,0,.5)}
+</style>
+</head>
+<body>
+<div id="wrap"><canvas id="c"></canvas></div>
+
+<div class="overlay" id="menu">
+  <h1>MYSTERY CUP!</h1>
+  <p class="sub">Pick a cupcake. Find the surprise filling.<br>Yummy = points. Yuck = trouble!</p>
+  <div class="rules">🧁 Survive <b>10 rounds</b> to win the bake-off<br>❤️ You have <b>3 hearts</b> — chili &amp; splats cost one<br>👀 <b>2 sneak peeks</b> per run — use them wisely<br>👨‍🍳 From round 6, the chef <b>shuffles</b> after a peek!</div>
+  <button class="bigbtn" id="playBtn">▶ START BAKING</button>
+  <div class="best" id="bestLine"></div>
+</div>
+
+<div class="overlay hidden" id="results">
+  <h1 id="resTitle">🏆 BAKE-OFF CHAMPION!</h1>
+  <div class="stat" id="resScore"></div>
+  <div class="stat" id="resRounds"></div>
+  <div class="stat" id="resBest"></div>
+  <div style="height:20px"></div>
+  <button class="bigbtn" id="againBtn">↻ BAKE AGAIN</button>
+</div>
+
+<script>
+"use strict";
+// ============ MYSTERY CUP! — pick a cupcake, survive the bake-off ============
+const W = 390, H = 844;
+const cv = document.getElementById('c'), ctx = cv.getContext('2d');
+let DPR = 1;
+function fit(){
+  DPR = Math.min(window.devicePixelRatio||1, 2.5);
+  const s = Math.min(innerWidth/W, innerHeight/H);
+  cv.width = W*DPR; cv.height = H*DPR;
+  cv.style.width = (W*s)+'px'; cv.style.height = (H*s)+'px';
+}
+addEventListener('resize', fit); fit();
+function toGame(e){
+  const r = cv.getBoundingClientRect();
+  return { x:(e.clientX-r.left)/r.width*W, y:(e.clientY-r.top)/r.height*H };
+}
+
+// ---------- audio: soft synthesized WebAudio, no files, no voices ----------
+let AC = null, master = null;
+function audioInit(){
+  if (AC) { if (AC.state==='suspended') AC.resume(); return; }
+  try{
+    AC = new (window.AudioContext||window.webkitAudioContext)();
+    master = AC.createGain(); master.gain.value = 0.5; master.connect(AC.destination);
+    if (navigator.audioSession) navigator.audioSession.type = 'playback';
+    const b = AC.createBuffer(1,1,AC.sampleRate), s = AC.createBufferSource();
+    s.buffer = b; s.connect(master); s.start();
+  }catch(e){ AC = null; }
+}
+function tone(f, t0, dur, type, vol, slideTo){
+  if(!AC) return;
+  const o = AC.createOscillator(), g = AC.createGain(), t = AC.currentTime + t0;
+  o.type = type||'sine'; o.frequency.setValueAtTime(f, t);
+  if (slideTo) o.frequency.exponentialRampToValueAtTime(slideTo, t+dur);
+  g.gain.setValueAtTime(0, t);
+  g.gain.linearRampToValueAtTime(vol, t+0.012);
+  g.gain.exponentialRampToValueAtTime(0.0001, t+dur);
+  o.connect(g); g.connect(master); o.start(t); o.stop(t+dur+0.05);
+}
+function noiseBurst(t0, dur, vol, freq){
+  if(!AC) return;
+  const len = Math.max(1,(AC.sampleRate*dur)|0), buf = AC.createBuffer(1,len,AC.sampleRate), d = buf.getChannelData(0);
+  for(let i=0;i<len;i++) d[i] = (Math.random()*2-1)*(1-i/len);
+  const s = AC.createBufferSource(); s.buffer = buf;
+  const f = AC.createBiquadFilter(); f.type='lowpass'; f.frequency.value = freq||800;
+  const g = AC.createGain(); g.gain.value = vol;
+  s.connect(f); f.connect(g); g.connect(master); s.start(AC.currentTime+t0);
+}
+const sfx = {
+  pop(){ tone(520,0,0.12,'triangle',0.35,880); noiseBurst(0,0.05,0.12,2400); },
+  buff(){ [523,659,784,1047].forEach((f,i)=>tone(f,i*0.07,0.22,'triangle',0.30)); },
+  gold(){ [523,659,784,1047,1319].forEach((f,i)=>tone(f,i*0.06,0.26,'triangle',0.32)); },
+  curse(){ tone(220,0,0.25,'sawtooth',0.10,110); noiseBurst(0,0.18,0.25,500); },
+  shield(){ tone(880,0,0.18,'sine',0.3); tone(1175,0.08,0.22,'sine',0.28); },
+  peek(){ tone(740,0,0.1,'sine',0.2,990); },
+  shuffle(){ [0,0.06,0.12].forEach(t=>noiseBurst(t,0.07,0.10,1600)); },
+  win(){ [523,659,784,1047,784,1047,1319].forEach((f,i)=>tone(f,i*0.11,0.3,'triangle',0.32)); },
+  lose(){ [392,330,262,196].forEach((f,i)=>tone(f,i*0.14,0.3,'triangle',0.28)); }
+};
+addEventListener('pointerdown', audioInit, {passive:true});
+document.addEventListener('visibilitychange', ()=>{ if(!document.hidden) audioInit(); });
+
+// ---------- game data ----------
+const BUFFS = [
+  {kind:'star',   name:'Strawberry Star!', base:100},
+  {kind:'gold',   name:'GOLDEN CUPCAKE!',  base:250},
+  {kind:'shield', name:'Sprinkle Shield!', base:40},
+  {kind:'heart',  name:'Extra Heart!',     base:40},
+  {kind:'multi',  name:'Frosting ×2!',     base:40},
+];
+const CURSES = [
+  {kind:'broccoli', name:'Broccoli?! Yuck!', base:-75},
+  {kind:'chili',    name:'Chili-SpicY! 🌶',  base:0, heart:true},
+  {kind:'splat',    name:'Cream Splat!',     base:0, heart:true},
+];
+const FROST = ['#ff7eb6','#ffb52e','#7ed6a5','#6ec6ff','#c39bff','#ff8a5c'];
+const BANNERS = [
+  'The cupcakes are fresh out of the oven…',
+  'Smells delicious. Mostly.',
+  'The chef is watching you pick…',
+  'Round 4 — the chef is getting sneaky…',
+  'Sprinkles everywhere. Stay sharp!',
+  'Round 6 — the chef shuffles after a peek!',
+  'The oven is HOT now. Choose well!',
+  'Round 8 — almost there, baker!',
+  'Round 9 — the final tray wobbles…',
+  'LAST ROUND — bake-off glory awaits!'
+];
+const rnd = (a,b)=>a+Math.random()*(b-a);
+const irnd = (a,b)=>Math.floor(rnd(a,b+1));
+function shuffleArr(a){ for(let i=a.length-1;i>0;i--){ const j=irnd(0,i); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+
+// ---------- state ----------
+let state = 'menu'; // menu | play | over
+let score, hearts, streak, shield, multi, peeks, round, best = {score:0, rounds:0};
+try{ best = JSON.parse(localStorage.getItem('mysteryCupBest')||'{"score":0,"rounds":0}'); }catch(e){}
+let cups = [], phase = 'banner', phaseT = 0, bannerTxt = '';
+let peekMode = false, peekUsedRound = false, revealedCup = null;
+let floats = [], parts = [], confetti = [], shake = 0, winRun = false;
+let elapsed = 0;
+
+function cupsForRound(r){ return r<=2?3 : r<=5?4 : 5; }
+function cursesForRound(r,n){
+  if (r<=2) return 1;
+  if (r<=5) return irnd(1,2);
+  if (r<=8) return 2;
+  return irnd(2,3);
+}
+function layout(n){
+  // positions on a two-tier cake stand
+  if (n===3) return [{x:85,y:452},{x:195,y:432},{x:305,y:452}];
+  if (n===4) return [{x:95,y:415},{x:295,y:415},{x:95,y:560},{x:295,y:560}];
+  return [{x:75,y:405},{x:195,y:388},{x:315,y:405},{x:120,y:565},{x:270,y:565}];
+}
+function setupRound(){
+  const n = cupsForRound(round), nc = cursesForRound(round, n);
+  const fillings = [];
+  for(let i=0;i<nc;i++) fillings.push({...CURSES[irnd(0,CURSES.length-1)], curse:true});
+  while(fillings.length<n) fillings.push({...BUFFS[irnd(0,BUFFS.length-1)], curse:false});
+  shuffleArr(fillings);
+  const pos = layout(n);
+  cups = fillings.map((f,i)=>({ ...f, x:pos[i].x, y:pos[i].y, tx:pos[i].x, ty:pos[i].y,
+    frost:FROST[irnd(0,FROST.length-1)], lift:0, squash:0, revealed:false, peekLift:0, anim:0 }));
+  peekUsedRound = false; peekMode = false; revealedCup = null;
+  bannerTxt = 'Round '+round+' — '+BANNERS[round-1];
+  phase = 'banner'; phaseT = 0;
+}
+function startRun(){
+  score = 0; hearts = 3; streak = 0; shield = false; multi = false;
+  peeks = 2; round = 1; winRun = false; floats = []; parts = []; confetti = [];
+  state = 'play'; setupRound();
+  document.getElementById('menu').classList.add('hidden');
+  document.getElementById('results').classList.add('hidden');
+}
+function endRun(won){
+  winRun = won; state = 'over';
+  if (score>best.score) best.score = score;
+  if (round>best.rounds) best.rounds = round;
+  try{ localStorage.setItem('mysteryCupBest', JSON.stringify(best)); }catch(e){}
+  if (won){ sfx.win(); for(let i=0;i<130;i++) confetti.push({x:rnd(0,W),y:rnd(-H,0),w:rnd(5,10),h:rnd(8,15),vy:rnd(120,260),vx:rnd(-30,30),rot:rnd(0,6.3),vr:rnd(-3,3),col:FROST[irnd(0,5)]}); }
+  else sfx.lose();
+  setTimeout(()=>{
+    document.getElementById('resTitle').textContent = won ? '🏆 BAKE-OFF CHAMPION!' : '🧁 THE BAKE-OFF ENDS…';
+    document.getElementById('resScore').textContent = 'Score: '+score;
+    document.getElementById('resRounds').textContent = won ? 'You survived all 10 rounds!' : 'You reached round '+round+' of 10';
+    document.getElementById('resBest').textContent = 'Best: '+best.score+' pts · round '+best.rounds;
+    document.getElementById('results').classList.remove('hidden');
+  }, won?1400:700);
+}
+
+// ---------- effects ----------
+function burst(x,y,col,n,power){
+  for(let i=0;i<(n||14);i++){ const a=rnd(0,6.28), v=rnd(40,power||170);
+    parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-60,life:rnd(.4,.8),t:0,col,r:rnd(2,4.5)}); }
+}
+function splat(x,y){
+  for(let i=0;i<16;i++){ const a=rnd(0,6.28), v=rnd(30,150);
+    parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v+40,life:rnd(.4,.9),t:0,col:Math.random()<.5?'#58b947':'#3e8e33',r:rnd(3,8)}); }
+}
+function floatText(x,y,txt,col){ floats.push({x,y,txt,col,t:0}); }
+
+// ---------- game actions ----------
+function doPeek(cup){
+  peeks--; peekUsedRound = true; peekMode = false; sfx.peek();
+  cup.peekLift = 1; // animated in update: up 1s then down
+  cup.peekT = 0;
+  phase = 'peeking'; phaseT = 0; peekCupRef = cup;
+}
+let peekCupRef = null;
+function afterPeek(){
+  if (round>=6){
+    // CHEF SHUFFLE: swap positions once
+    sfx.shuffle();
+    const pos = cups.map(c=>({x:c.x,y:c.y}));
+    shuffleArr(pos);
+    cups.forEach((c,i)=>{ c.tx = pos[i].x; c.ty = pos[i].y; });
+    floatText(W/2, 300, '👨‍🍳 CHEF SHUFFLE!', '#ffd94d');
+    phase = 'shuffling'; phaseT = 0;
+  } else { phase = 'pick'; }
+}
+function reveal(cup){
+  cup.revealed = true; revealedCup = cup; phase = 'reveal'; phaseT = 0;
+  sfx.pop();
+  let mult = 1;
+  if (!cup.curse){
+    streak++;
+    if (cup.kind==='star'||cup.kind==='gold'){
+      let pts = cup.base * (1 + 0.25*Math.min(streak-1,6));
+      if (multi){ pts *= 2; multi = false; floatText(cup.x, cup.y-118, 'FROSTING ×2!', '#ff7eb6'); }
+      pts = Math.round(pts); score += pts;
+      floatText(cup.x, cup.y-88, '+'+pts, '#2f9e44');
+      if (streak>=2) floatText(cup.x, cup.y-60, 'Streak ×'+(1+0.25*Math.min(streak-1,6)).toFixed(2).replace(/\.?0+$/,''), '#e8890c');
+    } else {
+      score += cup.base; floatText(cup.x, cup.y-88, '+'+cup.base, '#2f9e44');
+      if (cup.kind==='shield'){ shield = true; sfx.shield(); }
+      if (cup.kind==='heart'){ if (hearts<5) hearts++; else score += 50; }
+      if (cup.kind==='multi'){ multi = true; }
+    }
+    floatText(cup.x, cup.y-140, cup.name, '#7a3b00');
+    burst(cup.x, cup.y-70, cup.kind==='gold' ? '#ffd94d' : '#fff3b0', cup.kind==='gold'?26:16, 200);
+    if (cup.kind==='gold') sfx.gold(); else sfx.buff();
+  } else {
+    streak = 0;
+    if (shield){
+      shield = false;
+      floatText(cup.x, cup.y-120, '🛡 SHIELD BLOCKED IT!', '#1c7ed6');
+      floatText(cup.x, cup.y-88, cup.name, '#c92a2a');
+      sfx.shield();
+    } else if (cup.heart){
+      hearts--; shake = 10;
+      floatText(cup.x, cup.y-120, cup.name, '#c92a2a');
+      floatText(cup.x, cup.y-88, '−1 ❤️', '#c92a2a');
+      splat(cup.x, cup.y-60); sfx.curse();
+    } else {
+      score = Math.max(0, score + cup.base);
+      floatText(cup.x, cup.y-120, cup.name, '#2b8a3e');
+      floatText(cup.x, cup.y-88, cup.base+' pts', '#c92a2a');
+      splat(cup.x, cup.y-60); sfx.curse();
+    }
+  }
+}
+function nextAfterReveal(){
+  if (hearts<=0){ endRun(false); return; }
+  if (round>=10){ endRun(true); return; }
+  round++; setupRound();
+}
+
+// ---------- input ----------
+const PEEK_BTN = {x:105, y:782, w:170, h:48};
+const PICK_HINT_Y = 250;
+cv.addEventListener('pointerdown', e=>{
+  e.preventDefault(); audioInit();
+  if (state!=='play') return;
+  const p = toGame(e);
+  if (phase==='pick'){
+    if (p.x>PEEK_BTN.x-PEEK_BTN.w/2 && p.x<PEEK_BTN.x+PEEK_BTN.w/2 && p.y>PEEK_BTN.y-PEEK_BTN.h/2 && p.y<PEEK_BTN.y+PEEK_BTN.h/2){
+      if (peeks>0 && !peekUsedRound){ peekMode = !peekMode; sfx.peek(); }
+      return;
+    }
+    for (const cup of cups){
+      if (Math.abs(p.x-cup.x)<52 && p.y>cup.y-78 && p.y<cup.y+48){
+        if (peekMode){ doPeek(cup); }
+        else reveal(cup);
+        return;
+      }
+    }
+    if (peekMode) peekMode = false;
+  }
+}, {passive:false});
+document.addEventListener('gesturestart', e=>e.preventDefault());
+document.addEventListener('dblclick', e=>e.preventDefault());
+document.getElementById('playBtn').addEventListener('click', ()=>{ audioInit(); startRun(); });
+document.getElementById('againBtn').addEventListener('click', ()=>{ audioInit(); startRun(); });
+function refreshBestLine(){
+  document.getElementById('bestLine').textContent = best.score>0 ? ('🏅 Best: '+best.score+' pts · round '+best.rounds) : '';
+}
+refreshBestLine();
+
+// ---------- drawing ----------
+function drawCupcake(x, y, frost, squash){
+  const sq = squash||0, wob = 1+0.18*sq, hgt = 1-0.22*sq;
+  ctx.save(); ctx.translate(x,y); ctx.scale(wob,hgt);
+  // wrapper
+  ctx.fillStyle = '#e8a13c';
+  ctx.beginPath(); ctx.moveTo(-26,0); ctx.lineTo(26,0); ctx.lineTo(19,34); ctx.lineTo(-19,34); ctx.closePath(); ctx.fill();
+  ctx.strokeStyle = 'rgba(160,90,10,.55)'; ctx.lineWidth = 2;
+  for(let i=-2;i<=2;i++){ ctx.beginPath(); ctx.moveTo(i*10-3,3); ctx.lineTo(i*8-2,31); ctx.stroke(); }
+  // frosting swirl
+  ctx.fillStyle = frost;
+  ctx.beginPath(); ctx.ellipse(0,-6,30,15,0,0,6.29); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(0,-18,22,13,0,0,6.29); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(0,-29,13,10,0,0,6.29); ctx.fill();
+  // cherry
+  ctx.fillStyle = '#e03131'; ctx.beginPath(); ctx.arc(0,-40,6.5,0,6.29); ctx.fill();
+  ctx.fillStyle = 'rgba(255,255,255,.65)'; ctx.beginPath(); ctx.arc(-2,-42,2.2,0,6.29); ctx.fill();
+  // sprinkles
+  const cols=['#fff','#ffd94d','#6ec6ff','#fff'];
+  for(let i=0;i<6;i++){ ctx.fillStyle=cols[i%4]; ctx.save(); ctx.translate(-20+i*8, -14-((i*7)%14)); ctx.rotate(i*1.1); ctx.fillRect(-3,-1.2,6,2.4); ctx.restore(); }
+  ctx.restore();
+}
+function drawCloche(x, y, lift){
+  const ly = y - lift*74, tilt = lift*0.35;
+  ctx.save(); ctx.translate(x, ly); ctx.rotate(tilt*(x<W/2? -1:1)*0.4);
+  // dome
+  const g = ctx.createLinearGradient(-40,-78,40,-10);
+  g.addColorStop(0,'#e9edf2'); g.addColorStop(.5,'#c3ccd6'); g.addColorStop(1,'#9aa7b5');
+  ctx.fillStyle = g;
+  ctx.beginPath(); ctx.arc(0,6,44,Math.PI,0); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = '#8d9aa9'; ctx.fillRect(-47,4,94,7);
+  ctx.fillStyle = '#ffd94d'; ctx.beginPath(); ctx.arc(0,-42,7,0,6.29); ctx.fill();
+  ctx.strokeStyle = '#7c8a99'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(0,-42,7,0,6.29); ctx.stroke();
+  ctx.fillStyle = 'rgba(255,255,255,.5)';
+  ctx.beginPath(); ctx.ellipse(-20,-18,7,16,0.5,0,6.29); ctx.fill();
+  ctx.restore();
+}
+function drawFillingIcon(kind, x, y, s){
+  ctx.save(); ctx.translate(x,y); ctx.scale(s,s);
+  ctx.lineWidth = 2.5; ctx.strokeStyle = 'rgba(90,40,0,.35)';
+  if (kind==='star'){
+    ctx.fillStyle = '#ff5d8f'; ctx.beginPath();
+    for(let i=0;i<5;i++){ const a=-Math.PI/2+i*1.2566, a2=a+0.628;
+      ctx.lineTo(Math.cos(a)*17,Math.sin(a)*17); ctx.lineTo(Math.cos(a2)*8,Math.sin(a2)*8); }
+    ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.fillStyle='#ffe3ee'; ctx.beginPath(); ctx.arc(0,0,4.5,0,6.29); ctx.fill();
+  } else if (kind==='gold'){
+    const g = ctx.createRadialGradient(0,0,2,0,0,22); g.addColorStop(0,'#fff3b0'); g.addColorStop(1,'#f5a301');
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0,0,20,0,6.29); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#fff'; ctx.font = 'bold 17px system-ui'; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillText('★',0,1);
+  } else if (kind==='shield'){
+    ctx.fillStyle = '#4dabf7'; ctx.beginPath();
+    ctx.moveTo(0,-18); ctx.lineTo(15,-12); ctx.lineTo(15,2); ctx.quadraticCurveTo(15,14,0,20);
+    ctx.quadraticCurveTo(-15,14,-15,2); ctx.lineTo(-15,-12); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.fillStyle='#fff'; ctx.font='bold 15px system-ui'; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillText('✓',0,1);
+  } else if (kind==='heart'){
+    ctx.fillStyle = '#ff4d6d'; ctx.beginPath();
+    ctx.moveTo(0,16); ctx.bezierCurveTo(-24,-2,-13,-19,0,-8); ctx.bezierCurveTo(13,-19,24,-2,0,16);
+    ctx.fill(); ctx.stroke();
+  } else if (kind==='multi'){
+    ctx.fillStyle = '#b197fc'; ctx.beginPath(); ctx.arc(0,0,19,0,6.29); ctx.fill(); ctx.stroke();
+    ctx.fillStyle='#fff'; ctx.font='bold 15px system-ui'; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillText('×2',0,1);
+  } else if (kind==='broccoli'){
+    ctx.fillStyle = '#74b816'; [-9,0,9].forEach(dx=>{ ctx.beginPath(); ctx.arc(dx,-7-Math.abs(dx)*0.3,9,0,6.29); ctx.fill(); });
+    ctx.fillStyle = '#a9c98a'; ctx.beginPath(); ctx.moveTo(-4,0); ctx.lineTo(4,0); ctx.lineTo(7,17); ctx.lineTo(-7,17); ctx.closePath(); ctx.fill();
+  } else if (kind==='chili'){
+    ctx.fillStyle = '#e03131'; ctx.beginPath();
+    ctx.moveTo(-6,-12); ctx.quadraticCurveTo(16,-8,12,8); ctx.quadraticCurveTo(8,20,-8,15);
+    ctx.quadraticCurveTo(2,6,-2,-2); ctx.quadraticCurveTo(-8,-6,-6,-12); ctx.fill(); ctx.stroke();
+    ctx.strokeStyle = '#2b8a3e'; ctx.lineWidth = 3.5; ctx.beginPath(); ctx.moveTo(-6,-12); ctx.quadraticCurveTo(-4,-19,3,-20); ctx.stroke();
+  } else if (kind==='splat'){
+    ctx.fillStyle = '#f8f0e3'; ctx.beginPath();
+    for(let i=0;i<8;i++){ const a=i*0.785, r=11+((i*5)%8); ctx.lineTo(Math.cos(a)*r,Math.sin(a)*r); }
+    ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.fillStyle='#e7d8bd'; ctx.beginPath(); ctx.arc(0,0,6,0,6.29); ctx.fill();
+  }
+  ctx.restore();
+}
+function drawBackdrop(t){
+  // wall
+  const g = ctx.createLinearGradient(0,0,0,H);
+  g.addColorStop(0,'#5a2d12'); g.addColorStop(.45,'#8a4d1f'); g.addColorStop(.78,'#a8642a'); g.addColorStop(1,'#6e3c14');
+  ctx.fillStyle = g; ctx.fillRect(0,0,W,H);
+  // shelf silhouettes
+  ctx.fillStyle = 'rgba(46,20,4,.5)';
+  ctx.fillRect(18,150,W-36,10); ctx.fillRect(18,238,W-36,10);
+  const jar = (x,y,w,h,c)=>{ ctx.fillStyle=c; ctx.beginPath(); ctx.roundRect(x,y,w,h,6); ctx.fill(); ctx.fillStyle='rgba(46,20,4,.65)'; ctx.fillRect(x+3,y-6,w-6,7); };
+  jar(36,104,34,46,'rgba(255,217,77,.35)'); jar(84,112,26,38,'rgba(255,126,182,.35)');
+  jar(280,106,30,44,'rgba(126,214,165,.35)'); jar(322,114,24,36,'rgba(110,198,255,.35)');
+  jar(120,196,30,42,'rgba(255,138,92,.35)'); jar(238,198,28,40,'rgba(195,155,255,.35)');
+  // hanging lamps with glow
+  [70,195,320].forEach((lx,i)=>{
+    const sway = Math.sin(t*0.7+i*2)*3;
+    ctx.strokeStyle = 'rgba(30,14,2,.8)'; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(lx,0); ctx.lineTo(lx+sway,58); ctx.stroke();
+    const rg = ctx.createRadialGradient(lx+sway,86,4,lx+sway,86,86);
+    rg.addColorStop(0,'rgba(255,214,120,.55)'); rg.addColorStop(1,'rgba(255,214,120,0)');
+    ctx.fillStyle = rg; ctx.beginPath(); ctx.arc(lx+sway,86,86,0,6.29); ctx.fill();
+    ctx.fillStyle = '#3a1c05'; ctx.beginPath(); ctx.moveTo(lx+sway-20,74); ctx.lineTo(lx+sway+20,74); ctx.lineTo(lx+sway+9,52); ctx.lineTo(lx+sway-9,52); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#ffd873'; ctx.beginPath(); ctx.arc(lx+sway,76,7,0,6.29); ctx.fill();
+  });
+  // bunting
+  const cols = ['#ff7eb6','#ffd94d','#7ed6a5','#6ec6ff','#c39bff'];
+  ctx.strokeStyle = 'rgba(30,14,2,.6)'; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(0,268); ctx.quadraticCurveTo(W/2,306,W,268); ctx.stroke();
+  for(let i=0;i<9;i++){ const bx = 22+i*43, by = 274+Math.sin(i/8*Math.PI)*16;
+    ctx.fillStyle = cols[i%5]; ctx.beginPath(); ctx.moveTo(bx-11,by); ctx.lineTo(bx+11,by); ctx.lineTo(bx,by+20); ctx.closePath(); ctx.fill(); }
+  // counter
+  const cg = ctx.createLinearGradient(0,640,0,H);
+  cg.addColorStop(0,'#b57a3e'); cg.addColorStop(1,'#7c4c1c');
+  ctx.fillStyle = cg; ctx.fillRect(0,640,W,H-640);
+  ctx.fillStyle = 'rgba(255,235,200,.25)'; ctx.fillRect(0,640,W,5);
+  // stand shadow + plates
+  ctx.fillStyle = 'rgba(40,18,2,.35)';
+  ctx.beginPath(); ctx.ellipse(W/2,652,168,17,0,0,6.29); ctx.fill();
+}
+function drawStand(){
+  // two-tier stand silhouette under the cup rows
+  ctx.fillStyle = '#d8b26a';
+  ctx.beginPath(); ctx.ellipse(W/2,472,178,20,0,0,6.29); ctx.fill();
+  ctx.fillStyle = '#b98d43'; ctx.fillRect(W/2-7,478,14,58);
+  ctx.beginPath(); ctx.ellipse(W/2,610,150,17,0,0,6.29); ctx.fill();
+  ctx.fillStyle = '#a37c35'; ctx.fillRect(W/2-7,614,14,34);
+  ctx.beginPath(); ctx.ellipse(W/2,652,60,10,0,0,6.29); ctx.fill();
+}
+function drawHeart(x,y,filled,s){
+  ctx.save(); ctx.translate(x,y); ctx.scale(s,s);
+  ctx.fillStyle = filled ? '#ff4d6d' : 'rgba(255,255,255,.22)';
+  ctx.beginPath(); ctx.moveTo(0,11);
+  ctx.bezierCurveTo(-17,-2,-9,-14,0,-6); ctx.bezierCurveTo(9,-14,17,-2,0,11); ctx.fill();
+  ctx.restore();
+}
+function drawHUD(){
+  // top bar
+  ctx.fillStyle = 'rgba(43,18,2,.72)'; ctx.beginPath(); ctx.roundRect(10,10,W-20,86,16); ctx.fill();
+  ctx.fillStyle = '#ffd94d'; ctx.font = '800 25px "Avenir Next","Trebuchet MS",system-ui'; ctx.textAlign='left'; ctx.textBaseline='middle';
+  ctx.fillText('★ '+score, 24, 36);
+  ctx.fillStyle = '#fff'; ctx.font = '700 17px system-ui'; ctx.textAlign='center';
+  ctx.fillText('ROUND '+round+' / 10', W/2, 36);
+  for(let i=0;i<5;i++) drawHeart(306+i*17, 36, i<hearts, 0.85);
+  ctx.fillStyle = '#ffe9c9'; ctx.font = '600 14.5px system-ui'; ctx.textAlign='left';
+  let line2 = '🔥 Streak '+streak;
+  if (shield) line2 += '   🛡 Shield ready';
+  if (multi) line2 += '   🧁 Next pick ×2';
+  ctx.fillText(line2, 24, 68);
+  ctx.textAlign='right'; ctx.fillText('👀 Peeks: '+peeks, W-24, 68);
+  // peek button
+  if (phase==='pick'){
+    const b = PEEK_BTN, active = peeks>0 && !peekUsedRound;
+    ctx.fillStyle = peekMode ? '#ffd94d' : (active ? 'rgba(255,217,77,.92)' : 'rgba(120,120,120,.5)');
+    ctx.beginPath(); ctx.roundRect(b.x-b.w/2, b.y-b.h/2, b.w, b.h, 24); ctx.fill();
+    ctx.fillStyle = '#5b2400'; ctx.font = '800 18px system-ui'; ctx.textAlign='center'; ctx.textBaseline='middle';
+    ctx.fillText(peekMode ? '👀 TAP A CUP!' : '👀 PEEK ('+peeks+')', b.x, b.y+1);
+    ctx.fillStyle = 'rgba(255,255,255,.85)'; ctx.font = '600 14px system-ui';
+    ctx.fillText(peekMode ? 'Pick the cup to peek under…' : 'Tap a cupcake to reveal its filling!', W/2, 712);
+  }
+  if (phase==='banner'){
+    ctx.fillStyle = 'rgba(43,18,2,.82)'; ctx.beginPath(); ctx.roundRect(28,150,W-56,64,16); ctx.fill();
+    ctx.fillStyle = '#ffe9c9'; ctx.font = '700 16.5px system-ui'; ctx.textAlign='center'; ctx.textBaseline='middle';
+    const words = bannerTxt.split(' '); let l1='', l2='';
+    for(const w of words){ if ((l1+' '+w).length<=34) l1+=' '+w; else l2+=' '+w; }
+    ctx.fillText(l1.trim(), W/2, l2?172:182);
+    if (l2) ctx.fillText(l2.trim(), W/2, 194);
+  }
+}
+
+// ---------- update / render ----------
+let last = performance.now();
+function frame(now){
+  const dt = Math.min(0.05,(now-last)/1000); last = now; elapsed += dt;
+  ctx.setTransform(DPR,0,0,DPR,0,0);
+  ctx.save();
+  if (shake>0){ ctx.translate(rnd(-shake,shake), rnd(-shake,shake)); shake = Math.max(0, shake - dt*26); }
+  drawBackdrop(elapsed);
+  if (state!=='menu'){
+    drawStand();
+    // cups sorted so lower rows draw last
+    const sorted = [...cups].sort((a,b)=>a.y-b.y);
+    for (const cup of sorted){
+      // move toward shuffle target
+      cup.x += (cup.tx-cup.x)*Math.min(1,dt*7);
+      cup.y += (cup.ty-cup.y)*Math.min(1,dt*7);
+      if (cup.squash>0) cup.squash = Math.max(0, cup.squash - dt*3.2);
+      const lift = cup.revealed ? Math.min(1, phaseT*3.2) : (cup.peekLift>0 ? Math.sin(Math.min(1,cup.peekT/1.15)*Math.PI) : 0);
+      // plate shadow
+      ctx.fillStyle = 'rgba(40,18,2,.30)';
+      ctx.beginPath(); ctx.ellipse(cup.x, cup.y+40, 46, 9, 0, 0, 6.29); ctx.fill();
+      drawCupcake(cup.x, cup.y, cup.frost, cup.squash);
+      if (cup.revealed || lift>0.25) drawFillingIcon(cup.kind, cup.x, cup.y-86, 1);
+      if (!cup.revealed) drawCloche(cup.x, cup.y+2, lift);
+    }
+    drawHUD();
+  }
+  // particles
+  parts = parts.filter(p=>{ p.t += dt; p.x += p.vx*dt; p.y += p.vy*dt; p.vy += 300*dt;
+    if (p.t<p.life){ ctx.globalAlpha = 1-p.t/p.life; ctx.fillStyle = p.col;
+      ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,6.29); ctx.fill(); ctx.globalAlpha = 1; return true; } return false; });
+  // confetti
+  confetti = confetti.filter(c=>{ c.y += c.vy*dt; c.x += c.vx*dt; c.rot += c.vr*dt;
+    if (c.y<H+20){ ctx.save(); ctx.translate(c.x,c.y); ctx.rotate(c.rot); ctx.fillStyle = c.col; ctx.fillRect(-c.w/2,-c.h/2,c.w,c.h); ctx.restore(); return true; } return false; });
+  // floating texts
+  floats = floats.filter(f=>{ f.t += dt; if (f.t<1.25){ ctx.globalAlpha = 1-Math.max(0,(f.t-0.7)/0.55);
+      ctx.font = '800 19px system-ui'; ctx.textAlign='center'; ctx.textBaseline='middle';
+      ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(60,25,0,.65)'; ctx.strokeText(f.txt, f.x, f.y - f.t*44);
+      ctx.fillStyle = f.col; ctx.fillText(f.txt, f.x, f.y - f.t*44); ctx.globalAlpha = 1; return true; } return false; });
+  ctx.restore();
+
+  // phase machine
+  if (state==='play'){
+    phaseT += dt;
+    if (phase==='banner' && phaseT>1.5){ phase='pick'; phaseT=0; }
+    else if (phase==='peeking'){
+      if (peekCupRef){ peekCupRef.peekT += dt; if (peekCupRef.peekT>0.25 && peekCupRef.squash===0) peekCupRef.squash = 0.7; }
+      if (phaseT>1.2){ if (peekCupRef){ peekCupRef.peekLift = 0; peekCupRef.peekT = 0; } afterPeek(); phaseT = 0; }
+    }
+    else if (phase==='shuffling' && phaseT>0.65){ phase='pick'; phaseT=0; }
+    else if (phase==='reveal'){
+      if (revealedCup && phaseT<0.2) revealedCup.squash = Math.sin(Math.min(1,phaseT/0.45)*Math.PI)*0.9;
+      if (phaseT>1.25){ phase='wait'; nextAfterReveal(); }
+    }
+  }
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+// debug hook for verification (house pattern)
+window.__dbg = {
+  get state(){ return state; }, get phase(){ return phase; },
+  get score(){ return score; }, get hearts(){ return hearts; },
+  get round(){ return round; }, get peeks(){ return peeks; },
+  get cups(){ return cups.map(c=>({kind:c.kind, curse:c.curse, x:c.x, y:c.y, revealed:c.revealed})); },
+  start(){ startRun(); },
+  pick(i){ if (cups[i]) reveal(cups[i]); },
+  peekAt(i){ if (cups[i] && peeks>0 && !peekUsedRound) doPeek(cups[i]); },
+  setHearts(n){ hearts = n; },
+  setRound(n){ round = n; setupRound(); },
+  forcePhase(p){ phase = p; phaseT = 0; }
+};
+</script>
+</body>
+</html>
