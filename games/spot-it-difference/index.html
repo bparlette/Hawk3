@@ -69,7 +69,8 @@
     &#128270; Each round hides exactly <b>5 differences</b> in the bottom picture.<br>
     &#128070; Tap a difference in <b>either</b> picture to ring it in both.<br>
     &#10060; A wrong tap costs <b>+5 seconds</b>.<br>
-    &#9201; Finish all 5 rounds as fast as you can!
+    &#9201; Finish all 5 rounds as fast as you can!<br>
+    &#127958; Then nail the hand-made <b>Beach Bonus</b> finale!
   </div>
   <button class="bigbtn" id="startBtn">TAP TO START</button>
 </div>
@@ -105,11 +106,51 @@ function mulberry32(seed) {
 }
 
 // ---------------- Constants ----------------
-const TOTAL_ROUNDS = 5;
+const TOTAL_ROUNDS = 6; // rounds 1-5 generated + round 6 = hand-made Beach Bonus
 const DIFFS_PER_ROUND = 5;
 const WRONG_PENALTY_SEC = 5;
-const BEST_KEY = "spotItDifferenceBestTimeSec";
-const BEST_SCORE_KEY = "spotItDifferenceBestScore";
+// v2 keys: the run grew a 6th (bonus) round, so old 5-round bests are not comparable
+const BEST_KEY = "spotItDifferenceBestTimeSec2";
+const BEST_SCORE_KEY = "spotItDifferenceBestScore2";
+
+// ---------------- Beach Bonus (hand-made level) ----------------
+// A real generated scene pair (assets/beach_A.png / beach_B.png) with exactly
+// 5 differences, certified by an aligned pixel diff (see level.json in the
+// sprite-forge beach folder). Tap points are image-normalised (0..1 over the
+// 1320x742 picture); radius is in the same normalised space, so hit-testing
+// happens in image space and stays exact under the letterbox fit.
+const BEACH_DIFFS = [
+  { id: "seagull_removed",    label: "Flying seagull removed (center sky)",        x: 0.550, y: 0.261, radius: 0.030 },
+  { id: "chair_blue",         label: "Lifeguard chair changed red to blue",       x: 0.755, y: 0.438, radius: 0.100 },
+  { id: "sun_smaller",        label: "Sun is smaller",                             x: 0.757, y: 0.112, radius: 0.100 },
+  { id: "small_ball_removed", label: "Small ball beside the green towel removed",  x: 0.934, y: 0.779, radius: 0.046 },
+  { id: "extra_palm",         label: "Extra palm tree added",                      x: 0.824, y: 0.299, radius: 0.082 }
+];
+const beachImgA = new Image();
+const beachImgB = new Image();
+let beachImgError = false;
+beachImgA.onerror = beachImgB.onerror = function () { beachImgError = true; };
+beachImgA.src = "assets/beach_A.png";
+beachImgB.src = "assets/beach_B.png";
+function beachReady() {
+  return !beachImgError &&
+    beachImgA.complete && beachImgA.naturalWidth > 0 &&
+    beachImgB.complete && beachImgB.naturalWidth > 0;
+}
+// Letterbox fit of the landscape picture inside one portrait panel.
+function beachLayout() {
+  const iw = beachImgA.naturalWidth || 1320, ih = beachImgA.naturalHeight || 742;
+  const s = Math.min(PW / iw, PH / ih);
+  const w = iw * s, h = ih * s;
+  return { w: w, h: h, ox: (PW - w) / 2, oy: (PH - h) / 2 };
+}
+function layoutBeachDiffs() {
+  const L = beachLayout();
+  state.diffs.forEach(d => {
+    if (d.nx === undefined) return;
+    d.x = L.ox + d.nx * L.w; d.y = L.oy + d.ny * L.h; d.r = d.rN * L.w;
+  });
+}
 
 // Colour palettes per object type: [default, ...alternates for colour mutations]
 const PALETTES = {
@@ -291,6 +332,7 @@ function resize() {
   canvas.style.width = CW + "px"; canvas.style.height = CH + "px";
   PW = CW; PH = CH / 2;
   document.getElementById("dividerLabel").style.top = PH + "px";
+  if (state.beach) layoutBeachDiffs();
   publishDbg();
 }
 window.addEventListener("resize", resize);
@@ -418,6 +460,23 @@ function drawObject(o, u) {
   ctx.restore();
 }
 
+function drawBeachPanel(img, oy) {
+  const L = beachLayout();
+  ctx.save();
+  ctx.translate(0, oy);
+  ctx.beginPath(); ctx.rect(0, 0, PW, PH); ctx.clip();
+  ctx.fillStyle = "#10243A"; ctx.fillRect(0, 0, PW, PH); // letterbox bars
+  if (img.complete && img.naturalWidth > 0) {
+    ctx.drawImage(img, L.ox, L.oy, L.w, L.h);
+  } else {
+    ctx.fillStyle = "#DFE8FF"; ctx.font = "700 16px system-ui, sans-serif"; ctx.textAlign = "center";
+    ctx.fillText("Loading beach\u2026", PW / 2, PH / 2);
+  }
+  ctx.strokeStyle = "rgba(255,255,255,0.35)"; ctx.lineWidth = 1;
+  ctx.strokeRect(L.ox + 0.5, L.oy + 0.5, Math.max(0, L.w - 1), Math.max(0, L.h - 1));
+  ctx.restore();
+}
+
 function drawMarkers(now) {
   // Found rings on BOTH panels at the mirrored location
   state.diffs.forEach(d => {
@@ -448,7 +507,7 @@ function drawMarkers(now) {
   if (state.phase === "roundComplete") {
     ctx.fillStyle = "rgba(8,14,30,0.55)"; ctx.fillRect(0, CH * 0.40, CW, CH * 0.20);
     ctx.fillStyle = "#FFD94D"; ctx.font = "800 34px system-ui, sans-serif"; ctx.textAlign = "center";
-    ctx.fillText("Round " + state.round + " Complete!", CW / 2, CH / 2 - 6);
+    ctx.fillText(state.beach ? "Beach Bonus Complete!" : "Round " + state.round + " Complete!", CW / 2, CH / 2 - 6);
     ctx.fillStyle = "#FFFFFF"; ctx.font = "700 17px system-ui, sans-serif";
     ctx.fillText(state.round >= TOTAL_ROUNDS ? "Finishing…" : "Next round coming up…", CW / 2, CH / 2 + 28);
   }
@@ -457,6 +516,7 @@ function drawMarkers(now) {
 // ---------------- Game state ----------------
 const state = {
   phase: "menu",           // menu | playing | roundComplete | gameOver
+  beach: false,            // true during the hand-made Beach Bonus round
   round: 1,
   seed: 1,
   scene: null,
@@ -484,9 +544,29 @@ function computeScore(sec, roundsDone) {
   return Math.max(0, Math.round(roundsDone * 1000 - sec * 10));
 }
 
+function startBeachRound() {
+  state.beach = true;
+  state.scene = null;
+  state.bottomObjects = [];
+  state.diffs = BEACH_DIFFS.map(d => ({
+    x: 0, y: 0, r: 0,               // panel px, filled by layoutBeachDiffs()
+    nx: d.x, ny: d.y, rN: d.radius, // image-normalised (hit-test space)
+    found: false, kind: d.id, label: d.label
+  }));
+  layoutBeachDiffs();
+  state.foundCount = 0;
+  state.phase = "playing";
+  document.getElementById("dividerLabel").textContent = "\u2605 BEACH BONUS \u2605";
+  publishDbg();
+  updateHud(performance.now());
+}
+
 function startRound(round, seed) {
   state.round = round;
   state.seed = seed;
+  if (round === TOTAL_ROUNDS && beachReady()) { startBeachRound(); return; }
+  state.beach = false;
+  document.getElementById("dividerLabel").textContent = "FIND 5 DIFFERENCES";
   state.scene = generateScene(seed, round);
   const muts = buildMutations(state.scene, seed, round);
   state.bottomObjects = buildBottomObjects(state.scene, muts);
@@ -531,7 +611,7 @@ function fmtTime(sec) {
 }
 
 function updateHud(now) {
-  document.getElementById("hudRound").textContent = "Round " + state.round + "/" + TOTAL_ROUNDS;
+  document.getElementById("hudRound").textContent = state.beach ? "\u2605 Beach Bonus" : "Round " + state.round + "/" + TOTAL_ROUNDS;
   document.getElementById("hudFound").textContent = "Found " + state.foundCount + "/" + DIFFS_PER_ROUND;
   const t = document.getElementById("hudTime");
   t.textContent = fmtTime(elapsedSec(now));
@@ -545,12 +625,16 @@ function publishDbg() {
   const now = performance.now();
   window.__dbg = {
     phase: state.phase,
+    level: state.beach ? "beach" : "scene",
+    beachReady: beachReady(),
     round: state.round,
     totalRounds: TOTAL_ROUNDS,
     seed: state.seed,
     foundCount: state.foundCount,
     diffsPerRound: DIFFS_PER_ROUND,
-    diffs: state.diffs.map(d => ({ x: Math.round(d.x * 10) / 10, y: Math.round(d.y * 10) / 10, r: Math.round(d.r * 10) / 10, found: d.found, kind: d.kind })),
+    diffs: state.diffs.map(d => ({ x: Math.round(d.x * 10) / 10, y: Math.round(d.y * 10) / 10, r: Math.round(d.r * 10) / 10, found: d.found, kind: d.kind,
+      nx: d.nx !== undefined ? Math.round(d.nx * 1000) / 1000 : undefined,
+      ny: d.ny !== undefined ? Math.round(d.ny * 1000) / 1000 : undefined })),
     elapsed: Math.round(elapsedSec(now) * 100) / 100,       // seconds, penalties included
     elapsedMs: Math.round(elapsedSec(now) * 1000),
     penaltySec: state.penaltySec,
@@ -564,24 +648,38 @@ function publishDbg() {
 window.__dbg = { phase: "menu", round: 1, foundCount: 0, diffs: [], elapsed: 0, penaltySec: 0 };
 
 // ---------------- Input ----------------
+function markFound(d, now) {
+  d.found = true; state.foundCount++;
+  publishDbg(); updateHud(now);
+  if (state.foundCount >= DIFFS_PER_ROUND) {
+    state.phase = "roundComplete";
+    state.roundCompleteAt = now; state.pauseStartMs = now;
+    publishDbg();
+  }
+}
+
 function handleTap(cx, cy) {
   const now = performance.now();
   if (state.phase !== "playing") return;
   // Convert canvas coords -> panel-relative coords (either panel works)
   const px = cx, py = cy % PH;
-  for (let i = 0; i < state.diffs.length; i++) {
-    const d = state.diffs[i];
-    if (d.found) continue;
-    const dx = px - d.x, dy = py - d.y;
-    if (dx * dx + dy * dy <= d.r * d.r) {
-      d.found = true; state.foundCount++;
-      publishDbg(); updateHud(now);
-      if (state.foundCount >= DIFFS_PER_ROUND) {
-        state.phase = "roundComplete";
-        state.roundCompleteAt = now; state.pauseStartMs = now;
-        publishDbg();
-      }
-      return;
+  if (state.beach) {
+    // Hit-test in image-normalised space: exact under the letterbox fit.
+    // A tap in the letterbox bars lands outside 0..1 and counts as wrong.
+    const L = beachLayout();
+    const nx = (px - L.ox) / L.w, ny = (py - L.oy) / L.h;
+    for (let i = 0; i < state.diffs.length; i++) {
+      const d = state.diffs[i];
+      if (d.found) continue;
+      const dx = nx - d.nx, dy = ny - d.ny;
+      if (dx * dx + dy * dy <= d.rN * d.rN) { markFound(d, now); return; }
+    }
+  } else {
+    for (let i = 0; i < state.diffs.length; i++) {
+      const d = state.diffs[i];
+      if (d.found) continue;
+      const dx = px - d.x, dy = py - d.y;
+      if (dx * dx + dy * dy <= d.r * d.r) { markFound(d, now); return; }
     }
   }
   // Wrong tap: +5s penalty + red X
@@ -611,7 +709,13 @@ document.getElementById("againBtn").addEventListener("click", startGame);
 function frame(now) {
   ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
   ctx.clearRect(0, 0, CW, CH);
-  if (state.scene) {
+  if (state.beach && state.phase !== "menu") {
+    drawBeachPanel(beachImgA, 0);
+    drawBeachPanel(beachImgB, PH);
+    // Panel divider
+    ctx.fillStyle = "#20304F"; ctx.fillRect(0, PH - 2, CW, 4);
+    drawMarkers(now);
+  } else if (state.scene) {
     drawPanel(state.scene.objects, state.scene.bg, 0, now);
     drawPanel(state.bottomObjects, state.scene.bg, PH, now);
     // Panel divider
