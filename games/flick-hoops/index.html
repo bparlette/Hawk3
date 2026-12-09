@@ -906,10 +906,14 @@ function drawFloaters(dt){
     ctx.textAlign = 'center';
     ctx.lineJoin = 'round';
     ctx.lineWidth = f.big ? 5 : 3;
+    // clamp the draw x so a long bonus label ("+10 BOUNCES ×4!") never
+    // clips off the side of the court when the hoop sits near an edge
+    const tw = ctx.measureText(f.text).width;
+    const dx = Math.max(tw/2 + 6, Math.min(VW - tw/2 - 6, f.x));
     ctx.strokeStyle = 'rgba(23,74,86,0.72)';
-    ctx.strokeText(f.text, f.x, f.y);
+    ctx.strokeText(f.text, dx, f.y);
     ctx.fillStyle = f.color;
-    ctx.fillText(f.text, f.x, f.y);
+    ctx.fillText(f.text, dx, f.y);
   }
   ctx.globalAlpha = 1;
   floaters = floaters.filter(f => f.t < 1.15);
