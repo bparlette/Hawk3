@@ -38,8 +38,47 @@ No genuine original imagery or compare exists yet for:
 - **Peek Patrol v2** (keyhole-bouncer rebuild) and **Nightmare Aim Lab v2**
   (bedroom boss-fight rebuild) — rebuilds in flight; fresh compares get made against
   `peek-patrol-original-*` and `nightmare-aim-lab-original-*` when they land.
-- **Parade Run / Follower Run v2 compares** — restyles toward the found originals;
-  fresh compares pending.
+- **Parade Run v2 compare** — restyle toward the found original in flight;
+  fresh compare pending.
+
+## Follower Run v2 — restyle shipped (2026-12-08)
+
+Commit `7b5ec44`, live and served-verified at 390×844 (real swipes, pickup
+floaters, rank recolors, podium finish all exercised on the served build).
+Compare: `compares/follower-run-v2-compare.png` (original panel 3 vs the
+restyled build mid-run).
+
+The world is now the original's language: white runway over sparkly water
+with soft blob shadows; chunky tiles — black like tiles carrying the
+pulsing-heart sprite, purple follower tiles with a person-plus glyph, red
+dislike (thumbs-down) and ban tiles for hazards; big green/red floating
+gain/loss numbers in the original's +5000 style; the rank hashtag as big
+coloured text over a flat progress bar that **recolors per rank** and now
+measures progress to the *next* rank (#nobody rust → #drip olive-gold →
+#viral purple → #trending green → #famous pink); gates as gold doors;
+outfit events as coloured doors on magenta discs; and the checkered finish
+replaced by a **magenta podium** over the water. Scoring math, gate values,
+swipe feel and the influencer sprite states (run/lean/celebrate/flop) are
+unchanged.
+
+Still open for Nano:
+
+- **Tile density** — the original packs the runway with tiles; our track
+  reads sparser.
+- **VIP side-lane** — the original's tan carpet lane with purple rope
+  railing, and its mid-run dance/door set-piece scene, are not replicated;
+  the outfit doors are only an echo of the door moment.
+- **Tile posture** — original tiles lie flatter with a stronger lean-back;
+  ours stand upright.
+- **Outfit upgrades still don't render on the influencer sprite**
+  (pre-existing; the drawn fallback shows cap/shades/chain, the sprite
+  doesn't).
+- **`influencer_jump_slide` remains unused** — no jump/slide mechanic
+  exists; adding one is a design decision, not a restyle.
+- The cancel-sign, hater-block, banner-gate and badge sprite props were
+  retired from obstacle/gate/pickup duty by the tile language (readability
+  call); the PNGs remain in `games/follower-run/assets/` if a future pass
+  wants them.
 
 The ten games: Flick Hoops · Spot It! · Star Destroyer Run · Peek Patrol · Parade Run ·
 Follower Run · Nightmare Aim Lab · Kitten Force · Disco Loco 3D · Crazy Disc 3D.
