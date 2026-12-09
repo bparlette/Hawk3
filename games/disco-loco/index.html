@@ -210,13 +210,14 @@ function buildTrack() {
   srand(20261208);
   objects = [];
   let z = 34;
-  let budget = 0;               // heels available since last wall
+  let simStack = 0;             // simulated perfect-player stack: guarantees a survivable line
   let wallH = 2;
-  const addHeel = (x, zz) => objects.push({ type: 'heel', x, z: zz, done: false, seed: rnd() * 6.28, ci: (objects.length + (zz | 0)) % HEEL_COLORS.length });
+  const addHeel = (x, zz) => { objects.push({ type: 'heel', x, z: zz, done: false, seed: rnd() * 6.28, ci: (objects.length + (zz | 0)) % HEEL_COLORS.length }); simStack++; };
   const addMedal = (x, zz) => objects.push({ type: 'medal', x, z: zz, done: false, seed: rnd() * 6.28 });
-  const heelLine = (x, zz, n, gap) => { for (let i = 0; i < n; i++) addHeel(x, zz + i * gap); budget += n; };
-  const heelZig = (zz, n) => { for (let i = 0; i < n; i++) addHeel(Math.sin(i * 0.9) * 0.62, zz + i * 3.4); budget += n; };
+  const heelLine = (x, zz, n, gap) => { for (let i = 0; i < n; i++) addHeel(x, zz + i * gap); };
+  const heelZig = (zz, n) => { for (let i = 0; i < n; i++) addHeel(Math.sin(i * 0.9) * 0.62, zz + i * 3.4); };
   const medalArc = (zz) => { for (let i = 0; i < 5; i++) addMedal(Math.sin(i / 4 * Math.PI) * 0.8 - 0.0, zz + i * 3.2); };
+  const topUp = (zz, need) => { let n = 0; while (simStack < need) { addHeel(rrnd(-0.55, 0.55), zz + n * 2.4); n++; } };
 
   while (z < FINISH_Z - 90) {
     const r = rnd();
@@ -230,9 +231,9 @@ function buildTrack() {
     const prog = z / FINISH_Z;
     const kind = rnd();
     if (kind < 0.46) {
-      /* wall — guarantee enough heels before it */
+      /* wall — top up so a perfect player arrives taller than the wall */
       wallH = Math.min(3 + (prog * 9 | 0) + (rnd() * 3 | 0), 13);
-      if (budget < wallH + 3) heelLine(rrnd(-0.6, 0.6), z - 14, wallH + 3 - budget, 2.6);
+      topUp(z - 16, wallH + 2);
       const partial = rnd() < 0.4;
       if (partial) {
         const side = rnd() < 0.5 ? -1 : 1;
@@ -240,7 +241,7 @@ function buildTrack() {
       } else {
         objects.push({ type: 'wall', x0: -1.32, x1: 1.32, h: wallH, z, done: false });
       }
-      budget = 0;
+      simStack -= wallH;         // she pays the wall's height
       z += rrnd(26, 36);
     } else if (kind < 0.72) {
       /* speaker stacks — dodge or lose heels */
@@ -249,10 +250,9 @@ function buildTrack() {
       z += rrnd(22, 30);
     } else {
       /* gap in the catwalk — stride it with enough stack */
-      const req = Math.min(3 + (prog * 6 | 0) + (rnd() * 2 | 0), 10);
-      if (budget < req + 2) { heelLine(rrnd(-0.6, 0.6), z - 13, req + 2 - budget, 2.6); budget = req + 2; }
+      const req = Math.min(3 + (prog * 6 | 0) + (rnd() * 2 | 0), 9);
+      topUp(z - 15, req + 2);
       objects.push({ type: 'gap', x0: -1.32, x1: 1.32, z, len: 7, req, done: false });
-      budget = 0;
       z += rrnd(26, 34);
     }
     /* decorative light posts */
@@ -319,7 +319,7 @@ function drawBackground(t) {
   drawSkyline(skylineB, 1.6, 'rgba(38,8,74,.85)');
   drawSkyline(skylineA, 3.2, 'rgba(20,3,44,.95)');
   /* disco ball */
-  const bx = W / 2, by = H * 0.075, br = Math.min(W, H) * 0.052;
+  const bx = W / 2, by = H * 0.108, br = Math.min(W, H) * 0.046;
   ctx.strokeStyle = 'rgba(255,255,255,.35)'; ctx.lineWidth = 2;
   ctx.beginPath(); ctx.moveTo(bx, 0); ctx.lineTo(bx, by - br); ctx.stroke();
   const dg = ctx.createRadialGradient(bx - br * 0.3, by - br * 0.3, br * 0.2, bx, by, br);
@@ -548,6 +548,32 @@ function drawStep(o, d) {
 }
 
 
+/* one platform segment of the heel tower: chunky sole + stiletto spike,
+   drawn to exactly segH so segments stack crisply instead of smearing */
+function drawStackSeg(cx, yBase, segH, s, color, flip) {
+  const w = 31 * s, dir = flip ? -1 : 1;
+  ctx.fillStyle = color;
+  rr(cx - w / 2, yBase - segH * 0.98, w, segH * 0.60, segH * 0.28); ctx.fill();
+  /* stiletto under the back edge */
+  ctx.beginPath();
+  const hx = cx + dir * w * 0.30;
+  ctx.moveTo(hx - segH * 0.16, yBase - segH * 0.40);
+  ctx.lineTo(hx + segH * 0.16, yBase - segH * 0.40);
+  ctx.lineTo(hx + segH * 0.05, yBase);
+  ctx.lineTo(hx - segH * 0.05, yBase);
+  ctx.closePath(); ctx.fill();
+  /* toe cap at the front edge */
+  ctx.beginPath();
+  const tx = cx - dir * w * 0.34;
+  ctx.moveTo(tx - segH * 0.14, yBase - segH * 0.38);
+  ctx.lineTo(tx + segH * 0.14, yBase - segH * 0.38);
+  ctx.lineTo(tx, yBase - segH * 0.02);
+  ctx.closePath(); ctx.fill();
+  /* shine line */
+  ctx.fillStyle = 'rgba(255,255,255,.4)';
+  ctx.fillRect(cx - w / 2 + 2.5 * s, yBase - segH * 0.90, w - 5 * s, Math.max(1.1, segH * 0.13));
+}
+
 /* ---------- the dancer (back view, disco strut) ---------- */
 function drawDancer(t) {
   const s = 1.18;                                   // chunky hero scale
@@ -568,12 +594,12 @@ function drawDancer(t) {
   ctx.rotate(lean * 0.4 + tip);
   ctx.translate(-cx, -feetY);
 
-  /* the heel stack — alternating disco pumps */
+  /* the heel stack — a neat tower of platform soles, alternating colours */
   const n = Math.min(stack, STACK_CAP);
   const segH = n > 0 ? stackPx / n : 0;
   for (let i = 0; i < n; i++) {
     const y = feetY - i * segH;
-    drawHeelShoe(cx, y, (segH / HEEL_PX) * 1.02 * s * 0.92, HEEL_COLORS[i % HEEL_COLORS.length], i % 2 === 1);
+    drawStackSeg(cx, y, segH, s, HEEL_COLORS[i % HEEL_COLORS.length], i % 2 === 1);
   }
 
   const legLen = 50 * s, torsoH = 46 * s;
