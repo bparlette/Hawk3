@@ -126,7 +126,9 @@
    PARADE RUN — an original colour-matching lane runner.
    Rainbow = good (grow the parade). Gray = bad (lose marchers).
    Pseudo-3D: road + actors projected from depth toward a
-   vanishing point. All art is canvas-drawn; no external assets.
+   vanishing point. Actors/barriers use finished Nano Banana
+   sprite PNGs from assets/ when loaded; canvas-drawn art is
+   the fallback for anything missing.
    ============================================================ */
 const canvas = document.getElementById('game');
 const ctx = canvas.getContext('2d');
@@ -154,6 +156,7 @@ let speed = 11;                // m/s, ramps slowly
 let lane = 1;                  // 0,1,2 — target lane
 let playerX = 0;               // smoothed lane position (-1..1 in lane units, 0 = centre lane)
 let runTime = 0;
+let stumbleT = 0;              // seconds left of the leader's hit-stumble animation
 let best = 0;
 try { best = parseInt(localStorage.getItem('paradeRunBest') || '0', 10) || 0; } catch (e) { best = 0; }
 
@@ -272,6 +275,59 @@ function depthScale(y) {
   return 0.18 + 0.95 * t;
 }
 function hash(n) { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
+
+/* ---------------- Nano Banana sprite art ----------------
+   Finished sprite PNGs live in assets/. Every strip is all-or-
+   nothing: until all its frames load, the canvas-drawn art is
+   used instead, so the game plays identically if art is late
+   or missing. */
+const SPR = {};
+function loadStrip(name, count) {
+  const strip = { imgs: [], ready: false, n: 0 };
+  for (let i = 0; i < count; i++) {
+    const img = new Image();
+    img.onload = () => { strip.n++; if (strip.n === count) strip.ready = true; };
+    img.src = 'assets/' + name + '_' + (i < 10 ? '0' : '') + i + '.png';
+    strip.imgs.push(img);
+  }
+  SPR[name] = strip;
+  return strip;
+}
+function loadProp(name) {
+  const o = { img: new Image(), ready: false };
+  o.img.onload = () => { o.ready = true; };
+  o.img.src = 'assets/' + name + '.png';
+  SPR[name] = o;
+  return o;
+}
+loadStrip('parade_lead_back', 8);
+loadStrip('parade_lead_stumble', 6);
+const FOLLOWER_STRIPS = ['parade_follower_flag', 'parade_follower_drum', 'parade_follower_trumpet', 'parade_follower_pom'];
+FOLLOWER_STRIPS.forEach(n => loadStrip(n, 8));
+['parade_ob_00', 'parade_ob_01', 'parade_ob_02', 'parade_ob_05', 'parade_ob_06', 'parade_ob_07', 'parade_ob_08', 'parade_ob_10', 'parade_ob_12'].forEach(loadProp);
+/* Per-frame grounding measured from the finished PNGs:
+   frames[i] = [subjectCenterX, groundLineY, subjectTopY] in source
+   pixels, so a frame's feet land exactly on the caller's ground
+   line and its height matches the old drawn figure's. */
+const SPR_META = {
+  'parade_lead_back': { w: 163, h: 247, frames: [[81,239,15], [81,234,18], [81.5,239,17], [81,239,13], [81.5,239,15], [81.5,234,18], [81,239,17], [81,238,13]] },
+  'parade_lead_stumble': { w: 194, h: 234, frames: [[97,226,13], [97,226,39], [96.5,226,57], [96.5,226,26], [96.5,226,12], [97,223,8]] },
+  'parade_follower_flag': { w: 138, h: 192, frames: [[69,183,13], [68.5,184,13], [68.5,184,12], [69,180,11], [68.5,183,12], [68.5,184,13], [69,184,12], [69,183,13]] },
+  'parade_follower_drum': { w: 123, h: 193, frames: [[61.5,184,14], [61.5,185,15], [61,184,13], [61.5,180,12], [61.5,183,14], [61.5,185,15], [61.5,184,12], [61,183,14]] },
+  'parade_follower_trumpet': { w: 151, h: 192, frames: [[75.5,183,14], [75.5,184,15], [75.5,183,13], [75.5,179,12], [75.5,183,15], [75.5,184,15], [75.5,184,13], [75.5,182,14]] },
+  'parade_follower_pom': { w: 153, h: 170, frames: [[76,161,14], [76,162,17], [76.5,161,13], [76.5,156,13], [76.5,161,14], [76,162,17], [76.5,161,13], [76,161,13]] }
+};
+function drawSprite(name, frameIdx, cx, groundY, subjectH) {
+  const strip = SPR[name], meta = SPR_META[name];
+  if (!strip || !strip.ready || !meta) return false;
+  const i = ((frameIdx % meta.frames.length) + meta.frames.length) % meta.frames.length;
+  const m = meta.frames[i], img = strip.imgs[i];
+  if (!img || !img.naturalWidth) return false;
+  const scale = subjectH / (m[1] - m[2]);
+  ctx.drawImage(img, cx - m[0] * scale, groundY - m[1] * scale, meta.w * scale, meta.h * scale);
+  return true;
+}
+const STUMBLE_LEN = 0.8;       // seconds; 6 stumble frames play once per hit
 
 /* ---------------- Drawing ---------------- */
 function drawSky() {
@@ -474,12 +530,29 @@ function drawGateSide(gate, side) {
   ctx.fillText(info.label, (x1 + x2) / 2, topY + bh / 2 + 1);
   ctx.shadowOffsetY = 0;
 }
+const BLOCK_PROPS = ['parade_ob_00', 'parade_ob_01', 'parade_ob_02', 'parade_ob_10', 'parade_ob_12'];
+const CONE_PROPS = ['parade_ob_05', 'parade_ob_06', 'parade_ob_07', 'parade_ob_08'];
 function drawBarrier(b) {
   const rel = b.z - distance;
   if (rel < -2 || rel > DRAW_DIST) return;
   const y = projY(Math.max(0, rel)), sc = depthScale(y);
   const x = laneCenterX(b.lane, y), w = roadHalfAt(y) * 2 / 3 * 0.82;
   if (b.style === 'block') {
+    // Finished barrier prop, grounded on the road line; the marcher
+    // cost stays readable as a pill printed on the barrier face.
+    const prop = SPR[BLOCK_PROPS[Math.floor(hash(b.z * 3.71) * BLOCK_PROPS.length)]];
+    if (prop && prop.ready && prop.img.naturalWidth) {
+      const bh = 34 * sc + 5, bw = bh * prop.img.naturalWidth / prop.img.naturalHeight;
+      ctx.drawImage(prop.img, x - bw / 2, y - bh, bw, bh);
+      ctx.font = '900 ' + Math.round(13 * sc + 5) + 'px Arial, sans-serif';
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      const label = '−' + b.cost, tw = ctx.measureText(label).width;
+      ctx.fillStyle = 'rgba(18,22,32,.78)';
+      roundRect(x - tw / 2 - 6 * sc, y - bh * 0.68 - 9 * sc, tw + 12 * sc, 18 * sc + 3, 6 * sc); ctx.fill();
+      ctx.fillStyle = '#fff';
+      ctx.fillText(label, x, y - bh * 0.68 + 1);
+      return;
+    }
     const bh = 30 * sc + 4;
     ctx.fillStyle = '#787e89'; roundRect(x - w / 2, y - bh, w, bh, 4 * sc); ctx.fill();
     ctx.fillStyle = '#5b606a'; roundRect(x - w / 2, y - bh, w, bh * 0.3, 4 * sc); ctx.fill();
@@ -488,6 +561,13 @@ function drawBarrier(b) {
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     ctx.fillText('−' + b.cost, x, y - bh * 0.42);
   } else {
+    // Finished cone prop, grounded on the road line.
+    const prop = SPR[CONE_PROPS[Math.floor(hash(b.z * 5.13) * CONE_PROPS.length)]];
+    if (prop && prop.ready && prop.img.naturalWidth) {
+      const ch = 30 * sc + 5, cw = ch * prop.img.naturalWidth / prop.img.naturalHeight;
+      ctx.drawImage(prop.img, x - cw / 2, y - ch, cw, ch);
+      return;
+    }
     // traffic cone — gray, dull (colour language: gray = bad)
     const ch = 26 * sc + 4, cw = 15 * sc + 3;
     ctx.fillStyle = '#6d727c';
@@ -511,11 +591,28 @@ function drawCrowd() {
     const spread = (roadHalfAt(leaderY) * 2 / 3) * 0.42;
     const off = (col - (perRow - 1) / 2) * spread * 0.52 + Math.sin(i * 12.9898) * 4;
     const x = laneCenterX(playerX + 1, leaderY) + off * (1 - row * 0.06);
-    drawFigure(x, y, sc, i + 1, i * 1.37, false);
+    // Sprite marcher (4 casts cycle by index, phase-shifted so the
+    // crowd is not in lockstep); drawn figure is the fallback.
+    const ffps = phase === 'play' ? 8 + speed * 0.35 : 10;
+    const ffr = Math.floor(runTime * ffps + i * 1.7) % 8;
+    if (!drawSprite(FOLLOWER_STRIPS[i % 4], ffr, x, y, FIG_H * sc * 1.09)) {
+      drawFigure(x, y, sc, i + 1, i * 1.37, false);
+    }
   }
-  // leader
+  // leader: stumble strip while a hit reaction is running, else the
+  // back-view run cycle; drawn figure is the fallback for both.
   const lx = laneCenterX(playerX + 1, leaderY);
-  drawFigure(lx, leaderY, depthScale(leaderY) * 1.12, 0, 0, true);
+  const lsc = depthScale(leaderY) * 1.12;
+  let leaderDrawn = false;
+  if (stumbleT > 0) {
+    const sf = Math.min(5, Math.floor((STUMBLE_LEN - stumbleT) / STUMBLE_LEN * 6));
+    leaderDrawn = drawSprite('parade_lead_stumble', sf, lx, leaderY, FIG_H * lsc * 1.24);
+  }
+  if (!leaderDrawn) {
+    const lfps = phase === 'play' ? 8 + speed * 0.35 : 10;
+    leaderDrawn = drawSprite('parade_lead_back', Math.floor(runTime * lfps) % 8, lx, leaderY, FIG_H * lsc * 1.24);
+  }
+  if (!leaderDrawn) drawFigure(lx, leaderY, lsc, 0, 0, true);
   // "+N" badge when the crowd outgrows what we draw
   if (parade - 1 > drawn) {
     const bx = lx + 44, by = leaderY - 66;
@@ -578,18 +675,21 @@ function applyGate(gate) {
   } else {
     burstConfetti(lx, H * 0.62, 16, false);
     showPop(side.label, false);
+    stumbleT = STUMBLE_LEN;
   }
   if (parade <= 0) gameOver();
   return parade !== before;
 }
 function applyBarrier(b) {
   parade = Math.max(0, parade - b.cost);
+  stumbleT = STUMBLE_LEN;
   showPop('−' + b.cost, false);
   burstConfetti(laneCenterX(playerX + 1, H * 0.84), H * 0.66, 12, false);
   if (parade <= 0) gameOver();
 }
 function update(dt) {
   runTime += dt;
+  if (stumbleT > 0) stumbleT -= dt;
   if (popTimer > 0) { popTimer -= dt; if (popTimer <= 0) { popEl.style.opacity = '0'; popEl.style.transform = 'translate(-50%,-50%) scale(1)'; } }
   updateParticles(dt);
   // smooth lane slide
@@ -699,8 +799,11 @@ window.__dbg = {
   get maxParade() { return maxParade; },
   get speed() { return speed; },
   get best() { return best; },
+  get sprites() { const o = {}; for (const k in SPR) o[k] = !!SPR[k].ready; return o; },
+  get stumbleT() { return stumbleT; },
   start: start,
-  move: move
+  move: move,
+  hitBarrier: () => { stumbleT = STUMBLE_LEN; }
 };
 </script>
 </body>
