@@ -107,6 +107,23 @@ function pick(arr) { return arr[ri(arr.length)]; }
    "cover" style into the guest's face circle (see drawBust). */
 var BUSTS = [];
 function bustReady(i) { var im = BUSTS[i]; return !!(im && im.complete && im.naturalWidth > 0); }
+/* Pre-rendered soft contact shadow (radial gradient blob): drawn under
+   every guest circle so the crowd sits IN the scene on a shared ground
+   light instead of floating on the flat backdrop. One offscreen canvas,
+   blitted per guest — cheap even at 108 guests. */
+var shadowBlob = (function () {
+  var c = document.createElement("canvas"); c.width = 128; c.height = 128;
+  var g2 = c.getContext("2d");
+  var rg = g2.createRadialGradient(64, 64, 4, 64, 64, 62);
+  rg.addColorStop(0, "rgba(16,2,32,0.55)");
+  rg.addColorStop(0.55, "rgba(16,2,32,0.28)");
+  rg.addColorStop(1, "rgba(16,2,32,0)");
+  g2.fillStyle = rg; g2.fillRect(0, 0, 128, 128);
+  return c;
+})();
+function drawContactShadow(x, y, r) {
+  ctx.drawImage(shadowBlob, x - r * 1.25, y + r * 0.30, r * 2.5, r * 1.15);
+}
 for (var bi = 0; bi < 30; bi++) {
   var bim = new Image();
   bim.src = "assets/crowd_" + (bi < 10 ? "0" : "") + bi + ".png";
@@ -501,10 +518,18 @@ function draw(now) {
   }
   ctx.globalAlpha = 1;
 
-  /* crowd */
+  /* crowd: contact shadow under each guest, then the guest, then a
+     whisper of purple atmosphere over the back rows (depth cue — the
+     veil fades to nothing by the front row, target included equally) */
   for (var k = 0; k < S.crowd.length; k++) {
     var g = S.crowd[k];
+    drawContactShadow(g.x, g.y, g.r);
     drawGuest(g.x, g.y, g.r, g);
+    var depthT = Math.max(0, Math.min(1, (g.y - CROWD_TOP) / (H - CROWD_TOP)));
+    if (depthT < 0.55) {
+      ctx.fillStyle = "rgba(42,10,74," + (0.13 * (1 - depthT / 0.55)).toFixed(3) + ")";
+      circle(g.x, g.y, g.r); ctx.fill();
+    }
   }
 
   /* confetti burst particles */
@@ -526,10 +551,12 @@ function draw(now) {
   ctx.fillStyle = "#ffffff"; ctx.textAlign = "center";
   ctx.fillText("⏱ " + Math.max(0, Math.ceil(S.timeLeft)) + "s", 324, 30);
 
-  /* target bar */
+  /* target bar (with a soft drop shadow so the card sits above the crowd) */
+  ctx.fillStyle = "rgba(16,2,32,0.35)"; rr(10, 63, W - 20, 108, 26); ctx.fill();
   ctx.fillStyle = "#ffffff"; rr(10, 56, W - 20, 108, 26); ctx.fill();
   ctx.lineWidth = 5; ctx.strokeStyle = "#ffd23f"; rr(10, 56, W - 20, 108, 26); ctx.stroke();
   if (S.target) {
+    drawContactShadow(66, 112, 47);
     circle(66, 110, 47); ctx.fillStyle = "#ffe3f6"; ctx.fill();
     ctx.lineWidth = 5; ctx.strokeStyle = "#ff4fc3"; circle(66, 110, 47); ctx.stroke();
     drawGuest(66, 106, 38, S.target);
