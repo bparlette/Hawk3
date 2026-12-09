@@ -114,6 +114,28 @@ var astImgs={};
 });
 function astReady(k){ var im=astImgs[k]; return !!(im&&im.complete&&im.naturalWidth); }
 
+// ---------- Destroyer silhouette backdrop (Nano Banana capital ship) ----------
+// Crosses the nebula once, behind everything, during the 80-100% stretch.
+// Pre-tinted toward the nebula purple so it reads as distant; if the image
+// fails to load the moment is skipped silently (no placeholder).
+var destroyerImg=new Image();
+var destroyerTint=null;
+destroyerImg.onload=function(){
+  try{
+    var c=document.createElement('canvas');
+    c.width=destroyerImg.naturalWidth; c.height=destroyerImg.naturalHeight;
+    var g2=c.getContext('2d');
+    g2.drawImage(destroyerImg,0,0);
+    g2.globalCompositeOperation='source-atop';
+    g2.fillStyle='rgba(48,16,100,0.38)'; g2.fillRect(0,0,c.width,c.height);
+    destroyerTint=c;
+  }catch(e){ destroyerTint=null; }
+};
+destroyerImg.src='assets/destroyer_silhouette.png';
+function destroyerReady(){ return !!destroyerTint; }
+var destroyerT=-1;                 // seconds into the crossing; -1 = not started this run
+var DESTROYER_CROSS=20;            // seconds to cross the playfield
+
 // ---------- State ----------
 var COIN_GOAL=50;
 var phase='menu'; // 'menu' | 'play' | 'over'
@@ -147,7 +169,9 @@ window.addEventListener('resize',resize);
 var dbg={phase:'menu',score:0,coins:0,coinsGoal:COIN_GOAL,hearts:3,progress:0,nearMisses:0,
   player:{x:pod.x,y:pod.y},px:pod.x,py:pod.y,coinCount:0,obstacleCount:0,coinPos:null,obstaclePos:null,
   coinSprite:false,coinAtlas:false,paused:false,podSprite:false,podAnim:'vector',astSprites:0,
-  start:function(){ startGame(); }, stop:function(){ gameOver(false); }};
+  destroyer:false,destroyerT:-1,
+  start:function(){ startGame(); }, stop:function(){ gameOver(false); },
+  setProgress:function(p){ progress=Math.max(0,Math.min(99,p)); }};
 window.__dbg=dbg;
 function syncDbg(){
   dbg.phase=phase; dbg.score=score; dbg.coins=coinsCollected; dbg.hearts=hearts;
@@ -159,6 +183,7 @@ function syncDbg(){
   dbg.coinSprite=coinImgReady; dbg.coinAtlas=!!coinFrames;
   dbg.podSprite=!!podAnimData; dbg.podAnim=podCurAnim;
   dbg.astSprites=0; for(var k in astImgs) if(astReady(k)) dbg.astSprites++;
+  dbg.destroyer=destroyerT>=0; dbg.destroyerT=Math.round(destroyerT*10)/10;
 }
 
 // ---------- Input: Pointer Events (pointerId-tracked drag) ----------
@@ -240,7 +265,7 @@ function startGame(){
   coinsArr.length=0; obstacles.length=0; parts.length=0; floaters.length=0; streaks.length=0;
   pod.x=W/2; pod.y=H*0.72; pod.tx=pod.x; pod.ty=pod.y; pod.vx=0; pod.vy=0; pod.invuln=0; pod.tilt=0; pod.scaredT=0;
   stopCelebrate();
-  coinTimer=0.5; obsTimer=1.6; elapsed=0; shake=0; hitFlash=0;
+  coinTimer=0.5; obsTimer=1.6; elapsed=0; shake=0; hitFlash=0; destroyerT=-1;
   phase='play'; paused=false;
   menuEl.classList.add('hidden'); overEl.classList.add('hidden'); pausedEl.classList.add('hidden');
   hudEl.classList.remove('hidden'); el('pauseBtn').classList.remove('hidden');
@@ -304,6 +329,10 @@ function update(dt){
 
   progress=Math.min(100, progress + progressRate()*dt);
   score = coinsCollected*100 + nearMisses*25 + Math.floor(progress)*2;
+
+  // destroyer backdrop: starts the moment progress reaches 80%, crosses once
+  if(destroyerT<0 && progress>=80) destroyerT=0;
+  else if(destroyerT>=0 && destroyerT<DESTROYER_CROSS) destroyerT+=dt;
 
   // keyboard steering
   var kx=0,ky=0;
@@ -405,6 +434,18 @@ function drawBackground(){
     ctx.fillRect(st.x%W, st.y% (H+8), st.s, len);
   }
   ctx.globalAlpha=1;
+}
+function drawDestroyer(){
+  if(destroyerT<0||!destroyerReady()) return;
+  var dw=Math.min(900,Math.max(700,W*2.1));   // wider than the playfield: it should feel huge
+  var dh=dw*414/1219;
+  var u=Math.min(1,destroyerT/DESTROYER_CROSS);
+  var x=-dw+(W+dw)*u;                          // nose-first, left to right, steady pace
+  var y=H*0.30-dh/2 + Math.sin(destroyerT*0.22)*H*0.035;  // slight vertical drift
+  ctx.save();
+  ctx.globalAlpha=0.55;
+  ctx.drawImage(destroyerTint,x,y,dw,dh);
+  ctx.restore();
 }
 function drawProgressTrack(){
   var x=13, top=118, bot=H-128, hh=bot-top;
@@ -594,6 +635,7 @@ function draw(){
   ctx.save();
   if(shake>0) ctx.translate(rand(-shake,shake)*0.5,rand(-shake,shake)*0.5);
   drawBackground();
+  drawDestroyer();
   if(phase!=='menu') drawProgressTrack();
   // streaks
   ctx.strokeStyle='rgba(165,243,252,.5)'; ctx.lineWidth=2;
