@@ -23,7 +23,8 @@
           box-shadow:0 4px 0 #c74e15;touch-action:none}
   .bigbtn:active{transform:translateY(3px);box-shadow:0 1px 0 #c74e15}
   .hidden{display:none!important}
-  #banner{position:absolute;left:0;right:0;top:34%;z-index:1150;pointer-events:none;
+  #banner{position:absolute;left:0;top:0;width:auto;white-space:nowrap;transform:translateX(-50%);
+          z-index:1150;pointer-events:none;
           text-align:center;font-size:40px;font-weight:900;color:#1e6b79;
           font-family:"Arial Rounded MT Bold","Hiragino Maru Gothic ProN",system-ui,sans-serif;
           text-shadow:0 2px 0 rgba(255,248,238,.95),0 0 16px rgba(255,248,238,.95),0 0 30px rgba(255,248,238,.8);
@@ -73,7 +74,11 @@ const DRAG_SCALE = 5.2;            // drag px -> launch px/s
 const MAX_SPEED = 1750;
 
 // ---------- visual-only constants (FRVR-style restyle; physics above unchanged) ----------
-const VIS_BALL_R = 62;             // drawn ball radius (~124px across — big and chunky like the original)
+const VIS_BALL_R = 27;             // drawn ball radius — sized so the ball ART matches the ball
+                                   // baked into the player sprite (~45 CSS px across, measured):
+                                   // the spin strip's art fills 92 of its 110px cell, so the
+                                   // 54px draw box renders ~45px of actual ball. The flight ball
+                                   // and the held ball now read as the SAME ball.
 const BOARD_W = 280;               // backboard: ~72% of screen width
 const BOARD_H = 253;               // backboard: ~30% of screen height
 const BOARD_BELOW_RIM = 30;        // board extends this far below the rim line
@@ -87,17 +92,20 @@ const COL_ORANGE = '#f26522', COL_BROWN = '#4a2c14', COL_YELLOW = '#ffdd00';
 // up automatically — no code change needed for the swap:
 //   assets/hoop.png         backboard + rim + net assembly
 //   assets/ball_spin_v2.png ball spin strip (12 frames, atlas-registered)
-//   assets/player_sheet.png shooter character sheet (atlas frames, phase-animated)
-//   assets/hoop_net.png     swish strip (12 frames): on a make it replaces
-//                           the hoop + ball while the ball drops through
+//   assets/player_sheet.png shooter character sheet (atlas frames, phase-animated).
+//                           Its two FLIGHT poses are ball-free on purpose (their
+//                           baked balls were removed): the physics ball spawns at
+//                           the release pose's hand position and plays the shot.
+// (The old side-view hoop_net.png swish strip was removed entirely — played
+// over the front-facing board it read as the hoop rotating sideways. A make
+// now ripples the game's front-view net procedurally; see netDeform.)
 // While a file is absent the loader keeps retrying, and every draw path falls
 // back to the original canvas-drawn art, unchanged. Physics, scoring and
 // __dbg are untouched by this layer.
 const SPRITES = {
   hoop:   { src: 'assets/hoop.png',         img: null },
   ball:   { src: 'assets/ball_spin_v2.png', img: null },
-  player: { src: 'assets/player_sheet.png', img: null },
-  net:    { src: 'assets/hoop_net.png',     img: null }
+  player: { src: 'assets/player_sheet.png', img: null }
 };
 function spriteReady(entry){ return !!(entry && entry.img && entry.img.complete && entry.img.naturalWidth > 0); }
 function loadSprite(entry){
@@ -139,7 +147,7 @@ let shotTimer = 0, resolveTimer = -1, resolveKind = null;
 let netSway = 0, netKick = 0;
 let floaters = [];                 // {x,y,text,color,t,big}
 let flightT0 = -1, celebUntil = -1, nowS = 0;   // player-sprite pose timing (seconds)
-let swishAnim = null;              // {x, y, t0} while the hoop_net strip plays
+let netAnimT0 = -9, netAmp = 1;    // front-net ripple: start time + strength of the last make
 
 function boardX(){ return hoop.x + RIM_HALF + 7; }        // backboard face x
 function rimLeftX(){ return hoop.x - RIM_HALF; }
@@ -170,6 +178,18 @@ let bannerTimer = null;
 function showBanner(text, color){
   bannerEl.textContent = text;
   if (color) bannerEl.style.color = color;
+  // Float just above the backboard, centred on the hoop. The old fixed
+  // 34%-of-screen slot landed on the shooting square, the rim and the
+  // multiplier pill whenever the hoop sat mid-screen; above the board it
+  // collides with nothing (clamped on-screen for the highest boards,
+  // where it overlaps only the board's top border — never the numeral,
+  // square, rim or pill).
+  const r = canvas.getBoundingClientRect();
+  const kx = r.width / VW, ky = r.height / VH;
+  const bt = hoop.y + BOARD_BELOW_RIM - BOARD_H;
+  bannerEl.style.left = (hoop.x * kx) + 'px';
+  bannerEl.style.top = Math.max(4, (bt - 58) * ky) + 'px';
+  bannerEl.style.fontSize = Math.round(40 * kx) + 'px';
   bannerEl.style.opacity = '1';
   clearTimeout(bannerTimer);
   bannerTimer = setTimeout(()=>{ bannerEl.style.opacity='0'; }, 1300);
@@ -205,6 +225,10 @@ function launch(vx, vy){
   if (phase !== 'aim') return false;
   [vx, vy] = clampSpeed(vx, vy);
   if (vy > -120) return false;                 // must be a real upward flick
+  // the shot leaves the shooter's hands: spawn the physics ball exactly
+  // where the release pose held it, so it reads as the same ball
+  const a = releaseAnchor();
+  ball.x = a.x; ball.y = a.y; ball.rot = 0;
   ball.vx = vx; ball.vy = vy;
   touched = false; scoredThisShot = false;
   shotTimer = 0; resolveTimer = -1;
@@ -293,7 +317,7 @@ function scheduleResolve(kind, delay){ if (resolveTimer < 0){ resolveKind = kind
 
 function onScore(){
   scoredThisShot = true;
-  if (spriteReady(SPRITES.net)) swishAnim = { x: hoop.x, y: hoop.y, t0: nowS };
+  netAnimT0 = nowS; netAmp = touched ? 0.6 : 1;   // front-net ripple (clean swishes ripple hardest)
   const swish = !touched;
   streak += 1;
   multiplier = Math.min(5, 1 + Math.floor((streak - 1) / 2));  // grows every 2 makes
@@ -480,28 +504,29 @@ function drawHoop(){
   drawBasketIcon(ix, bb - 32, 20, '#ffffff');
   ctx.fillText(String(makes), ix + 28, bb - 16);
 
-  if (swishActive()) return;   // the swish strip draws rim + net while it plays
-
-  // net: white criss-cross diamond mesh tapering down from the rim
-  ctx.strokeStyle = 'rgba(255,255,255,0.9)'; ctx.lineWidth = 1.8;
-  const sway = netSway * 7, netBot = hy + 42, netHalfBot = 15;
-  for (let i=0;i<=4;i++){
-    const fx = rimLeftX() + (i/4)*(2*RIM_HALF);
-    const txp = hoop.x - netHalfBot + (i/4)*(2*netHalfBot) + sway;
-    ctx.beginPath(); ctx.moveTo(fx, hy+3); ctx.lineTo(txp, netBot); ctx.stroke();
-    const fx2 = rimLeftX() + (i/4)*(2*RIM_HALF);
-    const tx2 = hoop.x + netHalfBot - (i/4)*(2*netHalfBot) + sway;
-    ctx.beginPath(); ctx.moveTo(fx2, hy+3); ctx.lineTo(tx2, netBot); ctx.stroke();
-  }
-  ctx.beginPath();
-  ctx.moveTo(hoop.x - 21 + sway*0.5, hy + 22); ctx.lineTo(hoop.x + 21 + sway*0.5, hy + 22);
-  ctx.stroke();
+  // net: white criss-cross diamond mesh tapering down from the rim.
+  // The BACK mesh draws here, behind the ball; drawNetFront() redraws
+  // the near strands over the ball, so a make visibly drops THROUGH the
+  // net while the ripple (netDeform) plays. The hoop assembly itself is
+  // always front-facing — nothing rotates, ever.
+  const nd = netDeform();
+  ctx.strokeStyle = 'rgba(255,255,255,0.55)'; ctx.lineWidth = 1.8;
+  strokeNet(nd, false);
 
   // rim bar (exact physics opening: rimLeftX .. board face)
   ctx.strokeStyle = COL_ORANGE; ctx.lineWidth = 6; ctx.lineCap = 'round';
   ctx.beginPath(); ctx.moveTo(rimLeftX(), hy); ctx.lineTo(bx-2, hy); ctx.stroke();
   ctx.fillStyle = COL_ORANGE;
   ctx.beginPath(); ctx.arc(rimLeftX(), hy, RIM_TIP_R+1, 0, Math.PI*2); ctx.fill();
+  // rim flash on a make: a warm glow that fades across the resolve window
+  if (nd.glow > 0){
+    ctx.save();
+    ctx.shadowColor = 'rgba(255,170,60,' + (0.9 * nd.glow).toFixed(3) + ')';
+    ctx.shadowBlur = 18 * nd.glow;
+    ctx.strokeStyle = COL_ORANGE; ctx.lineWidth = 6; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(rimLeftX(), hy); ctx.lineTo(bx-2, hy); ctx.stroke();
+    ctx.restore();
+  }
 }
 // Player sheet frames, from player_sheet.json (trimmed rects in the
 // 1164x323 sheet; ground line at sheet y=315, so each frame's airborne
@@ -516,6 +541,20 @@ const PLAYER_FRAMES = [
   { x:1004, y:86, w:125, h:229 }    // 5 disappointed (game over)
 ];
 const PLAYER_GROUND_Y = 315, PLAYER_K = 0.92;
+const PLAYER_CX = VW * 0.30, PLAYER_FEET_Y = FLOOR_TOP + 6;
+// Centre of the ball the release pose (frame 2) used to hold, frame-local
+// px — measured from the sheet before its baked ball was removed. The
+// physics ball spawns here at release (and the aim preview starts here),
+// so the shot leaves his hands as the same ball he was holding.
+const RELEASE_BALL_LOCAL = { x: 109, y: 27 };
+function releaseAnchor(){
+  if (!spriteReady(SPRITES.player)) return { x: ball.x, y: ball.y };
+  const F = PLAYER_FRAMES[2];
+  return {
+    x: PLAYER_CX + (RELEASE_BALL_LOCAL.x - F.w / 2) * PLAYER_K,
+    y: PLAYER_FEET_Y + (F.y + RELEASE_BALL_LOCAL.y - PLAYER_GROUND_Y) * PLAYER_K
+  };
+}
 function drawPlayer(){
   // Sprite drop-in: player_sheet.png is the shooter, standing on the floor
   // at bottom-center-left. The pose follows the game phase: dribble while
@@ -532,7 +571,7 @@ function drawPlayer(){
   else if (phase === 'over') fi = 5;
   const F = PLAYER_FRAMES[fi];
   const dw = F.w * PLAYER_K, dh = F.h * PLAYER_K;
-  const cx = VW * 0.30, feetY = FLOOR_TOP + 6;
+  const cx = PLAYER_CX, feetY = PLAYER_FEET_Y;
   // soft contact shadow on the floor line, grounded at his feet: it
   // shrinks and lightens by the frame's airborne lift (atlas
   // groundOffset, encoded in the frame's y/h vs the ground line), so
@@ -546,35 +585,74 @@ function drawPlayer(){
   ctx.drawImage(img, F.x, F.y, F.w, F.h,
                 cx - dw / 2, feetY - (PLAYER_GROUND_Y - F.y) * PLAYER_K, dw, dh);
 }
-// ---------- swish strip (hoop_net.png) ----------
-// Frame rects from hoop_net.json (all y=8; heights vary as the net
-// swings). The strip is hoop-registered: rim centre at frame-local
-// (43, 72), board face at local x=83 — at NET_SCALE the face lands at
-// +38 from the rim centre, vs the physics board face at +36. Playback
-// lasts exactly the shot-resolve delay (0.55s), anchored at the hoop
-// position captured on the score, so it hands back to the relocated
-// hoop and the fresh ball with no double-hoop frame.
-const NET_FRAMES = [
-  {x:8,w:103,h:139},{x:127,w:103,h:139},{x:246,w:103,h:131},{x:365,w:103,h:143},
-  {x:484,w:103,h:162},{x:603,w:103,h:184},{x:722,w:103,h:139},{x:841,w:103,h:143},
-  {x:960,w:103,h:143},{x:1079,w:103,h:141},{x:1198,w:103,h:140},{x:1317,w:102,h:139}
-];
-const NET_SCALE = 0.95, NET_AX = 43, NET_AY = 72, NET_DUR = 0.55;
-function swishActive(){ return !!(swishAnim && nowS - swishAnim.t0 < NET_DUR); }
-function drawSwish(){
-  if (!swishAnim) return;
-  const el = nowS - swishAnim.t0;
-  if (el >= NET_DUR){ swishAnim = null; return; }
-  if (!spriteReady(SPRITES.net)) return;
-  const F = NET_FRAMES[Math.min(11, Math.floor(el / NET_DUR * 12))];
-  ctx.drawImage(SPRITES.net.img, F.x, 8, F.w, F.h,
-                swishAnim.x - NET_AX * NET_SCALE, swishAnim.y - NET_AY * NET_SCALE,
-                F.w * NET_SCALE, F.h * NET_SCALE);
+// ---------- front-net swish ripple (procedural) ----------
+// A make animates the game's own FRONT-VIEW net: the ball shoves it down
+// (stretch peaking ~0.13s in), then it settles with a damped sway — all
+// inside the 0.55s shot-resolve window. This replaces the old side-view
+// hoop_net.png strip, which read as the hoop rotating sideways over the
+// front-facing board; the strip file is removed and nothing side-view
+// is ever drawn.
+const NET_DUR = 0.55;
+function netRippleActive(){ return nowS - netAnimT0 >= 0 && nowS - netAnimT0 < NET_DUR; }
+function netDeform(){
+  const t = nowS - netAnimT0;
+  let stretch = 1, sway = netSway * 7, flare = 0, glow = 0;
+  if (t >= 0 && t < NET_DUR){
+    const pull = Math.exp(-Math.pow((t - 0.13) / 0.09, 2));            // the ball shoving through
+    const decay = Math.exp(-t * 5.0);
+    stretch = 1 + (0.42 * pull + 0.10 * decay * Math.cos(t * Math.PI * 2 * 3.2)) * netAmp;
+    sway += 8 * decay * Math.sin(t * Math.PI * 2 * 2.7) * netAmp;
+    flare = 0.35 * pull * netAmp;
+    glow = 1 - t / NET_DUR;
+  }
+  return { len: 42 * stretch, halfBot: 15 * (1 + flare), sway: sway, glow: glow };
+}
+function strokeNet(d, front){
+  const hy = hoop.y, topY = hy + 3, botY = hy + d.len;
+  if (!front){
+    // both diagonal sets (the full diamond mesh), drawn behind the ball
+    for (let i=0;i<=4;i++){
+      const fx = rimLeftX() + (i/4)*(2*RIM_HALF);
+      const t1 = hoop.x - d.halfBot + (i/4)*(2*d.halfBot) + d.sway;
+      ctx.beginPath(); ctx.moveTo(fx, topY); ctx.lineTo(t1, botY); ctx.stroke();
+      const t2 = hoop.x + d.halfBot - (i/4)*(2*d.halfBot) + d.sway;
+      ctx.beginPath(); ctx.moveTo(fx, topY); ctx.lineTo(t2, botY); ctx.stroke();
+    }
+    ctx.beginPath();
+    ctx.moveTo(hoop.x - 21 + d.sway*0.5, hy + d.len*0.52);
+    ctx.lineTo(hoop.x + 21 + d.sway*0.5, hy + d.len*0.52);
+    ctx.stroke();
+  } else {
+    // near strands + rings only, drawn over the ball: it reads as the
+    // ball passing INSIDE the net
+    for (let i=0;i<=4;i++){
+      const fx = rimLeftX() + (i/4)*(2*RIM_HALF);
+      const t2 = hoop.x + d.halfBot - (i/4)*(2*d.halfBot) + d.sway;
+      ctx.beginPath(); ctx.moveTo(fx, topY); ctx.lineTo(t2, botY); ctx.stroke();
+    }
+    ctx.beginPath();
+    ctx.moveTo(hoop.x - 21 + d.sway*0.5, hy + d.len*0.52);
+    ctx.lineTo(hoop.x + 21 + d.sway*0.5, hy + d.len*0.52);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(hoop.x - d.halfBot + d.sway, botY);
+    ctx.lineTo(hoop.x + d.halfBot + d.sway, botY);
+    ctx.stroke();
+  }
+}
+function drawNetFront(){
+  ctx.strokeStyle = 'rgba(255,255,255,0.95)'; ctx.lineWidth = 1.8;
+  strokeNet(netDeform(), true);
 }
 
 function drawBall(){
-  // While the swish strip plays, it contains the ball — hide the physics ball.
-  if (swishActive()) return;
+  // While aiming, the shooter's sprite carries the ball (his dribble,
+  // crouch, celebrate and disappointed poses all have it baked in) — the
+  // physics ball stays hidden, so no state ever shows two balls. It
+  // spawns from his hands at release (launch() via releaseAnchor()).
+  // If the player sprite failed to load there is no baked ball, so the
+  // physics ball draws as before.
+  if (phase === 'aim' && spriteReady(SPRITES.player)) return;
   // soft shadow on the floor (under the resting ball it sits on the floor line)
   if (phase === 'aim'){
     ctx.fillStyle = 'rgba(30,107,121,0.22)';
@@ -625,7 +703,8 @@ function drawPreview(){
   if (!dragging || phase !== 'aim') return;
   const [vx, vy] = dragVelocity();
   if (vy > -120) return;
-  let x = ball.x, y = ball.y, pvx = vx, pvy = vy;
+  const a = releaseAnchor();   // dots start where the shot will leave his hands
+  let x = a.x, y = a.y, pvx = vx, pvy = vy;
   const dt = 0.045;
   // small white/pale dots, matching the flat look
   ctx.fillStyle = 'rgba(255,255,255,0.85)';
@@ -658,10 +737,10 @@ function frame(ts){
   ctx.setTransform(scaleX, 0, 0, scaleY, 0, 0);
   drawCourt();
   drawHoop();
-  drawSwish();
   drawPlayer();
   drawPreview();
   drawBall();
+  drawNetFront();
   drawFloaters(dt);
 }
 resize();
@@ -684,8 +763,10 @@ window.__dbg = {
   get hoop(){ return { x: hoop.x, y: hoop.y, rimLeft: rimLeftX(), boardX: boardX() }; },
   get touchedRimOrBoard(){ return touched; },
   get scoredThisShot(){ return scoredThisShot; },
-  get sprites(){ return { hoop: spriteReady(SPRITES.hoop), ball: spriteReady(SPRITES.ball), player: spriteReady(SPRITES.player), net: spriteReady(SPRITES.net) }; },
-  get swishPlaying(){ return swishActive(); },
+  get sprites(){ return { hoop: spriteReady(SPRITES.hoop), ball: spriteReady(SPRITES.ball), player: spriteReady(SPRITES.player), net: false }; },  // net:false — the side-view strip was removed on purpose (procedural front-net ripple instead)
+  get swishPlaying(){ return netRippleActive(); },
+  get netRippling(){ return netRippleActive(); },
+  releaseAnchor: releaseAnchor,
   shoot(vx, vy){ return launch(vx, vy); },     // launch with given velocity (virtual px/s)
   start(){ startRun(); },
   constants: { VW, VH, FLOOR_Y, GRAV, BALL_R, RIM_HALF }
