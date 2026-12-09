@@ -159,6 +159,7 @@ const GAMES = [
 ];
 const urlOf = g => "../" + g.slug + "/";
 const shotOf = g => "assets/" + g.slug + ".jpg";
+const gifOf = g => "assets/tile-" + g.slug + ".gif";
 
 /* End-of-game detection per game, via each game's window.__dbg (same origin). */
 const END_VALUES = ["over", "gameOver", "done", "results", "podium", "finished", "end"];
@@ -194,7 +195,8 @@ GAMES.forEach((g, i) => {
   const b = document.createElement("button");
   b.className = "tile"; b.type = "button";
   b.innerHTML = '<span class="num">' + (i + 1) + '</span>' +
-    '<img class="shot" src="' + shotOf(g) + '" alt="">' +
+    '<img class="shot" src="' + gifOf(g) + '" loading="lazy" decoding="async" alt="" ' +
+    'style="background-image:url(\'' + shotOf(g) + '\');background-size:cover;background-position:top center">' +
     '<span class="name">' + g.name + '</span>';
   b.addEventListener("click", () => startAt(i));
   grid.appendChild(b);
