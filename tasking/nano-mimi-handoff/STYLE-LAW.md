@@ -47,14 +47,30 @@ chrome are the wrong language for this set.
 - three.js only from CDN or the repo's one shared copy — **never inlined per game**.
 - Games must stay fully playable if an image asset fails to load (drawn fallback).
 
-## 6. Honesty
+## 6. Audio — soothing ASMR, no voices
+
+Cherie's direction (Dec 8, 2026): **no voice clips in these games.** A voice-fit list
+was prepared and is shelved — do not wire announcer, character, or commentary voices
+into any MiMi game.
+
+Every game's audio is **soothing ASMR-style**: soft ambient music loops and gentle
+tactile sound effects — soft pops, muted swishes, quiet clicks, soft chimes. Close,
+calm, satisfying textures. Nothing harsh, loud, or startling; if an effect would make
+a player flinch, it is wrong for this set.
+
+Built with WebAudio (synthesized, no audio files needed) and **iOS-safe**:
+`navigator.audioSession.type = 'playback'`, a silent-buffer unlock on the first
+gesture, and resume the context on pointerdown. A game that stays silent on iPhone is
+a defect. Per-game audio palettes are noted in GAMES.md.
+
+## 7. Honesty
 
 - Report defects plainly, in the report, every time. Name what you did *not* verify.
 - Never claim a check you didn't run. "Verified" means: the served build, played with
   real input, at phone size.
 - **Real-phone feel and FPS are Cherie's gate** — headless passes do not close them.
 
-## 7. Your license
+## 8. Your license
 
 You may improve **anything you can** inside these laws — art, animation, juice, layout,
 polish, performance. That license is the point of this pack.

@@ -111,8 +111,9 @@ Pod drawn 105px wide; coins 56px; hazards up to ~99px.
 **Improve.**
 - `OPEN` — The coin sheet's **edge-on spin frames read as plain gold bars** at game
   size. A coin sheet with a thicker, more detailed rim fixes it.
-- `OPEN` — **No audio at all**: no coin blip, no near-miss whoosh, no engine hum.
-  The most obvious feel gap in the game.
+- `OPEN` — **No audio at all** — the most obvious feel gap in the game. Per
+  STYLE-LAW §6 it arrives as ASMR synth, not arcade beeps: a soft engine hum under
+  everything, gentle coin chimes (never blips), a muted whoosh on near-miss.
 - `OPEN` — At the far-left clamp the pod overlaps the progress track (track stays
   readable underneath, but it's a visual collision — move the track or narrow the clamp).
 - `OPEN` — **Richer coin choreography**: current patterns are functional, not playful.
@@ -158,6 +159,9 @@ build also carries over.
   glance mid-party (portraits vs trait icons — match the original panels' language).
 - `OPEN` — Guest reaction art on correct/wrong calls (delight, outrage) would sell
   every decision; current busts are static portraits.
+- `OPEN` — **Audio (ASMR, no voices — STYLE-LAW §6)**: a soft knock when a guest
+  arrives at the door, a gentle party-horn puff on a correct OPEN, a muted click on
+  LOCK. Calm throughout; the tension in this game is visual, not sonic.
 
 ---
 
@@ -283,6 +287,10 @@ shaft, lamp glow, plush shadow on the bed, vignette.
   rich backdrop plate (gameplay objects stay separate sprites).
 - `OPEN` — Toy set as sprites (ball, bottle, blocks, duck + the decoy sheep) to
   replace code-drawn toys, with pop/splat frames.
+- `OPEN` — **Audio (ASMR, no voices — STYLE-LAW §6)**: soft pops when toys burst, a
+  quiet muted splat when one reaches the camera (never a bang), and a lullaby-dark
+  music-box loop under the bedroom — the music box fits the moonlit nursery mood and
+  keeps the fight soothing instead of startling.
 - `OPEN` — Carry over from the current build's handoff: hit-testing should be an
   ellipse matched to each sprite's tall shape, not a circle; hold the final dissolve
   frame ~120ms so deaths land; measure reaction time from when a target is fully
