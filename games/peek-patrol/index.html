@@ -100,6 +100,19 @@ var HAT_COLORS = ["#ff4757", "#1e90ff", "#ffd23f", "#2ed573", "#a55eea"];
 function ri(n) { return Math.floor(Math.random() * n); }
 function pick(arr) { return arr[ri(arr.length)]; }
 
+/* ---------- finished bust art (assets/crowd_00.png .. crowd_29.png) ----------
+   When a guest's bust image has loaded it replaces the trait-drawn face;
+   the drawn face stays as the fallback for any bust not yet loaded.
+   Busts are 215x215 with the face centre at ~(107, 88); they are drawn
+   "cover" style into the guest's face circle (see drawBust). */
+var BUSTS = [];
+function bustReady(i) { var im = BUSTS[i]; return !!(im && im.complete && im.naturalWidth > 0); }
+for (var bi = 0; bi < 30; bi++) {
+  var bim = new Image();
+  bim.src = "assets/crowd_" + (bi < 10 ? "0" : "") + bi + ".png";
+  BUSTS.push(bim);
+}
+
 function randomTraits() {
   return {
     skin: ri(SKINS.length),
@@ -221,6 +234,22 @@ function buildRound(round) {
   });
   S.target = null;
   for (var m = 0; m < S.crowd.length; m++) if (S.crowd[m].isTarget) S.target = S.crowd[m];
+
+  /* assign bust art: the target's bust is UNIQUE in the crowd (that is
+     what the player hunts for); every other guest cycles a shuffled
+     pool of the remaining 29 busts, so repeats only ever occur among
+     non-targets. Trait decoys still exist underneath for the fallback
+     rendering, but with bust art the hunt is face-to-face. */
+  var pool = [];
+  for (var b = 0; b < 30; b++) pool.push(b);
+  for (var s2 = pool.length - 1; s2 > 0; s2--) {
+    var j2 = ri(s2 + 1), t2 = pool[s2]; pool[s2] = pool[j2]; pool[j2] = t2;
+  }
+  var others = pool.slice(1), oi = 0;
+  for (var q = 0; q < S.crowd.length; q++) {
+    if (S.crowd[q].isTarget) S.crowd[q].bust = pool[0];
+    else { S.crowd[q].bust = others[oi % others.length]; oi++; }
+  }
 }
 
 /* an ambient crowd behind the menu / game-over cards */
@@ -326,6 +355,28 @@ var confetti = [];
   var cols = ["#ffd23f", "#ff4fc3", "#4fd8ff", "#7bed9f", "#ff8a5c"];
   for (var i = 0; i < 90; i++) confetti.push({ x: Math.random() * W, y: Math.random() * H, r: 2 + Math.random() * 3.5, c: pick(cols), ph: Math.random() * 6.28 });
 })();
+
+/* Draw one finished bust into a face circle: the 215x215 image is
+   scaled so its width is 3.3r and positioned so the face centre
+   (107, 88) lands on (x, y), clipped to the circle. The visible window
+   is ~65 source px around the face — head and hat read clearly,
+   shoulders mostly cropped, like the drawn faces. */
+function drawBust(x, y, r, idx) {
+  var im = BUSTS[idx];
+  var s = (r * 3.3) / 215;
+  ctx.save();
+  circle(x, y, r); ctx.clip();
+  ctx.fillStyle = "#ffe3f6"; ctx.fillRect(x - r, y - r, r * 2, r * 2);
+  ctx.drawImage(im, x - 107 * s, y - 88 * s, 215 * s, 215 * s);
+  ctx.restore();
+  ctx.lineWidth = Math.max(2, r * 0.07); ctx.strokeStyle = "#2b1245";
+  circle(x, y, r); ctx.stroke();
+}
+/* Bust art when loaded, trait-drawn face otherwise. */
+function drawGuest(x, y, r, g) {
+  if (g.bust !== undefined && bustReady(g.bust)) drawBust(x, y, r, g.bust);
+  else drawFace(x, y, r, g.traits);
+}
 
 function drawFace(x, y, r, t) {
   var skin = SKINS[t.skin], hair = HAIR_COLORS[t.hairColor];
@@ -453,7 +504,7 @@ function draw(now) {
   /* crowd */
   for (var k = 0; k < S.crowd.length; k++) {
     var g = S.crowd[k];
-    drawFace(g.x, g.y, g.r, g.traits);
+    drawGuest(g.x, g.y, g.r, g);
   }
 
   /* confetti burst particles */
@@ -481,7 +532,7 @@ function draw(now) {
   if (S.target) {
     circle(66, 110, 47); ctx.fillStyle = "#ffe3f6"; ctx.fill();
     ctx.lineWidth = 5; ctx.strokeStyle = "#ff4fc3"; circle(66, 110, 47); ctx.stroke();
-    drawFace(66, 106, 38, S.target.traits);
+    drawGuest(66, 106, 38, S.target);
   }
   ctx.fillStyle = "#a1128f"; ctx.textAlign = "left";
   ctx.font = "900 25px 'Trebuchet MS', sans-serif";
@@ -548,6 +599,8 @@ window.__dbg = {
     if (!S.target) return null;
     return { x: S.target.x, y: S.target.y, r: S.target.r };
   },
+  get bustsLoaded() { var n = 0; for (var i = 0; i < 30; i++) if (bustReady(i)) n++; return n; },
+  get targetBust() { return S.target ? S.target.bust : -1; },
   start: function () { startGame(); }
 };
 

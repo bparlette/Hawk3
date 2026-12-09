@@ -1,0 +1,477 @@
+{
+  "source": "/home/hatch/workspace/user/files/E95B4FBB-716D-4024-BF2D-E7CEC04E90CF-photo-52BA8257-19FF-4D3D-A2E8-EB0076EA49AA.jpg",
+  "sourceSize": {
+    "w": 1320,
+    "h": 880
+  },
+  "cell": {
+    "w": 215,
+    "h": 215
+  },
+  "count": 30,
+  "order": "left-to-right, top-to-bottom",
+  "cast": [
+    {
+      "id": "crowd_00",
+      "index": 0,
+      "row": 0,
+      "col": 0,
+      "bbox": [
+        24,
+        20,
+        196,
+        177
+      ],
+      "componentPx": 15971,
+      "extraSpecks": [],
+      "touchesSourceEdge": []
+    },
+    {
+      "id": "crowd_01",
+      "index": 1,
+      "row": 0,
+      "col": 1,
+      "bbox": [
+        267,
+        21,
+        393,
+        177
+      ],
+      "componentPx": 13722,
+      "extraSpecks": [],
+      "touchesSourceEdge": []
+    },
+    {
+      "id": "crowd_02",
+      "index": 2,
+      "row": 0,
+      "col": 2,
+      "bbox": [
+        464,
+        17,
+        636,
+        177
+      ],
+      "componentPx": 14341,
+      "extraSpecks": [],
+      "touchesSourceEdge": []
+    },
+    {
+      "id": "crowd_03",
+      "index": 3,
+      "row": 0,
+      "col": 3,
+      "bbox": [
+        704,
+        27,
+        836,
+        177
+      ],
+      "componentPx": 12555,
+      "extraSpecks": [],
+      "touchesSourceEdge": []
+    },
+    {
+      "id": "crowd_04",
+      "index": 4,
+      "row": 0,
+      "col": 4,
+      "bbox": [
+        917,
+        22,
+        1063,
+        177
+      ],
+      "componentPx": 13492,
+      "extraSpecks": [],
+      "touchesSourceEdge": []
+    },
+    {
+      "id": "crowd_05",
+      "index": 5,
+      "row": 0,
+      "col": 5,
+      "bbox": [
+        1139,
+        6,
+        1281,
+        177
+      ],
+      "componentPx": 11845,
+      "extraSpecks": [],
+      "touchesSourceEdge": []
+    },
+    {
+      "id": "crowd_06",
+      "index": 6,
+      "row": 1,
+      "col": 0,
+      "bbox": [
+        46,
+        197,
+        174,
+        353
+      ],
+      "componentPx": 13462,
+      "extraSpecks": [],
+      "touchesSourceEdge": []
+    },
+    {
+      "id": "crowd_07",
+      "index": 7,
+      "row": 1,
+      "col": 1,
+      "bbox": [
+        264,
+        197,
+        397,
+        353
+      ],
+      "componentPx": 14222,
+      "extraSpecks": [],
+      "touchesSourceEdge": []
+    },
+    {
+      "id": "crowd_08",
+      "index": 8,
+      "row": 1,
+      "col": 2,
+      "bbox": [
+        471,
+        185,
+        629,
+        353
+      ],
+      "componentPx": 17090,
+      "extraSpecks": [],
+      "touchesSourceEdge": []
+    },
+    {
+      "id": "crowd_09",
+      "index": 9,
+      "row": 1,
+      "col": 3,
+      "bbox": [
+        686,
+        199,
+        854,
+        353
+      ],
+      "componentPx": 15410,
+      "extraSpecks": [],
+      "touchesSourceEdge": []
+    },
+    {
+      "id": "crowd_10",
+      "index": 10,
+      "row": 1,
+      "col": 4,
+      "bbox": [
+        909,
+        198,
+        1070,
+        353
+      ],
+      "componentPx": 14401,
+      "extraSpecks": [],
+      "touchesSourceEdge": []
+    },
+    {
+      "id": "crowd_11",
+      "index": 11,
+      "row": 1,
+      "col": 5,
+      "bbox": [
+        1144,
+        194,
+        1276,
+        353
+      ],
+      "componentPx": 12820,
+      "extraSpecks": [],
+      "touchesSourceEdge": []
+    },
+    {
+      "id": "crowd_12",
+      "index": 12,
+      "row": 2,
+      "col": 0,
+      "bbox": [
+        22,
+        378,
+        199,
+        529
+      ],
+      "componentPx": 13312,
+      "extraSpecks": [],
+      "touchesSourceEdge": []
+    },
+    {
+      "id": "crowd_13",
+      "index": 13,
+      "row": 2,
+      "col": 1,
+      "bbox": [
+        264,
+        363,
+        396,
+        529
+      ],
+      "componentPx": 13950,
+      "extraSpecks": [],
+      "touchesSourceEdge": []
+    },
+    {
+      "id": "crowd_14",
+      "index": 14,
+      "row": 2,
+      "col": 2,
+      "bbox": [
+        470,
+        376,
+        630,
+        529
+      ],
+      "componentPx": 13790,
+      "extraSpecks": [],
+      "touchesSourceEdge": []
+    },
+    {
+      "id": "crowd_15",
+      "index": 15,
+      "row": 2,
+      "col": 3,
+      "bbox": [
+        691,
+        375,
+        849,
+        529
+      ],
+      "componentPx": 12961,
+      "extraSpecks": [],
+      "touchesSourceEdge": []
+    },
+    {
+      "id": "crowd_16",
+      "index": 16,
+      "row": 2,
+      "col": 4,
+      "bbox": [
+        911,
+        369,
+        1069,
+        529
+      ],
+      "componentPx": 16197,
+      "extraSpecks": [],
+      "touchesSourceEdge": []
+    },
+    {
+      "id": "crowd_17",
+      "index": 17,
+      "row": 2,
+      "col": 5,
+      "bbox": [
+        1129,
+        369,
+        1291,
+        529
+      ],
+      "componentPx": 15154,
+      "extraSpecks": [],
+      "touchesSourceEdge": []
+    },
+    {
+      "id": "crowd_18",
+      "index": 18,
+      "row": 3,
+      "col": 0,
+      "bbox": [
+        28,
+        552,
+        205,
+        705
+      ],
+      "componentPx": 14719,
+      "extraSpecks": [],
+      "touchesSourceEdge": []
+    },
+    {
+      "id": "crowd_19",
+      "index": 19,
+      "row": 3,
+      "col": 1,
+      "bbox": [
+        257,
+        548,
+        403,
+        705
+      ],
+      "componentPx": 14252,
+      "extraSpecks": [],
+      "touchesSourceEdge": []
+    },
+    {
+      "id": "crowd_20",
+      "index": 20,
+      "row": 3,
+      "col": 2,
+      "bbox": [
+        484,
+        550,
+        616,
+        705
+      ],
+      "componentPx": 13945,
+      "extraSpecks": [],
+      "touchesSourceEdge": []
+    },
+    {
+      "id": "crowd_21",
+      "index": 21,
+      "row": 3,
+      "col": 3,
+      "bbox": [
+        671,
+        547,
+        870,
+        705
+      ],
+      "componentPx": 18353,
+      "extraSpecks": [],
+      "touchesSourceEdge": []
+    },
+    {
+      "id": "crowd_22",
+      "index": 22,
+      "row": 3,
+      "col": 4,
+      "bbox": [
+        922,
+        548,
+        1058,
+        705
+      ],
+      "componentPx": 14705,
+      "extraSpecks": [],
+      "touchesSourceEdge": []
+    },
+    {
+      "id": "crowd_23",
+      "index": 23,
+      "row": 3,
+      "col": 5,
+      "bbox": [
+        1144,
+        547,
+        1276,
+        705
+      ],
+      "componentPx": 15860,
+      "extraSpecks": [],
+      "touchesSourceEdge": []
+    },
+    {
+      "id": "crowd_24",
+      "index": 24,
+      "row": 4,
+      "col": 0,
+      "bbox": [
+        29,
+        715,
+        192,
+        880
+      ],
+      "componentPx": 14844,
+      "extraSpecks": [],
+      "touchesSourceEdge": [
+        "bottom(source-cropped)"
+      ]
+    },
+    {
+      "id": "crowd_25",
+      "index": 25,
+      "row": 4,
+      "col": 1,
+      "bbox": [
+        258,
+        721,
+        403,
+        880
+      ],
+      "componentPx": 13642,
+      "extraSpecks": [],
+      "touchesSourceEdge": [
+        "bottom(source-cropped)"
+      ]
+    },
+    {
+      "id": "crowd_26",
+      "index": 26,
+      "row": 4,
+      "col": 2,
+      "bbox": [
+        466,
+        721,
+        634,
+        880
+      ],
+      "componentPx": 14875,
+      "extraSpecks": [],
+      "touchesSourceEdge": [
+        "bottom(source-cropped)"
+      ]
+    },
+    {
+      "id": "crowd_27",
+      "index": 27,
+      "row": 4,
+      "col": 3,
+      "bbox": [
+        698,
+        720,
+        842,
+        880
+      ],
+      "componentPx": 13627,
+      "extraSpecks": [],
+      "touchesSourceEdge": [
+        "bottom(source-cropped)"
+      ]
+    },
+    {
+      "id": "crowd_28",
+      "index": 28,
+      "row": 4,
+      "col": 4,
+      "bbox": [
+        926,
+        720,
+        1054,
+        880
+      ],
+      "componentPx": 11860,
+      "extraSpecks": [],
+      "touchesSourceEdge": [
+        "bottom(source-cropped)"
+      ]
+    },
+    {
+      "id": "crowd_29",
+      "index": 29,
+      "row": 4,
+      "col": 5,
+      "bbox": [
+        1125,
+        724,
+        1295,
+        880
+      ],
+      "componentPx": 13922,
+      "extraSpecks": [],
+      "touchesSourceEdge": [
+        "bottom(source-cropped)"
+      ]
+    }
+  ]
+}
