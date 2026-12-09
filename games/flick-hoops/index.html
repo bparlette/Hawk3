@@ -429,11 +429,12 @@ function drawHoop(){
   const bx = boardX(), hy = hoop.y;
   netSway *= 0.94; netSway += netKick * 0.6; netKick *= 0.88;
   // FRVR-style board presentation (Cherie's spec, superseding both the
-  // dark-teal canvas board and the side-view sprite board): BIG
-  // cream-white board, generously rounded corners, soft drop shadow,
-  // HUGE rounded dark-teal score numerals centred on the face, yellow
-  // shooting square, the streak multiplier as a soft friendly pill,
-  // crown/best + basket/makes bottom-left in dark teal. One assembly:
+  // earlier canvas board and the side-view sprite board): BIG dark-teal
+  // board in the ORIGINAL FRVR palette (Cherie's pick over the cream
+  // variant), generously rounded corners, soft drop shadow, HUGE rounded
+  // WHITE score numerals centred on the face, yellow shooting square,
+  // the streak multiplier as a soft friendly pill, crown/best +
+  // basket/makes bottom-left in white. One assembly:
   // board + square + rim + net all move with hoop.x / hoop.y, and the
   // rim/bar/net keep the exact physics geometry.
   const bl = hoop.x - BOARD_W/2, bt = hy + BOARD_BELOW_RIM - BOARD_H;
@@ -444,7 +445,7 @@ function drawHoop(){
   ctx.save();
   ctx.shadowColor = 'rgba(23,74,86,0.32)';
   ctx.shadowBlur = 22; ctx.shadowOffsetX = -7; ctx.shadowOffsetY = 12;
-  ctx.fillStyle = '#fff8ee';
+  ctx.fillStyle = COL_BOARD;
   roundRectPath(bl, bt, BOARD_W, BOARD_H, 24); ctx.fill();
   ctx.restore();
   // soft orange inner border
@@ -452,7 +453,7 @@ function drawHoop(){
   roundRectPath(bl + 10, bt + 10, BOARD_W - 20, BOARD_H - 20, 16); ctx.stroke();
 
   // HUGE rounded score numerals, centred on the board face
-  ctx.fillStyle = '#1e6b79'; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+  ctx.fillStyle = '#ffffff'; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
   ctx.font = '900 96px "Arial Rounded MT Bold","Hiragino Maru Gothic ProN",system-ui,sans-serif';
   ctx.fillText(String(score), hoop.x, bt + 118);
 
@@ -470,13 +471,13 @@ function drawHoop(){
     ctx.fillText('×' + multiplier, hoop.x, py + ph/2 + 7);
   }
 
-  // lower-left: crown + BEST, basket icon + baskets made (dark teal on cream)
+  // lower-left: crown + BEST, basket icon + baskets made (white on teal)
   const ix = Math.max(8, bl + 18);
-  ctx.textAlign = 'left'; ctx.fillStyle = '#26707f';
+  ctx.textAlign = 'left'; ctx.fillStyle = '#ffffff';
   ctx.font = '700 18px system-ui,sans-serif';
-  drawCrownIcon(ix, bb - 58, 20, '#26707f');
+  drawCrownIcon(ix, bb - 58, 20, '#ffffff');
   ctx.fillText(String(Math.max(best, score)), ix + 28, bb - 42);
-  drawBasketIcon(ix, bb - 32, 20, '#26707f');
+  drawBasketIcon(ix, bb - 32, 20, '#ffffff');
   ctx.fillText(String(makes), ix + 28, bb - 16);
 
   if (swishActive()) return;   // the swish strip draws rim + net while it plays
