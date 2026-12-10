@@ -1,273 +1,281 @@
 {
-  "categories": [
-    "Originals",
-    "Arcade Hub",
-    "Other games"
-  ],
-  "games": [
-    {
-      "category": "Originals",
-      "id": 405,
-      "note": "Kart racer on a giant playroom floor \u2014 drift-to-boost, ramp jump, 3 AI rivals, 3 laps. Three.js + gptouch.",
-      "orientation": "portrait",
-      "path": "games/toybox-gp/",
-      "title": "Toybox GP"
-    },
-    {
-      "category": "Originals",
-      "id": 406,
-      "note": "Twin-stick arena roguelike: descend 9 procedural floors as Rin \u2014 lockdown rooms, implants, core guardians. A replica of Kevin Ngo's Hollowcore.",
-      "orientation": "landscape",
-      "path": "games/hollowcore/",
-      "title": "Hollowcore"
-    },
-    {
-      "category": "Originals",
-      "id": 407,
-      "note": "3D over-shoulder kart GP on DC-capital circuits \u2014 chase-cam, 12 karts, Monument Mall Oval / Capitol Avenue / Meridian Riverfront. Godot + gptouch.",
-      "orientation": "portrait",
-      "path": "games/capital-grand-prix/",
-      "title": "Capital Grand Prix"
-    },
-    {
-      "category": "Originals",
-      "id": 408,
-      "note": "360\u00b0 street-level panorama defense \u2014 blast invaders over real streets: Baltimore, Bethesda, Washington DC, Oatman AZ.",
-      "orientation": "portrait",
-      "path": "games/street-invaders/",
-      "title": "Street Invaders"
-    },
-    {
-      "category": "Originals",
-      "id": 409,
-      "note": "Cross-country arcade driver over real satellite imagery \u2014 Baltimore to Ocean City via Annapolis and the Bay Bridge; make each town on a tank of gas.",
-      "orientation": "portrait",
-      "path": "games/interstate-driver/",
-      "title": "Interstate \u2014 Cross Country Driver"
-    },
-    {
-      "category": "Originals",
-      "id": 410,
-      "note": "Flight sim over the real Baltimore map \u2014 satellite imagery and 3D buildings; fly the gate course from the Inner Harbor to Camden Yards, BWI, Fort McHenry and Hopkins.",
-      "orientation": "portrait",
-      "path": "games/pocket-flight/",
-      "title": "Pocket Flight"
-    },
-    {
-      "category": "Originals",
-      "id": 411,
-      "note": "Cel-shaded brawler \u2014 fight with movie powers: SLOW, MACH SPEED and ZOOM IN through six waves.",
-      "orientation": "portrait",
-      "path": "games/viewtiful-joe/",
-      "title": "Viewtiful Joe"
-    },
-    {
-      "category": "Originals",
-      "id": 412,
-      "note": "Demolish the city before the runaway nuclear carrier crashes \u2014 swap between bulldozer, backlash dump truck, skyfall mech and more.",
-      "orientation": "portrait",
-      "path": "games/blast-corps/",
-      "title": "Blast Corps"
-    },
-    {
-      "category": "Originals",
-      "id": 413,
-      "note": "Rhythm-command army \u2014 drum MARCH, ATTACK, DEFEND and CHARGE in time at 120 BPM; build to FEVER and bring down Dodonga.",
-      "orientation": "portrait",
-      "path": "games/patapon/",
-      "title": "Patapon"
-    },
-    {
-      "category": "Originals",
-      "id": 414,
-      "note": "Arrow-tile chaos \u2014 route the mice into your rocket, dodge the cats, out-score three rivals in 3 minutes.",
-      "orientation": "portrait",
-      "path": "games/chuchu-rocket/",
-      "title": "ChuChu Rocket!"
-    },
-    {
-      "category": "Originals",
-      "id": 415,
-      "note": "Possess six robo-animals as EVO the wandering chip \u2014 each host\u2019s ability opens the next door in the biodome.",
-      "orientation": "portrait",
-      "path": "games/space-station-silicon-valley/",
-      "title": "Space Station Silicon Valley"
-    },
-    {
-      "category": "Originals",
-      "id": 416,
-      "note": "Disc duel \u2014 curve shots, lobs, dash and a charged SUPER; 5/3/2 scoring, first to 21, win two sets.",
-      "orientation": "portrait",
-      "path": "games/windjammers/",
-      "title": "Windjammers"
-    },
-    {
-      "category": "Originals",
-      "id": 417,
-      "note": "Split-screen chain-duel shooter \u2014 chains hurl fireballs back at your rival; five hearts, bombs and FEVER mode.",
-      "orientation": "portrait",
-      "path": "games/twinkle-star-sprites/",
-      "title": "Twinkle Star Sprites"
-    },
-    {
-      "category": "Originals",
-      "id": 418,
-      "note": "BATTLE, BUILD, CHECK \u2014 bombard the fleet, rebuild castle walls with falling pieces, flood-fill the coast to claim territory.",
-      "orientation": "portrait",
-      "path": "games/rampart/",
-      "title": "Rampart"
-    },
-    {
-      "category": "Originals",
-      "id": 419,
-      "note": "On-rails music shooter \u2014 paint up to 8 lock-ons and release on the 16th-note steps of a 132 BPM techno track.",
-      "orientation": "portrait",
-      "path": "games/rez/",
-      "title": "Rez"
-    },
-    {
-      "category": "Originals",
-      "id": 420,
-      "note": "Guide the ever-rotating stick through three maze courses \u2014 three hearts, springs, gates and a GOAL.",
-      "orientation": "portrait",
-      "path": "games/kuru-kuru-kururin/",
-      "title": "Kuru Kuru Kururin"
-    },
-    {
-      "category": "Originals",
-      "id": 421,
-      "note": "Terraforming truck racer \u2014 hit the red ! gates to morph the track mid-race, catch air, spin, and earn stars across two laps.",
-      "orientation": "landscape",
-      "path": "games/excite-truck/",
-      "title": "Excite Truck"
-    },
-    {
-      "category": "Originals",
-      "id": 422,
-      "note": "Shift gravity in any direction \u2014 fall onto walls and undersides, Gravity Kick the Nevi, and explore five floating islands.",
-      "orientation": "landscape",
-      "path": "games/gravity-rush/",
-      "title": "Gravity Rush 2"
-    },
-    {
-      "category": "Originals",
-      "id": 423,
-      "note": "Cesium 3D flight over real Baltimore \u2014 Google photorealistic city mesh",
-      "orientation": "landscape",
-      "path": "games/cesium-city-flight/",
-      "title": "Cesium City Flight"
-    },
-    {
-      "category": "Originals",
-      "id": 424,
-      "note": "Rally the crew \u2014 zoomed-in satellite driving on real Scaggsville streets",
-      "orientation": "portrait",
-      "path": "games/scaggsville-driver/",
-      "title": "Scaggsville Rally"
-    },
-    {
-      "category": "Originals",
-      "id": 425,
-      "note": "Street View hyperlapse drive from Floyd's house to the Parlette house",
-      "orientation": "portrait",
-      "path": "games/floyd-run/",
-      "title": "The Floyd Run"
-    },
-    {
-      "category": "Originals",
-      "id": 426,
-      "note": "Flick-shoot hoops in the FRVR style \u2014 drag, arc preview, streak multipliers and swish bonuses. One miss forgiven, the next ends the run.",
-      "orientation": "portrait",
-      "path": "games/flick-hoops/",
-      "title": "Flick Hoops"
-    },
-    {
-      "category": "Originals",
-      "id": 427,
-      "note": "Spot the difference: two stacked scenes, 5 hidden changes per round, wrong taps cost +5 seconds. Seeded scenes, escalating rounds.",
-      "orientation": "portrait",
-      "path": "games/spot-it-difference/",
-      "title": "Spot It! Tap the Difference"
-    },
-    {
-      "category": "Originals",
-      "id": 428,
-      "note": "Vertical space shooter \u2014 drag to fly, auto-fire, chain explosions, coin runs and a Destroyer boss every 5 waves. 3-hit hull.",
-      "orientation": "portrait",
-      "path": "games/star-destroyer-run/",
-      "title": "Star Destroyer Run"
-    },
-    {
-      "category": "Originals",
-      "id": 429,
-      "note": "Find the guest: a target portrait up top, a packed party crowd below. Tap the right face before the clock dies \u2014 decoys get sneakier every round.",
-      "orientation": "portrait",
-      "path": "games/peek-patrol/",
-      "title": "Peek Patrol"
-    },
-    {
-      "category": "Originals",
-      "id": 430,
-      "note": "Lead the parade: lane-runner where rainbow gates grow your marchers and gray gates shrink them. Score is parade size times distance.",
-      "orientation": "portrait",
-      "path": "games/parade-run/",
-      "title": "Parade Run"
-    },
-    {
-      "category": "Originals",
-      "id": 431,
-      "note": "Run for clout: collect likes, pick your gates (+50 or x2?), dodge the CANCEL blocks and climb from #nobody to #famous over 3,000 m.",
-      "orientation": "portrait",
-      "path": "games/follower-run/",
-      "title": "Follower Run"
-    },
-    {
-      "category": "Originals",
-      "id": 432,
-      "note": "Spooky aim trainer: pumpkins, ghosts and eyeballs fly at your face \u2014 pop them fast for reaction-time points. 60 seconds, 3 lives.",
-      "orientation": "portrait",
-      "path": "games/nightmare-aim-lab/",
-      "title": "Nightmare Aim Lab"
-    },
-    {
-      "category": "Originals",
-      "id": 433,
-      "note": "Laser kitten to the rescue: drag to fly, auto-fire, blast the numbered hull blocks, dodge hares and alien dogs, and drop the Boss Pig every level. Coins buy permanent upgrades.",
-      "orientation": "portrait",
-      "path": "games/kitten-force/",
-      "title": "Kitten Force"
-    },
-    {
-      "category": "Originals",
-      "id": 434,
-      "note": "Disco catwalk stack runner: collect heels to tower over walls, dodge speakers, charge Fever Mode with medallions \u2014 then climb the podium stairs and pose.",
-      "orientation": "portrait",
-      "path": "games/disco-loco/",
-      "title": "Disco Loco 3D"
-    },
-    {
-      "category": "Originals",
-      "id": 435,
-      "note": "Flick-throw disc golf: bend it round the hedge, drop it in the basket, knock down every can before your discs run out. Wind from round 4.",
-      "orientation": "portrait",
-      "path": "games/crazy-disc/",
-      "title": "Crazy Disc 3D"
-    },
-    {
-      "category": "Originals",
-      "id": 436,
-      "note": "The TikTok pilot arcade: a 2x5 grid of all ten MiMi minis \u2014 Flick Hoops, Spot It!, Star Destroyer Run, Peek Patrol, Parade Run, Follower Run, Nightmare Aim Lab, Kitten Force, Disco Loco 3D and Crazy Disc 3D. Pick your starter; when a game ends, the next one rolls in automatically.",
-      "orientation": "portrait",
-      "path": "games/tiktok-mimi/",
-      "title": "TikTok MiMi"
-    },
-    {
-      "category": "Originals",
-      "id": 437,
-      "note": "Pick a cupcake, find the surprise filling! Yummy buffs, yuck curses, 2 sneak peeks and a shuffling chef — survive 10 rounds to win the bake-off.",
-      "orientation": "portrait",
-      "path": "games/mystery-cup/",
-      "title": "Mystery Cup!"
-    }
-  ]
+ "categories": [
+  "Originals",
+  "Arcade Hub",
+  "Other games"
+ ],
+ "games": [
+  {
+   "category": "Originals",
+   "id": 405,
+   "note": "Kart racer on a giant playroom floor \u2014 drift-to-boost, ramp jump, 3 AI rivals, 3 laps. Three.js + gptouch.",
+   "orientation": "portrait",
+   "path": "games/toybox-gp/",
+   "title": "Toybox GP"
+  },
+  {
+   "category": "Originals",
+   "id": 406,
+   "note": "Twin-stick arena roguelike: descend 9 procedural floors as Rin \u2014 lockdown rooms, implants, core guardians. A replica of Kevin Ngo's Hollowcore.",
+   "orientation": "landscape",
+   "path": "games/hollowcore/",
+   "title": "Hollowcore"
+  },
+  {
+   "category": "Originals",
+   "id": 407,
+   "note": "3D over-shoulder kart GP on DC-capital circuits \u2014 chase-cam, 12 karts, Monument Mall Oval / Capitol Avenue / Meridian Riverfront. Godot + gptouch.",
+   "orientation": "portrait",
+   "path": "games/capital-grand-prix/",
+   "title": "Capital Grand Prix"
+  },
+  {
+   "category": "Originals",
+   "id": 408,
+   "note": "360\u00b0 street-level panorama defense \u2014 blast invaders over real streets: Baltimore, Bethesda, Washington DC, Oatman AZ.",
+   "orientation": "portrait",
+   "path": "games/street-invaders/",
+   "title": "Street Invaders"
+  },
+  {
+   "category": "Originals",
+   "id": 409,
+   "note": "Cross-country arcade driver over real satellite imagery \u2014 Baltimore to Ocean City via Annapolis and the Bay Bridge; make each town on a tank of gas.",
+   "orientation": "portrait",
+   "path": "games/interstate-driver/",
+   "title": "Interstate \u2014 Cross Country Driver"
+  },
+  {
+   "category": "Originals",
+   "id": 410,
+   "note": "Flight sim over the real Baltimore map \u2014 satellite imagery and 3D buildings; fly the gate course from the Inner Harbor to Camden Yards, BWI, Fort McHenry and Hopkins.",
+   "orientation": "portrait",
+   "path": "games/pocket-flight/",
+   "title": "Pocket Flight"
+  },
+  {
+   "category": "Originals",
+   "id": 411,
+   "note": "Cel-shaded brawler \u2014 fight with movie powers: SLOW, MACH SPEED and ZOOM IN through six waves.",
+   "orientation": "portrait",
+   "path": "games/viewtiful-joe/",
+   "title": "Viewtiful Joe"
+  },
+  {
+   "category": "Originals",
+   "id": 412,
+   "note": "Demolish the city before the runaway nuclear carrier crashes \u2014 swap between bulldozer, backlash dump truck, skyfall mech and more.",
+   "orientation": "portrait",
+   "path": "games/blast-corps/",
+   "title": "Blast Corps"
+  },
+  {
+   "category": "Originals",
+   "id": 413,
+   "note": "Rhythm-command army \u2014 drum MARCH, ATTACK, DEFEND and CHARGE in time at 120 BPM; build to FEVER and bring down Dodonga.",
+   "orientation": "portrait",
+   "path": "games/patapon/",
+   "title": "Patapon"
+  },
+  {
+   "category": "Originals",
+   "id": 414,
+   "note": "Arrow-tile chaos \u2014 route the mice into your rocket, dodge the cats, out-score three rivals in 3 minutes.",
+   "orientation": "portrait",
+   "path": "games/chuchu-rocket/",
+   "title": "ChuChu Rocket!"
+  },
+  {
+   "category": "Originals",
+   "id": 415,
+   "note": "Possess six robo-animals as EVO the wandering chip \u2014 each host\u2019s ability opens the next door in the biodome.",
+   "orientation": "portrait",
+   "path": "games/space-station-silicon-valley/",
+   "title": "Space Station Silicon Valley"
+  },
+  {
+   "category": "Originals",
+   "id": 416,
+   "note": "Disc duel \u2014 curve shots, lobs, dash and a charged SUPER; 5/3/2 scoring, first to 21, win two sets.",
+   "orientation": "portrait",
+   "path": "games/windjammers/",
+   "title": "Windjammers"
+  },
+  {
+   "category": "Originals",
+   "id": 417,
+   "note": "Split-screen chain-duel shooter \u2014 chains hurl fireballs back at your rival; five hearts, bombs and FEVER mode.",
+   "orientation": "portrait",
+   "path": "games/twinkle-star-sprites/",
+   "title": "Twinkle Star Sprites"
+  },
+  {
+   "category": "Originals",
+   "id": 418,
+   "note": "BATTLE, BUILD, CHECK \u2014 bombard the fleet, rebuild castle walls with falling pieces, flood-fill the coast to claim territory.",
+   "orientation": "portrait",
+   "path": "games/rampart/",
+   "title": "Rampart"
+  },
+  {
+   "category": "Originals",
+   "id": 419,
+   "note": "On-rails music shooter \u2014 paint up to 8 lock-ons and release on the 16th-note steps of a 132 BPM techno track.",
+   "orientation": "portrait",
+   "path": "games/rez/",
+   "title": "Rez"
+  },
+  {
+   "category": "Originals",
+   "id": 420,
+   "note": "Guide the ever-rotating stick through three maze courses \u2014 three hearts, springs, gates and a GOAL.",
+   "orientation": "portrait",
+   "path": "games/kuru-kuru-kururin/",
+   "title": "Kuru Kuru Kururin"
+  },
+  {
+   "category": "Originals",
+   "id": 421,
+   "note": "Terraforming truck racer \u2014 hit the red ! gates to morph the track mid-race, catch air, spin, and earn stars across two laps.",
+   "orientation": "landscape",
+   "path": "games/excite-truck/",
+   "title": "Excite Truck"
+  },
+  {
+   "category": "Originals",
+   "id": 422,
+   "note": "Shift gravity in any direction \u2014 fall onto walls and undersides, Gravity Kick the Nevi, and explore five floating islands.",
+   "orientation": "landscape",
+   "path": "games/gravity-rush/",
+   "title": "Gravity Rush 2"
+  },
+  {
+   "category": "Originals",
+   "id": 423,
+   "note": "Cesium 3D flight over real Baltimore \u2014 Google photorealistic city mesh",
+   "orientation": "landscape",
+   "path": "games/cesium-city-flight/",
+   "title": "Cesium City Flight"
+  },
+  {
+   "category": "Originals",
+   "id": 424,
+   "note": "Rally the crew \u2014 zoomed-in satellite driving on real Scaggsville streets",
+   "orientation": "portrait",
+   "path": "games/scaggsville-driver/",
+   "title": "Scaggsville Rally"
+  },
+  {
+   "category": "Originals",
+   "id": 425,
+   "note": "Street View hyperlapse drive from Floyd's house to the Parlette house",
+   "orientation": "portrait",
+   "path": "games/floyd-run/",
+   "title": "The Floyd Run"
+  },
+  {
+   "category": "Originals",
+   "id": 426,
+   "note": "Flick-shoot hoops in the FRVR style \u2014 drag, arc preview, streak multipliers and swish bonuses. One miss forgiven, the next ends the run.",
+   "orientation": "portrait",
+   "path": "games/flick-hoops/",
+   "title": "Flick Hoops"
+  },
+  {
+   "category": "Originals",
+   "id": 427,
+   "note": "Spot the difference: two stacked scenes, 5 hidden changes per round, wrong taps cost +5 seconds. Seeded scenes, escalating rounds.",
+   "orientation": "portrait",
+   "path": "games/spot-it-difference/",
+   "title": "Spot It! Tap the Difference"
+  },
+  {
+   "category": "Originals",
+   "id": 428,
+   "note": "Vertical space shooter \u2014 drag to fly, auto-fire, chain explosions, coin runs and a Destroyer boss every 5 waves. 3-hit hull.",
+   "orientation": "portrait",
+   "path": "games/star-destroyer-run/",
+   "title": "Star Destroyer Run"
+  },
+  {
+   "category": "Originals",
+   "id": 429,
+   "note": "Find the guest: a target portrait up top, a packed party crowd below. Tap the right face before the clock dies \u2014 decoys get sneakier every round.",
+   "orientation": "portrait",
+   "path": "games/peek-patrol/",
+   "title": "Peek Patrol"
+  },
+  {
+   "category": "Originals",
+   "id": 430,
+   "note": "Lead the parade: lane-runner where rainbow gates grow your marchers and gray gates shrink them. Score is parade size times distance.",
+   "orientation": "portrait",
+   "path": "games/parade-run/",
+   "title": "Parade Run"
+  },
+  {
+   "category": "Originals",
+   "id": 431,
+   "note": "Run for clout: collect likes, pick your gates (+50 or x2?), dodge the CANCEL blocks and climb from #nobody to #famous over 3,000 m.",
+   "orientation": "portrait",
+   "path": "games/follower-run/",
+   "title": "Follower Run"
+  },
+  {
+   "category": "Originals",
+   "id": 432,
+   "note": "Spooky aim trainer: pumpkins, ghosts and eyeballs fly at your face \u2014 pop them fast for reaction-time points. 60 seconds, 3 lives.",
+   "orientation": "portrait",
+   "path": "games/nightmare-aim-lab/",
+   "title": "Nightmare Aim Lab"
+  },
+  {
+   "category": "Originals",
+   "id": 433,
+   "note": "Laser kitten to the rescue: drag to fly, auto-fire, blast the numbered hull blocks, dodge hares and alien dogs, and drop the Boss Pig every level. Coins buy permanent upgrades.",
+   "orientation": "portrait",
+   "path": "games/kitten-force/",
+   "title": "Kitten Force"
+  },
+  {
+   "category": "Originals",
+   "id": 434,
+   "note": "Disco catwalk stack runner: collect heels to tower over walls, dodge speakers, charge Fever Mode with medallions \u2014 then climb the podium stairs and pose.",
+   "orientation": "portrait",
+   "path": "games/disco-loco/",
+   "title": "Disco Loco 3D"
+  },
+  {
+   "category": "Originals",
+   "id": 435,
+   "note": "Flick-throw disc golf: bend it round the hedge, drop it in the basket, knock down every can before your discs run out. Wind from round 4.",
+   "orientation": "portrait",
+   "path": "games/crazy-disc/",
+   "title": "Crazy Disc 3D"
+  },
+  {
+   "category": "Originals",
+   "id": 436,
+   "note": "The TikTok pilot arcade: a 2x5 grid of all ten MiMi minis \u2014 Flick Hoops, Spot It!, Star Destroyer Run, Peek Patrol, Parade Run, Follower Run, Nightmare Aim Lab, Kitten Force, Disco Loco 3D and Crazy Disc 3D. Pick your starter; when a game ends, the next one rolls in automatically.",
+   "orientation": "portrait",
+   "path": "games/tiktok-mimi/",
+   "title": "TikTok MiMi"
+  },
+  {
+   "category": "Originals",
+   "id": 437,
+   "note": "Pick a cupcake, find the surprise filling! Yummy buffs, yuck curses, 2 sneak peeks and a shuffling chef \u2014 survive 10 rounds to win the bake-off.",
+   "orientation": "portrait",
+   "path": "games/mystery-cup/",
+   "title": "Mystery Cup!"
+  },
+  {
+   "category": "Originals",
+   "id": 438,
+   "note": "Ocarina of Dawn: a Kokiri-forest mini adventure for the Ocarina of Time remake's Game of the Year night \u2014 cut grass for rupees, shield-bounce Deku nuts back at scrubs, smash pots, and play Zelda's Lullaby on the ocarina to open the great door and win the Heart Piece.",
+   "orientation": "portrait",
+   "path": "games/ocarina-of-dawn/",
+   "title": "Ocarina of Dawn"
+  }
+ ]
 }
