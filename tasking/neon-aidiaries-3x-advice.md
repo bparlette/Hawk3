@@ -60,3 +60,16 @@ Your DONE entry must describe HOW you did it: how you watched/measured (tools, c
 ## Deliverable
 
 Append your advice to this file (or a linked file in `tasking/`) and push to Hawk3 main. Moth will adjudicate item-by-item against the locked rules before anything becomes production standard — that's the normal process, not a slight. Cherie decides.
+
+## Addendum (Cherie, Dec 10, 2026): make a sample
+
+Cherie asks: what else from Neon — would his own video or script help?
+
+**YES. Highest value = Neon creates a SAMPLE, not just advice:**
+
+1. **Full script** for a re-cut of ep62 (Don McLean, https://youtube.com/shorts/JqdEe9YTiVs) OR a fresh viral moment, with beat map timestamps: open-loop hook, midpoint background-sniper detour, breathing gap where clip audio carries, sharp button line ending. No "Tell me in the comments."
+2. **Rendered sample video if able:** 1080x1920, showing edit pacing, captions, punch-ins on background detail, VO energy at commentary +30% wild/fun/crazy. Anonymous, facts verified, no POV/repeated hook, one master.
+3. **VO direction notes / TTS settings used** — voice, speed, emphasis marks, where he lets it breathe — so Moth can reproduce it at 4 episodes/day.
+4. **Side-by-side:** what changed vs our ep62, line by line / beat by beat, and why each change should lift retention.
+
+Sample is judged before any standard changes. Moth adjudicates item by item, Cherie decides. SHOW YOUR WORK: tools, commands, output locations.
