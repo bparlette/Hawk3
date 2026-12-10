@@ -286,7 +286,7 @@ NOTE_GLYPH.forEach((g,i)=>{const b=document.createElement('button');b.className=
   b.addEventListener('pointerdown',e=>{e.preventDefault();playNote(i)});notesEl.appendChild(b)});
 function drawSeq(){seqEl.innerHTML=MELODY.map((n,i)=>
   `<span class="${i<S.melody.length?'done':''}">${NOTE_GLYPH[n]}</span>`).join('')}
-function openOcarina(){S.state='ocarina';S.melody=[];drawSeq();updateHUD();
+function openOcarina(){document.getElementById('toast').style.display='none';S.state='ocarina';S.melody=[];drawSeq();updateHUD();
   document.getElementById('ocarina').style.display='flex';audio()}
 function closeOcarina(){document.getElementById('ocarina').style.display='none';
   if(S.state==='ocarina')S.state='play'}
