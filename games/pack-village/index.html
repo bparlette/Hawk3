@@ -36,7 +36,7 @@ function reset(){circles=[];t=60;over=false;dropped=0;newNext();
 function score(){return circles.reduce((s,c)=>s+c.r,0)/PLOT.s;} // sum radii in unit-square units
 function drop(){if(over||!next)return;
  circles.push({x:Math.max(PLOT.x+next.r,Math.min(PLOT.x+PLOT.s-next.r,aimX)),
-  y:PLOT.y-next.r-6,r:next.r,vr:next.r,type:next.type,vx:0,vy:60,rot:rnd(-.15,.15)});
+  y:PLOT.y+next.r+6,r:next.r,vr:next.r,type:next.type,vx:0,vy:60,rot:rnd(-.15,.15)});
  dropped++;newNext();}
 function phys(dt){const g=900;
  for(const c of circles){c.vy+=g*dt;c.x+=c.vx*dt;c.y+=c.vy*dt;c.vx*=.995;
@@ -77,11 +77,11 @@ function draw(){ // sky + grass plot
  for(const c of circles){x.fillStyle='#0003';x.beginPath();x.ellipse(c.x,c.y+c.r*.92,c.r*.85,c.r*.22,0,0,7);x.fill();
   x.strokeStyle='#ffffff88';x.lineWidth=2;x.beginPath();x.arc(c.x,c.y,c.r,0,7);x.stroke();
   c.type==='house'?drawHouse(c):drawTree(c);}
- if(!over&&next){const gx=Math.max(PLOT.x+next.r,Math.min(PLOT.x+PLOT.s-next.r,aimX)),gy=PLOT.y-next.r-14;
+ if(!over&&next){const gx=Math.max(PLOT.x+next.r,Math.min(PLOT.x+PLOT.s-next.r,aimX)),gy=PLOT.y+next.r+6;
   x.strokeStyle='#ffffffaa';x.setLineDash([5,6]);x.beginPath();x.moveTo(gx,gy+next.r);x.lineTo(gx,PLOT.y+PLOT.s);x.stroke();x.setLineDash([]);
   const ghost={x:gx,y:gy,r:next.r,type:next.type,rot:0};
   x.globalAlpha=.92;next.type==='house'?drawHouse(ghost):drawTree(ghost);x.globalAlpha=1;
-  x.fillStyle='#17301f';x.font='bold 14px system-ui';x.fillText('▼ drag · release ▼',195,PLOT.y-next.r*2-30);}
+  x.fillStyle='#17301f';x.font='bold 14px system-ui';x.fillText('▼ drag · release ▼',195,PLOT.y-14);}
  if(over){x.fillStyle='#000a';x.fillRect(0,0,390,844);x.fillStyle='#fff';x.textAlign='center';
   x.font='900 40px system-ui';x.fillText(score()>=TARGET?'🏆 RECORD!':'⏰ Time!',195,360);
   x.font='700 24px system-ui';x.fillText('Σ radii = '+score().toFixed(3),195,405);

@@ -80,9 +80,9 @@ function draw(){const g=x.createLinearGradient(0,0,0,844);g.addColorStop(0,'#2a2
   x.fillStyle='#1b1e3a';x.font='900 24px system-ui';x.fillText(s,30,168);
   x.fillStyle='#ffffffaa';x.font='700 13px system-ui';
   x.fillText('next: '+items.slice(idx+1,idx+5).join(' · '),18,204);}
- hitRects=drawBins(player,18,238,354,380,'🧑 YOU — '+player.length+' bins',true);
- drawBins(ai,18,668,354,118,'🤖 AI GHOST — '+ai.length+' bins · placed '+aiIdx+'/'+N,false);
- if(flashT>0){x.fillStyle='#ffd94d';x.font='800 16px system-ui';x.textAlign='center';x.fillText(flash,195,648);}
+ hitRects=drawBins(player,18,238,354,330,'🧑 YOU — '+player.length+' bins',true);
+ drawBins(ai,18,672,354,104,'🤖 AI GHOST — '+ai.length+' bins · placed '+aiIdx+'/'+N,false);
+ if(flashT>0){x.fillStyle='#ffd94d';x.font='800 16px system-ui';x.textAlign='center';x.fillText(flash,195,622);}
  if(over){x.fillStyle='#000b';x.fillRect(0,0,390,844);x.fillStyle='#fff';x.textAlign='center';
   const win=player.length<ai.length,tie=player.length===ai.length;
   x.font='900 40px system-ui';x.fillText(win?'🏆 YOU WIN!':tie?'🤝 TIE!':'🤖 AI WINS',195,340);
