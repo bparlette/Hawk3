@@ -199,9 +199,9 @@ Results will be appended here when the sealed verdict lands.
 - `algorithm_hunt_phase4.ipynb` — Phase 4 (discovery result above).
 - `algorithm_hunt_phase5.ipynb` — Phase 5 replication (running).
 - `algorithm_hunt_restart.ipynb` — intermediate restart variant (historical).
-- Run checkpoints (candidate archives, pools, champions, results.json) live in
-  Google Drive `MyDrive/algorithm-hunt-phase4/` — not in git. Ask if you need
-  the champion code; it is not yet committed here. *(Known gap.)*
+- `champions/A_best.py` — Phase 4 cold Arm A champion (gen 28), exact code.
+- Run checkpoints (candidate archives, pools, results.json) live in
+  Google Drive `MyDrive/algorithm-hunt-phase4/` — not in git.
 
 ## Review questions
 
