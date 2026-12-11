@@ -1,0 +1,105 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Pack Village</title><style>
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+body{background:#17301f;font-family:system-ui,sans-serif;color:#fff;overflow:hidden;touch-action:none}
+#wrap{position:relative;width:min(100vw,calc(100dvh*390/844));height:min(100dvh,calc(100vw*844/390));margin:auto}
+canvas{position:absolute;inset:0;width:100%;height:100%}
+.ui{position:absolute;z-index:1100;left:0;right:0;pointer-events:none}
+#hud{top:0;padding:14px 16px;display:flex;justify-content:space-between;align-items:flex-start}
+h1{font-size:26px;letter-spacing:.5px;text-shadow:0 2px 8px #0008}.sub{font-size:13px;opacity:.9}
+.pill{background:#0009;border:2px solid #ffffff55;border-radius:16px;padding:8px 12px;text-align:center;min-width:86px}
+.pill b{font-size:24px;display:block}.pill span{font-size:11px;letter-spacing:1px}
+#bar{top:92px;padding:0 16px}.track{height:14px;background:#000a;border-radius:99px;overflow:hidden;border:1px solid #fff6}
+#fill{height:100%;width:0;background:linear-gradient(90deg,#ffd94d,#7be495);transition:width .2s}
+#barlbl{display:flex;justify-content:space-between;font-size:12px;margin-top:4px;text-shadow:0 1px 4px #000}
+#msg{bottom:18px;text-align:center;font-size:16px;font-weight:700;text-shadow:0 2px 8px #000}
+button{pointer-events:auto;background:#ffd94d;color:#17301f;border:0;border-radius:99px;padding:12px 26px;font-size:17px;font-weight:800;box-shadow:0 4px 0 #b98a00}
+#again{bottom:64px;text-align:center;display:none}
+</style></head><body><div id="wrap">
+<canvas id="c" width="390" height="844"></canvas>
+<div class="ui" id="hud"><div><h1>🏡 Pack Village</h1><div class="sub">Drag to aim · release to drop</div></div>
+<div class="pill"><b id="time">60</b><span>SECONDS</span></div></div>
+<div class="ui" id="bar"><div class="track"><div id="fill"></div></div>
+<div id="barlbl"><span>Σ radii <b id="score">0.00</b></span><span>🎯 record line 2.60</span></div></div>
+<div class="ui" id="again"><button id="btn">▶ Play again</button></div>
+<div class="ui" id="msg">Fit houses &amp; trees in the plot. They grow into gaps!</div>
+</div><script>
+const cv=document.getElementById('c'),x=cv.getContext('2d');
+const PLOT={x:25,y:190,s:340},TARGET=2.60;
+let circles=[],next=null,aimX=195,aiming=false,t=60,over=false,last=performance.now(),dropped=0;
+const rnd=(a,b)=>a+Math.random()*(b-a);
+function newNext(){next={r:rnd(20,44),type:Math.random()<.55?'house':'tree'};}
+function reset(){circles=[];t=60;over=false;dropped=0;newNext();
+ document.getElementById('again').style.display='none';
+ document.getElementById('msg').textContent='Fit houses & trees in the plot. They grow into gaps!';}
+function score(){return circles.reduce((s,c)=>s+c.r,0)/PLOT.s;} // sum radii in unit-square units
+function drop(){if(over||!next)return;
+ circles.push({x:Math.max(PLOT.x+next.r,Math.min(PLOT.x+PLOT.s-next.r,aimX)),
+  y:PLOT.y-next.r-6,r:next.r,vr:next.r,type:next.type,vx:0,vy:60,rot:rnd(-.15,.15)});
+ dropped++;newNext();}
+function phys(dt){const g=900;
+ for(const c of circles){c.vy+=g*dt;c.x+=c.vx*dt;c.y+=c.vy*dt;c.vx*=.995;
+  // grow into free space (the packing-solver magic), capped
+  if(c.r<c.vr*1.45)c.r=Math.min(c.vr*1.45,c.r+7*dt);}
+ for(let it=0;it<3;it++){
+  for(const c of circles){
+   if(c.x-c.r<PLOT.x){c.x=PLOT.x+c.r;c.vx=Math.abs(c.vx)*.3;}
+   if(c.x+c.r>PLOT.x+PLOT.s){c.x=PLOT.x+PLOT.s-c.r;c.vx=-Math.abs(c.vx)*.3;}
+   if(c.y+c.r>PLOT.y+PLOT.s){c.y=PLOT.y+PLOT.s-c.r;c.vy*=-.15;c.vx*=.8;}
+   if(c.y-c.r<PLOT.y&&c.vy<0)c.vy=0;}
+  for(let i=0;i<circles.length;i++)for(let j=i+1;j<circles.length;j++){
+   const a=circles[i],b=circles[j];let dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy),min=a.r+b.r;
+   if(d<min&&d>0){dx/=d;dy/=d;const push=(min-d)/2;
+    a.x-=dx*push;a.y-=dy*push;b.x+=dx*push;b.y+=dy*push;
+    // growth stops where neighbours touch: shrink back a hair
+    a.r=Math.max(a.vr,a.r-.02);b.r=Math.max(b.vr,b.r-.02);}}}}
+function drawHouse(c){x.save();x.translate(c.x,c.y);x.rotate(c.rot);
+ x.fillStyle='#f4e3c1';x.strokeStyle='#8a5a2b';x.lineWidth=2;
+ const w=c.r*1.25,h=c.r*1.05;x.fillRect(-w/2,-h/2+ c.r*.18,w,h);x.strokeRect(-w/2,-h/2+c.r*.18,w,h);
+ x.fillStyle='#c0392b';x.beginPath();x.moveTo(-w/2-4,-h/2+c.r*.18);x.lineTo(0,-c.r*.95);x.lineTo(w/2+4,-h/2+c.r*.18);x.closePath();x.fill();
+ x.fillStyle='#6b3f1d';x.fillRect(-c.r*.14,c.r*.18,c.r*.28,c.r*.5);
+ x.fillStyle='#ffe98a';x.fillRect(-w/2+5,-2,c.r*.24,c.r*.24);x.fillRect(w/2-5-c.r*.24,-2,c.r*.24,c.r*.24);
+ x.restore();}
+function drawTree(c){x.save();x.translate(c.x,c.y);
+ x.fillStyle='#7a4a21';x.fillRect(-3,c.r*.25,6,c.r*.65);
+ x.fillStyle='#2e9e4f';x.beginPath();x.arc(0,-c.r*.15,c.r*.78,0,7);x.fill();
+ x.fillStyle='#43c465';x.beginPath();x.arc(-c.r*.3,-c.r*.42,c.r*.45,0,7);x.fill();
+ x.fillStyle='#e74c3c';for(const[dx,dy]of[[-.4,-.1],[.35,-.35],[.1,.15]]){x.beginPath();x.arc(dx*c.r,dy*c.r,3.2,0,7);x.fill();}
+ x.restore();}
+function draw(){ // sky + grass plot
+ const g=x.createLinearGradient(0,0,0,844);g.addColorStop(0,'#8ed6ff');g.addColorStop(.24,'#cdeffd');g.addColorStop(.25,'#57a85a');g.addColorStop(1,'#2f7a3d');
+ x.fillStyle=g;x.fillRect(0,0,390,844);
+ x.fillStyle='#79c76d';x.fillRect(PLOT.x,PLOT.y,PLOT.s,PLOT.s);
+ x.strokeStyle='#fff';x.lineWidth=4;x.setLineDash([12,8]);x.strokeRect(PLOT.x,PLOT.y,PLOT.s,PLOT.s);x.setLineDash([]);
+ x.fillStyle='#ffffffcc';x.font='bold 13px system-ui';x.textAlign='center';
+ x.fillText('— the unit square —',195,PLOT.y+PLOT.s+24);
+ for(const c of circles){x.fillStyle='#0003';x.beginPath();x.ellipse(c.x,c.y+c.r*.92,c.r*.85,c.r*.22,0,0,7);x.fill();
+  x.strokeStyle='#ffffff88';x.lineWidth=2;x.beginPath();x.arc(c.x,c.y,c.r,0,7);x.stroke();
+  c.type==='house'?drawHouse(c):drawTree(c);}
+ if(!over&&next){const gx=Math.max(PLOT.x+next.r,Math.min(PLOT.x+PLOT.s-next.r,aimX)),gy=PLOT.y-next.r-14;
+  x.strokeStyle='#ffffffaa';x.setLineDash([5,6]);x.beginPath();x.moveTo(gx,gy+next.r);x.lineTo(gx,PLOT.y+PLOT.s);x.stroke();x.setLineDash([]);
+  const ghost={x:gx,y:gy,r:next.r,type:next.type,rot:0};
+  x.globalAlpha=.92;next.type==='house'?drawHouse(ghost):drawTree(ghost);x.globalAlpha=1;
+  x.fillStyle='#17301f';x.font='bold 14px system-ui';x.fillText('▼ drag · release ▼',195,PLOT.y-next.r*2-30);}
+ if(over){x.fillStyle='#000a';x.fillRect(0,0,390,844);x.fillStyle='#fff';x.textAlign='center';
+  x.font='900 40px system-ui';x.fillText(score()>=TARGET?'🏆 RECORD!':'⏰ Time!',195,360);
+  x.font='700 24px system-ui';x.fillText('Σ radii = '+score().toFixed(3),195,405);
+  x.font='17px system-ui';x.fillText(dropped+' dropped · record line '+TARGET.toFixed(2),195,438);
+  x.fillText(score()>=TARGET?'You beat the solver line!':'Solver says: smaller first, grow later.',195,468);}}
+function frame(now){const dt=Math.min(.033,(now-last)/1000);last=now;
+ if(!over){t-=dt;if(t<=0){t=0;over=true;document.getElementById('again').style.display='block';
+   document.getElementById('msg').textContent='';}
+  phys(dt);}
+ document.getElementById('time').textContent=Math.ceil(t);
+ const s=score();document.getElementById('score').textContent=s.toFixed(2);
+ document.getElementById('fill').style.width=Math.min(100,s/TARGET*100)+'%';
+ draw();requestAnimationFrame(frame);}
+function pos(e){const r=cv.getBoundingClientRect();return{x:(e.clientX-r.left)/r.width*390,y:(e.clientY-r.top)/r.height*844};}
+cv.addEventListener('pointerdown',e=>{aiming=true;aimX=pos(e).x;cv.setPointerCapture(e.pointerId);});
+cv.addEventListener('pointermove',e=>{if(aiming)aimX=pos(e).x;});
+cv.addEventListener('pointerup',e=>{if(aiming){aimX=pos(e).x;drop();}aiming=false;});
+document.getElementById('btn').onclick=reset;
+window.__dbg={get score(){return score()},get circles(){return circles.length},drop,reset};
+reset();requestAnimationFrame(frame);
+</script></body></html>

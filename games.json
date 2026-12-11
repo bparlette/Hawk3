@@ -276,6 +276,30 @@
    "orientation": "portrait",
    "path": "games/ocarina-of-dawn/",
    "title": "Ocarina of Dawn"
+  },
+  {
+   "category": "Originals",
+   "id": 439,
+   "note": "Feel-test prototype: drag-aim and drop houses & trees into the unit square in 60s; they grow into gaps. Score = sum of radii vs the 2.60 record line. From the algorithm hunt.",
+   "orientation": "portrait",
+   "path": "games/pack-village/",
+   "title": "Pack Village"
+  },
+  {
+   "category": "Originals",
+   "id": 440,
+   "note": "Feel-test prototype: tap bins to place streaming items, race the AI ghost heuristic on the same stream. Opening a new bin before you must is the winning trick.",
+   "orientation": "portrait",
+   "path": "games/bin-race/",
+   "title": "Bin Race"
+  },
+  {
+   "category": "Originals",
+   "id": 441,
+   "note": "Feel-test prototype: tap two wires to place comparators, test-sort random shuffles. 8 wires, par 19 (17-wire world record: 71).",
+   "orientation": "portrait",
+   "path": "games/sort-wires/",
+   "title": "Sort Wires"
   }
  ]
 }

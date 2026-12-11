@@ -1,0 +1,105 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Bin Race</title><style>
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+body{background:#1b1e3a;font-family:system-ui,sans-serif;color:#fff;overflow:hidden;touch-action:none}
+#wrap{position:relative;width:min(100vw,calc(100dvh*390/844));height:min(100dvh,calc(100vw*844/390));margin:auto}
+canvas{position:absolute;inset:0;width:100%;height:100%}
+.ui{position:absolute;z-index:1100;left:0;right:0;pointer-events:none}
+#hud{top:0;padding:14px 16px;display:flex;justify-content:space-between;align-items:flex-start}
+h1{font-size:26px;text-shadow:0 2px 8px #0008}.sub{font-size:13px;opacity:.9}
+.pill{background:#0009;border:2px solid #ffffff55;border-radius:16px;padding:8px 12px;text-align:center;min-width:86px}
+.pill b{font-size:24px;display:block}.pill span{font-size:11px;letter-spacing:1px}
+#msg{bottom:16px;text-align:center;font-size:15px;font-weight:700;padding:0 18px;text-shadow:0 2px 8px #000}
+button{pointer-events:auto;background:#ffd94d;color:#1b1e3a;border:0;border-radius:99px;padding:12px 26px;font-size:17px;font-weight:800;box-shadow:0 4px 0 #b98a00}
+#again{bottom:60px;text-align:center;display:none}
+</style></head><body><div id="wrap">
+<canvas id="c" width="390" height="844"></canvas>
+<div class="ui" id="hud"><div><h1>🗑️ Bin Race</h1><div class="sub">Tap a bin to place the item</div></div>
+<div class="pill"><b id="left">30</b><span>ITEMS LEFT</span></div></div>
+<div class="ui" id="again"><button id="btn">▶ Race again</button></div>
+<div class="ui" id="msg">Sometimes opening a NEW bin early wins. Watch the AI!</div>
+</div><script>
+const cv=document.getElementById('c'),x=cv.getContext('2d');
+const CAP=100,N=30,COLORS=['#ff6b6b','#ffd94d','#6bcbff','#7be495','#c792ff','#ff9f43','#4dd0c4','#ff7eb6'];
+let items=[],idx=0,player=[],ai=[],aiIdx=0,over=false,shake=0,shakeBin=-1,flash='',flashT=0,aiTimer=0,last=performance.now();
+function genItems(){ // Weibull-ish sizes, integer, like the hunt
+ items=[];for(let i=0;i<N;i++){const u=Math.random();
+  items.push(Math.max(6,Math.min(78,Math.round(45*Math.pow(-Math.log(1-u),1/3)))));}}
+function reset(){genItems();idx=0;aiIdx=0;player=[[]];ai=[[]];over=false;flash='';
+ document.getElementById('again').style.display='none';
+ document.getElementById('msg').textContent='Sometimes opening a NEW bin early wins. Watch the AI!';}
+const used=b=>b.reduce((s,v)=>s+v,0);
+function aiStep(){if(aiIdx>=N)return;const s=items[aiIdx];
+ // best-fit, but voluntarily opens a new bin if best leftover would be awkward (the literature trick)
+ let best=-1,bestLeft=1e9;
+ ai.forEach((b,i)=>{const l=CAP-used(b)-s;if(l>=0&&l<bestLeft){bestLeft=l;best=i;}});
+ if(best<0||(bestLeft>0&&bestLeft<14&&Math.random()<.8)){ai.push([s]);
+  if(best>=0)say('🤖 AI opened a NEW bin on purpose!');}
+ else ai[best].push(s);
+ aiIdx++;}
+function say(m){flash=m;flashT=2.2;}
+function place(i){if(over||idx>=N)return;const s=items[idx];
+ if(i===player.length){player.push([s]);say('✨ New bin opened — bold!');}
+ else if(used(player[i])+s>CAP){shake=.35;shakeBin=i;say('🚫 Doesn’t fit!');return;}
+ else player[i].push(s);
+ idx++;
+ if(idx>=N){while(aiIdx<N)aiStep();over=true;
+  document.getElementById('again').style.display='block';
+  document.getElementById('msg').textContent='';}}
+function drawBins(bins,ox,oy,w,h,label,interactive){
+ x.fillStyle='#ffffff';x.font='800 15px system-ui';x.textAlign='left';x.fillText(label,ox,oy-10);
+ const cols=Math.max(3,Math.ceil(Math.sqrt(bins.length+1)));
+ const bw=(w-(cols-1)*8)/cols,bh=(h-(Math.ceil((bins.length+1)/cols)-1)*8)/Math.max(2,Math.ceil((bins.length+1)/cols));
+ const rects=[];
+ bins.forEach((b,i)=>{const cx=ox+(i%cols)*(bw+8),cy=oy+Math.floor(i/cols)*(bh+8);
+  const sx=(interactive&&shake>0&&shakeBin===i)?Math.sin(shake*40)*4:0;
+  x.fillStyle='#ffffff18';x.strokeStyle='#ffffff88';x.lineWidth=2;
+  roundRect(cx+sx,cy,bw,bh,10);x.fill();x.stroke();
+  let yy=cy+bh-4;
+  b.forEach((s,k)=>{const ih=(bh-8)*s/CAP;yy-=ih;
+   x.fillStyle=COLORS[(i+k)%COLORS.length];roundRect(cx+sx+4,yy,bw-8,ih-2,4);x.fill();
+   if(bw>44&&ih>15){x.fillStyle='#1b1e3a';x.font='800 12px system-ui';x.textAlign='center';x.fillText(s,cx+sx+bw/2,yy+ih/2+4);}});
+  x.fillStyle='#fff';x.font='700 11px system-ui';x.textAlign='center';
+  x.fillText(used(b)+'/'+CAP,cx+sx+bw/2,cy+14);
+  rects.push({x:cx,y:cy,w:bw,h:bh,i});});
+ if(interactive&&!over){const i=bins.length,cx=ox+(i%cols)*(bw+8),cy=oy+Math.floor(i/cols)*(bh+8);
+  x.strokeStyle='#ffd94d';x.lineWidth=3;x.setLineDash([7,6]);roundRect(cx,cy,bw,bh,10);x.stroke();x.setLineDash([]);
+  x.fillStyle='#ffd94d';x.font='900 26px system-ui';x.textAlign='center';x.fillText('+',cx+bw/2,cy+bh/2-2);
+  x.font='800 12px system-ui';x.fillText('NEW BIN',cx+bw/2,cy+bh/2+20);
+  rects.push({x:cx,y:cy,w:bw,h:bh,i});}
+ return rects;}
+function roundRect(a,b,w,h,r){x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath();}
+let hitRects=[];
+function draw(){const g=x.createLinearGradient(0,0,0,844);g.addColorStop(0,'#2a2f5e');g.addColorStop(1,'#141632');
+ x.fillStyle=g;x.fillRect(0,0,390,844);
+ // current item + next queue
+ if(idx<N){const s=items[idx];
+  x.fillStyle='#fff';x.font='800 14px system-ui';x.textAlign='left';x.fillText('PLACE THIS:',18,128);
+  x.fillStyle=COLORS[idx%COLORS.length];roundRect(18,138,240*s/CAP+40,44,10);x.fill();
+  x.fillStyle='#1b1e3a';x.font='900 24px system-ui';x.fillText(s,30,168);
+  x.fillStyle='#ffffffaa';x.font='700 13px system-ui';
+  x.fillText('next: '+items.slice(idx+1,idx+5).join(' · '),18,204);}
+ hitRects=drawBins(player,18,238,354,380,'🧑 YOU — '+player.length+' bins',true);
+ drawBins(ai,18,668,354,118,'🤖 AI GHOST — '+ai.length+' bins · placed '+aiIdx+'/'+N,false);
+ if(flashT>0){x.fillStyle='#ffd94d';x.font='800 16px system-ui';x.textAlign='center';x.fillText(flash,195,648);}
+ if(over){x.fillStyle='#000b';x.fillRect(0,0,390,844);x.fillStyle='#fff';x.textAlign='center';
+  const win=player.length<ai.length,tie=player.length===ai.length;
+  x.font='900 40px system-ui';x.fillText(win?'🏆 YOU WIN!':tie?'🤝 TIE!':'🤖 AI WINS',195,340);
+  x.font='700 24px system-ui';x.fillText('You '+player.length+' bins · AI '+ai.length+' bins',195,388);
+  const lb=Math.ceil(items.reduce((a,b)=>a+b,0)/CAP);
+  x.font='17px system-ui';x.fillText('Perfect packing lower bound: '+lb+' bins',195,424);
+  x.fillText(win?'Voluntary bin-opening pays off!':'Try opening a bin before you must.',195,454);}}
+function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;
+ if(shake>0)shake-=dt;if(flashT>0)flashT-=dt;
+ aiTimer+=dt;if(aiTimer>.85&&aiIdx<idx+2&&!over){aiTimer=0;aiStep();} // AI races just ahead/behind you
+ document.getElementById('left').textContent=N-idx;
+ draw();requestAnimationFrame(frame);}
+cv.addEventListener('pointerdown',e=>{const r=cv.getBoundingClientRect();
+ const px=(e.clientX-r.left)/r.width*390,py=(e.clientY-r.top)/r.height*844;
+ const hit=hitRects.find(h=>px>=h.x&&px<=h.x+h.w&&py>=h.y&&py<=h.y+h.h);
+ if(hit)place(hit.i);});
+document.getElementById('btn').onclick=reset;
+window.__dbg={get idx(){return idx},get playerBins(){return player.length},get aiBins(){return ai.length},place,reset};
+reset();requestAnimationFrame(frame);
+</script></body></html>

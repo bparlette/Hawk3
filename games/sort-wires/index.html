@@ -1,0 +1,83 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Sort Wires</title><style>
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+body{background:#10222e;font-family:system-ui,sans-serif;color:#fff;overflow:hidden;touch-action:none}
+#wrap{position:relative;width:min(100vw,calc(100dvh*390/844));height:min(100dvh,calc(100vw*844/390));margin:auto}
+canvas{position:absolute;inset:0;width:100%;height:100%}
+.ui{position:absolute;z-index:1100;left:0;right:0;pointer-events:none}
+#hud{top:0;padding:14px 16px;display:flex;justify-content:space-between;align-items:flex-start}
+h1{font-size:26px;text-shadow:0 2px 8px #0008}.sub{font-size:13px;opacity:.9;max-width:230px}
+.pill{background:#0009;border:2px solid #ffffff55;border-radius:16px;padding:8px 12px;text-align:center;min-width:86px}
+.pill b{font-size:24px;display:block}.pill span{font-size:11px;letter-spacing:1px}
+#btns{bottom:64px;display:flex;gap:10px;justify-content:center}
+button{pointer-events:auto;background:#ffd94d;color:#10222e;border:0;border-radius:99px;padding:13px 20px;font-size:16px;font-weight:800;box-shadow:0 4px 0 #b98a00}
+button.ghost{background:#ffffff22;color:#fff;box-shadow:none;border:2px solid #ffffff66}
+#msg{bottom:18px;text-align:center;font-size:15px;font-weight:700;padding:0 18px;text-shadow:0 2px 8px #000}
+</style></head><body><div id="wrap">
+<canvas id="c" width="390" height="844"></canvas>
+<div class="ui" id="hud"><div><h1>🔀 Sort Wires</h1><div class="sub">Tap two wires to add a comparator. Sort every shuffle!</div></div>
+<div class="pill"><b id="moves">0</b><span>PAR 19</span></div></div>
+<div class="ui" id="btns"><button id="test">▶ Test sort</button>
+<button class="ghost" id="undo">↩ Undo</button><button class="ghost" id="clear">Clear</button></div>
+<div class="ui" id="msg">World record for 17 wires: 71. You get 8 wires, par 19.</div>
+</div><script>
+const cv=document.getElementById('c'),x=cv.getContext('2d');
+const W=8,PAR=19,X0=58,X1=352,Y0=190,DY=58;
+let comps=[],sel=-1,anim=null,last=performance.now(),result='';
+const wireY=i=>Y0+i*DY;
+function compX(k){return comps.length<=1?205:X0+34+(X1-X0-68)*k/(Math.max(comps.length,8)-1);}
+function addComp(a,b){if(a===b)return;comps.push([Math.min(a,b),Math.max(a,b)]);result='';
+ document.getElementById('msg').textContent=comps.length<=PAR?
+  'Comparator '+comps.length+' placed. Test when ready!':'Over par — can you trim it?';}
+function runTest(){const vals=[1,2,3,4,5,6,7,8].sort(()=>Math.random()-.5);
+ anim={vals:[...vals],step:0,t:0,path:[]};
+ // precompute positions per step
+ let cur=[...vals];anim.path.push([...cur]);
+ for(const[a,b]of comps){if(cur[a]>cur[b])[cur[a],cur[b]]=[cur[b],cur[a]];anim.path.push([...cur]);}
+ const sorted=anim.path[anim.path.length-1].every((v,i)=>v===i+1);
+ result=sorted?'sorted':'unsorted';}
+const COLORS=['#ff6b6b','#ff9f43','#ffd94d','#7be495','#4dd0c4','#6bcbff','#c792ff','#ff7eb6'];
+function draw(){const g=x.createLinearGradient(0,0,0,844);g.addColorStop(0,'#17394d');g.addColorStop(1,'#0b1a24');
+ x.fillStyle=g;x.fillRect(0,0,390,844);
+ for(let i=0;i<W;i++){x.strokeStyle=sel===i?'#ffd94d':'#ffffff55';x.lineWidth=sel===i?5:3;
+  x.beginPath();x.moveTo(X0,wireY(i));x.lineTo(X1,wireY(i));x.stroke();
+  x.fillStyle=sel===i?'#ffd94d':'#fff';x.beginPath();x.arc(X0-18,wireY(i),15,0,7);x.fill();
+  x.fillStyle='#10222e';x.font='900 14px system-ui';x.textAlign='center';x.fillText(i+1,X0-18,wireY(i)+5);}
+ comps.forEach(([a,b],k)=>{const cx=compX(k);
+  x.strokeStyle='#ffd94d';x.lineWidth=5;x.beginPath();x.moveTo(cx,wireY(a));x.lineTo(cx,wireY(b));x.stroke();
+  for(const i of[a,b]){x.fillStyle='#ffd94d';x.beginPath();x.arc(cx,wireY(i),8,0,7);x.fill();
+   x.strokeStyle='#b98a00';x.lineWidth=2;x.stroke();}});
+ if(anim){const total=anim.path.length-1;
+  const prog=Math.min(total,anim.t*2.2),k=Math.floor(prog),f=prog-k;
+  const cur=anim.path[Math.min(k,total)],nxt=anim.path[Math.min(k+1,total)];
+  // value v sits on wire indexOf(v); interpolate between steps, x advances with progress
+  for(let v=1;v<=W;v++){const i0=cur.indexOf(v),i1=nxt.indexOf(v);
+   const px=X0+(X1-X0)*(total?prog/total:1),py=wireY(i0)+(wireY(i1)-wireY(i0))*f;
+   x.fillStyle=COLORS[v-1];x.beginPath();x.arc(px,py,16,0,7);x.fill();
+   x.strokeStyle='#fff';x.lineWidth=2.5;x.stroke();
+   x.fillStyle='#10222e';x.font='900 15px system-ui';x.textAlign='center';x.fillText(v,px,py+5);}
+  if(prog>=total&&!anim.done){anim.done=true;
+   document.getElementById('msg').textContent=result==='sorted'?
+    (comps.length<=PAR?'🏆 Sorted in '+comps.length+' — at/under par! Test again to prove it.':
+     '✅ Sorted, but '+comps.length+' > par '+PAR+'. Trim comparators!'):
+    '❌ Not sorted — a value escaped. Add comparators!';}}
+ else{x.fillStyle='#ffffff88';x.font='700 14px system-ui';x.textAlign='center';
+  x.fillText(sel<0?'tap a wire number, then another wire':'wire '+(sel+1)+' selected — tap its partner',195,Y0+W*DY+34);}
+ document.getElementById('moves').textContent=comps.length;}
+function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;
+ if(anim&&!anim.done)anim.t+=dt;draw();requestAnimationFrame(frame);}
+cv.addEventListener('pointerdown',e=>{const r=cv.getBoundingClientRect();
+ const py=(e.clientY-r.top)/r.height*844;
+ let best=-1,bd=1e9;for(let i=0;i<W;i++){const d=Math.abs(py-wireY(i));if(d<bd){bd=d;best=i;}}
+ if(bd>DY/2)return;
+ if(sel<0)sel=best;else{addComp(sel,best);sel=-1;anim=null;}});
+document.getElementById('test').onclick=()=>{if(!comps.length){
+ document.getElementById('msg').textContent='Place some comparators first!';return;}runTest();};
+document.getElementById('undo').onclick=()=>{comps.pop();anim=null;sel=-1;};
+document.getElementById('clear').onclick=()=>{comps=[];anim=null;sel=-1;
+ document.getElementById('msg').textContent='Cleared. Par is '+PAR+'.';};
+window.__dbg={get comps(){return comps.length},addComp,runTest,
+ get result(){return result}};
+requestAnimationFrame(frame);
+</script></body></html>
