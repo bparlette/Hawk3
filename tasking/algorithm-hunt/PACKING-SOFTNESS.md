@@ -67,3 +67,22 @@ known — harder, deprioritized vs circles.
 | 58 | 3.951540040 | 3.990566332 | 0.9780 | [10] | 60s |
 | 59 | 3.994109968 | 4.023613975 | 0.7333 | [10] | 60s |
 | 60 | 4.020359983 | 4.057789067 | 0.9224 | [17] | 60s |
+## Ranked soft targets (top 10)
+Criteria: gap remains at 240s, old record, improving trajectory, not tied.
+1. N=25 — gap 0.093% @240s, Cantrell 2011/12. Closest non-tied old record.
+2. N=28 — gap 0.222% @240s, Cantrell.
+3. N=30 — gap 0.333% @60s, Cantrell, late gain 0.34%.
+4. N=36 — gap 0.290% @60s, Cantrell.
+5. N=45 — gap 0.177% @60s, Cantrell (pass2 seed worse: variance warning).
+6. N=43 — gap 0.228% @60s, Cantrell (same variance warning).
+7. N=41 — gap 0.550% @60s, Cantrell.
+8. N=49 — gap 0.408% @60s, Cantrell.
+9. N=37 — gap 0.422% @60s, Cantrell.
+10. N=38 — gap 0.426% @60s, Cantrell.
+Avoid: N=20,21,22,23,24,31 (tied = likely optimal); N=26,32,33,34,35,39,40
+(2026-contested); N>=42 recent-ref records (Dutton/Liang/Heap/Garg/Denoual
+2026) — gaps there mostly reflect solver start scarcity at larger N, not
+record softness. Caveat: gap alone does not prove softness; a record can be
+optimal yet hard to reach. Bilevel LLM solver evolution should concentrate
+on N=25,28,30,36 first, with matched pure-CPU control = this solver at
+equal wall-clock.
