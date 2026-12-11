@@ -1,0 +1,50 @@
+{
+  "id": "XzMXvRielms",
+  "title": "He Runs Nvidia. His Paycheck Is One Dollar.",
+  "channel": "AiDiaries",
+  "url": "https://www.youtube.com/watch?v=XzMXvRielms",
+  "view_count": 555,
+  "like_count": 7,
+  "duration_sec": 37.64,
+  "cut_count": 17,
+  "cuts_per_sec": 0.452,
+  "avg_shot_sec": 2.09,
+  "cut_timestamps": [
+    2.45,
+    4.91,
+    7.05,
+    9.17,
+    11.32,
+    13.44,
+    15.59,
+    17.6,
+    19.65,
+    21.67,
+    23.65,
+    25.7,
+    27.75,
+    28.02,
+    30.2,
+    32.65,
+    35.1
+  ],
+  "audio": {
+    "integrated_lufs": -14.4,
+    "loudness_range_lu": 3.8
+  },
+  "speech": {
+    "total_words": 87,
+    "words_per_sec": 2.31,
+    "first_2s_words": "POV. You run Nvidia and",
+    "longest_vo_gap_sec": 0.96,
+    "vo_gaps_over_1_5s": 0,
+    "gaps": [
+      {
+        "start": 31.98,
+        "end": 32.94,
+        "sec": 0.96
+      }
+    ]
+  },
+  "contact_sheet": "tasking/audits/2026-12-10/XzMXvRielms/contact_sheet.png"
+}

@@ -1,0 +1,53 @@
+{
+  "id": "cie0yMgKcsg",
+  "title": "Rick Moranis Waited 40 Years. Dark Helmet Is Back.",
+  "channel": "AiDiaries",
+  "url": "https://www.youtube.com/watch?v=cie0yMgKcsg",
+  "view_count": 2025,
+  "like_count": 115,
+  "duration_sec": 41.19,
+  "cut_count": 15,
+  "cuts_per_sec": 0.364,
+  "avg_shot_sec": 2.57,
+  "cut_timestamps": [
+    2.06,
+    6.09,
+    8.73,
+    11.77,
+    11.84,
+    14.01,
+    16.61,
+    19.11,
+    21.62,
+    26.72,
+    27.81,
+    29.06,
+    33.69,
+    36.16,
+    38.67
+  ],
+  "audio": {
+    "integrated_lufs": -13.7,
+    "loudness_range_lu": 2.8
+  },
+  "speech": {
+    "total_words": 109,
+    "words_per_sec": 2.65,
+    "first_2s_words": "POV. You waited 40",
+    "longest_vo_gap_sec": 0.84,
+    "vo_gaps_over_1_5s": 0,
+    "gaps": [
+      {
+        "start": 28.58,
+        "end": 29.42,
+        "sec": 0.84
+      },
+      {
+        "start": 35.0,
+        "end": 35.84,
+        "sec": 0.84
+      }
+    ]
+  },
+  "contact_sheet": "tasking/audits/2026-12-10/cie0yMgKcsg/contact_sheet.png"
+}
