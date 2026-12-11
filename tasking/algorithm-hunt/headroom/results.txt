@@ -1,0 +1,97 @@
+=== EXACT REPRODUCTION (notebook seeds) ===
+train 6x150 U[10,90] cap100
+  best_fit                             mean=0.07575
+  first_fit                            mean=0.09376  diff_vs_BF=+0.01800 95%CI[+0.01337,+0.02281] wins=0/6 ties=0 losses=6
+  FFD offline                          mean=0.03316  diff_vs_BF=-0.04259 95%CI[-0.05445,-0.03199] wins=6/6 ties=0 losses=0
+    FFD certified OPT=L1: 0/6  OPT=L2: 0/6
+    inst n=150 cap=100 sum=7414 L1=75 L2=77 BFbins=81
+    inst n=150 cap=100 sum=6932 L1=70 L2=70 BFbins=73
+    inst n=150 cap=100 sum=7563 L1=76 L2=78 BFbins=83
+    inst n=150 cap=100 sum=7261 L1=73 L2=73 BFbins=77
+    inst n=150 cap=100 sum=7785 L1=78 L2=82 BFbins=86
+    inst n=150 cap=100 sum=7271 L1=73 L2=73 BFbins=79
+heldout 4x250 Weibull(58,2) cap120
+  best_fit                             mean=0.05006
+  first_fit                            mean=0.05705  diff_vs_BF=+0.00699 95%CI[+0.00000,+0.01402] wins=0/4 ties=2 losses=2
+  FFD offline                          mean=0.00474  diff_vs_BF=-0.04532 95%CI[-0.05253,-0.03811] wins=4/4 ties=0 losses=0
+    FFD certified OPT=L1: 2/4  OPT=L2: 2/4
+    inst n=250 cap=120 sum=12026 L1=101 L2=101 BFbins=106
+    inst n=250 cap=120 sum=12763 L1=107 L2=107 BFbins=111
+    inst n=250 cap=120 sum=12928 L1=108 L2=108 BFbins=115
+    inst n=250 cap=120 sum=12335 L1=103 L2=103 BFbins=108
+
+=== FRESH LARGE SUITES (paired) ===
+
+-- TRAIN-DIST fresh 200 --
+best_fit                               mean=0.08727
+first_fit                              mean=0.10307  diff_vs_BF=+0.01581 95%CI[+0.01446,+0.01717] wins=1/200 ties=30 losses=169
+worst_fit                              mean=0.19569  diff_vs_BF=+0.10842 95%CI[+0.10550,+0.11139] wins=0/200 ties=0 losses=200
+FFD offline                            mean=0.04145  diff_vs_BF=-0.04582 95%CI[-0.04853,-0.04328] wins=196/200 ties=4 losses=0
+  FFD certified OPT=L1 4/200, OPT=L2 5/200
+best_fit vs L2 bound                   mean=0.07386
+deadzone_hard cut=0.1                  mean=0.11914  diff_vs_BF=+0.03187 95%CI[+0.02998,+0.03375] wins=0/200 ties=5 losses=195
+deadzone_hard cut=0.15                 mean=0.12202  diff_vs_BF=+0.03476 95%CI[+0.03267,+0.03687] wins=0/200 ties=4 losses=196
+deadzone_hard cut=0.2                  mean=0.11964  diff_vs_BF=+0.03237 95%CI[+0.03018,+0.03462] wins=0/200 ties=8 losses=192
+deadzone_hard cut=0.25                 mean=0.11581  diff_vs_BF=+0.02855 95%CI[+0.02618,+0.03088] wins=1/200 ties=18 losses=181
+deadzone_soft cut=0.12 pen=0.8         mean=0.12078  diff_vs_BF=+0.03352 95%CI[+0.03166,+0.03549] wins=0/200 ties=3 losses=197
+deadzone_soft cut=0.08 pen=1.2         mean=0.11475  diff_vs_BF=+0.02748 95%CI[+0.02589,+0.02913] wins=0/200 ties=4 losses=196
+deadzone_soft cut=0.15 pen=0.5         mean=0.12195  diff_vs_BF=+0.03469 95%CI[+0.03260,+0.03678] wins=0/200 ties=4 losses=196
+deadzone_soft cut=0.2 pen=0.5          mean=0.11956  diff_vs_BF=+0.03230 95%CI[+0.03013,+0.03449] wins=0/200 ties=9 losses=191
+threshold_fit thr=0.02                 mean=0.10637  diff_vs_BF=+0.01910 95%CI[+0.01736,+0.02071] wins=1/200 ties=22 losses=177
+threshold_fit thr=0.04                 mean=0.09638  diff_vs_BF=+0.00911 95%CI[+0.00755,+0.01057] wins=10/200 ties=73 losses=117
+threshold_fit thr=0.06                 mean=0.09115  diff_vs_BF=+0.00389 95%CI[+0.00275,+0.00508] wins=9/200 ties=131 losses=60
+threshold_fit thr=0.08                 mean=0.08930  diff_vs_BF=+0.00203 95%CI[+0.00102,+0.00314] wins=14/200 ties=146 losses=40
+threshold_fit thr=0.12                 mean=0.08807  diff_vs_BF=+0.00080 95%CI[+0.00021,+0.00140] wins=3/200 ties=183 losses=14
+threshold_fit thr=0.16                 mean=0.08752  diff_vs_BF=+0.00026 95%CI[-0.00020,+0.00071] wins=4/200 ties=188 losses=8
+threshold_fit thr=0.2                  mean=0.08727  diff_vs_BF=+0.00000 95%CI[+0.00000,+0.00000] wins=0/200 ties=200 losses=0
+smallgap pen=0.2                       mean=0.08727  diff_vs_BF=+0.00000 95%CI[+0.00000,+0.00000] wins=0/200 ties=200 losses=0
+smallgap pen=0.5                       mean=0.08727  diff_vs_BF=+0.00000 95%CI[+0.00000,+0.00000] wins=0/200 ties=200 losses=0
+smallgap pen=1.0                       mean=0.09128  diff_vs_BF=+0.00402 95%CI[+0.00315,+0.00491] wins=2/200 ties=136 losses=62
+funsearch_vector                       mean=0.11010  diff_vs_BF=+0.02284 95%CI[+0.02152,+0.02414] wins=0/200 ties=6 losses=194
+target_gap 0.22                        mean=0.13333  diff_vs_BF=+0.04606 95%CI[+0.04378,+0.04844] wins=0/200 ties=0 losses=200
+sum_of_squares_counts                  mean=0.13874  diff_vs_BF=+0.05148 95%CI[+0.04943,+0.05366] wins=0/200 ties=0 losses=200
+
+-- HELDOUT-DIST fresh 200 --
+best_fit                               mean=0.04512
+first_fit                              mean=0.05359  diff_vs_BF=+0.00847 95%CI[+0.00757,+0.00939] wins=3/200 ties=50 losses=147
+worst_fit                              mean=0.15317  diff_vs_BF=+0.10805 95%CI[+0.10545,+0.11059] wins=0/200 ties=0 losses=200
+FFD offline                            mean=0.00506  diff_vs_BF=-0.04006 95%CI[-0.04139,-0.03870] wins=200/200 ties=0 losses=0
+  FFD certified OPT=L1 94/200, OPT=L2 94/200
+best_fit vs L2 bound                   mean=0.04512
+deadzone_hard cut=0.1                  mean=0.07139  diff_vs_BF=+0.02627 95%CI[+0.02504,+0.02755] wins=0/200 ties=2 losses=198
+deadzone_hard cut=0.15                 mean=0.07047  diff_vs_BF=+0.02535 95%CI[+0.02369,+0.02708] wins=1/200 ties=6 losses=193
+deadzone_hard cut=0.2                  mean=0.06439  diff_vs_BF=+0.01927 95%CI[+0.01740,+0.02114] wins=9/200 ties=15 losses=176
+deadzone_hard cut=0.25                 mean=0.05211  diff_vs_BF=+0.00699 95%CI[+0.00521,+0.00874] wins=36/200 ties=56 losses=108
+deadzone_soft cut=0.12 pen=0.8         mean=0.07141  diff_vs_BF=+0.02629 95%CI[+0.02476,+0.02787] wins=0/200 ties=6 losses=194
+deadzone_soft cut=0.08 pen=1.2         mean=0.06983  diff_vs_BF=+0.02471 95%CI[+0.02355,+0.02590] wins=0/200 ties=1 losses=199
+deadzone_soft cut=0.15 pen=0.5         mean=0.07026  diff_vs_BF=+0.02514 95%CI[+0.02346,+0.02689] wins=1/200 ties=7 losses=192
+deadzone_soft cut=0.2 pen=0.5          mean=0.06425  diff_vs_BF=+0.01913 95%CI[+0.01737,+0.02091] wins=8/200 ties=15 losses=177
+threshold_fit thr=0.02                 mean=0.05117  diff_vs_BF=+0.00605 95%CI[+0.00466,+0.00752] wins=21/200 ties=74 losses=105
+threshold_fit thr=0.04                 mean=0.04383  diff_vs_BF=-0.00130 95%CI[-0.00239,-0.00017] wins=70/200 ties=86 losses=44
+threshold_fit thr=0.06                 mean=0.04161  diff_vs_BF=-0.00351 95%CI[-0.00448,-0.00253] wins=88/200 ties=89 losses=23
+threshold_fit thr=0.08                 mean=0.04193  diff_vs_BF=-0.00319 95%CI[-0.00407,-0.00231] wins=77/200 ties=110 losses=13
+threshold_fit thr=0.12                 mean=0.04385  diff_vs_BF=-0.00127 95%CI[-0.00199,-0.00053] wins=46/200 ties=137 losses=17
+threshold_fit thr=0.16                 mean=0.04494  diff_vs_BF=-0.00018 95%CI[-0.00070,+0.00040] wins=18/200 ties=170 losses=12
+threshold_fit thr=0.2                  mean=0.04517  diff_vs_BF=+0.00005 95%CI[-0.00014,+0.00028] wins=1/200 ties=198 losses=1
+smallgap pen=0.2                       mean=0.04512  diff_vs_BF=+0.00000 95%CI[+0.00000,+0.00000] wins=0/200 ties=200 losses=0
+smallgap pen=0.5                       mean=0.04512  diff_vs_BF=+0.00000 95%CI[+0.00000,+0.00000] wins=0/200 ties=200 losses=0
+smallgap pen=1.0                       mean=0.04744  diff_vs_BF=+0.00232 95%CI[+0.00156,+0.00305] wins=8/200 ties=140 losses=52
+funsearch_vector                       mean=0.06578  diff_vs_BF=+0.02066 95%CI[+0.01972,+0.02161] wins=0/200 ties=1 losses=199
+target_gap 0.22                        mean=0.07962  diff_vs_BF=+0.03450 95%CI[+0.03281,+0.03631] wins=0/200 ties=2 losses=198
+sum_of_squares_counts                  mean=0.11113  diff_vs_BF=+0.06601 95%CI[+0.06431,+0.06784] wins=0/200 ties=0 losses=200
+
+=== TABULAR CEILING T[gap_pct] 101 params ===
+init(=BF) tab_train loss=0.081284 excess=0.08127
+delta=0.1 pass=0 individually-improving=19 joint loss 0.081284->0.080606 excess=0.08060
+delta=0.1 pass=1 individually-improving=17 joint loss 0.080606->0.079971 excess=0.07996
+delta=0.05 pass=0 individually-improving=15 joint loss 0.079971->0.079935 excess=0.07993
+delta=0.05 pass=1 individually-improving=13 joint loss 0.079935->0.079605 excess=0.07960
+delta=0.02 pass=0 individually-improving=11 joint loss 0.079605->0.079600 excess=0.07959
+delta=0.02 pass=1 individually-improving=13 joint loss 0.079600->0.078590 excess=0.07858
+T= [0.0, -0.01, -0.02, -0.03, -0.04, -0.05, -0.16, -0.02, -0.08, -0.14, -0.06, -0.23, -0.32, -0.21, -0.09, -0.25, -0.26, -0.27, -0.14, -0.14, -0.2, -0.18, -0.12, -0.2, -0.12, -0.35, -0.14, -0.32, -0.13, -0.19, -0.25, -0.41, -0.32, -0.08, -0.34, -0.35, -0.36, -0.37, -0.28, -0.39, -0.4, -0.41, -0.42, -0.43, -0.44, -0.45, -0.46, -0.47, -0.48, -0.49, -0.5, -0.51, -0.52, -0.53, -0.54, -0.55, -0.56, -0.57, -0.58, -0.59, -0.6, -0.61, -0.62, -0.63, -0.64, -0.65, -0.66, -0.67, -0.68, -0.69, -0.7, -0.71, -0.72, -0.73, -0.74, -0.75, -0.76, -0.77, -0.78, -0.79, -0.8, -0.81, -0.82, -0.83, -0.84, -0.85, -0.86, -0.87, -0.88, -0.89, -0.9, -0.91, -0.92, -0.93, -0.94, -0.95, -0.96, -0.97, -0.98, -0.99, -1.0]
+tabular on tab train 40                mean=0.07858  diff_vs_BF=-0.00269 95%CI[-0.00497,-0.00066] wins=10/40 ties=28 losses=2
+tabular on fresh train-dist 200 (555002) mean=0.08592  diff_vs_BF=+0.00137 95%CI[+0.00048,+0.00219] wins=12/200 ties=156 losses=32
+tabular on fresh train-dist 200 (777001) mean=0.08876  diff_vs_BF=+0.00150 95%CI[+0.00072,+0.00227] wins=8/200 ties=161 losses=31
+tabular on fresh heldout-dist 200      mean=0.04421  diff_vs_BF=-0.00091 95%CI[-0.00170,-0.00014] wins=45/200 ties=130 losses=25
+tabular on exact train 6               mean=0.07789  diff_vs_BF=+0.00214 95%CI[+0.00000,+0.00641] wins=0/6 ties=5 losses=1
+tabular on exact heldout 4             mean=0.04516  diff_vs_BF=-0.00490 95%CI[-0.00980,+0.00000] wins=2/4 ties=2 losses=0

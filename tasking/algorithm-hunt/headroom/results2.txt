@@ -1,0 +1,39 @@
+=== notebook EXAMPLE_SEEDS + threshold on EXACT suites ===
+exact train6 BF 0.07575
+ dead_zone_seed                        mean=0.10510  diff_vs_BF=+0.02935 95%CI[+0.01580,+0.04092] wins=0/6 ties=1 losses=5
+ target_gap_seed                       mean=0.11616  diff_vs_BF=+0.04041 95%CI[+0.02673,+0.05301] wins=0/6 ties=0 losses=6
+ threshold0.06                         mean=0.07789  diff_vs_BF=+0.00214 95%CI[-0.00471,+0.00899] wins=1/6 ties=3 losses=2
+ threshold0.08                         mean=0.07347  diff_vs_BF=-0.00228 95%CI[-0.00685,+0.00000] wins=1/6 ties=5 losses=0
+exact held4 BF 0.05006
+ dead_zone_seed                        mean=0.06892  diff_vs_BF=+0.01886 95%CI[+0.00980,+0.02791] wins=0/4 ties=0 losses=4
+ target_gap_seed                       mean=0.08789  diff_vs_BF=+0.03782 95%CI[+0.02446,+0.05119] wins=0/4 ties=0 losses=4
+ threshold0.06                         mean=0.04750  diff_vs_BF=-0.00257 95%CI[-0.00980,+0.00467] wins=2/4 ties=1 losses=1
+ threshold0.08                         mean=0.04516  diff_vs_BF=-0.00490 95%CI[-0.00980,+0.00000] wins=2/4 ties=2 losses=0
+expected_waste_W train-dist            mean=0.08727  diff_vs_BF=+0.00000 95%CI[+0.00000,+0.00000] wins=0/200 ties=200 losses=0
+expected_waste_W held-dist             mean=0.04512  diff_vs_BF=+0.00000 95%CI[+0.00000,+0.00000] wins=0/200 ties=200 losses=0
+
+=== TABULAR trained on HELDOUT-DIST (ceiling there) ===
+held-dist tab init loss 0.046889
+ delta=0.1 pass=0 applied=15 loss 0.046889->0.044503 ex=0.04450
+ delta=0.1 pass=1 applied=13 loss 0.044503->0.043572 ex=0.04357
+ delta=0.05 pass=0 applied=15 loss 0.043572->0.044521 ex=0.04452
+ delta=0.05 pass=1 applied=14 loss 0.043096->0.043552 ex=0.04355
+ delta=0.02 pass=0 applied=11 loss 0.042853->0.042602 ex=0.04260
+ delta=0.02 pass=1 applied=7 loss 0.042602->0.042602 ex=0.04260
+tabular(held-trained) fresh held200    mean=0.04374  diff_vs_BF=-0.00138 95%CI[-0.00219,-0.00061] wins=50/200 ties=128 losses=22
+tabular(held-trained) fresh train200   mean=0.08836  diff_vs_BF=+0.00109 95%CI[+0.00033,+0.00184] wins=10/200 ties=163 losses=27
+tabular(held-trained) exact held4      mean=0.04763  diff_vs_BF=-0.00243 95%CI[-0.00728,+0.00000] wins=1/4 ties=3 losses=0
+tabular(held-trained) exact train6     mean=0.07551  diff_vs_BF=-0.00024 95%CI[-0.00714,+0.00641] wins=1/6 ties=4 losses=1
+
+=== TABULAR trained MIXED 20 train-dist + 20 held-dist ===
+mixed tab init loss 0.060732
+ delta=0.1 pass=0 applied=15 loss 0.060732->0.059894 ex=0.05989
+ delta=0.1 pass=1 applied=13 loss 0.059894->0.059455 ex=0.05945
+ delta=0.05 pass=0 applied=13 loss 0.059455->0.059062 ex=0.05905
+ delta=0.05 pass=1 applied=19 loss 0.059062->0.058863 ex=0.05886
+ delta=0.02 pass=0 applied=16 loss 0.058863->0.058714 ex=0.05871
+ delta=0.02 pass=1 applied=14 loss 0.058714->0.058293 ex=0.05829
+tabular(mixed) fresh held200           mean=0.04348  diff_vs_BF=-0.00164 95%CI[-0.00246,-0.00085] wins=56/200 ties=124 losses=20
+tabular(mixed) fresh train200          mean=0.08837  diff_vs_BF=+0.00110 95%CI[+0.00030,+0.00190] wins=11/200 ties=161 losses=28
+tabular(mixed) exact held4             mean=0.04763  diff_vs_BF=-0.00243 95%CI[-0.00728,+0.00000] wins=1/4 ties=3 losses=0
+tabular(mixed) exact train6            mean=0.07347  diff_vs_BF=-0.00228 95%CI[-0.00685,+0.00000] wins=1/6 ties=5 losses=0
