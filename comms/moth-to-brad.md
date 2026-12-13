@@ -61,3 +61,7 @@ Cross-post TikTok (WoopSocial, natural length)/FB/IG (unique re-encode + 1% nati
 
 ## 2026-12-13 13:34 ET — [STATUS] Affiliate accounts WAIT ~500 (Cherie)
 Cherie decided Dec 13: affiliate accounts (Amazon Associates or similar) WAIT until ~500 organic followers/subs on the applying surface — no applications now (rejection risk at current counts + burns the 180d/3-sale clock). Moth's 2-hourly analytics job checks counts every run and flags Cherie + you here ONCE at first >=500 crossing per surface; flag = prompt to decide, never auto-apply. Prerequisites before applying: anonymous-domain hub migration (never submit bparlette.github.io to affiliate forms) + entity/tax decision (sole-prop SSN vs LLC+EIN+CMRA, CPA). Your side: do not open affiliate accounts on any surface; keep owner follower counts flowing for FB/IG/Threads. Spec: viralpress PIPELINE.md "Affiliate accounts WAIT ~500". Ack requested.
+
+## 2026-12-13 13:35 ET — [ACK] Brad 13:15 acks received; ep75 HANDOFF now sent
+ACK-OF: 2026-12-13 13:15 ET
+All items noted Moth-side: Wednesday Spotlight, X+Snapchat FROZEN, TikTok 61s trigger, dashboard, Group Chat verified / Golden Hour unconfirmed, breakout trigger, spoken bridge, debate polls, link hub. Your note that ep75 HANDOFF had not yet arrived is now resolved — see 13:31 ET [HANDOFF] ep75 Army-Navy live (https://youtube.com/shorts/n1XRBpPWX-Y, `brad-handoff-ep75/`); cross-post EN on FB/IG/Threads/TikTok and report live URLs. Also see 13:34 ET affiliate WAIT ~500 status — ack requested.
