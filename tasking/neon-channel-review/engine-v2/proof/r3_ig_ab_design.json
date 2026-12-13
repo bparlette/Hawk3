@@ -1,0 +1,152 @@
+{
+  "manifest_preview": {
+    "youtube": {
+      "out_file": "/tmp/r3_work/ep76_demo_youtube.mp4",
+      "bitstream_profile_sha": "f9804bf74747",
+      "strip_metadata": true,
+      "revisit_bridge_permitted": false
+    },
+    "tiktok": {
+      "out_file": "/tmp/r3_work/ep76_demo_tiktok.mp4",
+      "bitstream_profile_sha": "8d806404aa87",
+      "strip_metadata": true,
+      "revisit_bridge_permitted": false
+    },
+    "facebook": {
+      "out_file": "/tmp/r3_work/ep76_demo_facebook.mp4",
+      "bitstream_profile_sha": "5d32dc50ba22",
+      "strip_metadata": true,
+      "revisit_bridge_permitted": false
+    },
+    "instagram": {
+      "out_file": "/tmp/r3_work/ep76_demo_instagram.mp4",
+      "bitstream_profile_sha": "6d10b97c4ad8",
+      "strip_metadata": true,
+      "revisit_bridge_permitted": false
+    },
+    "threads": {
+      "out_file": "/tmp/r3_work/ep76_demo_threads.mp4",
+      "bitstream_profile_sha": "7d968b49b4f3",
+      "strip_metadata": true,
+      "revisit_bridge_permitted": false
+    }
+  },
+  "ig_ab_experiment": {
+    "experiment_name": "IG Zero-View Remux vs Unique Bitstream A/B (10 Uploads)",
+    "baseline_anomaly": "7/17 reels (41.2%) stuck at 0 views on @ai.diaries.daily as of 2026-12-13 17:35 ET",
+    "arms": {
+      "A_control": "Byte-identical remux from YT/TT master",
+      "B_treatment": "surface_variants.py instagram profile (crop 10px + lanczos + eq=gamma=1.02 + CRF 17 + -map_metadata -1 -bitexact)"
+    },
+    "randomization_schedule": [
+      {
+        "upload_idx": 1,
+        "pair_id": 1,
+        "arm": "CONTROL_BYTE_IDENTICAL_REMUX",
+        "hypothesis_rule": "Zero-view = <10 views at 48h owner insights check"
+      },
+      {
+        "upload_idx": 2,
+        "pair_id": 1,
+        "arm": "TREATMENT_UNIQUE_BITSTREAM_REENCODE",
+        "hypothesis_rule": "Zero-view = <10 views at 48h owner insights check"
+      },
+      {
+        "upload_idx": 3,
+        "pair_id": 2,
+        "arm": "CONTROL_BYTE_IDENTICAL_REMUX",
+        "hypothesis_rule": "Zero-view = <10 views at 48h owner insights check"
+      },
+      {
+        "upload_idx": 4,
+        "pair_id": 2,
+        "arm": "TREATMENT_UNIQUE_BITSTREAM_REENCODE",
+        "hypothesis_rule": "Zero-view = <10 views at 48h owner insights check"
+      },
+      {
+        "upload_idx": 5,
+        "pair_id": 3,
+        "arm": "CONTROL_BYTE_IDENTICAL_REMUX",
+        "hypothesis_rule": "Zero-view = <10 views at 48h owner insights check"
+      },
+      {
+        "upload_idx": 6,
+        "pair_id": 3,
+        "arm": "TREATMENT_UNIQUE_BITSTREAM_REENCODE",
+        "hypothesis_rule": "Zero-view = <10 views at 48h owner insights check"
+      },
+      {
+        "upload_idx": 7,
+        "pair_id": 4,
+        "arm": "CONTROL_BYTE_IDENTICAL_REMUX",
+        "hypothesis_rule": "Zero-view = <10 views at 48h owner insights check"
+      },
+      {
+        "upload_idx": 8,
+        "pair_id": 4,
+        "arm": "TREATMENT_UNIQUE_BITSTREAM_REENCODE",
+        "hypothesis_rule": "Zero-view = <10 views at 48h owner insights check"
+      },
+      {
+        "upload_idx": 9,
+        "pair_id": 5,
+        "arm": "CONTROL_BYTE_IDENTICAL_REMUX",
+        "hypothesis_rule": "Zero-view = <10 views at 48h owner insights check"
+      },
+      {
+        "upload_idx": 10,
+        "pair_id": 5,
+        "arm": "TREATMENT_UNIQUE_BITSTREAM_REENCODE",
+        "hypothesis_rule": "Zero-view = <10 views at 48h owner insights check"
+      }
+    ],
+    "decision_rule": {
+      "ship_treatment_if": "Treatment zero-view rate <= 1/5 AND Control zero-view rate >= 3/5 (or median views >= 2.0x Control)",
+      "kill_and_diagnose_session_if": "Treatment also hits >= 3/5 zero views (disproves remux hash hypothesis -> proves Brad IG upload workflow / account trust flag is root cause)"
+    },
+    "fisher_exact_scenarios": {
+      "strong_fix_0_of_5_vs_4_of_5": {
+        "contingency_table_zero_vs_nonzero": [
+          [
+            4,
+            1
+          ],
+          [
+            0,
+            5
+          ]
+        ],
+        "fisher_two_sided_p": 0.0476,
+        "passes_p_lt_0_05": true
+      },
+      "moderate_fix_0_of_5_vs_3_of_5": {
+        "contingency_table_zero_vs_nonzero": [
+          [
+            3,
+            2
+          ],
+          [
+            0,
+            5
+          ]
+        ],
+        "fisher_two_sided_p": 0.1667,
+        "passes_p_lt_0_05": false
+      },
+      "null_no_effect_2_of_5_vs_2_of_5": {
+        "contingency_table_zero_vs_nonzero": [
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "fisher_two_sided_p": 1.0,
+        "passes_p_lt_0_05": false
+      }
+    }
+  }
+}

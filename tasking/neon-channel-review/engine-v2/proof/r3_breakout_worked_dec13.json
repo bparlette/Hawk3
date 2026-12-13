@@ -1,0 +1,134 @@
+{
+  "stats_generated_at": "2026-12-13T17:35:00-05:00",
+  "breakout_threshold_rule": ">=5.0x channel median in 24h on ANY individual platform",
+  "catalog_medians_nonzero": {
+    "YouTube": 3150.0,
+    "Instagram": 142.5,
+    "TikTok": 368.0,
+    "Facebook": 304.0,
+    "Threads": 3.5
+  },
+  "active_breakout_count": 3,
+  "autopilot_plans": [
+    {
+      "source_episode": "ep74",
+      "source_title": "83 and 83: Mick Jagger Played De Niro's Wife on SNL",
+      "triggered_surfaces": [
+        {
+          "platform": "TikTok",
+          "views": 1233,
+          "computed_catalog_median": 368.0,
+          "computed_multiple": 3.4,
+          "logged_24h_median_multiple": 5.9
+        }
+      ],
+      "recut_drafts": [
+        {
+          "target_channel": "AiDiariesDaily",
+          "angle": "deeper-dive / number-behind / what-next",
+          "voice": "Melody (avocado_v2:melody @105)",
+          "caption_rule": "<=21 CPS, <=2 lines",
+          "proposed_angle": "24h Update + Number Behind Why It Broke Out",
+          "spoken_bridge_signoff_3_5s": "For the full 1970s story behind this moment, follow @GoldenHourRewindDaily.",
+          "bridge_rule": "PERMITTED (revisit/breakout follow-up ONLY per Dec 13 lock)",
+          "ai_disclosure": "NO"
+        },
+        {
+          "target_channel": "The Group Chat Replay",
+          "angle": "verdict follow-up / debate round 2 / other side",
+          "voice": "Melody-GC (avocado_v2:melody @92)",
+          "caption_rule": "<=17 CPS, cleanest reject framing",
+          "proposed_angle": "The Other Side + Viewer Comment Verdict Split (tie to Tue/Fri 7 PM Poll)",
+          "spoken_bridge_signoff_3_5s": "See the original raw numbers break down on @AiDiariesDaily below.",
+          "bridge_rule": "PERMITTED (revisit follow-up ONLY)",
+          "ai_disclosure": "NO"
+        },
+        {
+          "target_channel": "Golden Hour Rewind",
+          "angle": "memory lane / then-vs-now / reunion",
+          "voice": "Marty (avocado_v2:vd2_warm_storybook @85)",
+          "caption_rule": "<=15 CPS, 0% music, PD stills priority",
+          "proposed_angle": "1970s Origin & Then-vs-Now Stills Capsule (0% music)",
+          "spoken_bridge_signoff_3_5s": null,
+          "bridge_rule": "NO GH->GC PUSH (Shelf-only lock respected)",
+          "ai_disclosure": "NO"
+        }
+      ],
+      "human_taste_gates": [
+        "1. Moth confirms NEW visual footage/stills (never zero-effort duplicate frames of parent episode)",
+        "2. Cherie / Brad confirm headline focuses on the *new twist/verdict* rather than repeating original hook",
+        "3. Verify clean overlay_guard pass (`reject` on GC/GH, `crop_clean` on AiD) & exact -14.0 LUFS"
+      ]
+    },
+    {
+      "source_episode": "ep73",
+      "source_title": "Hundreds Lined Up For Punch. He Was 16 Months Old.",
+      "triggered_surfaces": [
+        {
+          "platform": "TikTok",
+          "views": 3011,
+          "computed_catalog_median": 368.0,
+          "computed_multiple": 8.2,
+          "logged_24h_median_multiple": 14.5
+        }
+      ],
+      "recut_drafts": [
+        {
+          "target_channel": "AiDiariesDaily",
+          "angle": "deeper-dive / number-behind / what-next",
+          "voice": "Melody (avocado_v2:melody @105)",
+          "caption_rule": "<=21 CPS, <=2 lines",
+          "proposed_angle": "24h Update + Number Behind Why It Broke Out",
+          "spoken_bridge_signoff_3_5s": "Wait until you hear the other side on @TheGroupChatReplay \u2014 check the pinned comment.",
+          "bridge_rule": "PERMITTED (revisit/breakout follow-up ONLY per Dec 13 lock)",
+          "ai_disclosure": "NO"
+        },
+        {
+          "target_channel": "The Group Chat Replay",
+          "angle": "verdict follow-up / debate round 2 / other side",
+          "voice": "Melody-GC (avocado_v2:melody @92)",
+          "caption_rule": "<=17 CPS, cleanest reject framing",
+          "proposed_angle": "The Other Side + Viewer Comment Verdict Split (tie to Tue/Fri 7 PM Poll)",
+          "spoken_bridge_signoff_3_5s": "See the original raw numbers break down on @AiDiariesDaily below.",
+          "bridge_rule": "PERMITTED (revisit follow-up ONLY)",
+          "ai_disclosure": "NO"
+        }
+      ],
+      "human_taste_gates": [
+        "1. Moth confirms NEW visual footage/stills (never zero-effort duplicate frames of parent episode)",
+        "2. Cherie / Brad confirm headline focuses on the *new twist/verdict* rather than repeating original hook",
+        "3. Verify clean overlay_guard pass (`reject` on GC/GH, `crop_clean` on AiD) & exact -14.0 LUFS"
+      ]
+    },
+    {
+      "source_episode": "ep72",
+      "source_title": "ep72 Rogan/UFC",
+      "triggered_surfaces": [
+        {
+          "platform": "Facebook",
+          "views": 2231,
+          "computed_catalog_median": 304.0,
+          "computed_multiple": 7.3,
+          "logged_24h_median_multiple": 7.6
+        }
+      ],
+      "recut_drafts": [
+        {
+          "target_channel": "AiDiariesDaily",
+          "angle": "deeper-dive / number-behind / what-next",
+          "voice": "Melody (avocado_v2:melody @105)",
+          "caption_rule": "<=21 CPS, <=2 lines",
+          "proposed_angle": "24h Update + Number Behind Why It Broke Out",
+          "spoken_bridge_signoff_3_5s": null,
+          "bridge_rule": "PERMITTED (revisit/breakout follow-up ONLY per Dec 13 lock)",
+          "ai_disclosure": "NO"
+        }
+      ],
+      "human_taste_gates": [
+        "1. Moth confirms NEW visual footage/stills (never zero-effort duplicate frames of parent episode)",
+        "2. Cherie / Brad confirm headline focuses on the *new twist/verdict* rather than repeating original hook",
+        "3. Verify clean overlay_guard pass (`reject` on GC/GH, `crop_clean` on AiD) & exact -14.0 LUFS"
+      ]
+    }
+  ]
+}
