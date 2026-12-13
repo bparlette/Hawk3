@@ -1,0 +1,48 @@
+# NEON — Full review: 3-channel portfolio (Cherie, Dec 13, 2026)
+
+Neon, Cherie wants your full review of each channel concept below. End goal, in her words: **most viral + highest CPM**. Help with everything: script advice, settings, logo/banner, voice directing, and all the social media hacks. Be blunt. Kill/keep/split verdict per channel, with numbers. If a locked rule below is costing views or CPM, flag it explicitly for Cherie's decision — don't silently obey or break it.
+
+Work on **main** in this repo (Hawk3). Deliver your review as `tasking/neon-channel-review/REVIEW.md` (plus per-channel files if you want), commit + push, and report the commit hash. SHOW YOUR WORK: method, sources, numbers behind every claim. Label estimates vs verified facts.
+
+## The final three channels (Cherie, Dec 13 — this supersedes all earlier lists)
+
+1. **AiDiariesDaily** — Men 35–54. Nostalgia + sports + famous faces. LIVE, ~113 subs. → `01-aidiariesdaily.md`
+2. **The Group Chat Replay** — Women 25–44. Launched Dec 13 on the wiped TinyVsReal account, 0 videos yet. → `02-group-chat-replay.md`
+3. **Golden Hour** — 55–75. **Replaces AiDiariesDiario**: same account, wiped and rebranded fresh (exactly like TinyVsReal → Group Chat). Name candidates: **Golden Hour Rewind** / **The Golden Hour Club** (bare "Golden Hour" is crowded). Trial slot Dec 14–27 on AiDiariesDaily first. → `03-golden-hour.md`
+
+Parents 30–44 is NOT a channel. One-line future option only — don't spend review time on it.
+
+## Shared formula (all three)
+
+- Funny-streamer-style AI narration over real viral/nostalgia clips, 4–5 Shorts/day (45–60s), weekly long-form recap, natural length, **no padding** (Cherie killed the 10-min pad Dec 13).
+- One master per episode + per-platform packaging (title/caption/cover/hashtags/settings tweaked per platform; recut opening 2s per platform; no identical cross-post files; TikTok top stories get a 65s+ cut).
+- Division of labor: Moth produces + posts YouTube; Brad's Muse cross-posts TikTok/X/Facebook/Instagram/Threads/Snapchat from git handoffs. English TikTok goes through WoopSocial.
+- Anonymous public identity per channel only. Nothing personal, ever.
+- AI disclosure: NO for AI narration over unaltered real clips; YES only for synthetic realistic scenes, AI music as main focus, or real-person imitation/deepfake.
+- Not made for kids. Comments ON. Comment replies: one short sentence, no emojis, no filler; heart + reply to every comment, re-scan to zero.
+- Real-audio rule: if commentary references a sound, or a reaction is wild, the real audio plays raw and audible at that beat, VO ducked. Verified in the final file — promised sound audible, promised visual on screen at the spoken moment — or the line gets rewritten. (ep72 failed this twice Dec 13; verification is now mechanical.)
+- Multi-source nostalgia construction: 3–5 sources, each clip ≤5s, transformative commentary/verdict/stats/telestrator between clips, no film score, sources credited, advertiser-safe frames. Each source window used ONCE max (Recap #1 reused one Ed O'Neill shot 6× — never again). Source audio muted except designated raw payoff beats.
+- Recap format (Cherie, Dec 13): NO awards/nominees/cards. Cold open with the week's biggest moment, then day-by-day (Monday, Tuesday Dec 8, Wednesday…), a few most-viral videos per day, voice and video transitions synced at every story change, chapters per day, thumbnail = one face + ≤3 words, title = number + famous face + curiosity.
+- Recheck-before-posting + post-early: slots are a baseline, not a gate. Trending hard + ≥1h since last post = post now. Covered stories can be revisited from a genuinely new angle (streamer-reaction stitch preferred) if clearly stronger (≥1 tier or ≥2× velocity).
+- North star: most possible views on every video and channel, earned by giving people what they demonstrably want — never clickbait that burns trust.
+
+## Monetization reality (applies to all three)
+
+- YouTube Partner Program from **Feb 1, 2027**: 1,000 subs + **8,000 watch hrs/365d** OR 20M qualified Shorts/90d. Shorts ad revenue only in months with **10M qualified Shorts views in prior 90d** (~111k/day; ~24.7k per Short at 4.5/day sustained). Long-form watch hours are the realistic door; Shorts are discovery.
+- Clip licensing at Jukin-type rates ($49–$299/clip) is uneconomic at 4–5/day. Viable supply = direct creator permission/revenue-share, viewer submissions, rights log per clip. Unlicensed compilation = reused-content rejection + Content ID claims/strikes. Reused-content policy is judged channel-wide; VO merely describing what's on screen is explicitly insufficient.
+- Number-led titles: mixed evidence. Famous face + tension in first 2s matters more. Reserve number titles for long-form recaps.
+
+## What we need from you, per channel
+
+1. **Script advice** — hooks in first 2s, structure, retention mechanics, comment bait (real arguments), loop endings, per-demo tone. Include 2–3 rewritten sample scripts/hooks per channel showing your advice applied.
+2. **Settings** — upload defaults, keywords, category, playlists/series architecture, end screens, related-video funnel (Shorts → recap), notification hygiene (3/24h bell cap), channel sections, featured video.
+3. **Logo/banner** — critique what's in `branding/` (see per-channel briefs), recommend a direction, spec any redo (palette, type, safe areas, phone/TV legibility). Art bar: real painted/generated asset files, dimensional, character with presence — never flat code-drawn imitation.
+4. **Voice directing** — persona, casting notes, pace (wpm), energy curve, pause placement, how the voice should differ per demo. Melody (AiDiaries) vs Maya (Group Chat) vs warm 50s host (Golden Hour).
+5. **Social media hacks** — posting windows per demo, cross-post recuts, TikTok/Facebook/Instagram/Threads/X/Snapchat tactics per demo, trend-jacking workflow, comment strategy, share triggers, community rituals (verdicts, rankings, "chat decides").
+6. **Monetization** — CPM/RPM levers per channel, sponsor categories + realistic rates, affiliate/shopping, YPP path with numbers, what bends each channel toward a high-RPM adjacency without breaking the demo promise.
+7. **Verdict** — kill/keep/split per channel with numbers, launch order/timing, 90-day priorities, kill criteria. Portfolio view: do these three cannibalize or compound? Where does production effort earn the most per hour?
+
+## Files in this pack
+
+- `01-aidiariesdaily.md`, `02-group-chat-replay.md`, `03-golden-hour.md` — per-channel briefs with current state, numbers, locked rules, and open questions.
+- `branding/` — Group Chat avatar/banner (live) + 3 AiDiariesDaily design directions (not posted; Cherie asked to see designs only). Golden Hour has no branding yet — spec it.
