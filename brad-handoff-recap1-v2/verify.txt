@@ -1,0 +1,9 @@
+Recap #1 v2 verify (Dec 13, 2026)
+EN recap.mp4 340.17s (5:40) 1920x1080 h264 30fps + aac 48kHz, 243,499,018 B
+EN recap-upload.mp4 crf25 re-encode, sha256 2ccac9bdf827f62fd004ec3b41cd10f3d0e19788b5290012559f803a571e8c3b
+ES recap-es.mp4 375.29s (6:15) 1920x1080, 533,483,469 B (upload encode abandoned, master is upload file)
+Format: cold open Ed 75M, day-by-day Mon Dec7-Sun Dec13, no awards/nominees/cards, no padding.
+Fixes vs v1: unique-shot assertion in builder (no clip+start repeats); source audio 0 gain except 5 raw windows (Stewart 108.3-111.3, Wemby 126.9-129.9, KO 231.8-234.8, Demon 286.5-289.5, UFC crowd 317.8-321.3 EN) measured audible mean -21 to -24 dB.
+Contact sheets contact_en.jpg / contact_es.jpg personally viewed: day labels, captions aligned to clips, no award cards, no repeated Ed shot.
+Transcription: no local whisper available; VO is fresh Melody TTS from script.txt/script-es.txt, captions burned from same text.
+Old v1 local masters deleted to free disk quota (flawed, superseded; YT copies rJ71gYOc7lA / w1aAJAKArBg to be DELETED after replacement live per Cherie).
