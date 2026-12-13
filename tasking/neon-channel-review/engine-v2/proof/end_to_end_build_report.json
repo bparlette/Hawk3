@@ -1,0 +1,280 @@
+{
+  "episode_id": "proof_ed_v2",
+  "profile": "aidiaries",
+  "final_mp4": "/tmp/engine_v2_work/dist_ed/proof_ed_v2_aidiaries.mp4",
+  "framing": {
+    "profile": "aidiaries",
+    "source": "/tmp/engine_v2_work/clips/clean_ed_5s.mp4",
+    "output": "/tmp/engine_v2_work/dist_ed/framed_base.mp4",
+    "source_dims": [
+      1280,
+      504
+    ],
+    "strategy": {
+      "mode": "face_track_1080x1920",
+      "face_frame_ratio": 1.0,
+      "two_face_ratio": 0.0,
+      "median_two_face_span": 0.0
+    },
+    "output_metrics": {
+      "mode": "face_track_1080x1920",
+      "output_samples_checked": 24,
+      "output_faces_detected": 28,
+      "edge_clip_count": 0,
+      "edge_clip_rate": 0.0,
+      "recommended_hook_y": 1016,
+      "hook_face_iou": 0.0,
+      "caption_face_iou": 0.0,
+      "letterbox_fraction": 0.0,
+      "max_frozen_sample_streak": 2,
+      "sampled_output_faces": [
+        {
+          "frame": 0,
+          "t": 0.0,
+          "faces": [
+            [
+              183,
+              82,
+              717,
+              894
+            ],
+            [
+              489,
+              109,
+              390,
+              506
+            ]
+          ]
+        },
+        {
+          "frame": 7,
+          "t": 0.23,
+          "faces": [
+            [
+              167,
+              77,
+              725,
+              906
+            ],
+            [
+              175,
+              197,
+              404,
+              471
+            ]
+          ]
+        },
+        {
+          "frame": 14,
+          "t": 0.47,
+          "faces": [
+            [
+              181,
+              87,
+              726,
+              904
+            ]
+          ]
+        },
+        {
+          "frame": 21,
+          "t": 0.7,
+          "faces": [
+            [
+              189,
+              101,
+              703,
+              894
+            ],
+            [
+              483,
+              148,
+              399,
+              497
+            ]
+          ]
+        },
+        {
+          "frame": 28,
+          "t": 0.93,
+          "faces": [
+            [
+              200,
+              96,
+              720,
+              928
+            ]
+          ]
+        },
+        {
+          "frame": 35,
+          "t": 1.17,
+          "faces": [
+            [
+              201,
+              94,
+              710,
+              927
+            ]
+          ]
+        },
+        {
+          "frame": 42,
+          "t": 1.4,
+          "faces": [
+            [
+              195,
+              102,
+              727,
+              917
+            ]
+          ]
+        },
+        {
+          "frame": 49,
+          "t": 1.63,
+          "faces": [
+            [
+              183,
+              79,
+              726,
+              957
+            ]
+          ]
+        },
+        {
+          "frame": 56,
+          "t": 1.87,
+          "faces": [
+            [
+              274,
+              65,
+              671,
+              945
+            ]
+          ]
+        },
+        {
+          "frame": 63,
+          "t": 2.1,
+          "faces": [
+            [
+              218,
+              69,
+              674,
+              892
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "audio": {
+    "audio_out": "/tmp/engine_v2_work/dist_ed/master_audio.m4a",
+    "cohost_same_room": false,
+    "target_lufs": -14.0,
+    "placed_lines": [
+      {
+        "idx": 0,
+        "role": "aidiaries_melody",
+        "start_s": 0.05,
+        "end_s": 4.188,
+        "pan": 0.0,
+        "is_reaction": false
+      }
+    ],
+    "raw_placed": [
+      {
+        "out_start": 3.4,
+        "out_end": 5.0,
+        "raw_rms_db": -14.07
+      }
+    ],
+    "loudnorm": {
+      "measured_input_i": -13.67,
+      "target_lufs": -14.0
+    }
+  },
+  "gates": {
+    "title_name_first": {
+      "passed": true,
+      "first4": [
+        "Ed",
+        "O'Neill",
+        "Got",
+        "75"
+      ],
+      "has_number": true,
+      "has_named_entity": true
+    },
+    "length": {
+      "passed": true,
+      "duration_s": 5.539,
+      "limit": "<=58.5s (YT Shorts)"
+    },
+    "caption_cps": {
+      "passed": true,
+      "profile": "aidiaries",
+      "max_cps_cap": 21.0,
+      "max_cps_measured": 12.9,
+      "violations": []
+    },
+    "clean_source": {
+      "passed": true,
+      "action_taken": "clean_pass",
+      "reason": "zero burned-in overlays detected",
+      "overlay_hits": 0,
+      "has_cjk": false,
+      "has_network_bug": false
+    },
+    "promised_visual": {
+      "passed": true,
+      "reasons": [],
+      "human_check_required": "Semantic subject identity (confirm framed person matches named entity) + graphic legibility"
+    },
+    "unique_shots": {
+      "passed": true,
+      "duplicate_source_windows": [],
+      "max_frozen_sample_streak": 2
+    },
+    "loudness": {
+      "passed": true,
+      "lufs": -13.4,
+      "target_lufs": -14.0,
+      "true_peak_dbfs": -1.4
+    },
+    "acoustic_promise": {
+      "passed": true,
+      "promised_cue": "hear that",
+      "windows": [
+        {
+          "out_start": 3.4,
+          "out_end": 5.0,
+          "rms_db": -10.49
+        }
+      ],
+      "reason": "Measured audible raw beat (-10.49 dBFS) matching cue 'hear that'"
+    },
+    "master_integrity": {
+      "passed": true,
+      "dims": [
+        1080,
+        1920
+      ],
+      "v_codec": "h264",
+      "a_codec": "aac",
+      "av_diff_s": 0.017,
+      "asr_word_recall": 0.667,
+      "asr_excerpt": "Ed O'Neill got 75 million views. Wait to hear that interview. B-M-F-Belt one."
+    },
+    "all_passed": true
+  },
+  "timings_s": {
+    "overlay_guard_s": 1.15,
+    "smart_frame_s": 5.55,
+    "audio_mix_s": 2.93,
+    "overlay_mux_s": 2.52,
+    "gates_s": 1.39,
+    "total_wall_clock_s": 13.57
+  }
+}

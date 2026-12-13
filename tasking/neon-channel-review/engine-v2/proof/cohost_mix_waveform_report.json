@@ -1,0 +1,48 @@
+{
+  "audio_out": "/tmp/engine_v2_work/cohost_mix.m4a",
+  "cohost_same_room": true,
+  "target_lufs": -16.0,
+  "placed_lines": [
+    {
+      "idx": 0,
+      "role": "aidiaries_co_melody",
+      "start_s": 0.05,
+      "end_s": 2.858,
+      "pan": -0.18,
+      "is_reaction": false
+    },
+    {
+      "idx": 1,
+      "role": "aidiaries_co_marty",
+      "start_s": 2.838,
+      "end_s": 6.081,
+      "pan": 0.18,
+      "is_reaction": true
+    },
+    {
+      "idx": 2,
+      "role": "aidiaries_co_marty",
+      "start_s": 2.958,
+      "end_s": 8.152,
+      "pan": 0.18,
+      "is_reaction": false
+    }
+  ],
+  "raw_placed": [],
+  "loudnorm": {
+    "measured_input_i": -20.52,
+    "target_lufs": -16.0
+  },
+  "measured_left_rms_dbfs": -20.0,
+  "measured_right_rms_dbfs": -19.63,
+  "ebur128_tail": [
+    "    Threshold: -37.1 LUFS",
+    "    LRA low:   -20.8 LUFS",
+    "    LRA high:  -15.5 LUFS",
+    "",
+    "  True peak:",
+    "    Peak:       -1.4 dBFS",
+    "[out#0/null @ 0x74f0c24180] video:0KiB audio:1972KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown",
+    "size=N/A time=00:00:10.51 bitrate=N/A speed= 221x elapsed=0:00:00.04"
+  ]
+}

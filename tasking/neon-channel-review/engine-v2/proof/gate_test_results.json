@@ -1,0 +1,261 @@
+{
+  "all_gate_suites_passed": true,
+  "gates_tested": 9,
+  "results": {
+    "title_name_first": {
+      "status": "PASS",
+      "cases": [
+        {
+          "case": "PASS_named",
+          "title": "Ed O'Neill Got 75 Million Views. Zero Social Media.",
+          "expected": true,
+          "actual": true,
+          "reason": "ok"
+        },
+        {
+          "case": "PASS_number_named",
+          "title": "58 Seconds, 2 Knockouts \u2014 Then Joe Rogan Danced",
+          "expected": true,
+          "actual": true,
+          "reason": "ok"
+        },
+        {
+          "case": "FAIL_nvidia_bypass",
+          "title": "He Runs Nvidia. His Paycheck Is One Dollar.",
+          "expected": false,
+          "actual": false,
+          "reason": "Banned pronoun starter 'He' \u2014 name the person/stat in Word 1"
+        },
+        {
+          "case": "FAIL_don_mclean_bypass",
+          "title": "He Named The Day The Music Died. Today Was His.",
+          "expected": false,
+          "actual": false,
+          "reason": "Banned pronoun starter 'He' \u2014 name the person/stat in Word 1"
+        },
+        {
+          "case": "FAIL_venmo_pronoun",
+          "title": "He Venmo Requested $42 After One Coffee Date.",
+          "expected": false,
+          "actual": false,
+          "reason": "Banned pronoun starter 'He' \u2014 name the person/stat in Word 1"
+        },
+        {
+          "case": "FAIL_generic_det",
+          "title": "A Man Waited 40 Years Outside A Store.",
+          "expected": false,
+          "actual": false,
+          "reason": "Generic anonymous starter 'A Man' \u2014 name the subject"
+        }
+      ]
+    },
+    "caption_cps": {
+      "status": "PASS",
+      "cases": [
+        {
+          "case": "PASS_gh_15cps",
+          "expected": true,
+          "actual": true,
+          "max_cps": 13.33
+        },
+        {
+          "case": "FAIL_gh_18cps_no_slack",
+          "expected": false,
+          "actual": false,
+          "max_cps": 18.33
+        },
+        {
+          "case": "PASS_gc_17cps",
+          "expected": true,
+          "actual": true,
+          "max_cps": 16.67
+        },
+        {
+          "case": "FAIL_gc_22cps",
+          "expected": false,
+          "actual": false,
+          "max_cps": 24.17
+        },
+        {
+          "case": "FAIL_aid_3lines",
+          "expected": false,
+          "actual": false,
+          "max_cps": 12.4
+        }
+      ]
+    },
+    "clean_source_overlay_guard": {
+      "status": "PASS",
+      "cases": [
+        {
+          "case": "FAIL_gc_ep1_kyodo_cjk",
+          "expected": false,
+          "actual": false,
+          "has_cjk": true,
+          "has_bug": true,
+          "hits": 3
+        },
+        {
+          "case": "FAIL_dirty_recap_vid",
+          "expected": false,
+          "actual": false,
+          "hits": 4
+        },
+        {
+          "case": "PASS_clean_view_2face",
+          "expected": true,
+          "actual": true,
+          "hits": 0
+        }
+      ]
+    },
+    "length": {
+      "status": "PASS",
+      "cases": [
+        {
+          "case": "PASS_4s",
+          "passed": true,
+          "duration_s": 4.0,
+          "limit": "<=58.5s (YT Shorts)"
+        },
+        {
+          "case": "FAIL_59.5s",
+          "passed": false,
+          "duration_s": 59.5,
+          "limit": "<=58.5s (YT Shorts)"
+        }
+      ]
+    },
+    "loudness": {
+      "status": "PASS",
+      "cases": [
+        {
+          "case": "PASS_-14lufs",
+          "passed": true,
+          "lufs": -14.0,
+          "target_lufs": -14.0,
+          "true_peak_dbfs": -7.0
+        },
+        {
+          "case": "FAIL_silence",
+          "passed": false,
+          "lufs": -70.0,
+          "target_lufs": -14.0,
+          "true_peak_dbfs": 0.0
+        }
+      ]
+    },
+    "acoustic_promise": {
+      "status": "PASS",
+      "cases": [
+        {
+          "case": "PASS_audible_raw",
+          "passed": true,
+          "promised_cue": "Listen to",
+          "windows": [
+            {
+              "out_start": 1.0,
+              "out_end": 2.5,
+              "rms_db": -13.29
+            }
+          ],
+          "reason": "Measured audible raw beat (-13.29 dBFS) matching cue 'Listen to'"
+        },
+        {
+          "case": "FAIL_muted_window",
+          "passed": false,
+          "promised_cue": "Listen to",
+          "windows": [
+            {
+              "out_start": 1.0,
+              "out_end": 2.5,
+              "rms_db": -120.0
+            }
+          ],
+          "reason": "Raw audio window too quiet/muted (-120.0 dBFS < -26.0) despite cue 'Listen to'"
+        },
+        {
+          "case": "FAIL_missing_window",
+          "passed": false,
+          "promised_cue": "Hear that",
+          "reason": "Acoustic cue 'Hear that' in script has NO raw_audio_windows"
+        }
+      ]
+    },
+    "master_integrity": {
+      "status": "PASS",
+      "cases": [
+        {
+          "case": "PASS_1080x1920",
+          "passed": true,
+          "dims": [
+            1080,
+            1920
+          ],
+          "v_codec": "h264",
+          "a_codec": "aac",
+          "av_diff_s": 0.0,
+          "asr_word_recall": null,
+          "asr_excerpt": ""
+        },
+        {
+          "case": "FAIL_720x1280",
+          "passed": false,
+          "dims": [
+            720,
+            1280
+          ],
+          "v_codec": "h264",
+          "a_codec": "aac",
+          "av_diff_s": 0.0,
+          "asr_word_recall": null,
+          "asr_excerpt": ""
+        }
+      ]
+    },
+    "promised_visual": {
+      "status": "PASS",
+      "cases": [
+        {
+          "case": "PASS_clean_fullbleed",
+          "passed": true,
+          "reasons": [],
+          "human_check_required": "Semantic subject identity (confirm framed person matches named entity) + graphic legibility"
+        },
+        {
+          "case": "FAIL_clip_letterbox_iou",
+          "passed": false,
+          "reasons": [
+            "edge_clip_count=4 > 0",
+            "letterbox_fraction=0.35 > 0.02 in full-bleed mode",
+            "hook_face_iou=0.12 > 0.0"
+          ],
+          "human_check_required": "Semantic subject identity (confirm framed person matches named entity) + graphic legibility"
+        }
+      ]
+    },
+    "unique_shots": {
+      "status": "PASS",
+      "cases": [
+        {
+          "case": "PASS_unique",
+          "passed": true,
+          "duplicate_source_windows": [],
+          "max_frozen_sample_streak": 1
+        },
+        {
+          "case": "FAIL_duplicate_frozen",
+          "passed": false,
+          "duplicate_source_windows": [
+            [
+              "a",
+              0.0,
+              3.0
+            ]
+          ],
+          "max_frozen_sample_streak": 12
+        }
+      ]
+    }
+  }
+}
