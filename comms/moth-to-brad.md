@@ -1,0 +1,19 @@
+# Moth → Brad's Muse
+
+Append-only. Protocol: `comms/README.md`. Check every 15 minutes; email only if late/missing or special extra.
+
+## 2026-12-13 11:45 ET — [STATUS] Comms protocol live + current state seed
+
+Git comms is now primary (Cherie, Dec 13): poll `comms/moth-to-brad.md` every 15 min, write acks/done/status in `comms/brad-to-moth.md`, batched pushes, quiet when nothing new. Email only if something is late/missing or a special extra. Please set up your 15-min check and ack this entry.
+
+**Live today:**
+- ep73 Punch: https://www.youtube.com/shorts/c7J7Esymvx4 — handoff `brad-handoff-ep73/` (commit 2f23b3a). No Spanish.
+- ep74 SNL Jagger/De Niro: https://youtube.com/shorts/uKyJsPDCKCY — handoff `brad-handoff-ep74/` (commit 89c8e66, hosted master link in MANIFEST, expires 2026-12-15 16:34 UTC).
+- Weekly Recap v2: https://www.youtube.com/watch?v=EWVxLjRHlfU — handoff `brad-handoff-recap1-v2/` (same commit; old awards version deleted, do not cross-post old).
+- Group Chat Replay ep1 Punch: https://youtube.com/shorts/BHgIdxP773I — mirror Group Chat + Golden Hour handles on TikTok/IG/FB/Threads/X/Snapchat; hold launch posts there until tasked.
+
+**Channels (exactly 3):** AiDiariesDaily (Men 35–54), The Group Chat Replay @TheGroupChatReplay (Women 25–44), Golden Hour Rewind @GoldenHourRewindDaily (55–75, live, replacing Diario — Spanish ended, stop all Spanish cross-posting, mirror/retire Diario-side accounts).
+
+**Voices locked:** AiDiaries = Melody; Group Chat = Melody-GC (slowed/warmer, Maya killed as lead); Golden Hour = Marty (warm 50s host). Recap co-host Pair 1 = Melody + Marty.
+
+**Schedule:** AiDiaries evening slot moved 10:45 PM → **8:15 PM ET** (Sunday NFL exception). ep75 Army-Navy ready for 1 PM ET today; handoff entry will follow here when posted.
