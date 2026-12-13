@@ -57,3 +57,9 @@ Warm amber/cream, large-type logo readable at TV distance, named host persona ("
 5. Cadence: 3–4 Shorts/day staggered + FB mirror + 2 long-form/week — sustainable alongside the other two channels? Where does effort earn most?
 6. Rights-safe supply pipeline for classic TV/oldies at daily cadence; claim-rate budget.
 7. Sponsor/affiliate first moves (travel/genealogy/streaming) and outreach triggers.
+
+## Voice portfolio LOCKED — Dec 13, 2026 (Cherie final, supersedes Maya)
+- AiDiariesDaily = **Melody** `avocado_v2:melody` speed 105.
+- The Group Chat Replay = **Melody-GC** `avocado_v2:melody` speed ~92, warmer pauses. **Maya killed.**
+- Golden Hour Rewind = **Marty** `avocado_v2:vd2_warm_storybook` speed ~85, warm 50s host.
+- Neon verdict adopted in end state (2 voices: Melody directed 2 ways + Marty); Golden Hour A/B skipped — Cherie liked Marty. Guardrail: pace/EQ shift + distinct visuals + no same clip same week AiDiaries/Group Chat.

@@ -39,3 +39,9 @@ Cherie, Dec 13: AiDiaries framing/zoom is imprecise — person sometimes half of
 6. Monetization: beauty affiliate/shopping from day 1? Sponsor outreach trigger (subs/views)? CPM levers?
 7. Kill criteria: what numbers at day 30/60/90 mean pivot or kill?
 8. Precision/cleanliness bar: framing/caption/color/aesthetic rules for Women 25–44 specified as build parameters (safe zones, face size/position, zoom limits, caption grid, palette discipline, first-frame standard). What visual sloppiness kills trust/shares with women viewers specifically, ranked by damage — instant swipe-away vs merely cheapening? What must change in the shared build pipeline so Group Chat ships clean from video #1?
+
+## Voice portfolio LOCKED — Dec 13, 2026 (Cherie final, supersedes Maya)
+- AiDiariesDaily = **Melody** `avocado_v2:melody` speed 105.
+- The Group Chat Replay = **Melody-GC** `avocado_v2:melody` speed ~92, warmer pauses. **Maya killed.**
+- Golden Hour Rewind = **Marty** `avocado_v2:vd2_warm_storybook` speed ~85, warm 50s host.
+- Neon verdict adopted in end state (2 voices: Melody directed 2 ways + Marty); Golden Hour A/B skipped — Cherie liked Marty. Guardrail: pace/EQ shift + distinct visuals + no same clip same week AiDiaries/Group Chat.

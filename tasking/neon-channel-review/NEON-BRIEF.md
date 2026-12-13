@@ -57,7 +57,7 @@ Parents 30–44 is NOT a channel. One-line future option only — don't spend re
 1. **Script advice** — hooks in first 2s, structure, retention mechanics, comment bait (real arguments), loop endings, per-demo tone. Include 2–3 rewritten sample scripts/hooks per channel showing your advice applied.
 2. **Settings** — upload defaults, keywords, category, playlists/series architecture, end screens, related-video funnel (Shorts → recap), notification hygiene (3/24h bell cap), channel sections, featured video.
 3. **Logo/banner** — critique what's in `branding/` (see per-channel briefs), recommend a direction, spec any redo (palette, type, safe areas, phone/TV legibility). Art bar: real painted/generated asset files, dimensional, character with presence — never flat code-drawn imitation.
-4. **Voice directing** — persona, casting notes, pace (wpm), energy curve, pause placement, how the voice should differ per demo. Melody (AiDiaries) vs Maya (Group Chat) vs warm 50s host (Golden Hour).
+4. **Voice directing** — persona, casting notes, pace (wpm), energy curve, pause placement, how the voice should differ per demo. Melody (AiDiaries, 105) vs Melody-GC (Group Chat, ~92) vs Marty (Golden Hour, ~85) — LOCKED Dec 13.
 5. **Social media hacks** — posting windows per demo, cross-post recuts, TikTok/Facebook/Instagram/Threads/X/Snapchat tactics per demo, trend-jacking workflow, comment strategy, share triggers, community rituals (verdicts, rankings, "chat decides").
 6. **Monetization** — CPM/RPM levers per channel, sponsor categories + realistic rates, affiliate/shopping, YPP path with numbers, what bends each channel toward a high-RPM adjacency without breaking the demo promise.
 7. **Verdict** — kill/keep/split per channel with numbers, launch order/timing, 90-day priorities, kill criteria. Portfolio view: do these three cannibalize or compound? Where does production effort earn the most per hour?
@@ -76,8 +76,14 @@ Parents 30–44 is NOT a channel. One-line future option only — don't spend re
 > "Sometimes the same video can go in both places." — Cherie, Dec 13, 2026
 
 - **Allowed:** the same moment may run on 2+ of our 3 channels when it genuinely fits multiple demographics — e.g. Punch on AiDiariesDaily (Men 35–54) + The Group Chat Replay (Women 25–44), possibly Golden Hour (55–75). Fit is judged per demographic, never assumed.
-- **NEVER the identical file** (YouTube reused-content risk + demographic fit). Every channel gets its own recut: voice (Melody / Maya / warm 50s host), framing precision bar (Group Chat cleanest — no half-off-screen subjects), hook, title, captions, and verdict angle are each channel's own. Same source moment, separately made episode.
+- **NEVER the identical file** (YouTube reused-content risk + demographic fit). Every channel gets its own recut: voice (Melody 105 / Melody-GC ~92 / Marty ~85), framing precision bar (Group Chat cleanest — no half-off-screen subjects), hook, title, captions, and verdict angle are each channel's own. Same source moment, separately made episode.
 - **Counting:** each channel's version counts toward that channel's daily baseline/caps independently.
 - **Logging:** cross-channel reuse is logged in the episode notes (moment, channels, what changed per channel).
 
 **Neon ask:** in the LAUNCH-100 lists, flag which concepts are cross-channel candidates (fit 2+ demographics) and spell out what changes per demographic — voice, framing precision, hook, title, captions, verdict angle — so one strong moment can be planned as two or three distinct episodes, not one file posted twice.
+
+## Voice portfolio LOCKED — Dec 13, 2026 (Cherie final, supersedes Maya)
+- AiDiariesDaily = **Melody** `avocado_v2:melody` speed 105.
+- The Group Chat Replay = **Melody-GC** `avocado_v2:melody` speed ~92, warmer pauses. **Maya killed.**
+- Golden Hour Rewind = **Marty** `avocado_v2:vd2_warm_storybook` speed ~85, warm 50s host.
+- Neon verdict adopted in end state (2 voices: Melody directed 2 ways + Marty); Golden Hour A/B skipped — Cherie liked Marty. Guardrail: pace/EQ shift + distinct visuals + no same clip same week AiDiaries/Group Chat.
