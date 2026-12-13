@@ -77,6 +77,10 @@ Order below is priority order; if you run out, the top items must exist.
   archival/celebrity images (labeled diagrams only), no live
   auto-reply bots. AI disclosure NO for narration over unaltered
   real clips; YES only synthetic realistic/AI-music/imitation.
+- **Thumbnail system ADOPTED (Cherie Dec 13, "Much better"):**
+  one template/three colorways, full-bleed no black bars,
+  bug+kicker+<=4-word headline, batch fix of existing
+  videos underway. Critique = item 10; adoption not open.
 - **Anonymous brand.** Nothing personal public, ever.
   Bio: `VIRAL MOMENTS - FUNNY NEWS - EVERY DAY`.
 - Comment replies: one short sentence, no emojis, heart + reply all.
@@ -270,6 +274,54 @@ that could 10× this operation. Evidence it works somewhere,
 cost to test ($0 preferred), downside if wrong, exact first
 step. If it's a fourth channel, it must beat the 3-channel lock
 with numbers, not enthusiasm. Surprise us; don't pad.
+
+
+## Item 10 — Thumbnail system critique (Cherie, Dec 13: "Much better ask neon")
+Deliverable: `32-THUMBNAIL-SYSTEM-CRITIQUE.md` + proof grid
+
+Cherie adopted Moth's thumbnail system Dec 13 and ordered your
+critique. Current system (adopted, batch fix of existing videos
+already generating — critique it, don't relitigate adoption):
+one geometry, three colorways; full-bleed 1080x1920, no black
+bars (blurred/darkened fill + sharp subject band y=190 h=960);
+channel strip top+base (AiDiaries red #E10600/yellow #FFD400,
+Group Chat plum #5E2750/blush #FFB3C7, Golden Hour amber
+#C97800/cream #FFE8B0); logo-bug pill top-left; kicker tracked
+caps (VIRAL MOMENT / THE VERDICT / MEMORY LANE / WHERE ARE
+THEY NOW); headline max 4 words, 2 lines, left-aligned Noto
+Sans Display Condensed ExtraBold, white + ONE accent word;
+text ends 84.5% height; grade + bottom scrim; headline != title;
+frame from clean source; first frame = thumbnail. Problem it
+fixes: Shorts grid was chaotic — black bars, burned handles/
+captions at random heights, yellow text wherever.
+
+Critique with proof, not taste:
+- **Grid test:** view a 9+ thumb grid at phone size yourself.
+  Does it read as one product/corporation? Where does the eye
+  go first — face, headline, or bug? Is the bug earning its
+  space or stealing face area? Kicker readable/useful or noise?
+- **CTR mechanics per demo:** headline word count, accent-word
+  choice (number vs verdict vs name), face size/eye contact,
+  contrast at shelf size, text ending 84.5% vs Shorts overlay —
+  evidence from named competitors in each demo (35-54M,
+  W25-44, 55-75), links + date. GH 55-75 legibility bar
+  explicitly: type size/contrast for older eyes on TV/CTV too.
+- **Colorways:** red/plum/amber distinguishable in a mixed
+  grid? Accent yellow/blush/cream contrast measured (ratios),
+  colorblind check. One accent word rule — keep, or name-first
+  exceptions?
+- **Failure cases:** weak source frames, two-face shots,
+  action shots, backs-of-heads, burned-caption remnants in
+  batch regeneration from masters (ep52-75 contact sheet
+  exists Moth-side) — frame-selection rules that fix them.
+- **A/B protocol:** exact test Moth runs on new episodes
+  (template vs variant, metrics, sample size at current
+  views, pass/kill bar) so changes are mechanical.
+- **Dream bigger:** what would a network-grade packaging
+  system do that this doesn't — series marks, episode
+  numbering, seasonal/event variants, long-form 1280x720
+  adaptation, TikTok/FB cover variants — without breaking
+  the one-product grid. Cost $0, Cherie adopt/reject per change.
 
 ---
 
