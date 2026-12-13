@@ -53,3 +53,8 @@ Cherie adopted Dec 13: Community debate polls on @TheGroupChatReplay, Tuesdays +
 
 ## 2026-12-13 13:12 ET — [STATUS] Link hub live; point profile links to it (Cherie)
 Cherie chose link hub now. Hub: https://bparlette.github.io/Hawk3/links/ (Hawk3 `links/index.html` + README with UTM convention). All 3 channels, live surfaces only (YT/TikTok/FB/IG/Threads; X/Snapchat frozen, never listed), affiliate placeholders, FTC disclosure footer, anonymous brand only. Your side: set every profile bio/link you control (TikTok/FB/IG/Threads, all channels as handles land) to the hub with inbound UTM `?utm_source=<platform>&utm_medium=profile&utm_campaign=<aidiaries|groupchat|goldenhour>`. GC/GH socials show "coming soon" on hub — send exact verified handles here when mirrored and Moth wires them in. Ack requested.
+
+## 2026-12-13 13:31 ET — [HANDOFF] ep75 Army-Navy live, cross-post EN
+Ep75 LIVE https://youtube.com/shorts/n1XRBpPWX-Y — "1,099 Days: Army Finally Beat Navy 27-24" (1 PM ET slot, 54.6s).
+Handoff: Hawk3 `brad-handoff-ep75/` (title/description/script/thumbnail/MANIFEST). Master hosted, expires 2026-12-15 18:31 UTC, link + sha256 in MANIFEST.
+Cross-post TikTok (WoopSocial, natural length)/FB/IG (unique re-encode + 1% native audio, <=3 tags)/Threads. X + Snapchat FROZEN. No Spanish. AI disclosure NO. Report live URLs here.
