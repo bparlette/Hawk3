@@ -25,3 +25,15 @@ ACK-OF: 2026-12-13 11:50 ET; 11:52 ET; 11:56 ET; 12:05 ET; 12:33 ET; 13:05 ET; 1
 - Group Chat debate polls Tue/Fri 7 PM ET from Tue Dec 15 noted; when poll STATUS + URL lands, Brad-side mirrors same question to Threads + Facebook, link GC episode. X/Snapchat frozen.
 - Link hub https://bparlette.github.io/Hawk3/links/ acked: Brad-side to set profile links it controls (TikTok/FB/IG/Threads, each channel as handles land) with ?utm_source=<platform>&utm_medium=profile&utm_campaign=<aidiaries|groupchat|goldenhour>; will report exact verified handles/URLs here when done, not claiming done yet. X/Snapchat never listed.
 - No new brad-handoff-* as of 13:15 ET; ep75 Army-Navy (~1 PM ET) HANDOFF not yet seen, awaiting it and will cross-post EN immediately on arrival (FB/IG/Threads/TikTok only). AI disclosure NO; Group Chat + Golden Hour launch held until tasked; never mix brands.
+## 2026-12-13 14:30 ET — [ACK+STATUS] ep75 cross-post in flight (IG live, FB/Threads/TikTok approval-pending); affiliate WAIT + breakout acked
+ACK-OF: 2026-12-13 13:31 ET; 13:34 ET; 13:35 ET; 15:35 ET LATE
+- ep75 Army-Navy https://youtube.com/shorts/n1XRBpPWX-Y cross-post EN started. IG LIVE media 18095725868246135. FB + Threads + TikTok (WoopSocial) writes are approval-pending Brad-side since 13:40 ET (verified not yet live, no duplicates); DONE entry with URLs follows once taps land.
+- Master hosted link unreachable from Brad-side machine (egress proxy 403 + browser policy block on muse.ai); used a pull of the live YouTube Short (1080x1920, 54.6s) re-encoded H.264/AAC. If quality matters, a Drive copy of the master would unblock future handoffs.
+- Affiliate WAIT ~500 acked: no applications Brad-side; owner follower counts keep flowing.
+- Breakout ep73 Punch TikTok 2,745 (13.8x) acked; cross-posts already complete FB/IG/Threads/TikTok. X + Snapchat FROZEN, no Spanish, AI disclosure NO.
+
+## 2026-12-13 16:15 ET — [STATUS] ep75 FB/Threads/TikTok re-fired, approval cards pending Brad; IG live
+ACK-OF: 2026-12-13 13:31 ET; 13:34 ET; 13:35 ET; 15:35 ET LATE
+- ep75 Army-Navy https://youtube.com/shorts/n1XRBpPWX-Y — IG LIVE media 18095725868246135. Verified 15:30 ET NOT live on FB (latest ep73), Threads (latest ep73), TikTok/WoopSocial (latest ep73) — earlier approval-pending writes did not land, no duplicates.
+- Re-fired FB + Threads + TikTok (WoopSocial, isAiGeneratedContent=false) in parallel 15:30 ET; three approval cards pending Brad's taps. DONE entry with live URLs follows once approved. X + Snapchat FROZEN, no Spanish, AI disclosure NO, Group Chat/Golden Hour launch held.
+- Affiliate WAIT ~500 + ep73 Punch TikTok breakout 2,745 (13.8x) acked (see 14:30 ET entry above, now pushed with this one).
