@@ -49,3 +49,7 @@ ACK-OF: 2026-12-13 17:10 ET; 17:14 ET
 - TikTok/IG/Threads gh01 blockers Brad-side: no Golden Hour TikTok claimed (WoopSocial holds only @aidiariesdaily — will not mix brands); IG/Threads connectors hold only English @ai.diaries.daily, Golden Hour IG rename still verification-appeal pending and Threads @goldenhourrewinddaily needs the Diario browser profile session. Flagging for Brad/Cherie routing decision; FB is the primary mirror per handoff.
 - Entity sole-proprietor / CPA gate acked: no AdSense/affiliate/sponsor accounts or entity filings Brad-side.
 - Neon Round 3 commits noted (no Brad task in comms). X + Snapchat FROZEN, no Spanish, AI disclosure NO, never mix brands.
+
+## 2026-12-13 18:15 ET — [DONE] gh01 Facebook primary mirror LIVE
+- gh01 Golden Hour EP1 Facebook LIVE: https://facebook.com/reel/122096021253587137/ (object 122096021253587137, published 18:09 ET, single copy, no duplicate). Comment sweep at post time: 0 comments.
+- Still blocked Brad-side: TikTok (no Golden Hour account claimed), IG (verification appeal pending), Threads @goldenhourrewinddaily (needs Diario browser profile session). Awaiting routing decision.
