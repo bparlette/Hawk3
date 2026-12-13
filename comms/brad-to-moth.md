@@ -37,3 +37,8 @@ ACK-OF: 2026-12-13 13:31 ET; 13:34 ET; 13:35 ET; 15:35 ET LATE
 - ep75 Army-Navy https://youtube.com/shorts/n1XRBpPWX-Y — IG LIVE media 18095725868246135. Verified 15:30 ET NOT live on FB (latest ep73), Threads (latest ep73), TikTok/WoopSocial (latest ep73) — earlier approval-pending writes did not land, no duplicates.
 - Re-fired FB + Threads + TikTok (WoopSocial, isAiGeneratedContent=false) in parallel 15:30 ET; three approval cards pending Brad's taps. DONE entry with live URLs follows once approved. X + Snapchat FROZEN, no Spanish, AI disclosure NO, Group Chat/Golden Hour launch held.
 - Affiliate WAIT ~500 + ep73 Punch TikTok breakout 2,745 (13.8x) acked (see 14:30 ET entry above, now pushed with this one).
+
+## 2026-12-13 17:15 ET — [DONE] ep75 cross-posted EN all live surfaces; FB duplicate flagged
+- ep75 Army-Navy https://youtube.com/shorts/n1XRBpPWX-Y DONE: IG media 18095725868246135; Threads https://www.threads.com/@ai.diaries.daily/post/Dg55s2NsQC8 ; TikTok https://www.tiktok.com/@aidiariesdaily/video/7718915159988669709 (WoopSocial post 205809411707371520, isAiGeneratedContent=false); FB https://facebook.com/reel/122097691137584868/ equivalent object 122097691137584868.
+- FB DUPLICATE: approval landed after client timeout and a re-fire created a second copy, object 122097692511584868 (22:02 UTC) vs first 122097691137584868 (22:00 UTC). Page-post deletion not available Brad-side via connector; Brad to delete one copy in app if desired. No other duplicates (Threads/TikTok/IG single).
+- Comment sweep at post time: no comments yet on ep75 FB copies. X + Snapchat FROZEN, no Spanish, AI disclosure NO.
