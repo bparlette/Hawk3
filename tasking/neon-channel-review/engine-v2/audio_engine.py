@@ -1,15 +1,14 @@
 #!/usr/bin/env python3
 """
-audio_engine.py — Full TTS + music-bed ducking + pre-RAW drop + locked co-host mix + final-MP4 acoustic verifier.
+audio_engine.py — Locked-voice TTS / WAV mixer + precision dual-pass LUFS trim (Round 3).
 
-Locked voices & speeds (Dec 13):
+Dec 13 Ground-Truth Locks:
+  - Locked voices ONLY (`/opt/hatch/bin/tts` avocado_v2 or explicit locked-voice WAV).
+    Kokoro/alternate fallback voices are PERMANENTLY REMOVED (raises RuntimeError loudly).
   - aidiaries: melody @ 105 (co-host: melody 100 + marty 95)
   - groupchat: melody @ 92 warmer (co-host: melody 92 + maya MAI_01 100)
-  - goldenhour: marty vd2_warm_storybook @ 85 (co-host: marty 85 + measured clock vdc_6534 90)
-  - Co-host same-room mix recipe:
-      silence-trimmed lines, 100 ms gaps, overlapping reactions at -6 dB,
-      per-line RMS match, slight L/R pan seating (-0.18 / +0.18),
-      shared early-reflection room + common EQ, loudnorm -16 LUFS.
+  - goldenhour: marty vd2_warm_storybook @ ~85 (co-host: marty 85 + measured clock vdc_6534 90)
+  - Precision loudnorm target: -14.0 +/- 0.3 LUFS (solo) and -16.0 +/- 0.3 LUFS (co-host), TP <= -1.2 dBFS.
 """
 
 from __future__ import annotations
@@ -24,19 +23,19 @@ from pathlib import Path
 from typing import Any
 
 import numpy as np
-from scipy.signal import butter, resample_poly, sosfilt
+from scipy.signal import butter, sosfilt
 
 SR = 48000
 ACOUSTIC_RE = re.compile(r"\b(listen to|listen|hear that|hear|crowd|roar|scream|clap|cheer|boo|laugh|chuckle|bang|crash|slap|shout)\b", re.I)
 
 VOICE_PRESETS: dict[str, dict[str, Any]] = {
-    "aidiaries_melody": {"hatch_voice": "avocado_v2:melody", "hatch_speed": 105, "kokoro_voice": "af_heart", "kokoro_speed": 1.05, "pan": 0.0, "eq": "highpass=f=85"},
-    "aidiaries_co_melody": {"hatch_voice": "avocado_v2:melody", "hatch_speed": 100, "kokoro_voice": "af_heart", "kokoro_speed": 1.00, "pan": -0.18, "eq": "highpass=f=85"},
-    "aidiaries_co_marty": {"hatch_voice": "avocado_v2:vd2_warm_storybook", "hatch_speed": 95, "kokoro_voice": "am_michael", "kokoro_speed": 0.95, "pan": 0.18, "eq": "highpass=f=90,highshelf=f=6500:g=-3.0"},
-    "groupchat_melody": {"hatch_voice": "avocado_v2:melody", "hatch_speed": 92, "kokoro_voice": "af_heart", "kokoro_speed": 0.92, "pan": -0.16, "eq": "highpass=f=90,equalizer=f=240:width_type=o:width=1.2:g=1.5,highshelf=f=4500:g=-2.0"},
-    "groupchat_maya": {"hatch_voice": "avocado_v2:MAI_01", "hatch_speed": 100, "kokoro_voice": "af_bella", "kokoro_speed": 1.00, "pan": 0.16, "eq": "highpass=f=95,equalizer=f=3200:width_type=o:width=1.0:g=1.2"},
-    "goldenhour_marty": {"hatch_voice": "avocado_v2:vd2_warm_storybook", "hatch_speed": 85, "kokoro_voice": "am_michael", "kokoro_speed": 0.85, "pan": -0.16, "eq": "highpass=f=90,highshelf=f=6500:g=-3.0"},
-    "goldenhour_clock": {"hatch_voice": "avocado_v2:vdc_6534", "hatch_speed": 90, "kokoro_voice": "am_adam", "kokoro_speed": 0.90, "pan": 0.16, "eq": "highpass=f=90,highshelf=f=6000:g=-2.5"},
+    "aidiaries_melody": {"hatch_voice": "avocado_v2:melody", "hatch_speed": 105, "pan": 0.0, "eq": "highpass=f=85"},
+    "aidiaries_co_melody": {"hatch_voice": "avocado_v2:melody", "hatch_speed": 100, "pan": -0.18, "eq": "highpass=f=85"},
+    "aidiaries_co_marty": {"hatch_voice": "avocado_v2:vd2_warm_storybook", "hatch_speed": 95, "pan": 0.18, "eq": "highpass=f=90,highshelf=f=6500:g=-3.0"},
+    "groupchat_melody": {"hatch_voice": "avocado_v2:melody", "hatch_speed": 92, "pan": -0.16, "eq": "highpass=f=90,equalizer=f=240:width_type=o:width=1.2:g=1.5,highshelf=f=4500:g=-2.0"},
+    "groupchat_maya": {"hatch_voice": "avocado_v2:MAI_01", "hatch_speed": 100, "pan": 0.16, "eq": "highpass=f=95,equalizer=f=3200:width_type=o:width=1.0:g=1.2"},
+    "goldenhour_marty": {"hatch_voice": "avocado_v2:vd2_warm_storybook", "hatch_speed": 85, "pan": -0.16, "eq": "highpass=f=90,highshelf=f=6500:g=-3.0"},
+    "goldenhour_clock": {"hatch_voice": "avocado_v2:vdc_6534", "hatch_speed": 90, "pan": 0.16, "eq": "highpass=f=90,highshelf=f=6000:g=-2.5"},
 }
 
 
@@ -103,7 +102,10 @@ def early_reflections(stereo: np.ndarray) -> np.ndarray:
 
 
 def synthesize_tts_line(text: str, role_key: str, out_wav: Path, explicit_wav: Path | None = None) -> Path:
-    if explicit_wav and explicit_wav.exists():
+    """STRICT locked-voice enforcement: accepts ONLY pre-recorded locked WAV or /opt/hatch/bin/tts."""
+    if explicit_wav is not None:
+        if not explicit_wav.exists():
+            raise FileNotFoundError(f"Explicit locked-voice wav missing: {explicit_wav}")
         arr = read_wav_f32_mono(explicit_wav)
         write_wav_f32_stereo(out_wav, np.stack([arr, arr], axis=1))
         return out_wav
@@ -118,19 +120,22 @@ def synthesize_tts_line(text: str, role_key: str, out_wav: Path, explicit_wav: P
         ], check=True)
         return out_wav
 
-    kokoro_py = Path("/Users/braidpairlette/readdash_v2_venv/bin/python")
-    if kokoro_py.exists():
-        code = (
-            "import os, sys, soundfile as sf; from kokoro_onnx import Kokoro; "
-            "k = Kokoro(os.path.expanduser('~/.config/free-voice/models/kokoro/kokoro-v1.0.onnx'), "
-            "os.path.expanduser('~/.config/free-voice/models/kokoro/voices-v1.0.bin')); "
-            f"a, sr = k.create({text!r}, voice={vp['kokoro_voice']!r}, speed={vp['kokoro_speed']}, lang='en-us'); "
-            f"sf.write({str(out_wav)!r}, a, sr)"
-        )
-        subprocess.run([str(kokoro_py), "-c", code], check=True)
-        return out_wav
+    raise RuntimeError(
+        "Locked Hatch TTS (/opt/hatch/bin/tts) unavailable and no explicit locked-voice WAV supplied. "
+        "Fallback voices (Kokoro/generic TTS) are banned per Dec 13 adjudication."
+    )
 
-    raise RuntimeError("No TTS backend available (/opt/hatch/bin/tts or kokoro_onnx) and no explicit line wav passed")
+
+def measure_ebur128(audio_path: Path) -> dict[str, float]:
+    res = subprocess.run([
+        "ffmpeg", "-nostats", "-i", str(audio_path), "-af", "ebur128=peak=true", "-f", "null", "-",
+    ], capture_output=True, text=True, check=True)
+    lufs_m = re.findall(r"I:\s+(-?[\d.]+)\s+LUFS", res.stderr)
+    tp_m = re.findall(r"Peak:\s+(-?[\d.]+)\s+dBFS", res.stderr)
+    return {
+        "lufs": float(lufs_m[-1]) if lufs_m else -99.0,
+        "true_peak_dbfs": float(tp_m[-1]) if tp_m else 0.0,
+    }
 
 
 def generate_soft_bed(duration_s: float, raw_windows: list[dict[str, float]], voice_env: np.ndarray) -> np.ndarray:
@@ -151,16 +156,14 @@ def generate_soft_bed(duration_s: float, raw_windows: list[dict[str, float]], vo
     sos = butter(4, 720, "low", fs=SR, output="sos")
     bed = sosfilt(sos, bed).astype(np.float32)
     bed /= (np.abs(bed).max() + 1e-6)
-    bed *= 0.045  # quiet ambient base (~-27 dBFS nominal)
+    bed *= 0.045
 
     gain = np.ones(n, dtype=np.float32)
-    # Duck -20 dB (0.10x) wherever voice exceeds -34 dBFS
     active = (voice_env > 0.02).astype(np.float32)
     win = int(0.18 * SR)
     smooth_act = np.convolve(active, np.ones(win, dtype=np.float32) / win, mode="same")
     gain *= (1.0 - 0.88 * np.clip(smooth_act * 2.5, 0.0, 1.0))
 
-    # Hard drop 250 ms before RAW audio window so the reaction hits cleanly
     for rw in raw_windows:
         s0 = max(0, int((float(rw["out_start"]) - 0.25) * SR))
         fade = min(int(0.06 * SR), max(1, s0))
@@ -174,6 +177,7 @@ def generate_soft_bed(duration_s: float, raw_windows: list[dict[str, float]], vo
 
 
 def loudnorm_dual_pass(in_wav: Path, out_m4a: Path, target_lufs: float = -14.0) -> dict[str, Any]:
+    """2-pass linear loudnorm + post-encode ebur128 trim loop to hit +/- 0.25 LUFS strictly."""
     r1 = subprocess.run([
         "ffmpeg", "-hide_banner", "-i", str(in_wav),
         "-af", f"loudnorm=I={target_lufs}:TP=-1.5:LRA=7:print_format=json",
@@ -184,14 +188,36 @@ def loudnorm_dual_pass(in_wav: Path, out_m4a: Path, target_lufs: float = -14.0) 
     af2 = (
         f"loudnorm=I={target_lufs}:TP=-1.5:LRA=7:measured_I={m['input_i']}:"
         f"measured_TP={m['input_tp']}:measured_LRA={m['input_lra']}:"
-        f"measured_thresh={m['input_thresh']}:offset={m['target_offset']}:linear=true"
+        f"measured_thresh={m['input_thresh']}:offset={m['target_offset']}:linear=true,"
+        "alimiter=limit=0.84:level=disabled:attack=3:release=40"
     )
     out_m4a.parent.mkdir(parents=True, exist_ok=True)
-    subprocess.run([
-        "ffmpeg", "-y", "-v", "error", "-i", str(in_wav), "-af", af2,
-        "-ar", str(SR), "-ac", "2", "-c:a", "aac", "-b:a", "192k", str(out_m4a),
-    ], check=True)
-    return {"measured_input_i": float(m["input_i"]), "target_lufs": target_lufs}
+    with tempfile.TemporaryDirectory() as td:
+        pass2_wav = Path(td) / "pass2.wav"
+        subprocess.run([
+            "ffmpeg", "-y", "-v", "error", "-i", str(in_wav), "-af", af2,
+            "-ar", str(SR), "-ac", "2", str(pass2_wav),
+        ], check=True)
+        eb = measure_ebur128(pass2_wav)
+        delta_db = target_lufs - eb["lufs"]
+        if abs(delta_db) > 0.20:
+            trim_af = f"volume={delta_db:.3f}dB,alimiter=limit=0.84:level=disabled:attack=3:release=40"
+            subprocess.run([
+                "ffmpeg", "-y", "-v", "error", "-i", str(pass2_wav), "-af", trim_af,
+                "-ar", str(SR), "-ac", "2", "-c:a", "aac", "-b:a", "192k", str(out_m4a),
+            ], check=True)
+        else:
+            subprocess.run([
+                "ffmpeg", "-y", "-v", "error", "-i", str(pass2_wav),
+                "-ar", str(SR), "-ac", "2", "-c:a", "aac", "-b:a", "192k", str(out_m4a),
+            ], check=True)
+    final_eb = measure_ebur128(out_m4a)
+    return {
+        "measured_input_i": float(m["input_i"]),
+        "target_lufs": target_lufs,
+        "measured_output_lufs": final_eb["lufs"],
+        "measured_true_peak_dbfs": final_eb["true_peak_dbfs"],
+    }
 
 
 def mix_episode_audio(
@@ -221,7 +247,7 @@ def mix_episode_audio(
             mono = trim_silence(read_wav_f32_mono(wav_p))
             mono = rms_norm(mono, target_dbfs=-20.0)
             if line.get("is_reaction"):
-                mono *= 10.0 ** (-6.0 / 20.0)  # locked -6 dB overlapping reaction!
+                mono *= 10.0 ** (-6.0 / 20.0)
 
             start_s = float(line["at_s"]) if "at_s" in line else cursor_s
             if line.get("overlap_ms") and idx > 0:
@@ -245,7 +271,6 @@ def mix_episode_audio(
         if cohost:
             vo_stereo = early_reflections(vo_stereo)
 
-        # Place RAW audio windows from source clip or explicit wav
         raw_stereo = np.zeros((n, 2), dtype=np.float32)
         raw_placed: list[dict[str, Any]] = []
         for rw in raw_audio_windows:
@@ -262,7 +287,7 @@ def mix_episode_audio(
             ])
             arr = np.frombuffer(clip_pcm, dtype=np.float32).copy()
             if len(arr) > 100:
-                arr = rms_norm(arr, target_dbfs=-14.0)  # Prominent raw beat reaction!
+                arr = rms_norm(arr, target_dbfs=-14.0)
                 fade = min(len(arr) // 5, int(0.025 * SR))
                 arr[:fade] *= np.linspace(0.0, 1.0, fade)
                 arr[-fade:] *= np.linspace(1.0, 0.0, fade)

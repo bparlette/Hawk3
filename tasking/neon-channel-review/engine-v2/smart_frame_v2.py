@@ -1,22 +1,25 @@
 #!/usr/bin/env python3
 """
-smart_frame_v2.py — Full-bleed 1080x1920 YuNet CNN face-tracked vertical framer.
+smart_frame_v2.py — Full-bleed 1080x1920 YuNet CNN + Action-Subject Vertical Framer (Round 3).
 
-Fixes every Round 1 failure:
-  - Replaces fragile Haar cascades with OpenCV YuNet CNN (cv2.FaceDetectorYN_create).
-  - Full-bleed 1080x1920 across ALL 3 production modes:
-      1) face_track_1080x1920: smooth SavGol/EMA horizontal pan following primary speaker
-      2) split_2face_1080x1920: dual full-bleed 1080x958 top + 1080x958 bottom when 2 wide speakers detected
-      3) action_fullbleed_1080x1920: dense optical-flow motion centroid pan when no faces exist
-    NO silent fallback to letterbox context_box (fails loudly unless --allow-context-box).
-  - Runs YuNet AGAIN on the ACTUAL rendered 1080x1920 output video to measure true
-    edge_clip_count, edge_clip_rate, letterbox_fraction, and face bounding boxes!
+Round 3 fixes (fixing Round 2 action failure):
+  - Pre-strips removable top/bottom broadcast chyrons/scorebugs via overlay_guard.py (or rejects loudly
+    when strict reject policy fails), ensuring Emirates/NBA CUP/FOX/CBS scorebars NEVER survive into 1080x1920.
+  - True Action-Subject Selector (`select_action_subject()`) in action_fullbleed_1080x1920:
+      1) Explicit normalized anchor (`--subject-anchor x,y`) tracked via NCC template + local optical flow.
+      2) Jersey name/number lock (`--subject-text WEMBANYAMA`, `--subject-number 15`) via RapidOCR on torso band.
+      3) Automated Referee / Official Deprioritizer (`is_likely_referee()`): detects monochrome grey/black-white
+         striped torso signatures + low HSV saturation + low local motion, downweighting referees to 0.08x.
+      4) Active Player Core: OpenCV HOG people + YuNet faces + Farneback optical flow + foreground chroma.
+  - Post-render output audit re-runs BOTH multiscale YuNet AND overlay_guard directly on the final 1080x1920
+    MP4, measuring `output_overlay_hits`, `subject_height_px`, `edge_clip_count`, and `letterbox_fraction`.
 """
 
 from __future__ import annotations
 
 import argparse
 import json
+import re
 import subprocess
 import tempfile
 import urllib.request
@@ -58,6 +61,19 @@ PROFILES: dict[str, dict[str, Any]] = {
     },
 }
 
+_HOG_DET: Any = None
+_HOG_CHECKED: bool = False
+
+
+def _get_hog() -> Any:
+    global _HOG_DET, _HOG_CHECKED
+    if not _HOG_CHECKED:
+        _HOG_CHECKED = True
+        if hasattr(cv2, "HOGDescriptor") and hasattr(cv2, "HOGDescriptor_getDefaultPeopleDetector"):
+            _HOG_DET = cv2.HOGDescriptor()
+            _HOG_DET.setSVMDetector(cv2.HOGDescriptor_getDefaultPeopleDetector())
+    return _HOG_DET
+
 
 def ensure_yunet_model() -> Path:
     for p in DEFAULT_YUNET_PATHS:
@@ -85,7 +101,6 @@ def detect_faces_yunet(det: Any, bgr: np.ndarray, min_h: int = 36, multiscale_la
         for row in raw:
             all_rows.append((float(row[0]), float(row[1]), float(row[2]), float(row[3]), float(row[-1])))
 
-    # Also detect on 0.5x downscale so large close-up faces (>350px) on 1080x1920 never evade YuNet's anchor grid
     if multiscale_large and w >= 800:
         sw, sh = w // 2, h // 2
         small = cv2.resize(bgr, (sw, sh), interpolation=cv2.INTER_AREA)
@@ -99,7 +114,6 @@ def detect_faces_yunet(det: Any, bgr: np.ndarray, min_h: int = 36, multiscale_la
     for fx, fy, fw, fh, score in all_rows:
         if fh < min_h or fw < min_h * 0.6:
             continue
-        # Dedupe IoU > 0.45 between 1x and 0.5x scales
         dup = False
         for ex in faces:
             bx, by, bw, bh = ex["bbox"]
@@ -109,7 +123,13 @@ def detect_faces_yunet(det: Any, bgr: np.ndarray, min_h: int = 36, multiscale_la
                 inter = (ix2 - ix1) * (iy2 - iy1)
                 if inter / max(1.0, min(fw * fh, bw * bh)) > 0.45:
                     if score > ex["score"]:
-                        ex.update({"bbox": [int(round(fx)), int(round(fy)), int(round(fw)), int(round(fh))], "cx": fx + fw / 2.0, "cy": fy + fh / 2.0, "score": round(score, 3), "area": fw * fh})
+                        ex.update({
+                            "bbox": [int(round(fx)), int(round(fy)), int(round(fw)), int(round(fh))],
+                            "cx": fx + fw / 2.0,
+                            "cy": fy + fh / 2.0,
+                            "score": round(score, 3),
+                            "area": fw * fh,
+                        })
                     dup = True
                     break
         if not dup:
@@ -134,6 +154,308 @@ def _dhash(bgr: np.ndarray) -> int:
     return h
 
 
+def is_likely_referee(bgr: np.ndarray, torso_box: tuple[int, int, int, int]) -> dict[str, Any]:
+    """Detect grey/black-and-white vertical striped officials or static low-saturation umpires."""
+    h, w = bgr.shape[:2]
+    x1, y1, x2, y2 = [int(v) for v in torso_box]
+    x1, x2 = max(0, x1), min(w, x2)
+    y1, y2 = max(0, y1), min(h, y2)
+    if (x2 - x1) < 20 or (y2 - y1) < 20:
+        return {"is_ref": False, "score": 0.0, "reason": "roi_too_small"}
+
+    roi = bgr[y1:y2, x1:x2]
+    hsv = cv2.cvtColor(roi, cv2.COLOR_BGR2HSV)
+    mean_sat = float(np.mean(hsv[..., 1]))
+    gray = cv2.cvtColor(roi, cv2.COLOR_BGR2GRAY).astype(np.float32)
+
+    gx = np.abs(cv2.Sobel(gray, cv2.CV_32F, 1, 0, ksize=3))
+    gy = np.abs(cv2.Sobel(gray, cv2.CV_32F, 0, 1, ksize=3))
+    stripe_ratio = float(np.mean(gx) / (np.mean(gy) + 1e-3))
+
+    # Count horizontal light/dark column alternations across middle strip of torso
+    mid_prof = np.mean(gray[gray.shape[0] // 4 : 3 * gray.shape[0] // 4, :], axis=0)
+    centered = mid_prof - np.median(mid_prof)
+    crossings = int(np.sum((centered[:-1] * centered[1:]) < 0))
+    amp = float(np.std(mid_prof))
+
+    # Zebra/pinstripe ref: low color saturation + strong vertical striping across chest ROI
+    is_striped_ref = (mean_sat < 56.0) and (stripe_ratio > 1.15) and (crossings >= 4) and (amp > 10.0)
+    conf = min(1.0, (stripe_ratio / 2.0) * (1.0 - min(1.0, mean_sat / 90.0)) * min(1.0, crossings / 10.0))
+    return {
+        "is_ref": bool(is_striped_ref),
+        "score": round(conf, 3),
+        "mean_sat": round(mean_sat, 1),
+        "stripe_ratio": round(stripe_ratio, 2),
+        "crossings": crossings,
+    }
+
+
+def _find_jersey_anchor(frame: np.ndarray, subject_text: str | None, subject_number: str | None) -> tuple[float, float, str] | None:
+    """Scan middle player band with RapidOCR for jersey name substring or jersey number."""
+    if not subject_text and not subject_number:
+        return None
+    from overlay_guard import get_ocr
+    h, w = frame.shape[:2]
+    y0, y1 = int(h * 0.14), int(h * 0.94)
+    roi = frame[y0:y1, :]
+    ocr = get_ocr()
+
+    # Check native & 2x upscaled ROI so diagonal/small jersey prints are caught
+    matches: list[tuple[float, float, float, str]] = []
+    for scale in (1.0, 2.0):
+        img_s = roi if scale == 1.0 else cv2.resize(roi, None, fx=scale, fy=scale, interpolation=cv2.INTER_CUBIC)
+        res, _ = ocr(img_s)
+        for item in res or []:
+            box, txt, sc = item[0], str(item[1]).strip(), float(item[2])
+            if sc < 0.35:
+                continue
+            xs = [p[0] / scale for p in box]
+            ys = [p[1] / scale + y0 for p in box]
+            cx = float((min(xs) + max(xs)) / 2.0)
+            cy = float((min(ys) + max(ys)) / 2.0)
+            t_clean = re.sub(r"[^A-Z0-9]", "", txt.upper())
+            matched = False
+            if subject_text:
+                st = re.sub(r"[^A-Z0-9]", "", subject_text.upper())
+                if st and len(t_clean) >= 3 and (t_clean in st or st in t_clean):
+                    matched = True
+            if not matched and subject_number and not subject_text:
+                if t_clean == re.sub(r"[^A-Z0-9]", "", str(subject_number).upper()):
+                    matched = True
+            if matched:
+                matches.append((sc + 0.1 * len(t_clean), cx, cy, txt))
+    if not matches:
+        return None
+    matches.sort(reverse=True)
+    _, cx, cy, label = matches[0]
+    return (cx, cy, f"ocr_jersey:{label}")
+
+
+def select_action_subject(
+    frames: list[np.ndarray],
+    fps: float,
+    samples_faces: list[list[dict[str, Any]]],
+    sample_indices: list[int],
+    subject_anchor: tuple[float, float] | None = None,
+    anchor_time_s: float = 0.0,
+    subject_text: str | None = None,
+    subject_number: str | None = None,
+    subject_role: str = "player",
+) -> dict[str, Any]:
+    """
+    Choose and track the true action subject per sampled frame (NEVER blindly grabbing a standing ref).
+
+    Order of precedence:
+      1) Explicit `--subject-anchor (x_norm, y_norm)` followed with normalized cross-correlation template
+         matching across neighboring search windows.
+      2) Jersey OCR lock (`subject_text` / `subject_number`) inside torso band.
+      3) Automatic player core: OpenCV HOG people + YuNet faces with `is_likely_referee()` downweighting (0.08x)
+         weighted toward optical-flow motion + vivid uniform saturation + central field focus.
+    """
+    h, w = frames[0].shape[:2]
+    total = len(frames)
+
+    # Layer 1: Bidirectional NCC template tracking from normalized anchor at `anchor_time_s`
+    if subject_anchor is not None:
+        ref_idx = max(0, min(total - 1, int(round(anchor_time_s * fps))))
+        ax0 = float(np.clip(subject_anchor[0], 0.05, 0.95) * w)
+        ay0 = float(np.clip(subject_anchor[1], 0.08, 0.92) * h)
+        pw = max(64, int(w * 0.12))
+        ph = max(96, int(h * 0.24))
+        x_t1 = max(0, min(w - pw, int(ax0 - pw / 2)))
+        y_t1 = max(0, min(h - ph, int(ay0 - ph / 2)))
+        tmpl0 = cv2.cvtColor(frames[ref_idx][y_t1 : y_t1 + ph, x_t1 : x_t1 + pw], cv2.COLOR_BGR2GRAY)
+
+        stride = max(1, int(round(fps / 12.0)))
+        step_frames = list(range(0, total, stride))
+        if (total - 1) not in step_frames:
+            step_frames.append(total - 1)
+        if ref_idx not in step_frames:
+            step_frames.append(ref_idx)
+            step_frames.sort()
+        ref_pos = step_frames.index(ref_idx)
+        cxs_map: dict[int, float] = {ref_idx: ax0}
+
+        sw, sh = int(pw * 2.2), int(ph * 1.8)
+        for direction in (1, -1):
+            cur_cx, cur_cy = ax0, ay0
+            rng = range(ref_pos + 1, len(step_frames)) if direction == 1 else range(ref_pos - 1, -1, -1)
+            for pos in rng:
+                idx = step_frames[pos]
+                fr = frames[idx]
+                sx1 = max(0, int(cur_cx - sw / 2))
+                sy1 = max(0, int(cur_cy - sh / 2))
+                sx2 = min(w, int(cur_cx + sw / 2))
+                sy2 = min(h, int(cur_cy + sh / 2))
+                search = cv2.cvtColor(fr[sy1:sy2, sx1:sx2], cv2.COLOR_BGR2GRAY)
+                if search.shape[0] > ph + 4 and search.shape[1] > pw + 4:
+                    res = cv2.matchTemplate(search, tmpl0, cv2.TM_CCOEFF_NORMED)
+                    _, max_v, _, max_loc = cv2.minMaxLoc(res)
+                    if max_v >= 0.42:
+                        cur_cx = float(sx1 + max_loc[0] + pw / 2.0)
+                        cur_cy = float(sy1 + max_loc[1] + ph / 2.0)
+                cxs_map[idx] = cur_cx
+
+        tracked_f = sorted(cxs_map.keys())
+        tracked_cxs = [cxs_map[k] for k in tracked_f]
+        return {
+            "method": "explicit_anchor_ncc_bidir",
+            "anchor_time_s": anchor_time_s,
+            "anchor_init": [round(ax0, 1), round(ay0, 1)],
+            "sample_frames": tracked_f,
+            "sample_cxs": [round(x, 1) for x in tracked_cxs],
+            "refs_deprioritized": 0,
+            "ocr_jersey_hits": 0,
+        }
+
+    # Layer 2 + Layer 3 + Layer 4 across sampled frames
+    hog = _get_hog()
+    hsv_all = None
+    prev_small = None
+    sample_cxs: list[float] = []
+    sample_methods: list[str] = []
+    refs_caught = 0
+    ocr_hits = 0
+    locked_tmpl = None
+    locked_cx = None
+    locked_cy = None
+
+    for si, fidx in enumerate(sample_indices):
+        fr = frames[fidx]
+        small_gray = cv2.cvtColor(cv2.resize(fr, (320, 180)), cv2.COLOR_BGR2GRAY)
+        mag_map = np.zeros((180, 320), dtype=np.float32)
+        if prev_small is not None:
+            flow = cv2.calcOpticalFlowFarneback(prev_small, small_gray, None, 0.5, 2, 11, 2, 5, 1.1, 0)
+            mag_map = np.hypot(flow[..., 0], flow[..., 1])
+        prev_small = small_gray
+
+        # 2) Jersey OCR hit + forward/backward NCC bridge keeps locked player centered across blur frames!
+        if subject_text or subject_number:
+            j_hit = _find_jersey_anchor(fr, subject_text, subject_number)
+            if j_hit:
+                ocr_hits += 1
+                locked_cx, locked_cy = j_hit[0], j_hit[1]
+                pw, ph = max(56, int(w * 0.09)), max(72, int(h * 0.20))
+                xt = max(0, min(w - pw, int(locked_cx - pw / 2)))
+                yt = max(0, min(h - ph, int(locked_cy - ph / 2)))
+                locked_tmpl = cv2.cvtColor(fr[yt : yt + ph, xt : xt + pw], cv2.COLOR_BGR2GRAY)
+                sample_cxs.append(locked_cx)
+                sample_methods.append(j_hit[2])
+                continue
+            elif locked_tmpl is not None and locked_cx is not None and locked_cy is not None:
+                pw, ph = locked_tmpl.shape[1], locked_tmpl.shape[0]
+                sx1 = max(0, int(locked_cx - pw * 1.4))
+                sy1 = max(0, int(locked_cy - ph * 1.2))
+                sx2 = min(w, int(locked_cx + pw * 1.4))
+                sy2 = min(h, int(locked_cy + ph * 1.2))
+                srch = cv2.cvtColor(fr[sy1:sy2, sx1:sx2], cv2.COLOR_BGR2GRAY)
+                if srch.shape[0] > ph + 4 and srch.shape[1] > pw + 4:
+                    res = cv2.matchTemplate(srch, locked_tmpl, cv2.TM_CCOEFF_NORMED)
+                    _, mv, _, ml = cv2.minMaxLoc(res)
+                    if mv >= 0.40:
+                        locked_cx = float(sx1 + ml[0] + pw / 2.0)
+                        locked_cy = float(sy1 + ml[1] + ph / 2.0)
+                        sample_cxs.append(locked_cx)
+                        sample_methods.append("ocr_ncc_bridge")
+                        continue
+
+        # Build candidate people/action boxes from HOG + YuNet faces
+        candidates: list[dict[str, Any]] = []
+        if hog is not None:
+            scale_hog = 640.0 / w if w > 720 else 1.0
+            img_hog = cv2.resize(fr, (int(round(w * scale_hog)), int(round(h * scale_hog)))) if scale_hog != 1.0 else fr
+            rects, weights = hog.detectMultiScale(img_hog, winStride=(8, 8), padding=(8, 8), scale=1.06)
+            for (rx, ry, rw, rh), wt in zip(rects, weights if len(rects) else []):
+                bx, by, bw, bh = int(rx / scale_hog), int(ry / scale_hog), int(rw / scale_hog), int(rh / scale_hog)
+                torso = (bx + int(bw * 0.15), by + int(bh * 0.18), bx + int(bw * 0.85), by + int(bh * 0.58))
+                ref_info = is_likely_referee(fr, torso)
+                candidates.append({
+                    "cx": bx + bw / 2.0,
+                    "bbox": [bx, by, bw, bh],
+                    "torso": torso,
+                    "src": "hog_person",
+                    "base_wt": float(wt),
+                    "ref_info": ref_info,
+                })
+
+        for f in samples_faces[si]:
+            fx, fy, fw, fh = f["bbox"]
+            torso = (max(0, fx - int(fw * 0.55)), min(h - 1, fy + int(fh * 0.9)), min(w, fx + int(fw * 1.55)), min(h, fy + int(fh * 2.6)))
+            ref_info = is_likely_referee(fr, torso)
+            candidates.append({
+                "cx": f["cx"],
+                "bbox": [fx, fy, fw, max(fh * 3, int(h * 0.30))],
+                "torso": torso,
+                "src": "yunet_face_torso",
+                "base_wt": 0.9,
+                "ref_info": ref_info,
+            })
+
+        # Score candidates: heavily penalize striped/official refs + boost chroma & local optical flow
+        hsv_fr = cv2.cvtColor(fr, cv2.COLOR_BGR2HSV)
+        best_cx = None
+        best_sc = -1.0
+        for c in candidates:
+            bx, by, bw, bh = c["bbox"]
+            tx1, ty1, tx2, ty2 = c["torso"]
+            is_ref = c["ref_info"]["is_ref"] and subject_role != "ref"
+            if is_ref:
+                refs_caught += 1
+            ref_mult = 0.08 if is_ref else 1.0
+
+            # Motion energy inside person bbox mapped onto 320x180 grid
+            mx1, mx2 = max(0, int(bx / w * 320)), min(320, int((bx + bw) / w * 320))
+            my1, my2 = max(0, int(by / h * 180)), min(180, int((by + bh) / h * 180))
+            mot = float(np.mean(mag_map[my1:my2, mx1:mx2])) if (mx2 > mx1 and my2 > my1) else 0.0
+
+            # Colorful jersey / skin foreground chroma inside torso
+            t_roi = hsv_fr[max(0, ty1):min(h, ty2), max(0, tx1):min(w, tx2)]
+            chroma = float(np.percentile(t_roi[..., 1], 75)) / 255.0 if t_roi.size else 0.2
+
+            # Slight central play prior (avoid corner bench bystanders)
+            dist_mid = abs(c["cx"] - w * 0.5) / (w * 0.5)
+            center_p = max(0.2, 1.0 - 0.55 * dist_mid)
+            size_p = min(1.3, max(0.4, bh / (h * 0.45)))
+
+            sc = (0.38 * min(2.0, mot / 1.5 + 0.25) + 0.34 * chroma + 0.28 * center_p * size_p) * ref_mult
+            if sc > best_sc:
+                best_sc = sc
+                best_cx = c["cx"]
+
+        if best_cx is not None and best_sc > 0.16:
+            sample_cxs.append(float(best_cx))
+            sample_methods.append("ref_filtered_salience")
+        else:
+            # Dense high-motion foreground centroid fallback (ignoring edge sidelines 8%)
+            thr = max(0.8, float(np.percentile(mag_map, 84))) if mag_map.any() else 0.0
+            mask = (mag_map > thr)
+            mask[:, :24] = False
+            mask[:, -24:] = False
+            if mask.any():
+                ys, xs = np.where(mask)
+                sample_cxs.append(float(np.mean(xs) / 320.0 * w))
+            else:
+                sample_cxs.append(w / 2.0)
+            sample_methods.append("optical_flow_core")
+
+    # Backward anchor propagation: if OCR locked onto the named jersey partway through, bridge back to sample 0
+    if ocr_hits > 0:
+        first_ocr_i = next((i for i, m in enumerate(sample_methods) if m.startswith("ocr_jersey:")), None)
+        if first_ocr_i is not None and first_ocr_i > 0:
+            for k in range(first_ocr_i):
+                sample_cxs[k] = sample_cxs[first_ocr_i]
+                sample_methods[k] = "ocr_back_prop"
+
+    return {
+        "method": "ocr_and_ref_filtered_salience",
+        "sample_frames": sample_indices,
+        "sample_cxs": [round(x, 1) for x in sample_cxs],
+        "sample_methods": sample_methods,
+        "refs_deprioritized": refs_caught,
+        "ocr_jersey_hits": ocr_hits,
+    }
+
+
 def analyze_source(input_path: Path, sample_fps: float = 6.0, clean_y: tuple[int, int] | None = None) -> dict[str, Any]:
     model = ensure_yunet_model()
     det = create_yunet(model)
@@ -144,12 +466,12 @@ def analyze_source(input_path: Path, sample_fps: float = 6.0, clean_y: tuple[int
     raw_w = int(cap.get(cv2.CAP_PROP_FRAME_WIDTH))
     raw_h = int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT))
     fps = float(cap.get(cv2.CAP_PROP_FPS) or 30.0)
-    total = int(cap.get(cv2.CAP_PROP_FRAME_COUNT) or 0)
     y0, y1 = clean_y if clean_y else (0, raw_h)
     src_h = max(1, y1 - y0)
 
     step = max(1, int(round(fps / sample_fps)))
     samples: list[dict[str, Any]] = []
+    all_frames: list[np.ndarray] = []
     prev_gray = None
     idx = 0
 
@@ -159,6 +481,7 @@ def analyze_source(input_path: Path, sample_fps: float = 6.0, clean_y: tuple[int
             break
         if clean_y:
             frame = frame[y0:y1, :]
+        all_frames.append(frame)
         if idx % step == 0:
             faces = detect_faces_yunet(det, frame, min_h=max(32, int(src_h * 0.08)))
             small_gray = cv2.cvtColor(cv2.resize(frame, (320, 180)), cv2.COLOR_BGR2GRAY)
@@ -183,7 +506,6 @@ def analyze_source(input_path: Path, sample_fps: float = 6.0, clean_y: tuple[int
         idx += 1
     cap.release()
 
-    # Temporal stability filter: keep faces seen in >=2 nearby samples or high confidence >=0.80
     for i, s in enumerate(samples):
         if not s["faces"]:
             continue
@@ -205,13 +527,14 @@ def analyze_source(input_path: Path, sample_fps: float = 6.0, clean_y: tuple[int
         "src_w": raw_w,
         "src_h": src_h,
         "fps": fps,
-        "total_frames": idx or total,
+        "total_frames": idx,
         "samples": samples,
+        "_frames": all_frames,
     }
 
 
 def choose_mode(analysis: dict[str, Any], force_mode: str | None = None, allow_context_box: bool = False) -> dict[str, Any]:
-    w, h = analysis["src_w"], analysis["src_h"]
+    w = analysis["src_w"]
     samples = analysis["samples"]
     n = max(1, len(samples))
 
@@ -270,16 +593,19 @@ def _smooth_series(vals: list[float], total_frames: int, anchor_frames: list[int
     return out
 
 
-def verify_rendered_output(output_mp4: Path, mode: str, caption_band: tuple[int, int] | None = None, hook_band: tuple[int, int] = (255, 365)) -> dict[str, Any]:
-    """Run YuNet DIRECTLY on the rendered 1080x1920 video + check letterbox matte & dHash uniqueness."""
+def verify_rendered_output(output_mp4: Path, mode: str, caption_band: tuple[int, int] | None = None) -> dict[str, Any]:
+    """Run YuNet + HOG subject height + overlay_guard directly on the rendered 1080x1920 video."""
+    from overlay_guard import scan_image
+
     model = ensure_yunet_model()
     det = create_yunet(model, score_thresh=0.55)
+    hog = _get_hog()
     cap = cv2.VideoCapture(str(output_mp4))
     if not cap.isOpened():
         raise RuntimeError(f"Could not reopen rendered output: {output_mp4}")
 
     fps = float(cap.get(cv2.CAP_PROP_FPS) or 30.0)
-    step = max(1, int(round(fps / 4.0)))  # 4 fps verification pass
+    step = max(1, int(round(fps / 4.0)))
     edge_clips = 0
     total_faces = 0
     hook_iou_max = 0.0
@@ -287,8 +613,12 @@ def verify_rendered_output(output_mp4: Path, mode: str, caption_band: tuple[int,
     lb_fracs: list[float] = []
     hashes: list[int] = []
     sampled_boxes: list[dict[str, Any]] = []
+    subject_heights_px: list[int] = []
+    output_overlay_hits = 0
+    output_overlay_texts: set[str] = set()
 
     idx = 0
+    ov_checked = 0
     recommended_hook_y = 258
     while True:
         ret, fr = cap.read()
@@ -299,7 +629,6 @@ def verify_rendered_output(output_mp4: Path, mode: str, caption_band: tuple[int,
             faces = detect_faces_yunet(det, fr, min_h=60, multiscale_large=True)
             frame_boxes = []
             if idx == 0 and faces:
-                # Choose hook placement dynamically so IoU(hook, frame1_faces) == 0.0 visually AND numerically!
                 top_f = min(faces, key=lambda x: x["bbox"][1])
                 f_y1, f_y2 = top_f["bbox"][1], top_f["bbox"][1] + top_f["bbox"][3]
                 if f_y1 >= 375:
@@ -313,7 +642,6 @@ def verify_rendered_output(output_mp4: Path, mode: str, caption_band: tuple[int,
                 bx, by, bw, bh = f["bbox"]
                 total_faces += 1
                 frame_boxes.append([bx, by, bw, bh])
-                # True edge clip check on 1080x1920 pixels (sides or severe top/bot slice)
                 if bx < 10 or (bx + bw) > (w - 10) or by < -8 or (by + bh) > (h + 8):
                     edge_clips += 1
                 if idx == 0:
@@ -332,7 +660,25 @@ def verify_rendered_output(output_mp4: Path, mode: str, caption_band: tuple[int,
                         iou = inter / max(1, bw * bh + (cx2 - cx1) * (cy2 - cy1) - inter)
                         caption_iou_max = max(caption_iou_max, iou)
 
-            # Letterbox matte detector: count rows in top/bottom 180px with near-zero std dev across X
+            # Estimate subject height on 540x960 downscale (fast HOG + face proxy)
+            rects = []
+            if hog is not None:
+                small_out = cv2.resize(fr, (540, 960))
+                rects, _ = hog.detectMultiScale(small_out, winStride=(8, 8), padding=(8, 8), scale=1.08)
+            if len(rects):
+                subject_heights_px.append(max(int(r[3] * 2) for r in rects))
+            elif faces:
+                subject_heights_px.append(max(int(f["bbox"][3] * 4.5) for f in faces))
+
+            # Check burned-in broadcast bugs directly on rendered 1080x1920 frames (first, middle, late)
+            if ov_checked < 3 and (idx == 0 or ov_checked == 1 and idx >= step * 3 or ov_checked == 2 and idx >= step * 6):
+                ov = scan_image(fr)
+                ov_checked += 1
+                margin_bugs = [d for d in ov["detections"] if d["rel_bbox"][3] <= 0.24 or d["rel_bbox"][1] >= 0.72 or d["kind"] == "network_bug"]
+                output_overlay_hits += len(margin_bugs)
+                for d in margin_bugs:
+                    output_overlay_texts.add(d["text"])
+
             row_std = np.std(fr.astype(np.float32), axis=(1, 2))
             matte_rows = int(np.sum(row_std < 3.5))
             lb_fracs.append(matte_rows / max(1, h))
@@ -342,7 +688,6 @@ def verify_rendered_output(output_mp4: Path, mode: str, caption_band: tuple[int,
         idx += 1
     cap.release()
 
-    # Duplicate/frozen stretch detection via Hamming distance <= 2 across >= 6 consecutive samples (~1.5s)
     frozen_streak = 0
     max_frozen_streak = 0
     for i in range(1, len(hashes)):
@@ -359,6 +704,9 @@ def verify_rendered_output(output_mp4: Path, mode: str, caption_band: tuple[int,
         "output_faces_detected": total_faces,
         "edge_clip_count": edge_clips,
         "edge_clip_rate": round(edge_clips / max(1, total_faces), 4),
+        "median_subject_height_px": int(np.median(subject_heights_px)) if subject_heights_px else 0,
+        "output_overlay_hits": output_overlay_hits,
+        "output_overlay_texts": sorted(output_overlay_texts),
         "recommended_hook_y": recommended_hook_y,
         "hook_face_iou": round(hook_iou_max, 4),
         "caption_face_iou": round(caption_iou_max, 4),
@@ -375,22 +723,39 @@ def render_framed(
     force_mode: str | None = None,
     allow_context_box: bool = False,
     clean_y: tuple[int, int] | None = None,
+    subject_anchor: tuple[float, float] | None = None,
+    anchor_time_s: float = 0.0,
+    subject_text: str | None = None,
+    subject_number: str | None = None,
+    subject_role: str = "player",
+    overlay_policy: str = "crop_clean",
 ) -> dict[str, Any]:
+    from overlay_guard import evaluate_policy, scan_video
+
     cfg = PROFILES[profile_name]
+    ov_rep = None
+    if clean_y is None:
+        ov_scan = scan_video(input_path, sample_fps=1.0, max_samples=5)
+        ov_pol = evaluate_policy(ov_scan, action=overlay_policy)
+        ov_rep = {"scan_hits": ov_scan["total_overlay_hits"], "policy": ov_pol}
+        if not ov_pol["passed"]:
+            raise RuntimeError(f"SOURCE OVERLAY GUARD BLOCKED BUILD: {ov_pol['reason']}")
+        if ov_pol.get("clean_y"):
+            clean_y = tuple(ov_pol["clean_y"])
+
     analysis = analyze_source(input_path, sample_fps=6.0, clean_y=clean_y)
+    frames = analysis.pop("_frames")
     strat = choose_mode(analysis, force_mode=force_mode, allow_context_box=allow_context_box)
     mode = strat["mode"]
 
     src_w, src_h = analysis["src_w"], analysis["src_h"]
-    y0_src, y1_src = analysis["clean_y"]
     fps = analysis["fps"]
     total = analysis["total_frames"]
     samples = analysis["samples"]
     max_step = cfg["max_pan_px_s"] / max(1.0, fps)
+    action_meta: dict[str, Any] | None = None
 
-    cap = cv2.VideoCapture(str(input_path))
     output_path.parent.mkdir(parents=True, exist_ok=True)
-
     with tempfile.TemporaryDirectory() as tmpd:
         raw_silent = Path(tmpd) / "framed_silent.mp4"
         vw = cv2.VideoWriter(str(raw_silent), cv2.VideoWriter_fourcc(*"mp4v"), fps, (OUT_W, OUT_H))
@@ -400,24 +765,16 @@ def render_framed(
             anchors_f, anchors_x = [], []
             for s in samples:
                 if s["faces"]:
-                    f = s["faces"][0]
                     anchors_f.append(s["frame"])
-                    anchors_x.append(f["cx"] - crop_w / 2.0)
+                    anchors_x.append(s["faces"][0]["cx"] - crop_w / 2.0)
             xs0 = _smooth_series(anchors_x, total, anchors_f, 0.0, float(src_w - crop_w), max_step)
-
             for fi in range(total):
-                ret, frame = cap.read()
-                if not ret:
-                    break
-                if clean_y:
-                    frame = frame[y0_src:y1_src, :]
                 x0 = xs0[min(fi, len(xs0) - 1)]
-                crop = frame[:, x0:x0 + crop_w]
-                canvas = cv2.resize(crop, (OUT_W, OUT_H), interpolation=cv2.INTER_LANCZOS4)
+                canvas = cv2.resize(frames[fi][:, x0 : x0 + crop_w], (OUT_W, OUT_H), interpolation=cv2.INTER_LANCZOS4)
                 vw.write(canvas)
 
         elif mode == "split_2face_1080x1920":
-            panel_h = (OUT_H - 6) // 2  # 957px top + 6px divider + 957px bottom
+            panel_h = (OUT_H - 6) // 2
             sub_w = min(src_w, max(320, int(round(src_h * OUT_W / panel_h))))
             af, lx_list, rx_list = [], [], []
             for s in samples:
@@ -428,42 +785,35 @@ def render_framed(
                     rx_list.append(fs[-1]["cx"] - sub_w / 2.0)
             lxs = _smooth_series(lx_list, total, af, 0.0, float(src_w - sub_w), max_step)
             rxs = _smooth_series(rx_list, total, af, 0.0, float(src_w - sub_w), max_step)
-
             for fi in range(total):
-                ret, frame = cap.read()
-                if not ret:
-                    break
-                if clean_y:
-                    frame = frame[y0_src:y1_src, :]
                 lx0 = lxs[min(fi, len(lxs) - 1)]
                 rx0 = rxs[min(fi, len(rxs) - 1)]
-                top_crop = cv2.resize(frame[:, lx0:lx0 + sub_w], (OUT_W, panel_h), interpolation=cv2.INTER_LANCZOS4)
-                bot_crop = cv2.resize(frame[:, rx0:rx0 + sub_w], (OUT_W, OUT_H - panel_h - 6), interpolation=cv2.INTER_LANCZOS4)
+                top_crop = cv2.resize(frames[fi][:, lx0 : lx0 + sub_w], (OUT_W, panel_h), interpolation=cv2.INTER_LANCZOS4)
+                bot_crop = cv2.resize(frames[fi][:, rx0 : rx0 + sub_w], (OUT_W, OUT_H - panel_h - 6), interpolation=cv2.INTER_LANCZOS4)
                 canvas = np.zeros((OUT_H, OUT_W, 3), dtype=np.uint8)
                 canvas[0:panel_h, :] = top_crop
-                canvas[panel_h:panel_h + 6, :] = cfg["divider_bgr"]
-                canvas[panel_h + 6:OUT_H, :] = bot_crop
+                canvas[panel_h : panel_h + 6, :] = cfg["divider_bgr"]
+                canvas[panel_h + 6 : OUT_H, :] = bot_crop
                 vw.write(canvas)
 
         elif mode == "action_fullbleed_1080x1920":
             crop_w = min(src_w, max(240, int(round(src_h * OUT_W / OUT_H))))
-            anchors_f = [s["frame"] for s in samples]
-            # Anchor on detected face if present in sample, else optical-flow centroid, avoiding slicing edge faces
-            anchors_x = []
-            for s in samples:
-                cx = s["faces"][0]["cx"] if s["faces"] else s["motion_cx"]
-                anchors_x.append(cx - crop_w / 2.0)
-            xs0 = _smooth_series(anchors_x, total, anchors_f, 0.0, float(src_w - crop_w), max_step * 1.4)
-
+            s_idx = [s["frame"] for s in samples]
+            s_faces = [s["faces"] for s in samples]
+            action_meta = select_action_subject(
+                frames, fps, s_faces, s_idx,
+                subject_anchor=subject_anchor,
+                anchor_time_s=anchor_time_s,
+                subject_text=subject_text,
+                subject_number=subject_number,
+                subject_role=subject_role,
+            )
+            anchors_f = action_meta["sample_frames"]
+            anchors_x = [cx - crop_w / 2.0 for cx in action_meta["sample_cxs"]]
+            xs0 = _smooth_series(anchors_x, total, anchors_f, 0.0, float(src_w - crop_w), max_step * 1.8)
             for fi in range(total):
-                ret, frame = cap.read()
-                if not ret:
-                    break
-                if clean_y:
-                    frame = frame[y0_src:y1_src, :]
                 x0 = xs0[min(fi, len(xs0) - 1)]
-                crop = frame[:, x0:x0 + crop_w]
-                canvas = cv2.resize(crop, (OUT_W, OUT_H), interpolation=cv2.INTER_LANCZOS4)
+                canvas = cv2.resize(frames[fi][:, x0 : x0 + crop_w], (OUT_W, OUT_H), interpolation=cv2.INTER_LANCZOS4)
                 vw.write(canvas)
 
         else:  # explicit context_box only when allow_context_box=True
@@ -471,19 +821,12 @@ def render_framed(
             nh = int(round(src_h * sc))
             y_pos = max(380, 740 - nh // 2)
             for fi in range(total):
-                ret, frame = cap.read()
-                if not ret:
-                    break
-                if clean_y:
-                    frame = frame[y0_src:y1_src, :]
                 canvas = np.full((OUT_H, OUT_W, 3), (20, 20, 28), dtype=np.uint8)
-                res = cv2.resize(frame, (OUT_W, nh), interpolation=cv2.INTER_LANCZOS4)
-                canvas[y_pos:y_pos + nh, :] = res
+                res = cv2.resize(frames[fi], (OUT_W, nh), interpolation=cv2.INTER_LANCZOS4)
+                canvas[y_pos : y_pos + nh, :] = res
                 vw.write(canvas)
 
-        cap.release()
         vw.release()
-
         subprocess.run([
             "ffmpeg", "-y", "-v", "error",
             "-i", str(raw_silent), "-i", str(input_path),
@@ -500,7 +843,10 @@ def render_framed(
         "source": str(input_path),
         "output": str(output_path),
         "source_dims": [src_w, src_h],
+        "clean_y_applied": clean_y,
+        "overlay_precheck": ov_rep,
         "strategy": strat,
+        "action_selection": action_meta,
         "output_metrics": out_metrics,
     }
 
@@ -513,15 +859,27 @@ def main() -> None:
     ap.add_argument("--mode", default=None, choices=["face_track_1080x1920", "split_2face_1080x1920", "action_fullbleed_1080x1920", "context_box"])
     ap.add_argument("--allow-context-box", action="store_true")
     ap.add_argument("--clean-y", default=None, help="Optional y0,y1 source crop to strip baked overlays")
+    ap.add_argument("--subject-anchor", default=None, help="Optional x_norm,y_norm (0..1,0..1) on anchor frame")
+    ap.add_argument("--anchor-time", type=float, default=0.0, help="Timestamp (sec) of explicit --subject-anchor")
+    ap.add_argument("--subject-text", default=None, help="Optional jersey name text to lock (e.g. WEMBANYAMA)")
+    ap.add_argument("--subject-number", default=None, help="Optional jersey number to lock (e.g. 15)")
+    ap.add_argument("--subject-role", default="player", choices=["player", "ref"])
+    ap.add_argument("--overlay-policy", default="crop_clean", choices=["reject", "crop_clean", "mask_blur"])
     ap.add_argument("--report", type=Path, default=None)
     args = ap.parse_args()
 
     cy = tuple(int(v) for v in args.clean_y.split(",")) if args.clean_y else None
-    rep = render_framed(args.input, args.output, args.profile, args.mode, args.allow_context_box, cy)
+    anch = tuple(float(v) for v in args.subject_anchor.split(",")) if args.subject_anchor else None
+    rep = render_framed(
+        args.input, args.output, args.profile, args.mode, args.allow_context_box,
+        clean_y=cy, subject_anchor=anch, anchor_time_s=args.anchor_time, subject_text=args.subject_text,
+        subject_number=args.subject_number, subject_role=args.subject_role,
+        overlay_policy=args.overlay_policy,
+    )
     if args.report:
         args.report.parent.mkdir(parents=True, exist_ok=True)
         args.report.write_text(json.dumps(rep, indent=2))
-    print(json.dumps(rep["output_metrics"], indent=2))
+    print(json.dumps({"clean_y": rep["clean_y_applied"], "action": rep["action_selection"], "output_metrics": rep["output_metrics"]}, indent=2))
 
 
 if __name__ == "__main__":

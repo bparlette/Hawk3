@@ -1,6 +1,6 @@
 {
   "all_gate_suites_passed": true,
-  "gates_tested": 9,
+  "gates_tested": 12,
   "results": {
     "title_name_first": {
       "status": "PASS",
@@ -88,18 +88,31 @@
       "status": "PASS",
       "cases": [
         {
-          "case": "FAIL_gc_ep1_kyodo_cjk",
+          "case": "FAIL_gc_ep1_kyodo_both_cjk",
           "expected": false,
           "actual": false,
-          "has_cjk": true,
-          "has_bug": true,
-          "hits": 3
+          "hits": 4,
+          "texts": [
+            "\u306e\u6b7b\u732e\u82b1\u53f0",
+            "KYODO",
+            "\u306e\u5e02\u5e02\u904e\u671f\u9593",
+            "\u4fe1"
+          ]
+        },
+        {
+          "case": "FAIL_nba_emirates_reject_and_crop_clean",
+          "reject_passed": false,
+          "crop_clean_passed": true,
+          "clean_y": [
+            41,
+            523
+          ]
         },
         {
           "case": "FAIL_dirty_recap_vid",
           "expected": false,
           "actual": false,
-          "hits": 4
+          "hits": 3
         },
         {
           "case": "PASS_clean_view_2face",
@@ -130,18 +143,37 @@
       "status": "PASS",
       "cases": [
         {
-          "case": "PASS_-14lufs",
+          "case": "PASS_-14.0_precision",
           "passed": true,
           "lufs": -14.0,
           "target_lufs": -14.0,
-          "true_peak_dbfs": -7.0
+          "tol_lu": 0.4,
+          "true_peak_dbfs": -2.5
+        },
+        {
+          "case": "PASS_-16.0_cohost_precision",
+          "passed": true,
+          "lufs": -16.0,
+          "target_lufs": -16.0,
+          "tol_lu": 0.4,
+          "true_peak_dbfs": -4.6
         },
         {
           "case": "FAIL_silence",
           "passed": false,
           "lufs": -70.0,
           "target_lufs": -14.0,
+          "tol_lu": 0.6,
           "true_peak_dbfs": 0.0
+        }
+      ]
+    },
+    "locked_voice_no_fallback": {
+      "status": "PASS",
+      "cases": [
+        {
+          "case": "FAIL_missing_hatch_no_kokoro_fallback",
+          "blocked": true
         }
       ]
     },
@@ -195,7 +227,9 @@
           "v_codec": "h264",
           "a_codec": "aac",
           "av_diff_s": 0.0,
+          "asr_model": null,
           "asr_word_recall": null,
+          "asr_missed_tokens": [],
           "asr_excerpt": ""
         },
         {
@@ -208,8 +242,58 @@
           "v_codec": "h264",
           "a_codec": "aac",
           "av_diff_s": 0.0,
+          "asr_model": null,
           "asr_word_recall": null,
+          "asr_missed_tokens": [],
           "asr_excerpt": ""
+        }
+      ]
+    },
+    "asr_normalization": {
+      "status": "PASS",
+      "cases": [
+        {
+          "case": "PASS_number_normalized",
+          "recall": 1.0,
+          "matched_count": 7,
+          "total_tokens": 7,
+          "missed_tokens": []
+        },
+        {
+          "case": "FAIL_wrong_script",
+          "recall": 0.0,
+          "matched_count": 0,
+          "total_tokens": 7,
+          "missed_tokens": [
+            "#1977",
+            "#49",
+            "1977",
+            "john",
+            "starred",
+            "travolta",
+            "years"
+          ]
+        }
+      ]
+    },
+    "action_referee_filter": {
+      "status": "PASS",
+      "cases": [
+        {
+          "case": "DETECT_wwe_striped_ref",
+          "is_ref": true,
+          "score": 0.877,
+          "mean_sat": 48.1,
+          "stripe_ratio": 3.76,
+          "crossings": 15
+        },
+        {
+          "case": "IGNORE_red_wrestler",
+          "is_ref": false,
+          "score": 0.0,
+          "mean_sat": 95.2,
+          "stripe_ratio": 0.53,
+          "crossings": 4
         }
       ]
     },
@@ -223,12 +307,13 @@
           "human_check_required": "Semantic subject identity (confirm framed person matches named entity) + graphic legibility"
         },
         {
-          "case": "FAIL_clip_letterbox_iou",
+          "case": "FAIL_clip_letterbox_ov",
           "passed": false,
           "reasons": [
             "edge_clip_count=4 > 0",
             "letterbox_fraction=0.35 > 0.02 in full-bleed mode",
-            "hook_face_iou=0.12 > 0.0"
+            "hook_face_iou=0.12 > 0.0",
+            "output_overlay_hits=1 leaked into 1080x1920 output (['Emirates'])"
           ],
           "human_check_required": "Semantic subject identity (confirm framed person matches named entity) + graphic legibility"
         }

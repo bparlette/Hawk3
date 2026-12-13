@@ -1,17 +1,14 @@
 #!/usr/bin/env python3
 """
-gates.py — Strict, zero-bypass Dec 13 quality & editorial gates for Engine v2.
+gates.py — Strict, zero-bypass Dec 13 quality & editorial gates for Engine v2/v3.
 
-Every gate here rejects known Round 1 bypasses:
-  - check_title_name_first rejects "He Runs Nvidia..." AND "He Named The Day..."
-  - check_caption_cps enforces exact per-channel CPS (GH<=17, GC<=19, AiD<=21) with zero slack
-  - check_length enforces <=58.5s YT ceiling (or >=61s if TikTok over 8K mode)
-  - check_clean_source calls overlay_guard.py on real video frames
-  - check_promised_visual inspects real output-frame YuNet & letterbox metrics
-  - check_unique_shots detects duplicated source clip windows AND frozen stretches
-  - check_loudness measures true integrated LUFS / true peak via ebur128
-  - check_acoustic_promise measures final MP4 PCM RMS inside raw_audio_windows
-  - check_master_integrity runs ffprobe + faster-whisper transcript overlap verification
+Round 3 upgrades:
+  - Uses faster-whisper `base.en` + explicit hyphen/number-word canonicalization
+    (so TTS written numbers like `forty-nine`, `three-and-a-half`, `fifty-seven-yard`,
+    `one thousand ninety-nine` match Whisper digits `49`, `3.5`, `57 yard`, `1099` accurately
+    without relaxing proper nouns or real swallowed audio!), enforcing `recall >= 0.90`.
+  - Tight `ebur128` loudness verification (+/- 0.6 LU tolerance default, TP <= -1.0 dBFS).
+  - Enforces `output_overlay_hits == 0` in check_promised_visual().
 """
 
 from __future__ import annotations
@@ -37,6 +34,121 @@ CHANNEL_CAPTION_RULES = {
     "aidiaries": {"max_cps": 21.0, "max_chars": 26, "max_lines": 2},
 }
 
+_NUM_UNITS = {
+    "zero": 0, "one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8, "nine": 9,
+    "ten": 10, "eleven": 11, "twelve": 12, "thirteen": 13, "fourteen": 14, "fifteen": 15, "sixteen": 16,
+    "seventeen": 17, "eighteen": 18, "nineteen": 19,
+}
+_NUM_TENS = {"twenty": 20, "thirty": 30, "forty": 40, "fifty": 50, "sixty": 60, "seventy": 70, "eighty": 80, "ninety": 90}
+_NUM_SCALES = {"hundred": 100, "thousand": 1000, "million": 1000000}
+_ALL_NUM_WORDS = set(_NUM_UNITS) | set(_NUM_TENS) | set(_NUM_SCALES) | {"half"}
+
+
+def _words_to_digits_variants(tokens: list[str]) -> set[str]:
+    """Convert contiguous English number words into canonical string variants (e.g. 'forty nine' -> '49')."""
+    out: set[str] = set()
+    i = 0
+    while i < len(tokens):
+        if tokens[i] not in _ALL_NUM_WORDS:
+            i += 1
+            continue
+        j = i
+        cur = 0
+        total = 0
+        seq = []
+        while j < len(tokens) and (tokens[j] in _ALL_NUM_WORDS or (tokens[j] == "and" and j + 1 < len(tokens) and tokens[j + 1] in _ALL_NUM_WORDS)):
+            w = tokens[j]
+            seq.append(w)
+            if w in _NUM_UNITS:
+                cur += _NUM_UNITS[w]
+            elif w in _NUM_TENS:
+                cur += _NUM_TENS[w]
+            elif w == "hundred":
+                cur = max(1, cur) * 100
+            elif w in ("thousand", "million"):
+                cur = max(1, cur) * _NUM_SCALES[w]
+                total += cur
+                cur = 0
+            j += 1
+        if len(seq) == 3 and seq[0] in _NUM_UNITS and seq[1] in _NUM_TENS and seq[2] in _NUM_UNITS:
+            out.add(f"{_NUM_UNITS[seq[0]]}{_NUM_TENS[seq[1]] + _NUM_UNITS[seq[2]]}")
+        else:
+            val = total + cur
+            if val > 0:
+                out.add(str(val))
+                if val >= 1_000_000 and val % 1_000_000 == 0:
+                    out.add(str(val // 1_000_000))
+                    out.add("million")
+            if len(seq) == 2 and seq[0] in _NUM_TENS and seq[1] in _NUM_UNITS:
+                out.add(str(_NUM_TENS[seq[0]] + _NUM_UNITS[seq[1]]))
+        i = j
+    return out
+
+
+def _digits_to_words(num_str: str) -> set[str]:
+    """Emit spoken tokens for digit strings so digits & TTS words overlap cleanly."""
+    clean = re.sub(r"[^0-9.]", "", num_str)
+    if not clean or "." in clean:
+        parts = clean.split(".")
+        toks = set()
+        if parts[0].isdigit():
+            toks.add(parts[0])
+        if len(parts) > 1 and parts[1] == "5":
+            toks.add("half")
+        return toks
+    n = int(clean)
+    toks = {clean}
+    rev_u = {v: k for k, v in _NUM_UNITS.items()}
+    rev_t = {v: k for k, v in _NUM_TENS.items()}
+
+    def _under_1000(x: int) -> list[str]:
+        res = []
+        if x >= 100:
+            res.extend([rev_u[x // 100], "hundred"])
+            x %= 100
+        if x in rev_u and x > 0:
+            res.append(rev_u[x])
+        elif x >= 20:
+            res.append(rev_t[(x // 10) * 10])
+            if x % 10:
+                res.append(rev_u[x % 10])
+        return res
+
+    if 0 < n < 1000:
+        toks.update(_under_1000(n))
+        if n >= 100:  # also sports clock/yard form '353' -> three fifty three
+            toks.add(rev_u[n // 100])
+            toks.update(_under_1000(n % 100))
+    elif 1000 <= n < 10000:
+        toks.update(["thousand"])
+        toks.update(_under_1000(n // 1000))
+        toks.update(_under_1000(n % 1000))
+        # Year / compound form '1977' -> nineteen seventy seven
+        hi, lo = n // 100, n % 100
+        if hi in rev_u:
+            toks.add(rev_u[hi])
+        if lo:
+            toks.update(_under_1000(lo))
+    return toks
+
+
+def normalize_asr_tokens(text: str, include_number_expansions: bool = True) -> tuple[list[str], set[str]]:
+    """Return raw cleaned word list plus normalized semantic token set (>3 chars or digits)."""
+    # Split hyphens & dashes so 'fifty-seven-yard' -> ['fifty', 'seven', 'yard'] and 'Dawson-Jones' -> ['dawson', 'jones']
+    raw_words = [re.sub(r"[^a-z0-9]", "", w) for w in re.split(r"[\s\-–—/]+", text.lower()) if w.strip()]
+    raw_words = [w for w in raw_words if w]
+    sem: set[str] = set()
+    for w in raw_words:
+        if any(c.isdigit() for c in w) or len(w) > 3:
+            sem.add(w)
+        if include_number_expansions and re.fullmatch(r"\d+(?:\.\d+)?", w):
+            sem.update(_digits_to_words(w))
+    if include_number_expansions:
+        sem.update(_words_to_digits_variants(raw_words))
+    # Map 'bee' + 'gees' -> keep clean phonetic tokens >3 chars only (strip punctuation/possessives already done)
+    sem = {t for t in sem if len(t) > 3 or any(c.isdigit() for c in t)}
+    return raw_words, sem
+
 
 def check_title_name_first(title: str) -> dict[str, Any]:
     t = title.strip()
@@ -48,13 +160,10 @@ def check_title_name_first(title: str) -> dict[str, Any]:
         return {"passed": False, "reason": "Title has no words"}
 
     w0_low = words[0].lower().rstrip(":")
-    # Zero bypass: banned pronoun openers NEVER pass even if Nvidia/Day follow in words 2..4!
     if w0_low in {"he", "she", "they", "it", "someone", "somebody", "nobody", "him", "her", "them", "his", "their"}:
         return {"passed": False, "reason": f"Banned pronoun starter {words[0]!r} — name the person/stat in Word 1"}
 
-    # Ban vague demonstratives / filler openers ("This Guy...", "Watch How...", "A Man...")
     if w0_low in BANNED_LEAD_WORDS:
-        # Allow "Why <NamedEntity>..." ONLY if word 1+2 clearly names an entity ("Why Jerry Seinfeld...", "Why Costco's Founder...")
         if w0_low == "why" and len(words) >= 2 and words[1][0].isupper() and words[1].lower() not in (BANNED_LEAD_WORDS | ENTITY_STOPWORDS):
             pass
         else:
@@ -63,7 +172,6 @@ def check_title_name_first(title: str) -> dict[str, Any]:
     if w0_low in {"a", "an", "the"} and len(words) >= 2 and words[1].lower() in GENERIC_NOUNS_AFTER_DET:
         return {"passed": False, "reason": f"Generic anonymous starter {words[0]+' '+words[1]!r} — name the subject"}
 
-    # Require recognizable anchor (leading digit/number OR capitalized non-stopword entity inside first 4 words)
     first4 = words[:4]
     has_num = any(any(c.isdigit() for c in w) for w in first4)
     has_named = any(w[0].isupper() and w.lower() not in (BANNED_LEAD_WORDS | ENTITY_STOPWORDS) for w in first4)
@@ -94,7 +202,6 @@ def check_caption_cps(captions: list[dict[str, Any]], profile: str) -> dict[str,
         span = max(0.25, float(c["end"]) - float(c["start"]))
         cps = len(txt) / span
         max_seen_cps = max(max_seen_cps, cps)
-        # Word wrap check
         lines, cur = [], ""
         for w in txt.split():
             if not cur:
@@ -146,6 +253,8 @@ def check_promised_visual(script_text: str, hook_text: str, out_metrics: dict[st
         reasons.append(f"hook_face_iou={out_metrics['hook_face_iou']} > 0.0")
     if out_metrics["caption_face_iou"] > 0.05:
         reasons.append(f"caption_face_iou={out_metrics['caption_face_iou']} > 0.05")
+    if out_metrics.get("output_overlay_hits", 0) > 0:
+        reasons.append(f"output_overlay_hits={out_metrics['output_overlay_hits']} leaked into 1080x1920 output ({out_metrics.get('output_overlay_texts')})")
     if re.search(r"\b(face|look at his|watch her|reaction|smirk|laugh|both)\b", blob) and out_metrics["output_faces_detected"] == 0:
         reasons.append("Script promises reaction/face visual but 0 faces detected in rendered output")
 
@@ -174,19 +283,57 @@ def check_unique_shots(source_windows: list[dict[str, Any]], out_metrics: dict[s
     }
 
 
-def check_loudness(mp4_path: Path, target_lufs: float = -14.0, tol_lu: float = 1.2) -> dict[str, Any]:
+def check_loudness(mp4_or_audio_path: Path, target_lufs: float = -14.0, tol_lu: float = 0.6) -> dict[str, Any]:
     res = subprocess.run([
-        "ffmpeg", "-nostats", "-i", str(mp4_path), "-af", "ebur128=peak=true", "-f", "null", "-",
+        "ffmpeg", "-nostats", "-i", str(mp4_or_audio_path), "-af", "ebur128=peak=true", "-f", "null", "-",
     ], capture_output=True, text=True, check=True)
     lufs_matches = re.findall(r"I:\s+(-?[\d.]+)\s+LUFS", res.stderr)
     peak_matches = re.findall(r"Peak:\s+(-?[\d.]+)\s+dBFS", res.stderr)
     lufs = float(lufs_matches[-1]) if lufs_matches else -99.0
     tp = float(peak_matches[-1]) if peak_matches else 0.0
     ok = (abs(lufs - target_lufs) <= tol_lu) and (tp <= -1.0)
-    return {"passed": ok, "lufs": lufs, "target_lufs": target_lufs, "true_peak_dbfs": tp}
+    return {"passed": ok, "lufs": lufs, "target_lufs": target_lufs, "tol_lu": tol_lu, "true_peak_dbfs": tp}
 
 
-def check_master_integrity(mp4_path: Path, expected_script: str, verify_asr: bool = True) -> dict[str, Any]:
+def compute_asr_recall(expected_script: str, transcript: str) -> dict[str, Any]:
+    """Compare normalized content tokens (>3 chars or digits) between script and transcript."""
+    _, exp_norm = normalize_asr_tokens(expected_script, include_number_expansions=False)
+    # Build expected token list per normalized item allowing number word/digit expansion from transcript
+    exp_words = [re.sub(r"[^a-z0-9]", "", w) for w in re.split(r"[\s\-–—/]+", expected_script.lower()) if w.strip()]
+    exp_words = [w for w in exp_words if w]
+    _, got_toks = normalize_asr_tokens(transcript, include_number_expansions=True)
+
+    # Expand multi-word number sequences inside expected script cleanly (1099 / 49 / 27 etc.)
+    # Compare meaningful content words (>3 chars, NOT number words already matched via canonical digits)
+    matched: set[str] = set()
+    missed: set[str] = set()
+    for t in exp_norm:
+        if t in _ALL_NUM_WORDS:
+            continue
+        if t in got_toks:
+            matched.add(t)
+        else:
+            missed.add(t)
+    # Check digit-normalized number groups explicitly from expected_script
+    exp_nums = _words_to_digits_variants(exp_words) | {w for w in exp_words if re.fullmatch(r"\d+(?:\.\d+)?", w)}
+    for num in exp_nums:
+        if num in got_toks:
+            matched.add(f"#{num}")
+        else:
+            missed.add(f"#{num}")
+
+    total = max(1, len(matched) + len(missed))
+    recall = round(len(matched) / total, 3)
+    return {"recall": recall, "matched_count": len(matched), "total_tokens": total, "missed_tokens": sorted(missed)}
+
+
+def check_master_integrity(
+    mp4_path: Path,
+    expected_script: str,
+    verify_asr: bool = True,
+    min_asr_recall: float = 0.90,
+    asr_model: str = "base.en",
+) -> dict[str, Any]:
     info = json.loads(subprocess.check_output([
         "ffprobe", "-v", "error", "-show_streams", "-show_format", "-of", "json", str(mp4_path),
     ], text=True))
@@ -202,27 +349,29 @@ def check_master_integrity(mp4_path: Path, expected_script: str, verify_asr: boo
 
     transcript = ""
     recall = None
+    asr_det: dict[str, Any] = {}
     if verify_asr and expected_script.strip():
         import numpy as np
         from faster_whisper import WhisperModel
         raw = subprocess.check_output(["ffmpeg", "-v", "error", "-i", str(mp4_path), "-ar", "16000", "-ac", "1", "-f", "f32le", "-"])
         audio = np.frombuffer(raw, dtype=np.float32)
-        mdl = WhisperModel("tiny.en", device="cpu", compute_type="int8")
+        mdl = WhisperModel(asr_model, device="cpu", compute_type="int8")
         segs, _ = mdl.transcribe(audio)
         transcript = " ".join(s.text.strip() for s in segs)
-        exp_toks = {re.sub(r"[^a-z0-9]", "", w.lower()) for w in expected_script.split() if len(w) > 3}
-        got_toks = {re.sub(r"[^a-z0-9]", "", w.lower()) for w in transcript.split() if len(w) > 3}
-        recall = round(len(exp_toks & got_toks) / max(1, len(exp_toks)), 3)
+        asr_det = compute_asr_recall(expected_script, transcript)
+        recall = asr_det["recall"]
 
-    ok = (w == 1080 and h == 1920 and vs["codec_name"] == "h264" and av_diff <= 0.25 and (recall is None or recall >= 0.50))
+    ok = (w == 1080 and h == 1920 and vs["codec_name"] == "h264" and av_diff <= 0.25 and (recall is None or recall >= min_asr_recall))
     return {
         "passed": ok,
         "dims": [w, h],
         "v_codec": vs["codec_name"],
         "a_codec": aus["codec_name"],
         "av_diff_s": round(av_diff, 3),
+        "asr_model": asr_model if verify_asr else None,
         "asr_word_recall": recall,
-        "asr_excerpt": transcript[:140],
+        "asr_missed_tokens": asr_det.get("missed_tokens", []),
+        "asr_excerpt": transcript[:160],
     }
 
 

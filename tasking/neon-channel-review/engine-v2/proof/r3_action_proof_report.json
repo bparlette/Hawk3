@@ -1,0 +1,297 @@
+[
+  {
+    "name": "nba_wembanyama_anchored_bidir",
+    "source_dims": [
+      1280,
+      482
+    ],
+    "clean_y_applied": [
+      0,
+      482
+    ],
+    "method": "explicit_anchor_ncc_bidir",
+    "anchor_time_s": 1.2,
+    "anchor_init": [
+      428.8,
+      347.0
+    ],
+    "sample_cxs": [
+      338.5,
+      343.5,
+      350.5,
+      358.5,
+      365.5,
+      371.5,
+      377.5,
+      382.5,
+      383.5,
+      467.5,
+      462.5,
+      456.5,
+      496.5,
+      489.5,
+      472.5,
+      461.5,
+      453.5,
+      441.5,
+      428.8,
+      416.5,
+      408.5,
+      401.5,
+      395.5,
+      390.5,
+      383.5,
+      363.5,
+      331.5,
+      307.5,
+      294.5,
+      263.5,
+      243.5,
+      204.5,
+      178.5,
+      161.5,
+      151.5,
+      147.5,
+      160.5,
+      159.5,
+      162.5,
+      151.5,
+      154.5,
+      156.5
+    ],
+    "median_subject_height_px": 538,
+    "edge_clip_count": 2,
+    "letterbox_fraction": 0.0013,
+    "output_overlay_hits": 0,
+    "output_overlay_texts": [],
+    "proof_jpg": "engine-v2/proof/r3_action_nba_wembanyama_text.jpg"
+  },
+  {
+    "name": "nba_auto_noref",
+    "source_dims": [
+      1280,
+      430
+    ],
+    "clean_y_applied": [
+      0,
+      430
+    ],
+    "method": "ocr_and_ref_filtered_salience",
+    "ocr_jersey_hits": 0,
+    "refs_deprioritized": 3,
+    "sample_cxs": [
+      505.7,
+      521.2,
+      502.0,
+      547.6,
+      557.1,
+      558.0
+    ],
+    "median_subject_height_px": 852,
+    "edge_clip_count": 2,
+    "letterbox_fraction": 0.0026,
+    "output_overlay_hits": 0,
+    "output_overlay_texts": [],
+    "proof_jpg": "engine-v2/proof/r3_action_nba_auto_noref.jpg"
+  },
+  {
+    "name": "wwe_mandy_autofilt",
+    "source_dims": [
+      1280,
+      470
+    ],
+    "clean_y_applied": [
+      70,
+      540
+    ],
+    "method": "ocr_and_ref_filtered_salience",
+    "ocr_jersey_hits": 0,
+    "refs_deprioritized": 4,
+    "sample_cxs": [
+      463.0,
+      461.8,
+      312.7,
+      333.7,
+      536.6,
+      438.0
+    ],
+    "median_subject_height_px": 512,
+    "edge_clip_count": 10,
+    "letterbox_fraction": 0.0,
+    "output_overlay_hits": 0,
+    "output_overlay_texts": [],
+    "proof_jpg": "engine-v2/proof/r3_action_wwe_mandy_autofilt.jpg"
+  },
+  {
+    "name": "boxing_fury_autofilt",
+    "source_dims": [
+      1280,
+      490
+    ],
+    "clean_y_applied": [
+      68,
+      558
+    ],
+    "method": "ocr_and_ref_filtered_salience",
+    "ocr_jersey_hits": 0,
+    "refs_deprioritized": 0,
+    "sample_cxs": [
+      462.8,
+      448.4,
+      514.9,
+      1053.9,
+      188.8,
+      1145.9
+    ],
+    "median_subject_height_px": 2142,
+    "edge_clip_count": 5,
+    "letterbox_fraction": 0.003,
+    "output_overlay_hits": 0,
+    "output_overlay_texts": [],
+    "proof_jpg": "engine-v2/proof/r3_action_boxing_fury_autofilt.jpg"
+  },
+  {
+    "name": "boxing_pair_anchor",
+    "source_dims": [
+      1280,
+      490
+    ],
+    "clean_y_applied": [
+      68,
+      558
+    ],
+    "method": "explicit_anchor_ncc",
+    "ocr_jersey_hits": 0,
+    "refs_deprioritized": 0,
+    "sample_cxs": [
+      742.4,
+      749.5,
+      761.5,
+      780.5,
+      798.5,
+      815.5
+    ],
+    "median_subject_height_px": 814,
+    "edge_clip_count": 5,
+    "letterbox_fraction": 0.0006,
+    "output_overlay_hits": 0,
+    "output_overlay_texts": [],
+    "proof_jpg": "engine-v2/proof/r3_action_boxing_pair_anchor.jpg"
+  },
+  {
+    "name": "nfl_mahomes_num15",
+    "source_dims": [
+      1280,
+      525
+    ],
+    "clean_y_applied": [
+      104,
+      629
+    ],
+    "method": "ocr_and_ref_filtered_salience",
+    "ocr_jersey_hits": 13,
+    "refs_deprioritized": 0,
+    "sample_cxs": [
+      647.0,
+      647.0,
+      647.0,
+      647.0,
+      647.0,
+      647.0
+    ],
+    "median_subject_height_px": 406,
+    "edge_clip_count": 1,
+    "letterbox_fraction": 0.0,
+    "output_overlay_hits": 3,
+    "output_overlay_texts": [
+      "3pr",
+      "S.CO",
+      "eS.co"
+    ],
+    "proof_jpg": "engine-v2/proof/r3_action_nfl_mahomes_num15.jpg"
+  },
+  {
+    "name": "cfb_oklahoma_auto",
+    "source_dims": [
+      1280,
+      520
+    ],
+    "clean_y_applied": [
+      95,
+      615
+    ],
+    "method": "ocr_and_ref_filtered_salience",
+    "ocr_jersey_hits": 0,
+    "refs_deprioritized": 0,
+    "sample_cxs": [
+      640.0,
+      450.2,
+      449.5,
+      559.0,
+      536.5,
+      646.0
+    ],
+    "median_subject_height_px": 616,
+    "edge_clip_count": 0,
+    "letterbox_fraction": 0.0,
+    "output_overlay_hits": 0,
+    "output_overlay_texts": [],
+    "proof_jpg": "engine-v2/proof/r3_action_cfb_oklahoma_auto.jpg"
+  },
+  {
+    "name": "mlb_baez_anchor",
+    "source_dims": [
+      1280,
+      520
+    ],
+    "clean_y_applied": [
+      90,
+      610
+    ],
+    "method": "explicit_anchor_ncc",
+    "ocr_jersey_hits": 0,
+    "refs_deprioritized": 0,
+    "sample_cxs": [
+      870.4000000000001,
+      868.5,
+      861.5,
+      859.5,
+      859.5,
+      860.5
+    ],
+    "median_subject_height_px": 791,
+    "edge_clip_count": 1,
+    "letterbox_fraction": 0.0,
+    "output_overlay_hits": 0,
+    "output_overlay_texts": [],
+    "proof_jpg": "engine-v2/proof/r3_action_mlb_baez_anchor.jpg"
+  },
+  {
+    "name": "ufc_pereira_anchor",
+    "source_dims": [
+      1280,
+      540
+    ],
+    "clean_y_applied": [
+      85,
+      625
+    ],
+    "method": "explicit_anchor_ncc",
+    "ocr_jersey_hits": 0,
+    "refs_deprioritized": 0,
+    "sample_cxs": [
+      640.0,
+      643.5,
+      642.5,
+      640.5,
+      637.5,
+      639.5
+    ],
+    "median_subject_height_px": 432,
+    "edge_clip_count": 4,
+    "letterbox_fraction": 0.0,
+    "output_overlay_hits": 0,
+    "output_overlay_texts": [],
+    "proof_jpg": "engine-v2/proof/r3_action_ufc_pereira_anchor.jpg"
+  }
+]

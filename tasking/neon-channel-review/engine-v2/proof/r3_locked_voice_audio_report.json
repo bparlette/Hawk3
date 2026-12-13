@@ -1,0 +1,100 @@
+{
+  "kokoro_fallback_blocked": true,
+  "kokoro_block_error": "Locked Hatch TTS (/opt/hatch/bin/tts) unavailable and no explicit locked-voice WAV supplied. Fallback voices (Kokoro/generic TTS) are banned per Dec 13 adjudication.",
+  "tracks": [
+    {
+      "name": "gh01_marty_solo",
+      "source_wav": "/tmp/r3_work/locked_audio/gh01_marty.wav",
+      "target_lufs": -14.0,
+      "raw_ebur128": {
+        "lufs": -14.2,
+        "true_peak_dbfs": -1.4
+      },
+      "loudnorm": {
+        "measured_input_i": -14.25,
+        "target_lufs": -14.0,
+        "measured_output_lufs": -14.0,
+        "measured_true_peak_dbfs": -1.4
+      },
+      "loudness_gate_0.4LU": {
+        "passed": true,
+        "lufs": -14.0,
+        "target_lufs": -14.0,
+        "tol_lu": 0.4,
+        "true_peak_dbfs": -1.4
+      },
+      "asr": {
+        "recall": 0.939,
+        "matched_count": 62,
+        "total_tokens": 66,
+        "missed_tokens": [
+          "#237000000",
+          "#40000000",
+          "kotter",
+          "manero"
+        ],
+        "transcript_excerpt": "49 years ago this week, John Travolta pointed at the ceiling. Disco took over. Saturday Night Fever premiered December 12, 1977 in New York. Travolta was 23, fresh off, welcome back, cotter. As Tony Monero, he ruled Brooklyn's dance floor e"
+      }
+    },
+    {
+      "name": "ep75_melody_solo",
+      "source_wav": "/tmp/r3_work/locked_audio/ep75_melody.wav",
+      "target_lufs": -14.0,
+      "raw_ebur128": {
+        "lufs": -15.0,
+        "true_peak_dbfs": -0.2
+      },
+      "loudnorm": {
+        "measured_input_i": -15.11,
+        "target_lufs": -14.0,
+        "measured_output_lufs": -14.0,
+        "measured_true_peak_dbfs": -1.4
+      },
+      "loudness_gate_0.4LU": {
+        "passed": true,
+        "lufs": -14.0,
+        "target_lufs": -14.0,
+        "tol_lu": 0.4,
+        "true_peak_dbfs": -1.4
+      },
+      "asr": {
+        "recall": 0.92,
+        "matched_count": 80,
+        "total_tokens": 87,
+        "missed_tokens": [
+          "#726",
+          "bousum",
+          "casey",
+          "listen",
+          "roar",
+          "sang",
+          "second"
+        ],
+        "transcript_excerpt": "1,099 days. Army finally beat Navy, 27-24, and listened to that crowd. Backup quarterback Bryson Luter exploded for a 57-yard touchdown on the opening drive, then finished with 19 carries for 188 yards. Navy nearly stole it. Jackson Gutierr"
+      }
+    },
+    {
+      "name": "recap_v2_cohost",
+      "source_wav": "/tmp/r3_work/locked_audio/recap_v2_cohost.wav",
+      "target_lufs": -16.0,
+      "raw_ebur128": {
+        "lufs": -16.2,
+        "true_peak_dbfs": -2.8
+      },
+      "loudnorm": {
+        "measured_input_i": -16.23,
+        "target_lufs": -16.0,
+        "measured_output_lufs": -16.0,
+        "measured_true_peak_dbfs": -2.7
+      },
+      "loudness_gate_0.4LU": {
+        "passed": true,
+        "lufs": -16.0,
+        "target_lufs": -16.0,
+        "tol_lu": 0.4,
+        "true_peak_dbfs": -2.7
+      },
+      "asr": null
+    }
+  ]
+}

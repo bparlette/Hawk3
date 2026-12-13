@@ -126,11 +126,18 @@ def build_episode(manifest_path: Path, out_dir: Path, verify_asr: bool = True) -
     # 2. Full-bleed smart framing
     t0 = time.time()
     framed_mp4 = out_dir / "framed_base.mp4"
+    sa = tuple(manifest["subject_anchor"]) if manifest.get("subject_anchor") else None
     fr_rep = render_framed(
         src_video, framed_mp4, profile_name=profile,
         force_mode=manifest.get("force_mode"),
         allow_context_box=bool(manifest.get("allow_context_box", False)),
         clean_y=clean_y,
+        subject_anchor=sa,
+        anchor_time_s=float(manifest.get("anchor_time_s", 0.0)),
+        subject_text=manifest.get("subject_text"),
+        subject_number=manifest.get("subject_number"),
+        subject_role=manifest.get("subject_role", "player"),
+        overlay_policy=ov_action,
     )
     timings["smart_frame_s"] = round(time.time() - t0, 2)
 
