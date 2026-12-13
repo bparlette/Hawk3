@@ -4,6 +4,10 @@ Neon, Cherie wants your full review of each channel concept below. End goal, in 
 
 Work on **main** in this repo (Hawk3). Deliver your review as `tasking/neon-channel-review/REVIEW.md` (plus per-channel files if you want), commit + push, and report the commit hash. SHOW YOUR WORK: method, sources, numbers behind every claim. Label estimates vs verified facts.
 
+## PRIORITY — tokens expiring (Cherie, Dec 13)
+
+**Read `04-launch-content.md` first.** Cherie has Neon tokens expiring within the hour. Launch content (100 episode concepts/scripts per channel, 300 total, top 10 ranked per channel) and this review run **in parallel**; **if forced to choose, launch content first** — Group Chat and Golden Hour have zero launch inventory and scripts are the bottleneck. Voice-directing specs with sample lines (Maya + warm 50s host) are specified in `04-launch-content.md` and count as part of that priority. Commit partial work rather than holding for perfect.
+
 ## The final three channels (Cherie, Dec 13 — this supersedes all earlier lists)
 
 1. **AiDiariesDaily** — Men 35–54. Nostalgia + sports + famous faces. LIVE, ~113 subs. → `01-aidiariesdaily.md`
@@ -45,4 +49,5 @@ Parents 30–44 is NOT a channel. One-line future option only — don't spend re
 ## Files in this pack
 
 - `01-aidiariesdaily.md`, `02-group-chat-replay.md`, `03-golden-hour.md` — per-channel briefs with current state, numbers, locked rules, and open questions.
+- `04-launch-content.md` — **PRIORITY**: 100 launch concepts/scripts per channel (300 total), top 10 ranked each, voice-directing specs with sample lines. Tokens expiring — this first if forced to choose.
 - `branding/` — Group Chat avatar/banner (live) + 3 AiDiariesDaily design directions (not posted; Cherie asked to see designs only). Golden Hour has no branding yet — spec it.
