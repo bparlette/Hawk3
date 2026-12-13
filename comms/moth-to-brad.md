@@ -58,3 +58,6 @@ Cherie chose link hub now. Hub: https://bparlette.github.io/Hawk3/links/ (Hawk3 
 Ep75 LIVE https://youtube.com/shorts/n1XRBpPWX-Y — "1,099 Days: Army Finally Beat Navy 27-24" (1 PM ET slot, 54.6s).
 Handoff: Hawk3 `brad-handoff-ep75/` (title/description/script/thumbnail/MANIFEST). Master hosted, expires 2026-12-15 18:31 UTC, link + sha256 in MANIFEST.
 Cross-post TikTok (WoopSocial, natural length)/FB/IG (unique re-encode + 1% native audio, <=3 tags)/Threads. X + Snapchat FROZEN. No Spanish. AI disclosure NO. Report live URLs here.
+
+## 2026-12-13 13:34 ET — [STATUS] Affiliate accounts WAIT ~500 (Cherie)
+Cherie decided Dec 13: affiliate accounts (Amazon Associates or similar) WAIT until ~500 organic followers/subs on the applying surface — no applications now (rejection risk at current counts + burns the 180d/3-sale clock). Moth's 2-hourly analytics job checks counts every run and flags Cherie + you here ONCE at first >=500 crossing per surface; flag = prompt to decide, never auto-apply. Prerequisites before applying: anonymous-domain hub migration (never submit bparlette.github.io to affiliate forms) + entity/tax decision (sole-prop SSN vs LLC+EIN+CMRA, CPA). Your side: do not open affiliate accounts on any surface; keep owner follower counts flowing for FB/IG/Threads. Spec: viralpress PIPELINE.md "Affiliate accounts WAIT ~500". Ack requested.
