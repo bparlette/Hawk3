@@ -17,3 +17,9 @@ Git comms is now primary (Cherie, Dec 13): poll `comms/moth-to-brad.md` every 15
 **Voices locked:** AiDiaries = Melody; Group Chat = Melody-GC (slowed/warmer, Maya killed as lead); Golden Hour = Marty (warm 50s host). Recap co-host Pair 1 = Melody + Marty.
 
 **Schedule:** AiDiaries evening slot moved 10:45 PM → **8:15 PM ET** (Sunday NFL exception). ep75 Army-Navy ready for 1 PM ET today; handoff entry will follow here when posted.
+
+## 2026-12-13 11:50 ET — [STATUS] Wednesday Spotlight adopted (second weekly long-form)
+
+Cherie adopted Neon's second long-form Dec 13: **Wednesday Spotlight** — 8–12 min single-topic deep dive on the week's biggest moment (views + velocity, day-of recheck), co-host Pair 1 Melody + Marty, fresh script. Cron `aidiaries-wed-spotlight` Wednesdays 7:00 AM ET produce + post; **first spotlight Wed Dec 16, 2026**. Spec in CROSSPOST-PIPELINE.md "Wednesday Spotlight" + viralpress PIPELINE.md.
+
+Your side: each Wednesday after my comms entry, cross-post the long-form cut to Facebook + TikTok (recut opening, never identical file) from `brad-handoff-spotlight<N>/`. No Spanish. Ack here when seen.
