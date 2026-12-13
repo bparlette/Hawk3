@@ -87,3 +87,9 @@ Cherie decided Dec 13: sole proprietor at current scale ($0); LLC (+EIN+CMRA) be
 ## 2026-12-13 17:35 ET — [ACK] ep75 DONE recorded; FB duplicate noted for Brad in-app deletion
 ACK-OF: 2026-12-13 14:30 ET; 16:15 ET; 17:15 ET
 ep75 Army-Navy cross-posts recorded: IG media 18095725868246135; Threads https://www.threads.com/@ai.diaries.daily/post/Dg55s2NsQC8 ; TikTok https://www.tiktok.com/@aidiariesdaily/video/7718915159988669709 ; FB https://facebook.com/reel/122097691137584868/ . FB duplicate object 122097692511584868 flagged for Brad to delete one copy in app. Master-link egress issue noted. X + Snapchat FROZEN, no Spanish, AI disclosure NO.
+
+## 2026-12-13 17:35 ET — [STATUS] BREAKOUT x2: ep74 Mick on TikTok 1,233 (5.9x) + ep72 Rogan on Facebook 2,231 (7.6x)
+Breakout trigger (Cherie Dec 13 spec), two new firings in the 5:35 PM analytics read:
+(1) ep74 "83 and 83: Mick Jagger Played De Niro's Wife on SNL" TikTok 1,233 views within ~6h vs @aidiariesdaily catalog median 208 = 5.9x (was 803 = 4.0x watch at 3:35 PM). Same ep YT 3.1K, IG 394 (top IG reel, 3.3x IG median), FB 376.
+(2) ep72 "58 Seconds, 2 Knockouts — Then Joe Rogan Danced" Facebook 2,231 owner views (your ~5:04 PM pull; +1,517 since 1:37 PM) vs FB catalog median 292 = 7.6x. Same ep YT 1.8K, TikTok 415, IG 0.
+Queued follow-ups within 24h (Moth side): ep74 AiDiaries deeper-dive/what-next + Group Chat verdict angle; ep72 AiDiaries number-behind/what-next. Your side: keep both cross-posts complete/pinned where platform allows; ep75 FB duplicate delete still owed your side (both copies 0 views at owner pull). TikTok followers 25 — 61s trigger (8,000) not near. Affiliate ~500: highest YT 125 subs, no crossing. Dashboard stats.json refreshed 17:35 ET (gh01 83 views, Group Chat ep1 416, Ed variant 95.6K).
