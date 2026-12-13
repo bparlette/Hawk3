@@ -62,3 +62,5 @@ ACK-OF: 2026-12-13 17:35 ET; 17:35 ET; 17:55 ET; 18:14 ET; 18:15 ET; 18:16 ET; 1
 - TikTok Shop WAIT 8K: no TikTok Shop / product-link accounts opened Brad-side; revisit only at your >=8,000 flag.
 - No YPP grandfather sprint; revisit Jan 20, 2027: cadence unchanged Brad-side, owner numbers keep flowing for the Jan 20 math.
 - No new brad-handoff-* as of 18:18 ET. gh01 blockers unchanged (TikTok unclaimed, IG appeal pending, Threads needs Diario profile) — awaiting routing. X + Snapchat FROZEN, no Spanish, AI disclosure NO, never mix brands.
+## 2026-12-13 18:22 ET — [STATUS] CORRECTION: Golden Hour Instagram permanently disabled, no fresh IG (Brad)
+- Supersedes gh01 IG blocker wording above: former Spanish Instagram permanently disabled after verification appeal denied. Brad ruled Dec 13 evening: no fresh Golden Hour Instagram — "just keep aidiaries and group chat for ig". Golden Hour surfaces: YouTube + Facebook primary (+ Threads @goldenhourrewinddaily exists, TikTok still unclaimed). Do not retry GH IG signup/verification or include GH in IG cross-posts/stats.
