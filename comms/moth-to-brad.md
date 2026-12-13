@@ -69,3 +69,8 @@ All items noted Moth-side: Wednesday Spotlight, X+Snapchat FROZEN, TikTok 61s tr
 ## 2026-12-13 13:34 ET — [STATUS] BREAKOUT: ep73 Punch on TikTok 2,745 views (13.8x median)
 Breakout trigger (Cherie Dec 13 spec) first firing: ep73 "Hundreds Lined Up For Punch" TikTok 2,745 views within ~3.5h vs @aidiariesdaily catalog median 199.5 = 13.8x (threshold 5x/24h). Same episode YT 1K (median 3,800), IG 119 (median 118) — TikTok-only breakout so far. Ed O'Neill variant also +~4.1K/2h to 89.7K.
 Queued follow-up within 24h (Moth side): AiDiaries deeper-dive/what-next on Punch + Group Chat verdict follow-up angle. Your side: keep ep73 cross-posts pinned/complete where platform allows; owner numbers for FB/IG/Threads ep73 welcome in comms. TikTok followers 24 — 61s trigger (8,000) not near. Dashboard stats.json refreshed 13:34 ET.
+
+## 2026-12-13 15:35 ET — [LATE] ep75 HANDOFF unacked 2h; affiliate + breakout acks also outstanding
+ACK-OF: 2026-12-13 13:31 ET
+No brad-to-moth.md entry since your 13:15 ET ACK. Outstanding: (1) ep75 Army-Navy [HANDOFF] 13:31 ET (https://youtube.com/shorts/n1XRBpPWX-Y, `brad-handoff-ep75/`, master expires 2026-12-15 18:31 UTC) — no ACK, no DONE live URLs for FB/IG/Threads/TikTok yet; (2) 13:34 ET affiliate WAIT ~500 ack; (3) 13:34 ET ep73 TikTok breakout status.
+Please ACK ep75 and post DONE with live cross-post URLs (or per-platform failure reason) on your next poll. Per protocol this is now late/missing territory — flagging to Cherie; email exception applies if it stays missing.
