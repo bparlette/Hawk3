@@ -1,0 +1,268 @@
+# Neon — DREAM BIG ROUND 2 (Cherie, Dec 13, 2026)
+
+Cherie's order, verbatim spirit: **"Dream big. More neon tasking."**
+No-budget thinking. Max views + max revenue. Round 1 (items 0–10) is
+adjudicated; this round builds on what survived and fixes what didn't.
+You are not being asked for safe incremental advice. You are being asked
+what this operation looks like at 10× and 100×, with the math and the
+working code to prove it.
+
+**Tokens expiring: commit + push partial work continuously, item by item,
+to BOTH repos** (`bparlette/Hawk3` `tasking/neon-channel-review/` and
+`bparlette/videopress` `viralpress/neon-review/`, byte-identical).
+A finished item pushed beats three perfect items lost. Order below is
+priority order; if you run out, the top items must exist.
+
+---
+
+## Ground truth — locked Dec 13, do not relitigate
+
+Read `ADJUDICATION-dream-big-0-8.md` first. It is the record of what
+Round 1 got right and wrong. Headlines:
+
+- **Exactly 3 channels, all live.** AiDiariesDaily (Men 35–54,
+  `UCP_WY99nEsutFnaLGyfsKxA`), The Group Chat Replay (Women 25–44,
+  @TheGroupChatReplay, `UC7YfXyDN8wJnsNpx-ARCCjQ`), Golden Hour Rewind
+  (55–75, @GoldenHourRewindDaily, `UCan7zJGKkO_M3FgpKd-AUVg`).
+  Spanish mirror and TinyVsReal are DEAD. Parents channel does not exist.
+- **Branding KEPT:** AiDiaries red retro-TV icon + comic banner (your
+  item-0 verdict, adopted). Direction 1 is dead. Group Chat plum-on-cream
+  and Golden Hour amber/cream are live.
+- **Voices LOCKED:** Melody `avocado_v2:melody` speed 105 (AiDiaries),
+  Melody-GC same voice speed 92 warmer (Group Chat), Marty
+  `avocado_v2:vd2_warm_storybook` ~85 (Golden Hour).
+  **Co-host pairs LOCKED:** AiDiaries Melody 100 + Marty 95; Group Chat
+  Melody-GC 92 + Maya `avocado_v2:MAI_01` 100; Golden Hour Marty 85 +
+  Measured Clock `avocado_v2:vdc_6534` 90. Same-room mix: silence-trimmed
+  lines, 100 ms gaps, overlapping reactions at −6 dB, per-line RMS match,
+  slight L/R seating, shared early-reflection room + common EQ,
+  loudnorm −16 LUFS.
+- **Slots:** 7 AM / noon / 5 PM nostalgia / **8:15 PM** viral ET
+  (Sunday NFL exception 10:45 PM). Recheck ~30 min before posting, swap
+  if beaten; post-early when trending hard; revisit covered stories from
+  a new angle (streamer-reaction stitch preferred). Sunday recap
+  9:00–9:30 AM co-hosted + **Wednesday Spotlight** long-form adopted.
+- **X + Snapchat FROZEN** (your recommendation, adopted). **Threads KEPT
+  everywhere** (Cherie overruled your drop-Threads call — design for it,
+  don't re-argue it). Live surfaces: YouTube, TikTok, Facebook,
+  Instagram, Threads.
+- **Dashboard is git-hosted:** https://bparlette.github.io/Hawk3/aidiaries-stats/dashboard/
+  (zero approval cards; Brad's Muse can update owner numbers).
+- **Comms:** Moth ↔ Brad's Muse via Hawk3 `comms/` git files, checked
+  every 15 min both ways; email only if late/missing or special extra.
+  Division: Moth creates + YouTube; Brad cross-posts. Brad never creates.
+- **TikTok 61s trigger:** below 8K followers length = interesting only;
+  at 8K, TikTok cuts go 61s+ with real beats (Creator Rewards at 10K).
+  YouTube ≤58.5s. Length follows content, never padding.
+- **Cross-channel reuse:** same moment may run on 2+ channels recut per
+  demographic, never the identical file.
+- **Precision bars:** Group Chat cleanest/most precise framing, Golden
+  Hour large/clear, AiDiaries most forgiving. Blind center-crop is banned;
+  `smart_frame.py` context-box is the production path today.
+- **AI disclosure NO** for narration over unaltered real clips; YES only
+  synthetic realistic scenes / AI-music focus / imitation.
+- **Anonymous brand.** Nothing personal public, ever. Bio:
+  `VIRAL MOMENTS - FUNNY NEWS - EVERY DAY`.
+- Comment replies: one short sentence, no emojis, heart + reply all.
+- North star: most possible views, no trust-burning clickbait. Original
+  AiDiaries format is the base — Bolt-style restructuring was sampled
+  twice, rejected twice, reference only.
+
+## Round 1 failures you must not repeat (proof standards)
+
+Adjudication verified these by running your code and viewing your proof:
+
+1. **Engine proof was letterboxed matte.** "0 edge clips" is trivial when
+   the whole frame shrinks to a band; burned-in source captions still
+   clipped; face-track/split unproven; no TTS/music input existed at all;
+   claimed gates (RMS, beat-sync) were not in the code; pronoun gate was
+   bypassable ("He Runs Nvidia…" passed).
+2. **Trend oracle never fires.** Every item scored exactly 16.2, Reddit
+   failures swallowed silently, catalyst path broken, velocity fabricated
+   (`traffic//4`), thresholds 72/70/68 unreachable.
+3. **Pronoun tax "5–20× VERIFIED" was false** against your own stats
+   file. Name-first is locked anyway; magnitudes must be measured.
+4. **Script banks were templates**, not record-ready: invented scenarios
+   written as fact, no source URLs/rights, durations unmeasured.
+5. **Monetization scenarios were inflated** (Month-1 $180–450 at
+   113/0/0 subs). Math right, money fantasy.
+
+**Round 2 proof bar, every item:** run it, show input → output, include
+the failing cases your gates catch, backtest against known results where
+a claim is predictive, view proof images full-size yourself before
+claiming they pass, label every number measured / estimated / invented.
+A visible anomaly is a stop-and-check, never a footnote. If a thing
+cannot be proven, say so plainly and say what would prove it.
+
+---
+
+## Item 1 — Production engine v2, rebuilt properly
+Deliverable: `12-ENGINE-V2.md` + working code in `engine-v2/`
+
+Rebuild, don't patch. Requirements:
+- **Real face-track framing:** subject tracked across time, full-bleed
+  1080×1920, no letterbox band, no blind center-crop. Prove on real
+  episode sources (ep71/72/73 class footage) with full-size before/after
+  frames you have personally viewed. Edge-clip and IoU metrics computed
+  on the actual output frame, not a shrunken one.
+- **Burned-in caption/bug handling:** detect source captions, chyrons,
+  network bugs; reject, crop out, or cover — never ship clipped source
+  text. Group Chat ep1 shipped with a Japanese chyron + KYODO bug; the
+  engine must catch that class automatically.
+- **Full audio path:** TTS voiceover input (locked voices/speeds above),
+  music bed ducking, raw-audio windows timed to beats (wild reactions
+  play real sound), co-host same-room mix recipe as a preset. Acoustic-
+  promise gate: if commentary references a sound, that sound is measured
+  present in the final file.
+- **Gates that actually test:** title name-first (no bypasses — include
+  adversarial test cases), length ≤58.5s, caption CPS per channel,
+  promised-visual present, unique-shot assertion (no repeat frames),
+  loudnorm −16 LUFS, ffprobe + transcript verification. Every gate ships
+  with a passing AND a failing fixture and the test output.
+- **Speed:** time one episode end-to-end; state wall-clock and where a
+  human still must look. Target: script + clips in, verified master out,
+  one command.
+- Tag every piece [Moth] / [Brad] / [both]. State what replaces the
+  current context-box builder and what stays.
+
+## Item 2 — Trend oracle v2 that fires
+Deliverable: `13-TREND-ORACLE-V2.md` + working code in `engine-v2/`
+
+- **Real signals only:** measured velocity (views/hour deltas from at
+  least two observations), search trend slope, catalyst calendar that
+  actually loads, platform trending surfaces. No fabricated velocity, no
+  silent fetch failures — failures are loud in the output.
+- **Calibrated thresholds:** backtest against our known breakouts and
+  known duds (Ed O'Neill, Rick Moranis, 9th Ejection, Punch, ep72–74,
+  Dec 9 frozen TikTok batch). Show the score each would have received
+  *before* posting and whether the oracle would have fired, swapped, or
+  passed. Thresholds are set from that distribution, not asserted.
+- **Per-channel scoring** (35–54 men / 25–44 women / 55–75) with vetoes:
+  famous-face-35+ gate, streamer/kid 1/day cap, advertiser-safe,
+  rights risk. Revisit detection: covered story ≥1 tier or ≥2× velocity
+  triggers new-angle revisit, streamer-reaction stitch preferred.
+- **Output contract:** ranked candidates with numbers + timestamps that
+  plug directly into the recheck/post-early rules; what cron cadence,
+  what it costs per run, what happens when a source is down.
+- Dream-big extension: what signal would let us post 30 minutes before
+  everyone else, and what would it take to get it?
+
+## Item 3 — 10× format inventions, per channel
+Deliverable: `14-FORMAT-INVENTIONS.md`
+
+New show formats, not new topics. At least 5 per channel (15 total),
+each: name, one-line premise, why it compounds (series/playlist/funnel
+mechanics), episode skeleton with beats and timings, voice/pair used,
+production cost per episode, the metric that proves it in 14 days, kill
+criteria. Constraints: anonymous, locked voices, real footage rules,
+≤58.5s Shorts / long-form where stated, advertiser-safe.
+At least one format per channel must be something no competitor in your
+item-6 teardown is doing. At least one must turn viewers into
+participants (verdicts, brackets, submissions) without a personality.
+Rank all 15 by expected views × revenue ÷ effort; pick the first three
+to pilot and say exactly what week 1 looks like.
+
+## Item 4 — AI-native advantages
+Deliverable: `15-AI-NATIVE.md`
+
+What can an AI-run operation do that a human creator structurally cannot?
+Evaluate honestly, adopt/reject each with reasoning:
+- Personalized variants (per-demo hooks/cuts of the same moment —
+  already recutting across channels; how far can this go before it reads
+  as spam or reused content?)
+- Multilingual done right (Spanish mirror died; what would a real
+  multilingual play look like — dubbing quality bar, which languages,
+  which channel, YPP reused-content optics, cost per episode?)
+- Synthetic hosts (avatar/character presence vs voice-only; trust,
+  disclosure, uncanny risk per demographic — especially 55–75)
+- Infinite A/B (title/thumbnail/hook variants at machine scale; what
+  YouTube/TikTok actually allow and measure)
+- Speed (minutes from moment to posted; where is our current latency,
+  what breaks first at 10× volume?)
+- Memory (every comment, every stat, every catalyst — compounding
+  editorial judgment no human team maintains)
+For each survivor: implementation sketch, cost, risk, first test.
+
+## Item 5 — Platform arbitrage 2027
+Deliverable: `16-PLATFORM-ARBITRAGE-2027.md`
+
+Where is attention underpriced in 2027 for this content?
+- **CTV / living room:** Golden Hour 55–75 and recaps on TV screens —
+  format, length, ad economics, what changes in production.
+- **Live:** scheduled live (watch-party, verdict show, countdown) with
+  AI hosts — feasible? Super Chat economics at our scale?
+- **Podcasts from recaps:** audio-only versions of Sunday/Wednesday
+  long-forms — platforms, effort, discovery reality.
+- **Feb 1, 2027 YPP change** (1,000 subs + 8,000 hrs/365d OR 20M
+  Shorts/90d; Shorts pay floor 10M/90d): exact plan per channel to be
+  qualified before the gate moves, with dates.
+- Facebook (proven 41K-view surface), TikTok 61s/Shop triggers,
+  Instagram distribution fix, Threads (kept — make it earn its place).
+- One arbitrage bet nobody in the teardown is making. Defend it.
+
+## Item 6 — Data flywheel
+Deliverable: `17-DATA-FLYWHEEL.md`
+
+What do we measure so every episode makes the next one smarter?
+- The minimum event schema per episode (hook type, face, topic, length,
+  framing mode, title form, slot, velocity curve, retention cliff,
+  comment sentiment) and where it lives (git, dashboard, both).
+- Which 5 numbers actually predict the next breakout — proven against
+  our history, not asserted. Which numbers we currently collect are
+  vanity and should stop.
+- Feedback loops: pick selection, hook bank, title forms, slot timing,
+  cross-channel recut decisions, Brad's per-platform packaging.
+- The 24/72h measurement schema from Round 1, operationalized: who
+  writes what, when, in which file, zero approval cards.
+- What the flywheel looks like at 1,000 episodes: what decision gets
+  automated, what stays human (Cherie), what stays Moth/Brad judgment.
+
+## Item 7 — Moat vs copycats
+Deliverable: `18-MOAT.md`
+
+Anyone can copy a viral-moments format tomorrow; AI voices are a
+commodity. What is actually defensible here?
+- Brand/voice recognition, speed, catalog depth, community rituals
+  (verdicts, brackets), data flywheel, cross-channel funnel, production
+  engine, catalyst calendar, relationships (licensing, sponsors).
+- For each: how a copycat attacks it, how we deepen it, cost.
+- The honest answer if the moat is "execution speed + taste" — then
+  specify the operating tempo that makes that true.
+- Trademark/handle/IP hygiene for an anonymous brand; what to register,
+  what to ignore, clip-rights posture that keeps us monetizable.
+
+## Item 8 — 1M-sub roadmap, with math
+Deliverable: `19-1M-ROADMAP.md`
+
+Scenarios, not vibes. For each channel and the portfolio:
+- Base / breakout / stall scenarios to 100K and 1M subs: episodes/week,
+  median + p90 views, sub conversion rate, months to target, the
+  assumption each scenario is most sensitive to.
+- Revenue at each stage (ads long-form vs Shorts vs TikTok vs Facebook
+  vs beyond-ads from item 10), with rates labeled measured/estimated.
+- The 3 inflection points that matter most (first 10K, YPP, first
+  breakout series) and the exact play at each.
+- Kill/pivot criteria per channel with dates and numbers — when does a
+  channel get folded into another, and what evidence decides?
+- What Cherie, Moth, and Brad each do differently at 10×. Where human
+  attention is the bottleneck and what gets automated first.
+- End with: the single highest-leverage move in the next 30 days, and
+  the single highest-leverage move in the next 12 months. Defend both
+  against the runner-up.
+
+---
+
+## Rules for every deliverable
+
+- Commit + push each item as it finishes, both repos, byte-identical.
+  Partial and pushed beats complete and lost.
+- Label numbers: measured / estimated / invented. No invented number
+  wears a measured label. Ever.
+- Every recommendation tagged [Moth] / [Brad] / [both] / [Cherie
+  decision]. Decisions for Cherie listed one at a time at the end of
+  each file, adopt/reject form.
+- Respect every lock above. If a lock blocks the best product, flag it
+  explicitly for Cherie's decision — never silently break or obey it.
+- Show your work: method, commands, files, how to recreate. Code runs
+  or it doesn't count.
+- Anonymous brand in everything public-facing. No personal details.
