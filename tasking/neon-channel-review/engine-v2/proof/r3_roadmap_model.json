@@ -1,0 +1,196 @@
+{
+  "label": "ALL_TRAJECTORIES_ARE_MODELED",
+  "measured_dec13_anchor": {
+    "yt_aid_subs": 125,
+    "yt_gc_subs": 1,
+    "yt_gh_subs": 2,
+    "tt_followers": 25,
+    "ig_followers": 3,
+    "th_followers": 1,
+    "total_network_subs_followers": 157,
+    "recap1_yt_views": 3
+  },
+  "scenarios": [
+    {
+      "scenario": "Baseline_Grind_0.2_brk_wk",
+      "inputs": {
+        "breakouts_per_wk": 0.2,
+        "avg_breakout_views": 15000,
+        "outlier_per_mo": 0.0,
+        "outlier_views": 0,
+        "sub_per_view_conv": 0.0014,
+        "base_wk_views": 100000
+      },
+      "months_to_1k_yt_subs": 4,
+      "months_to_10k_network": 12,
+      "months_to_100k_network": null,
+      "months_to_100k_yt": null,
+      "months_to_1m_network": null,
+      "checkpoints": {
+        "month_3": {
+          "network_followers_est": 2126,
+          "yt_subs_est": 865,
+          "monthly_views_est": 502626
+        },
+        "month_6": {
+          "network_followers_est": 4415,
+          "yt_subs_est": 1727,
+          "monthly_views_est": 598677
+        },
+        "month_12": {
+          "network_followers_est": 10205,
+          "yt_subs_est": 3921,
+          "monthly_views_est": 847424
+        },
+        "month_24": {
+          "network_followers_est": 27482,
+          "yt_subs_est": 10533,
+          "monthly_views_est": 1267624
+        },
+        "month_36": {
+          "network_followers_est": 44522,
+          "yt_subs_est": 17197,
+          "monthly_views_est": 1267624
+        },
+        "month_60": {
+          "network_followers_est": 73015,
+          "yt_subs_est": 28744,
+          "monthly_views_est": 1267624
+        }
+      }
+    },
+    {
+      "scenario": "Steady_Breakout_1.0_brk_wk",
+      "inputs": {
+        "breakouts_per_wk": 1.0,
+        "avg_breakout_views": 45000,
+        "outlier_per_mo": 0.25,
+        "outlier_views": 250000,
+        "sub_per_view_conv": 0.0018,
+        "base_wk_views": 110000
+      },
+      "months_to_1k_yt_subs": 2,
+      "months_to_10k_network": 7,
+      "months_to_100k_network": 33,
+      "months_to_100k_yt": null,
+      "months_to_1m_network": null,
+      "checkpoints": {
+        "month_3": {
+          "network_followers_est": 4519,
+          "yt_subs_est": 1763,
+          "monthly_views_est": 878420
+        },
+        "month_6": {
+          "network_followers_est": 9819,
+          "yt_subs_est": 3759,
+          "monthly_views_est": 1088219
+        },
+        "month_12": {
+          "network_followers_est": 23903,
+          "yt_subs_est": 9096,
+          "monthly_views_est": 1629966
+        },
+        "month_24": {
+          "network_followers_est": 68811,
+          "yt_subs_est": 26270,
+          "monthly_views_est": 2591238
+        },
+        "month_36": {
+          "network_followers_est": 113985,
+          "yt_subs_est": 43914,
+          "monthly_views_est": 2591238
+        },
+        "month_60": {
+          "network_followers_est": 189520,
+          "yt_subs_est": 74487,
+          "monthly_views_est": 2591238
+        }
+      }
+    },
+    {
+      "scenario": "Punch_Class_3.0_brk_wk_Compounding",
+      "inputs": {
+        "breakouts_per_wk": 3.0,
+        "avg_breakout_views": 75000,
+        "outlier_per_mo": 0.65,
+        "outlier_views": 550000,
+        "sub_per_view_conv": 0.0022,
+        "base_wk_views": 120000
+      },
+      "months_to_1k_yt_subs": 1,
+      "months_to_10k_network": 3,
+      "months_to_100k_network": 15,
+      "months_to_100k_yt": 27,
+      "months_to_1m_network": null,
+      "checkpoints": {
+        "month_3": {
+          "network_followers_est": 14130,
+          "yt_subs_est": 5368,
+          "monthly_views_est": 2313019
+        },
+        "month_6": {
+          "network_followers_est": 31308,
+          "yt_subs_est": 11842,
+          "monthly_views_est": 2889446
+        },
+        "month_12": {
+          "network_followers_est": 77121,
+          "yt_subs_est": 29205,
+          "monthly_views_est": 4333683
+        },
+        "month_24": {
+          "network_followers_est": 223936,
+          "yt_subs_est": 85356,
+          "monthly_views_est": 6992700
+        },
+        "month_36": {
+          "network_followers_est": 373279,
+          "yt_subs_est": 143668,
+          "monthly_views_est": 6992700
+        },
+        "month_60": {
+          "network_followers_est": 622988,
+          "yt_subs_est": 244711,
+          "monthly_views_est": 6992700
+        }
+      }
+    }
+  ],
+  "ypp_longform_watch_hours_sensitivity": [
+    {
+      "longform_views_per_ep": 25,
+      "avg_watch_min": 7.0,
+      "monthly_watch_hours": 25.3,
+      "months_to_4000_hrs": 158.2,
+      "hits_4000h_inside_12mo_rolling_window": false
+    },
+    {
+      "longform_views_per_ep": 150,
+      "avg_watch_min": 7.0,
+      "monthly_watch_hours": 151.7,
+      "months_to_4000_hrs": 26.4,
+      "hits_4000h_inside_12mo_rolling_window": false
+    },
+    {
+      "longform_views_per_ep": 350,
+      "avg_watch_min": 7.0,
+      "monthly_watch_hours": 354.0,
+      "months_to_4000_hrs": 11.3,
+      "hits_4000h_inside_12mo_rolling_window": true
+    },
+    {
+      "longform_views_per_ep": 750,
+      "avg_watch_min": 7.0,
+      "monthly_watch_hours": 758.6,
+      "months_to_4000_hrs": 5.3,
+      "hits_4000h_inside_12mo_rolling_window": true
+    },
+    {
+      "longform_views_per_ep": 1500,
+      "avg_watch_min": 7.0,
+      "monthly_watch_hours": 1517.2,
+      "months_to_4000_hrs": 2.6,
+      "hits_4000h_inside_12mo_rolling_window": true
+    }
+  ]
+}
