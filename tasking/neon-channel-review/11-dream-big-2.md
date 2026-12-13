@@ -319,6 +319,175 @@ End each file with [Cherie decision] items one at a time, adopt/reject.
 
 ---
 
+## Item 10 — Revenue implementation, deep-dive (Cherie, Dec 13, 2026)
+
+Cherie: "Task it more detail and implementation for revenue." Round 1
+item 10 triage was directionally right (kill generic merch, clip
+sublicensing — we do not own underlying rights — live shopping, early
+memberships) but thresholds were outdated, money was invented, and
+Day-1 affiliate routing contradicted item 9's own verified link rules.
+This item is the implementation plan Moth/Brad/Cherie execute step by
+step. A strategy essay without exact steps, owners, triggers, and
+measured numbers fails the item.
+
+Deliverable: `21-REVENUE-IMPLEMENTATION.md` (commit + push as sections
+finish, both repos, byte-identical — do not hold the whole file).
+
+### Corrected eligibility triggers — verify each against the platform's
+### own current terms page, cite URL + date checked
+
+Do not repeat Round 1's stale numbers. Starting points from Moth's
+adjudication, each to re-verify and cite:
+- **TikTok Shop US: 1,000 followers to apply** (pilot), graduate at
+  5,000 + 30 days — NOT 5,000 to enter, and no need to wait for the
+  8K-follower 61s Creator Rewards trigger. State exact seller vs
+  affiliate-creator paths, which one fits an anonymous brand with no
+  face on camera, product-category restrictions, and what "original
+  tabletop demo" content would actually require per week.
+- **YouTube Shopping: 500 subs + expanded YPP** (since Mar 2026) —
+  NOT 10,000. State exact expanded-YPP requirements per channel and
+  which of the 3 channels hits it first on current trajectory.
+- **Amazon Associates: ~500 organic followers** generally wanted at
+  social review; we are ~117 YT subs / ~23 TikTok followers today —
+  rejection risk is real. State the exact review criteria, what
+  happens on rejection (reapply window, account standing), the
+  3-qualifying-sales-in-180-days rule, and whether to apply now or
+  wait for ~500. This is a [Cherie decision] with the risk spelled out.
+- Every other program you recommend (Impact/Storyworth/Ancestry/
+  Frndly TV or similar, Facebook Content Monetization, Super Thanks,
+  TikTok Creator Rewards): exact eligibility, exact application path,
+  exact payout threshold/method, cited. No program without a terms URL.
+
+### Exact account setup steps, in order
+
+For each surviving revenue stream, a numbered checklist a person can
+follow without researching anything else:
+- Account name/handle to register (anonymous brand only — propose
+  names, flag [Cherie decision] where a name is being chosen).
+- Whose identity/tax info the account requires (see tax section —
+  never assume; list exactly which fields: legal name, SSN/EIN,
+  address, bank account, W-9/W-8) and at which step it is demanded.
+- Verification steps (phone, ID, address, follower-count review),
+  expected wait times labeled measured/estimated, rejection paths.
+- Settings to choose at setup (payout method, tax interview answers
+  that affect withholding, link format, disclosure defaults).
+- Order of operations across streams: what must exist before what
+  (e.g. link hub before affiliate applications that ask for a website;
+  entity/EIN decision before accounts that lock the tax identity).
+- Owner tag per step: [Moth] / [Brad] / [Cherie] — anything requiring
+  her legal identity, bank, or signature is [Cherie], never delegated.
+
+### Affiliate routing that actually clicks
+
+Round 1 flaw, do not repeat: affiliate URLs in Shorts pins/descriptions
+are **non-clickable** (verified item 9: Shorts URLs non-clickable since
+Aug 31, 2023; @mentions in Shorts comments ARE clickable; long-form
+URLs clickable with advanced features). Design only routes that work:
+- **Long-form descriptions** (Sunday recap + Wednesday spotlight):
+  exact placement template, above-the-fold lines, FTC disclosure
+  wording verbatim, how many links before it looks spammy, UTM scheme.
+- **Profile/bio links** per surface (YT channel links, TikTok bio,
+  IG/FB/Threads): what each surface allows today, cited; one hub link
+  vs direct links, with the click-loss math labeled estimated.
+- **FB/IG hub:** Facebook posts/Reels descriptions and IG bio/story
+  link mechanics that are actually clickable; Brad-owned surfaces,
+  so specify exactly what Brad pastes where per episode.
+- **Link hub decision:** Cloudflare Pages hub vs profile-links-only —
+  exact build spec if hub (domain name options [Cherie decision],
+  pages, UTM convention, analytics, cost measured), or the case
+  against. No hub that exists only to hold dead links.
+- Per-channel product-category fit: generic category links only,
+  **no implied celebrity endorsement ever**, FTC disclosure on every
+  placement. List 5 concrete starter categories per channel with
+  example products and commission rates cited from program pages —
+  rates labeled measured (published) vs estimated (payout reality).
+
+### Product builds — trivia/calendar specs
+
+Clean-IP products only (no celebrity likeness, no show/film IP, no
+lyrics). For each of: retro trivia (digital), printable/desk calendar,
+and any product you add:
+- Exact spec: format, page/question count, dimensions, file type,
+  print-on-demand vs digital delivery, platform (Etsy/Gumroad/Amazon
+  KDP/other) with cited fees and payout terms.
+- Production plan: who generates content, fact-verification method
+  (every trivia answer sourced — proven/likely labels as item 9),
+  design assets needed, hours estimated per product labeled estimated.
+- IP hygiene checklist per product: trademark search steps, what
+  "retro/nostalgia" claims are safe, disclaimer wording.
+- Pricing with math shown: price, platform cut, POD cost, margin per
+  unit — every input cited or labeled estimated. Break-even units.
+- Launch trigger: build now vs Q4 vs kill, tied to audience size —
+  [Cherie decision] with the numbers in front of her.
+
+### Sponsorship: pitch + rate-card math
+
+- Rate card derived from measured inputs only: our actual view counts
+  (cite dashboard/stats record), published CPM ranges for comparable
+  anonymous/AI-voiced channels cited by source, formula shown.
+  Scenarios at current / 10× / 100× views, each labeled estimated.
+- Exact trigger to start pitching (e.g. average views/video threshold)
+  and why earlier pitching burns the contact — or the case for earlier.
+- Outbound pitch template verbatim: subject lines, body, media-kit
+  contents, what proof numbers we can honestly claim today vs later.
+- Target list categories (not invented brand names as commitments):
+  which advertiser categories fit Men 35–54 / Women 25–44 / 55–75
+  nostalgia audiences, network vs direct, who owns outreach [Brad/Moth].
+- Disclosure + brand-safety rules: AI-voice disclosure to sponsors,
+  category exclusions, no implied celebrity endorsement in ad reads.
+
+### Newsletter setup, with real costs
+
+- Platform comparison (beehiiv vs alternatives): free-tier limits
+  cited (beehiiv free ≤2,500 subs), the fact Boosts need a **paid
+  plan ~$49/mo** (Round 1 omitted this), exact price at each tier.
+- CAN-SPAM physical address requirement: CMRA/virtual mailbox options
+  with measured prices ($15–20/mo range to verify), what address type
+  is compliant, whose name it is in [Cherie decision].
+- Brand name + domain [Cherie decision], signup routing that clicks
+  (long-form description + profile links only — no Shorts dead links),
+  welcome sequence spec, weekly issue format tied to recap content,
+  production hours/week labeled estimated.
+- Start trigger: now vs at first $100/mo vs at a sub threshold,
+  with cost-per-month-until-revenue math shown.
+
+### Tax / entity questions for Cherie
+
+A decision list, not advice dressed as fact. Flag that final calls are
+hers/with her CPA; your job is exact questions with consequences:
+- Sole proprietor (SSN) vs LLC/EIN for affiliate/sponsor accounts:
+  what each platform demands, privacy exposure of a home address/SSN
+  on forms, anonymity implications for the brand.
+- Which accounts lock tax identity at signup vs allow later change.
+- 1099 thresholds per program, sales-tax handling on digital/POD
+  products per platform (who collects/remits, cited).
+- Record-keeping spec: what Moth logs per payout (date, program,
+  gross, fees) so tax time is a spreadsheet, not an excavation.
+- Each question in adopt/reject or A/B form, one at a time, with the
+  cost of each option. No question whose answer doesn't change a step.
+
+### Week-by-week first-dollar plan
+
+- Week 1 through first dollar, then to $100/mo, then $1K/mo: each
+  week lists exact tasks, owner [Moth]/[Brad]/[Cherie], dependency,
+  and the trigger that unlocks the next step (follower/sub/view
+  thresholds from the corrected eligibility section, not dates alone).
+- Every revenue figure labeled measured / estimated / invented, with
+  the formula and inputs visible. Round 1's "$100/mo months 1–2,
+  $1K months 3–6" style claims without CTR/EPC inputs fail the item.
+- Kill criteria per stream: if X hasn't produced Y by trigger Z,
+  stop and reallocate the hours — stated in advance.
+- Hours/week per owner at each stage, so Cherie sees the true cost
+  in attention, not just dollars.
+
+End the file with [Cherie decision] items one at a time, adopt/reject:
+affiliate accounts now vs ~500 followers (whose name/tax), TikTok Shop
+at 1K with tabletop demos vs keep 8K/no-tabletop, link hub vs profile
+links, newsletter + CMRA now vs later, trivia/calendar now/Q4/kill,
+sponsor pitch trigger, entity/EIN path.
+
+---
+
 ## Rules for every deliverable
 
 - Commit + push each item as it finishes, both repos, byte-identical.
