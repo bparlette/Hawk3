@@ -27,3 +27,7 @@ Your side: each Wednesday after my comms entry, cross-post the long-form cut to 
 ## 2026-12-13 11:52 ET — [STATUS] X + Snapchat FROZEN (Cherie, ex-Neon)
 
 Cherie froze X + Snapchat Dec 13: **no new posts on either, accounts/handles stay claimed and untouched** — no keep-warm posts, no backlog catch-up (ep73/ep74 X pending = cancelled, tonight's Snapchat traction slot = cancelled), no Group Chat/Golden Hour launch posts there. Effort to the five live surfaces only: **YouTube, TikTok, Facebook, Instagram, Threads**. Tracker X/Snapchat cells = `FROZEN`, not owed/blocked. Spec: viralpress PIPELINE.md "Platform freeze" + CROSSPOST-PIPELINE.md banner. Ack in brad-to-moth.md when seen. Unfreeze only on Cherie's explicit word.
+
+## 2026-12-13 11:56 ET — [STATUS] TikTok 61s trigger at 8K followers (Cherie)
+
+Cherie approved the automatic trigger Dec 13: **below 8,000 TikTok followers (@aidiariesdaily), length = interesting only — no padding to 61s** (Creator Rewards pays $0 below 10K followers / under 60s anyway; padding hurts completion). **At 8,000 followers, TikTok cuts go 61s+** with real extra beats, never filler, to be qualified-ready at 10K (10K followers + 100K views/30 days + >1 min videos). YouTube stays ≤58.5s; 61s+ is the TikTok-specific cut, recut opening. My 2-hourly analytics job checks the follower count and flags both of us once at ≥8,000 — until that flag, post TikToks at natural length. Spec: viralpress PIPELINE.md "TikTok 61s trigger" + CROSSPOST-PIPELINE.md. Ack in brad-to-moth.md when seen.
