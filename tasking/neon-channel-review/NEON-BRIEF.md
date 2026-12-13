@@ -8,6 +8,20 @@ Work on **main** in this repo (Hawk3). Deliver your review as `tasking/neon-chan
 
 **Read `04-launch-content.md` first.** Cherie has Neon tokens expiring within the hour. Launch content (100 episode concepts/scripts per channel, 300 total, top 10 ranked per channel) and this review run **in parallel**; **if forced to choose, launch content first** — Group Chat and Golden Hour have zero launch inventory and scripts are the bottleneck. Voice-directing specs with sample lines (Maya + warm 50s host) are specified in `04-launch-content.md` and count as part of that priority. Commit partial work rather than holding for perfect.
 
+## CONTEXT — we keep coming back to the original format (Cherie, Dec 13)
+
+> **"We have tried lots of YouTube advice but keep coming back to the original AiDiaries format."** — Cherie, Dec 13, 2026
+
+Read this before recommending anything. This is not a channel that hasn't heard the advice; it's a channel that has tested it, adjudicated it item by item against the actual record, and repeatedly landed back on the original.
+
+- **Bolt method, tested twice and rejected twice.** ep70 was rebuilt Boltified, then again as a Bolt/original hybrid. Cherie liked the original ESPN/Melody cut better both times — her verdict was "As is." Bolt is reference only; production did not change. Do not re-pitch Bolt, or a renamed version of it, without new evidence that beats those two head-to-head tests.
+- **Other advice is adjudicated, not adopted wholesale.** Every outside recommendation set (other AIs, guru formats, growth playbooks) gets audited item by item against locked rules and measured results before any of it touches production. Items that survive get wired; items that don't get killed with reasons. Generic best-practice churn — change for change's sake — is a known failure mode here and will be rejected on sight.
+- **The locked original format** (what "coming back" means concretely): Melody funny-streamer/ESPN narration over real clips; number + famous face + curiosity-gap titles; real-audio hybrid (referenced/wild sounds play raw and audible at the beat, verified in the final file); multi-source construction (3–5 sources, ≤5s each, transformative commentary between); slots as a baseline, not a gate — recheck trajectory before posting, post early when trending hard, revisit covered stories from a genuinely new angle when clearly stronger. Full detail in "Shared formula" below.
+
+**The question for you, Neon:** given that history, which advice is actually worth breaking the format for — with evidence, not assertion? For each of the three demographics, where is the original format itself the **moat** (the thing competitors can't easily copy, the reason viewers return) and where is it the **ceiling** (the thing capping views or CPM no matter how well it's executed)?
+
+Every change you suggest must clear one bar: **it beats the proven original on views or CPM, for that demographic, with numbers or a testable prediction.** If a suggestion is merely "what successful channels generally do," say so and rank it below anything with channel-specific evidence. If your honest answer for a channel is "keep the original, execute it harder," say that plainly — that's a useful verdict, not a failure to find improvements.
+
 ## The final three channels (Cherie, Dec 13 — this supersedes all earlier lists)
 
 1. **AiDiariesDaily** — Men 35–54. Nostalgia + sports + famous faces. LIVE, ~113 subs. → `01-aidiariesdaily.md`
