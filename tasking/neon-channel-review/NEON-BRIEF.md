@@ -70,3 +70,14 @@ Parents 30–44 is NOT a channel. One-line future option only — don't spend re
 - `06-two-muse-setup.md` — Moth creates + YouTube, Brad's Muse cross-posts; tag recommendations [Moth]/[Brad]/[both].
 - `07-video-critique.md` — **after launch content**: watch AiDiariesDaily videos, per-video framing/zoom/beat-sync critique with timestamps, mechanical framing rules, per-demographic precision bar (Group Chat cleanest).
 - `branding/` — Group Chat avatar/banner (live) + 3 AiDiariesDaily design directions (not posted; Cherie asked to see designs only). Golden Hour has no branding yet — spec it.
+
+## Cross-channel reuse (Cherie, Dec 13, 2026 — added after pack shipped)
+
+> "Sometimes the same video can go in both places." — Cherie, Dec 13, 2026
+
+- **Allowed:** the same moment may run on 2+ of our 3 channels when it genuinely fits multiple demographics — e.g. Punch on AiDiariesDaily (Men 35–54) + The Group Chat Replay (Women 25–44), possibly Golden Hour (55–75). Fit is judged per demographic, never assumed.
+- **NEVER the identical file** (YouTube reused-content risk + demographic fit). Every channel gets its own recut: voice (Melody / Maya / warm 50s host), framing precision bar (Group Chat cleanest — no half-off-screen subjects), hook, title, captions, and verdict angle are each channel's own. Same source moment, separately made episode.
+- **Counting:** each channel's version counts toward that channel's daily baseline/caps independently.
+- **Logging:** cross-channel reuse is logged in the episode notes (moment, channels, what changed per channel).
+
+**Neon ask:** in the LAUNCH-100 lists, flag which concepts are cross-channel candidates (fit 2+ demographics) and spell out what changes per demographic — voice, framing precision, hook, title, captions, verdict angle — so one strong moment can be planned as two or three distinct episodes, not one file posted twice.

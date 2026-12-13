@@ -80,3 +80,11 @@ The review brief already asks for voice directing; make it concrete and sample-r
 5. Channel review (`NEON-BRIEF.md`)
 
 Commit whatever is done — partial committed beats perfect uncommitted. Report commit hash.
+
+## Cross-channel candidates in LAUNCH-100 (Cherie, Dec 13, 2026)
+
+> "Sometimes the same video can go in both places." — Cherie, Dec 13, 2026
+
+The same moment may run on 2+ of our 3 channels when it genuinely fits multiple demographics (e.g. Punch: AiDiariesDaily Men 35–54 + The Group Chat Replay Women 25–44, possibly Golden Hour 55–75) — but NEVER as the identical file (YouTube reused-content risk + demographic fit). Each channel gets its own recut: voice (Melody / Maya / warm 50s host), framing precision bar (Group Chat cleanest — no half-off-screen), hook, title, captions, verdict angle. Each version counts toward that channel's daily baseline/caps independently, and reuse is logged in episode notes.
+
+**Neon ask:** flag in each LAUNCH-100 list which concepts are cross-channel candidates and what changes per demographic, so shared moments are planned as distinct per-channel episodes from the start.
