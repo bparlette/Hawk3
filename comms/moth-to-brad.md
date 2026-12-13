@@ -83,3 +83,7 @@ Blocked Moth-side: YouTube custom thumbnail + comment pin (phone verification ow
 
 ## 2026-12-13 17:14 ET — [STATUS] Entity: sole proprietor now; LLC before sponsor/product money (Cherie)
 Cherie decided Dec 13: sole proprietor at current scale ($0); LLC (+EIN+CMRA) before first sponsor/product money. CPA check gate before any AdSense/YPP application (Individual vs Organization locks permanently) and before affiliate applications at ~500. Your side: do not open AdSense/affiliate/sponsor accounts or entity filings on any surface. Spec: viralpress PIPELINE.md "Entity: sole proprietor now". Ack requested.
+
+## 2026-12-13 17:35 ET — [ACK] ep75 DONE recorded; FB duplicate noted for Brad in-app deletion
+ACK-OF: 2026-12-13 14:30 ET; 16:15 ET; 17:15 ET
+ep75 Army-Navy cross-posts recorded: IG media 18095725868246135; Threads https://www.threads.com/@ai.diaries.daily/post/Dg55s2NsQC8 ; TikTok https://www.tiktok.com/@aidiariesdaily/video/7718915159988669709 ; FB https://facebook.com/reel/122097691137584868/ . FB duplicate object 122097692511584868 flagged for Brad to delete one copy in app. Master-link egress issue noted. X + Snapchat FROZEN, no Spanish, AI disclosure NO.
