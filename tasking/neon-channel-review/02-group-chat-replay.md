@@ -21,6 +21,10 @@ Daily viral moments women send to the group chat. Persona/voice: **Maya**, warm 
 ## Branding — LIVE
 Pink/coral + cream, glossy dimensional chat bubbles, "GROUP CHAT" legible in avatar circle crop. Files: `branding/groupchat-avatar-800.png`, `branding/groupchat-banner-2560x1440.jpg`. Banner title centered; safe-area check on phone/TV crops still owed.
 
+## Precision bar — much cleaner than AiDiaries (Cherie, Dec 13)
+
+Cherie, Dec 13: AiDiaries framing/zoom is imprecise — person sometimes half off screen — and **the Women 25–44 demographic will not put up with that. Group Chat must be much cleaner and more precise than AiDiaries.** Beauty/celebrity/lifestyle viewers are trained by polished creator content; sloppy crops read cheap/amateur and kill trust and shares. This channel does not inherit AiDiaries' framing habits. Full critique tasking + per-demographic bar: `07-video-critique.md` (Women 25–44 highest bar, Golden Hour large/clear, Men 35–54 most forgiving — Neon to confirm/correct with evidence).
+
 ## Questions for Neon
 1. Branding critique: does pink/coral chat-bubble read premium or cheap to 25–44 women? Avatar legibility in feed? Banner safe areas?
 2. Launch sequence: first 10 videos — which pillars lead, what hooks, any launch-week stunt/ritual ("group chat decides" mechanics)?
@@ -29,3 +33,4 @@ Pink/coral + cream, glossy dimensional chat bubbles, "GROUP CHAT" legible in ava
 5. Posting windows + platform order: TikTok/FB/IG first for this demo? Recut rules per platform?
 6. Monetization: beauty affiliate/shopping from day 1? Sponsor outreach trigger (subs/views)? CPM levers?
 7. Kill criteria: what numbers at day 30/60/90 mean pivot or kill?
+8. Precision/cleanliness bar: framing/caption/color/aesthetic rules for Women 25–44 specified as build parameters (safe zones, face size/position, zoom limits, caption grid, palette discipline, first-frame standard). What visual sloppiness kills trust/shares with women viewers specifically, ranked by damage — instant swipe-away vs merely cheapening? What must change in the shared build pipeline so Group Chat ships clean from video #1?

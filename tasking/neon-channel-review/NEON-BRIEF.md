@@ -8,6 +8,8 @@ Work on **main** in this repo (Hawk3). Deliver your review as `tasking/neon-chan
 
 **Read `04-launch-content.md` first.** Cherie has Neon tokens expiring within the hour. Launch content (100 episode concepts/scripts per channel, 300 total, top 10 ranked per channel) and this review run **in parallel**; **if forced to choose, launch content first** — Group Chat and Golden Hour have zero launch inventory and scripts are the bottleneck. Voice-directing specs with sample lines (Maya + warm 50s host) are specified in `04-launch-content.md` and count as part of that priority. Commit partial work rather than holding for perfect.
 
+**Next after launch content: `07-video-critique.md`.** Cherie, Dec 13: AiDiaries framing/zoom is imprecise — person sometimes half off screen. Watch the actual channel videos (links in 07), critique per-video with timestamps, and deliver mechanical framing rules. Includes the per-demographic precision bar: Women 25–44 will not tolerate sloppy framing — Group Chat must be much cleaner and more precise than AiDiaries; Golden Hour large/clear; Men 35–54 most forgiving.
+
 ## CONTEXT — we keep coming back to the original format (Cherie, Dec 13)
 
 > **"We have tried lots of YouTube advice but keep coming back to the original AiDiaries format."** — Cherie, Dec 13, 2026
@@ -64,4 +66,7 @@ Parents 30–44 is NOT a channel. One-line future option only — don't spend re
 
 - `01-aidiariesdaily.md`, `02-group-chat-replay.md`, `03-golden-hour.md` — per-channel briefs with current state, numbers, locked rules, and open questions.
 - `04-launch-content.md` — **PRIORITY**: 100 launch concepts/scripts per channel (300 total), top 10 ranked each, voice-directing specs with sample lines. Tokens expiring — this first if forced to choose.
+- `05-prompt-reduction.md` — script away accept/approval prompts; design the automation.
+- `06-two-muse-setup.md` — Moth creates + YouTube, Brad's Muse cross-posts; tag recommendations [Moth]/[Brad]/[both].
+- `07-video-critique.md` — **after launch content**: watch AiDiariesDaily videos, per-video framing/zoom/beat-sync critique with timestamps, mechanical framing rules, per-demographic precision bar (Group Chat cleanest).
 - `branding/` — Group Chat avatar/banner (live) + 3 AiDiariesDaily design directions (not posted; Cherie asked to see designs only). Golden Hour has no branding yet — spec it.
