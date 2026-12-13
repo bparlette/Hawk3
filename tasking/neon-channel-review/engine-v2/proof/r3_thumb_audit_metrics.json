@@ -1,0 +1,30 @@
+{
+  "wcag_contrast": {
+    "white_on_scrim_#111114": 18.85,
+    "aid_yellow_#FFD400_on_scrim_#111114": 13.17,
+    "gc_blush_#FFB3C7_on_scrim_#111114": 11.24,
+    "gh_cream_#FFE8B0_on_scrim_#111114": 15.64,
+    "aid_pill_white_on_#E10600": 4.97,
+    "gc_pill_white_on_#5E2750": 11.16,
+    "gh_pill_white_on_#C97800_if_used": 3.4,
+    "gh_pill_dark_#1B1204_on_#C97800": 5.44
+  },
+  "colorblind_strip_rgb_distance": {
+    "normal_aid_vs_gh": 116.5,
+    "deuteranopia_aid_vs_gh": 29.3,
+    "protanopia_aid_vs_gh": 66.6,
+    "normal_aid_vs_gc": 157.0,
+    "protanopia_aid_vs_gc": 102.4
+  },
+  "geometry_audit": {
+    "subject_band_px": "y=190..1150 (h=960, 50.0% of frame height)",
+    "logo_bug_pill_px": "158x78 = 12,324 px^2 (1.19% of 960x1080 band = zero face theft when y<190)",
+    "headline_bottom_px": 1622,
+    "yt_mobile_chrome_typical_top_px": "y=1590 (82.8%) on 1-line title; y=1500 (78.1%) on 2-line title + pill",
+    "overlap_risk_on_2line_yt_title_px": 122
+  },
+  "proofs": {
+    "phone_grid": "/Users/braidpairlette/.gemini/antigravity/scratch/Hawk3/tasking/neon-channel-review/engine-v2/proof/r3_thumb_grid_phone.jpg",
+    "ui_and_colorblind": "/Users/braidpairlette/.gemini/antigravity/scratch/Hawk3/tasking/neon-channel-review/engine-v2/proof/r3_thumb_grid_ui_cb.jpg"
+  }
+}
