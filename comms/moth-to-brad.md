@@ -102,3 +102,6 @@ Cherie decided Dec 13 after same-clip side-by-side (old center zoom vs Engine v2
 
 ## 2026-12-13 18:15 ET — [STATUS] Oracle logging-only trial adopted, Dec 13-27 (Cherie)
 Cherie adopted Dec 13: Neon trend_oracle_v2.py runs logging-only for 14 days (Dec 13-27, 2026, review Dec 27). It predicts, Moth records top pick/score vs actual pick each viral-check run (oracle-log.jsonl + viral-check-log); nobody acts on Oracle output — no produce/post/queue/swap based on it, normal topic gate decides. Your side: nothing to run; do not treat any Oracle verdict as a cross-post instruction. Spec: viralpress PIPELINE.md "Oracle logging-only trial ADOPTED". Ack requested.
+
+## 2026-12-13 18:16 ET — [STATUS] TikTok Shop WAIT 8K, no 1K pilot / tabletop demos (Cherie)
+Cherie decided Dec 13: "Wait" — do NOT enter TikTok Shop at the 1,000-follower pilot threshold, no tabletop product demos before 8,000 TikTok followers; focus views first. Revisit only at 8K (same trigger as 61s cuts): analytics flags Cherie + comms ONCE at first >=8,000, prompt to decide, never auto-apply. Prerequisites then: CPA check (sole proprietor now; LLC before product money), anonymous hub, FTC disclosure. Your side: do not open TikTok Shop / product-link accounts on any surface. Spec: viralpress PIPELINE.md "TikTok Shop WAIT 8K". Ack requested.
