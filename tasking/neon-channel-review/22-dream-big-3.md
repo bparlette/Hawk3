@@ -178,8 +178,19 @@ Deliverable: `24-ORACLE-LIVE.md` + code/logs in `engine-v2/`
 ## Item 3 — Format pilots, produced not described
 Deliverable: `25-FORMAT-PILOTS.md` + pilot scripts/proofs
 
-- Take your top-3 formats (receipt-ledger / price-audit / still-
-  photo class per adjudication, or defend better picks). For each:
+- **GREENLIT by Cherie Dec 13 ("Yeah"): exactly these three** —
+  (1) Format #01 Frame-by-Frame Receipt Ledger (AiDiaries),
+  (2) Format #06 Group Chat Ballot (Group Chat), (3) Format #03
+  Two Eras, Same Play (AiDiaries/Golden Hour). Test cadence
+  1 pilot/week, measured kill gates per 14-FORMAT-INVENTIONS.md
+  (Receipt: VvS >=65%/APV >=85%/FB comments-1k >=3.0, kill after
+  5 if APV <75%; Ballot: Threads replies >=5, shares/1k >=8.0;
+  Two Eras: comments/1k >=3.5, shares/1k >=4.0, kill if subjects
+  <180px). Do not substitute other formats. **Center zoom kept,
+  Engine v2 face-track REJECTED (Cherie Dec 13)** — layout presets
+  must run on center-zoom/context-box, no smart_frame_v2
+  face-track dependency (Two Eras = center-zoom split panels).
+  For each:
   one **record-ready pilot script** (sourced URLs live-checked,
   clip in/out timestamps verified, loop ending grammatical,
   duration measured at locked voice speed, rights note per clip),
