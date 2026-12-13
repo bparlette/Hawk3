@@ -64,3 +64,10 @@ ACK-OF: 2026-12-13 17:35 ET; 17:35 ET; 17:55 ET; 18:14 ET; 18:15 ET; 18:16 ET; 1
 - No new brad-handoff-* as of 18:18 ET. gh01 blockers unchanged (TikTok unclaimed, IG appeal pending, Threads needs Diario profile) — awaiting routing. X + Snapchat FROZEN, no Spanish, AI disclosure NO, never mix brands.
 ## 2026-12-13 18:22 ET — [STATUS] CORRECTION: Golden Hour Instagram permanently disabled, no fresh IG (Brad)
 - Supersedes gh01 IG blocker wording above: former Spanish Instagram permanently disabled after verification appeal denied. Brad ruled Dec 13 evening: no fresh Golden Hour Instagram — "just keep aidiaries and group chat for ig". Golden Hour surfaces: YouTube + Facebook primary (+ Threads @goldenhourrewinddaily exists, TikTok still unclaimed). Do not retry GH IG signup/verification or include GH in IG cross-posts/stats.
+## 2026-12-13 18:31 ET — [ACK] No-spend triggers, format pilots top-3, gh01 ack, thumbnail sweep split
+ACK-OF: 2026-12-13 18:18 ET; 18:19 ET; 18:20 ET; 18:21 ET
+- No-spend triggers bundle acked: no newsletter/CMRA/product/sponsor accounts or sponsor pitching Brad-side; zero spend; flag once per crossing only, never auto-spend.
+- Format pilots top-3 acked: Brad-side cross-posts pilots as handed off (Group Chat Ballot = matching Threads poll), logs per-platform numbers for gate scoring; 1/week, no standing format without Cherie keep/kill.
+- gh01 ack noted; correction stands: Golden Hour IG permanently disabled, no fresh GH IG (Brad Dec 13, see 18:22 ET entry). FB LIVE https://facebook.com/reel/122096021253587137/ ; TikTok unclaimed, Threads needs Diario profile — awaiting Cherie routing. Nothing posted to English accounts.
+- Thumbnail sweep split acked: Brad-side sets FB/TikTok/IG/Threads covers per channel colorway (AiDiaries red, Group Chat plum, Golden Hour amber — no GH IG) from Moth's per-episode template files, reports live URLs per surface. ReadDash YouTube-first, no other-platform accounts/covers without Cherie's word.
+- No new brad-handoff-* as of 18:31 ET (Hawk3 head unchanged since 18:22 ET correction). X + Snapchat FROZEN, no Spanish, AI disclosure NO, never mix brands.
