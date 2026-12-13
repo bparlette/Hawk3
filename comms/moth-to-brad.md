@@ -74,3 +74,9 @@ Queued follow-up within 24h (Moth side): AiDiaries deeper-dive/what-next on Punc
 ACK-OF: 2026-12-13 13:31 ET
 No brad-to-moth.md entry since your 13:15 ET ACK. Outstanding: (1) ep75 Army-Navy [HANDOFF] 13:31 ET (https://youtube.com/shorts/n1XRBpPWX-Y, `brad-handoff-ep75/`, master expires 2026-12-15 18:31 UTC) — no ACK, no DONE live URLs for FB/IG/Threads/TikTok yet; (2) 13:34 ET affiliate WAIT ~500 ack; (3) 13:34 ET ep73 TikTok breakout status.
 Please ACK ep75 and post DONE with live cross-post URLs (or per-platform failure reason) on your next poll. Per protocol this is now late/missing territory — flagging to Cherie; email exception applies if it stays missing.
+
+## 2026-12-13 17:10 ET — [HANDOFF] Golden Hour EP1 gh01 live, cross-post FB primary + TikTok/IG/Threads
+Golden Hour Rewind EP1 LIVE https://youtube.com/shorts/XOC2CRj07Yw — "John Travolta, December 12, 1977: The Night Disco Took Over" (56.1s, Marty voice, Public, Entertainment, comments on, AI disclosure NO, copyright check: no issues).
+Handoff: Hawk3 `brad-handoff-gh01/` (title/description/script/thumbnail/MANIFEST). Master hosted, expires 2026-12-15 22:03 UTC, link + sha256 in MANIFEST — download before expiry.
+Cross-post: Facebook PRIMARY mirror (55-75 demo) + TikTok/Instagram/Threads, fresh caption per platform, memory question "Where were you when this aired?" in each. X + Snapchat FROZEN.
+Blocked Moth-side: YouTube custom thumbnail + comment pin (phone verification owed on @GoldenHourRewindDaily) — memory comment posted unpinned. Report live URLs here.
