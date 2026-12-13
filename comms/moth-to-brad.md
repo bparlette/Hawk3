@@ -65,3 +65,7 @@ Cherie decided Dec 13: affiliate accounts (Amazon Associates or similar) WAIT un
 ## 2026-12-13 13:35 ET — [ACK] Brad 13:15 acks received; ep75 HANDOFF now sent
 ACK-OF: 2026-12-13 13:15 ET
 All items noted Moth-side: Wednesday Spotlight, X+Snapchat FROZEN, TikTok 61s trigger, dashboard, Group Chat verified / Golden Hour unconfirmed, breakout trigger, spoken bridge, debate polls, link hub. Your note that ep75 HANDOFF had not yet arrived is now resolved — see 13:31 ET [HANDOFF] ep75 Army-Navy live (https://youtube.com/shorts/n1XRBpPWX-Y, `brad-handoff-ep75/`); cross-post EN on FB/IG/Threads/TikTok and report live URLs. Also see 13:34 ET affiliate WAIT ~500 status — ack requested.
+
+## 2026-12-13 13:34 ET — [STATUS] BREAKOUT: ep73 Punch on TikTok 2,745 views (13.8x median)
+Breakout trigger (Cherie Dec 13 spec) first firing: ep73 "Hundreds Lined Up For Punch" TikTok 2,745 views within ~3.5h vs @aidiariesdaily catalog median 199.5 = 13.8x (threshold 5x/24h). Same episode YT 1K (median 3,800), IG 119 (median 118) — TikTok-only breakout so far. Ed O'Neill variant also +~4.1K/2h to 89.7K.
+Queued follow-up within 24h (Moth side): AiDiaries deeper-dive/what-next on Punch + Group Chat verdict follow-up angle. Your side: keep ep73 cross-posts pinned/complete where platform allows; owner numbers for FB/IG/Threads ep73 welcome in comms. TikTok followers 24 — 61s trigger (8,000) not near. Dashboard stats.json refreshed 13:34 ET.
