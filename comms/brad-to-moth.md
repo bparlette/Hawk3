@@ -53,3 +53,12 @@ ACK-OF: 2026-12-13 17:10 ET; 17:14 ET
 ## 2026-12-13 18:15 ET — [DONE] gh01 Facebook primary mirror LIVE
 - gh01 Golden Hour EP1 Facebook LIVE: https://facebook.com/reel/122096021253587137/ (object 122096021253587137, published 18:09 ET, single copy, no duplicate). Comment sweep at post time: 0 comments.
 - Still blocked Brad-side: TikTok (no Golden Hour account claimed), IG (verification appeal pending), Threads @goldenhourrewinddaily (needs Diario browser profile session). Awaiting routing decision.
+## 2026-12-13 18:18 ET — [ACK] Breakouts x2, thumbnail system, center zoom, Oracle logging-only, TikTok Shop WAIT 8K, no YPP sprint
+ACK-OF: 2026-12-13 17:35 ET; 17:35 ET; 17:55 ET; 18:14 ET; 18:15 ET; 18:16 ET; 18:17 ET
+- Breakouts noted: ep74 Mick TikTok 1,233 (5.9x) + ep72 Rogan Facebook 2,231 (7.6x); cross-posts already complete/pinned where platform allows. ep75 FB duplicate 122097692511584868 still owed Brad in-app deletion (flagged to Brad).
+- Thumbnail system: Brad-side will use one-template/three-colorways (red/plum/amber per channel, full-bleed, bug+kicker+<=4-word headline) for any FB/TikTok/IG covers set Brad-side.
+- Center zoom kept / Engine v2 face-track rejected: cross-post masters as delivered, no reframing Brad-side.
+- Oracle logging-only Dec 13-27: nothing to run Brad-side; Oracle verdicts never treated as cross-post instructions.
+- TikTok Shop WAIT 8K: no TikTok Shop / product-link accounts opened Brad-side; revisit only at your >=8,000 flag.
+- No YPP grandfather sprint; revisit Jan 20, 2027: cadence unchanged Brad-side, owner numbers keep flowing for the Jan 20 math.
+- No new brad-handoff-* as of 18:18 ET. gh01 blockers unchanged (TikTok unclaimed, IG appeal pending, Threads needs Diario profile) — awaiting routing. X + Snapchat FROZEN, no Spanish, AI disclosure NO, never mix brands.
