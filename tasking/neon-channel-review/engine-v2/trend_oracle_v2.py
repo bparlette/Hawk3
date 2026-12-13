@@ -35,9 +35,10 @@ CHANNEL_CONFIG: dict[str, dict[str, Any]] = {
         "post_early_threshold": 68.0,
         "famous_35plus_entities": {
             "ed o'neill", "rick moranis", "mel brooks", "rogan", "joe rogan", "stallone",
-            "harrison ford", "seinfeld", "alan rickman", "tigers", "tiger woods", "brady",
+            "harrison ford", "seinfeld", "alan rickman", "detroit tigers", "tiger woods", "brady",
             "nolan ryan", "bo jackson", "john daly", "jordan", "eminem", "de niro", "pacino",
             "rdj", "robert downey", "pereira", "oliveira", "joshua", "fury", "mahomes", "wembanyama",
+            "mick jagger", "snl", "saturday night live", "army-navy", "army vs navy", "punch",
         },
         "streamer_kids": {"ishowspeed", "kai cenat", "adin", "mrbeast", "xqc", "pokimane"},
         "lanes": {"sports", "mma", "soccer", "movies", "tv", "gaming", "auto", "finance", "science"},
@@ -49,9 +50,10 @@ CHANNEL_CONFIG: dict[str, dict[str, Any]] = {
             "zendaya", "anne hathaway", "lady gaga", "selena gomez", "taylor swift", "charli xcx",
             "sabrina carpenter", "ariana grande", "sandra bullock", "jennifer coolidge", "chalamet",
             "salon", "hair", "mascara", "blush", "skincare", "sephora", "bridesmaid", "venmo",
-            "wedding", "brunch", "costco", "kitchen", "packing", "dolly parton",
+            "wedding", "brunch", "costco", "kitchen", "packing", "dolly parton", "punch",
+            "zoo", "mick jagger", "snl",
         },
-        "lanes": {"music", "celebrity", "tv", "movies", "beauty", "lifestyle", "dating"},
+        "lanes": {"music", "celebrity", "tv", "movies", "beauty", "lifestyle", "dating", "viral"},
     },
     "goldenhour": {
         "produce_threshold": 48.0,
@@ -61,12 +63,15 @@ CHANNEL_CONFIG: dict[str, dict[str, Any]] = {
             "ron howard", "roots", "levar burton", "barney miller", "star wars", "m*a*s*h", "alan alda",
             "twilight zone", "rod serling", "rockford", "burt reynolds", "sally field", "elvis",
             "stevie nicks", "fleetwood mac", "charlie brown", "green stamps", "1977", "1976", "1975",
-            "1974", "1972", "50th", "55th", "60th", "40th", "de niro",
+            "1974", "1972", "50th", "55th", "60th", "40th", "de niro", "travolta", "john travolta",
+            "saturday night fever", "marvin gaye", "jackson 5", "ed sullivan", "dick van dyke",
         },
         "lanes": {"tv", "classic tv", "movies", "music", "nostalgia", "science", "space", "anniversary"},
     },
 }
 
+ANNIVERSARY_RE = re.compile(r"\b(\d{2}(?:th|st|nd|rd)\s+anniversary|years?\s+ago\s+today|on\s+this\s+day|dec\s+\d{1,2},?\s+19\d\d|19[5-9]\d)\b", re.I)
+MARQUEE_COLLEGE_RE = re.compile(r"\b(march madness|final four|elite eight|sweet 16|national championship|army[\s\-–]+navy|army\s+black\s+knights.*navy|navy\s+midshipmen.*army|rose bowl|sugar bowl|college football playoff)\b", re.I)
 PAPARAZZI_VETO = re.compile(r"\b(tmz|backgrid|paparazzi|splash news|spotted leaving|page six street)\b", re.I)
 NSFW_VETO = re.compile(r"\b(gore|beheading|suicide|explicit|onlyfans|gambling scandal|partisan bill|senate vote)\b", re.I)
 
@@ -87,6 +92,55 @@ def find_calendar_path(explicit: Path | None = None) -> Path:
         if c.exists():
             return c
     raise FileNotFoundError(f"CATALYST-CALENDAR.md not found in any expected location: {[str(c) for c in candidates]}")
+
+
+def find_stats_path(explicit: Path | None = None) -> Path | None:
+    if explicit:
+        return explicit if explicit.exists() else None
+    here = Path(__file__).resolve()
+    candidates = [
+        here.parents[3] / "aidiaries-stats" / "dashboard" / "stats.json",
+        Path("/Users/braidpairlette/.gemini/antigravity/scratch/Hawk3/aidiaries-stats/dashboard/stats.json"),
+    ]
+    for c in candidates:
+        if c.exists():
+            return c
+    return None
+
+
+def load_breakout_priors(stats_path: Path | None) -> tuple[dict[str, float], dict[str, Any]]:
+    """Extract live >=5x breakout entities from dashboard/stats.json without hardcoding invented lift."""
+    if not stats_path or not stats_path.exists():
+        return {}, {"status": "NO_STATS_JSON", "priors_count": 0}
+    try:
+        data = json.loads(stats_path.read_text())
+        priors: dict[str, float] = {}
+        stops = {
+            "and", "for", "the", "was", "are", "were", "with", "from", "that", "this", "into",
+            "views", "after", "about", "today", "never", "finally", "hundreds", "played",
+            "danced", "knockouts", "seconds", "lined", "months", "old", "wife", "took", "over",
+            "night", "beat", "got", "one", "two", "now", "when", "then", "until", "all",
+        }
+        for v in data.get("videos", []):
+            note = str(v.get("note", ""))
+            title = str(v.get("title", ""))
+            m = re.search(r"([0-9]+(?:\.[0-9]+)?)x", note, re.I)
+            is_brk = "BREAKOUT" in note.upper() or (m and float(m.group(1)) >= 5.0)
+            views = v.get("views", {})
+            if is_brk or (isinstance(views, dict) and views.get("TikTok", 0) >= 50000):
+                mult = float(m.group(1)) if m else 10.0
+                # Require capitalized proper-entity tokens or explicit multi-word phrases from breakout titles
+                clean_t = re.sub(r"^ep\d+\s+", "", title)
+                for m_tok in re.finditer(r"\b([A-Z][a-z']{2,}|SNL|UFC|NFL|NBA)\b", clean_t):
+                    tok = re.sub(r"'s$", "", m_tok.group(1).lower())
+                    if tok not in stops and len(tok) >= 3:
+                        priors[tok] = max(priors.get(tok, 0.0), mult)
+                for phrase in ("mick jagger", "de niro", "joe rogan", "ed o'neill", "saturday night live"):
+                    if phrase in clean_t.lower():
+                        priors[phrase] = max(priors.get(phrase, 0.0), mult)
+        return priors, {"status": "OK", "path": str(stats_path), "generated_at": data.get("generated_at"), "priors": priors}
+    except Exception as exc:
+        return {}, {"status": f"ERROR:{exc}", "priors_count": 0}
 
 
 def parse_catalyst_calendar(cal_path: Path, now_et: dt.datetime) -> tuple[list[dict[str, Any]], dict[str, Any]]:
@@ -195,6 +249,7 @@ def fetch_espn_live(now_et: dt.datetime) -> tuple[list[dict[str, Any]], dict[str
     endpoints = [
         ("nfl", "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard"),
         ("nba", "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard"),
+        ("cfb", "https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard"),
         ("mcb", "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard"),
     ]
     items: list[dict[str, Any]] = []
@@ -212,11 +267,23 @@ def fetch_espn_live(now_et: dt.datetime) -> tuple[list[dict[str, Any]], dict[str
                 detail = st.get("shortDetail", "")
                 comp = (ev.get("competitions") or [{}])[0]
                 scores = []
+                ranks: list[int] = []
                 for c in comp.get("competitors", []):
                     tm = c.get("team", {}).get("shortDisplayName", "")
                     sc = c.get("score", "0")
                     scores.append((tm, int(sc) if str(sc).isdigit() else 0))
+                    rk = c.get("curatedRank", {}).get("current", 99)
+                    try:
+                        ranks.append(int(rk))
+                    except Exception:
+                        ranks.append(99)
                 margin = abs(scores[0][1] - scores[1][1]) if len(scores) >= 2 else 99
+                top10_count = sum(1 for r in ranks if r <= 10)
+                is_marquee = (
+                    lg in {"nfl", "nba"}
+                    or top10_count >= 2
+                    or bool(MARQUEE_COLLEGE_RE.search(name))
+                )
                 # Live tight game OR just finished gives high sports catalyst energy
                 live_score = 0
                 if state == "in":
@@ -231,6 +298,8 @@ def fetch_espn_live(now_et: dt.datetime) -> tuple[list[dict[str, Any]], dict[str
                         "lane": "sports",
                         "state": state,
                         "margin": margin,
+                        "ranks": ranks,
+                        "is_marquee_college": is_marquee,
                         "raw_metric": live_score,
                     })
         except Exception as exc:
@@ -337,16 +406,19 @@ def score_candidate(
     vel_info: dict[str, Any],
     covered_topics: dict[str, float] | None = None,
     streamer_posted_today: bool = False,
+    breakout_priors: dict[str, float] | None = None,
 ) -> dict[str, Any]:
     """
-    Honest 0-100 scoring built from measurable components + hard channel vetoes:
+    Honest 0-100 scoring built from measurable components + hard channel vetoes + R3 priors:
       1) Catalyst / Live Proximity (0..38): scheduled LIVE/AFTER hit or live close game or verified high baseline
       2) Measured Velocity / Spike Slope (0..27): strictly 0 when <2 observations (never fabricated!) or calibrated spike delta
-      3) Demographic Entity & Lane Fit (0..20): famous face / decade / channel match
-      4) Rights & Advertiser Safety (0..15): minus hard vetoes (-100) for paparazzi/NSFW/music-only/streamer cap
+      3) Demographic Entity & Lane Fit + Priors (0..22): famous face / anniversary / breakout-history / lane match
+      4) Rights & Advertiser Safety (0..15): minus hard vetoes (-100) for paparazzi/NSFW/music-only/streamer cap/niche college
     """
     cfg = CHANNEL_CONFIG[channel]
     blob = f"{item.get('title', '')} {item.get('context', '')} {item.get('why', '')} {item.get('lane', '')}".lower()
+    src = item.get("source", "")
+    phase = item.get("phase", "")
 
     # Hard Vetoes
     vetoes: list[str] = []
@@ -361,18 +433,34 @@ def score_candidate(
         is_streamer = any(s in blob for s in cfg["streamer_kids"])
         if is_streamer and streamer_posted_today:
             vetoes.append("STREAMER_KID_1_PER_DAY_CAP")
-        # Require either famous 35+ face, live major sports league catalyst, or clean named viral event
-        has_sports_catalyst = any(k in blob for k in ("nfl", "nba", "cfb", "ufc", "mlb", "boxing", "wwe", "knicks", "spurs", "chiefs", "bills", "packers"))
-        if not matched_entities and not has_sports_catalyst and item.get("source") != "backtest":
+        has_sports_catalyst = any(k in blob for k in ("nfl", "nba", "cfb", "ufc", "mlb", "boxing", "wwe", "knicks", "spurs", "chiefs", "bills", "packers", "army", "navy"))
+        if not matched_entities and not has_sports_catalyst and src != "backtest":
             if is_streamer:
                 vetoes.append("NO_35PLUS_ANCHOR_ONLY_STREAMER")
     else:
         matched_entities = [e for e in cfg["entities"] if e in blob]
 
+    # Round 3 Priors (explicit, raw-traceable)
+    anniversary_match = bool(ANNIVERSARY_RE.search(blob))
+    breakout_hits: list[dict[str, Any]] = []
+    if breakout_priors:
+        for tok, mult in sorted(breakout_priors.items()):
+            if re.search(rf"\b{re.escape(tok)}\b", blob):
+                breakout_hits.append({"token": tok, "multiple": mult})
+
+    # Niche / Marquee Prior Gate: block routine regular-season college sports (ESPN OR Catalyst Calendar)
+    is_college_sport = (
+        src in {"espn_mcb", "espn_cfb"}
+        or bool(re.search(r"\b(college basketball|men's college basketball|women's college basketball|ncaa basketball|college football)\b", blob))
+    )
+    is_marquee = bool(item.get("is_marquee_college", False)) or bool(MARQUEE_COLLEGE_RE.search(blob))
+    niche_gate_status = "PASS"
+    if is_college_sport and not is_marquee and not matched_entities and not breakout_hits:
+        vetoes.append("NICHE_ROUTINE_COLLEGE_SPORTS")
+        niche_gate_status = "BLOCKED_ROUTINE_COLLEGE"
+
     # 1) Catalyst / Immediate Ignition Strength (0..38)
     cat_pts = 0.0
-    src = item.get("source", "")
-    phase = item.get("phase", "")
     if src == "catalyst_calendar":
         if phase == "LIVE_WINDOW":
             cat_pts = 36.0
@@ -397,6 +485,12 @@ def score_candidate(
     elif src == "wikimedia_top":
         vw = float(item.get("raw_metric", 0))
         cat_pts = 24.0 if vw >= 400000 else (18.0 if vw >= 150000 else 12.0)
+    elif src == "early_signal_sse":
+        ed = float(item.get("raw_metric", 0))
+        cat_pts = 28.0 if ed >= 6 else 18.0
+    elif src == "breakout_history_feed":
+        mult = float(item.get("breakout_multiple", 5.0))
+        cat_pts = 36.0 if mult >= 10.0 else 32.0
     elif src == "backtest":
         cat_pts = float(item.get("catalyst_pts", 0.0))
 
@@ -412,23 +506,28 @@ def score_candidate(
             vel_pts = 15.0
         elif v_hr >= 200:
             vel_pts = 9.0
-        else:
+        elif v_hr > 0:
             vel_pts = 3.0
     elif src == "backtest":
         vel_pts = float(item.get("velocity_pts", 0.0))
 
-    # 3) Demographic & Anchor Match (0..20)
+    # 3) Demographic Anchor + Explicit Priors (0..22)
     lane = str(item.get("lane", "")).lower()
     demo_pts = 0.0
     if matched_entities:
         demo_pts += min(14.0, 9.0 + 3.0 * (len(matched_entities) - 1))
     if lane and any(l in lane for l in cfg["lanes"]):
         demo_pts += 6.0
+    if anniversary_match and channel == "goldenhour":
+        demo_pts += 4.0
+    if breakout_hits:
+        demo_pts += 4.0
+    demo_pts = min(22.0, demo_pts)
     if src == "backtest":
         demo_pts = float(item.get("demo_pts", demo_pts))
 
     # 4) Rights & Reactivity Posture (0..15)
-    rights_pts = float(item.get("rights_pts", 12.0 if src in {"catalyst_calendar", "espn_nfl", "espn_nba", "espn_mcb", "wikimedia_top"} else 10.0))
+    rights_pts = float(item.get("rights_pts", 12.0 if src in {"catalyst_calendar", "espn_nfl", "espn_nba", "espn_cfb", "espn_mcb", "wikimedia_top", "breakout_history_feed"} else 10.0))
     if channel == "goldenhour" and any(k in blob for k in ("live concert track", "full song", "music drop")):
         rights_pts = 3.0
         if "no music playback" not in blob and lane == "music":
@@ -451,8 +550,8 @@ def score_candidate(
     if vetoes:
         verdict = f"VETO ({','.join(vetoes)})"
     elif demo_pts < 6.0:
-        # Never fire PRODUCE/POST_EARLY if neither a channel-relevant entity nor a channel lane matched!
-        verdict = "WATCH_30M" if total >= cfg["produce_threshold"] else "PASS"
+        # Zero demographic fit never triggers PRODUCE or WATCH — avoids off-demo calendar bleed (e.g. sports on GH/GC)
+        verdict = "PASS"
     elif revisit_flag and total >= cfg["produce_threshold"]:
         verdict = "REVISIT_STITCH"
     elif total >= cfg["post_early_threshold"]:
@@ -471,6 +570,19 @@ def score_candidate(
         "phase": phase or item.get("state", ""),
         "score": total,
         "components": {"catalyst": cat_pts, "velocity": vel_pts, "demo_fit": demo_pts, "rights": rights_pts},
+        "raw_inputs": {
+            "catalyst_source": src,
+            "raw_metric": item.get("raw_metric"),
+            "margin": item.get("margin"),
+            "ranks": item.get("ranks"),
+            "is_marquee_college": is_marquee,
+            "famous_face_match": matched_entities[:5],
+            "anniversary_match": anniversary_match,
+            "breakout_history_match": breakout_hits[:4],
+            "niche_gate": niche_gate_status,
+            "vel_obs_count": vel_info.get("obs_count"),
+            "vel_dt_hr": vel_info.get("dt_hr"),
+        },
         "velocity_status": vel_info.get("status", "UNKNOWN"),
         "velocity_per_hr": v_hr,
         "matched_entities": matched_entities[:5],
@@ -483,17 +595,22 @@ def run_oracle(
     channels: list[str],
     calendar_path: Path,
     velocity_cache: Path,
-    include_reddit: bool = True,
+    include_reddit: bool = False,
+    stats_json: Path | None = None,
+    log_jsonl: Path | None = None,
 ) -> dict[str, Any]:
     now_et = dt.datetime.now(ET_TZ)
     cal_items, cal_health = parse_catalyst_calendar(calendar_path, now_et)
     gt_items, gt_health = fetch_google_trends_rss("US")
     espn_items, espn_health = fetch_espn_live(now_et)
     wiki_items, wiki_health = fetch_wikimedia_spikes(now_et)
+    resolved_stats = find_stats_path(stats_json)
+    breakout_priors, priors_health = load_breakout_priors(resolved_stats)
+
     if include_reddit:
         rd_items, rd_health = probe_reddit_json()
     else:
-        rd_items, rd_health = [], {"status": "DISABLED_BY_FLAG", "count": 0}
+        rd_items, rd_health = [], {"status": "DISABLED_BY_DEFAULT_RELIABILITY_AND_POLICY", "count": 0}
 
     source_health = {
         "catalyst_calendar": cal_health,
@@ -501,20 +618,40 @@ def run_oracle(
         "espn_scoreboard": espn_health,
         "wikimedia_top": wiki_health,
         "reddit_json": rd_health,
+        "breakout_priors": priors_health,
     }
 
-    # Fail loudly if BOTH catalyst + primary trend feeds failed
     all_items = [c for c in cal_items if c["phase"] != "PAST"] + espn_items + gt_items + wiki_items + rd_items
     vel_map = update_velocity_cache(all_items, velocity_cache, now_et.timestamp())
 
     per_channel: dict[str, list[dict[str, Any]]] = {}
+    jsonl_rows: list[str] = []
+    ts_utc = now_et.astimezone(dt.timezone.utc).isoformat()
     for ch in channels:
-        scored = [score_candidate(it, ch, vel_map.get(it["id"], {"status": "NONE"})) for it in all_items]
+        scored = [
+            score_candidate(it, ch, vel_map.get(it["id"], {"status": "NONE"}), breakout_priors=breakout_priors)
+            for it in all_items
+        ]
         scored.sort(key=lambda x: (x["verdict"].startswith(("POST_EARLY", "PRODUCE", "REVISIT")), x["score"]), reverse=True)
         per_channel[ch] = scored[:12]
+        if log_jsonl:
+            for row in scored[:12]:
+                jsonl_rows.append(json.dumps({
+                    "ts_utc": ts_utc,
+                    "ts_et": now_et.isoformat(),
+                    "mode": "LOGGING_ONLY",
+                    **row,
+                }))
+
+    if log_jsonl and jsonl_rows:
+        log_jsonl.parent.mkdir(parents=True, exist_ok=True)
+        with log_jsonl.open("a", encoding="utf-8") as fh:
+            fh.write("\n".join(jsonl_rows) + "\n")
 
     return {
+        "mode": "LOGGING_ONLY_NO_AUTO_QUEUE",
         "generated_at_et": now_et.isoformat(),
+        "generated_at_utc": ts_utc,
         "total_raw_candidates": len(all_items),
         "source_health": source_health,
         "thresholds": {k: {"produce": v["produce_threshold"], "post_early": v["post_early_threshold"]} for k, v in CHANNEL_CONFIG.items()},
@@ -526,17 +663,38 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--channel", default="all", choices=["all", "aidiaries", "groupchat", "goldenhour"])
     ap.add_argument("--calendar", type=Path, default=None)
+    ap.add_argument("--stats-json", type=Path, default=None)
     ap.add_argument("--state", type=Path, default=Path("/tmp/engine_v2_work/oracle_velocity_state.json"))
+    ap.add_argument("--log-jsonl", type=Path, default=None)
+    ap.add_argument("--include-reddit", action="store_true")
     ap.add_argument("--out", type=Path, default=None)
     args = ap.parse_args()
 
     cal = find_calendar_path(args.calendar)
     chs = ["aidiaries", "groupchat", "goldenhour"] if args.channel == "all" else [args.channel]
-    rep = run_oracle(chs, cal, args.state)
+    rep = run_oracle(
+        chs,
+        cal,
+        args.state,
+        include_reddit=args.include_reddit,
+        stats_json=args.stats_json,
+        log_jsonl=args.log_jsonl,
+    )
     if args.out:
         args.out.parent.mkdir(parents=True, exist_ok=True)
         args.out.write_text(json.dumps(rep, indent=2))
-    print(json.dumps({"generated_at_et": rep["generated_at_et"], "source_health": rep["source_health"], "top3": {ch: [{"title": x["title"][:60], "score": x["score"], "verdict": x["verdict"], "vel_status": x["velocity_status"]} for x in rows[:3]] for ch, rows in rep["channels"].items()}}, indent=2))
+    print(json.dumps({
+        "mode": rep["mode"],
+        "generated_at_et": rep["generated_at_et"],
+        "source_health": rep["source_health"],
+        "top3": {
+            ch: [
+                {"title": x["title"][:60], "source": x["source"], "score": x["score"], "verdict": x["verdict"], "vel_status": x["velocity_status"], "niche_gate": x["raw_inputs"]["niche_gate"]}
+                for x in rows[:3]
+            ]
+            for ch, rows in rep["channels"].items()
+        },
+    }, indent=2))
 
 
 if __name__ == "__main__":

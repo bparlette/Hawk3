@@ -1,0 +1,1288 @@
+{
+  "mode": "LOGGING_ONLY_NO_AUTO_QUEUE",
+  "generated_at_et": "2026-12-13T17:52:00.129093-05:00",
+  "generated_at_utc": "2026-12-13T22:52:00.129093+00:00",
+  "total_raw_candidates": 79,
+  "source_health": {
+    "catalyst_calendar": {
+      "status": "OK",
+      "path": "/Users/braidpairlette/.gemini/antigravity/scratch/videopress/viralpress/CATALYST-CALENDAR.md",
+      "rows_parsed": 58
+    },
+    "google_trends_rss": {
+      "status": "OK",
+      "url": "https://trends.google.com/trending/rss?geo=US",
+      "count": 10,
+      "latency_s": 0.37
+    },
+    "espn_scoreboard": {
+      "status": "OK",
+      "count": 20,
+      "errors": [],
+      "latency_s": 1.17
+    },
+    "wikimedia_top": {
+      "status": "OK",
+      "date": "2026/12/12",
+      "count": 18,
+      "latency_s": 0.35
+    },
+    "reddit_json": {
+      "status": "DISABLED_BY_DEFAULT_RELIABILITY_AND_POLICY",
+      "count": 0
+    },
+    "breakout_priors": {
+      "status": "OK",
+      "path": "/Users/braidpairlette/.gemini/antigravity/scratch/Hawk3/aidiaries-stats/dashboard/stats.json",
+      "generated_at": "2026-12-13T17:35:00-05:00",
+      "priors": {
+        "mick": 5.9,
+        "jagger": 5.9,
+        "niro": 5.9,
+        "snl": 5.9,
+        "mick jagger": 5.9,
+        "de niro": 5.9,
+        "punch": 14.5,
+        "rogan": 7.6,
+        "ufc": 7.6,
+        "neill": 10.0,
+        "ed o'neill": 10.0
+      }
+    }
+  },
+  "thresholds": {
+    "aidiaries": {
+      "produce": 54.0,
+      "post_early": 68.0
+    },
+    "groupchat": {
+      "produce": 52.0,
+      "post_early": 66.0
+    },
+    "goldenhour": {
+      "produce": 48.0,
+      "post_early": 64.0
+    }
+  },
+  "channels": {
+    "aidiaries": [
+      {
+        "channel": "aidiaries",
+        "title": "NFL Sunday Night Football: Green Bay Packers at Buffalo Bills (NBC)",
+        "source": "catalyst_calendar",
+        "phase": "LIVE_WINDOW",
+        "score": 54.0,
+        "components": {
+          "catalyst": 36.0,
+          "velocity": 0.0,
+          "demo_fit": 6.0,
+          "rights": 12.0
+        },
+        "raw_inputs": {
+          "catalyst_source": "catalyst_calendar",
+          "raw_metric": 10000,
+          "margin": null,
+          "ranks": null,
+          "is_marquee_college": false,
+          "famous_face_match": [],
+          "anniversary_match": false,
+          "breakout_history_match": [],
+          "niche_gate": "PASS",
+          "vel_obs_count": 3,
+          "vel_dt_hr": 0.098
+        },
+        "velocity_status": "MEASURED_2PLUS_OBS",
+        "velocity_per_hr": 0.0,
+        "matched_entities": [],
+        "vetoes": [],
+        "verdict": "PRODUCE_NEXT_SLOT"
+      },
+      {
+        "channel": "aidiaries",
+        "title": "Toronto Raptors at Oklahoma City Thunder (2:39 - 4th)",
+        "source": "espn_nba",
+        "phase": "in",
+        "score": 52.0,
+        "components": {
+          "catalyst": 34.0,
+          "velocity": 0.0,
+          "demo_fit": 6.0,
+          "rights": 12.0
+        },
+        "raw_inputs": {
+          "catalyst_source": "espn_nba",
+          "raw_metric": 9000,
+          "margin": 4,
+          "ranks": [
+            99,
+            99
+          ],
+          "is_marquee_college": true,
+          "famous_face_match": [],
+          "anniversary_match": false,
+          "breakout_history_match": [],
+          "niche_gate": "PASS",
+          "vel_obs_count": 3,
+          "vel_dt_hr": 0.098
+        },
+        "velocity_status": "MEASURED_2PLUS_OBS",
+        "velocity_per_hr": 0.0,
+        "matched_entities": [],
+        "vetoes": [],
+        "verdict": "WATCH_30M"
+      },
+      {
+        "channel": "aidiaries",
+        "title": "Denver Broncos at New York Jets (Final)",
+        "source": "espn_nfl",
+        "phase": "post",
+        "score": 49.0,
+        "components": {
+          "catalyst": 31.0,
+          "velocity": 0.0,
+          "demo_fit": 6.0,
+          "rights": 12.0
+        },
+        "raw_inputs": {
+          "catalyst_source": "espn_nfl",
+          "raw_metric": 7500,
+          "margin": 2,
+          "ranks": [
+            99,
+            99
+          ],
+          "is_marquee_college": true,
+          "famous_face_match": [],
+          "anniversary_match": false,
+          "breakout_history_match": [],
+          "niche_gate": "PASS",
+          "vel_obs_count": 3,
+          "vel_dt_hr": 0.098
+        },
+        "velocity_status": "MEASURED_2PLUS_OBS",
+        "velocity_per_hr": 0.0,
+        "matched_entities": [],
+        "vetoes": [],
+        "verdict": "WATCH_30M"
+      },
+      {
+        "channel": "aidiaries",
+        "title": "Houston Texans at Washington Commanders (Final/OT)",
+        "source": "espn_nfl",
+        "phase": "post",
+        "score": 49.0,
+        "components": {
+          "catalyst": 31.0,
+          "velocity": 0.0,
+          "demo_fit": 6.0,
+          "rights": 12.0
+        },
+        "raw_inputs": {
+          "catalyst_source": "espn_nfl",
+          "raw_metric": 7500,
+          "margin": 3,
+          "ranks": [
+            99,
+            99
+          ],
+          "is_marquee_college": true,
+          "famous_face_match": [],
+          "anniversary_match": false,
+          "breakout_history_match": [],
+          "niche_gate": "PASS",
+          "vel_obs_count": 3,
+          "vel_dt_hr": 0.098
+        },
+        "velocity_status": "MEASURED_2PLUS_OBS",
+        "velocity_per_hr": 0.0,
+        "matched_entities": [],
+        "vetoes": [],
+        "verdict": "WATCH_30M"
+      },
+      {
+        "channel": "aidiaries",
+        "title": "Tampa Bay Buccaneers at Baltimore Ravens (Final)",
+        "source": "espn_nfl",
+        "phase": "post",
+        "score": 49.0,
+        "components": {
+          "catalyst": 31.0,
+          "velocity": 0.0,
+          "demo_fit": 6.0,
+          "rights": 12.0
+        },
+        "raw_inputs": {
+          "catalyst_source": "espn_nfl",
+          "raw_metric": 7500,
+          "margin": 1,
+          "ranks": [
+            99,
+            99
+          ],
+          "is_marquee_college": true,
+          "famous_face_match": [],
+          "anniversary_match": false,
+          "breakout_history_match": [],
+          "niche_gate": "PASS",
+          "vel_obs_count": 3,
+          "vel_dt_hr": 0.098
+        },
+        "velocity_status": "MEASURED_2PLUS_OBS",
+        "velocity_per_hr": 0.0,
+        "matched_entities": [],
+        "vetoes": [],
+        "verdict": "WATCH_30M"
+      },
+      {
+        "channel": "aidiaries",
+        "title": "Minnesota Vikings at New England Patriots (Final)",
+        "source": "espn_nfl",
+        "phase": "post",
+        "score": 49.0,
+        "components": {
+          "catalyst": 31.0,
+          "velocity": 0.0,
+          "demo_fit": 6.0,
+          "rights": 12.0
+        },
+        "raw_inputs": {
+          "catalyst_source": "espn_nfl",
+          "raw_metric": 7500,
+          "margin": 1,
+          "ranks": [
+            99,
+            99
+          ],
+          "is_marquee_college": true,
+          "famous_face_match": [],
+          "anniversary_match": false,
+          "breakout_history_match": [],
+          "niche_gate": "PASS",
+          "vel_obs_count": 3,
+          "vel_dt_hr": 0.098
+        },
+        "velocity_status": "MEASURED_2PLUS_OBS",
+        "velocity_per_hr": 0.0,
+        "matched_entities": [],
+        "vetoes": [],
+        "verdict": "WATCH_30M"
+      },
+      {
+        "channel": "aidiaries",
+        "title": "Anthony Joshua",
+        "source": "wikimedia_top",
+        "phase": "",
+        "score": 45.0,
+        "components": {
+          "catalyst": 24.0,
+          "velocity": 0.0,
+          "demo_fit": 9.0,
+          "rights": 12.0
+        },
+        "raw_inputs": {
+          "catalyst_source": "wikimedia_top",
+          "raw_metric": 440358,
+          "margin": null,
+          "ranks": null,
+          "is_marquee_college": false,
+          "famous_face_match": [
+            "joshua"
+          ],
+          "anniversary_match": false,
+          "breakout_history_match": [],
+          "niche_gate": "PASS",
+          "vel_obs_count": 3,
+          "vel_dt_hr": 0.098
+        },
+        "velocity_status": "MEASURED_2PLUS_OBS",
+        "velocity_per_hr": 0.0,
+        "matched_entities": [
+          "joshua"
+        ],
+        "vetoes": [],
+        "verdict": "WATCH_30M"
+      },
+      {
+        "channel": "aidiaries",
+        "title": "Saturday Night Live midseason finale (NBC) \u2014 host Timoth\u00e9e Chalamet, musical guest Charli xcx",
+        "source": "catalyst_calendar",
+        "phase": "FUTURE",
+        "score": 44.0,
+        "components": {
+          "catalyst": 10.0,
+          "velocity": 0.0,
+          "demo_fit": 22.0,
+          "rights": 12.0
+        },
+        "raw_inputs": {
+          "catalyst_source": "catalyst_calendar",
+          "raw_metric": 4000,
+          "margin": null,
+          "ranks": null,
+          "is_marquee_college": false,
+          "famous_face_match": [
+            "snl",
+            "saturday night live"
+          ],
+          "anniversary_match": false,
+          "breakout_history_match": [
+            {
+              "token": "snl",
+              "multiple": 5.9
+            }
+          ],
+          "niche_gate": "PASS",
+          "vel_obs_count": 3,
+          "vel_dt_hr": 0.098
+        },
+        "velocity_status": "MEASURED_2PLUS_OBS",
+        "velocity_per_hr": 0.0,
+        "matched_entities": [
+          "snl",
+          "saturday night live"
+        ],
+        "vetoes": [],
+        "verdict": "WATCH_30M"
+      },
+      {
+        "channel": "aidiaries",
+        "title": "Geminid meteor shower peak night (Dec 13\u201314)",
+        "source": "catalyst_calendar",
+        "phase": "TODAY_UPCOMING",
+        "score": 42.0,
+        "components": {
+          "catalyst": 24.0,
+          "velocity": 0.0,
+          "demo_fit": 6.0,
+          "rights": 12.0
+        },
+        "raw_inputs": {
+          "catalyst_source": "catalyst_calendar",
+          "raw_metric": 4000,
+          "margin": null,
+          "ranks": null,
+          "is_marquee_college": false,
+          "famous_face_match": [],
+          "anniversary_match": false,
+          "breakout_history_match": [],
+          "niche_gate": "PASS",
+          "vel_obs_count": 3,
+          "vel_dt_hr": 0.098
+        },
+        "velocity_status": "MEASURED_2PLUS_OBS",
+        "velocity_per_hr": 0.0,
+        "matched_entities": [],
+        "vetoes": [],
+        "verdict": "PASS"
+      },
+      {
+        "channel": "aidiaries",
+        "title": "Tyson Fury",
+        "source": "wikimedia_top",
+        "phase": "",
+        "score": 39.0,
+        "components": {
+          "catalyst": 18.0,
+          "velocity": 0.0,
+          "demo_fit": 9.0,
+          "rights": 12.0
+        },
+        "raw_inputs": {
+          "catalyst_source": "wikimedia_top",
+          "raw_metric": 384550,
+          "margin": null,
+          "ranks": null,
+          "is_marquee_college": false,
+          "famous_face_match": [
+            "fury"
+          ],
+          "anniversary_match": false,
+          "breakout_history_match": [],
+          "niche_gate": "PASS",
+          "vel_obs_count": 3,
+          "vel_dt_hr": 0.098
+        },
+        "velocity_status": "MEASURED_2PLUS_OBS",
+        "velocity_per_hr": 0.0,
+        "matched_entities": [
+          "fury"
+        ],
+        "vetoes": [],
+        "verdict": "PASS"
+      },
+      {
+        "channel": "aidiaries",
+        "title": "Los Angeles Chargers at Las Vegas Raiders (11:14 - 3rd)",
+        "source": "espn_nfl",
+        "phase": "in",
+        "score": 38.0,
+        "components": {
+          "catalyst": 20.0,
+          "velocity": 0.0,
+          "demo_fit": 6.0,
+          "rights": 12.0
+        },
+        "raw_inputs": {
+          "catalyst_source": "espn_nfl",
+          "raw_metric": 5000,
+          "margin": 12,
+          "ranks": [
+            99,
+            99
+          ],
+          "is_marquee_college": true,
+          "famous_face_match": [],
+          "anniversary_match": false,
+          "breakout_history_match": [],
+          "niche_gate": "PASS",
+          "vel_obs_count": 3,
+          "vel_dt_hr": 0.098
+        },
+        "velocity_status": "MEASURED_2PLUS_OBS",
+        "velocity_per_hr": 0.0,
+        "matched_entities": [],
+        "vetoes": [],
+        "verdict": "PASS"
+      },
+      {
+        "channel": "aidiaries",
+        "title": "Los Angeles Rams at San Francisco 49ers (Halftime)",
+        "source": "espn_nfl",
+        "phase": "in",
+        "score": 38.0,
+        "components": {
+          "catalyst": 20.0,
+          "velocity": 0.0,
+          "demo_fit": 6.0,
+          "rights": 12.0
+        },
+        "raw_inputs": {
+          "catalyst_source": "espn_nfl",
+          "raw_metric": 5000,
+          "margin": 11,
+          "ranks": [
+            99,
+            99
+          ],
+          "is_marquee_college": true,
+          "famous_face_match": [],
+          "anniversary_match": false,
+          "breakout_history_match": [],
+          "niche_gate": "PASS",
+          "vel_obs_count": 3,
+          "vel_dt_hr": 0.098
+        },
+        "velocity_status": "MEASURED_2PLUS_OBS",
+        "velocity_per_hr": 0.0,
+        "matched_entities": [],
+        "vetoes": [],
+        "verdict": "PASS"
+      }
+    ],
+    "groupchat": [
+      {
+        "channel": "groupchat",
+        "title": "NFL Sunday Night Football: Green Bay Packers at Buffalo Bills (NBC)",
+        "source": "catalyst_calendar",
+        "phase": "LIVE_WINDOW",
+        "score": 48.0,
+        "components": {
+          "catalyst": 36.0,
+          "velocity": 0.0,
+          "demo_fit": 0.0,
+          "rights": 12.0
+        },
+        "raw_inputs": {
+          "catalyst_source": "catalyst_calendar",
+          "raw_metric": 10000,
+          "margin": null,
+          "ranks": null,
+          "is_marquee_college": false,
+          "famous_face_match": [],
+          "anniversary_match": false,
+          "breakout_history_match": [],
+          "niche_gate": "PASS",
+          "vel_obs_count": 3,
+          "vel_dt_hr": 0.098
+        },
+        "velocity_status": "MEASURED_2PLUS_OBS",
+        "velocity_per_hr": 0.0,
+        "matched_entities": [],
+        "vetoes": [],
+        "verdict": "PASS"
+      },
+      {
+        "channel": "groupchat",
+        "title": "Toronto Raptors at Oklahoma City Thunder (2:39 - 4th)",
+        "source": "espn_nba",
+        "phase": "in",
+        "score": 46.0,
+        "components": {
+          "catalyst": 34.0,
+          "velocity": 0.0,
+          "demo_fit": 0.0,
+          "rights": 12.0
+        },
+        "raw_inputs": {
+          "catalyst_source": "espn_nba",
+          "raw_metric": 9000,
+          "margin": 4,
+          "ranks": [
+            99,
+            99
+          ],
+          "is_marquee_college": true,
+          "famous_face_match": [],
+          "anniversary_match": false,
+          "breakout_history_match": [],
+          "niche_gate": "PASS",
+          "vel_obs_count": 3,
+          "vel_dt_hr": 0.098
+        },
+        "velocity_status": "MEASURED_2PLUS_OBS",
+        "velocity_per_hr": 0.0,
+        "matched_entities": [],
+        "vetoes": [],
+        "verdict": "PASS"
+      },
+      {
+        "channel": "groupchat",
+        "title": "Saturday Night Live midseason finale (NBC) \u2014 host Timoth\u00e9e Chalamet, musical guest Charli xcx",
+        "source": "catalyst_calendar",
+        "phase": "FUTURE",
+        "score": 44.0,
+        "components": {
+          "catalyst": 10.0,
+          "velocity": 0.0,
+          "demo_fit": 22.0,
+          "rights": 12.0
+        },
+        "raw_inputs": {
+          "catalyst_source": "catalyst_calendar",
+          "raw_metric": 4000,
+          "margin": null,
+          "ranks": null,
+          "is_marquee_college": false,
+          "famous_face_match": [
+            "chalamet",
+            "charli xcx",
+            "snl"
+          ],
+          "anniversary_match": false,
+          "breakout_history_match": [
+            {
+              "token": "snl",
+              "multiple": 5.9
+            }
+          ],
+          "niche_gate": "PASS",
+          "vel_obs_count": 3,
+          "vel_dt_hr": 0.098
+        },
+        "velocity_status": "MEASURED_2PLUS_OBS",
+        "velocity_per_hr": 0.0,
+        "matched_entities": [
+          "chalamet",
+          "charli xcx",
+          "snl"
+        ],
+        "vetoes": [],
+        "verdict": "WATCH_30M"
+      },
+      {
+        "channel": "groupchat",
+        "title": "Denver Broncos at New York Jets (Final)",
+        "source": "espn_nfl",
+        "phase": "post",
+        "score": 43.0,
+        "components": {
+          "catalyst": 31.0,
+          "velocity": 0.0,
+          "demo_fit": 0.0,
+          "rights": 12.0
+        },
+        "raw_inputs": {
+          "catalyst_source": "espn_nfl",
+          "raw_metric": 7500,
+          "margin": 2,
+          "ranks": [
+            99,
+            99
+          ],
+          "is_marquee_college": true,
+          "famous_face_match": [],
+          "anniversary_match": false,
+          "breakout_history_match": [],
+          "niche_gate": "PASS",
+          "vel_obs_count": 3,
+          "vel_dt_hr": 0.098
+        },
+        "velocity_status": "MEASURED_2PLUS_OBS",
+        "velocity_per_hr": 0.0,
+        "matched_entities": [],
+        "vetoes": [],
+        "verdict": "PASS"
+      },
+      {
+        "channel": "groupchat",
+        "title": "Houston Texans at Washington Commanders (Final/OT)",
+        "source": "espn_nfl",
+        "phase": "post",
+        "score": 43.0,
+        "components": {
+          "catalyst": 31.0,
+          "velocity": 0.0,
+          "demo_fit": 0.0,
+          "rights": 12.0
+        },
+        "raw_inputs": {
+          "catalyst_source": "espn_nfl",
+          "raw_metric": 7500,
+          "margin": 3,
+          "ranks": [
+            99,
+            99
+          ],
+          "is_marquee_college": true,
+          "famous_face_match": [],
+          "anniversary_match": false,
+          "breakout_history_match": [],
+          "niche_gate": "PASS",
+          "vel_obs_count": 3,
+          "vel_dt_hr": 0.098
+        },
+        "velocity_status": "MEASURED_2PLUS_OBS",
+        "velocity_per_hr": 0.0,
+        "matched_entities": [],
+        "vetoes": [],
+        "verdict": "PASS"
+      },
+      {
+        "channel": "groupchat",
+        "title": "Tampa Bay Buccaneers at Baltimore Ravens (Final)",
+        "source": "espn_nfl",
+        "phase": "post",
+        "score": 43.0,
+        "components": {
+          "catalyst": 31.0,
+          "velocity": 0.0,
+          "demo_fit": 0.0,
+          "rights": 12.0
+        },
+        "raw_inputs": {
+          "catalyst_source": "espn_nfl",
+          "raw_metric": 7500,
+          "margin": 1,
+          "ranks": [
+            99,
+            99
+          ],
+          "is_marquee_college": true,
+          "famous_face_match": [],
+          "anniversary_match": false,
+          "breakout_history_match": [],
+          "niche_gate": "PASS",
+          "vel_obs_count": 3,
+          "vel_dt_hr": 0.098
+        },
+        "velocity_status": "MEASURED_2PLUS_OBS",
+        "velocity_per_hr": 0.0,
+        "matched_entities": [],
+        "vetoes": [],
+        "verdict": "PASS"
+      },
+      {
+        "channel": "groupchat",
+        "title": "Minnesota Vikings at New England Patriots (Final)",
+        "source": "espn_nfl",
+        "phase": "post",
+        "score": 43.0,
+        "components": {
+          "catalyst": 31.0,
+          "velocity": 0.0,
+          "demo_fit": 0.0,
+          "rights": 12.0
+        },
+        "raw_inputs": {
+          "catalyst_source": "espn_nfl",
+          "raw_metric": 7500,
+          "margin": 1,
+          "ranks": [
+            99,
+            99
+          ],
+          "is_marquee_college": true,
+          "famous_face_match": [],
+          "anniversary_match": false,
+          "breakout_history_match": [],
+          "niche_gate": "PASS",
+          "vel_obs_count": 3,
+          "vel_dt_hr": 0.098
+        },
+        "velocity_status": "MEASURED_2PLUS_OBS",
+        "velocity_per_hr": 0.0,
+        "matched_entities": [],
+        "vetoes": [],
+        "verdict": "PASS"
+      },
+      {
+        "channel": "groupchat",
+        "title": "Anthony Joshua",
+        "source": "wikimedia_top",
+        "phase": "",
+        "score": 42.0,
+        "components": {
+          "catalyst": 24.0,
+          "velocity": 0.0,
+          "demo_fit": 6.0,
+          "rights": 12.0
+        },
+        "raw_inputs": {
+          "catalyst_source": "wikimedia_top",
+          "raw_metric": 440358,
+          "margin": null,
+          "ranks": null,
+          "is_marquee_college": false,
+          "famous_face_match": [],
+          "anniversary_match": false,
+          "breakout_history_match": [],
+          "niche_gate": "PASS",
+          "vel_obs_count": 3,
+          "vel_dt_hr": 0.098
+        },
+        "velocity_status": "MEASURED_2PLUS_OBS",
+        "velocity_per_hr": 0.0,
+        "matched_entities": [],
+        "vetoes": [],
+        "verdict": "WATCH_30M"
+      },
+      {
+        "channel": "groupchat",
+        "title": "Geminid meteor shower peak night (Dec 13\u201314)",
+        "source": "catalyst_calendar",
+        "phase": "TODAY_UPCOMING",
+        "score": 36.0,
+        "components": {
+          "catalyst": 24.0,
+          "velocity": 0.0,
+          "demo_fit": 0.0,
+          "rights": 12.0
+        },
+        "raw_inputs": {
+          "catalyst_source": "catalyst_calendar",
+          "raw_metric": 4000,
+          "margin": null,
+          "ranks": null,
+          "is_marquee_college": false,
+          "famous_face_match": [],
+          "anniversary_match": false,
+          "breakout_history_match": [],
+          "niche_gate": "PASS",
+          "vel_obs_count": 3,
+          "vel_dt_hr": 0.098
+        },
+        "velocity_status": "MEASURED_2PLUS_OBS",
+        "velocity_per_hr": 0.0,
+        "matched_entities": [],
+        "vetoes": [],
+        "verdict": "PASS"
+      },
+      {
+        "channel": "groupchat",
+        "title": "Tyson Fury",
+        "source": "wikimedia_top",
+        "phase": "",
+        "score": 36.0,
+        "components": {
+          "catalyst": 18.0,
+          "velocity": 0.0,
+          "demo_fit": 6.0,
+          "rights": 12.0
+        },
+        "raw_inputs": {
+          "catalyst_source": "wikimedia_top",
+          "raw_metric": 384550,
+          "margin": null,
+          "ranks": null,
+          "is_marquee_college": false,
+          "famous_face_match": [],
+          "anniversary_match": false,
+          "breakout_history_match": [],
+          "niche_gate": "PASS",
+          "vel_obs_count": 3,
+          "vel_dt_hr": 0.098
+        },
+        "velocity_status": "MEASURED_2PLUS_OBS",
+        "velocity_per_hr": 0.0,
+        "matched_entities": [],
+        "vetoes": [],
+        "verdict": "PASS"
+      },
+      {
+        "channel": "groupchat",
+        "title": "Killing of JonBen\u00e9t Ramsey",
+        "source": "wikimedia_top",
+        "phase": "",
+        "score": 36.0,
+        "components": {
+          "catalyst": 18.0,
+          "velocity": 0.0,
+          "demo_fit": 6.0,
+          "rights": 12.0
+        },
+        "raw_inputs": {
+          "catalyst_source": "wikimedia_top",
+          "raw_metric": 262032,
+          "margin": null,
+          "ranks": null,
+          "is_marquee_college": false,
+          "famous_face_match": [],
+          "anniversary_match": false,
+          "breakout_history_match": [],
+          "niche_gate": "PASS",
+          "vel_obs_count": 3,
+          "vel_dt_hr": 0.098
+        },
+        "velocity_status": "MEASURED_2PLUS_OBS",
+        "velocity_per_hr": 0.0,
+        "matched_entities": [],
+        "vetoes": [],
+        "verdict": "PASS"
+      },
+      {
+        "channel": "groupchat",
+        "title": "Martin Bakole",
+        "source": "wikimedia_top",
+        "phase": "",
+        "score": 36.0,
+        "components": {
+          "catalyst": 18.0,
+          "velocity": 0.0,
+          "demo_fit": 6.0,
+          "rights": 12.0
+        },
+        "raw_inputs": {
+          "catalyst_source": "wikimedia_top",
+          "raw_metric": 231750,
+          "margin": null,
+          "ranks": null,
+          "is_marquee_college": false,
+          "famous_face_match": [],
+          "anniversary_match": false,
+          "breakout_history_match": [],
+          "niche_gate": "PASS",
+          "vel_obs_count": 3,
+          "vel_dt_hr": 0.098
+        },
+        "velocity_status": "MEASURED_2PLUS_OBS",
+        "velocity_per_hr": 0.0,
+        "matched_entities": [],
+        "vetoes": [],
+        "verdict": "PASS"
+      }
+    ],
+    "goldenhour": [
+      {
+        "channel": "goldenhour",
+        "title": "NFL Sunday Night Football: Green Bay Packers at Buffalo Bills (NBC)",
+        "source": "catalyst_calendar",
+        "phase": "LIVE_WINDOW",
+        "score": 48.0,
+        "components": {
+          "catalyst": 36.0,
+          "velocity": 0.0,
+          "demo_fit": 0.0,
+          "rights": 12.0
+        },
+        "raw_inputs": {
+          "catalyst_source": "catalyst_calendar",
+          "raw_metric": 10000,
+          "margin": null,
+          "ranks": null,
+          "is_marquee_college": false,
+          "famous_face_match": [],
+          "anniversary_match": false,
+          "breakout_history_match": [],
+          "niche_gate": "PASS",
+          "vel_obs_count": 3,
+          "vel_dt_hr": 0.098
+        },
+        "velocity_status": "MEASURED_2PLUS_OBS",
+        "velocity_per_hr": 0.0,
+        "matched_entities": [],
+        "vetoes": [],
+        "verdict": "PASS"
+      },
+      {
+        "channel": "goldenhour",
+        "title": "Toronto Raptors at Oklahoma City Thunder (2:39 - 4th)",
+        "source": "espn_nba",
+        "phase": "in",
+        "score": 46.0,
+        "components": {
+          "catalyst": 34.0,
+          "velocity": 0.0,
+          "demo_fit": 0.0,
+          "rights": 12.0
+        },
+        "raw_inputs": {
+          "catalyst_source": "espn_nba",
+          "raw_metric": 9000,
+          "margin": 4,
+          "ranks": [
+            99,
+            99
+          ],
+          "is_marquee_college": true,
+          "famous_face_match": [],
+          "anniversary_match": false,
+          "breakout_history_match": [],
+          "niche_gate": "PASS",
+          "vel_obs_count": 3,
+          "vel_dt_hr": 0.098
+        },
+        "velocity_status": "MEASURED_2PLUS_OBS",
+        "velocity_per_hr": 0.0,
+        "matched_entities": [],
+        "vetoes": [],
+        "verdict": "PASS"
+      },
+      {
+        "channel": "goldenhour",
+        "title": "Denver Broncos at New York Jets (Final)",
+        "source": "espn_nfl",
+        "phase": "post",
+        "score": 43.0,
+        "components": {
+          "catalyst": 31.0,
+          "velocity": 0.0,
+          "demo_fit": 0.0,
+          "rights": 12.0
+        },
+        "raw_inputs": {
+          "catalyst_source": "espn_nfl",
+          "raw_metric": 7500,
+          "margin": 2,
+          "ranks": [
+            99,
+            99
+          ],
+          "is_marquee_college": true,
+          "famous_face_match": [],
+          "anniversary_match": false,
+          "breakout_history_match": [],
+          "niche_gate": "PASS",
+          "vel_obs_count": 3,
+          "vel_dt_hr": 0.098
+        },
+        "velocity_status": "MEASURED_2PLUS_OBS",
+        "velocity_per_hr": 0.0,
+        "matched_entities": [],
+        "vetoes": [],
+        "verdict": "PASS"
+      },
+      {
+        "channel": "goldenhour",
+        "title": "Houston Texans at Washington Commanders (Final/OT)",
+        "source": "espn_nfl",
+        "phase": "post",
+        "score": 43.0,
+        "components": {
+          "catalyst": 31.0,
+          "velocity": 0.0,
+          "demo_fit": 0.0,
+          "rights": 12.0
+        },
+        "raw_inputs": {
+          "catalyst_source": "espn_nfl",
+          "raw_metric": 7500,
+          "margin": 3,
+          "ranks": [
+            99,
+            99
+          ],
+          "is_marquee_college": true,
+          "famous_face_match": [],
+          "anniversary_match": false,
+          "breakout_history_match": [],
+          "niche_gate": "PASS",
+          "vel_obs_count": 3,
+          "vel_dt_hr": 0.098
+        },
+        "velocity_status": "MEASURED_2PLUS_OBS",
+        "velocity_per_hr": 0.0,
+        "matched_entities": [],
+        "vetoes": [],
+        "verdict": "PASS"
+      },
+      {
+        "channel": "goldenhour",
+        "title": "Tampa Bay Buccaneers at Baltimore Ravens (Final)",
+        "source": "espn_nfl",
+        "phase": "post",
+        "score": 43.0,
+        "components": {
+          "catalyst": 31.0,
+          "velocity": 0.0,
+          "demo_fit": 0.0,
+          "rights": 12.0
+        },
+        "raw_inputs": {
+          "catalyst_source": "espn_nfl",
+          "raw_metric": 7500,
+          "margin": 1,
+          "ranks": [
+            99,
+            99
+          ],
+          "is_marquee_college": true,
+          "famous_face_match": [],
+          "anniversary_match": false,
+          "breakout_history_match": [],
+          "niche_gate": "PASS",
+          "vel_obs_count": 3,
+          "vel_dt_hr": 0.098
+        },
+        "velocity_status": "MEASURED_2PLUS_OBS",
+        "velocity_per_hr": 0.0,
+        "matched_entities": [],
+        "vetoes": [],
+        "verdict": "PASS"
+      },
+      {
+        "channel": "goldenhour",
+        "title": "Minnesota Vikings at New England Patriots (Final)",
+        "source": "espn_nfl",
+        "phase": "post",
+        "score": 43.0,
+        "components": {
+          "catalyst": 31.0,
+          "velocity": 0.0,
+          "demo_fit": 0.0,
+          "rights": 12.0
+        },
+        "raw_inputs": {
+          "catalyst_source": "espn_nfl",
+          "raw_metric": 7500,
+          "margin": 1,
+          "ranks": [
+            99,
+            99
+          ],
+          "is_marquee_college": true,
+          "famous_face_match": [],
+          "anniversary_match": false,
+          "breakout_history_match": [],
+          "niche_gate": "PASS",
+          "vel_obs_count": 3,
+          "vel_dt_hr": 0.098
+        },
+        "velocity_status": "MEASURED_2PLUS_OBS",
+        "velocity_per_hr": 0.0,
+        "matched_entities": [],
+        "vetoes": [],
+        "verdict": "PASS"
+      },
+      {
+        "channel": "goldenhour",
+        "title": "Geminid meteor shower peak night (Dec 13\u201314)",
+        "source": "catalyst_calendar",
+        "phase": "TODAY_UPCOMING",
+        "score": 42.0,
+        "components": {
+          "catalyst": 24.0,
+          "velocity": 0.0,
+          "demo_fit": 6.0,
+          "rights": 12.0
+        },
+        "raw_inputs": {
+          "catalyst_source": "catalyst_calendar",
+          "raw_metric": 4000,
+          "margin": null,
+          "ranks": null,
+          "is_marquee_college": false,
+          "famous_face_match": [],
+          "anniversary_match": false,
+          "breakout_history_match": [],
+          "niche_gate": "PASS",
+          "vel_obs_count": 3,
+          "vel_dt_hr": 0.098
+        },
+        "velocity_status": "MEASURED_2PLUS_OBS",
+        "velocity_per_hr": 0.0,
+        "matched_entities": [],
+        "vetoes": [],
+        "verdict": "WATCH_30M"
+      },
+      {
+        "channel": "goldenhour",
+        "title": "Anthony Joshua",
+        "source": "wikimedia_top",
+        "phase": "",
+        "score": 36.0,
+        "components": {
+          "catalyst": 24.0,
+          "velocity": 0.0,
+          "demo_fit": 0.0,
+          "rights": 12.0
+        },
+        "raw_inputs": {
+          "catalyst_source": "wikimedia_top",
+          "raw_metric": 440358,
+          "margin": null,
+          "ranks": null,
+          "is_marquee_college": false,
+          "famous_face_match": [],
+          "anniversary_match": false,
+          "breakout_history_match": [],
+          "niche_gate": "PASS",
+          "vel_obs_count": 3,
+          "vel_dt_hr": 0.098
+        },
+        "velocity_status": "MEASURED_2PLUS_OBS",
+        "velocity_per_hr": 0.0,
+        "matched_entities": [],
+        "vetoes": [],
+        "verdict": "PASS"
+      },
+      {
+        "channel": "goldenhour",
+        "title": "Saturday Night Live midseason finale (NBC) \u2014 host Timoth\u00e9e Chalamet, musical guest Charli xcx",
+        "source": "catalyst_calendar",
+        "phase": "FUTURE",
+        "score": 32.0,
+        "components": {
+          "catalyst": 10.0,
+          "velocity": 0.0,
+          "demo_fit": 10.0,
+          "rights": 12.0
+        },
+        "raw_inputs": {
+          "catalyst_source": "catalyst_calendar",
+          "raw_metric": 4000,
+          "margin": null,
+          "ranks": null,
+          "is_marquee_college": false,
+          "famous_face_match": [],
+          "anniversary_match": false,
+          "breakout_history_match": [
+            {
+              "token": "snl",
+              "multiple": 5.9
+            }
+          ],
+          "niche_gate": "PASS",
+          "vel_obs_count": 3,
+          "vel_dt_hr": 0.098
+        },
+        "velocity_status": "MEASURED_2PLUS_OBS",
+        "velocity_per_hr": 0.0,
+        "matched_entities": [],
+        "vetoes": [],
+        "verdict": "PASS"
+      },
+      {
+        "channel": "goldenhour",
+        "title": "Los Angeles Chargers at Las Vegas Raiders (11:14 - 3rd)",
+        "source": "espn_nfl",
+        "phase": "in",
+        "score": 32.0,
+        "components": {
+          "catalyst": 20.0,
+          "velocity": 0.0,
+          "demo_fit": 0.0,
+          "rights": 12.0
+        },
+        "raw_inputs": {
+          "catalyst_source": "espn_nfl",
+          "raw_metric": 5000,
+          "margin": 12,
+          "ranks": [
+            99,
+            99
+          ],
+          "is_marquee_college": true,
+          "famous_face_match": [],
+          "anniversary_match": false,
+          "breakout_history_match": [],
+          "niche_gate": "PASS",
+          "vel_obs_count": 3,
+          "vel_dt_hr": 0.098
+        },
+        "velocity_status": "MEASURED_2PLUS_OBS",
+        "velocity_per_hr": 0.0,
+        "matched_entities": [],
+        "vetoes": [],
+        "verdict": "PASS"
+      },
+      {
+        "channel": "goldenhour",
+        "title": "Los Angeles Rams at San Francisco 49ers (Halftime)",
+        "source": "espn_nfl",
+        "phase": "in",
+        "score": 32.0,
+        "components": {
+          "catalyst": 20.0,
+          "velocity": 0.0,
+          "demo_fit": 0.0,
+          "rights": 12.0
+        },
+        "raw_inputs": {
+          "catalyst_source": "espn_nfl",
+          "raw_metric": 5000,
+          "margin": 11,
+          "ranks": [
+            99,
+            99
+          ],
+          "is_marquee_college": true,
+          "famous_face_match": [],
+          "anniversary_match": false,
+          "breakout_history_match": [],
+          "niche_gate": "PASS",
+          "vel_obs_count": 3,
+          "vel_dt_hr": 0.098
+        },
+        "velocity_status": "MEASURED_2PLUS_OBS",
+        "velocity_per_hr": 0.0,
+        "matched_entities": [],
+        "vetoes": [],
+        "verdict": "PASS"
+      },
+      {
+        "channel": "goldenhour",
+        "title": "New York Giants at Seattle Seahawks (0:10 - 2nd)",
+        "source": "espn_nfl",
+        "phase": "in",
+        "score": 32.0,
+        "components": {
+          "catalyst": 20.0,
+          "velocity": 0.0,
+          "demo_fit": 0.0,
+          "rights": 12.0
+        },
+        "raw_inputs": {
+          "catalyst_source": "espn_nfl",
+          "raw_metric": 5000,
+          "margin": 10,
+          "ranks": [
+            99,
+            99
+          ],
+          "is_marquee_college": true,
+          "famous_face_match": [],
+          "anniversary_match": false,
+          "breakout_history_match": [],
+          "niche_gate": "PASS",
+          "vel_obs_count": 3,
+          "vel_dt_hr": 0.098
+        },
+        "velocity_status": "MEASURED_2PLUS_OBS",
+        "velocity_per_hr": 0.0,
+        "matched_entities": [],
+        "vetoes": [],
+        "verdict": "PASS"
+      }
+    ]
+  }
+}

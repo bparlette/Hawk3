@@ -1,0 +1,252 @@
+{
+  "generated_at_et": "2026-12-13T17:47:21.271887-05:00",
+  "generated_at_utc": "2026-12-13T22:47:21.271887+00:00",
+  "wikimedia_eventstreams_sse": {
+    "status": "OK",
+    "stream_url": "https://stream.wikimedia.org/v2/stream/recentchange",
+    "window_seconds_actual": 25.07,
+    "total_sse_events": 762,
+    "enwiki_ns0_human_edits": 33,
+    "unique_articles_edited": 33,
+    "top_concurrent_articles": [
+      {
+        "title": "2027 Campeonato Brasileiro S\u00e9rie D",
+        "edits_in_window": 1,
+        "distinct_editors": 1,
+        "edits_per_min_extrapolated": 2.39
+      },
+      {
+        "title": "Eva Olid",
+        "edits_in_window": 1,
+        "distinct_editors": 1,
+        "edits_per_min_extrapolated": 2.39
+      },
+      {
+        "title": "Fernando de Andreis",
+        "edits_in_window": 1,
+        "distinct_editors": 1,
+        "edits_per_min_extrapolated": 2.39
+      },
+      {
+        "title": "Donald Beardslee",
+        "edits_in_window": 1,
+        "distinct_editors": 1,
+        "edits_per_min_extrapolated": 2.39
+      },
+      {
+        "title": "2026 Denver Broncos season",
+        "edits_in_window": 1,
+        "distinct_editors": 1,
+        "edits_per_min_extrapolated": 2.39
+      },
+      {
+        "title": "Emin Xhinovci",
+        "edits_in_window": 1,
+        "distinct_editors": 1,
+        "edits_per_min_extrapolated": 2.39
+      },
+      {
+        "title": "Animal Man (comic book)",
+        "edits_in_window": 1,
+        "distinct_editors": 1,
+        "edits_per_min_extrapolated": 2.39
+      },
+      {
+        "title": "Yellowjackets season 4",
+        "edits_in_window": 1,
+        "distinct_editors": 1,
+        "edits_per_min_extrapolated": 2.39
+      },
+      {
+        "title": "Defence Forces of Georgia",
+        "edits_in_window": 1,
+        "distinct_editors": 1,
+        "edits_per_min_extrapolated": 2.39
+      },
+      {
+        "title": "2017 Tuvalu A-Division",
+        "edits_in_window": 1,
+        "distinct_editors": 1,
+        "edits_per_min_extrapolated": 2.39
+      },
+      {
+        "title": "Ruth Karr McKee",
+        "edits_in_window": 1,
+        "distinct_editors": 1,
+        "edits_per_min_extrapolated": 2.39
+      },
+      {
+        "title": "The Respectful Prostitute (film)",
+        "edits_in_window": 1,
+        "distinct_editors": 1,
+        "edits_per_min_extrapolated": 2.39
+      },
+      {
+        "title": "2026 New York Jets season",
+        "edits_in_window": 1,
+        "distinct_editors": 1,
+        "edits_per_min_extrapolated": 2.39
+      },
+      {
+        "title": "Corey Rocchiccioli",
+        "edits_in_window": 1,
+        "distinct_editors": 1,
+        "edits_per_min_extrapolated": 2.39
+      },
+      {
+        "title": "Violeta Tomova-Katerinska",
+        "edits_in_window": 1,
+        "distinct_editors": 1,
+        "edits_per_min_extrapolated": 2.39
+      }
+    ],
+    "errors": []
+  },
+  "espn_pre_finish": {
+    "status": "OK",
+    "alerts": [
+      {
+        "league": "nfl",
+        "event": "Chicago Bears at Miami Dolphins",
+        "detail": "Final",
+        "margin": 6,
+        "scores": [
+          [
+            "Dolphins",
+            23
+          ],
+          [
+            "Bears",
+            29
+          ]
+        ],
+        "signal": "JUST_FINISHED_CLOSE_GAME"
+      },
+      {
+        "league": "nfl",
+        "event": "Denver Broncos at New York Jets",
+        "detail": "Final",
+        "margin": 2,
+        "scores": [
+          [
+            "Jets",
+            22
+          ],
+          [
+            "Broncos",
+            24
+          ]
+        ],
+        "signal": "JUST_FINISHED_CLOSE_GAME"
+      },
+      {
+        "league": "nfl",
+        "event": "Houston Texans at Washington Commanders",
+        "detail": "Final/OT",
+        "margin": 3,
+        "scores": [
+          [
+            "Commanders",
+            22
+          ],
+          [
+            "Texans",
+            19
+          ]
+        ],
+        "signal": "JUST_FINISHED_CLOSE_GAME"
+      },
+      {
+        "league": "nfl",
+        "event": "Tampa Bay Buccaneers at Baltimore Ravens",
+        "detail": "Final",
+        "margin": 1,
+        "scores": [
+          [
+            "Ravens",
+            32
+          ],
+          [
+            "Buccaneers",
+            33
+          ]
+        ],
+        "signal": "JUST_FINISHED_CLOSE_GAME"
+      },
+      {
+        "league": "nfl",
+        "event": "Minnesota Vikings at New England Patriots",
+        "detail": "Final",
+        "margin": 1,
+        "scores": [
+          [
+            "Patriots",
+            9
+          ],
+          [
+            "Vikings",
+            10
+          ]
+        ],
+        "signal": "JUST_FINISHED_CLOSE_GAME"
+      },
+      {
+        "league": "nba",
+        "event": "Toronto Raptors at Oklahoma City Thunder",
+        "detail": "4:14 - 4th",
+        "margin": 1,
+        "scores": [
+          [
+            "Thunder",
+            102
+          ],
+          [
+            "Raptors",
+            101
+          ]
+        ],
+        "signal": "LIVE_TIGHT_FINISH_WATCH"
+      },
+      {
+        "league": "nba",
+        "event": "Detroit Pistons at Indiana Pacers",
+        "detail": "7:14 - 2nd",
+        "margin": 6,
+        "scores": [
+          [
+            "Pacers",
+            39
+          ],
+          [
+            "Pistons",
+            33
+          ]
+        ],
+        "signal": "LIVE_TIGHT_FINISH_WATCH"
+      }
+    ],
+    "errors": []
+  },
+  "catalyst_t6h_prep": {
+    "status": "OK",
+    "count": 2,
+    "upcoming_t6h": [
+      {
+        "event": "NFL Sunday Night Football: Green Bay Packers at Buffalo Bills (NBC)",
+        "lane": "Sports",
+        "event_dt_et": "2026-12-13T20:20:00-05:00",
+        "hours_to_start": 2.54,
+        "watch": "LIVE",
+        "why": "Marquee SNF matchup in Buffalo weather season \u2014 snow-game potential doubles the clip value"
+      },
+      {
+        "event": "Geminid meteor shower peak night (Dec 13\u201314)",
+        "lane": "Science / Space",
+        "event_dt_et": "2026-12-13T21:00:00-05:00",
+        "hours_to_start": 3.21,
+        "watch": "LIVE",
+        "why": "The year's best shower: up to ~120\u2013150 meteors/hr, dark skies (thin crescent moon sets early), radiant highest ~2 AM \u2014 everyone's sky photos and fireball clips land tonight"
+      }
+    ]
+  }
+}

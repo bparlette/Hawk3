@@ -1,0 +1,857 @@
+{
+  "description": "Worked Dec 13, 2026 validation across real breakout/live/control candidates",
+  "breakout_priors_loaded": {
+    "status": "OK",
+    "path": "/Users/braidpairlette/.gemini/antigravity/scratch/Hawk3/aidiaries-stats/dashboard/stats.json",
+    "generated_at": "2026-12-13T17:35:00-05:00",
+    "priors": {
+      "mick": 5.9,
+      "jagger": 5.9,
+      "niro": 5.9,
+      "snl": 5.9,
+      "mick jagger": 5.9,
+      "de niro": 5.9,
+      "hundred": 14.5,
+      "punch": 14.5,
+      "month": 14.5,
+      "rogan": 7.6,
+      "ufc": 7.6,
+      "neill": 10.0,
+      "ed o'neill": 10.0
+    }
+  },
+  "cases": [
+    {
+      "item": {
+        "source": "breakout_history_feed",
+        "id": "worked:ep73_punch",
+        "title": "Hundreds Lined Up For Punch at Japanese Zoo (16 Months Old, Breakout 14.5x TikTok)",
+        "lane": "viral",
+        "phase": "LIVE_WINDOW",
+        "breakout_multiple": 14.5,
+        "raw_metric": 3011
+      },
+      "velocity_input": {
+        "velocity_per_hr": 800.0,
+        "obs_count": 3,
+        "dt_hr": 3.5,
+        "status": "MEASURED_2PLUS_OBS"
+      },
+      "scores": {
+        "aidiaries": {
+          "channel": "aidiaries",
+          "title": "Hundreds Lined Up For Punch at Japanese Zoo (16 Months Old, Breakout 14.5x TikTok)",
+          "source": "breakout_history_feed",
+          "phase": "LIVE_WINDOW",
+          "score": 70.0,
+          "components": {
+            "catalyst": 36.0,
+            "velocity": 9.0,
+            "demo_fit": 13.0,
+            "rights": 12.0
+          },
+          "raw_inputs": {
+            "catalyst_source": "breakout_history_feed",
+            "raw_metric": 3011,
+            "margin": null,
+            "ranks": null,
+            "is_marquee_college": false,
+            "famous_face_match": [
+              "punch"
+            ],
+            "anniversary_match": false,
+            "breakout_history_match": [
+              {
+                "token": "punch",
+                "multiple": 14.5
+              }
+            ],
+            "niche_gate": "PASS",
+            "vel_obs_count": 3,
+            "vel_dt_hr": 3.5
+          },
+          "velocity_status": "MEASURED_2PLUS_OBS",
+          "velocity_per_hr": 800.0,
+          "matched_entities": [
+            "punch"
+          ],
+          "vetoes": [],
+          "verdict": "POST_EARLY_OVERRIDE"
+        },
+        "groupchat": {
+          "channel": "groupchat",
+          "title": "Hundreds Lined Up For Punch at Japanese Zoo (16 Months Old, Breakout 14.5x TikTok)",
+          "source": "breakout_history_feed",
+          "phase": "LIVE_WINDOW",
+          "score": 79.0,
+          "components": {
+            "catalyst": 36.0,
+            "velocity": 9.0,
+            "demo_fit": 22.0,
+            "rights": 12.0
+          },
+          "raw_inputs": {
+            "catalyst_source": "breakout_history_feed",
+            "raw_metric": 3011,
+            "margin": null,
+            "ranks": null,
+            "is_marquee_college": false,
+            "famous_face_match": [
+              "punch",
+              "zoo"
+            ],
+            "anniversary_match": false,
+            "breakout_history_match": [
+              {
+                "token": "punch",
+                "multiple": 14.5
+              }
+            ],
+            "niche_gate": "PASS",
+            "vel_obs_count": 3,
+            "vel_dt_hr": 3.5
+          },
+          "velocity_status": "MEASURED_2PLUS_OBS",
+          "velocity_per_hr": 800.0,
+          "matched_entities": [
+            "punch",
+            "zoo"
+          ],
+          "vetoes": [],
+          "verdict": "POST_EARLY_OVERRIDE"
+        },
+        "goldenhour": {
+          "channel": "goldenhour",
+          "title": "Hundreds Lined Up For Punch at Japanese Zoo (16 Months Old, Breakout 14.5x TikTok)",
+          "source": "breakout_history_feed",
+          "phase": "LIVE_WINDOW",
+          "score": 61.0,
+          "components": {
+            "catalyst": 36.0,
+            "velocity": 9.0,
+            "demo_fit": 4.0,
+            "rights": 12.0
+          },
+          "raw_inputs": {
+            "catalyst_source": "breakout_history_feed",
+            "raw_metric": 3011,
+            "margin": null,
+            "ranks": null,
+            "is_marquee_college": false,
+            "famous_face_match": [],
+            "anniversary_match": false,
+            "breakout_history_match": [
+              {
+                "token": "punch",
+                "multiple": 14.5
+              }
+            ],
+            "niche_gate": "PASS",
+            "vel_obs_count": 3,
+            "vel_dt_hr": 3.5
+          },
+          "velocity_status": "MEASURED_2PLUS_OBS",
+          "velocity_per_hr": 800.0,
+          "matched_entities": [],
+          "vetoes": [],
+          "verdict": "PASS"
+        }
+      }
+    },
+    {
+      "item": {
+        "source": "catalyst_calendar",
+        "id": "worked:ep75_armynavy",
+        "title": "Army vs Navy Classic Football Finale: Army Beat Navy 27-24 After 1,099 Days",
+        "lane": "sports",
+        "phase": "AFTER_DROP",
+        "margin": 3,
+        "state": "post",
+        "is_marquee_college": true,
+        "raw_metric": 10000
+      },
+      "velocity_input": {
+        "velocity_per_hr": 5200.0,
+        "obs_count": 2,
+        "dt_hr": 1.0,
+        "status": "MEASURED_2PLUS_OBS"
+      },
+      "scores": {
+        "aidiaries": {
+          "channel": "aidiaries",
+          "title": "Army vs Navy Classic Football Finale: Army Beat Navy 27-24 After 1,099 Days",
+          "source": "catalyst_calendar",
+          "phase": "AFTER_DROP",
+          "score": 82.0,
+          "components": {
+            "catalyst": 33.0,
+            "velocity": 22.0,
+            "demo_fit": 15.0,
+            "rights": 12.0
+          },
+          "raw_inputs": {
+            "catalyst_source": "catalyst_calendar",
+            "raw_metric": 10000,
+            "margin": 3,
+            "ranks": null,
+            "is_marquee_college": true,
+            "famous_face_match": [
+              "army vs navy"
+            ],
+            "anniversary_match": false,
+            "breakout_history_match": [],
+            "niche_gate": "PASS",
+            "vel_obs_count": 2,
+            "vel_dt_hr": 1.0
+          },
+          "velocity_status": "MEASURED_2PLUS_OBS",
+          "velocity_per_hr": 5200.0,
+          "matched_entities": [
+            "army vs navy"
+          ],
+          "vetoes": [],
+          "verdict": "POST_EARLY_OVERRIDE"
+        },
+        "groupchat": {
+          "channel": "groupchat",
+          "title": "Army vs Navy Classic Football Finale: Army Beat Navy 27-24 After 1,099 Days",
+          "source": "catalyst_calendar",
+          "phase": "AFTER_DROP",
+          "score": 67.0,
+          "components": {
+            "catalyst": 33.0,
+            "velocity": 22.0,
+            "demo_fit": 0.0,
+            "rights": 12.0
+          },
+          "raw_inputs": {
+            "catalyst_source": "catalyst_calendar",
+            "raw_metric": 10000,
+            "margin": 3,
+            "ranks": null,
+            "is_marquee_college": true,
+            "famous_face_match": [],
+            "anniversary_match": false,
+            "breakout_history_match": [],
+            "niche_gate": "PASS",
+            "vel_obs_count": 2,
+            "vel_dt_hr": 1.0
+          },
+          "velocity_status": "MEASURED_2PLUS_OBS",
+          "velocity_per_hr": 5200.0,
+          "matched_entities": [],
+          "vetoes": [],
+          "verdict": "PASS"
+        },
+        "goldenhour": {
+          "channel": "goldenhour",
+          "title": "Army vs Navy Classic Football Finale: Army Beat Navy 27-24 After 1,099 Days",
+          "source": "catalyst_calendar",
+          "phase": "AFTER_DROP",
+          "score": 67.0,
+          "components": {
+            "catalyst": 33.0,
+            "velocity": 22.0,
+            "demo_fit": 0.0,
+            "rights": 12.0
+          },
+          "raw_inputs": {
+            "catalyst_source": "catalyst_calendar",
+            "raw_metric": 10000,
+            "margin": 3,
+            "ranks": null,
+            "is_marquee_college": true,
+            "famous_face_match": [],
+            "anniversary_match": false,
+            "breakout_history_match": [],
+            "niche_gate": "PASS",
+            "vel_obs_count": 2,
+            "vel_dt_hr": 1.0
+          },
+          "velocity_status": "MEASURED_2PLUS_OBS",
+          "velocity_per_hr": 5200.0,
+          "matched_entities": [],
+          "vetoes": [],
+          "verdict": "PASS"
+        }
+      }
+    },
+    {
+      "item": {
+        "source": "breakout_history_feed",
+        "id": "worked:ep74_snl_mick",
+        "title": "Mick Jagger Played Robert De Niro's Wife on SNL \u2014 Breakout 5.9x TikTok",
+        "lane": "tv",
+        "phase": "AFTER_DROP",
+        "breakout_multiple": 5.9,
+        "raw_metric": 1233
+      },
+      "velocity_input": {
+        "velocity_per_hr": 210.0,
+        "obs_count": 2,
+        "dt_hr": 5.0,
+        "status": "MEASURED_2PLUS_OBS"
+      },
+      "scores": {
+        "aidiaries": {
+          "channel": "aidiaries",
+          "title": "Mick Jagger Played Robert De Niro's Wife on SNL \u2014 Breakout 5.9x TikTok",
+          "source": "breakout_history_feed",
+          "phase": "AFTER_DROP",
+          "score": 75.0,
+          "components": {
+            "catalyst": 32.0,
+            "velocity": 9.0,
+            "demo_fit": 22.0,
+            "rights": 12.0
+          },
+          "raw_inputs": {
+            "catalyst_source": "breakout_history_feed",
+            "raw_metric": 1233,
+            "margin": null,
+            "ranks": null,
+            "is_marquee_college": false,
+            "famous_face_match": [
+              "de niro",
+              "mick jagger",
+              "snl"
+            ],
+            "anniversary_match": false,
+            "breakout_history_match": [
+              {
+                "token": "de niro",
+                "multiple": 5.9
+              },
+              {
+                "token": "jagger",
+                "multiple": 5.9
+              },
+              {
+                "token": "mick",
+                "multiple": 5.9
+              },
+              {
+                "token": "mick jagger",
+                "multiple": 5.9
+              }
+            ],
+            "niche_gate": "PASS",
+            "vel_obs_count": 2,
+            "vel_dt_hr": 5.0
+          },
+          "velocity_status": "MEASURED_2PLUS_OBS",
+          "velocity_per_hr": 210.0,
+          "matched_entities": [
+            "de niro",
+            "mick jagger",
+            "snl"
+          ],
+          "vetoes": [],
+          "verdict": "POST_EARLY_OVERRIDE"
+        },
+        "groupchat": {
+          "channel": "groupchat",
+          "title": "Mick Jagger Played Robert De Niro's Wife on SNL \u2014 Breakout 5.9x TikTok",
+          "source": "breakout_history_feed",
+          "phase": "AFTER_DROP",
+          "score": 75.0,
+          "components": {
+            "catalyst": 32.0,
+            "velocity": 9.0,
+            "demo_fit": 22.0,
+            "rights": 12.0
+          },
+          "raw_inputs": {
+            "catalyst_source": "breakout_history_feed",
+            "raw_metric": 1233,
+            "margin": null,
+            "ranks": null,
+            "is_marquee_college": false,
+            "famous_face_match": [
+              "mick jagger",
+              "snl"
+            ],
+            "anniversary_match": false,
+            "breakout_history_match": [
+              {
+                "token": "de niro",
+                "multiple": 5.9
+              },
+              {
+                "token": "jagger",
+                "multiple": 5.9
+              },
+              {
+                "token": "mick",
+                "multiple": 5.9
+              },
+              {
+                "token": "mick jagger",
+                "multiple": 5.9
+              }
+            ],
+            "niche_gate": "PASS",
+            "vel_obs_count": 2,
+            "vel_dt_hr": 5.0
+          },
+          "velocity_status": "MEASURED_2PLUS_OBS",
+          "velocity_per_hr": 210.0,
+          "matched_entities": [
+            "mick jagger",
+            "snl"
+          ],
+          "vetoes": [],
+          "verdict": "POST_EARLY_OVERRIDE"
+        },
+        "goldenhour": {
+          "channel": "goldenhour",
+          "title": "Mick Jagger Played Robert De Niro's Wife on SNL \u2014 Breakout 5.9x TikTok",
+          "source": "breakout_history_feed",
+          "phase": "AFTER_DROP",
+          "score": 72.0,
+          "components": {
+            "catalyst": 32.0,
+            "velocity": 9.0,
+            "demo_fit": 19.0,
+            "rights": 12.0
+          },
+          "raw_inputs": {
+            "catalyst_source": "breakout_history_feed",
+            "raw_metric": 1233,
+            "margin": null,
+            "ranks": null,
+            "is_marquee_college": false,
+            "famous_face_match": [
+              "de niro"
+            ],
+            "anniversary_match": false,
+            "breakout_history_match": [
+              {
+                "token": "de niro",
+                "multiple": 5.9
+              },
+              {
+                "token": "jagger",
+                "multiple": 5.9
+              },
+              {
+                "token": "mick",
+                "multiple": 5.9
+              },
+              {
+                "token": "mick jagger",
+                "multiple": 5.9
+              }
+            ],
+            "niche_gate": "PASS",
+            "vel_obs_count": 2,
+            "vel_dt_hr": 5.0
+          },
+          "velocity_status": "MEASURED_2PLUS_OBS",
+          "velocity_per_hr": 210.0,
+          "matched_entities": [
+            "de niro"
+          ],
+          "vetoes": [],
+          "verdict": "POST_EARLY_OVERRIDE"
+        }
+      }
+    },
+    {
+      "item": {
+        "source": "breakout_history_feed",
+        "id": "worked:ep72_rogan_ufc",
+        "title": "Joe Rogan UFC Cage Reaction Danced \u2014 Breakout 7.6x Facebook",
+        "lane": "mma",
+        "phase": "AFTER_DROP",
+        "breakout_multiple": 7.6,
+        "raw_metric": 2231
+      },
+      "velocity_input": {
+        "velocity_per_hr": 380.0,
+        "obs_count": 2,
+        "dt_hr": 3.5,
+        "status": "MEASURED_2PLUS_OBS"
+      },
+      "scores": {
+        "aidiaries": {
+          "channel": "aidiaries",
+          "title": "Joe Rogan UFC Cage Reaction Danced \u2014 Breakout 7.6x Facebook",
+          "source": "breakout_history_feed",
+          "phase": "AFTER_DROP",
+          "score": 75.0,
+          "components": {
+            "catalyst": 32.0,
+            "velocity": 9.0,
+            "demo_fit": 22.0,
+            "rights": 12.0
+          },
+          "raw_inputs": {
+            "catalyst_source": "breakout_history_feed",
+            "raw_metric": 2231,
+            "margin": null,
+            "ranks": null,
+            "is_marquee_college": false,
+            "famous_face_match": [
+              "rogan",
+              "joe rogan"
+            ],
+            "anniversary_match": false,
+            "breakout_history_match": [
+              {
+                "token": "rogan",
+                "multiple": 7.6
+              },
+              {
+                "token": "ufc",
+                "multiple": 7.6
+              }
+            ],
+            "niche_gate": "PASS",
+            "vel_obs_count": 2,
+            "vel_dt_hr": 3.5
+          },
+          "velocity_status": "MEASURED_2PLUS_OBS",
+          "velocity_per_hr": 380.0,
+          "matched_entities": [
+            "rogan",
+            "joe rogan"
+          ],
+          "vetoes": [],
+          "verdict": "POST_EARLY_OVERRIDE"
+        },
+        "groupchat": {
+          "channel": "groupchat",
+          "title": "Joe Rogan UFC Cage Reaction Danced \u2014 Breakout 7.6x Facebook",
+          "source": "breakout_history_feed",
+          "phase": "AFTER_DROP",
+          "score": 57.0,
+          "components": {
+            "catalyst": 32.0,
+            "velocity": 9.0,
+            "demo_fit": 4.0,
+            "rights": 12.0
+          },
+          "raw_inputs": {
+            "catalyst_source": "breakout_history_feed",
+            "raw_metric": 2231,
+            "margin": null,
+            "ranks": null,
+            "is_marquee_college": false,
+            "famous_face_match": [],
+            "anniversary_match": false,
+            "breakout_history_match": [
+              {
+                "token": "rogan",
+                "multiple": 7.6
+              },
+              {
+                "token": "ufc",
+                "multiple": 7.6
+              }
+            ],
+            "niche_gate": "PASS",
+            "vel_obs_count": 2,
+            "vel_dt_hr": 3.5
+          },
+          "velocity_status": "MEASURED_2PLUS_OBS",
+          "velocity_per_hr": 380.0,
+          "matched_entities": [],
+          "vetoes": [],
+          "verdict": "PASS"
+        },
+        "goldenhour": {
+          "channel": "goldenhour",
+          "title": "Joe Rogan UFC Cage Reaction Danced \u2014 Breakout 7.6x Facebook",
+          "source": "breakout_history_feed",
+          "phase": "AFTER_DROP",
+          "score": 57.0,
+          "components": {
+            "catalyst": 32.0,
+            "velocity": 9.0,
+            "demo_fit": 4.0,
+            "rights": 12.0
+          },
+          "raw_inputs": {
+            "catalyst_source": "breakout_history_feed",
+            "raw_metric": 2231,
+            "margin": null,
+            "ranks": null,
+            "is_marquee_college": false,
+            "famous_face_match": [],
+            "anniversary_match": false,
+            "breakout_history_match": [
+              {
+                "token": "rogan",
+                "multiple": 7.6
+              },
+              {
+                "token": "ufc",
+                "multiple": 7.6
+              }
+            ],
+            "niche_gate": "PASS",
+            "vel_obs_count": 2,
+            "vel_dt_hr": 3.5
+          },
+          "velocity_status": "MEASURED_2PLUS_OBS",
+          "velocity_per_hr": 380.0,
+          "matched_entities": [],
+          "vetoes": [],
+          "verdict": "PASS"
+        }
+      }
+    },
+    {
+      "item": {
+        "source": "espn_mcb",
+        "id": "worked:routine_mcb_control",
+        "title": "Cal Poly Mustangs at Portland Pilots (Final)",
+        "lane": "sports",
+        "state": "post",
+        "margin": 2,
+        "ranks": [
+          99,
+          99
+        ],
+        "is_marquee_college": false,
+        "raw_metric": 7500
+      },
+      "velocity_input": {
+        "velocity_per_hr": null,
+        "obs_count": 1,
+        "status": "COLD_1_OBS"
+      },
+      "scores": {
+        "aidiaries": {
+          "channel": "aidiaries",
+          "title": "Cal Poly Mustangs at Portland Pilots (Final)",
+          "source": "espn_mcb",
+          "phase": "post",
+          "score": 0.0,
+          "components": {
+            "catalyst": 31.0,
+            "velocity": 0.0,
+            "demo_fit": 6.0,
+            "rights": 12.0
+          },
+          "raw_inputs": {
+            "catalyst_source": "espn_mcb",
+            "raw_metric": 7500,
+            "margin": 2,
+            "ranks": [
+              99,
+              99
+            ],
+            "is_marquee_college": false,
+            "famous_face_match": [],
+            "anniversary_match": false,
+            "breakout_history_match": [],
+            "niche_gate": "BLOCKED_ROUTINE_COLLEGE",
+            "vel_obs_count": 1,
+            "vel_dt_hr": null
+          },
+          "velocity_status": "COLD_1_OBS",
+          "velocity_per_hr": null,
+          "matched_entities": [],
+          "vetoes": [
+            "NICHE_ROUTINE_COLLEGE_SPORTS"
+          ],
+          "verdict": "VETO (NICHE_ROUTINE_COLLEGE_SPORTS)"
+        },
+        "groupchat": {
+          "channel": "groupchat",
+          "title": "Cal Poly Mustangs at Portland Pilots (Final)",
+          "source": "espn_mcb",
+          "phase": "post",
+          "score": 0.0,
+          "components": {
+            "catalyst": 31.0,
+            "velocity": 0.0,
+            "demo_fit": 0.0,
+            "rights": 12.0
+          },
+          "raw_inputs": {
+            "catalyst_source": "espn_mcb",
+            "raw_metric": 7500,
+            "margin": 2,
+            "ranks": [
+              99,
+              99
+            ],
+            "is_marquee_college": false,
+            "famous_face_match": [],
+            "anniversary_match": false,
+            "breakout_history_match": [],
+            "niche_gate": "BLOCKED_ROUTINE_COLLEGE",
+            "vel_obs_count": 1,
+            "vel_dt_hr": null
+          },
+          "velocity_status": "COLD_1_OBS",
+          "velocity_per_hr": null,
+          "matched_entities": [],
+          "vetoes": [
+            "NICHE_ROUTINE_COLLEGE_SPORTS"
+          ],
+          "verdict": "VETO (NICHE_ROUTINE_COLLEGE_SPORTS)"
+        },
+        "goldenhour": {
+          "channel": "goldenhour",
+          "title": "Cal Poly Mustangs at Portland Pilots (Final)",
+          "source": "espn_mcb",
+          "phase": "post",
+          "score": 0.0,
+          "components": {
+            "catalyst": 31.0,
+            "velocity": 0.0,
+            "demo_fit": 0.0,
+            "rights": 12.0
+          },
+          "raw_inputs": {
+            "catalyst_source": "espn_mcb",
+            "raw_metric": 7500,
+            "margin": 2,
+            "ranks": [
+              99,
+              99
+            ],
+            "is_marquee_college": false,
+            "famous_face_match": [],
+            "anniversary_match": false,
+            "breakout_history_match": [],
+            "niche_gate": "BLOCKED_ROUTINE_COLLEGE",
+            "vel_obs_count": 1,
+            "vel_dt_hr": null
+          },
+          "velocity_status": "COLD_1_OBS",
+          "velocity_per_hr": null,
+          "matched_entities": [],
+          "vetoes": [
+            "NICHE_ROUTINE_COLLEGE_SPORTS"
+          ],
+          "verdict": "VETO (NICHE_ROUTINE_COLLEGE_SPORTS)"
+        }
+      }
+    },
+    {
+      "item": {
+        "source": "catalyst_calendar",
+        "id": "worked:gh_travolta",
+        "title": "John Travolta Saturday Night Fever Dec 12, 1977 (49th Anniversary This Week)",
+        "lane": "movies",
+        "phase": "TODAY_UPCOMING",
+        "raw_metric": 4000
+      },
+      "velocity_input": {
+        "velocity_per_hr": null,
+        "obs_count": 1,
+        "status": "COLD_1_OBS"
+      },
+      "scores": {
+        "aidiaries": {
+          "channel": "aidiaries",
+          "title": "John Travolta Saturday Night Fever Dec 12, 1977 (49th Anniversary This Week)",
+          "source": "catalyst_calendar",
+          "phase": "TODAY_UPCOMING",
+          "score": 42.0,
+          "components": {
+            "catalyst": 24.0,
+            "velocity": 0.0,
+            "demo_fit": 6.0,
+            "rights": 12.0
+          },
+          "raw_inputs": {
+            "catalyst_source": "catalyst_calendar",
+            "raw_metric": 4000,
+            "margin": null,
+            "ranks": null,
+            "is_marquee_college": false,
+            "famous_face_match": [],
+            "anniversary_match": true,
+            "breakout_history_match": [],
+            "niche_gate": "PASS",
+            "vel_obs_count": 1,
+            "vel_dt_hr": null
+          },
+          "velocity_status": "COLD_1_OBS",
+          "velocity_per_hr": null,
+          "matched_entities": [],
+          "vetoes": [],
+          "verdict": "PASS"
+        },
+        "groupchat": {
+          "channel": "groupchat",
+          "title": "John Travolta Saturday Night Fever Dec 12, 1977 (49th Anniversary This Week)",
+          "source": "catalyst_calendar",
+          "phase": "TODAY_UPCOMING",
+          "score": 42.0,
+          "components": {
+            "catalyst": 24.0,
+            "velocity": 0.0,
+            "demo_fit": 6.0,
+            "rights": 12.0
+          },
+          "raw_inputs": {
+            "catalyst_source": "catalyst_calendar",
+            "raw_metric": 4000,
+            "margin": null,
+            "ranks": null,
+            "is_marquee_college": false,
+            "famous_face_match": [],
+            "anniversary_match": true,
+            "breakout_history_match": [],
+            "niche_gate": "PASS",
+            "vel_obs_count": 1,
+            "vel_dt_hr": null
+          },
+          "velocity_status": "COLD_1_OBS",
+          "velocity_per_hr": null,
+          "matched_entities": [],
+          "vetoes": [],
+          "verdict": "WATCH_30M"
+        },
+        "goldenhour": {
+          "channel": "goldenhour",
+          "title": "John Travolta Saturday Night Fever Dec 12, 1977 (49th Anniversary This Week)",
+          "source": "catalyst_calendar",
+          "phase": "TODAY_UPCOMING",
+          "score": 58.0,
+          "components": {
+            "catalyst": 24.0,
+            "velocity": 0.0,
+            "demo_fit": 22.0,
+            "rights": 12.0
+          },
+          "raw_inputs": {
+            "catalyst_source": "catalyst_calendar",
+            "raw_metric": 4000,
+            "margin": null,
+            "ranks": null,
+            "is_marquee_college": false,
+            "famous_face_match": [
+              "1977",
+              "john travolta",
+              "saturday night fever",
+              "travolta"
+            ],
+            "anniversary_match": true,
+            "breakout_history_match": [],
+            "niche_gate": "PASS",
+            "vel_obs_count": 1,
+            "vel_dt_hr": null
+          },
+          "velocity_status": "COLD_1_OBS",
+          "velocity_per_hr": null,
+          "matched_entities": [
+            "1977",
+            "john travolta",
+            "saturday night fever",
+            "travolta"
+          ],
+          "vetoes": [],
+          "verdict": "PRODUCE_NEXT_SLOT"
+        }
+      }
+    }
+  ]
+}
