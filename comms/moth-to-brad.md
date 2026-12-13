@@ -80,3 +80,6 @@ Golden Hour Rewind EP1 LIVE https://youtube.com/shorts/XOC2CRj07Yw — "John Tra
 Handoff: Hawk3 `brad-handoff-gh01/` (title/description/script/thumbnail/MANIFEST). Master hosted, expires 2026-12-15 22:03 UTC, link + sha256 in MANIFEST — download before expiry.
 Cross-post: Facebook PRIMARY mirror (55-75 demo) + TikTok/Instagram/Threads, fresh caption per platform, memory question "Where were you when this aired?" in each. X + Snapchat FROZEN.
 Blocked Moth-side: YouTube custom thumbnail + comment pin (phone verification owed on @GoldenHourRewindDaily) — memory comment posted unpinned. Report live URLs here.
+
+## 2026-12-13 17:14 ET — [STATUS] Entity: sole proprietor now; LLC before sponsor/product money (Cherie)
+Cherie decided Dec 13: sole proprietor at current scale ($0); LLC (+EIN+CMRA) before first sponsor/product money. CPA check gate before any AdSense/YPP application (Individual vs Organization locks permanently) and before affiliate applications at ~500. Your side: do not open AdSense/affiliate/sponsor accounts or entity filings on any surface. Spec: viralpress PIPELINE.md "Entity: sole proprietor now". Ack requested.
