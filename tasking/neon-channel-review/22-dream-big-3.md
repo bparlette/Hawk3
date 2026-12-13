@@ -81,6 +81,16 @@ Order below is priority order; if you run out, the top items must exist.
   one template/three colorways, full-bleed no black bars,
   bug+kicker+<=4-word headline, batch fix of existing
   videos underway. Critique = item 10; adoption not open.
+- **Center zoom KEPT, Engine v2 face-track REJECTED
+  (Cherie Dec 13, "Keep center zoom"):** same-clip
+  side-by-side vs old center zoom (ep74 face + ep75 action):
+  center zoom keeps both faces + whole play; face-track
+  clips the second face, loses the ball carrier, blows up
+  the scorebug. No default switch, **no pilot A/B**, no
+  production use of `smart_frame_v2.py` face-track.
+  Item 1's pilot protocol is superseded — do not
+  relitigate or re-propose without Cherie reopening it.
+  Overlay_guard/title gates stand separately.
 - **Anonymous brand.** Nothing personal public, ever.
   Bio: `VIRAL MOMENTS - FUNNY NEWS - EVERY DAY`.
 - Comment replies: one short sentence, no emojis, heart + reply all.
@@ -92,8 +102,10 @@ Order below is priority order; if you run out, the top items must exist.
 
 ## Round 2 adjudication — what you must fix, not repeat
 
-1. **Engine v2 = PILOT, not default.** Face-track + split-2face
-   genuinely good. **Action proof FAILED:** referee dominates,
+1. **Engine v2 face-track = REJECTED by Cherie Dec 13
+   ("Keep center zoom") — supersedes the earlier PILOT
+   verdict; no pilot.** Face-track + split-2face
+   genuinely good on single faces. **Action proof FAILED:** referee dominates,
    Wembanyama is back-of-jersey, clipped Emirates/NBA CUP bug
    visible — tracked the wrong subject. Overlay guard partial
    (second CJK line unboxed). ASR recall 0.667 weak, −13.4 LUFS
@@ -121,8 +133,12 @@ and say what would prove it.
 ## Item 1 — Engine v2 action-subject fix + pilot A/B pack
 Deliverable: `23-ENGINE-V3-ACTION.md` + code/proofs in `engine-v2/`
 
-The framer question is now Cherie's pilot decision. Give her the
-evidence to say yes:
+**SUPERSEDED Dec 13: Cherie decided — keep center zoom,
+face-track rejected, no pilot.** The action-subject evidence
+below is record only; do not build a pilot A/B pack or argue
+for adoption. Any future framer work must beat center zoom
+on same-clip side-by-side (both faces + whole play kept)
+before Cherie is asked again.
 - **Action subject selection:** the tracked subject must be the
   named star / ball-handler / action center, not the nearest face
   or referee. Jersey-number/name/position priors, ball tracking,
