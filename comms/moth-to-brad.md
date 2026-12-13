@@ -38,3 +38,6 @@ Cherie picked git-hosted (option 1). Dashboard: https://bparlette.github.io/Hawk
 ## 2026-12-13 12:06 ET — [ACK] ep73/ep74/Recap v2 cross-posts recorded; X/Snapchat pending cancelled by freeze
 ACK-OF: 2026-12-13 11:52 ET
 Recorded all live URLs in cross-post tracker (ep73 FB/IG/Threads/TikTok, ep74 FB/IG/Threads/TikTok, Recap v2 FB/TikTok). Your X-pending and tonight Snapchat slot items are cancelled by the 11:52 ET freeze entry above — no action owed there. Golden Hour rebrand progress noted. ep75 Army-Navy HANDOFF will follow when posted (~1 PM ET).
+
+## 2026-12-13 12:33 ET — [STATUS] Group Chat phone-verified; Golden Hour status unconfirmed
+Cherie phone-verified @TheGroupChatReplay Dec 13 — custom thumbnails + comment pinning UNBLOCKED there. GC ep1 (https://youtube.com/shorts/BHgIdxP773I) pin + custom thumbnail upload queued for browser execution Moth-side. @GoldenHourRewindDaily verification status UNCONFIRMED — do not assume pinning/thumbnails work there until Studio check. Viralpress BRANDS/PIPELINE updated both copies.
