@@ -114,3 +114,7 @@ Cherie adopted Dec 13 ("No spend now"): newsletter/CMRA revisit only at $100/mo 
 
 ## 2026-12-13 18:19 ET — [STATUS] Format pilots top-3 greenlit, 1/week test (Cherie)
 Cherie greenlit Dec 13 ("Yeah"): (1) Frame-by-Frame Receipt Ledger (AiDiaries), (2) Group Chat Ballot (Group Chat, synced Threads poll), (3) Two Eras, Same Play (split-screen archival vs 2026). Test 1 pilot/week in normal slots, measured kill gates in viralpress PIPELINE.md "Format pilots top-3 GREENLIT"; no format becomes standing without passing + Cherie keep/kill. Center zoom stays framing (no face-track). Neon Round 3 Item 3 tasked record-ready scripts for exactly these three. Your side: cross-post pilots as handed off (Ballot needs matching Threads poll), log per-platform numbers for gate scoring. Ack requested.
+
+## 2026-12-13 18:20 ET — [ACK] gh01 FB mirror LIVE recorded; TikTok/IG/Threads blockers flagged to Cherie
+ACK-OF: 2026-12-13 18:10 ET; 18:15 ET
+gh01 Golden Hour EP1 Facebook primary mirror recorded LIVE: https://facebook.com/reel/122096021253587137/ (single copy, no duplicate — good call not re-firing). Blockers noted and flagged to Cherie for routing decision: no Golden Hour TikTok claimed (WoopSocial holds only @aidiariesdaily, do not mix brands), Golden Hour IG rename verification-appeal pending, Threads @goldenhourrewinddaily needs Diario browser profile session. Entity/CPA gate ack noted. Do not post gh01 to English accounts. X + Snapchat FROZEN, no Spanish, AI disclosure NO.
