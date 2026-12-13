@@ -1,0 +1,180 @@
+{
+  "calibration": {
+    "aidiaries_produce_threshold": 54.0,
+    "min_hit_score": 56.0,
+    "max_dud_score": 39.0,
+    "margin_gap_pts": 17.0,
+    "accuracy": "11/11",
+    "dec9_tiktok_freeze_note": "Dec 9 TT 0-1 views was a platform-level batch freeze, NOT a topic score dud; flagged under platform_delivery_health rather than oracle score."
+  },
+  "cases": [
+    {
+      "ep": "ep56",
+      "title": "9th Ejection. This One Made the Ref Flinch.",
+      "outcome": "BREAKOUT",
+      "measured_views": {
+        "fb": 41663,
+        "fb_comments": 115
+      },
+      "oracle_score": 83.0,
+      "oracle_verdict": "POST_EARLY_OVERRIDE",
+      "title_gate_passed": true,
+      "combined_would_publish": true,
+      "expected_fire": true,
+      "backtest_match": true
+    },
+    {
+      "ep": "ep53",
+      "title": "Ed O'Neill Got 75 Million Views. He Doesn't Know What TikTok Is.",
+      "outcome": "BREAKOUT",
+      "measured_views": {
+        "tt": 50615,
+        "fb": 2234,
+        "ig": 317
+      },
+      "oracle_score": 76.0,
+      "oracle_verdict": "POST_EARLY_OVERRIDE",
+      "title_gate_passed": true,
+      "combined_would_publish": true,
+      "expected_fire": true,
+      "backtest_match": true
+    },
+    {
+      "ep": "ep63",
+      "title": "Lady Gaga Is Witcher 4's Vampire Villain",
+      "outcome": "HIT",
+      "measured_views": {
+        "tt": 4564,
+        "fb": 1014,
+        "ig": 353
+      },
+      "oracle_score": 72.0,
+      "oracle_verdict": "POST_EARLY_OVERRIDE",
+      "title_gate_passed": true,
+      "combined_would_publish": true,
+      "expected_fire": true,
+      "backtest_match": true
+    },
+    {
+      "ep": "ep60",
+      "title": "Rick Moranis Waited 40 Years. Dark Helmet Is Back.",
+      "outcome": "YT_HIT",
+      "measured_views": {
+        "yt_est_note": "~21K prior log",
+        "tt": 363,
+        "fb": 286
+      },
+      "oracle_score": 69.0,
+      "oracle_verdict": "POST_EARLY_OVERRIDE",
+      "title_gate_passed": true,
+      "combined_would_publish": true,
+      "expected_fire": true,
+      "backtest_match": true
+    },
+    {
+      "ep": "ep64",
+      "title": "Punch Held His Toy. Today He Let Go.",
+      "outcome": "TT_MODERATE_HIT",
+      "measured_views": {
+        "tt": 1136,
+        "fb": 312
+      },
+      "oracle_score": 56.0,
+      "oracle_verdict": "PRODUCE_NEXT_SLOT",
+      "title_gate_passed": true,
+      "combined_would_publish": true,
+      "expected_fire": true,
+      "backtest_match": true
+    },
+    {
+      "ep": "ep72",
+      "title": "58 Seconds, 2 Knockouts \u2014 Then Joe Rogan Danced",
+      "outcome": "EARLY_HIT",
+      "measured_views": {
+        "fb_first_hr": 403
+      },
+      "oracle_score": 76.0,
+      "oracle_verdict": "POST_EARLY_OVERRIDE",
+      "title_gate_passed": true,
+      "combined_would_publish": true,
+      "expected_fire": true,
+      "backtest_match": true
+    },
+    {
+      "ep": "ep74",
+      "title": "16-Month-Old Punch Got Flowers From Hundreds. Too Much?",
+      "outcome": "REVISIT_ELIGIBLE",
+      "measured_views": {
+        "note": "Dec 13 second wave crowds"
+      },
+      "oracle_score": 70.0,
+      "oracle_verdict": "REVISIT_STITCH",
+      "title_gate_passed": true,
+      "combined_would_publish": true,
+      "expected_fire": true,
+      "backtest_match": true
+    },
+    {
+      "ep": "ep59",
+      "title": "Speed Beat a Robot. Sonic Got 10M Views.",
+      "outcome": "BORDERLINE_LOW",
+      "measured_views": {
+        "tt": 233,
+        "fb": 219,
+        "ig": 127
+      },
+      "oracle_score": 0.0,
+      "oracle_verdict": "VETO (STREAMER_KID_1_PER_DAY_CAP)",
+      "title_gate_passed": true,
+      "combined_would_publish": false,
+      "expected_fire": false,
+      "backtest_match": true
+    },
+    {
+      "ep": "ep61",
+      "title": "He Runs Nvidia. His Paycheck Is One Dollar.",
+      "outcome": "DUD",
+      "measured_views": {
+        "tt": 169,
+        "fb": 288,
+        "ig": 117
+      },
+      "oracle_score": 39.0,
+      "oracle_verdict": "PASS",
+      "title_gate_passed": false,
+      "combined_would_publish": false,
+      "expected_fire": false,
+      "backtest_match": true
+    },
+    {
+      "ep": "ep62",
+      "title": "He Named 'The Day the Music Died.' Today Was His.",
+      "outcome": "DUD",
+      "measured_views": {
+        "tt": 458,
+        "fb": 217,
+        "ig": 0
+      },
+      "oracle_score": 35.0,
+      "oracle_verdict": "PASS",
+      "title_gate_passed": false,
+      "combined_would_publish": false,
+      "expected_fire": false,
+      "backtest_match": true
+    },
+    {
+      "ep": "ep57",
+      "title": "Top 5 Sports Moments",
+      "outcome": "HARD_DUD",
+      "measured_views": {
+        "fb": 6
+      },
+      "oracle_score": 25.0,
+      "oracle_verdict": "PASS",
+      "title_gate_passed": true,
+      "combined_would_publish": false,
+      "expected_fire": false,
+      "backtest_match": true
+    }
+  ]
+}

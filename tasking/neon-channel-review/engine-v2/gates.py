@@ -22,12 +22,6 @@ import subprocess
 from pathlib import Path
 from typing import Any
 
-import numpy as np
-
-from audio_engine import verify_acoustic_promise_in_mp4
-from overlay_guard import evaluate_policy, scan_video
-from smart_frame_v2 import verify_rendered_output
-
 BANNED_LEAD_WORDS = {
     "he", "she", "they", "this", "that", "it", "these", "those",
     "someone", "somebody", "anyone", "anybody", "nobody", "everyone",
@@ -127,6 +121,7 @@ def check_caption_cps(captions: list[dict[str, Any]], profile: str) -> dict[str,
 
 
 def check_clean_source(source_path: Path, policy_action: str = "reject") -> dict[str, Any]:
+    from overlay_guard import evaluate_policy, scan_video
     scan = scan_video(source_path)
     pol = evaluate_policy(scan, action=policy_action)
     return {
@@ -208,6 +203,7 @@ def check_master_integrity(mp4_path: Path, expected_script: str, verify_asr: boo
     transcript = ""
     recall = None
     if verify_asr and expected_script.strip():
+        import numpy as np
         from faster_whisper import WhisperModel
         raw = subprocess.check_output(["ffmpeg", "-v", "error", "-i", str(mp4_path), "-ar", "16000", "-ac", "1", "-f", "f32le", "-"])
         audio = np.frombuffer(raw, dtype=np.float32)
@@ -237,6 +233,7 @@ def run_all_gates(
     out_metrics: dict[str, Any],
     verify_asr: bool = True,
 ) -> dict[str, Any]:
+    from audio_engine import verify_acoustic_promise_in_mp4
     profile = manifest["profile"]
     cohost = bool(manifest.get("cohost", False))
     target_lufs = -16.0 if cohost else -14.0

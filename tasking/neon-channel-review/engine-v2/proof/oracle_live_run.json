@@ -1,0 +1,720 @@
+{
+  "generated_at_et": "2026-12-13T12:51:23.090864-05:00",
+  "total_raw_candidates": 61,
+  "source_health": {
+    "catalyst_calendar": {
+      "status": "OK",
+      "path": "/Users/braidpairlette/.gemini/antigravity/scratch/videopress/viralpress/CATALYST-CALENDAR.md",
+      "rows_parsed": 58
+    },
+    "google_trends_rss": {
+      "status": "OK",
+      "url": "https://trends.google.com/trending/rss?geo=US",
+      "count": 10,
+      "latency_s": 0.23
+    },
+    "espn_scoreboard": {
+      "status": "OK",
+      "count": 2,
+      "errors": [],
+      "latency_s": 0.62
+    },
+    "wikimedia_top": {
+      "status": "OK",
+      "date": "2026/12/12",
+      "count": 18,
+      "latency_s": 0.6
+    },
+    "reddit_json": {
+      "status": "ERROR",
+      "count": 0,
+      "errors": [
+        "r/nfl: HTTP Error 403: Blocked",
+        "r/nba: HTTP Error 403: Blocked",
+        "r/popculturechat: HTTP Error 403: Blocked"
+      ],
+      "latency_s": 0.39
+    }
+  },
+  "thresholds": {
+    "aidiaries": {
+      "produce": 54.0,
+      "post_early": 68.0
+    },
+    "groupchat": {
+      "produce": 52.0,
+      "post_early": 66.0
+    },
+    "goldenhour": {
+      "produce": 48.0,
+      "post_early": 64.0
+    }
+  },
+  "channels": {
+    "aidiaries": [
+      {
+        "channel": "aidiaries",
+        "title": "Men's college basketball: LSU vs Houston (ESPN)",
+        "source": "catalyst_calendar",
+        "phase": "LIVE_WINDOW",
+        "score": 54.0,
+        "components": {
+          "catalyst": 36.0,
+          "velocity": 0.0,
+          "demo_fit": 6.0,
+          "rights": 12.0
+        },
+        "velocity_status": "COLD_1_OBS",
+        "velocity_per_hr": null,
+        "matched_entities": [],
+        "vetoes": [],
+        "verdict": "PRODUCE_NEXT_SLOT"
+      },
+      {
+        "channel": "aidiaries",
+        "title": "Minnesota Vikings at New England Patriots (Final)",
+        "source": "espn_nfl",
+        "phase": "post",
+        "score": 49.0,
+        "components": {
+          "catalyst": 31.0,
+          "velocity": 0.0,
+          "demo_fit": 6.0,
+          "rights": 12.0
+        },
+        "velocity_status": "COLD_1_OBS",
+        "velocity_per_hr": null,
+        "matched_entities": [],
+        "vetoes": [],
+        "verdict": "WATCH_30M"
+      },
+      {
+        "channel": "aidiaries",
+        "title": "Anthony Joshua",
+        "source": "wikimedia_top",
+        "phase": "",
+        "score": 45.0,
+        "components": {
+          "catalyst": 24.0,
+          "velocity": 0.0,
+          "demo_fit": 9.0,
+          "rights": 12.0
+        },
+        "velocity_status": "COLD_1_OBS",
+        "velocity_per_hr": null,
+        "matched_entities": [
+          "joshua"
+        ],
+        "vetoes": [],
+        "verdict": "WATCH_30M"
+      },
+      {
+        "channel": "aidiaries",
+        "title": "NFL Sunday Night Football: Green Bay Packers at Buffalo Bills (NBC)",
+        "source": "catalyst_calendar",
+        "phase": "TODAY_UPCOMING",
+        "score": 42.0,
+        "components": {
+          "catalyst": 24.0,
+          "velocity": 0.0,
+          "demo_fit": 6.0,
+          "rights": 12.0
+        },
+        "velocity_status": "COLD_1_OBS",
+        "velocity_per_hr": null,
+        "matched_entities": [],
+        "vetoes": [],
+        "verdict": "PASS"
+      },
+      {
+        "channel": "aidiaries",
+        "title": "Geminid meteor shower peak night (Dec 13\u201314)",
+        "source": "catalyst_calendar",
+        "phase": "TODAY_UPCOMING",
+        "score": 42.0,
+        "components": {
+          "catalyst": 24.0,
+          "velocity": 0.0,
+          "demo_fit": 6.0,
+          "rights": 12.0
+        },
+        "velocity_status": "COLD_1_OBS",
+        "velocity_per_hr": null,
+        "matched_entities": [],
+        "vetoes": [],
+        "verdict": "PASS"
+      },
+      {
+        "channel": "aidiaries",
+        "title": "Tyson Fury",
+        "source": "wikimedia_top",
+        "phase": "",
+        "score": 39.0,
+        "components": {
+          "catalyst": 18.0,
+          "velocity": 0.0,
+          "demo_fit": 9.0,
+          "rights": 12.0
+        },
+        "velocity_status": "COLD_1_OBS",
+        "velocity_per_hr": null,
+        "matched_entities": [
+          "fury"
+        ],
+        "vetoes": [],
+        "verdict": "PASS"
+      },
+      {
+        "channel": "aidiaries",
+        "title": "Western Carolina Catamounts at Virginia Cavaliers (4:00 - 1st)",
+        "source": "espn_mcb",
+        "phase": "in",
+        "score": 38.0,
+        "components": {
+          "catalyst": 20.0,
+          "velocity": 0.0,
+          "demo_fit": 6.0,
+          "rights": 12.0
+        },
+        "velocity_status": "COLD_1_OBS",
+        "velocity_per_hr": null,
+        "matched_entities": [],
+        "vetoes": [],
+        "verdict": "PASS"
+      },
+      {
+        "channel": "aidiaries",
+        "title": "Avengers: Doomsday world premiere \u2014 CONFIRMED: Intuit Dome, Los Angeles; red carpet livestreams on Disney+ from 9:00 PM ET; social reactions embargo lifts early Tue Dec 15",
+        "source": "catalyst_calendar",
+        "phase": "FUTURE",
+        "score": 37.0,
+        "components": {
+          "catalyst": 10.0,
+          "velocity": 0.0,
+          "demo_fit": 15.0,
+          "rights": 12.0
+        },
+        "velocity_status": "COLD_1_OBS",
+        "velocity_per_hr": null,
+        "matched_entities": [
+          "rdj"
+        ],
+        "vetoes": [],
+        "verdict": "PASS"
+      },
+      {
+        "channel": "aidiaries",
+        "title": "NFL Monday Night Football: New England Patriots at Kansas City Chiefs (ESPN/ABC)",
+        "source": "catalyst_calendar",
+        "phase": "FUTURE",
+        "score": 37.0,
+        "components": {
+          "catalyst": 10.0,
+          "velocity": 0.0,
+          "demo_fit": 15.0,
+          "rights": 12.0
+        },
+        "velocity_status": "COLD_1_OBS",
+        "velocity_per_hr": null,
+        "matched_entities": [
+          "mahomes"
+        ],
+        "vetoes": [],
+        "verdict": "PASS"
+      },
+      {
+        "channel": "aidiaries",
+        "title": "buccaneers vs ravens",
+        "source": "google_trends_rss",
+        "phase": "",
+        "score": 30.0,
+        "components": {
+          "catalyst": 20.0,
+          "velocity": 0.0,
+          "demo_fit": 0.0,
+          "rights": 10.0
+        },
+        "velocity_status": "COLD_1_OBS",
+        "velocity_per_hr": null,
+        "matched_entities": [],
+        "vetoes": [],
+        "verdict": "PASS"
+      },
+      {
+        "channel": "aidiaries",
+        "title": "Killing of JonBen\u00e9t Ramsey",
+        "source": "wikimedia_top",
+        "phase": "",
+        "score": 30.0,
+        "components": {
+          "catalyst": 18.0,
+          "velocity": 0.0,
+          "demo_fit": 0.0,
+          "rights": 12.0
+        },
+        "velocity_status": "COLD_1_OBS",
+        "velocity_per_hr": null,
+        "matched_entities": [],
+        "vetoes": [],
+        "verdict": "PASS"
+      },
+      {
+        "channel": "aidiaries",
+        "title": "Martin Bakole",
+        "source": "wikimedia_top",
+        "phase": "",
+        "score": 30.0,
+        "components": {
+          "catalyst": 18.0,
+          "velocity": 0.0,
+          "demo_fit": 0.0,
+          "rights": 12.0
+        },
+        "velocity_status": "COLD_1_OBS",
+        "velocity_per_hr": null,
+        "matched_entities": [],
+        "vetoes": [],
+        "verdict": "PASS"
+      }
+    ],
+    "groupchat": [
+      {
+        "channel": "groupchat",
+        "title": "Men's college basketball: LSU vs Houston (ESPN)",
+        "source": "catalyst_calendar",
+        "phase": "LIVE_WINDOW",
+        "score": 48.0,
+        "components": {
+          "catalyst": 36.0,
+          "velocity": 0.0,
+          "demo_fit": 0.0,
+          "rights": 12.0
+        },
+        "velocity_status": "COLD_1_OBS",
+        "velocity_per_hr": null,
+        "matched_entities": [],
+        "vetoes": [],
+        "verdict": "PASS"
+      },
+      {
+        "channel": "groupchat",
+        "title": "Minnesota Vikings at New England Patriots (Final)",
+        "source": "espn_nfl",
+        "phase": "post",
+        "score": 43.0,
+        "components": {
+          "catalyst": 31.0,
+          "velocity": 0.0,
+          "demo_fit": 0.0,
+          "rights": 12.0
+        },
+        "velocity_status": "COLD_1_OBS",
+        "velocity_per_hr": null,
+        "matched_entities": [],
+        "vetoes": [],
+        "verdict": "PASS"
+      },
+      {
+        "channel": "groupchat",
+        "title": "Anthony Joshua",
+        "source": "wikimedia_top",
+        "phase": "",
+        "score": 42.0,
+        "components": {
+          "catalyst": 24.0,
+          "velocity": 0.0,
+          "demo_fit": 6.0,
+          "rights": 12.0
+        },
+        "velocity_status": "COLD_1_OBS",
+        "velocity_per_hr": null,
+        "matched_entities": [],
+        "vetoes": [],
+        "verdict": "WATCH_30M"
+      },
+      {
+        "channel": "groupchat",
+        "title": "Saturday Night Live midseason finale (NBC) \u2014 host Timoth\u00e9e Chalamet, musical guest Charli xcx",
+        "source": "catalyst_calendar",
+        "phase": "FUTURE",
+        "score": 40.0,
+        "components": {
+          "catalyst": 10.0,
+          "velocity": 0.0,
+          "demo_fit": 18.0,
+          "rights": 12.0
+        },
+        "velocity_status": "COLD_1_OBS",
+        "velocity_per_hr": null,
+        "matched_entities": [
+          "charli xcx",
+          "chalamet"
+        ],
+        "vetoes": [],
+        "verdict": "PASS"
+      },
+      {
+        "channel": "groupchat",
+        "title": "NFL Sunday Night Football: Green Bay Packers at Buffalo Bills (NBC)",
+        "source": "catalyst_calendar",
+        "phase": "TODAY_UPCOMING",
+        "score": 36.0,
+        "components": {
+          "catalyst": 24.0,
+          "velocity": 0.0,
+          "demo_fit": 0.0,
+          "rights": 12.0
+        },
+        "velocity_status": "COLD_1_OBS",
+        "velocity_per_hr": null,
+        "matched_entities": [],
+        "vetoes": [],
+        "verdict": "PASS"
+      },
+      {
+        "channel": "groupchat",
+        "title": "Geminid meteor shower peak night (Dec 13\u201314)",
+        "source": "catalyst_calendar",
+        "phase": "TODAY_UPCOMING",
+        "score": 36.0,
+        "components": {
+          "catalyst": 24.0,
+          "velocity": 0.0,
+          "demo_fit": 0.0,
+          "rights": 12.0
+        },
+        "velocity_status": "COLD_1_OBS",
+        "velocity_per_hr": null,
+        "matched_entities": [],
+        "vetoes": [],
+        "verdict": "PASS"
+      },
+      {
+        "channel": "groupchat",
+        "title": "Tyson Fury",
+        "source": "wikimedia_top",
+        "phase": "",
+        "score": 36.0,
+        "components": {
+          "catalyst": 18.0,
+          "velocity": 0.0,
+          "demo_fit": 6.0,
+          "rights": 12.0
+        },
+        "velocity_status": "COLD_1_OBS",
+        "velocity_per_hr": null,
+        "matched_entities": [],
+        "vetoes": [],
+        "verdict": "PASS"
+      },
+      {
+        "channel": "groupchat",
+        "title": "Killing of JonBen\u00e9t Ramsey",
+        "source": "wikimedia_top",
+        "phase": "",
+        "score": 36.0,
+        "components": {
+          "catalyst": 18.0,
+          "velocity": 0.0,
+          "demo_fit": 6.0,
+          "rights": 12.0
+        },
+        "velocity_status": "COLD_1_OBS",
+        "velocity_per_hr": null,
+        "matched_entities": [],
+        "vetoes": [],
+        "verdict": "PASS"
+      },
+      {
+        "channel": "groupchat",
+        "title": "Martin Bakole",
+        "source": "wikimedia_top",
+        "phase": "",
+        "score": 36.0,
+        "components": {
+          "catalyst": 18.0,
+          "velocity": 0.0,
+          "demo_fit": 6.0,
+          "rights": 12.0
+        },
+        "velocity_status": "COLD_1_OBS",
+        "velocity_per_hr": null,
+        "matched_entities": [],
+        "vetoes": [],
+        "verdict": "PASS"
+      },
+      {
+        "channel": "groupchat",
+        "title": "Deontay Wilder",
+        "source": "wikimedia_top",
+        "phase": "",
+        "score": 36.0,
+        "components": {
+          "catalyst": 18.0,
+          "velocity": 0.0,
+          "demo_fit": 6.0,
+          "rights": 12.0
+        },
+        "velocity_status": "COLD_1_OBS",
+        "velocity_per_hr": null,
+        "matched_entities": [],
+        "vetoes": [],
+        "verdict": "PASS"
+      },
+      {
+        "channel": "groupchat",
+        "title": "Wrestlepalooza (2026)",
+        "source": "wikimedia_top",
+        "phase": "",
+        "score": 36.0,
+        "components": {
+          "catalyst": 18.0,
+          "velocity": 0.0,
+          "demo_fit": 6.0,
+          "rights": 12.0
+        },
+        "velocity_status": "COLD_1_OBS",
+        "velocity_per_hr": null,
+        "matched_entities": [],
+        "vetoes": [],
+        "verdict": "PASS"
+      },
+      {
+        "channel": "groupchat",
+        "title": "Oleksandr Usyk",
+        "source": "wikimedia_top",
+        "phase": "",
+        "score": 36.0,
+        "components": {
+          "catalyst": 18.0,
+          "velocity": 0.0,
+          "demo_fit": 6.0,
+          "rights": 12.0
+        },
+        "velocity_status": "COLD_1_OBS",
+        "velocity_per_hr": null,
+        "matched_entities": [],
+        "vetoes": [],
+        "verdict": "PASS"
+      }
+    ],
+    "goldenhour": [
+      {
+        "channel": "goldenhour",
+        "title": "Men's college basketball: LSU vs Houston (ESPN)",
+        "source": "catalyst_calendar",
+        "phase": "LIVE_WINDOW",
+        "score": 48.0,
+        "components": {
+          "catalyst": 36.0,
+          "velocity": 0.0,
+          "demo_fit": 0.0,
+          "rights": 12.0
+        },
+        "velocity_status": "COLD_1_OBS",
+        "velocity_per_hr": null,
+        "matched_entities": [],
+        "vetoes": [],
+        "verdict": "WATCH_30M"
+      },
+      {
+        "channel": "goldenhour",
+        "title": "Minnesota Vikings at New England Patriots (Final)",
+        "source": "espn_nfl",
+        "phase": "post",
+        "score": 43.0,
+        "components": {
+          "catalyst": 31.0,
+          "velocity": 0.0,
+          "demo_fit": 0.0,
+          "rights": 12.0
+        },
+        "velocity_status": "COLD_1_OBS",
+        "velocity_per_hr": null,
+        "matched_entities": [],
+        "vetoes": [],
+        "verdict": "PASS"
+      },
+      {
+        "channel": "goldenhour",
+        "title": "Geminid meteor shower peak night (Dec 13\u201314)",
+        "source": "catalyst_calendar",
+        "phase": "TODAY_UPCOMING",
+        "score": 42.0,
+        "components": {
+          "catalyst": 24.0,
+          "velocity": 0.0,
+          "demo_fit": 6.0,
+          "rights": 12.0
+        },
+        "velocity_status": "COLD_1_OBS",
+        "velocity_per_hr": null,
+        "matched_entities": [],
+        "vetoes": [],
+        "verdict": "WATCH_30M"
+      },
+      {
+        "channel": "goldenhour",
+        "title": "NFL Sunday Night Football: Green Bay Packers at Buffalo Bills (NBC)",
+        "source": "catalyst_calendar",
+        "phase": "TODAY_UPCOMING",
+        "score": 36.0,
+        "components": {
+          "catalyst": 24.0,
+          "velocity": 0.0,
+          "demo_fit": 0.0,
+          "rights": 12.0
+        },
+        "velocity_status": "COLD_1_OBS",
+        "velocity_per_hr": null,
+        "matched_entities": [],
+        "vetoes": [],
+        "verdict": "PASS"
+      },
+      {
+        "channel": "goldenhour",
+        "title": "Anthony Joshua",
+        "source": "wikimedia_top",
+        "phase": "",
+        "score": 36.0,
+        "components": {
+          "catalyst": 24.0,
+          "velocity": 0.0,
+          "demo_fit": 0.0,
+          "rights": 12.0
+        },
+        "velocity_status": "COLD_1_OBS",
+        "velocity_per_hr": null,
+        "matched_entities": [],
+        "vetoes": [],
+        "verdict": "PASS"
+      },
+      {
+        "channel": "goldenhour",
+        "title": "Western Carolina Catamounts at Virginia Cavaliers (4:00 - 1st)",
+        "source": "espn_mcb",
+        "phase": "in",
+        "score": 32.0,
+        "components": {
+          "catalyst": 20.0,
+          "velocity": 0.0,
+          "demo_fit": 0.0,
+          "rights": 12.0
+        },
+        "velocity_status": "COLD_1_OBS",
+        "velocity_per_hr": null,
+        "matched_entities": [],
+        "vetoes": [],
+        "verdict": "PASS"
+      },
+      {
+        "channel": "goldenhour",
+        "title": "buccaneers vs ravens",
+        "source": "google_trends_rss",
+        "phase": "",
+        "score": 30.0,
+        "components": {
+          "catalyst": 20.0,
+          "velocity": 0.0,
+          "demo_fit": 0.0,
+          "rights": 10.0
+        },
+        "velocity_status": "COLD_1_OBS",
+        "velocity_per_hr": null,
+        "matched_entities": [],
+        "vetoes": [],
+        "verdict": "PASS"
+      },
+      {
+        "channel": "goldenhour",
+        "title": "Tyson Fury",
+        "source": "wikimedia_top",
+        "phase": "",
+        "score": 30.0,
+        "components": {
+          "catalyst": 18.0,
+          "velocity": 0.0,
+          "demo_fit": 0.0,
+          "rights": 12.0
+        },
+        "velocity_status": "COLD_1_OBS",
+        "velocity_per_hr": null,
+        "matched_entities": [],
+        "vetoes": [],
+        "verdict": "PASS"
+      },
+      {
+        "channel": "goldenhour",
+        "title": "Killing of JonBen\u00e9t Ramsey",
+        "source": "wikimedia_top",
+        "phase": "",
+        "score": 30.0,
+        "components": {
+          "catalyst": 18.0,
+          "velocity": 0.0,
+          "demo_fit": 0.0,
+          "rights": 12.0
+        },
+        "velocity_status": "COLD_1_OBS",
+        "velocity_per_hr": null,
+        "matched_entities": [],
+        "vetoes": [],
+        "verdict": "PASS"
+      },
+      {
+        "channel": "goldenhour",
+        "title": "Martin Bakole",
+        "source": "wikimedia_top",
+        "phase": "",
+        "score": 30.0,
+        "components": {
+          "catalyst": 18.0,
+          "velocity": 0.0,
+          "demo_fit": 0.0,
+          "rights": 12.0
+        },
+        "velocity_status": "COLD_1_OBS",
+        "velocity_per_hr": null,
+        "matched_entities": [],
+        "vetoes": [],
+        "verdict": "PASS"
+      },
+      {
+        "channel": "goldenhour",
+        "title": "Deontay Wilder",
+        "source": "wikimedia_top",
+        "phase": "",
+        "score": 30.0,
+        "components": {
+          "catalyst": 18.0,
+          "velocity": 0.0,
+          "demo_fit": 0.0,
+          "rights": 12.0
+        },
+        "velocity_status": "COLD_1_OBS",
+        "velocity_per_hr": null,
+        "matched_entities": [],
+        "vetoes": [],
+        "verdict": "PASS"
+      },
+      {
+        "channel": "goldenhour",
+        "title": "Wrestlepalooza (2026)",
+        "source": "wikimedia_top",
+        "phase": "",
+        "score": 30.0,
+        "components": {
+          "catalyst": 18.0,
+          "velocity": 0.0,
+          "demo_fit": 0.0,
+          "rights": 12.0
+        },
+        "velocity_status": "COLD_1_OBS",
+        "velocity_per_hr": null,
+        "matched_entities": [],
+        "vetoes": [],
+        "verdict": "PASS"
+      }
+    ]
+  }
+}
