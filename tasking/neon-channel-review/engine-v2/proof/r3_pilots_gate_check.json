@@ -1,0 +1,77 @@
+[
+  {
+    "pilot_id": "aid_pilot_sticker_price",
+    "word_count": 129,
+    "est_duration_s": 49.91,
+    "under_58_5s": true,
+    "title_gate": {
+      "passed": true,
+      "first4": [
+        "1989",
+        "vs",
+        "2026",
+        "Grocery"
+      ],
+      "has_number": true,
+      "has_named_entity": true
+    },
+    "caption_gate": {
+      "passed": true,
+      "profile": "aidiaries",
+      "max_cps_cap": 21.0,
+      "max_cps_measured": 7.5,
+      "violations": []
+    },
+    "ends_grammatically": true
+  },
+  {
+    "pilot_id": "gc_pilot_receipt_ledger",
+    "word_count": 124,
+    "est_duration_s": 53.61,
+    "under_58_5s": true,
+    "title_gate": {
+      "passed": true,
+      "first4": [
+        "48",
+        "Tickets",
+        "Now",
+        "Cost"
+      ],
+      "has_number": true,
+      "has_named_entity": true
+    },
+    "caption_gate": {
+      "passed": true,
+      "profile": "groupchat",
+      "max_cps_cap": 19.0,
+      "max_cps_measured": 5.88,
+      "violations": []
+    },
+    "ends_grammatically": true
+  },
+  {
+    "pilot_id": "gh_pilot_still_capsule",
+    "word_count": 103,
+    "est_duration_s": 50.91,
+    "under_58_5s": true,
+    "title_gate": {
+      "passed": true,
+      "first4": [
+        "Apollo",
+        "8",
+        "Looked",
+        "Back"
+      ],
+      "has_number": true,
+      "has_named_entity": true
+    },
+    "caption_gate": {
+      "passed": true,
+      "profile": "goldenhour",
+      "max_cps_cap": 17.0,
+      "max_cps_measured": 6.55,
+      "violations": []
+    },
+    "ends_grammatically": true
+  }
+]

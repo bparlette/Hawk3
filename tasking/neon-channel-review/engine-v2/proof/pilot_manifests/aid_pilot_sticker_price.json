@@ -1,0 +1,82 @@
+{
+  "pilot_id": "aid_pilot_sticker_price",
+  "channel": "AiDiariesDaily",
+  "format_name": "Sticker-Price Time Machine",
+  "title": "1989 vs 2026 Grocery Run: Beef Up 353%, Eggs Only 113%",
+  "voice": {
+    "id": "avocado_v2:melody",
+    "speed": 105,
+    "target_lufs": -14.0,
+    "est_wps": 2.75
+  },
+  "caption_profile": "aidiaries",
+  "framing_preset": "action_track_plus_diagram",
+  "overlay_policy": "crop_clean",
+  "music_bed": "subtle_low_-28LUFS",
+  "ai_disclosure": "NO (narration over clean 1992 supermarket archival clip + BLS data diagram cards)",
+  "sources": [
+    {
+      "url": "https://api.bls.gov/publicAPI/v1/timeseries/data/CUUR0000SA0",
+      "kind": "BLS CPI-U Nov 1989 (125.9) vs Nov 2026 (336.040)",
+      "http_verified": 200
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=-BoqIi9oF44",
+      "kind": "KVUE 1992 Grocery Aisles (1920x1080, in=0:20 out=0:25 clean_pass 5.0s; in=0:50 out=0:55 crop_clean [58,720] 5.0s)",
+      "http_verified": 200
+    }
+  ],
+  "script": "In November 1989, one dollar bought a gallon of gas, and a pound of ground beef cost a buck forty-nine. Check the official Bureau of Labor Statistics ledger thirty-seven years later. Overall consumer prices climbed two-point-six-seven times from 1989 to November 2026. So a normal inflation rate should land a dozen large eggs near two dollars and eighty-eight cents today. They actually sit lower, at two dollars and thirty cents a dozen. White bread stayed close too, rising from sixty-eight cents to a buck eighty-eight. Unleaded gas nearly quadrupled, from ninety-nine cents to three-ninety-five. Then there is ground beef. One-forty-nine a pound became six dollars and seventy-six cents \u2014 a three-hundred-fifty-three percent jump, nearly double headline inflation. The family grill took the biggest hit in the whole grocery cart.",
+  "captions": [
+    {
+      "start": 0.0,
+      "end": 4.8,
+      "text": "Nov 1989: gas $0.999, beef $1.49/lb."
+    },
+    {
+      "start": 4.8,
+      "end": 9.61,
+      "text": "Official BLS ledger, 37 years later."
+    },
+    {
+      "start": 9.61,
+      "end": 14.15,
+      "text": "Headline CPI inflation rose 2.67x."
+    },
+    {
+      "start": 14.15,
+      "end": 18.95,
+      "text": "At normal CPI, eggs hit $2.88 today."
+    },
+    {
+      "start": 18.95,
+      "end": 23.89,
+      "text": "Eggs actually sit lower at $2.30/doz."
+    },
+    {
+      "start": 23.89,
+      "end": 29.23,
+      "text": "White bread tracked CPI: $0.68 to $1.88."
+    },
+    {
+      "start": 29.23,
+      "end": 34.83,
+      "text": "Unleaded gas nearly 4x'd: $0.999 to $3.95."
+    },
+    {
+      "start": 34.83,
+      "end": 39.77,
+      "text": "Ground beef jumped $1.49 to $6.76/lb."
+    },
+    {
+      "start": 39.77,
+      "end": 44.31,
+      "text": "Up 353 percent \u2014 double inflation."
+    },
+    {
+      "start": 44.31,
+      "end": 49.91,
+      "text": "Family grill took the biggest grocery hit."
+    }
+  ]
+}

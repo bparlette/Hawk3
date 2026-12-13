@@ -1,0 +1,83 @@
+{
+  "pilot_id": "gc_pilot_receipt_ledger",
+  "channel": "The Group Chat Replay",
+  "format_name": "Receipt Ledger / Split-Verdict",
+  "title": "$48 Tickets Now Cost $48 \u2014 So Why Are Resorts Still Dodging?",
+  "voice": {
+    "id": "avocado_v2:melody",
+    "speed": 92,
+    "target_lufs": -14.0,
+    "est_wps": 2.45
+  },
+  "caption_profile": "groupchat",
+  "framing_preset": "face_track_plus_ledger_card",
+  "overlay_policy": "reject",
+  "music_bed": "none_or_-30LUFS_pulse",
+  "ai_disclosure": "NO (narration over clean broadcast studio + labeled data ledger cards)",
+  "poll_tie_in": "Tue 7 PM ET Group Chat Poll: Should upfront all-in pricing ban optional airline seat fees and app service markups next? Yes, price everything upfront / Keep base tiers separate",
+  "sources": [
+    {
+      "url": "https://www.federalregister.gov/documents/2025/01/10/2024-30293/trade-regulation-rule-on-unfair-or-deceptive-fees",
+      "kind": "FTC 16 CFR Part 464 Final Rule (effective May 12, 2025)",
+      "http_verified": 200
+    },
+    {
+      "url": "https://www.federalregister.gov/documents/2026/04/16/2026-07473/rule-on-unfair-or-deceptive-fees-in-online-food-delivery-services",
+      "kind": "Federal Register 2026 Online Food Delivery Fee Rule",
+      "http_verified": 200
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=aZ7QuTD8x9U",
+      "kind": "ABC10 Dollars & Sense studio clip (1920x1080, in=0:08 out=0:13 clean_pass 5.0s under reject)",
+      "http_verified": 200
+    }
+  ],
+  "script": "Four tabs open for concert tickets, and three times at checkout a forty-eight dollar seat turns into seventy-one with mystery fees. Here is the receipt ledger nobody puts on the homepage. Under Federal Trade Commission Rule 16 CFR Part 464, mandatory ticket and hotel fees must now appear in the very first price you see. No more hiding cleaning charges or convenience surcharges until you type a card number. That single enforcement push also expanded toward online food delivery markups in April 2026. Still, optional seat-selection upgrades and last-screen taxes sit outside the sticker rule, which leaves half the group chat paying extra anyway. Verdict in the group chat tonight: are upfront totals saving you cash, or are apps just raising the base price?",
+  "captions": [
+    {
+      "start": 0.0,
+      "end": 5.28,
+      "text": "Four tabs open: $48 became $71."
+    },
+    {
+      "start": 5.28,
+      "end": 11.4,
+      "text": "Here is the receipt ledger off-page."
+    },
+    {
+      "start": 11.4,
+      "end": 17.36,
+      "text": "FTC Rule 464 forces upfront totals."
+    },
+    {
+      "start": 17.36,
+      "end": 24.0,
+      "text": "Resort and ticket fees must show early."
+    },
+    {
+      "start": 24.0,
+      "end": 29.95,
+      "text": "April 2026 eyed delivery fee rules."
+    },
+    {
+      "start": 29.95,
+      "end": 36.08,
+      "text": "Optional seat fees still stay extra."
+    },
+    {
+      "start": 36.08,
+      "end": 42.38,
+      "text": "Half the group chat pays more anyway."
+    },
+    {
+      "start": 42.38,
+      "end": 48.5,
+      "text": "Verdict: saving cash or higher base?"
+    },
+    {
+      "start": 48.5,
+      "end": 53.61,
+      "text": "Vote in our 7 PM poll tonight."
+    }
+  ]
+}
