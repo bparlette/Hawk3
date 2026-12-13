@@ -1,0 +1,386 @@
+{
+  "generated_at": "2026-12-13T11:36:00-05:00",
+  "source": "stats-snapshots/snapshots.md latest row 2026-12-13 11:36 ET (publish_dashboard.sh)",
+  "stale": false,
+  "stale_note": "Account/summary numbers refreshed from snapshots.md; video rows preserved from previous stats.json (per-video reads live in ANALYTICS-LOG.md).",
+  "accounts": [
+    {
+      "badge": "YT",
+      "followers": 117,
+      "followers_label": "subscribers",
+      "handle": "@AiDiariesDaily",
+      "likes": null,
+      "note": "Shorts rounded sum ~132.4K; About total catch-up Dec 13",
+      "platform": "YouTube",
+      "total_views": 133857,
+      "url": "https://www.youtube.com/@AiDiariesDaily",
+      "videos": 117
+    },
+    {
+      "badge": "TT",
+      "followers": 23,
+      "followers_label": "followers",
+      "handle": "@aidiariesdaily",
+      "likes": 921,
+      "note": "Ed O'Neill variant 85.6K views, biggest mover",
+      "platform": "TikTok",
+      "total_views": null,
+      "url": "https://www.tiktok.com/@aidiariesdaily",
+      "videos": 32
+    },
+    {
+      "badge": "IG",
+      "followers": 2,
+      "followers_label": "followers",
+      "handle": "@ai.diaries.daily",
+      "likes": null,
+      "note": "7 zero-view reels (distribution block); Neon fix assigned to Brad",
+      "platform": "Instagram",
+      "total_views": null,
+      "url": "https://www.instagram.com/ai.diaries.daily",
+      "videos": 14
+    },
+    {
+      "badge": "FB",
+      "followers": null,
+      "followers_label": "followers",
+      "handle": "Ai Diaries Daily",
+      "likes": null,
+      "note": "Login wall, counts not public; latest owner ep56 41,564 views (Dec 12)",
+      "platform": "Facebook",
+      "total_views": null,
+      "url": null,
+      "videos": null
+    },
+    {
+      "badge": "TH",
+      "followers": 0,
+      "followers_label": "followers",
+      "handle": "@ai.diaries.daily",
+      "likes": null,
+      "note": "Views not public",
+      "platform": "Threads",
+      "total_views": null,
+      "url": "https://www.threads.net/@ai.diaries.daily",
+      "videos": null
+    },
+    {
+      "badge": "GH",
+      "followers": 2,
+      "followers_label": "subscribers",
+      "handle": "@GoldenHourRewindDaily",
+      "likes": null,
+      "note": "Diario wiped/rebranded Dec 13; 0 videos yet",
+      "platform": "Golden Hour",
+      "total_views": 3088,
+      "url": "https://www.youtube.com/@GoldenHourRewindDaily",
+      "videos": 0
+    },
+    {
+      "badge": "SC",
+      "followers": null,
+      "followers_label": "subscribers",
+      "handle": "aidiariesdaily",
+      "likes": null,
+      "note": "FROZEN Dec 13 \u2014 no new posts",
+      "platform": "Snapchat",
+      "total_views": null,
+      "url": null,
+      "videos": 1
+    },
+    {
+      "badge": "X",
+      "followers": null,
+      "followers_label": "followers",
+      "handle": "@aidiariesdaily",
+      "likes": null,
+      "note": "FROZEN Dec 13 \u2014 no new posts",
+      "platform": "X",
+      "total_views": null,
+      "url": "https://x.com/aidiariesdaily",
+      "videos": null
+    }
+  ],
+  "summaries": {
+    "last_2h": {
+      "label": "Last 2h",
+      "known_views_delta": 8700,
+      "yt_subs_delta": 6,
+      "tiktok_followers_delta": 2,
+      "tiktok_likes_delta": 38,
+      "note": "vs 2026-12-13 09:39 ET; known views YT+TikTok+Snapchat, IG/FB/Threads not public"
+    },
+    "last_24h": {
+      "label": "Last 24h",
+      "known_views_delta": null,
+      "yt_subs_delta": 47,
+      "tiktok_followers_delta": 12,
+      "tiktok_likes_delta": 291,
+      "note": "vs 2026-12-12 07:00 ET snapshot; known-views delta comes from ANALYTICS-LOG reads, not this table"
+    },
+    "last_week": {
+      "label": "Last week",
+      "known_views_delta": null,
+      "yt_subs_delta": null,
+      "tiktok_followers_delta": null,
+      "tiktok_likes_delta": null,
+      "note": "Collecting since Dec 12, 2026 \u2014 no snapshot at/before this horizon yet"
+    },
+    "total": {
+      "label": "Total",
+      "known_views_delta": null,
+      "yt_subs_delta": null,
+      "tiktok_followers_delta": null,
+      "tiktok_likes_delta": null,
+      "note": "YT channel views 133,857 (About); YT Shorts rounded sum ~132.4K; TikTok Ed variant 85.6K"
+    }
+  },
+  "videos": [
+    {
+      "episode": "ep74",
+      "title": "83 and 83: Mick Jagger Played De Niro's Wife on SNL",
+      "url": "https://youtube.com/shorts/uKyJsPDCKCY",
+      "note": "Live Dec 13 ~11:31 AM ET",
+      "views": {
+        "YouTube": 20
+      }
+    },
+    {
+      "episode": "gc01",
+      "title": "Group Chat ep1: 16-Month-Old Punch Got Flowers From Hundreds. Too Much?",
+      "url": "https://youtube.com/shorts/BHgIdxP773I",
+      "note": "Live Dec 13 ~11:35 AM ET on @TheGroupChatReplay",
+      "views": {
+        "YouTube": null
+      }
+    },
+    {
+      "episode": "ep72",
+      "note": "New Dec 13 7:32 AM ET; TikTok cross-post queued (Brad leg)",
+      "title": "ep72 Rogan/UFC",
+      "url": "https://www.youtube.com/shorts/H6J2TulMDaQ",
+      "views": {
+        "YouTube": 1200,
+        "TikTok": 294
+      }
+    },
+    {
+      "episode": "recap1",
+      "note": "v2 live Dec 13 ~11:20 AM ET; old version deleted",
+      "title": "Weekly Recap #1 v2 (long-form)",
+      "url": "https://www.youtube.com/watch?v=EWVxLjRHlfU",
+      "views": {
+        "YouTube": 1
+      }
+    },
+    {
+      "episode": "ep71",
+      "note": "Rounded YT count",
+      "title": "ep71 RDJ/Kai",
+      "url": null,
+      "views": {
+        "Snapchat": 31,
+        "TikTok": 952,
+        "YouTube": 4600
+      }
+    },
+    {
+      "episode": "ep70",
+      "note": "Not on TikTok",
+      "title": "ep70 Speed desk",
+      "url": null,
+      "views": {
+        "YouTube": 3700
+      }
+    },
+    {
+      "episode": "ep69",
+      "note": "Not on TikTok; IG reel 0 views (flagged)",
+      "title": "Gunther/Balor",
+      "url": null,
+      "views": {
+        "YouTube": 4400
+      }
+    },
+    {
+      "episode": "ep68",
+      "note": "Rounded YT count",
+      "title": "Sami Tapped Out. The Ref Never Saw It.",
+      "url": "https://youtube.com/shorts/Ig_vEYl4Zlc",
+      "views": {
+        "TikTok": 1011,
+        "YouTube": 2900
+      }
+    },
+    {
+      "episode": "\u2014",
+      "note": "Rounded YT count",
+      "title": "Joshua",
+      "url": null,
+      "views": {
+        "TikTok": 2030,
+        "YouTube": 18000
+      }
+    },
+    {
+      "episode": "\u2014",
+      "note": "Rounded YT count",
+      "title": "Wilder",
+      "url": null,
+      "views": {
+        "TikTok": 986,
+        "YouTube": 6800
+      }
+    },
+    {
+      "episode": "\u2014",
+      "note": "Rounded YT count",
+      "title": "Drake",
+      "url": null,
+      "views": {
+        "YouTube": 4000
+      }
+    },
+    {
+      "episode": "ep64",
+      "note": "Rounded YT count",
+      "title": "Punch Held His Toy. Today He Let Go.",
+      "url": "https://youtube.com/shorts/4iP8kQNHnyw",
+      "views": {
+        "TikTok": 1198,
+        "YouTube": 17000
+      }
+    },
+    {
+      "episode": "\u2014",
+      "note": "Rounded YT count",
+      "title": "Lady Gaga",
+      "url": null,
+      "views": {
+        "TikTok": 4658,
+        "YouTube": 4000
+      }
+    },
+    {
+      "episode": "\u2014",
+      "note": "Rounded YT count",
+      "title": "Don McLean",
+      "url": null,
+      "views": {
+        "TikTok": 465,
+        "YouTube": 2000
+      }
+    },
+    {
+      "episode": "\u2014",
+      "note": "Rounded YT count",
+      "title": "Nvidia",
+      "url": null,
+      "views": {
+        "TikTok": 173,
+        "YouTube": 1200
+      }
+    },
+    {
+      "episode": "\u2014",
+      "note": "Rounded YT count",
+      "title": "Rick Moranis",
+      "url": null,
+      "views": {
+        "TikTok": 367,
+        "YouTube": 21000
+      }
+    },
+    {
+      "episode": "\u2014",
+      "note": "Rounded YT count",
+      "title": "Speed robot",
+      "url": null,
+      "views": {
+        "TikTok": 241,
+        "YouTube": 1300
+      }
+    },
+    {
+      "episode": "\u2014",
+      "note": "Dec 9 TikTok batch frozen 1-6 views (known anomaly)",
+      "title": "Mbappe",
+      "url": null,
+      "views": {
+        "TikTok": 3,
+        "YouTube": 1200
+      }
+    },
+    {
+      "episode": "\u2014",
+      "note": "Dec 9 TikTok batch frozen (known anomaly)",
+      "title": "Top 5",
+      "url": null,
+      "views": {
+        "TikTok": 2,
+        "YouTube": 3800
+      }
+    },
+    {
+      "episode": "\u2014",
+      "note": "Dec 9 TikTok batch frozen (known anomaly)",
+      "title": "9th Ejection",
+      "url": null,
+      "views": {
+        "TikTok": 1,
+        "YouTube": 5200
+      }
+    },
+    {
+      "episode": "\u2014",
+      "note": "Dec 9 TikTok batch frozen (known anomaly)",
+      "title": "RDJ/Simu",
+      "url": null,
+      "views": {
+        "TikTok": 2,
+        "YouTube": 2800
+      }
+    },
+    {
+      "episode": "\u2014",
+      "note": "Dec 9 TikTok batch frozen (known anomaly)",
+      "title": "Haliburton",
+      "url": null,
+      "views": {
+        "TikTok": 1,
+        "YouTube": 1600
+      }
+    },
+    {
+      "episode": "ep56",
+      "note": "TikTok variant 81.1K is the biggest mover; FB owner count Dec 12; original TikTok copy frozen at 6",
+      "title": "Ed O'Neill",
+      "url": null,
+      "views": {
+        "Facebook": 41564,
+        "TikTok": 81100,
+        "YouTube": 13000
+      }
+    },
+    {
+      "episode": "\u2014",
+      "note": "Dec 9 TikTok batch frozen (known anomaly)",
+      "title": "Cowboys",
+      "url": null,
+      "views": {
+        "TikTok": 1,
+        "YouTube": 1700
+      }
+    },
+    {
+      "episode": "\u2014",
+      "note": "Dec 9 TikTok batch frozen (known anomaly)",
+      "title": "Joe Burrow",
+      "url": null,
+      "views": {
+        "TikTok": 2,
+        "YouTube": 7600
+      }
+    }
+  ]
+}

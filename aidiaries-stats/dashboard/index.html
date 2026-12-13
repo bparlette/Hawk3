@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>AiDiaries — stats dashboard</title>
+<style>
+  :root{color-scheme:light dark;--bg:#f6f6f4;--card:#fff;--text:#16181d;--muted:#5b6068;--border:#e2e2dc;--accent:#b7791f;--warn:#fff3cd;--warn-text:#664d03}
+  @media (prefers-color-scheme:dark){:root{--bg:#121418;--card:#1b1e24;--text:#f0f0ea;--muted:#a6abb5;--border:#2c3038;--accent:#e0a83c;--warn:#3a2f10;--warn-text:#f5d67b}}
+  *{box-sizing:border-box} body{margin:0;font:15px/1.45 system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text)}
+  main{max-width:980px;margin:0 auto;padding:16px 14px 48px}
+  h1{font-size:22px;margin:4px 0 2px} h2{font-size:16px;margin:26px 0 8px}
+  .sub,.note{color:var(--muted);font-size:13px} .note{margin-top:4px}
+  #stale{display:none;background:var(--warn);color:var(--warn-text);border-radius:10px;padding:10px 12px;margin:12px 0;font-size:14px}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:14px}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px}
+  .card h3{margin:0 0 6px;font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+  .big{font-size:24px;font-weight:700} .delta{font-size:13px;color:var(--muted)}
+  .scroll{overflow-x:auto;background:var(--card);border:1px solid var(--border);border-radius:12px}
+  table{border-collapse:collapse;width:100%;min-width:640px} th,td{padding:9px 10px;text-align:left;border-bottom:1px solid var(--border);vertical-align:top}
+  th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)} tr:last-child td{border-bottom:0}
+  td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .badge{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:9px;background:var(--accent);color:#fff;font-weight:700;font-size:12px;margin-right:8px;vertical-align:middle}
+  a{color:inherit} .handle{font-weight:600} .small{font-size:12px;color:var(--muted)}
+  footer{margin-top:28px;color:var(--muted);font-size:12px}
+</style>
+</head>
+<body>
+<main>
+  <h1>AiDiaries — everywhere</h1>
+  <div class="sub" id="stamp">Loading stats.json…</div>
+  <div id="stale" role="alert"></div>
+  <section class="cards" id="summaries" aria-label="Summaries"></section>
+
+  <h2>Accounts</h2>
+  <div class="scroll"><table id="accounts">
+    <thead><tr><th>Account</th><th class="num">Followers / subs</th><th class="num">Total views</th><th class="num">Likes</th><th class="num">Videos</th><th>Note</th></tr></thead>
+    <tbody></tbody>
+  </table></div>
+
+  <h2>Videos (newest first)</h2>
+  <div class="scroll"><table id="videos"><thead></thead><tbody></tbody></table></div>
+
+  <footer id="foot"></footer>
+</main>
+<script>
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt = n => n === null || n === undefined ? "not public" : Number(n).toLocaleString("en-US");
+const signed = n => n === null || n === undefined ? "collecting" : (n > 0 ? "+" : "") + Number(n).toLocaleString("en-US");
+
+fetch("stats.json", {cache: "no-store"}).then(r => {
+  if (!r.ok) throw new Error("stats.json HTTP " + r.status);
+  return r.json();
+}).then(d => {
+  const when = new Date(d.generated_at);
+  document.getElementById("stamp").textContent =
+    "Updated " + when.toLocaleString("en-US", {timeZone: "America/New_York"}) + " ET · source: " + (d.source || "stats.json");
+  const ageH = (Date.now() - when.getTime()) / 3.6e6;
+  if (d.stale || ageH > 3) {
+    const el = document.getElementById("stale");
+    el.style.display = "block";
+    el.textContent = "Stale data — " + (d.stale_note || ("last update " + ageH.toFixed(1) + "h ago")) +
+      " Run publish_dashboard.sh --write after the next snapshot.";
+  }
+
+  const order = ["last_2h", "last_24h", "last_week", "total"];
+  document.getElementById("summaries").innerHTML = order.filter(k => d.summaries?.[k]).map(k => {
+    const s = d.summaries[k];
+    const headline = s.known_views_delta != null ? signed(s.known_views_delta) + " known views"
+      : s.yt_subs_delta != null ? signed(s.yt_subs_delta) + " YT subs" : "Collecting";
+    return `<article class="card"><h3>${esc(s.label || k)}</h3><div class="big">${esc(headline)}</div>
+      <div class="delta">YT subs ${signed(s.yt_subs_delta)} · TikTok followers ${signed(s.tiktok_followers_delta)} · TikTok likes ${signed(s.tiktok_likes_delta)}</div>
+      <div class="note">${esc(s.note || "")}</div></article>`;
+  }).join("");
+
+  document.querySelector("#accounts tbody").innerHTML = (d.accounts || []).map(a => {
+    const name = a.url ? `<a href="${esc(a.url)}">${esc(a.handle)}</a>` : esc(a.handle);
+    return `<tr><td><span class="badge">${esc(a.badge || "?")}</span><span class="handle">${name}</span>
+      <div class="small">${esc(a.platform)} · ${esc(a.followers_label || "followers")}</div></td>
+      <td class="num">${fmt(a.followers)}</td><td class="num">${fmt(a.total_views)}</td>
+      <td class="num">${fmt(a.likes)}</td><td class="num">${fmt(a.videos)}</td>
+      <td class="small">${esc(a.note || "")}</td></tr>`;
+  }).join("");
+
+  const platforms = [...new Set((d.videos || []).flatMap(v => Object.keys(v.views || {})))];
+  document.querySelector("#videos thead").innerHTML =
+    "<tr><th>Video</th>" + platforms.map(p => `<th class="num">${esc(p)} views</th>`).join("") + "<th>Note</th></tr>";
+  document.querySelector("#videos tbody").innerHTML = (d.videos || []).map(v => {
+    const title = v.url ? `<a href="${esc(v.url)}">${esc(v.title)}</a>` : esc(v.title);
+    return `<tr><td><span class="small">${esc(v.episode || "")}</span><div class="handle">${title}</div></td>` +
+      platforms.map(p => `<td class="num">${v.views?.[p] == null ? "—" : fmt(v.views[p])}</td>`).join("") +
+      `<td class="small">${esc(v.note || "")}</td></tr>`;
+  }).join("");
+
+  document.getElementById("foot").textContent =
+    "Private ops page — do not deploy on a public URL (anonymous/privacy rule). " + (d.stale_note || "");
+}).catch(e => {
+  document.getElementById("stamp").textContent = "Could not load stats.json: " + e.message +
+    " (serve this folder over HTTP; file:// fetch is blocked by browsers).";
+});
+</script>
+</body>
+</html>
