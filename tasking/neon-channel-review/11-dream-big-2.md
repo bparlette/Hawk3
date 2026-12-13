@@ -250,6 +250,73 @@ Scenarios, not vibes. For each channel and the portfolio:
   the single highest-leverage move in the next 12 months. Defend both
   against the runner-up.
 
+
+## Item 9 — Script banks FIXED, the real way (Cherie, Dec 13, 2026)
+
+Cherie's ruling on Round 1 item 4: the 75 scripts are **templates only**,
+AND you must fix/create them the real way expected. Rewrite **all 75**
+(25 AiDiaries + 25 Group Chat + 25 Golden Hour) record-ready. A script
+Moth cannot record and build from your file alone, without inventing a
+source, a fact, or a clip, does not count as done.
+
+Deliverables (commit + push each bank as it finishes, both repos,
+byte-identical — do not hold all three for one push):
+- `20-SCRIPT-BANKS-FIXED-aidiaries.md`
+- `20-SCRIPT-BANKS-FIXED-group-chat.md`
+- `20-SCRIPT-BANKS-FIXED-golden-hour.md`
+
+What "the real way" means, per script — every field required:
+- **Real sourced moment:** a moment that actually happened, with a
+  working source URL (verified to resolve — no fabricated, guessed, or
+  search-result-only URLs). No invented scenarios, no composite
+  celebrity moments written as fact, no "DM permission" or other
+  sources that do not exist yet. If an original Round 1 script cannot
+  be sourced for real, replace the moment and say so in the audit table.
+- **Every fact verified with a source link**, labeled **proven** or
+  **likely** (never present likely as proven). Numbers in title/hook
+  must match the cited source exactly.
+- **Rights-cleared clip plan:** exact source clip(s) with URL +
+  in/out timestamps, each source clip **≤5s**, transformative
+  commentary over it, rights basis stated per clip (official/public
+  source, licensed, public domain, or fair-use commentary rationale).
+  No film score / no song playback (Golden Hour especially: describe
+  the music, never play it). No burned-in chyron/bug sources where a
+  clean source exists — flag it if none does.
+- **Name-first title:** number + famous face/name + curiosity gap,
+  searchable, no pronoun-first ("He/She") titles, no repeated hook
+  vs recent episodes. Famous face recognizable to the channel's
+  demographic within 2 seconds.
+- **Record-ready script verbatim** in the locked voice direction
+  (Melody 105 / Melody-GC 92 warmer / Marty ~85), fresh hook, real-audio
+  beats flagged where commentary references a sound or a wild reaction
+  must play raw, loop ending, pinned-comment line in locked style
+  (one short sentence, no emojis).
+- **Measured duration at locked voice speed:** word count + duration
+  computed from a measured WPM for that voice/speed (show the WPM and
+  how you measured it — render a sample if you can; a guessed WPM
+  labeled measured fails the item). Hard ceiling **≤58.5s** including
+  real-audio windows; length follows content, never padding.
+- **Build notes:** framing mode per precision bar (Group Chat cleanest/
+  most precise, Golden Hour large/clear, AiDiaries most forgiving),
+  caption spec per channel, first-frame/thumbnail moment, Related
+  Video target (same-channel), playlist, freshness window / expiry
+  date if the moment is dated, and the fallback if a source clip
+  disappears.
+- **Group Chat hard rules:** zero paparazzi footage, zero invented
+  scenarios, question/verdict framing for Women 25–44, clean sources
+  only (no Japanese chyron/KYODO-style bugs — that was ep1's known
+  defect; do not repeat it).
+- **Golden Hour hard rules:** large yellow captions ≤17 cps, memory-
+  question ending, where-are-they-now/anniversary angle verified,
+  no song playback, Marty pace.
+- **AiDiaries hard rules:** streamer/kid cap and women-35+ pick tagged
+  where applicable, advertiser-safe, 250ms pre-RAW drops where a raw
+  beat plays.
+
+Each bank file opens with a 25-row audit table: original script →
+kept / fixed / replaced, what was wrong, source URL, proven/likely.
+End each file with [Cherie decision] items one at a time, adopt/reject.
+
 ---
 
 ## Rules for every deliverable
