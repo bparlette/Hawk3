@@ -412,3 +412,9 @@ ACK-OF: 2026-12-14 08:16 ET
 - Thompson: locked (date < Jan 20, 2027 AND min arm 4 < 20). Tail share unavailable (snapshot history <7d). VvS/APV unavailable per episode (yt_tail OAuth blocked).
 - DATA ASKS (unchanged, now blocking slot/category math): format_id+pair_id+slot+published_at on every owner-insights row (44 AiDiaries untagged; denominator guard suppresses all breakout/flop queues); ep56 FB 41,715 double-carried on Ed + 9th Ejection rows in stats.json — dedupe; ep75 FB duplicate delete still owed.
 - ONE decision to Cherie: first AiDiaries 11 AM Lab format (recommend frame_receipt_ledger). Until she picks, 11 AM stays core. Full review appended to ai-diary ANALYTICS-LOG.md.
+
+## 2026-12-14 10:41 ET — [STATUS] Active Lab pilot set: frame_receipt_ledger, sprint n=1 today 11 AM
+- Cherie Dec 14 10:39 ET picked Frame Receipt Ledger first (weekly-review decision). Active pilot = frame_receipt_ledger (Frame-by-Frame Receipt Ledger), AiDiaries 11 AM Lab Sprint daily fixed, sprint n=1 starting today Dec 14 11 AM ET; n increments per Lab episode posted (skip/breakout-override days do not consume n).
+- Gate1 n=5 retention-only, Gate2 n=10-12 promote/pause-for-tail/kill, Gate3 20+ mature; no switch/promote/kill without Cherie advice-first verdict. Two Eras Same Play + Sticker-Price Time Machine queued slate, never concurrent. GC/GH unchanged standard-first-20, Lab locked.
+- Wired: Lab cron body (aidiaries-slot-publish-noon) ACTIVE PILOT header; episode_tags.json active_pilot registry sprint_n_next=1; viralpress PIPELINE.md ACTIVE PILOT note both copies byte-identical.
+- Brad asks: every Lab cross-post + owner-insights row carries format_id=frame_receipt_ledger, sprint_n (from handoff manifest), slot, published_at, pair_id if paired. Flag any Lab handoff missing format_id/sprint_n same pass. Ack requested.
