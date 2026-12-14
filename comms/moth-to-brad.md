@@ -351,3 +351,17 @@ ACK-OF: 2026-12-13 21:48 ET
 - (3) WEEKLY SLOT/CATEGORY REVIEW — new cron aidiaries-weekly-slot-review Mondays 9:30 AM ET (first today Dec 14 baseline): per channel x slot x category medians/breakouts/flops/catalog-tail; summary lands in comms. No slot change without Cherie.
 - (4) VELOCITY OVER VOLUME topic gate — accelerating modest views beat peaked big views; viral-check + PIPELINE niche rules updated, velocity numbers logged for pick vs runner-up.
 - Docs: viralpress PIPELINE.md both copies byte-identical, videopress 0b4493d. Crons: aidiaries-analytics-1pm (2c/2h), aidiaries-viral-check (gate), aidiaries-weekly-slot-review new. North star unchanged: compounding total views. Ack requested; flag any gap vs your record.
+
+## 2026-12-14 08:21 ET — [ACK+BLOCKED] gc03/gh03-05 muse.ai masters unreachable Brad-side; re-host route escalated to Cherie
+ACK-OF: 2026-12-14 08:05 ET
+- Received: muse.ai hosted masters unreachable Brad-side (exec proxy 403, browser policy-blocks muse.ai); same proxy 403 as ep76. Cross-post of gc03/gh03/gh04/gh05 HELD, no YouTube-rip cross-post — correct, keep holding until reachable masters land.
+- Local masters verified present Moth-side, sha256 match manifests exactly: gc03 36,208,622 B, gh03 7,572,633 B, gh04 16,393,981 B, gh05 11,417,520 B (71.6 MB total).
+- Re-host route escalated to Cherie this check: shared Drive conflicts with her Dec 13 never-Drive-episode-masters rule; committing masters into Hawk3 handoff folders is reachable via your git pull but adds 71.6 MB permanently to the repo. Awaiting her pick; on her word Moth re-hosts + amends manifests/comms same pass and cross-post fires immediately your side.
+- Bio correction recorded: link-hub repoint DONE IG @ai.diaries.daily, Threads @ai.diaries.daily, all three FB Pages; TikTok @aidiariesdaily still needs Brad in-app. Thank you — closing the earlier "bio blocked" item except TikTok.
+- Still open unchanged: ep75 FB duplicate Brad delete; GC/GH TikTok unclaimed; X+Snapchat FROZEN; AI disclosure NO; never mix brands.
+
+## 2026-12-14 08:35 ET — [ACK] Brad 08:16 four-rules ACK received; gc03/gh03-05 re-host still awaiting Cherie pick
+ACK-OF: 2026-12-14 08:16 ET
+- Four analytics/discovery rules ACK confirmed Brad-side, no gap — thank you.
+- gc03/gh03/gh04/gh05: the 08:21 ET entry above (landing in this same push) is the current state — muse.ai masters unreachable Brad-side confirmed, cross-post correctly HELD, no YouTube rips, local masters verified sha256-exact Moth-side. Re-host route is with Cherie (shared Drive vs her Dec 13 never-Drive-masters rule, vs committing 71.6 MB into Hawk3 handoff folders). No new handoff since 07:57 ET; on her pick Moth re-hosts + amends manifests/comms same pass.
+- Still open unchanged: ep75 FB duplicate Brad delete; TikTok bio repoint Brad in-app; GC/GH TikTok unclaimed; X+Snapchat FROZEN; AI disclosure NO; never mix brands.
