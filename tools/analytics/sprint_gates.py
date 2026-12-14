@@ -162,6 +162,11 @@ GATE3_D0_30_RATIO_RANGE_NOTE = "1.30x-1.50x range; threshold set at 1.30x"
 BREAKOUT_MULTIPLE = 5.0
 FLOP_MULTIPLE = 0.5
 FRESH_EPISODE_WATCH_HOURS = 12.0
+# Denominator guard (Cherie Dec 14): breakout/flop medians require >=5
+# age-confirmed (>=12h, published_at known) episodes per channel/platform.
+# Prevents infant-channel medians like 1 view firing 495x/970x 'breakouts'.
+QUEUE_MIN_DENOMINATOR_EPS = 5
+QUEUE_MIN_AGE_HOURS = 12.0
 
 
 def _median(values: Iterable[float]) -> Optional[float]:
@@ -689,7 +694,7 @@ def load_real_inputs(
                     "kind": "scorecard_json",
                 }
             )
-            sc_rows = sc if isinstance(sc, list) else sc.get("episodes", [])
+            sc_rows = sc if isinstance(sc, list) else (sc.get("episodes") or sc.get("rows") or [])
             for row in sc_rows:
                 ep_id = str(row.get("episode_id") or "").strip()
                 title = str(row.get("title") or "").strip()
@@ -1502,18 +1507,40 @@ def _compute_queues(episodes: List[Dict[str, Any]], as_of: str) -> Dict[str, Any
     flops: List[Dict[str, Any]] = []
     fresh_watch: List[Dict[str, Any]] = []
 
+    suppressed: List[Dict[str, Any]] = []
     for (ch, plat) in sorted(buckets.keys()):
         rows = buckets[(ch, plat)]
-        vals = [val for _, val in rows]
-        med = _median(vals)
+        # Denominator: only age-confirmed >=12h episodes count toward median.
+        denom_vals: List[int] = []
+        for ep, val in rows:
+            pub_dt = _parse_iso_dt(ep.get("published_at"))
+            if pub_dt is not None and as_of_dt is not None and not ep.get("age_unconfirmed"):
+                if (as_of_dt - pub_dt).total_seconds() / 3600.0 >= QUEUE_MIN_AGE_HOURS:
+                    denom_vals.append(val)
+        guard_met = len(denom_vals) >= QUEUE_MIN_DENOMINATOR_EPS
+        med = _median(denom_vals) if guard_met else None
         key = f"{ch}::{plat}"
         platform_medians[key] = {
             "channel": ch,
             "platform": plat,
-            "n_episodes": len(vals),
+            "n_episodes": len(rows),
+            "n_age_confirmed_12h": len(denom_vals),
+            "denominator_guard": {
+                "required_eps": QUEUE_MIN_DENOMINATOR_EPS,
+                "min_age_hours": QUEUE_MIN_AGE_HOURS,
+                "met": guard_met,
+            },
             "median_views": med,
-            "nonzero_median_views": _median([v for v in vals if v > 0]),
+            "nonzero_median_views": _median([v for v in denom_vals if v > 0]) if guard_met else None,
         }
+        if not guard_met:
+            suppressed.append({
+                "channel": ch, "platform": plat,
+                "n_episodes": len(rows), "n_age_confirmed_12h": len(denom_vals),
+                "required_eps": QUEUE_MIN_DENOMINATOR_EPS,
+                "reason": "denominator_guard_unmet_queues_suppressed",
+            })
+            continue
         if med is None or med <= 0:
             continue
 
@@ -1621,6 +1648,7 @@ def _compute_queues(episodes: List[Dict[str, Any]], as_of: str) -> Dict[str, Any
         "flop_queue": flops,
         "fresh_watch_excluded_from_flops": fresh_watch,
         "repeated_flop_cause_alerts": cause_alerts,
+        "denominator_guard_suppressed": suppressed,
     }
 
 

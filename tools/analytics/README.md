@@ -129,3 +129,6 @@ Current `aidiaries-stats/stats.json`, `owner-insights/*.json`, and `scorecard_5p
   - `ep56` collision (`stats.json` `"Ed O'Neill"` vs `owner-insights` `"ep56 EN 9th Ejection"`) is flagged and NOT merged.
   - `Ed O'Neill` TikTok owner-insights (`50,615`) vs public grid (`111,200`) with stale `metrics_collected_at` is flagged as floor-only, preserving the public grid count.
   - Brand-new Dec 14 uploads without confirmed age/URLs (`gc03`, `gh03`, `gh05`) are held in `fresh_watch_excluded_from_flops` instead of polluting the Flop queue.
+
+## Denominator guard + tagging (Dec 14, 2026, Cherie yes)
+Breakout/flop queues require >=5 age-confirmed (>=12h, `published_at` known, not age-unconfirmed) episodes per channel/platform; median from those only. Unmet buckets: median `null`, listed in `queues.denominator_guard_suppressed`. Fixes infant-channel median=1 firing 495x/970x. Test 15 covers suppress + fire. `episode_tags.json` is the upstream format_id/pair_id registry (seeded Punch/Jagger/Ed sibling pairs); scorecard_merge merges it and passes through stats/owner tag fields. Synced to local `ai-diary/tools/analytics/` + `run_all.sh` final step.

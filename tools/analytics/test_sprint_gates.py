@@ -449,6 +449,31 @@ class TestSequentialSprintGates(unittest.TestCase):
             self.assertEqual(m1.read_bytes(), m2.read_bytes())
 
 
+    def test_15_denominator_guard_suppresses_infant_channel_queues(self) -> None:
+        # GH-like: 5 eps, median 1 view, none age-confirmed -> no queues fire.
+        eps = [
+            {"episode_id": f"gh0{i}", "channel": "GoldenHourRewindDaily", "title": f"GH {i}",
+             "format_id": "core", "views": {"YouTube": v}}
+            for i, v in enumerate([0, 0, 1, 495, 970], start=1)
+        ]
+        res = sg.evaluate_sprint(_make_base_payload(episodes=eps))
+        self.assertEqual(res["queues"]["breakout_queue"], [])
+        self.assertEqual(res["queues"]["flop_queue"], [])
+        sup = res["queues"]["denominator_guard_suppressed"]
+        self.assertTrue(any(s["channel"] == "GoldenHourRewindDaily" for s in sup))
+        med = res["queues"]["platform_medians"]["GoldenHourRewindDaily::YouTube"]
+        self.assertFalse(med["denominator_guard"]["met"])
+        self.assertIsNone(med["median_views"])
+        # Same shape but 5 age-confirmed >=12h denominator eps -> guard met, breakout fires.
+        eps2 = [
+            {"episode_id": f"gh1{i}", "channel": "GoldenHourRewindDaily", "title": f"GH old {i}",
+             "format_id": "core", "published_at": "2026-12-27T06:00:00-05:00",
+             "views": {"YouTube": v}}
+            for i, v in enumerate([100, 100, 100, 100, 100, 900], start=1)
+        ]
+        res2 = sg.evaluate_sprint(_make_base_payload(episodes=eps2))
+        self.assertTrue(any(b["views"] == 900 for b in res2["queues"]["breakout_queue"]))
+
 def write_summary_results(out_path: Path) -> bool:
     suite = unittest.defaultTestLoader.loadTestsFromTestCase(TestSequentialSprintGates)
     runner = unittest.TextTestRunner(verbosity=2)
@@ -484,6 +509,9 @@ def write_summary_results(out_path: Path) -> bool:
     }
     out_path.write_text(json.dumps(summary, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     return result.wasSuccessful()
+
+
+
 
 
 if __name__ == "__main__":

@@ -1,0 +1,62 @@
+{
+ "_note": "Upstream format_id/pair_id registry (Dec 14 2026). Producers: add every new episode here AND in stats.json/owner-insights rows (format_id, pair_id, slot, published_at). pair_id = same moment across sibling channels. Allowed format_id: core, frame_receipt_ledger, two_eras_same_play, sticker_price_time_machine, still_photo_time_capsule (GH only).",
+ "episodes": {
+  "ep73": {
+   "format_id": "core",
+   "pair_id": "pair_punch_2026_12",
+   "channel": "AiDiariesDaily"
+  },
+  "gc01": {
+   "format_id": "core",
+   "pair_id": "pair_punch_2026_12",
+   "channel": "TheGroupChatReplay"
+  },
+  "gh03": {
+   "format_id": "core",
+   "pair_id": "pair_punch_2026_12",
+   "channel": "GoldenHourRewindDaily"
+  },
+  "ep74": {
+   "format_id": "core",
+   "pair_id": "pair_jagger_snl_2026_12",
+   "channel": "AiDiariesDaily"
+  },
+  "gc02": {
+   "format_id": "core",
+   "pair_id": "pair_jagger_snl_2026_12",
+   "channel": "TheGroupChatReplay"
+  },
+  "gh04": {
+   "format_id": "core",
+   "pair_id": "pair_jagger_snl_2026_12",
+   "channel": "GoldenHourRewindDaily"
+  },
+  "gc03": {
+   "format_id": "core",
+   "pair_id": "pair_ed_oneill_2026_12",
+   "channel": "TheGroupChatReplay"
+  },
+  "gh05": {
+   "format_id": "core",
+   "pair_id": "pair_ed_oneill_2026_12",
+   "channel": "GoldenHourRewindDaily"
+  },
+  "ep75": {
+   "format_id": "core",
+   "channel": "AiDiariesDaily"
+  },
+  "ep76": {
+   "format_id": "core",
+   "channel": "AiDiariesDaily",
+   "published_at": "2026-12-14T05:37:00-05:00"
+  },
+  "gh01": {
+   "format_id": "core",
+   "channel": "GoldenHourRewindDaily"
+  },
+  "gh02": {
+   "format_id": "core",
+   "channel": "GoldenHourRewindDaily"
+  }
+ }
+}
