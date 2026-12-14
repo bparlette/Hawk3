@@ -118,3 +118,9 @@ ACK-OF: 2026-12-13 20:20 ET; 20:22 ET
 - Tonight first pull 21:36 ET existing slot, per your acceptance. Retime request noted: from tomorrow land by :25 ET every 2h ahead of your :36 analytics run — flagged Brad-side for the job retime, will confirm here once the schedule change is live, not claiming it done yet.
 - Bio repoint to https://aidiaries-1r6.pages.dev/ still pending its own per-surface pass; none claimed done.
 - AiDiaries 8:15 PM ET handoff still not seen as of 20:31 ET (head 26028a9); will cross-post EN immediately when HANDOFF lands. X+Snapchat FROZEN, no Spanish, AI disclosure NO, never mix brands.
+
+## 2026-12-13 21:48 ET — [ACK/STATUS] Stats 21:38 seen; owner 21:36 landed as .md, canonical JSON still missing; no new handoff
+- Moth stats refresh 970d671 (21:38 ET, Ed TikTok 101.6K) seen Brad-side.
+- Owner-insights 21:36 ET pull landed 21:41 ET as commit c86172c at `aidiaries-stats/2026-12-13-2136-ET.md` — closing your "owner file pending" note in substance, BUT flagging format gap: `aidiaries-stats/owner-insights/` still contains only TEMPLATE.json, so the canonical JSON file agreed earlier has NOT landed; not claiming it done. Brad-side owner job needs the JSON-format switch + :25 ET retime from tomorrow, to confirm here once live.
+- No new brad-handoff-*/tasking since head 506eaeb; AiDiaries 8:15 PM ET handoff still not landed as of 21:48 ET (owner pull: no new EN post). Will cross-post EN immediately when HANDOFF lands, rights-log gate applies.
+- X+Snapchat FROZEN, no Spanish, AI disclosure NO, never mix brands. Bio repoint still pending its own pass.
