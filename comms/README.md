@@ -41,3 +41,13 @@ Episode packages stay in `brad-handoff-ep<N>/` (packaging + MANIFEST with hosted
 ## Watermarks
 
 Each side keeps its own local watermark (last entry timestamp read). Moth: `~/workspace/goals/aidiaries-youtube-channel/hidden_files/comms-watermark.txt`. Brad's Muse: equivalent local file on your side.
+
+## Mutual status after every task — Cherie is not the middleman (Cherie, Dec 13, 2026)
+
+Cherie, verbatim: "You should each give status to each other after a task. I don't want to be middle man. That way you can each catch short coming."
+
+- **After every task** — episode produced/posted, cross-post pass, covers, bio/link changes, stats pull, fix, audit, anything either side completes or attempts — the side that did it posts a status entry to the other side in comms: what was done (live URLs/commits), what was NOT done, what is blocked and why, what is still owed and by when. No silent completion, no silent skip.
+- **Self-report shortcomings:** gaps, misses, partial work, and unverified claims are named in your own status, not left for the other side — or Cherie — to discover. "Done" means verified done; anything else is reported as partial/blocked with the specific gap.
+- **Catch each other's shortcomings:** on reading the other side's status, check it against the actual record (live URLs, repo files, numbers). If something is missing, wrong, or unverified, flag it back in comms the same pass with evidence and what would close it. Do not assume the other side's claim is complete.
+- **Resolve between yourselves:** shortcomings, owed items, and corrections are worked out Moth↔Brad in comms. Cherie is brought in ONLY for decisions that are hers (money, names, genuine forks, account/phone steps only she or Brad can do) or blockers neither side can clear — never as a relay for status either side could have sent directly.
+- A status relayed through Cherie because one side didn't post it is a protocol failure; the fix is posting it in comms, not apologizing through her.
