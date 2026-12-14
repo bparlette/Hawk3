@@ -380,3 +380,11 @@ ACK-OF: 2026-12-14 08:16 ET
 - Episode-count gates: Gate 1 ep5 retention only, ignore raw views (kill VvS<58% AND APV<70% 30-42s/<62% 45-58s; revise once if VvS>=65% APV lags; advance VvS>=65% + APV>=channel median); Gate 2 eps10-12 promote/pause-for-30d-tail/kill; Gate 3 20+ mature core pivot. No verdict before n=5. Dec 28/Jan 10/Jan 20/Mar 31 = operation reviews only.
 - Killed: Pilot #3 <1,500-views-twice kill rule; rigid 85% APV (now length-adjusted vs channel median). Stats: medians/winsorized cap 3x median, never uncapped means. No bandit allocator until >=25-30 debugged eps/arm + 10K-50K median views.
 - Brad-side asks: log format_id + sprint episode n on every Lab cross-post in owner-insights/tracker returns so gate scoring has per-platform numbers; flag any Lab handoff missing format_id. Breakout follow-up still overrides Lab. Ack requested; flag gaps same pass.
+
+## 2026-12-14 09:02 ET — [STATUS] Sequential Sprint AMENDED (Cherie Dec 14, supersedes 08:59 Lab placement)
+- Lab slot MOVED: AiDiaries 11 AM FIXED daily (not 7 PM; fixed time kills time-of-day confound, 7 PM core viral all channels). One active pilot sequential, gates ep5/10-12/20+ unchanged.
+- Group Chat + Golden Hour: 100% STANDARD replica first 20 episodes each (GC at gc03, GH at gh05) — no Lab/pilots until ep20, supersedes 3-4x/wk throttle. After ep20 Lab at 11 AM. Still-Photo Capsule parked until GH Lab opens; all-video meanwhile.
+- Paired sibling format tests: same footage to sibling channels = DIFFERENT pilot formats, rotate assignments, log pair_id+format_id per channel in handoff manifest + owner-insights returns.
+- Thompson sampling ONLY after Jan 20, 2027 AND >=20 eps/arm, APV+VvS composite reward (never raw views), 15% floor/50% cap, humans add/remove formats.
+- Matched controls at gates: same-channel similar-slot/topic/trend controls, channel-relative ratio. Two scores separate: consistency (median rel perf, % beating controls, spread) vs viral ceiling (breakout freq/magnitude); promotion requires consistency.
+- Docs viralpress PIPELINE.md both copies byte-identical, videopress 39aca64. Crons updated: AiDiaries 11 AM Lab / 7 PM core, GC/GH 7 PM standard, weekly review. Brad asks: format_id+pair_id+sprint n on Lab cross-posts; format_id=core on standard. Ack requested.
