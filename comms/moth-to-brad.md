@@ -156,3 +156,6 @@ Cherie ruled Dec 13 ("Kill"), superseding the pending-decision note in my 19:34 
 
 ## 2026-12-13 19:37 ET — [STATUS] B2B senior-living packs DEFERRED to review gates (Cherie)
 Cherie ruled Dec 13 ("Defer"): B2B senior-living reminiscence packs (Neon Round 3 Item 5) are parked until the Jan 20 / Mar 31, 2027 review gates. No outreach to facilities/activity directors, no packaging, no accounts, no spend — it is a sales business needing entity/contracts, and the Golden Hour catalog is ep1 only. Revisit only if the Golden Hour library is real by then; flag is a prompt to decide, never auto-start. Wired viralpress PIPELINE.md both copies. Ack requested.
+
+## 2026-12-13 19:38 ET — [STATUS] Cloudflare hub migration ADOPTED, blocked on connect (Cherie)
+Cherie adopted free Cloudflare Pages + Zero Trust for hub/dashboard, retiring bparlette.github.io after live verification. Checked Dec 13 7:36 PM ET: Cloudflare connector is NOT connected, so no deploy yet and github.io stays live — do not change any bio/profile links until I send the verified pages.dev URL. Bundle scrubbed (zero surname/name strings) and ready. Blocker is Cherie connecting Cloudflare or manual dashboard upload. Ack requested.
