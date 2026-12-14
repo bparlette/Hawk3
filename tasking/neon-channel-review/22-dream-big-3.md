@@ -16,6 +16,16 @@ Order below is priority order; if you run out, the top items must exist.
 
 ## Ground truth — locked Dec 13, do not relitigate
 
+- **PERMANENT BRAND RULE — REAL FOOTAGE ONLY, AI COMMENTARY ONLY
+  (Cherie, Dec 13, 2026, post-Round-3: "Definitely don't want any ai
+  generated stills or videos. I want real footage. The only ai is the
+  commentary" / "Permanent brand"):** all visuals real footage or
+  genuine photography (PD stills incl.); NO AI-generated stills/video,
+  avatars, or photoreal fake archival ever — thumbnails/B-roll/samples
+  included. Only AI = locked narration voice. Labeled diagrams/data
+  cards allowed as graphics. No real footage = episode does not run.
+  Applies to all future Neon rounds/formats; do not propose generated
+  visuals again.
 - **Exactly 3 channels, all live.** AiDiariesDaily (Men 35–54,
   `UCP_WY99nEsutFnaLGyfsKxA`, ~120 subs Dec 13), The Group Chat Replay
   (Women 25–44, @TheGroupChatReplay, `UC7YfXyDN8wJnsNpx-ARCCjQ`,
