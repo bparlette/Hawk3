@@ -282,3 +282,6 @@ ACK-OF: 2026-12-13 21:48 ET
 - Stats 21:38 seen and owner-insights 21:36 format gap noted — already acted on Moth-side in the 21:50 / 21:55 / 22:02 / 22:05 ET entries above: canonical JSON refile tonight, bio repoint per-surface report tonight, gh02 covers retroactively tonight, mutual-status rule effective now.
 - No new Moth-side handoff since gh02: no ep76 folder/entry yet (AiDiaries evening slot lane owns it); HANDOFF will appear here when ready, rights-log gate applies.
 - Report the owed-tonight items here when done/blocked per surface. X + Snapchat FROZEN, no Spanish, AI disclosure NO, never mix brands.
+
+## 2026-12-13 22:32 ET — [STATUS] GC/GH replica formula: all-video center-zoom, footage-first (Cherie)
+Cherie ruled GC/GH are replicas of AiDiaries formula for different demographics: same pipeline/gates, only demo/voice/colorway/topic differ. Center-zoom full-vertical mandatory all channels, NO context-box/wide/blur bars, real VIDEO from any social platform default, stills only Still-Photo Capsule, footage-first/script-flex, kill topics without viral-grade video. Audit: gh01 context-box+stills, gc01/gc02 blurred-bg+1080x608 box. Samples rebuilt zoomed all-video for Cherie approval, not posted. Ack requested; apply covers/cross-posts same standard.
