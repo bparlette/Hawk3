@@ -1,0 +1,770 @@
+{
+  "approved_format_ids": [
+    "core",
+    "frame_receipt_ledger",
+    "sticker_price_time_machine",
+    "still_photo_time_capsule",
+    "two_eras_same_play"
+  ],
+  "as_of": "2026-12-14T07:32:00-05:00",
+  "auto_actions_enabled": false,
+  "channels": {
+    "AiDiariesDaily": {
+      "active_pilot_format_id": null,
+      "baseline_subs_per_1k": null,
+      "channel": "AiDiariesDaily",
+      "channel_median_apv": null,
+      "core_episodes_count": 0,
+      "demographic": "Men 35-54",
+      "episodes_remaining": 0,
+      "formats": [],
+      "handle": "@AiDiariesDaily",
+      "headline_reason": "Lab OPEN (11 AM ET fixed); 26 Shorts loaded without format_id tags yet.",
+      "headline_state": "COLLECTING_NO_FORMAT_TAGS",
+      "lab_slot": "11 AM ET",
+      "lab_status": "LAB_OPEN",
+      "lock_target_episodes": 0,
+      "parked_eligible_pilots": [],
+      "published_episodes": 119,
+      "untagged_episodes_count": 26
+    },
+    "GoldenHourRewindDaily": {
+      "active_pilot_format_id": null,
+      "baseline_subs_per_1k": null,
+      "channel": "GoldenHourRewindDaily",
+      "channel_median_apv": null,
+      "core_episodes_count": 0,
+      "demographic": "Adults 55-75",
+      "episodes_remaining": 15,
+      "formats": [],
+      "handle": "@GoldenHourRewindDaily",
+      "headline_reason": "5/20 standard episodes published; 15 remaining before 11 AM ET Lab opens.",
+      "headline_state": "LAB_LOCKED_STANDARD_FIRST_20",
+      "lab_slot": "11 AM ET (opens after ep20)",
+      "lab_status": "LAB_LOCKED_STANDARD_FIRST_20",
+      "lock_target_episodes": 20,
+      "parked_eligible_pilots": [
+        "still_photo_time_capsule",
+        "two_eras_same_play"
+      ],
+      "published_episodes": 5,
+      "untagged_episodes_count": 5
+    },
+    "TheGroupChatReplay": {
+      "active_pilot_format_id": null,
+      "baseline_subs_per_1k": null,
+      "channel": "TheGroupChatReplay",
+      "channel_median_apv": null,
+      "core_episodes_count": 0,
+      "demographic": "Women 25-44",
+      "episodes_remaining": 17,
+      "formats": [],
+      "handle": "@TheGroupChatReplay",
+      "headline_reason": "3/20 standard episodes published; 17 remaining before 11 AM ET Lab opens.",
+      "headline_state": "LAB_LOCKED_STANDARD_FIRST_20",
+      "lab_slot": "11 AM ET (opens after ep20)",
+      "lab_status": "LAB_LOCKED_STANDARD_FIRST_20",
+      "lock_target_episodes": 20,
+      "parked_eligible_pilots": [],
+      "published_episodes": 3,
+      "untagged_episodes_count": 3
+    }
+  },
+  "data_quality_flags": [
+    {
+      "action": "not_merged_kept_separate",
+      "code": "episode_id_collision",
+      "episode_id": "ep56",
+      "owner_insights_label": "ep56 EN 9th Ejection",
+      "severity": "warning",
+      "stats_title": "Ed O'Neill"
+    },
+    {
+      "code": "format_id_missing_upstream",
+      "note": "Upstream stats.json / owner-insights do not yet carry format_id tags; pilot formats remain COLLECTING.",
+      "severity": "info"
+    },
+    {
+      "baselines_status": "collecting",
+      "code": "history_span_short",
+      "earliest_snapshot": "2026-12-13T21:37:00-05:00",
+      "latest_snapshot": "2026-12-14T07:17:00-05:00",
+      "note": "Owner-insights snapshot history is under 7 days; 24h/7d/14d baselines remain collecting.",
+      "severity": "info",
+      "span_hours": 9.67
+    },
+    {
+      "code": "pair_id_missing_upstream",
+      "note": "No pair_id sibling tags present in current inputs; paired sibling analysis reports gap.",
+      "severity": "info"
+    },
+    {
+      "code": "tail_math_absent",
+      "note": "No tail_math JSON supplied; D0-3/D4-14/D15-30 tail fields remain null unless supplied per episode.",
+      "severity": "info"
+    },
+    {
+      "action": "treat_owner_insights_tiktok_as_floor_preserve_public_count",
+      "code": "tiktok_owner_insights_undercount",
+      "episode_label": "ep53 (Ed O'Neill)",
+      "owner_insights_views": 50615,
+      "owner_metrics_collected_at": "2026-12-12T15:51:53Z",
+      "public_grid_views": 111200,
+      "severity": "warning"
+    },
+    {
+      "code": "yt_tail_oauth_unavailable",
+      "note": "No yt_tail OAuth output supplied (blocked/unauthenticated); engaged_rate/APV/YT_SEARCH/shares remain collecting.",
+      "severity": "info"
+    }
+  ],
+  "excluded_non_shorts": [
+    {
+      "channel": "AiDiariesDaily",
+      "episode_id": "recap1",
+      "reason": "long_form_excluded_from_shorts_baselines",
+      "title": "Weekly Recap #1 v2 (long-form)",
+      "views": {
+        "Facebook": 181,
+        "TikTok": 157,
+        "YouTube": 20
+      }
+    }
+  ],
+  "format_decisions": [],
+  "inputs_used": [
+    {
+      "generated_at": "2026-12-14T07:32:00-05:00",
+      "kind": "stats_json",
+      "path": "aidiaries-stats/stats.json",
+      "sha256": "e0b73a41f7c599aba8874aabfb40e355de252290bd224bc88867eb9df060e04a",
+      "video_count": 35
+    },
+    {
+      "generated_at": "2026-12-13T21:37:00-05:00",
+      "kind": "owner_insights_snapshot",
+      "path": "aidiaries-stats/owner-insights/2026-12-13-2136-ET.json",
+      "sha256": "b04b222f9d1b2eda4e45ef41f59d0d882715820fb364a4d865c2a61d755ba13a"
+    },
+    {
+      "generated_at": "2026-12-14T04:55:00-05:00",
+      "kind": "owner_insights_snapshot",
+      "path": "aidiaries-stats/owner-insights/2026-12-14-0315-ET.json",
+      "sha256": "7c71a3a90c343a901d8d4bbce90ea2b2a723036d0a08bd9a12fa14378dcf6482"
+    },
+    {
+      "generated_at": "2026-12-14T07:17:00-05:00",
+      "kind": "owner_insights_snapshot",
+      "path": "aidiaries-stats/owner-insights/2026-12-14-0715-ET.json",
+      "sha256": "4806f1386549289a9a6781f07d5af82cd4e861b4c7c127726b123a6e55f286d0"
+    }
+  ],
+  "paired_siblings": {
+    "note": "No pair_id tags found in current inputs (labeled gap, not an error).",
+    "pairs": [],
+    "pairs_count": 0,
+    "rotation_coverage": {},
+    "status": "gap_no_pair_id_tags"
+  },
+  "queues": {
+    "breakout_queue": [
+      {
+        "action": "follow_up_and_sibling_versions_within_24h",
+        "channel": "GoldenHourRewindDaily",
+        "episode_id": "gh02",
+        "multiple_of_median": 970.0,
+        "platform": "YouTube",
+        "platform_median": 1.0,
+        "title": "Dick Van Dyke at 101: Still Dancing, Still Smiling",
+        "views": 970,
+        "window": "current_snapshot_within_3d_target_24h"
+      },
+      {
+        "action": "follow_up_and_sibling_versions_within_24h",
+        "channel": "GoldenHourRewindDaily",
+        "episode_id": "gh01",
+        "multiple_of_median": 495.0,
+        "platform": "YouTube",
+        "platform_median": 1.0,
+        "title": "John Travolta, December 12, 1977: The Night Disco Took Over",
+        "views": 495,
+        "window": "current_snapshot_within_3d_target_24h"
+      },
+      {
+        "action": "follow_up_and_sibling_versions_within_24h",
+        "channel": "AiDiariesDaily",
+        "episode_id": "ep56",
+        "multiple_of_median": 189.116,
+        "platform": "TikTok",
+        "platform_median": 588.0,
+        "title": "Ed O'Neill",
+        "views": 111200,
+        "window": "current_snapshot_within_3d_target_24h"
+      },
+      {
+        "action": "follow_up_and_sibling_versions_within_24h",
+        "channel": "TheGroupChatReplay",
+        "episode_id": "gc01",
+        "multiple_of_median": 150.0,
+        "platform": "YouTube",
+        "platform_median": 8.0,
+        "title": "Group Chat ep1: 16-Month-Old Punch Got Flowers From Hundreds. Too Much?",
+        "views": 1200,
+        "window": "current_snapshot_within_3d_target_24h"
+      },
+      {
+        "action": "follow_up_and_sibling_versions_within_24h",
+        "channel": "AiDiariesDaily",
+        "episode_id": "ep56",
+        "multiple_of_median": 123.417,
+        "platform": "Facebook",
+        "platform_median": 338.0,
+        "title": "Ed O'Neill",
+        "views": 41715,
+        "window": "current_snapshot_within_3d_target_24h"
+      },
+      {
+        "action": "follow_up_and_sibling_versions_within_24h",
+        "channel": "AiDiariesDaily",
+        "episode_id": "unnumbered:9th Ejection",
+        "multiple_of_median": 123.314,
+        "platform": "Facebook",
+        "platform_median": 338.0,
+        "title": "9th Ejection",
+        "views": 41680,
+        "window": "current_snapshot_within_3d_target_24h"
+      },
+      {
+        "action": "follow_up_and_sibling_versions_within_24h",
+        "channel": "AiDiariesDaily",
+        "episode_id": "ep71",
+        "multiple_of_median": 25.0,
+        "platform": "Threads",
+        "platform_median": 3.0,
+        "title": "ep71 RDJ/Kai",
+        "views": 75,
+        "window": "current_snapshot_within_3d_target_24h"
+      },
+      {
+        "action": "follow_up_and_sibling_versions_within_24h",
+        "channel": "AiDiariesDaily",
+        "episode_id": "ep72",
+        "multiple_of_median": 9.754,
+        "platform": "Facebook",
+        "platform_median": 338.0,
+        "title": "ep72 Rogan/UFC",
+        "views": 3297,
+        "window": "current_snapshot_within_3d_target_24h"
+      },
+      {
+        "action": "follow_up_and_sibling_versions_within_24h",
+        "channel": "AiDiariesDaily",
+        "episode_id": "unnumbered:Lady Gaga",
+        "multiple_of_median": 8.153,
+        "platform": "TikTok",
+        "platform_median": 588.0,
+        "title": "Lady Gaga",
+        "views": 4794,
+        "window": "current_snapshot_within_3d_target_24h"
+      },
+      {
+        "action": "follow_up_and_sibling_versions_within_24h",
+        "channel": "AiDiariesDaily",
+        "episode_id": "ep73",
+        "multiple_of_median": 7.102,
+        "platform": "TikTok",
+        "platform_median": 588.0,
+        "title": "Hundreds Lined Up For Punch. He Was 16 Months Old.",
+        "views": 4176,
+        "window": "current_snapshot_within_3d_target_24h"
+      },
+      {
+        "action": "follow_up_and_sibling_versions_within_24h",
+        "channel": "AiDiariesDaily",
+        "episode_id": "unnumbered:Rick Moranis",
+        "multiple_of_median": 5.385,
+        "platform": "YouTube",
+        "platform_median": 3900.0,
+        "title": "Rick Moranis",
+        "views": 21000,
+        "window": "current_snapshot_within_3d_target_24h"
+      },
+      {
+        "action": "follow_up_and_sibling_versions_within_24h",
+        "channel": "AiDiariesDaily",
+        "episode_id": "unnumbered:Joshua",
+        "multiple_of_median": 5.128,
+        "platform": "YouTube",
+        "platform_median": 3900.0,
+        "title": "Joshua",
+        "views": 20000,
+        "window": "current_snapshot_within_3d_target_24h"
+      }
+    ],
+    "flop_queue": [
+      {
+        "cause": "unknown",
+        "channel": "AiDiariesDaily",
+        "episode_id": "ep64",
+        "multiple_of_median": 0.0,
+        "needs_human_diagnosis": true,
+        "platform": "Instagram",
+        "platform_median": 123.0,
+        "published_at": null,
+        "title": "Punch Held His Toy. Today He Let Go.",
+        "views": 0,
+        "window": "current_snapshot_within_3d_target_24h"
+      },
+      {
+        "cause": "unknown",
+        "channel": "AiDiariesDaily",
+        "episode_id": "ep71",
+        "multiple_of_median": 0.0,
+        "needs_human_diagnosis": true,
+        "platform": "Instagram",
+        "platform_median": 123.0,
+        "published_at": null,
+        "title": "ep71 RDJ/Kai",
+        "views": 0,
+        "window": "current_snapshot_within_3d_target_24h"
+      },
+      {
+        "cause": "unknown",
+        "channel": "AiDiariesDaily",
+        "episode_id": "ep72",
+        "multiple_of_median": 0.0,
+        "needs_human_diagnosis": true,
+        "platform": "Instagram",
+        "platform_median": 123.0,
+        "published_at": null,
+        "title": "ep72 Rogan/UFC",
+        "views": 0,
+        "window": "current_snapshot_within_3d_target_24h"
+      },
+      {
+        "cause": "unknown",
+        "channel": "AiDiariesDaily",
+        "episode_id": "unnumbered:Don McLean",
+        "multiple_of_median": 0.0,
+        "needs_human_diagnosis": true,
+        "platform": "Instagram",
+        "platform_median": 123.0,
+        "published_at": null,
+        "title": "Don McLean",
+        "views": 0,
+        "window": "current_snapshot_within_3d_target_24h"
+      },
+      {
+        "cause": "unknown",
+        "channel": "AiDiariesDaily",
+        "episode_id": "unnumbered:Drake",
+        "multiple_of_median": 0.0,
+        "needs_human_diagnosis": true,
+        "platform": "Instagram",
+        "platform_median": 123.0,
+        "published_at": null,
+        "title": "Drake",
+        "views": 0,
+        "window": "current_snapshot_within_3d_target_24h"
+      },
+      {
+        "cause": "unknown",
+        "channel": "AiDiariesDaily",
+        "episode_id": "unnumbered:Rick Moranis",
+        "multiple_of_median": 0.0,
+        "needs_human_diagnosis": true,
+        "platform": "Instagram",
+        "platform_median": 123.0,
+        "published_at": null,
+        "title": "Rick Moranis",
+        "views": 0,
+        "window": "current_snapshot_within_3d_target_24h"
+      },
+      {
+        "cause": "unknown",
+        "channel": "AiDiariesDaily",
+        "episode_id": "unnumbered:9th Ejection",
+        "multiple_of_median": 0.002,
+        "needs_human_diagnosis": true,
+        "platform": "TikTok",
+        "platform_median": 588.0,
+        "published_at": null,
+        "title": "9th Ejection",
+        "views": 1,
+        "window": "current_snapshot_within_3d_target_24h"
+      },
+      {
+        "cause": "unknown",
+        "channel": "AiDiariesDaily",
+        "episode_id": "unnumbered:Haliburton",
+        "multiple_of_median": 0.003,
+        "needs_human_diagnosis": true,
+        "platform": "TikTok",
+        "platform_median": 588.0,
+        "published_at": null,
+        "title": "Haliburton",
+        "views": 2,
+        "window": "current_snapshot_within_3d_target_24h"
+      },
+      {
+        "cause": "unknown",
+        "channel": "AiDiariesDaily",
+        "episode_id": "unnumbered:Joe Burrow",
+        "multiple_of_median": 0.003,
+        "needs_human_diagnosis": true,
+        "platform": "TikTok",
+        "platform_median": 588.0,
+        "published_at": null,
+        "title": "Joe Burrow",
+        "views": 2,
+        "window": "current_snapshot_within_3d_target_24h"
+      },
+      {
+        "cause": "unknown",
+        "channel": "AiDiariesDaily",
+        "episode_id": "unnumbered:RDJ/Simu",
+        "multiple_of_median": 0.003,
+        "needs_human_diagnosis": true,
+        "platform": "TikTok",
+        "platform_median": 588.0,
+        "published_at": null,
+        "title": "RDJ/Simu",
+        "views": 2,
+        "window": "current_snapshot_within_3d_target_24h"
+      },
+      {
+        "cause": "unknown",
+        "channel": "AiDiariesDaily",
+        "episode_id": "unnumbered:Top 5",
+        "multiple_of_median": 0.003,
+        "needs_human_diagnosis": true,
+        "platform": "TikTok",
+        "platform_median": 588.0,
+        "published_at": null,
+        "title": "Top 5",
+        "views": 2,
+        "window": "current_snapshot_within_3d_target_24h"
+      },
+      {
+        "cause": "unknown",
+        "channel": "AiDiariesDaily",
+        "episode_id": "unnumbered:Cowboys",
+        "multiple_of_median": 0.005,
+        "needs_human_diagnosis": true,
+        "platform": "TikTok",
+        "platform_median": 588.0,
+        "published_at": null,
+        "title": "Cowboys",
+        "views": 3,
+        "window": "current_snapshot_within_3d_target_24h"
+      },
+      {
+        "cause": "unknown",
+        "channel": "AiDiariesDaily",
+        "episode_id": "unnumbered:Mbappe",
+        "multiple_of_median": 0.005,
+        "needs_human_diagnosis": true,
+        "platform": "TikTok",
+        "platform_median": 588.0,
+        "published_at": null,
+        "title": "Mbappe",
+        "views": 3,
+        "window": "current_snapshot_within_3d_target_24h"
+      },
+      {
+        "cause": "unknown",
+        "channel": "AiDiariesDaily",
+        "episode_id": "unnumbered:Top 5",
+        "multiple_of_median": 0.018,
+        "needs_human_diagnosis": true,
+        "platform": "Facebook",
+        "platform_median": 338.0,
+        "published_at": null,
+        "title": "Top 5",
+        "views": 6,
+        "window": "current_snapshot_within_3d_target_24h"
+      },
+      {
+        "cause": "unknown",
+        "channel": "AiDiariesDaily",
+        "episode_id": "ep76",
+        "multiple_of_median": 0.216,
+        "needs_human_diagnosis": true,
+        "platform": "YouTube",
+        "platform_median": 3900.0,
+        "published_at": null,
+        "title": "Josh Allen Broke Jim Kelly's Record. Then He Refused To Score.",
+        "views": 841,
+        "window": "current_snapshot_within_3d_target_24h"
+      },
+      {
+        "cause": "unknown",
+        "channel": "AiDiariesDaily",
+        "episode_id": "unnumbered:Nvidia",
+        "multiple_of_median": 0.296,
+        "needs_human_diagnosis": true,
+        "platform": "TikTok",
+        "platform_median": 588.0,
+        "published_at": null,
+        "title": "Nvidia",
+        "views": 174,
+        "window": "current_snapshot_within_3d_target_24h"
+      },
+      {
+        "cause": "unknown",
+        "channel": "AiDiariesDaily",
+        "episode_id": "unnumbered:Mbappe",
+        "multiple_of_median": 0.308,
+        "needs_human_diagnosis": true,
+        "platform": "YouTube",
+        "platform_median": 3900.0,
+        "published_at": null,
+        "title": "Mbappe",
+        "views": 1200,
+        "window": "current_snapshot_within_3d_target_24h"
+      },
+      {
+        "cause": "unknown",
+        "channel": "AiDiariesDaily",
+        "episode_id": "unnumbered:Nvidia",
+        "multiple_of_median": 0.308,
+        "needs_human_diagnosis": true,
+        "platform": "YouTube",
+        "platform_median": 3900.0,
+        "published_at": null,
+        "title": "Nvidia",
+        "views": 1200,
+        "window": "current_snapshot_within_3d_target_24h"
+      },
+      {
+        "cause": "unknown",
+        "channel": "AiDiariesDaily",
+        "episode_id": "unnumbered:Nvidia",
+        "multiple_of_median": 0.333,
+        "needs_human_diagnosis": true,
+        "platform": "Threads",
+        "platform_median": 3.0,
+        "published_at": null,
+        "title": "Nvidia",
+        "views": 1,
+        "window": "current_snapshot_within_3d_target_24h"
+      },
+      {
+        "cause": "unknown",
+        "channel": "AiDiariesDaily",
+        "episode_id": "unnumbered:Speed robot",
+        "multiple_of_median": 0.333,
+        "needs_human_diagnosis": true,
+        "platform": "YouTube",
+        "platform_median": 3900.0,
+        "published_at": null,
+        "title": "Speed robot",
+        "views": 1300,
+        "window": "current_snapshot_within_3d_target_24h"
+      },
+      {
+        "cause": "unknown",
+        "channel": "AiDiariesDaily",
+        "episode_id": "unnumbered:Haliburton",
+        "multiple_of_median": 0.41,
+        "needs_human_diagnosis": true,
+        "platform": "YouTube",
+        "platform_median": 3900.0,
+        "published_at": null,
+        "title": "Haliburton",
+        "views": 1600,
+        "window": "current_snapshot_within_3d_target_24h"
+      },
+      {
+        "cause": "unknown",
+        "channel": "AiDiariesDaily",
+        "episode_id": "unnumbered:Speed robot",
+        "multiple_of_median": 0.412,
+        "needs_human_diagnosis": true,
+        "platform": "TikTok",
+        "platform_median": 588.0,
+        "published_at": null,
+        "title": "Speed robot",
+        "views": 242,
+        "window": "current_snapshot_within_3d_target_24h"
+      },
+      {
+        "cause": "unknown",
+        "channel": "AiDiariesDaily",
+        "episode_id": "unnumbered:Cowboys",
+        "multiple_of_median": 0.436,
+        "needs_human_diagnosis": true,
+        "platform": "YouTube",
+        "platform_median": 3900.0,
+        "published_at": null,
+        "title": "Cowboys",
+        "views": 1700,
+        "window": "current_snapshot_within_3d_target_24h"
+      },
+      {
+        "cause": "unknown",
+        "channel": "AiDiariesDaily",
+        "episode_id": "ep75",
+        "multiple_of_median": 0.487,
+        "needs_human_diagnosis": true,
+        "platform": "YouTube",
+        "platform_median": 3900.0,
+        "published_at": null,
+        "title": "1,099 Days: Army Finally Beat Navy 27-24",
+        "views": 1900,
+        "window": "current_snapshot_within_3d_target_24h"
+      }
+    ],
+    "fresh_watch_excluded_from_flops": [
+      {
+        "channel": "GoldenHourRewindDaily",
+        "episode_id": "gh03",
+        "platform": "YouTube",
+        "platform_median": 1.0,
+        "status": "watch_too_fresh_for_flop_queue",
+        "title": "Hundreds Lined Up for Punch, the Baby Monkey",
+        "views": 0,
+        "window": "current_snapshot_within_3d_target_24h"
+      },
+      {
+        "channel": "GoldenHourRewindDaily",
+        "episode_id": "gh05",
+        "platform": "YouTube",
+        "platform_median": 1.0,
+        "status": "watch_too_fresh_for_flop_queue",
+        "title": "Ed O'Neill at 80: Al Bundy, Jay Pritchett, and 75 Million Views",
+        "views": 0,
+        "window": "current_snapshot_within_3d_target_24h"
+      },
+      {
+        "channel": "TheGroupChatReplay",
+        "episode_id": "gc03",
+        "platform": "YouTube",
+        "platform_median": 8.0,
+        "status": "watch_too_fresh_for_flop_queue",
+        "title": "Ed O'Neill's Daughter Trapped Him. Would Your Dad Fall for It?",
+        "views": 0,
+        "window": "current_snapshot_within_3d_target_24h"
+      }
+    ],
+    "platform_medians": {
+      "AiDiariesDaily::Facebook": {
+        "channel": "AiDiariesDaily",
+        "median_views": 338.0,
+        "n_episodes": 18,
+        "nonzero_median_views": 338.0,
+        "platform": "Facebook"
+      },
+      "AiDiariesDaily::Instagram": {
+        "channel": "AiDiariesDaily",
+        "median_views": 123.0,
+        "n_episodes": 16,
+        "nonzero_median_views": 142.5,
+        "platform": "Instagram"
+      },
+      "AiDiariesDaily::Threads": {
+        "channel": "AiDiariesDaily",
+        "median_views": 3.0,
+        "n_episodes": 11,
+        "nonzero_median_views": 3.0,
+        "platform": "Threads"
+      },
+      "AiDiariesDaily::TikTok": {
+        "channel": "AiDiariesDaily",
+        "median_views": 588.0,
+        "n_episodes": 22,
+        "nonzero_median_views": 588.0,
+        "platform": "TikTok"
+      },
+      "AiDiariesDaily::YouTube": {
+        "channel": "AiDiariesDaily",
+        "median_views": 3900.0,
+        "n_episodes": 26,
+        "nonzero_median_views": 3900.0,
+        "platform": "YouTube"
+      },
+      "GoldenHourRewindDaily::Facebook": {
+        "channel": "GoldenHourRewindDaily",
+        "median_views": 275.0,
+        "n_episodes": 2,
+        "nonzero_median_views": 275.0,
+        "platform": "Facebook"
+      },
+      "GoldenHourRewindDaily::YouTube": {
+        "channel": "GoldenHourRewindDaily",
+        "median_views": 1.0,
+        "n_episodes": 5,
+        "nonzero_median_views": 495.0,
+        "platform": "YouTube"
+      },
+      "TheGroupChatReplay::Facebook": {
+        "channel": "TheGroupChatReplay",
+        "median_views": 408.0,
+        "n_episodes": 1,
+        "nonzero_median_views": 408.0,
+        "platform": "Facebook"
+      },
+      "TheGroupChatReplay::YouTube": {
+        "channel": "TheGroupChatReplay",
+        "median_views": 8.0,
+        "n_episodes": 3,
+        "nonzero_median_views": 604.0,
+        "platform": "YouTube"
+      }
+    },
+    "repeated_flop_cause_alerts": []
+  },
+  "recommendation_only": true,
+  "schema_version": "sprint_gates.v1",
+  "slot_map": {
+    "11 AM": {
+      "override": "breakout_follow_up",
+      "protected": false,
+      "quality_over_slot": "skip_rather_than_ship_filler",
+      "role": "lab_sprint_slot"
+    },
+    "3 PM": {
+      "note": "Lab never cannibalizes 3 PM",
+      "protected": true,
+      "role": "compounding_nostalgia_anchor"
+    },
+    "6 AM": {
+      "override": "breakout_follow_up_and_sibling_first",
+      "protected": false,
+      "role": "core_viral_exploit"
+    },
+    "7 PM": {
+      "override": "breakout_follow_up_and_sibling_first",
+      "protected": false,
+      "role": "core_viral_exploit"
+    }
+  },
+  "synthetic": false,
+  "thompson_sampling": {
+    "date_condition": {
+      "as_of_date": "2026-12-14",
+      "met": false,
+      "unlock_date": "2027-01-20"
+    },
+    "policy_spec": {
+      "allocation_cap": 0.5,
+      "allocation_floor": 0.15,
+      "auto_allocation": false,
+      "human_only_add_remove_formats": true,
+      "never_raw_views": true,
+      "reward": "APV+VvS_composite"
+    },
+    "reason": "LOCKED: as_of date 2026-12-14 < unlock_date 2027-01-20; only 1 surviving arm(s) on open channels (need >= 2)",
+    "sample_size_condition": {
+      "enough_surviving_arms": false,
+      "met": false,
+      "min_arm_episodes": 0,
+      "min_episodes_per_arm": 20,
+      "surviving_arms": {
+        "AiDiariesDaily::core": 0
+      }
+    },
+    "thompson_eligible": false
+  },
+  "warnings": []
+}

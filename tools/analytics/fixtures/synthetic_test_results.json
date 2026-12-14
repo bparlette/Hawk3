@@ -1,0 +1,35 @@
+{
+  "errors": 0,
+  "failures": 0,
+  "fixture_run_states": {
+    "channels": {
+      "AiDiariesDaily": {
+        "episodes_remaining": 0,
+        "headline_state": "ADVANCE_TO_GATE2",
+        "lab_status": "LAB_OPEN"
+      },
+      "GoldenHourRewindDaily": {
+        "episodes_remaining": 15,
+        "headline_state": "LAB_LOCKED_STANDARD_FIRST_20",
+        "lab_status": "LAB_LOCKED_STANDARD_FIRST_20"
+      },
+      "TheGroupChatReplay": {
+        "episodes_remaining": 17,
+        "headline_state": "LAB_LOCKED_STANDARD_FIRST_20",
+        "lab_status": "LAB_LOCKED_STANDARD_FIRST_20"
+      }
+    },
+    "paired_siblings_status": "evaluated",
+    "repeated_flop_cause_alerts": [
+      "hook"
+    ],
+    "thompson_eligible": false,
+    "warnings": [
+      "active_pilot_overflow",
+      "unknown_format_id"
+    ]
+  },
+  "passed": true,
+  "synthetic": true,
+  "tests_run": 14
+}

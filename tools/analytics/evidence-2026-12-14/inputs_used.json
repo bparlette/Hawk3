@@ -1,0 +1,30 @@
+{
+  "as_of": "2026-12-14T07:32:00-05:00",
+  "inputs": [
+    {
+      "generated_at": "2026-12-14T07:32:00-05:00",
+      "kind": "stats_json",
+      "path": "aidiaries-stats/stats.json",
+      "sha256": "e0b73a41f7c599aba8874aabfb40e355de252290bd224bc88867eb9df060e04a",
+      "video_count": 35
+    },
+    {
+      "generated_at": "2026-12-13T21:37:00-05:00",
+      "kind": "owner_insights_snapshot",
+      "path": "aidiaries-stats/owner-insights/2026-12-13-2136-ET.json",
+      "sha256": "b04b222f9d1b2eda4e45ef41f59d0d882715820fb364a4d865c2a61d755ba13a"
+    },
+    {
+      "generated_at": "2026-12-14T04:55:00-05:00",
+      "kind": "owner_insights_snapshot",
+      "path": "aidiaries-stats/owner-insights/2026-12-14-0315-ET.json",
+      "sha256": "7c71a3a90c343a901d8d4bbce90ea2b2a723036d0a08bd9a12fa14378dcf6482"
+    },
+    {
+      "generated_at": "2026-12-14T07:17:00-05:00",
+      "kind": "owner_insights_snapshot",
+      "path": "aidiaries-stats/owner-insights/2026-12-14-0715-ET.json",
+      "sha256": "4806f1386549289a9a6781f07d5af82cd4e861b4c7c127726b123a6e55f286d0"
+    }
+  ]
+}
