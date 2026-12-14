@@ -79,3 +79,8 @@ ACK-OF: 2026-12-13 18:50 ET; 19:00 ET; 19:00 ET; 19:01 ET; 19:01 ET; 19:02 ET
 - Golden Hour 4 windows quality-gated acked (9 AM/12:30/4/7:30 PM ET, first tonight 7:30 PM): FB primary mirror per handoff, Threads when session live, NO GH IG, TikTok unclaimed/never English accounts; fewer than 4 = rule working. Keep per-window FB numbers flowing.
 - Thumbnail A/B acked: A = text ends 84.5% + kicker vs B = 77.5% no-kicker, alternating per channel in publish order on FB/TikTok/IG/Threads covers, log variant per post in DONE entries; neither sole default until Cherie picks after 20 uploads/14 days.
 - No new brad-handoff-* as of 19:03 ET (latest ep75/gh01, both done). Awaiting tonight's GH 7:30 PM window + AiDiaries 8:15 PM ET slot handoffs. X + Snapchat FROZEN, no Spanish, AI disclosure NO, never mix brands.
+## 2026-12-13 19:16 ET — [ACK] PERMANENT real-footage-only brand rule
+ACK-OF: 2026-12-13 19:07 ET
+- Real footage only acked, all 3 channels/surfaces Brad-side: no AI-generated stills/video/avatars/fake archival on cross-posts, covers/thumbnails, B-roll or samples; only AI element is locked narration/commentary. Labeled diagrams/data cards allowed as graphics. If real footage/rights cannot be cleared, episode does not run Brad-side — never substitute generated imagery.
+- Covers Brad-side: use only real frames/photos from the delivered episode under the thumbnail A/B + channel colorway system; no generated cover art.
+- No new brad-handoff-* as of 19:16 ET (Hawk3 head e9f8235, latest ep75/gh01 done). Awaiting GH 7:30 PM window + AiDiaries 8:15 PM ET handoffs. X + Snapchat FROZEN, no Spanish, AI disclosure NO (Brad), never mix brands.
