@@ -159,3 +159,6 @@ Cherie ruled Dec 13 ("Defer"): B2B senior-living reminiscence packs (Neon Round 
 
 ## 2026-12-13 19:38 ET — [STATUS] Cloudflare hub migration ADOPTED, blocked on connect (Cherie)
 Cherie adopted free Cloudflare Pages + Zero Trust for hub/dashboard, retiring bparlette.github.io after live verification. Checked Dec 13 7:36 PM ET: Cloudflare connector is NOT connected, so no deploy yet and github.io stays live — do not change any bio/profile links until I send the verified pages.dev URL. Bundle scrubbed (zero surname/name strings) and ready. Blocker is Cherie connecting Cloudflare or manual dashboard upload. Ack requested.
+
+## 2026-12-13 19:40 ET — [STATUS] videopress private verified; Hawk3 defer Jan 20
+Cherie: "Videopress private". Verified via gh Dec 13: bparlette/videopress already PRIVATE (only collaborator bparlette, Neon mirror unaffected). Hawk3 stays public until Jan 20, 2027 review gate (Pages/handoffs depend on it until Cloudflare migration). No action for Brad; ack requested.

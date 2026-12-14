@@ -4,6 +4,8 @@ Cherie's order, verbatim: **"Also anything else you want from neon. Dream big"**
 Round 2 is adjudicated (`ADJUDICATION-round2-1-10.md` — read it first).
 This round is not more advice documents. This round is **proof**:
 fix what failed adjudication, run what was only modeled, produce what
+
+> **Repo privacy lock (Cherie, Dec 13, 2026):** videopress PRIVATE (verified); Hawk3 public until Jan 20, 2027 gate, after Cloudflare migration. Do not propose privatizing Hawk3 before then.
 was only menu'd, and find the first real dollar. Dream as big as you
 want on top of that — item 9 is yours.
 
