@@ -10,7 +10,10 @@
    "platform": "YouTube",
    "total_views": 133857,
    "url": "https://www.youtube.com/@AiDiariesDaily",
-   "videos": 118
+   "videos": 118,
+   "as_of": "2026-12-13T19:45-05:00",
+   "source_type": "public+Studio",
+   "missing": "exact per-video beyond newest 4 (grid rounded/inconsistent)"
   },
   {
    "badge": "TT",
@@ -18,11 +21,14 @@
    "followers_label": "followers",
    "handle": "@aidiariesdaily",
    "likes": 1049,
-   "note": "Ed O'Neill variant 98.5K (+~2.9K/2h); ep75 Army 1,621 = BREAKOUT 7.8x median 208 (follow-up queued); ep74 Mick 1,563, ep73 Punch 3,047 (breakouts already queued)",
+   "note": "Ed O'Neill variant 98.5K (+~2.9K/2h); ep75 Army 1,621 = BREAKOUT 7.8x median 208 (follow-up queued); ep74 Mick 1,563, ep73 Punch 3,047 (breakouts already queued); total_views = grid sum only (~118.7K at 7:45 PM), TikTok publishes no channel total",
    "platform": "TikTok",
    "total_views": null,
    "url": "https://www.tiktok.com/@aidiariesdaily",
-   "videos": 32
+   "videos": 32,
+   "as_of": "2026-12-13T19:45-05:00",
+   "source_type": "public grid",
+   "missing": "channel total views (not published by TikTok)"
   },
   {
    "badge": "FB",
@@ -30,11 +36,14 @@
    "followers_label": "followers",
    "handle": "Ai Diaries Daily",
    "likes": null,
-   "note": "Public login wall, counts not public; owner ~5:04 PM: ep72 Rogan 2,231 = BREAKOUT 7.6x FB median (follow-up queued), ep56 41,680, ep75 duplicate posts both 0 (delete owed Brad-side)",
+   "note": "Owner-only surface: followers/total/videos + per-reel views NOT public and NOT in Moth connectors (FB connector = personal account, pages list empty Dec 13). Latest owner pull 5:04 PM Dec 13 (ep72 2,231 breakout, ep56 41,680). Brad owner-insights file every 2h per OWNER-INSIGHTS-SPEC.md from Dec 13",
    "platform": "Facebook",
    "total_views": null,
-   "url": null,
-   "videos": null
+   "url": "https://facebook.com/profile.php?id=61597546041812",
+   "videos": null,
+   "as_of": "2026-12-13T17:04-05:00",
+   "source_type": "Brad owner",
+   "missing": "followers,total_views,videos,per-reel views"
   },
   {
    "badge": "IG",
@@ -42,11 +51,14 @@
    "followers_label": "followers",
    "handle": "@ai.diaries.daily",
    "likes": null,
-   "note": "Login wall this read, counts not public; owner ~5:04 PM: 3 followers, ep74 Mick 394 top reel, ep75 Army 151; 7 zero-view reels unchanged (known set, Neon fix assigned to Brad)",
+   "note": "Owner-only views; latest owner pull 5:04 PM Dec 13: 3 followers, ep74 394 top reel, ep75 151, 7 zero-view reels. Brad owner-insights file every 2h per OWNER-INSIGHTS-SPEC.md",
    "platform": "Instagram",
    "total_views": null,
    "url": "https://www.instagram.com/ai.diaries.daily",
-   "videos": 17
+   "videos": 17,
+   "as_of": "2026-12-13T17:04-05:00",
+   "source_type": "Brad owner",
+   "missing": "per-reel views current,total_views"
   },
   {
    "badge": "TH",
@@ -54,11 +66,14 @@
    "followers_label": "followers",
    "handle": "@ai.diaries.daily",
    "likes": null,
-   "note": "Public read 0 followers (1 at 5:35 PM, discrepancy unresolved); ep75 Army newest post; views not public (owner ep73 3, ep74 4)",
+   "note": "21 posts (connector profile read Dec 13 8:13 PM); followers public read 0 vs 1 at 5:35 PM unresolved \u2014 owner count owed Brad-side; per-post views owner-only, sparse (ep73 3, ep74 4 at 5:04 PM)",
    "platform": "Threads",
    "total_views": null,
    "url": "https://www.threads.net/@ai.diaries.daily",
-   "videos": null
+   "videos": 21,
+   "as_of": "2026-12-13T20:13-05:00",
+   "source_type": "connector profile + Brad owner views",
+   "missing": "followers,per-post views"
   },
   {
    "badge": "GC",
@@ -66,11 +81,14 @@
    "followers_label": "subscribers",
    "handle": "@TheGroupChatReplay",
    "likes": null,
-   "note": "Launched Dec 13; ep1 Punch 521 views (+105/2h), 26 likes, 2 comments",
+   "note": "Launched Dec 13; ep1 Punch 521 views (+105/2h); gc02 Mick Jagger LIVE Dec 13 7:50 PM (views pending next read)",
    "platform": "Group Chat",
    "total_views": null,
    "url": "https://www.youtube.com/@TheGroupChatReplay",
-   "videos": 1
+   "videos": 2,
+   "as_of": "2026-12-13T19:45-05:00",
+   "source_type": "public",
+   "missing": "gc02 views (just posted)"
   },
   {
    "badge": "GH",
@@ -78,11 +96,14 @@
    "followers_label": "subscribers",
    "handle": "@GoldenHourRewindDaily",
    "likes": null,
-   "note": "gh01 Travolta 220 views (+137/2h), 3 likes, 1 comment; no 7:30 PM episode landed by 7:44 PM; About total 3,088 is legacy Diario total",
+   "note": "gh01 Travolta 220 views (+137/2h); gh02 Dick Van Dyke LIVE Dec 13 7:30 PM (views pending next read); About total 3,088 is LEGACY Diario residue \u2014 excluded from total_views, never sum it",
    "platform": "Golden Hour",
-   "total_views": 3088,
+   "total_views": null,
    "url": "https://www.youtube.com/@GoldenHourRewindDaily",
-   "videos": 1
+   "videos": 2,
+   "as_of": "2026-12-13T19:45-05:00",
+   "source_type": "public",
+   "missing": "gh02 views; channel total excluded (legacy)"
   },
   {
    "badge": "SC",
@@ -94,7 +115,10 @@
    "platform": "Snapchat",
    "total_views": null,
    "url": null,
-   "videos": 1
+   "videos": 1,
+   "as_of": null,
+   "source_type": "frozen",
+   "missing": "frozen Dec 13"
   },
   {
    "badge": "X",
@@ -106,7 +130,10 @@
    "platform": "X",
    "total_views": null,
    "url": "https://x.com/aidiariesdaily",
-   "videos": null
+   "videos": null,
+   "as_of": null,
+   "source_type": "frozen",
+   "missing": "frozen Dec 13"
   }
  ],
  "generated_at": "2026-12-13T19:45:00-05:00",
@@ -149,6 +176,20 @@
  },
  "videos": [
   {
+   "episode": "gh02",
+   "title": "Dick Van Dyke at 101: Still Dancing, Still Smiling",
+   "url": "https://youtube.com/shorts/EpNxo3DlvO0",
+   "views": {},
+   "note": "LIVE Dec 13 7:30 PM ET; views pending next analytics read; FB mirror Brad leg"
+  },
+  {
+   "episode": "gc02",
+   "title": "Mick Jagger, 83, Played Mary's Mom. In-Law Verdict?",
+   "url": "https://youtube.com/shorts/D133oBFaBuk",
+   "views": {},
+   "note": "LIVE Dec 13 7:50 PM ET; views pending next analytics read; cross-posts Brad leg"
+  },
+  {
    "episode": "gh01",
    "note": "Golden Hour ep1, live Dec 13 ~5 PM ET on @GoldenHourRewindDaily; 220 views, 3 likes, 1 comment; no 7:30 PM episode by 7:44 PM; cross-posts Brad leg (FB primary)",
    "title": "John Travolta, December 12, 1977: The Night Disco Took Over",
@@ -159,11 +200,10 @@
   },
   {
    "episode": "ep75",
-   "note": "Live Dec 13 ~1:26 PM ET; TikTok BREAKOUT 7.8x median 208 (249->1,621 in ~2h), follow-up queued; FB duplicate copy 0 views, delete owed Brad-side; Threads views not public",
+   "note": "Live Dec 13 ~1:26 PM ET; TikTok BREAKOUT 7.8x; FB main reel 122097691137584868 views owner-pending (0 shown was duplicate copy, delete owed Brad-side); Threads views owner-only",
    "title": "1,099 Days: Army Finally Beat Navy 27-24",
    "url": "https://youtube.com/shorts/n1XRBpPWX-Y",
    "views": {
-    "Facebook": 0,
     "Instagram": 151,
     "TikTok": 1621,
     "YouTube": 1100
@@ -468,5 +508,17 @@
     "YouTube": 7600
    }
   }
- ]
+ ],
+ "data_quality": {
+  "audited_at": "2026-12-13T20:13-05:00",
+  "rule": "every null must carry missing+as_of+source_type; owner surfaces refresh via Brad file every 2h (OWNER-INSIGHTS-SPEC.md); YT exact counts from Studio not rounded grid; GH legacy About total never summed; served Pages dashboard is static snapshot until redeploy route wired \u2014 source generated_at is truth",
+  "gaps_open": [
+   "FB followers/total/videos + per-reel current views (Brad file)",
+   "IG per-reel current views (Brad file)",
+   "Threads followers + per-post views (Brad file)",
+   "YT exact per-video beyond newest 4 (Studio read)",
+   "gc02/gh02 first views (next run)",
+   "Pages dashboard redeploy route (served snapshot lags source)"
+  ]
+ }
 }
