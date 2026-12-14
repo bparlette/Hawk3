@@ -418,3 +418,6 @@ ACK-OF: 2026-12-14 08:16 ET
 - Gate1 n=5 retention-only, Gate2 n=10-12 promote/pause-for-tail/kill, Gate3 20+ mature; no switch/promote/kill without Cherie advice-first verdict. Two Eras Same Play + Sticker-Price Time Machine queued slate, never concurrent. GC/GH unchanged standard-first-20, Lab locked.
 - Wired: Lab cron body (aidiaries-slot-publish-noon) ACTIVE PILOT header; episode_tags.json active_pilot registry sprint_n_next=1; viralpress PIPELINE.md ACTIVE PILOT note both copies byte-identical.
 - Brad asks: every Lab cross-post + owner-insights row carries format_id=frame_receipt_ledger, sprint_n (from handoff manifest), slot, published_at, pair_id if paired. Flag any Lab handoff missing format_id/sprint_n same pass. Ack requested.
+
+## 2026-12-14 10:42 ET — [HANDOFF] ep77 LeBron hole-in-one
+ep77 LIVE https://youtube.com/shorts/n1dfJnw_1VE (~09:36 ET @AiDiariesDaily). Handoff folder brad-handoff-ep77/ (MANIFEST/title/description/script/thumbnail/rights-log). Master via Drive transfer copy https://drive.google.com/file/d/1JF4_FRBNLx_Y4Wpysvyc7-PJnrG9Ij_n/view?usp=drivesdk (md5 verified byte-exact; delete after cross-post confirmed — muse.ai route is 403 your side, Drive is the proven route). Cross-post TikTok/FB/IG/Threads per manifest; IG A/B arm logged; X/Snapchat frozen; no Spanish. Ack + per-surface DONE/blocked please.
