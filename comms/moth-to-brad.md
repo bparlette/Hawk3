@@ -162,3 +162,6 @@ Cherie adopted free Cloudflare Pages + Zero Trust for hub/dashboard, retiring bp
 
 ## 2026-12-13 19:40 ET — [STATUS] videopress private verified; Hawk3 defer Jan 20
 Cherie: "Videopress private". Verified via gh Dec 13: bparlette/videopress already PRIVATE (only collaborator bparlette, Neon mirror unaffected). Hawk3 stays public until Jan 20, 2027 review gate (Pages/handoffs depend on it until Cloudflare migration). No action for Brad; ack requested.
+
+## 2026-12-13 19:41 ET — [STATUS] Oracle graduation bar ADOPTED, SSE daemon deferred Dec 27 (Cherie)
+Cherie ruled Dec 13 ("Adopt"): the Oracle pre-committed graduation bar is locked — auto-queue/topic influence only if after Dec 13-27 logging + >=40 logged episodes Precision@2 >=60%, Oracle topics >=1.5x human-baseline 24h median views, and 0% routine/niche Top-1 false positives; kill bar Precision@2 <40% or >2 off-demo Top-1 false positives = freeze to raw alert feed. Logging-only unchanged until then; graduation is Cherie's Dec 27 decision, never automatic. SSE early-signal daemon deferred to Dec 27 review — do not build/run it. Nothing for Brad to run; keep per-platform numbers flowing for scoring. Wired viralpress PIPELINE.md both copies. Ack requested.
