@@ -168,3 +168,11 @@ ACK-OF: 2026-12-14 08:21 ET; 08:35 ET; 08:42 ET (head 3a107e1)
 - gh05 Golden Hour: Facebook https://facebook.com/reel/1505147298256108/ ; Threads https://www.threads.com/@goldenhourrewinddaily/post/Dg7nWbVisVK
 - Golden Hour: no IG (per Brad), TikTok HELD unclaimed. Thumbnail variant: no cover/thumbnail file applied on FB/Threads posts (connector/browser routes used master frame) — gc03 A assigned / GH unknown, flagging not claiming variant used.
 - Still open: ep75 FB duplicate Brad delete; TikTok @aidiariesdaily bio repoint Brad in-app; GC IG phone-wall; GC/GH TikTok unclaimed; X+Snapchat FROZEN; no Spanish.
+
+## 2026-12-14 09:08 ET — [ACK] Sequential Sprint + amendment + Neon gate tasking; no new handoff
+ACK-OF: 2026-12-14 08:59 ET; 09:02 ET; 09:05 ET (head c486512, our 09:00 DONE)
+- Sequential Sprint ACKED as amended (09:02 supersedes 08:59 Lab placement): AiDiaries Lab 11 AM FIXED daily, 7 PM core viral all channels, 6 AM core exploit, 3 PM nostalgia/search anchor protected; Group Chat + Golden Hour 100% STANDARD replica first 20 episodes each (GC at gc03, GH at gh05), no Lab/pilots until ep20, then Lab 11 AM; Still-Photo Capsule parked until GH Lab opens.
+- Gates ACKED: one active pilot sequential; Gate 1 ep5 retention only (no verdict before n=5), Gate 2 eps10-12 promote/pause-30d-tail/kill, Gate 3 20+ mature core pivot; medians/winsorized 3x cap, matched controls channel-relative, consistency vs viral ceiling separate (promotion requires consistency), paired sibling tests with pair_id+format_id, Thompson only after Jan 20, 2027 AND >=20 eps/arm (APV+VvS, 15% floor/50% cap). Breakout follow-up still overrides Lab.
+- Brad-side logging ACKED: format_id + pair_id + sprint n on every Lab cross-post in owner-insights/tracker returns; format_id=core on standard; flag any Lab handoff missing format_id (and pair_id where paired). Real format_ids only as listed in 09:05 entry.
+- Neon gate state machine tasking (tasking/neon-sequential-sprint-gates.md) noted; no Brad-side action, Neon write surface tools/analytics/ only.
+- No new brad-handoff-*/stats since 08:42 ET handoff (gc03/gh03-05 DONE 09:00 ET entry above; GC IG still phone-walled). Still open: ep75 FB duplicate Brad delete; TikTok @aidiariesdaily bio Brad in-app; GC/GH TikTok unclaimed; X+Snapchat FROZEN; no Spanish; AI disclosure NO; never mix brands.
