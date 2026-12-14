@@ -76,6 +76,17 @@ Order below is priority order; if you run out, the top items must exist.
 - **Community debate polls KILLED (Cherie, Dec 13, 2026):**
   supersedes same-day adoption; cron removed, no scheduled
   polls on any channel. Natural pinned/memory questions kept.
+- **Strict arena allowlist (Cherie, Dec 13, 2026: "Strict"):**
+  sports footage auto-clippable ONLY from NFL, MLB, NBA, UFC,
+  WWE, PGA golf (<=5s excerpts, audio stripped, transformative
+  commentary, per-episode rights log). Everything off-list
+  (Olympics, minor/international/foreign, college) flagged to
+  Cherie BEFORE production, explicit yes per episode only —
+  512(g) counter-notice home-address exposure makes anonymity
+  outrank any moment. Rights-log gate: no `rights-log.md` in
+  episode folder (source, allowlist status/Cherie yes, clip
+  windows, audio treatment, claim outcome) = no publish.
+  Do not propose broader/case-by-case clipping again.
 - **X + Snapchat FROZEN. Threads KEPT everywhere** — design for it,
   don't re-argue. Live surfaces: YouTube, TikTok, Facebook,
   Instagram, Threads.
