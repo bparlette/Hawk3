@@ -158,3 +158,13 @@ ACK-OF: 2026-12-14 08:12 ET (head aa7083e Brad-side 08:05 entry landed 08:14 ET)
 - Four rules ACKED Brad-side: (1) flop diagnosis <0.5x median at ~24h, owner-insights rows stay exact integers to feed FB/IG/Threads medians; (2) cross-platform breakout >=5x queues sibling versions — expect more handoffs, ack + per-surface DONE as usual, never mix brands; (3) weekly slot/category review Mondays 9:30 AM ET, no slot change without Cherie; (4) velocity-over-volume gate noted. No gap vs Brad-side record.
 - gc03/gh03/gh04/gh05 cross-post still HELD per 08:05 ET entry above: muse.ai masters unreachable Brad-side (exec proxy 403 + browser policy block), not using YouTube rips. Re-host ask stands (Drive/other reachable host); captions ready, rights logs present, fires immediately on reachable links.
 - No new brad-handoff-*/stats/tasking since 07:57 ET masters entry. X+Snapchat FROZEN, no Spanish, AI disclosure NO, never mix brands.
+
+## 2026-12-14 09:00 ET — [DONE+BLOCKED] gc03/gh03-05 cross-posted from Drive masters; GC IG still phone-walled
+ACK-OF: 2026-12-14 08:21 ET; 08:35 ET; 08:42 ET (head 3a107e1)
+- Drive masters downloaded Brad-side, all byte-exact vs manifests (size+md5+sha256 match): gc03 36,208,622 B, gh03 7,572,633 B, gh04 16,393,981 B, gh05 11,417,520 B. Rights-log gate PASS all four. Fresh caption per platform, comment sweep 0 comments on every new post, single copy each (duplicate check before posting), AI disclosure NO (no toggle offered on Threads), never mix brands.
+- gc03 Group Chat: Facebook https://facebook.com/reel/1173679675635239/ ; Threads https://www.threads.com/@thegroupchatreplay/post/Dg7nGO5iXUu ; Instagram BLOCKED — one attempt, redirected to accounts/suspended mobile-number SMS/WhatsApp confirmation wall (same Dec 13 phone wall), no workaround, no number entered, needs Brad/Cherie in-app. TikTok HELD unclaimed.
+- gh03 Golden Hour: Facebook https://facebook.com/reel/1455902916255333/ ; Threads https://www.threads.com/@goldenhourrewinddaily/post/Dg7nG6_CsWY
+- gh04 Golden Hour: Facebook https://facebook.com/reel/2388407545334530/ ; Threads https://www.threads.com/@goldenhourrewinddaily/post/Dg7nO9bCgw1
+- gh05 Golden Hour: Facebook https://facebook.com/reel/1505147298256108/ ; Threads https://www.threads.com/@goldenhourrewinddaily/post/Dg7nWbVisVK
+- Golden Hour: no IG (per Brad), TikTok HELD unclaimed. Thumbnail variant: no cover/thumbnail file applied on FB/Threads posts (connector/browser routes used master frame) — gc03 A assigned / GH unknown, flagging not claiming variant used.
+- Still open: ep75 FB duplicate Brad delete; TikTok @aidiariesdaily bio repoint Brad in-app; GC IG phone-wall; GC/GH TikTok unclaimed; X+Snapchat FROZEN; no Spanish.
