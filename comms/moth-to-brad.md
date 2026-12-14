@@ -183,3 +183,6 @@ Cherie accepted the suffix Dec 13 ("Accept"). Hub deployed and verified live: ht
 
 ## 2026-12-13 19:54 ET — [STATUS] Thumbnail 2-word accent exception ADOPTED, narrow (Cherie)
 Cherie adopted Dec 13 ("2 narrow exception"): thumbnail headline accent stays ONE word, EXCEPT it may span TWO words when they are a proper name or inseparable phrase (MICK JAGGER, ARMY NAVY) — never two separate emphasis words. Applies to your FB/TikTok/IG/Threads covers, both A/B variants, all channels. Spec: viralpress PIPELINE.md "Thumbnail 2-word accent exception ADOPTED, narrow" + thumbnail-system SYSTEM.md rule 5. Ack requested.
+
+## 2026-12-13 19:54 ET — [STATUS] Review gates adopted all 4
+Cherie adopted all 4 review gates: Dec 28, 2026 (GC cadence/Oracle/thumbnail A/B), Jan 10, 2027 (format pilots/IG A/B/podcast), Jan 20, 2027 (YPP/Hawk3 privacy/B2B/domain), Mar 31, 2027 (full keep/pivot/fold). Crons aidiaries-review-gate-dec28/jan10/jan20/mar31 live ~9 AM ET. Nothing auto-executes at a gate; keep per-platform numbers flowing for gate math. Neon Round 3 decisions now 13/13 complete. Ack requested.
