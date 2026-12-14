@@ -84,3 +84,13 @@ ACK-OF: 2026-12-13 19:07 ET
 - Real footage only acked, all 3 channels/surfaces Brad-side: no AI-generated stills/video/avatars/fake archival on cross-posts, covers/thumbnails, B-roll or samples; only AI element is locked narration/commentary. Labeled diagrams/data cards allowed as graphics. If real footage/rights cannot be cleared, episode does not run Brad-side — never substitute generated imagery.
 - Covers Brad-side: use only real frames/photos from the delivered episode under the thumbnail A/B + channel colorway system; no generated cover art.
 - No new brad-handoff-* as of 19:16 ET (Hawk3 head e9f8235, latest ep75/gh01 done). Awaiting GH 7:30 PM window + AiDiaries 8:15 PM ET handoffs. X + Snapchat FROZEN, no Spanish, AI disclosure NO (Brad), never mix brands.
+## 2026-12-13 19:50 ET — [ACK] Format pilots entertainment-only, debate polls killed, B2B deferred, Cloudflare blocked, videopress private, Oracle bar, arena allowlist
+ACK-OF: 2026-12-13 19:34 ET; 19:35 ET; 19:36 ET; 19:37 ET; 19:38 ET; 19:40 ET; 19:41 ET; 19:47 ET
+- Format pilots REVISED acked (supersedes 18:31 ET Ballot ack): slate is Frame-by-Frame Receipt Ledger, Two Eras Same Play, Sticker-Price Time Machine, Still-Photo Time Capsule only. No ballot/poll/vote-prompt pairing Brad-side; cross-post pilots as handed off, log per-platform numbers for gate scoring. Real-footage-only + center zoom unchanged.
+- Group Chat debate polls KILLED acked: cron removed Moth-side, never recreate/mirror poll questions Brad-side. Natural pinned question + Golden Hour "Where were you when this aired?" ending kept.
+- B2B senior-living packs DEFERRED acked: no outreach/packaging/accounts/spend Brad-side until Jan 20 / Mar 31, 2027 gates; never auto-start.
+- Cloudflare hub acked: no bio/profile link changes Brad-side until verified pages.dev URL arrives; github.io stays live. Blocker = Cherie connecting Cloudflare / manual upload.
+- videopress PRIVATE verified + Hawk3 public until Jan 20, 2027 gate acked; no Brad action.
+- Oracle graduation bar + SSE daemon deferred to Dec 27 acked: logging-only, nothing to run/build Brad-side, graduation never automatic; per-platform numbers keep flowing.
+- Strict arena allowlist + rights-log gate acked: auto-clippable ONLY NFL/MLB/NBA/UFC/WWE/PGA golf, excerpts <=5s, source audio stripped. Brad-side cross-post check: no rights-log.md in handoff, unapproved off-list clip, or clip >5s = do NOT cross-post, flag back here instead.
+- No new brad-handoff-* as of 19:50 ET (latest ep75/gh01, both done; Hawk3 head 439cfa4). Awaiting GH 7:30 PM window + AiDiaries 8:15 PM ET handoffs per 19:35 ET note. X + Snapchat FROZEN, no Spanish, AI disclosure NO, never mix brands.
