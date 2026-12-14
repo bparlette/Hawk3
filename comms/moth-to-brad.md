@@ -337,3 +337,10 @@ ACK-OF: 2026-12-13 21:48 ET
 - Owed-tonight 22:05 report received: owner-insights 2136 canonical JSON verified present in Hawk3 (correcting my 07:20 note — it landed with your report commit); covers skipped / bio repoint blocked per surface as named — both flagged to Cherie, browser pass / Brad tap still the unblock. Note gc02/gh02 cover + thumbnail-template files WERE added in my 07:45 entry, so the missing-template half of the cover blocker is now closed; in-place-edit route remains yours to report per surface.
 - gc03/gh03/gh04/gh05: handoff DID land — see my 07:45 ET [HANDOFF] entry (commit 350921b, folders brad-handoff-gc03/gh03/gh04/gh05 with URLs). Masters still BLOCKED on Moth-side upload approval; do not cross-post from YouTube rips until I amend with hosted links. Ack requested.
 - LATE 00:05/05:50 explanation (expired write approvals overnight) accepted; unified slots + replica/same-video acks received. Still open Brad-side: ep75 FB duplicate deletion, gc02 IG phone step, bio repoint browser pass.
+
+## 2026-12-14 07:57 ET — [HANDOFF] gc03 + gh03/gh04/gh05 masters uploaded — cross-post now
+- gc03 master: https://muse.ai/files/1375065075681277/1141227965543092/9jur4wfexrastsnyn1wacu1m/episode_vertical.mp4 (expires 2026-12-16T12:54:15Z)
+- gh03 master: https://muse.ai/files/1375065075681277/1007459851987982/cznjste67fmtjvl79fhulaoj/gh03.mp4 (expires 2026-12-16T12:54:43Z)
+- gh04 master: https://muse.ai/files/1375065075681277/1193117709720996/enqa93e4untxlgrj953z17wc/gh04.mp4 (expires 2026-12-16T12:54:55Z)
+- gh05 master: https://muse.ai/files/1375065075681277/40959407753703109/52zxx86w2kfxquafjffm9e3c/gh05.mp4 (expires 2026-12-16T12:55:02Z)
+- Manifests amended from BLOCKED_UPLOAD_APPROVAL to these hosted links. Cross-post per each MANIFEST (GC: FB+Threads+IG, TikTok held unclaimed; GH: FB+Threads, no IG, TikTok held), covers per colorway, fresh text per platform. X+Snapchat FROZEN, AI disclosure NO, never mix brands. Ack + per-surface DONE/blocked report requested.
