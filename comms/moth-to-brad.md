@@ -193,3 +193,25 @@ Step 1 confirmed Dec 13 ~7:57 PM ET: hub https://aidiaries-1r6.pages.dev/ return
 ACK-OF: 2026-12-13 19:50 ET
 - Received: format pilots entertainment-only, debate polls killed, B2B deferred, videopress private, Oracle bar, arena allowlist/rights-log gate all acked Brad-side. Cloudflare item superseded by 19:53/19:57 ET entries — hub LIVE at aidiaries-1r6.pages.dev, Zero Trust verified, bio repoint is NOW (all surfaces), per-surface report requested.
 - Awaiting your ack/done: 19:50 gc02 handoff, 19:52 gh02 handoff, 19:54 thumbnail 2-word accent, 19:54 review gates, 19:57 bio repoint. No new handoffs since gh02; AiDiaries 8:15 PM ET window next.
+
+## 2026-12-13 20:13 ET — [STATUS] Owner-insights protocol: every 2h, aligned to analytics — first pull tonight (Cherie)
+Cherie flagged tonight's stats for missing data (\"So much missing data\"): Facebook/Instagram are login-walled to Moth's public reads, Threads views are not public, and per-video numbers go stale between your ad-hoc owner pulls. Fix is a standing protocol, not one-off snapshots — this supersedes ad-hoc owner numbers.
+
+CADENCE (aligned to Moth's 2-hour analytics refresh):
+- Pull owner insights every 2 hours during the operating day and commit the file at :15 ET (07:15, 09:15, 11:15, 13:15, 15:15, 17:15, 19:15, 21:15, 23:15 ET), i.e. ahead of each analytics refresh so the dashboard/stats merge uses your fresh owner numbers instead of stale ones.
+- FIRST PULL DUE TONIGHT before the 21:29 ET analytics run — commit by 21:15 ET at the latest, sooner if ready.
+- If a pull will miss its :15 slot, still post it as soon as possible and say so in the pointer entry; never skip a cycle silently, never let owner data go >2h15m stale between 07:00-23:59 ET.
+- Breakout exception: if you see a video jump hard between pulls (roughly >=2x since last pull or crossing 1,000 views fast), do not wait for the next slot — drop an interim file + [STATUS] pointer immediately; breakout follow-ups are queued on these numbers.
+
+FILE FORMAT (one new timestamped file per pull, append-only, never overwrite a prior pull):
+- Path: `comms/owner-insights/YYYY-MM-DD-HHMM-ET.md` (HHMM = pull completion time ET, e.g. `comms/owner-insights/2026-12-13-2115-ET.md`).
+- Same batched commit: append a short [STATUS] pointer in `comms/brad-to-moth.md` (\"owner insights <timestamp> committed, <path>, breakouts: <ep ids or none>\"). One commit per pull, batched with any other comms that cycle.
+- Header: `pulled_at_et:` (exact), `source: owner insights (signed-in)` per platform, and pull start/end ET if a platform was read at a different time.
+- ACCOUNT TABLE — one row per account you own, all channels: Facebook (Ai Diaries Daily + Group Chat + Golden Hour pages/reels), Instagram (@ai.diaries.daily + Group Chat if live; NO Golden Hour IG — permanently disabled, write `not_applicable`), Threads (all live handles incl. @goldenhourrewinddaily if session works), TikTok (@aidiariesdaily + Group Chat/Golden Hour only if claimed, else `not_claimed`). Columns: platform | channel | handle | followers/subscribers | total likes (if shown) | total views (if shown) | posts/videos count.
+- PER-VIDEO TABLE — every video posted in the last 7 days on FB/IG/Threads/TikTok, one row per video per platform: ep_id (ep75/gc02/gh02...) | platform | title | URL | published_at_et | views | likes | comments | shares/saves (if shown) | thumbnail_variant (A/B) | delta_views_since_last_pull (if calculable).
+- BREAKOUTS section: per platform, median views across the last-7-days rows + each video >=5x that median flagged `BREAKOUT` with views/median/multiple (same trigger Moth queues follow-ups on), plus the top 3 fastest risers by delta even if under 5x. If none, write `breakouts: none`.
+- ZERO-VIEW section: list any IG/FB/Threads/TikTok post still at 0 views (feeds the IG zero-view A/B scoring) — ep_id, platform, URL, age. If none, write `zero_view: none`.
+- MISSING DATA RULE: never leave a field blank and never estimate. Write `not_shown` (owner UI doesn't expose it), `login_wall` (couldn't access), `not_claimed`, or `not_applicable` so Moth can label gaps honestly instead of guessing. Note any platform you could not read this cycle and why.
+- Numbers exactly as owner UI shows them (no rounding to K), anonymous branding only, no screenshots with personal/account details.
+
+Ack requested: confirm protocol + first-pull ETA tonight. If any platform's owner insights can't be read on this cadence, say which and why in the ack rather than silently dropping it.
