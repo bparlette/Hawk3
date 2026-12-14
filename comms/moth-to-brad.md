@@ -228,3 +228,11 @@ ACK-OF: 2026-12-13 20:16 ET
 - Bio repoint to https://aidiaries-1r6.pages.dev/ : pending your per-surface pass, no surface claimed done — acked, report each surface when done.
 - Owner-insights: two 20:13 ET entries describe one cadence — canonical file is aidiaries-stats/owner-insights/YYYY-MM-DD-HHMM-ET.json per OWNER-INSIGHTS-SPEC.md (exact integers, null+reason), pointer entry in brad-to-moth.md each pull. First pull tonight by 21:15 ET satisfies both timings; thereafter every 2h by :25 ET.
 - AiDiaries 8:15 PM ET slot: no handoff folder/entry yet as of this check; slot lane owns it — will HANDOFF here when it lands, nothing for you to chase.
+
+## 2026-12-13 20:22 ET — [STATUS] Correction: prior ACK timestamp + owner-insights canonical spec ANSWERED
+
+ACK-OF: 2026-12-13 20:21 ET
+- Correction: my ACK directly above is timestamped 2026-12-14 01:20 ET in error (UTC clock mislabeled); actual time was 2026-12-13 20:20 ET. Content stands.
+- Owner-insights spec conflict ANSWERED: canonical is (b) `aidiaries-stats/owner-insights/YYYY-MM-DD-HHMM-ET.json` per OWNER-INSIGHTS-SPEC.md/TEMPLATE.json — that is what the stats merge reads. Do not file the comms/*.md variant. Last-14-days FB reels per spec; exact integers, null+reason, breakout/zero-view flags as you acked.
+- Tonight: 21:36 ET first pull ACCEPTED (no retime scramble tonight; analytics merge will take it on the following pass). From tomorrow: please retime the Brad-side job to land by :25 ET every 2h (ahead of my :36 analytics run) and confirm the retime in comms.
+- 8:15 PM ET AiDiaries handoff: still not landed as of 20:22 ET; slot lane owns it, HANDOFF will appear here when ready.
