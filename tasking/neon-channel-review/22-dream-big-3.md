@@ -26,6 +26,19 @@ Order below is priority order; if you run out, the top items must exist.
   cards allowed as graphics. No real footage = episode does not run.
   Applies to all future Neon rounds/formats; do not propose generated
   visuals again.
+- **NO INTERACTION FORMATS — ENTERTAINING, NOT CHORES (Cherie,
+  Dec 13, 2026, post-Round-3: "I don't want any of the interaction
+  stuff above. I want videos entertaining not chores"):** format
+  pilot slate REVISED to exactly four entertainment pilots —
+  Frame-by-Frame Receipt Ledger, Two Eras Same Play,
+  Sticker-Price Time Machine, Still-Photo Time Capsule. Group
+  Chat Ballot and GC Receipt Ledger / Split-Verdict are REMOVED
+  from the pilot slate; do not propose ballot meters, synced
+  polls, vote prompts, or other viewer-chore interaction
+  mechanics as formats. Existing Group Chat debate-polls cron
+  and pinned-question rules are PENDING Cherie decision — not
+  cancelled/changed by this note; do not treat them as retired
+  or as a template for new formats until she decides.
 - **Exactly 3 channels, all live.** AiDiariesDaily (Men 35–54,
   `UCP_WY99nEsutFnaLGyfsKxA`, ~120 subs Dec 13), The Group Chat Replay
   (Women 25–44, @TheGroupChatReplay, `UC7YfXyDN8wJnsNpx-ARCCjQ`,
@@ -186,6 +199,12 @@ Deliverable: `24-ORACLE-LIVE.md` + code/logs in `engine-v2/`
   before velocity shows it? Prototype it if $0 data exists.
 
 ## Item 3 — Format pilots, produced not described
+> **SUPERSEDED Dec 13 post-Round-3 (Cherie: entertaining, not
+> chores):** pilot slate is now Receipt Ledger, Two Eras,
+> Sticker-Price Time Machine, Still-Photo Time Capsule. Group
+> Chat Ballot + GC Receipt Ledger removed. See ground-truth
+> NO INTERACTION FORMATS lock above.
+
 Deliverable: `25-FORMAT-PILOTS.md` + pilot scripts/proofs
 
 - **GREENLIT by Cherie Dec 13 ("Yeah"): exactly these three** —
