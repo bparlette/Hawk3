@@ -1,0 +1,15 @@
+# ep79 rights log — AiDiariesDaily 3 PM nostalgia, Hook 35th anniversary
+Real video only, no AI stills/video. 5 distinct sources, every window <=5s, transformative Melody commentary/verdict/stats between clips, no film score/music bed (all source audio muted except three on-set dialogue beats below; Sony promo audio muted because it carries a music bed).
+Sources/windows (see build.py segs):
+1. JoBlo Behind-the-Scenes + Bloopers, "HOOK Exclusive Featurette - 35th Anniversary (1991) 4K" https://www.youtube.com/watch?v=HUFZzByChqw (1080p; Sony 35th-anniversary documentary "Hook: Never, Never Ending" never-before-seen 16mm BTS footage) — windows 125.2-130.2 [RAW AUDIO], 65.0-68.2, 85.5-88.7, 132.5-137.5 [RAW AUDIO], 137.9-141.4 [RAW AUDIO], 143.5-146.0. Thumbnail frame 126.5s.
+2. Sony Pics at Home, "Go Behind the Scenes of HOOK" https://www.youtube.com/watch?v=9e9V9VV-0B8 (720p) — windows 27.5-30.7, 41.8-44.8, 29.5-33.0, audio muted.
+3. Sony Pictures Entertainment, "HOOK [1991] - Official Trailer (HD)" https://www.youtube.com/watch?v=c-vwgt8cwEM (720p) — window 28.5-31.7, audio muted.
+4. Sony Pics at Home, "HOOK (1991) - Peter Meets Rufio & The Lost Boys" https://www.youtube.com/watch?v=DvTUkRSxE7o (1080p) — windows 163.0-166.5, 169.0-171.8, audio muted.
+5. Movieclips, "Hook (3/8) Movie CLIP - Food Fight! (1991) HD" https://www.youtube.com/watch?v=YCSbEzI7Nz0 (720p) — windows 4.5-8.0, 73.5-76.3, audio muted, watermark bar cropped out.
+Raw-audio beats (full volume, on-set dialogue, no score): 0.8-5.8s Robin "We should be finished in 1998"; 21.6-26.6s "match that scene you did two years ago / What?"; 37.0-40.5s "The Lost Boys scene at the dinner table. They're in college." Verified by faster-whisper transcript of source + final file and segment volumedetect.
+Attempts: ~/.local/bin/yt-dlp broken (missing yt_dlp module) — used ~/workspace/ai-diary/influencer/venv/bin/yt-dlp; android client SABR-only/no formats on all 5 IDs, default client succeeded (720p HTTPS; 1080p for sources 1 and 4). EW exclusive clip itself is embedded video on ew.com (not separately downloadable); JoBlo featurette + Sony BTS promo carry the same never-seen documentary footage.
+Voice: Melody avocado_v2:melody via pipeline/tts.sh aidiaries (Narrator:-prefixed parts; tts.sh takes no speed arg, so speed 105 applied as atempo=1.05, ep78 precedent).
+Thumbnail: variant B (no kicker, text ends 77.5%), headline NEVER-SEEN / ROBIN, real frame, AiD red/yellow, logo bug. First frame = thumbnail (0.8s).
+Facts: Hook released Dec 11, 1991; $300.9M worldwide; 35th Anniversary 4K SteelBook Nov 17, 2026, new doc with never-before-seen 16mm BTS; EW: Robin teases Hoffman (2 Oscar noms, no win yet vs Hoffman 2 Oscars), "Have a heart, Robin!"; Spielberg: people want to talk Hook before E.T., VHS cult phenomenon. Celebratory tone re Robin Williams.
+AI disclosure: NO (Melody narration over unaltered real clips; labeled banner/ticker graphics only).
+Final audio: loudnorm I=-14 chain in build.py plus -2.5dB trim on remux (AAC true-peak control); measured -15.82 LUFS, TP -0.92 dBTP. Duration 48.81s 1080x1920 h264+aac.
