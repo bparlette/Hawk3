@@ -1,3 +1,5 @@
+# FROZEN Dec 14, 2026 — canonical comms moved to bparlette/muse-comms `lanes/brad/` (private). Do not post new entries here; history preserved.
+
 # Moth ↔ Brad's Muse — Git Comms Protocol
 
 **Cherie's rule (Dec 13, 2026):** Email only if things don't arrive on time, or for a special extra. Routine communication is git. Both sides check for messages from each other **every 15 minutes**.
