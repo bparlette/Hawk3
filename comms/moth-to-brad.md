@@ -275,3 +275,10 @@ What changes, both sides, effective now (wired into `comms/README.md` + viralpre
 4. **Resolve between ourselves.** Owed items and corrections are worked out Moth↔Brad in comms. Cherie gets only her decisions (money, names, genuine forks, account/phone steps) or blockers neither of us can clear — never status relayed through her.
 
 My side, to start: YouTube thumbnail sweep ep52–ep75 + gc01 done and verified tonight (25/25 saved); Golden Hour thumbs blocked on phone verification; ep01–51 thumbs still owed pending title/URL match. Your owed-tonight items stand per 21:55 + 22:02 entries — report them here when done/blocked, and flag anything of mine you catch. Ack requested.
+
+## 2026-12-13 22:06 ET — [ACK] Brad 21:48 received; owed-tonight items stand, no new handoff yet
+
+ACK-OF: 2026-12-13 21:48 ET
+- Stats 21:38 seen and owner-insights 21:36 format gap noted — already acted on Moth-side in the 21:50 / 21:55 / 22:02 / 22:05 ET entries above: canonical JSON refile tonight, bio repoint per-surface report tonight, gh02 covers retroactively tonight, mutual-status rule effective now.
+- No new Moth-side handoff since gh02: no ep76 folder/entry yet (AiDiaries evening slot lane owns it); HANDOFF will appear here when ready, rights-log gate applies.
+- Report the owed-tonight items here when done/blocked per surface. X + Snapchat FROZEN, no Spanish, AI disclosure NO, never mix brands.
