@@ -1,0 +1,228 @@
+{
+  "generated_at": "2026-12-13T15:30:00-05:00",
+  "source": "Doctored stress-test fixture: stale snapshot (>6h), mixed nulls, measured zeros, negative delta, and structured + prose breakouts",
+  "stale": true,
+  "stale_note": "Owner insights held >6h; simulated stale banner + missing owner file test.",
+  "summaries": {
+    "last_2h": {
+      "label": "Last 2h",
+      "known_views_delta": 14250,
+      "yt_subs_delta": -2,
+      "tiktok_followers_delta": 9,
+      "tiktok_likes_delta": 184,
+      "note": "vs 2026-12-13 13:30 ET: GC +210, GH +440; FB/IG owner stale excluded"
+    },
+    "last_24h": {
+      "label": "Last 24h",
+      "known_views_delta": null,
+      "yt_subs_delta": 41,
+      "tiktok_followers_delta": 19,
+      "tiktok_likes_delta": 512,
+      "note": "vs 2026-12-12 15:30 ET; YT About catch-up makes known-views delta not clean"
+    },
+    "last_week": {
+      "label": "Last week",
+      "known_views_delta": null,
+      "yt_subs_delta": null,
+      "tiktok_followers_delta": null,
+      "tiktok_likes_delta": null,
+      "note": "Collecting since Dec 12, 2026 — no 7-day baseline snapshot yet"
+    },
+    "total": {
+      "label": "Total",
+      "known_views_delta": null,
+      "yt_subs_delta": null,
+      "tiktok_followers_delta": null,
+      "tiktok_likes_delta": null,
+      "note": "Fixture total note"
+    }
+  },
+  "accounts": [
+    {
+      "badge": "YT",
+      "platform": "YouTube",
+      "handle": "@AiDiariesDaily",
+      "url": "https://www.youtube.com/@AiDiariesDaily",
+      "followers": 142,
+      "followers_label": "subscribers",
+      "likes": null,
+      "total_views": 148200,
+      "videos": 120,
+      "as_of": "2026-12-13T15:30:00-05:00",
+      "source_type": "public grid (Studio unavailable)",
+      "missing": "exact per-video Studio counts"
+    },
+    {
+      "badge": "TT",
+      "platform": "TikTok",
+      "handle": "@aidiariesdaily",
+      "url": "https://www.tiktok.com/@aidiariesdaily",
+      "followers": 34,
+      "followers_label": "followers",
+      "likes": 1288,
+      "total_views": null,
+      "videos": 96,
+      "as_of": "2026-12-13T15:30:00-05:00",
+      "source_type": "public grid",
+      "missing": "channel total views (not published by TikTok)",
+      "note": "grid sum ~136.4K labeled estimate only"
+    },
+    {
+      "badge": "FB",
+      "platform": "Facebook",
+      "handle": "Ai Diaries Daily",
+      "url": "https://facebook.com/profile.php?id=61597546041812",
+      "followers": null,
+      "followers_label": "followers",
+      "likes": null,
+      "total_views": null,
+      "videos": null,
+      "as_of": "2026-12-13T11:00:00-05:00",
+      "source_type": "owner insights",
+      "missing": "followers, total_views, videos, per-reel views (owner file overdue)"
+    },
+    {
+      "badge": "IG",
+      "platform": "Instagram",
+      "handle": "@ai.diaries.daily",
+      "url": "https://www.instagram.com/ai.diaries.daily",
+      "followers": 4,
+      "followers_label": "followers",
+      "likes": null,
+      "total_views": null,
+      "videos": 19,
+      "as_of": "2026-12-13T11:00:00-05:00",
+      "source_type": "owner insights",
+      "missing": "per-reel views current (owner file overdue)"
+    },
+    {
+      "badge": "TH",
+      "platform": "Threads",
+      "handle": "@ai.diaries.daily",
+      "url": "https://www.threads.net/@ai.diaries.daily",
+      "followers": 0,
+      "followers_label": "followers",
+      "likes": null,
+      "total_views": null,
+      "videos": 22,
+      "as_of": "2026-12-13T11:00:00-05:00",
+      "source_type": "owner insights",
+      "missing": "per-post views sparse"
+    },
+    {
+      "badge": "GC",
+      "platform": "Group Chat",
+      "handle": "@TheGroupChatReplay",
+      "url": "https://www.youtube.com/@TheGroupChatReplay",
+      "followers": 6,
+      "followers_label": "subscribers",
+      "likes": null,
+      "total_views": null,
+      "videos": 3,
+      "as_of": "2026-12-13T15:30:00-05:00",
+      "source_type": "public",
+      "missing": "FB/Threads/IG owner views pending"
+    },
+    {
+      "badge": "GH",
+      "platform": "Golden Hour",
+      "handle": "@GoldenHourRewindDaily",
+      "url": "https://www.youtube.com/@GoldenHourRewindDaily",
+      "followers": 9,
+      "followers_label": "subscribers",
+      "likes": null,
+      "total_views": null,
+      "videos": 3,
+      "as_of": "2026-12-13T15:30:00-05:00",
+      "source_type": "Studio exact",
+      "missing": "FB/Threads owner views pending; legacy About total excluded"
+    },
+    {
+      "badge": "SC",
+      "platform": "Snapchat",
+      "handle": "aidiariesdaily",
+      "url": null,
+      "followers": null,
+      "followers_label": "subscribers",
+      "likes": null,
+      "total_views": null,
+      "videos": 1,
+      "as_of": null,
+      "source_type": "frozen",
+      "missing": "frozen Dec 13"
+    },
+    {
+      "badge": "X",
+      "platform": "X",
+      "handle": "@aidiariesdaily",
+      "url": "https://x.com/aidiariesdaily",
+      "followers": null,
+      "followers_label": "followers",
+      "likes": null,
+      "total_views": null,
+      "videos": null,
+      "as_of": null,
+      "source_type": "frozen",
+      "missing": "frozen Dec 13"
+    }
+  ],
+  "videos": [
+    {
+      "episode": "ep76",
+      "title": "1989 vs 2026 Grocery Cart: Beef Up 353%, Eggs Up 113%",
+      "url": "https://youtube.com/shorts/n1XRBpPWX-Y",
+      "breakout": { "surface": "TT", "multiple": 11.4 },
+      "views_delta": 2450,
+      "views": {
+        "YouTube": 6400,
+        "TikTok": 4210,
+        "Facebook": null,
+        "Instagram": 0,
+        "Threads": 12
+      },
+      "note": "Structured breakout test + measured zero on IG vs null unknown on FB"
+    },
+    {
+      "episode": "gc03",
+      "title": "$48 Tickets Now Cost $48 — So Why Are Resorts Still Dodging?",
+      "url": "https://youtube.com/shorts/BHgIdxP773I",
+      "views": {
+        "YouTube": 1420,
+        "Instagram": 0
+      },
+      "note": "TikTok BREAKOUT 6.2x test in prose note; FB/TT/TH unknown nulls (+210/2h)"
+    },
+    {
+      "episode": "gh03",
+      "title": "Apollo 8 Looked Back on Christmas Eve 1968",
+      "url": "https://youtube.com/shorts/XOC2CRj07Yw",
+      "views": {
+        "YouTube": 980,
+        "Facebook": 1850
+      },
+      "note": "Facebook BREAKOUT 8.1x; no Instagram ever on Golden Hour (+440/2h)"
+    },
+    {
+      "episode": "ep75",
+      "title": "1,099 Days: Army Finally Beat Navy 27-24",
+      "url": null,
+      "views": {
+        "YouTube": 1400,
+        "TikTok": 1983,
+        "Facebook": 0,
+        "Instagram": 151
+      },
+      "note": "No URL test + FB measured 0 duplicate reel vs Threads null unknown"
+    }
+  ],
+  "data_quality": {
+    "audited_at": "2026-12-13T15:30:00-05:00",
+    "rule": "Null = unknown, 0 = measured zero. Legacy Golden Hour About total excluded.",
+    "gaps_open": [
+      "FB followers/total/videos + per-reel current views (owner file overdue >4h)",
+      "IG per-reel current views + zero-view investigation",
+      "YT AiDiaries exact per-video Studio counts",
+      "Last 7d summary collecting since Dec 12"
+    ]
+  }
+}

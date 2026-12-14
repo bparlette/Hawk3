@@ -1,0 +1,1624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Network Stats — Change &amp; Totals</title>
+<style>
+  :root {
+    --bg: #0b0d12;
+    --surface: #131720;
+    --surface-2: #191f2c;
+    --surface-3: #202738;
+    --border: #262f42;
+    --border-soft: #1d2434;
+    --ink: #f3f5f9;
+    --ink-2: #c5cedf;
+    --muted: #8f9bb3;
+
+    /* Channel colorways — WCAG AA verified accents */
+    --aid-strip: #e10600;
+    --aid-accent: #ffd400;
+    --aid-pill-bg: #e10600;
+    --aid-pill-fg: #ffffff;
+
+    --gc-strip: #5e2750;
+    --gc-accent: #ffb3c7;
+    --gc-pill-bg: #5e2750;
+    --gc-pill-fg: #ffffff;
+
+    --gh-strip: #c97800;
+    --gh-accent: #ffe8b0;
+    --gh-pill-bg: #c97800;
+    --gh-pill-fg: #1b1204; /* dark ink for 5.44:1 AA contrast on #C97800 */
+
+    /* Semantic signals */
+    --pos: #34d399;
+    --pos-bg: rgba(52, 211, 153, 0.12);
+    --neg: #f87171;
+    --neg-bg: rgba(248, 113, 113, 0.14);
+    --warn: #f59e0b;
+    --warn-bg: rgba(245, 158, 11, 0.14);
+    --warn-ink: #fde68a;
+    --zero: #fb7185;
+    --zero-bg: rgba(251, 113, 133, 0.15);
+    --unk: #94a3b8;
+    --unk-bg: rgba(148, 163, 184, 0.10);
+    --brk: #ffd400;
+    --brk-bg: rgba(255, 212, 0, 0.14);
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.4;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  .num { font-variant-numeric: tabular-nums; }
+  a { color: inherit; text-decoration: none; }
+  a:focus-visible, button:focus-visible, select:focus-visible {
+    outline: 2px solid var(--aid-accent);
+    outline-offset: 2px;
+  }
+
+  /* Broadcast top bar */
+  .topbar {
+    border-top: 4px solid var(--aid-strip);
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 20;
+  }
+  .topbar-inner {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .brand-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+  .live-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--pos);
+    flex: 0 0 auto;
+  }
+  .live-dot.stale { background: var(--warn); }
+  .live-dot.err { background: var(--aid-strip); }
+  .brand-title {
+    font-weight: 800;
+    font-size: 15px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .fresh-inline {
+    font-size: 12px;
+    color: var(--ink-2);
+    white-space: nowrap;
+  }
+  .top-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 44px;
+    padding: 0 13px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .btn:hover { background: var(--surface-3); }
+  .btn-hub {
+    border-color: rgba(255, 212, 0, 0.4);
+    color: var(--aid-accent);
+  }
+
+  .wrap {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 12px 14px 40px;
+  }
+
+  /* Freshness / Error banners */
+  .banner {
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin-bottom: 12px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    font-size: 13px;
+  }
+  .banner.stale {
+    background: var(--warn-bg);
+    border-color: rgba(245, 158, 11, 0.55);
+    color: var(--warn-ink);
+  }
+  .banner.fresh {
+    background: var(--pos-bg);
+    border-color: rgba(52, 211, 153, 0.4);
+    color: #d1fae5;
+  }
+  .banner.error {
+    background: rgba(225, 6, 0, 0.18);
+    border-color: var(--aid-strip);
+    color: #fecaca;
+    padding: 16px;
+  }
+  .banner-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    font-weight: 700;
+  }
+  .banner-detail {
+    margin-top: 4px;
+    font-weight: 400;
+    font-size: 12.5px;
+    opacity: 0.95;
+  }
+  .banner details { margin-top: 6px; }
+  .banner summary {
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 600;
+    min-height: 32px;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  /* Section labels */
+  .sec-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    margin: 18px 0 8px;
+    flex-wrap: wrap;
+  }
+  .sec-head.first { margin-top: 2px; }
+  .sec-title {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .sec-sub {
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  /* GLANCE LAYER: Change First */
+  .change-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .change-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 11px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .change-card.lead {
+    border-color: rgba(52, 211, 153, 0.45);
+    background: linear-gradient(180deg, rgba(52, 211, 153, 0.08), var(--surface) 60%);
+  }
+  .change-label {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 4px;
+  }
+  .change-big {
+    font-size: 21px;
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+  }
+  .change-big.pos { color: var(--pos); }
+  .change-big.neg { color: var(--neg); }
+  .change-big.unk {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--warn-ink);
+    line-height: 1.25;
+  }
+  .delta-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-top: 2px;
+  }
+  .dchip {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 5px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    white-space: normal;
+    line-height: 1.25;
+  }
+  .dchip.pos { color: var(--pos); border-color: rgba(52, 211, 153, 0.35); background: var(--pos-bg); }
+  .dchip.neg { color: var(--neg); border-color: rgba(248, 113, 113, 0.35); background: var(--neg-bg); }
+  .dchip.unk { color: var(--unk); border-style: dashed; background: var(--unk-bg); }
+  .change-vs {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: auto;
+    padding-top: 2px;
+  }
+
+  /* GLANCE LAYER: Totals Second */
+  .totals-strip {
+    margin-top: 8px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+  }
+  .totals-row {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .tot-cell { min-width: 0; }
+  .tot-k {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+  }
+  .tot-v {
+    font-size: 19px;
+    font-weight: 800;
+    color: var(--ink);
+    margin-top: 1px;
+  }
+  .tot-sub {
+    font-size: 11px;
+    color: var(--ink-2);
+  }
+  .totals-excl {
+    margin-top: 8px;
+    padding-top: 7px;
+    border-top: 1px dashed var(--border);
+    font-size: 11.5px;
+    color: var(--muted);
+  }
+  .totals-excl strong { color: var(--ink-2); }
+
+  /* CHANNEL CARDS */
+  .channels-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  @media (min-width: 980px) {
+    .channels-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      align-items: start;
+    }
+    .change-big { font-size: 26px; }
+    .tot-v { font-size: 23px; }
+  }
+
+  .ch-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .ch-strip { height: 5px; width: 100%; }
+  .ch-card.aid .ch-strip { background: var(--aid-strip); }
+  .ch-card.gc .ch-strip { background: var(--gc-strip); }
+  .ch-card.gh .ch-strip { background: var(--gh-strip); }
+
+  .ch-head {
+    padding: 12px 14px 10px;
+    border-bottom: 1px solid var(--border-soft);
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .ch-id {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-width: 0;
+  }
+  .ch-pill {
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: 0.04em;
+    padding: 4px 8px;
+    border-radius: 6px;
+    flex: 0 0 auto;
+  }
+  .ch-card.aid .ch-pill { background: var(--aid-pill-bg); color: var(--aid-pill-fg); }
+  .ch-card.gc .ch-pill { background: var(--gc-pill-bg); color: var(--gc-pill-fg); }
+  .ch-card.gh .ch-pill { background: var(--gh-pill-bg); color: var(--gh-pill-fg); }
+
+  .ch-name { font-size: 16px; font-weight: 800; line-height: 1.2; }
+  .ch-demo { font-size: 12px; color: var(--muted); }
+
+  .brk-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 3px 7px;
+    border-radius: 999px;
+    background: var(--brk-bg);
+    color: var(--brk);
+    border: 1px solid rgba(255, 212, 0, 0.45);
+    white-space: nowrap;
+  }
+
+  .ch-kpis {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    padding: 10px 14px;
+    background: var(--surface-2);
+    border-bottom: 1px solid var(--border-soft);
+  }
+  .kpi-lbl { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); font-weight: 700; }
+  .kpi-val { font-size: 17px; font-weight: 800; color: var(--ink); margin-top: 1px; }
+  .ch-card.aid .kpi-val.accent { color: var(--aid-accent); }
+  .ch-card.gc .kpi-val.accent { color: var(--gc-accent); }
+  .ch-card.gh .kpi-val.accent { color: var(--gh-accent); }
+  .kpi-note { font-size: 10.5px; color: var(--muted); }
+
+  .ch-deltas {
+    padding: 8px 14px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    border-bottom: 1px solid var(--border-soft);
+  }
+
+  .surf-list {
+    display: flex;
+    flex-direction: column;
+  }
+  .surf-row {
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border-soft);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .surf-row:last-child { border-bottom: none; }
+  .surf-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .surf-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 44px;
+    padding: 4px 10px 4px 0;
+    font-weight: 700;
+    font-size: 13.5px;
+    color: var(--ink);
+  }
+  .surf-link:hover .surf-handle { text-decoration: underline; }
+  .surf-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 22px;
+    border-radius: 5px;
+    background: var(--surface-3);
+    border: 1px solid var(--border);
+    font-size: 10.5px;
+    font-weight: 800;
+    color: var(--ink-2);
+    flex: 0 0 auto;
+  }
+  .surf-handle { color: var(--ink); }
+  .surf-arrow { color: var(--muted); font-size: 12px; }
+  .surf-pending-lbl {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 36px;
+    font-size: 13px;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .surf-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 12.5px;
+    color: var(--ink-2);
+  }
+  .surf-stat-item strong { color: var(--ink); }
+  .surf-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    color: var(--muted);
+  }
+  .age-tag {
+    padding: 1px 6px;
+    border-radius: 4px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+  }
+  .age-tag.stale {
+    background: var(--warn-bg);
+    color: var(--warn-ink);
+    border-color: rgba(245, 158, 11, 0.5);
+    font-weight: 700;
+  }
+  .gap-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 5px;
+    background: var(--unk-bg);
+    border: 1px dashed rgba(148, 163, 184, 0.5);
+    color: #cbd5e1;
+  }
+  .gap-badge.warn {
+    background: var(--warn-bg);
+    border: 1px solid rgba(245, 158, 11, 0.45);
+    color: var(--warn-ink);
+  }
+  .gap-badge.zero {
+    background: var(--zero-bg);
+    border: 1px solid rgba(251, 113, 133, 0.55);
+    color: #fecdd3;
+  }
+  .gap-badge.unclaimed {
+    background: rgba(148, 163, 184, 0.08);
+    border: 1px solid var(--border);
+    color: var(--muted);
+  }
+
+  /* Frozen one-line strip */
+  .frozen-bar {
+    margin-top: 10px;
+    padding: 9px 12px;
+    border-radius: 8px;
+    background: rgba(25, 31, 44, 0.55);
+    border: 1px dashed var(--border);
+    font-size: 12px;
+    color: var(--muted);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  .frozen-bar a {
+    color: var(--ink-2);
+    text-decoration: underline;
+    padding: 6px 2px;
+  }
+
+  /* PER-VIDEO TABLE */
+  .controls-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .filter-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .fbtn {
+    min-height: 44px;
+    padding: 0 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink-2);
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .fbtn.active {
+    background: var(--surface-3);
+    color: var(--ink);
+    border-color: var(--aid-accent);
+  }
+  .sort-sel {
+    min-height: 44px;
+    padding: 0 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .legend-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 11.5px;
+    color: var(--muted);
+    margin-bottom: 10px;
+    align-items: center;
+  }
+
+  /* Responsive video list: card layout on mobile (<860px), table layout on desktop */
+  .vid-table-wrap {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .vid-header { display: none; }
+  .vid-row {
+    padding: 11px 12px;
+    border-bottom: 1px solid var(--border-soft);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .vid-row:last-child { border-bottom: none; }
+  .vid-row.is-breakout {
+    background: linear-gradient(90deg, rgba(255, 212, 0, 0.09), transparent 55%);
+    border-left: 3px solid var(--brk);
+  }
+  .vid-row.has-zero {
+    border-left: 3px solid var(--zero);
+  }
+  .vid-row.is-breakout.has-zero {
+    border-left: 3px solid var(--brk);
+  }
+
+  .vid-title-line {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .ep-tag {
+    font-size: 11px;
+    font-weight: 800;
+    padding: 2px 6px;
+    border-radius: 5px;
+    background: var(--surface-3);
+    color: var(--ink-2);
+    flex: 0 0 auto;
+    margin-top: 1px;
+  }
+  .ep-tag.aid { border-left: 3px solid var(--aid-strip); }
+  .ep-tag.gc { border-left: 3px solid var(--gc-strip); }
+  .ep-tag.gh { border-left: 3px solid var(--gh-strip); }
+
+  .vid-title {
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--ink);
+    line-height: 1.3;
+    flex: 1 1 200px;
+  }
+  .vid-title a {
+    display: inline-block;
+    padding: 2px 0;
+  }
+  .vid-title a:hover { color: var(--aid-accent); text-decoration: underline; }
+  .vid-meta-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    align-items: center;
+  }
+  .vid-note {
+    font-size: 11.5px;
+    color: var(--muted);
+  }
+
+  .vid-metrics {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 5px;
+  }
+  .vm-cell {
+    background: var(--surface-2);
+    border: 1px solid var(--border-soft);
+    border-radius: 6px;
+    padding: 5px 6px;
+    text-align: center;
+    min-width: 0;
+  }
+  .vm-lbl {
+    font-size: 10px;
+    font-weight: 800;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+  }
+  .vm-val {
+    font-size: 13px;
+    font-weight: 800;
+    margin-top: 1px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .vm-cell.is-zero {
+    background: var(--zero-bg);
+    border-color: rgba(251, 113, 133, 0.55);
+  }
+  .vm-cell.is-zero .vm-val { color: #fecdd3; font-size: 10.5px; letter-spacing: -0.02em; }
+  .vm-cell.is-unk {
+    background: transparent;
+    border-style: dashed;
+    border-color: var(--border);
+  }
+  .vm-cell.is-unk .vm-val { color: var(--unk); font-weight: 600; }
+  .vm-cell.is-na {
+    background: transparent;
+    border-color: transparent;
+    opacity: 0.45;
+  }
+  .vm-cell.is-na .vm-val { color: var(--muted); font-size: 11px; font-weight: 600; }
+  .vm-bar {
+    height: 3px;
+    border-radius: 2px;
+    background: var(--aid-accent);
+    margin-top: 3px;
+    opacity: 0.7;
+  }
+
+  @media (min-width: 900px) {
+    .vid-header {
+      display: grid;
+      grid-template-columns: 72px minmax(260px, 1.8fr) repeat(5, minmax(84px, 0.55fr));
+      gap: 8px;
+      padding: 10px 14px;
+      background: var(--surface-2);
+      border-bottom: 1px solid var(--border);
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+    .vid-header > div:nth-child(n+3) { text-align: right; }
+    .vid-row {
+      display: grid;
+      grid-template-columns: 72px minmax(260px, 1.8fr) repeat(5, minmax(84px, 0.55fr));
+      gap: 8px;
+      align-items: center;
+      padding: 9px 14px;
+    }
+    .vid-ep-col { display: flex; flex-direction: column; gap: 4px; align-items: flex-start; }
+    .vid-metrics { display: contents; }
+    .vm-cell {
+      background: transparent;
+      border: none;
+      padding: 4px 6px;
+      text-align: right;
+    }
+    .vm-cell.is-zero {
+      border: 1px solid rgba(251, 113, 133, 0.55);
+      border-radius: 6px;
+      text-align: center;
+    }
+    .vm-cell.is-unk {
+      border: 1px dashed var(--border);
+      border-radius: 6px;
+      text-align: center;
+    }
+    .vm-lbl { display: none; }
+    .vm-bar { margin-left: auto; }
+  }
+
+  /* DATA QUALITY FOOTER */
+  .dq-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+  }
+  .dq-list {
+    list-style: none;
+    margin: 10px 0 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .dq-item {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    background: var(--surface-2);
+    border: 1px solid var(--border-soft);
+    font-size: 13px;
+    flex-wrap: wrap;
+  }
+  .dq-owner {
+    font-size: 11px;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--surface-3);
+    border: 1px solid var(--border);
+    color: var(--ink-2);
+    white-space: nowrap;
+  }
+  .dq-owner.owner-file { border-color: rgba(245, 158, 11, 0.5); color: var(--warn-ink); background: var(--warn-bg); }
+  .dq-owner.studio { border-color: rgba(225, 6, 0, 0.5); color: #fecaca; background: rgba(225, 6, 0, 0.14); }
+  .dq-owner.collecting { border-color: rgba(148, 163, 184, 0.45); color: #cbd5e1; }
+  .dq-rule {
+    margin-top: 12px;
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.45;
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand-group">
+      <span id="liveDot" class="live-dot" aria-hidden="true"></span>
+      <div>
+        <div class="brand-title">Network Ops Dashboard</div>
+        <div id="freshInline" class="fresh-inline num">Loading stats.json…</div>
+      </div>
+    </div>
+    <div class="top-actions">
+      <a class="btn btn-hub" href="https://aidiaries-1r6.pages.dev/" target="_blank" rel="noopener noreferrer">Link Hub ↗</a>
+      <button id="refreshBtn" class="btn" type="button">↻ Refresh</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap" id="app" aria-live="polite">
+  <div class="banner">Fetching live snapshot from <code>stats.json</code>…</div>
+</main>
+
+<script>
+(function () {
+  "use strict";
+
+  const STALE_HOURS = 3;
+  const ET_FMT = new Intl.DateTimeFormat("en-US", {
+    timeZone: "America/New_York",
+    month: "short",
+    day: "numeric",
+    hour: "numeric",
+    minute: "2-digit",
+    hour12: true
+  });
+
+  let state = {
+    data: null,
+    filter: "all",
+    sort: "newest"
+  };
+
+  function esc(s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function fmtInt(n) {
+    return Number(n).toLocaleString("en-US");
+  }
+
+  function fmtCompact(n) {
+    const abs = Math.abs(n);
+    if (abs >= 1000000) return (n / 1000000).toFixed(1).replace(/\.0$/, "") + "M";
+    if (abs >= 10000) return (n / 1000).toFixed(1).replace(/\.0$/, "") + "K";
+    return fmtInt(n);
+  }
+
+  function fmtSigned(n) {
+    if (n === 0) return "0";
+    return (n > 0 ? "▲ +" : "▼ −") + fmtInt(Math.abs(n));
+  }
+
+  function parseIso(iso) {
+    if (!iso) return null;
+    const d = new Date(iso);
+    return isNaN(d.getTime()) ? null : d;
+  }
+
+  function formatAge(iso, refDate) {
+    const d = parseIso(iso);
+    if (!d) return { text: "unknown time", hours: null, isStale: true };
+    const diffMs = Math.max(0, (refDate || new Date()).getTime() - d.getTime());
+    const mins = Math.round(diffMs / 60000);
+    const hours = diffMs / 3600000;
+    let text;
+    if (mins < 2) text = "just now";
+    else if (mins < 60) text = mins + "m ago";
+    else if (hours < 24) {
+      const h = Math.floor(hours);
+      const m = mins % 60;
+      text = m ? (h + "h " + m + "m ago") : (h + "h ago");
+    } else {
+      text = Math.floor(hours / 24) + "d " + (Math.floor(hours) % 24) + "h ago";
+    }
+    return { text: text, hours: hours, isStale: hours > STALE_HOURS, et: ET_FMT.format(d) + " ET" };
+  }
+
+  function extractHorizon(note) {
+    if (!note) return "";
+    const m = String(note).match(/vs\s+([0-9]{4}-[0-9]{2}-[0-9]{2}\s+[0-9]{1,2}:[0-9]{2}\s*ET)/i);
+    if (m) return "vs " + m[1];
+    const m2 = String(note).match(/Collecting since\s+([^—.;]+)/i);
+    if (m2) return "Collecting since " + m2[1].trim();
+    return "";
+  }
+
+  function inferVideoChannel(v) {
+    const ep = String(v.episode || "").toLowerCase();
+    const title = String(v.title || "").toLowerCase();
+    if (ep.startsWith("gc") || title.includes("group chat")) return "gc";
+    if (ep.startsWith("gh")) return "gh";
+    return "aid";
+  }
+
+  function extractBreakout(v) {
+    if (v.breakout && typeof v.breakout === "object") {
+      return {
+        isBreakout: true,
+        label: (v.breakout.multiple ? v.breakout.multiple + "× " : "") + (v.breakout.surface || "BREAKOUT")
+      };
+    }
+    const note = String(v.note || "");
+    const m = note.match(/(YouTube|TikTok|Facebook|Instagram|Threads)?\s*BREAKOUT\s+([0-9]+(?:\.[0-9]+)?)x/i);
+    if (m) {
+      const surf = m[1] ? ({ YouTube: "YT", TikTok: "TT", Facebook: "FB", Instagram: "IG", Threads: "TH" }[m[1]] || m[1]) : "";
+      return { isBreakout: true, label: m[2] + "×" + (surf ? " " + surf : "") };
+    }
+    return { isBreakout: false, label: "" };
+  }
+
+  function extractVideoDelta(v) {
+    if (typeof v.views_delta === "number") return fmtSigned(v.views_delta);
+    const note = String(v.note || "");
+    const m = note.match(/\(\+([0-9,]+)\/2h\)/i);
+    if (m) return "▲ +" + m[1] + "/2h";
+    return "";
+  }
+
+  function inferOwnerBadge(text) {
+    const t = String(text || "").toLowerCase();
+    if (t.includes("owner") || t.includes("brad") || t.includes("fb") || t.includes("ig") || t.includes("threads")) {
+      return { cls: "owner-file", label: "Owner file (:25 ET)" };
+    }
+    if (t.includes("studio")) {
+      return { cls: "studio", label: "YouTube Studio" };
+    }
+    if (t.includes("redeploy") || t.includes("pages")) {
+      return { cls: "studio", label: "Pages deploy" };
+    }
+    if (t.includes("collect")) {
+      return { cls: "collecting", label: "Collecting history" };
+    }
+    return { cls: "collecting", label: "Platform limit" };
+  }
+
+  function cleanSourceType(src) {
+    if (!src) return "unknown";
+    return String(src)
+      .replace(/\bBrad owner\b/gi, "Owner insights")
+      .replace(/\bBrad file\b/gi, "Owner file")
+      .replace(/\bBrad-side\b/gi, "owner-side")
+      .replace(/\bBrad\b/gi, "Owner")
+      .replace(/\bMoth\b/gi, "Ops");
+  }
+
+  function renderGlanceLayer(data, now) {
+    const sum = data.summaries || {};
+    const periods = [
+      { key: "last_2h", short: "2h", fallbackTitle: "Last 2h", lead: true },
+      { key: "last_24h", short: "24h", fallbackTitle: "Last 24h", lead: false },
+      { key: "last_week", short: "7d", fallbackTitle: "Last 7d", lead: false }
+    ];
+
+    const changeCards = periods.map(function (p) {
+      const s = sum[p.key] || {};
+      const dv = s.known_views_delta;
+      let bigHtml;
+      if (typeof dv === "number") {
+        const cls = dv > 0 ? "pos" : (dv < 0 ? "neg" : "");
+        bigHtml = '<div class="change-big num ' + cls + '" title="Exact delta: ' + esc(fmtInt(dv)) + ' known views">' +
+          esc(fmtSigned(dv)) + ' <span style="font-size:12px;font-weight:700;color:var(--ink-2)">views</span></div>';
+      } else {
+        const reason = (s.note && /collecting/i.test(s.note))
+          ? "Collecting since Dec 12"
+          : (s.note && /not clean|catch-up/i.test(s.note))
+            ? "Views delta not clean"
+            : "Pending snapshot";
+        bigHtml = '<div class="change-big unk" title="' + esc(s.note || "Delta unavailable") + '">? ' + esc(reason) + '</div>';
+      }
+
+      const chips = [];
+      if (typeof s.yt_subs_delta === "number") {
+        const c = s.yt_subs_delta > 0 ? "pos" : (s.yt_subs_delta < 0 ? "neg" : "");
+        chips.push('<span class="dchip num ' + c + '">YT ' + esc(s.yt_subs_delta >= 0 ? "+" + fmtInt(s.yt_subs_delta) : fmtInt(s.yt_subs_delta)) + ' subs</span>');
+      }
+      if (typeof s.tiktok_followers_delta === "number") {
+        const c = s.tiktok_followers_delta > 0 ? "pos" : (s.tiktok_followers_delta < 0 ? "neg" : "");
+        chips.push('<span class="dchip num ' + c + '">TT ' + esc(s.tiktok_followers_delta >= 0 ? "+" + fmtInt(s.tiktok_followers_delta) : fmtInt(s.tiktok_followers_delta)) + '</span>');
+      }
+      if (typeof s.tiktok_likes_delta === "number") {
+        chips.push('<span class="dchip num pos">Likes +' + esc(fmtInt(s.tiktok_likes_delta)) + '</span>');
+      }
+      if (!chips.length) {
+        chips.push('<span class="dchip unk">No 7d baseline</span>');
+      }
+
+      const vsTxt = extractHorizon(s.note) || (p.key === "last_week" ? "Needs 7d history" : "");
+      return '<div class="change-card' + (p.lead ? " lead" : "") + '">' +
+        '<div class="change-label"><span>' + esc(s.label || p.fallbackTitle) + '</span><span>Δ</span></div>' +
+        bigHtml +
+        '<div class="delta-chips">' + chips.join("") + '</div>' +
+        (vsTxt ? '<div class="change-vs">' + esc(vsTxt) + '</div>' : '') +
+      '</div>';
+    }).join("");
+
+    // Totals strip — computed strictly from present non-null fields + explicit exclusions
+    const accounts = Array.isArray(data.accounts) ? data.accounts : [];
+    const videos = Array.isArray(data.videos) ? data.videos : [];
+    const activeAccounts = accounts.filter(function (a) {
+      return a.source_type !== "frozen" && a.badge !== "SC" && a.badge !== "X";
+    });
+
+    // Known views: YT channel total_views (excluding GH legacy) + GC/GH video YT sums where channel total_views is null
+    let knownViews = 0;
+    const viewExcluded = [];
+    activeAccounts.forEach(function (a) {
+      if (typeof a.total_views === "number") {
+        knownViews += a.total_views;
+      } else if (a.badge === "GC" || a.badge === "GH") {
+        const chCode = a.badge.toLowerCase();
+        let sumV = 0;
+        videos.forEach(function (v) {
+          if (inferVideoChannel(v) === chCode && v.views && typeof v.views.YouTube === "number") {
+            sumV += v.views.YouTube;
+          }
+        });
+        knownViews += sumV;
+        if (a.badge === "GH") viewExcluded.push("GH legacy About total excluded");
+      } else if (a.badge === "TT") {
+        viewExcluded.push("TikTok (no channel total)");
+      } else {
+        viewExcluded.push(a.platform + " (owner-pending)");
+      }
+    });
+
+    let knownFollowers = 0;
+    const follExcluded = [];
+    activeAccounts.forEach(function (a) {
+      if (typeof a.followers === "number") knownFollowers += a.followers;
+      else follExcluded.push(a.platform);
+    });
+
+    let knownVideos = 0;
+    const vidExcluded = [];
+    activeAccounts.forEach(function (a) {
+      if (typeof a.videos === "number") knownVideos += a.videos;
+      else vidExcluded.push(a.platform);
+    });
+
+    const breakoutCount = videos.filter(function (v) { return extractBreakout(v).isBreakout; }).length;
+    const zeroCount = videos.filter(function (v) {
+      if (!v.views) return false;
+      return Object.keys(v.views).some(function (k) { return v.views[k] === 0; });
+    }).length;
+
+    const exclText = "<strong>Excludes:</strong> " +
+      (viewExcluded.length ? viewExcluded.join(" · ") : "none") +
+      (follExcluded.length ? " | Followers exclude: " + follExcluded.join(", ") : "") +
+      ". Frozen X/Snapchat omitted.";
+
+    return '<div class="sec-head first"><span class="sec-title">Change First</span><span class="sec-sub">Signed deltas · null ≠ 0</span></div>' +
+      '<section class="change-grid" aria-label="Recent changes">' + changeCards + '</section>' +
+      '<section class="totals-strip" aria-label="Known totals">' +
+        '<div class="totals-row">' +
+          '<div class="tot-cell">' +
+            '<div class="tot-k">Known Views</div>' +
+            '<div class="tot-v num" title="Exact: ' + esc(fmtInt(knownViews)) + '">' + esc(fmtInt(knownViews)) + '</div>' +
+            '<div class="tot-sub">YT + GC + GH active</div>' +
+          '</div>' +
+          '<div class="tot-cell">' +
+            '<div class="tot-k">Followers / Subs</div>' +
+            '<div class="tot-v num" title="Exact: ' + esc(fmtInt(knownFollowers)) + '">' + esc(fmtInt(knownFollowers)) + '</div>' +
+            '<div class="tot-sub">' + activeAccounts.filter(function (a) { return typeof a.followers === "number"; }).length + '/' + activeAccounts.length + ' surfaces counted</div>' +
+          '</div>' +
+          '<div class="tot-cell">' +
+            '<div class="tot-k">Videos · Flags</div>' +
+            '<div class="tot-v num">' + esc(fmtInt(knownVideos)) + '</div>' +
+            '<div class="tot-sub">' +
+              (breakoutCount ? '<span style="color:var(--brk);font-weight:700">★ ' + breakoutCount + ' breakouts</span>' : '0 breakouts') +
+              (zeroCount ? ' · <span style="color:var(--zero);font-weight:700">' + zeroCount + ' zero-view</span>' : '') +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="totals-excl">' + exclText + '</div>' +
+      '</section>';
+  }
+
+  function renderSurfaceRow(opts, refDate) {
+    const age = opts.as_of ? formatAge(opts.as_of, refDate) : null;
+    const isUnclaimed = opts.state === "unclaimed";
+    const isPending = opts.state === "pending";
+
+    let leftHtml;
+    if (opts.url) {
+      leftHtml = '<a class="surf-link" href="' + esc(opts.url) + '" target="_blank" rel="noopener noreferrer">' +
+        '<span class="surf-badge">' + esc(opts.badge) + '</span>' +
+        '<span class="surf-handle">' + esc(opts.handle || opts.platform) + '</span>' +
+        '<span class="surf-arrow" aria-hidden="true">↗</span>' +
+      '</a>';
+    } else if (isUnclaimed) {
+      leftHtml = '<div class="surf-pending-lbl">' +
+        '<span class="surf-badge">' + esc(opts.badge) + '</span>' +
+        '<span>' + esc(opts.platform) + '</span>' +
+      '</div>';
+    } else {
+      leftHtml = '<div class="surf-pending-lbl">' +
+        '<span class="surf-badge">' + esc(opts.badge) + '</span>' +
+        '<span>' + esc(opts.handle || opts.platform) + ' · link pending</span>' +
+      '</div>';
+    }
+
+    let rightBadge = "";
+    if (isUnclaimed) {
+      rightBadge = '<span class="gap-badge unclaimed">UNCLAIMED · no link</span>';
+    } else if (age) {
+      rightBadge = '<span class="age-tag' + (age.isStale ? ' stale' : '') + '" title="' + esc(age.et) + '">' +
+        (age.isStale ? '⚠ ' : '') + esc(age.text) + '</span>';
+    } else if (isPending) {
+      rightBadge = '<span class="gap-badge">link pending</span>';
+    }
+
+    let statsHtml = "";
+    if (!isUnclaimed && !isPending) {
+      const fStr = (typeof opts.followers === "number")
+        ? (opts.followers === 0
+            ? '<span class="gap-badge zero" title="Measured 0">0 measured</span>'
+            : '<strong class="num">' + esc(fmtInt(opts.followers)) + '</strong> ' + esc(opts.followers_label || "followers"))
+        : '<span class="gap-badge">? followers</span>';
+
+      let vStr;
+      if (typeof opts.total_views === "number") {
+        vStr = '<strong class="num">' + esc(fmtInt(opts.total_views)) + '</strong> views';
+      } else if (opts.derived_views_label) {
+        vStr = '<strong class="num">' + esc(opts.derived_views_label) + '</strong>';
+      } else {
+        vStr = '<span class="gap-badge">? views</span>';
+      }
+
+      const cntStr = (typeof opts.videos === "number")
+        ? '<strong class="num">' + esc(fmtInt(opts.videos)) + '</strong> posts'
+        : '<span class="gap-badge">? posts</span>';
+
+      statsHtml = '<div class="surf-stats">' +
+        '<span class="surf-stat-item">' + fStr + '</span>' +
+        '<span class="surf-stat-item">' + vStr + '</span>' +
+        '<span class="surf-stat-item">' + cntStr + '</span>' +
+        (typeof opts.likes === "number" ? '<span class="surf-stat-item"><strong class="num">' + esc(fmtInt(opts.likes)) + '</strong> likes</span>' : '') +
+      '</div>';
+    }
+
+    const metaParts = [];
+    if (opts.source_type) metaParts.push('<span>' + esc(cleanSourceType(opts.source_type)) + '</span>');
+    if (opts.missing) {
+      const isWarn = /pending|due|stale|owner/i.test(opts.missing);
+      metaParts.push('<span class="gap-badge' + (isWarn ? ' warn' : '') + '">Gap: ' + esc(cleanSourceType(opts.missing)) + '</span>');
+    }
+
+    return '<div class="surf-row">' +
+      '<div class="surf-top">' + leftHtml + rightBadge + '</div>' +
+      statsHtml +
+      (metaParts.length ? '<div class="surf-meta">' + metaParts.join("") + '</div>' : '') +
+    '</div>';
+  }
+
+  function renderChannelCards(data, now) {
+    const accounts = Array.isArray(data.accounts) ? data.accounts : [];
+    const videos = Array.isArray(data.videos) ? data.videos : [];
+    const sum = data.summaries || {};
+
+    const byBadge = {};
+    accounts.forEach(function (a) { byBadge[a.badge] = a; });
+
+    function chVideos(code) {
+      return videos.filter(function (v) { return inferVideoChannel(v) === code; });
+    }
+    function sumVideoYt(list) {
+      return list.reduce(function (acc, v) {
+        return acc + (v.views && typeof v.views.YouTube === "number" ? v.views.YouTube : 0);
+      }, 0);
+    }
+
+    // --- 1. AiDiariesDaily (5 surfaces: YT, TT, FB, IG, TH) ---
+    const aidSurfs = ["YT", "TT", "FB", "IG", "TH"].map(function (b) { return byBadge[b]; }).filter(Boolean);
+    const aidVids = chVideos("aid");
+    const aidBrk = aidVids.filter(function (v) { return extractBreakout(v).isBreakout; }).length;
+    const aidFoll = aidSurfs.reduce(function (acc, a) { return acc + (typeof a.followers === "number" ? a.followers : 0); }, 0);
+    const aidPostCount = aidSurfs.reduce(function (acc, a) { return acc + (typeof a.videos === "number" ? a.videos : 0); }, 0);
+    const aidYtViews = (byBadge.YT && typeof byBadge.YT.total_views === "number") ? byBadge.YT.total_views : null;
+
+    const aidDeltaChips = [];
+    function pushDeltaChip(prefix, val) {
+      if (typeof val !== "number") return;
+      const cls = val > 0 ? "pos" : (val < 0 ? "neg" : "");
+      const txt = val > 0 ? "+" + fmtInt(val) : (val < 0 ? "−" + fmtInt(Math.abs(val)) : "0");
+      aidDeltaChips.push('<span class="dchip num ' + cls + '">' + esc(prefix + " " + txt) + '</span>');
+    }
+    if (sum.last_2h) {
+      pushDeltaChip("2h YT", sum.last_2h.yt_subs_delta);
+      pushDeltaChip("2h TT", sum.last_2h.tiktok_followers_delta);
+    }
+    if (sum.last_24h) {
+      pushDeltaChip("24h YT", sum.last_24h.yt_subs_delta);
+      pushDeltaChip("24h TT", sum.last_24h.tiktok_followers_delta);
+    }
+
+    const aidRows = aidSurfs.map(function (a) {
+      let derived = null;
+      if (a.badge === "TT" && a.total_views === null) {
+        const m = String(a.note || "").match(/grid sum\s*(~[0-9.,]+K?)/i);
+        derived = m ? (m[1] + " grid est.") : "no channel total";
+      }
+      return renderSurfaceRow(Object.assign({}, a, { derived_views_label: derived }), now);
+    }).join("");
+
+    const aidCard = '<article class="ch-card aid">' +
+      '<div class="ch-strip"></div>' +
+      '<div class="ch-head">' +
+        '<div class="ch-id"><span class="ch-pill">AiD</span><div><div class="ch-name">AiDiariesDaily</div><div class="ch-demo">Men 35–54 · 5 active surfaces</div></div></div>' +
+        (aidBrk ? '<span class="brk-pill">★ ' + aidBrk + (aidBrk === 1 ? ' breakout' : ' breakouts') + '</span>' : '') +
+      '</div>' +
+      '<div class="ch-kpis">' +
+        '<div><div class="kpi-lbl">Known Subs/Foll</div><div class="kpi-val accent num">' + esc(fmtInt(aidFoll)) + '</div><div class="kpi-note">excl. FB</div></div>' +
+        '<div><div class="kpi-lbl">YT Channel Views</div><div class="kpi-val num">' + (aidYtViews !== null ? esc(fmtInt(aidYtViews)) : '?') + '</div><div class="kpi-note">About total</div></div>' +
+        '<div><div class="kpi-lbl">Posts Tracked</div><div class="kpi-val num">' + esc(fmtInt(aidPostCount)) + '</div><div class="kpi-note">4 surfaces</div></div>' +
+      '</div>' +
+      (aidDeltaChips.length ? '<div class="ch-deltas">' + aidDeltaChips.join("") + '</div>' : '') +
+      '<div class="surf-list">' + aidRows + '</div>' +
+    '</article>';
+
+    // --- 2. The Group Chat Replay ---
+    const gcAcc = byBadge.GC || { badge: "GC", platform: "YouTube", handle: "@TheGroupChatReplay", url: null, followers: null, videos: null };
+    const gcVids = chVideos("gc");
+    const gcViews = sumVideoYt(gcVids);
+    const gcBrk = gcVids.filter(function (v) { return extractBreakout(v).isBreakout; }).length;
+    const gc2hMatch = String((sum.last_2h && sum.last_2h.note) || "").match(/GC\s*\+([0-9,]+)/i);
+
+    const gcRows = [
+      renderSurfaceRow(Object.assign({}, gcAcc, {
+        badge: "YT",
+        platform: "YouTube",
+        derived_views_label: fmtInt(gcViews) + " YT views (sum)"
+      }), now),
+      renderSurfaceRow({
+        badge: "FB",
+        platform: "Facebook",
+        state: "pending",
+        missing: "cross-post live; URL & owner views pending"
+      }, now),
+      renderSurfaceRow({
+        badge: "TH",
+        platform: "Threads",
+        state: "pending",
+        missing: "cross-post live; URL & owner views pending"
+      }, now),
+      renderSurfaceRow({
+        badge: "IG",
+        platform: "Instagram",
+        state: "pending",
+        missing: "phone-wall blocked; URL & views pending"
+      }, now),
+      renderSurfaceRow({
+        badge: "TT",
+        platform: "TikTok",
+        state: "pending",
+        missing: "cross-post URL pending"
+      }, now)
+    ].join("");
+
+    const gcCard = '<article class="ch-card gc">' +
+      '<div class="ch-strip"></div>' +
+      '<div class="ch-head">' +
+        '<div class="ch-id"><span class="ch-pill">GC</span><div><div class="ch-name">The Group Chat Replay</div><div class="ch-demo">Women 25–44 · Launch sprint</div></div></div>' +
+        (gcBrk ? '<span class="brk-pill">★ ' + gcBrk + ' breakout</span>' : '') +
+      '</div>' +
+      '<div class="ch-kpis">' +
+        '<div><div class="kpi-lbl">YT Subscribers</div><div class="kpi-val accent num">' + (typeof gcAcc.followers === "number" ? esc(fmtInt(gcAcc.followers)) : '?') + '</div><div class="kpi-note">YT only</div></div>' +
+        '<div><div class="kpi-lbl">Known Views</div><div class="kpi-val num">' + esc(fmtInt(gcViews)) + '</div><div class="kpi-note">excl. FB/TH/IG</div></div>' +
+        '<div><div class="kpi-lbl">Videos</div><div class="kpi-val num">' + (typeof gcAcc.videos === "number" ? esc(fmtInt(gcAcc.videos)) : esc(fmtInt(gcVids.length))) + '</div><div class="kpi-note">YT Shorts</div></div>' +
+      '</div>' +
+      '<div class="ch-deltas">' +
+        (gc2hMatch ? '<span class="dchip num pos">2h ▲ +' + esc(gc2hMatch[1]) + ' YT views</span>' : '<span class="dchip unk">2h delta pending</span>') +
+      '</div>' +
+      '<div class="surf-list">' + gcRows + '</div>' +
+    '</article>';
+
+    // --- 3. Golden Hour Rewind (NO Instagram, EVER; TikTok marked unclaimed) ---
+    const ghAcc = byBadge.GH || { badge: "GH", platform: "YouTube", handle: "@GoldenHourRewindDaily", url: null, followers: null, videos: null };
+    const ghVids = chVideos("gh");
+    const ghViews = sumVideoYt(ghVids);
+    const ghBrk = ghVids.filter(function (v) { return extractBreakout(v).isBreakout; }).length;
+    const gh2hMatch = String((sum.last_2h && sum.last_2h.note) || "").match(/GH\s*\+([0-9,]+)/i);
+
+    const ghRows = [
+      renderSurfaceRow(Object.assign({}, ghAcc, {
+        badge: "YT",
+        platform: "YouTube",
+        derived_views_label: fmtInt(ghViews) + " exact YT views"
+      }), now),
+      renderSurfaceRow({
+        badge: "FB",
+        platform: "Facebook (primary mirror)",
+        state: "pending",
+        missing: "primary 55–75 mirror live; URL & owner views pending"
+      }, now),
+      renderSurfaceRow({
+        badge: "TH",
+        platform: "Threads",
+        handle: "@goldenhourrewinddaily",
+        state: "pending",
+        missing: "owner views pending; handle URL not yet in stats.json"
+      }, now),
+      renderSurfaceRow({
+        badge: "TT",
+        platform: "TikTok",
+        state: "unclaimed",
+        missing: "handle unclaimed — no link"
+      }, now)
+      // Permanently NO Instagram row for Golden Hour Rewind.
+    ].join("");
+
+    const ghCard = '<article class="ch-card gh">' +
+      '<div class="ch-strip"></div>' +
+      '<div class="ch-head">' +
+        '<div class="ch-id"><span class="ch-pill">GH</span><div><div class="ch-name">Golden Hour Rewind</div><div class="ch-demo">Adults 55–75 · No Instagram</div></div></div>' +
+        (ghBrk ? '<span class="brk-pill">★ ' + ghBrk + ' breakout</span>' : '') +
+      '</div>' +
+      '<div class="ch-kpis">' +
+        '<div><div class="kpi-lbl">YT Subscribers</div><div class="kpi-val accent num">' + (typeof ghAcc.followers === "number" ? esc(fmtInt(ghAcc.followers)) : '?') + '</div><div class="kpi-note">YT only</div></div>' +
+        '<div><div class="kpi-lbl">Active Views</div><div class="kpi-val num">' + esc(fmtInt(ghViews)) + '</div><div class="kpi-note">legacy excluded</div></div>' +
+        '<div><div class="kpi-lbl">Videos</div><div class="kpi-val num">' + (typeof ghAcc.videos === "number" ? esc(fmtInt(ghAcc.videos)) : esc(fmtInt(ghVids.length))) + '</div><div class="kpi-note">Studio exact</div></div>' +
+      '</div>' +
+      '<div class="ch-deltas">' +
+        (gh2hMatch ? '<span class="dchip num pos">2h ▲ +' + esc(gh2hMatch[1]) + ' YT views</span>' : '<span class="dchip unk">2h delta pending</span>') +
+      '</div>' +
+      '<div class="surf-list">' + ghRows + '</div>' +
+    '</article>';
+
+    // Frozen one-line strip (X + Snapchat)
+    const frozen = accounts.filter(function (a) { return a.source_type === "frozen" || a.badge === "SC" || a.badge === "X"; });
+    let frozenHtml = "";
+    if (frozen.length) {
+      const items = frozen.map(function (a) {
+        const label = a.platform + " " + (a.handle || "");
+        const link = a.url
+          ? '<a href="' + esc(a.url) + '" target="_blank" rel="noopener noreferrer">' + esc(label) + ' ↗</a>'
+          : '<span>' + esc(label) + '</span>';
+        return link + (typeof a.videos === "number" ? ' (' + esc(fmtInt(a.videos)) + ' legacy)' : '');
+      }).join(" · ");
+      frozenHtml = '<div class="frozen-bar" aria-label="Frozen surfaces">' +
+        '<strong>Frozen Dec 13 (no new posts):</strong> ' + items +
+      '</div>';
+    }
+
+    return '<div class="sec-head"><span class="sec-title">Channels &amp; Live Surfaces</span><span class="sec-sub">Tap any surface to open live</span></div>' +
+      '<section class="channels-grid">' + aidCard + gcCard + ghCard + '</section>' +
+      frozenHtml;
+  }
+
+  function renderVideosSection(data) {
+    const videos = Array.isArray(data.videos) ? data.videos : [];
+    const surfs = [
+      { key: "YouTube", short: "YT" },
+      { key: "TikTok", short: "TT" },
+      { key: "Facebook", short: "FB" },
+      { key: "Instagram", short: "IG" },
+      { key: "Threads", short: "TH" }
+    ];
+
+    function totalRowViews(v) {
+      if (!v.views) return 0;
+      return surfs.reduce(function (acc, s) {
+        return acc + (typeof v.views[s.key] === "number" ? v.views[s.key] : 0);
+      }, 0);
+    }
+
+    let list = videos.map(function (v, idx) {
+      const ch = inferVideoChannel(v);
+      const brk = extractBreakout(v);
+      const hasZero = v.views ? surfs.some(function (s) { return v.views[s.key] === 0; }) : false;
+      return { v: v, idx: idx, ch: ch, brk: brk, hasZero: hasZero, sum: totalRowViews(v) };
+    });
+
+    if (state.filter === "aid" || state.filter === "gc" || state.filter === "gh") {
+      list = list.filter(function (x) { return x.ch === state.filter; });
+    } else if (state.filter === "breakout") {
+      list = list.filter(function (x) { return x.brk.isBreakout; });
+    } else if (state.filter === "zero") {
+      list = list.filter(function (x) { return x.hasZero; });
+    }
+
+    if (state.sort === "total") {
+      list.sort(function (a, b) { return b.sum - a.sum; });
+    } else if (state.sort !== "newest") {
+      const key = state.sort;
+      list.sort(function (a, b) {
+        const av = (a.v.views && typeof a.v.views[key] === "number") ? a.v.views[key] : -1;
+        const bv = (b.v.views && typeof b.v.views[key] === "number") ? b.v.views[key] : -1;
+        return bv - av;
+      });
+    }
+
+    const filterBtns = [
+      { id: "all", label: "All (" + videos.length + ")" },
+      { id: "aid", label: "AiDiaries" },
+      { id: "gc", label: "Group Chat" },
+      { id: "gh", label: "Golden Hour" },
+      { id: "breakout", label: "★ Breakouts" },
+      { id: "zero", label: "0 · Measured Zero" }
+    ].map(function (f) {
+      return '<button type="button" class="fbtn' + (state.filter === f.id ? ' active' : '') + '" data-filter="' + f.id + '">' + esc(f.label) + '</button>';
+    }).join("");
+
+    const rowsHtml = list.length ? list.map(function (item) {
+      const v = item.v;
+      const views = v.views || {};
+      const rowMax = Math.max(1, Math.max.apply(null, surfs.map(function (s) {
+        return typeof views[s.key] === "number" ? views[s.key] : 0;
+      })));
+      const deltaStr = extractVideoDelta(v);
+
+      const titleInner = v.url
+        ? '<a href="' + esc(v.url) + '" target="_blank" rel="noopener noreferrer">' + esc(v.title) + ' ↗</a>'
+        : esc(v.title);
+
+      const badges = [];
+      if (item.brk.isBreakout) badges.push('<span class="brk-pill">★ ' + esc(item.brk.label) + '</span>');
+      if (deltaStr) badges.push('<span class="dchip pos num">' + esc(deltaStr) + '</span>');
+      if (item.hasZero) badges.push('<span class="gap-badge zero">0-view flag</span>');
+
+      const cells = surfs.map(function (s) {
+        if (item.ch === "gh" && s.key === "Instagram") {
+          return '<div class="vm-cell is-na" title="Golden Hour has no Instagram account">' +
+            '<div class="vm-lbl">' + s.short + '</div><div class="vm-val">N/A</div></div>';
+        }
+        const val = views[s.key];
+        if (val === 0) {
+          return '<div class="vm-cell is-zero" title="Measured 0 views on ' + s.key + '">' +
+            '<div class="vm-lbl">' + s.short + '</div><div class="vm-val num">0 ZERO</div></div>';
+        }
+        if (typeof val === "number") {
+          const pct = Math.max(8, Math.round((val / rowMax) * 100));
+          return '<div class="vm-cell" title="' + s.key + ': ' + esc(fmtInt(val)) + ' exact views">' +
+            '<div class="vm-lbl">' + s.short + '</div>' +
+            '<div class="vm-val num">' + esc(val >= 10000 ? fmtCompact(val) : fmtInt(val)) + '</div>' +
+            '<div class="vm-bar" style="width:' + pct + '%"></div>' +
+          '</div>';
+        }
+        return '<div class="vm-cell is-unk" title="' + s.key + ': not posted or not measured (null)">' +
+          '<div class="vm-lbl">' + s.short + '</div><div class="vm-val">?</div></div>';
+      }).join("");
+
+      const rowCls = "vid-row" + (item.brk.isBreakout ? " is-breakout" : "") + (item.hasZero ? " has-zero" : "");
+      return '<div class="' + rowCls + '">' +
+        '<div class="vid-ep-col"><span class="ep-tag ' + item.ch + '">' + esc(v.episode || "—") + '</span></div>' +
+        '<div>' +
+          '<div class="vid-title-line"><div class="vid-title">' + titleInner + '</div>' +
+            (badges.length ? '<div class="vid-meta-badges">' + badges.join("") + '</div>' : '') +
+          '</div>' +
+          (v.note ? '<div class="vid-note">' + esc(cleanSourceType(v.note)) + '</div>' : '') +
+        '</div>' +
+        '<div class="vid-metrics">' + cells + '</div>' +
+      '</div>';
+    }).join("") : '<div class="vid-row"><div class="vid-note">No episodes match the selected filter.</div></div>';
+
+    return '<div class="sec-head"><span class="sec-title">Per-Video Performance (14-Day Window)</span><span class="sec-sub">Newest first · tap titles to open</span></div>' +
+      '<div class="controls-bar">' +
+        '<div class="filter-group" role="group" aria-label="Filter videos">' + filterBtns + '</div>' +
+        '<select id="sortSel" class="sort-sel" aria-label="Sort videos">' +
+          '<option value="newest"' + (state.sort === "newest" ? ' selected' : '') + '>Sort: Newest</option>' +
+          '<option value="total"' + (state.sort === "total" ? ' selected' : '') + '>Sort: Known Total</option>' +
+          '<option value="YouTube"' + (state.sort === "YouTube" ? ' selected' : '') + '>Sort: YouTube</option>' +
+          '<option value="TikTok"' + (state.sort === "TikTok" ? ' selected' : '') + '>Sort: TikTok</option>' +
+          '<option value="Facebook"' + (state.sort === "Facebook" ? ' selected' : '') + '>Sort: Facebook</option>' +
+          '<option value="Instagram"' + (state.sort === "Instagram" ? ' selected' : '') + '>Sort: Instagram</option>' +
+        '</select>' +
+      '</div>' +
+      '<div class="legend-row">' +
+        '<span><span class="brk-pill">★ BREAKOUT</span> ≥5× median</span>' +
+        '<span><span class="gap-badge zero">0 · ZERO</span> Measured zero views</span>' +
+        '<span><span class="gap-badge">?</span> Unknown / not posted (null)</span>' +
+      '</div>' +
+      '<section class="vid-table-wrap">' +
+        '<div class="vid-header"><div>Ep</div><div>Episode &amp; Notes</div><div>YT</div><div>TT</div><div>FB</div><div>IG</div><div>TH</div></div>' +
+        rowsHtml +
+      '</section>';
+  }
+
+  function renderDataQualityFooter(data, now) {
+    const dq = data.data_quality || {};
+    const gaps = Array.isArray(dq.gaps_open) ? dq.gaps_open.slice() : [];
+    const accounts = Array.isArray(data.accounts) ? data.accounts : [];
+
+    // Also include per-account missing items not already echoed verbatim
+    const seen = new Set(gaps.map(function (g) { return g.toLowerCase(); }));
+    accounts.forEach(function (a) {
+      if (a.missing && a.source_type !== "frozen") {
+        const line = a.platform + " (" + (a.handle || a.badge) + "): " + a.missing;
+        if (!seen.has(line.toLowerCase())) {
+          gaps.push(line);
+          seen.add(line.toLowerCase());
+        }
+      }
+    });
+
+    const auditedAge = dq.audited_at ? formatAge(dq.audited_at, now) : null;
+    const listHtml = gaps.length ? gaps.map(function (g) {
+      const own = inferOwnerBadge(g);
+      return '<li class="dq-item">' +
+        '<span>' + esc(cleanSourceType(g)) + '</span>' +
+        '<span class="dq-owner ' + own.cls + '">' + esc(own.label) + '</span>' +
+      '</li>';
+    }).join("") : '<li class="dq-item"><span>No open data gaps reported in this snapshot.</span></li>';
+
+    return '<div class="sec-head"><span class="sec-title">Data Quality — What We Don\'t Know Yet</span>' +
+      '<span class="sec-sub">' + (auditedAge ? 'Audited ' + esc(auditedAge.et) : 'Explicit gap tracking') + '</span></div>' +
+      '<footer class="dq-card">' +
+        '<div style="font-weight:700;font-size:13.5px;">Open measurement gaps (' + gaps.length + ') — visible by design, never hidden as zero:</div>' +
+        '<ul class="dq-list">' + listHtml + '</ul>' +
+        (dq.rule ? '<div class="dq-rule"><strong>Pipeline rule:</strong> ' + esc(cleanSourceType(dq.rule)) + '</div>' : '') +
+        (data.source ? '<div class="dq-rule"><strong>Snapshot source:</strong> ' + esc(cleanSourceType(data.source)) + '</div>' : '') +
+      '</footer>';
+  }
+
+  function render() {
+    const app = document.getElementById("app");
+    const dot = document.getElementById("liveDot");
+    const freshInline = document.getElementById("freshInline");
+    const data = state.data;
+    if (!data) return;
+
+    const now = new Date();
+    const snapAge = formatAge(data.generated_at, now);
+    const isStale = Boolean(data.stale) || Boolean(snapAge.isStale);
+
+    dot.className = "live-dot" + (isStale ? " stale" : "");
+    freshInline.textContent = (snapAge.et ? snapAge.et + " · " : "") + "updated " + snapAge.text;
+
+    const bannerCls = isStale ? "banner stale" : "banner fresh";
+    const bannerHead = isStale
+      ? '⚠ STALE OR PARTIAL SNAPSHOT — ' + esc(snapAge.et || "unknown time") + ' (' + esc(snapAge.text) + ')'
+      : '✓ FRESH SNAPSHOT — ' + esc(snapAge.et || "unknown time") + ' (' + esc(snapAge.text) + ')';
+
+    const bannerHtml = '<section class="' + bannerCls + '" role="status">' +
+      '<div class="banner-head"><span>' + bannerHead + '</span></div>' +
+      (data.stale_note
+        ? '<details><summary>Why stale / what is held</summary><div class="banner-detail">' + esc(cleanSourceType(data.stale_note)) + '</div></details>'
+        : '') +
+    '</section>';
+
+    app.innerHTML = bannerHtml +
+      renderGlanceLayer(data, now) +
+      renderChannelCards(data, now) +
+      renderVideosSection(data) +
+      renderDataQualityFooter(data, now);
+
+    app.querySelectorAll(".fbtn").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        state.filter = btn.getAttribute("data-filter") || "all";
+        render();
+      });
+    });
+    const sortSel = document.getElementById("sortSel");
+    if (sortSel) {
+      sortSel.addEventListener("change", function () {
+        state.sort = sortSel.value;
+        render();
+      });
+    }
+  }
+
+  function renderError(err) {
+    const app = document.getElementById("app");
+    document.getElementById("liveDot").className = "live-dot err";
+    document.getElementById("freshInline").textContent = "Failed to load stats.json";
+    app.innerHTML = '<section class="banner error" role="alert">' +
+      '<div class="banner-head">✕ FAILED TO LOAD STATS SNAPSHOT</div>' +
+      '<div class="banner-detail">Could not fetch <code>stats.json</code> (' + esc(err && err.message ? err.message : String(err)) + '). Verify that <code>stats.json</code> sits alongside this page and click Refresh.</div>' +
+    '</section>';
+  }
+
+  function loadStats() {
+    return fetch("stats.json", { cache: "no-store" })
+      .then(function (r) {
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        return r.json();
+      })
+      .then(function (json) {
+        state.data = json;
+        render();
+      })
+      .catch(renderError);
+  }
+
+  document.getElementById("refreshBtn").addEventListener("click", loadStats);
+  loadStats();
+})();
+</script>
+</body>
+</html>
