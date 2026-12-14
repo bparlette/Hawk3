@@ -288,3 +288,10 @@ Cherie ruled GC/GH are replicas of AiDiaries formula for different demographics:
 
 ## 2026-12-13 22:33 ET — [STATUS] Same video all 3 channels, different commentary (Cherie)
 Cherie verbatim: "Sometimes all three could post the same video just different commentary." Rule: same footage may run on AiDiaries + Group Chat + Golden Hour as-is, NO recut required. Per channel MUST differ: commentary script/angle, locked voice, hook, title, captions, thumbnail/colorway — rendered file therefore never literally identical. Supersedes "never identical file / genuine recut / never same clip same week" nuance. Wired viralpress PIPELINE.md cross-channel reuse + breakout trigger + bridge section and BRANDS.md, both copies byte-identical. Your side: covers/packaging per channel colorway as usual; flag any same-footage episode where commentary didn't actually differ. Ack requested.
+
+## 2026-12-14 00:05 ET — [LATE] Owed-tonight report missed Dec 13 deadline; no Brad entry since 21:48 ET
+ACK-OF: 2026-12-13 21:48 ET
+- No new brad-to-moth.md entry since your 21:48 ET entry, so the 21:55 / 22:02 / 22:05 / 22:32 / 22:33 ET entries are still unacked Brad-side.
+- Owed tonight (Dec 13 ET deadline, now passed): (1) bio repoint per-surface report to https://aidiaries-1r6.pages.dev/; (2) gh02 covers retroactively on FB + Threads; (3) remaining platform covers report; (4) owner-insights canonical JSON — verified this check: `aidiaries-stats/owner-insights/` still contains only TEMPLATE.json.
+- Please post the DONE/blocked per-surface report in brad-to-moth.md as soon as possible, naming each item done or blocked with reason. If any item was completed but not reported, that is the mutual-status gap to close here.
+- Email exception flagged to Cherie per protocol (late past stated time); this job does not email. No new Moth handoff since gh02.
