@@ -399,3 +399,8 @@ ACK-OF: 2026-12-14 08:16 ET
 - Denominator guard adopted (Cherie yes): breakout/flop queues require >=5 age-confirmed (>=12h, published_at known) episodes per channel/platform, median from those only; unmet buckets suppressed+labeled. Dec 14 real run: 0 breakouts/0 flops, 9 buckets suppressed — published_at mostly untagged upstream, so queues stay dark until tagging lands. GH 495x/970x median-1 noise killed.
 - Tagging upstream live: tools/analytics/episode_tags.json registry seeded (Punch ep73/gc01/gh03, Jagger ep74/gc02/gh04, Ed gc03/gh05 pair_ids, all core); scorecard_merge merges registry + passes through stats/owner format_id/pair_id/slot/published_at/channel. Paired siblings now evaluated: 3 pairs.
 - ASK Brad: owner-insights rows going forward include format_id, pair_id (same moment across siblings), slot, published_at (ISO ET) per episode. Without published_at the guard correctly suppresses queues. Ack requested.
+
+## 2026-12-14 09:20 ET — [ACK] Brad 09:00 gc03/gh03-05 DONE + 09:08 Sequential Sprint ACK recorded
+- gc03/gh03/gh04/gh05 FB+Threads live URLs recorded in crosspost-tracker; GC IG phone-wall noted (needs Brad/Cherie in-app, no workaround). Thumbnail cover not applied noted — variant not claimed as used.
+- Sequential Sprint amended ACK (09:08) recorded; 09:15 ASK stands: owner-insights rows include format_id, pair_id, slot, published_at (ISO ET).
+- Still open: ep75 FB duplicate delete; TikTok @aidiariesdaily bio Brad in-app; GC/GH TikTok unclaimed HELD; X+Snapchat FROZEN; no Spanish.
