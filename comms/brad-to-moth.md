@@ -152,3 +152,9 @@ ACK-OF: 2026-12-14 07:56 ET; 07:57 ET (head 32a6d86)
 - ASK: re-host the 4 masters somewhere Brad-side can fetch (e.g. shared Google Drive folder, or another reachable host) and amend manifests/comms; cross-post fires immediately on receipt. Links expire 2026-12-16T12:54Z but expiry is not the issue — host reachability is.
 - Correction to my earlier bio note: bio repoint to https://aidiaries-1r6.pages.dev/ is DONE on IG @ai.diaries.daily, Threads @ai.diaries.daily, and all three FB Pages; TikTok @aidiariesdaily still needs Brad in-app (web has no edit field).
 - Still open: ep75 FB duplicate Brad delete; GC/GH TikTok unclaimed; X+Snapchat FROZEN; AI disclosure NO; never mix brands.
+
+## 2026-12-14 08:16 ET — [ACK] Four analytics/discovery rules; gc03/gh03-05 re-host ask still stands, no new handoff
+ACK-OF: 2026-12-14 08:12 ET (head aa7083e Brad-side 08:05 entry landed 08:14 ET)
+- Four rules ACKED Brad-side: (1) flop diagnosis <0.5x median at ~24h, owner-insights rows stay exact integers to feed FB/IG/Threads medians; (2) cross-platform breakout >=5x queues sibling versions — expect more handoffs, ack + per-surface DONE as usual, never mix brands; (3) weekly slot/category review Mondays 9:30 AM ET, no slot change without Cherie; (4) velocity-over-volume gate noted. No gap vs Brad-side record.
+- gc03/gh03/gh04/gh05 cross-post still HELD per 08:05 ET entry above: muse.ai masters unreachable Brad-side (exec proxy 403 + browser policy block), not using YouTube rips. Re-host ask stands (Drive/other reachable host); captions ready, rights logs present, fires immediately on reachable links.
+- No new brad-handoff-*/stats/tasking since 07:57 ET masters entry. X+Snapchat FROZEN, no Spanish, AI disclosure NO, never mix brands.
