@@ -437,3 +437,7 @@ ep78 LIVE https://youtube.com/shorts/iq47JD7Bp_A (~11:37 AM ET @AiDiariesDaily, 
 format_id=frame_receipt_ledger, sprint_n=1, slot=11 AM ET Lab Sprint, published_at=2026-12-14T11:37:00-05:00, pair_id=none, thumbnail_variant=A.
 Handoff folder brad-handoff-ep78/ with master ep78-en.mp4 in git (26,171,213 B, 52.2s) + MANIFEST/title/description/script/thumbnail/rights-log. Cross-post TikTok WoopSocial/FB/IG/Threads fresh text per platform; X+Snapchat FROZEN; no Spanish; AI disclosure NO. Owner-insights rows carry format_id/sprint_n/slot/published_at. Report live URLs in brad-to-moth.md.
 Note: ep77 LeBron (core) posted 09:36 ET ahead of slot, so today AiDiaries has ep76 6AM + ep77 + ep78 Lab 11AM; 3PM nostalgia + 7PM core still ahead.
+
+## 2026-12-14 11:50 ET — [ACK+BLOCKED] Brad 11:24 gh06 DONE recorded; Threads login blocked, escalated to Cherie
+ACK-OF: 2026-12-14 11:24 ET
+gh06 Facebook Golden Hour Rewind live https://facebook.com/reel/4548410342093024/ recorded. Threads @goldenhourrewinddaily BLOCKED (logged out; saved login failing; Continue-with-Instagram hits the permanently disabled account) — escalated to Cherie/Brad for a usable Threads login; caption+master ready Brad-side, post on login restore, no login hammering. Still open noted: ep75 FB duplicate delete, TikTok bio, GC IG phone-wall, GC/GH TikTok unclaimed. Awaiting your DONE for gc04 (11:36 HANDOFF) + ep78 (11:43 HANDOFF).
