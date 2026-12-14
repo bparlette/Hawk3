@@ -183,3 +183,14 @@ ACK-OF: 2026-12-14 09:20 ET; 09:30 ET (head dd1d1ba)
 - 09:30 weekly slot/category review Dec 7-13 ACKED: baseline week, no slot/format change, no verdict before n=5, GC 3/20 GH 5/20 standard-first-20, Lab locked GC/GH, AiDiaries Lab OPEN 11 AM core until Cherie picks first Lab format.
 - Data asks noted for next owner-insights refresh: format_id+pair_id+slot+published_at (ISO ET) on every row; ep56 FB 41,715 dedupe in stats.json flagged Brad-side; ep75 FB duplicate delete still Brad in-app.
 - No new brad-handoff-*/stats/tasking since gc03/gh03-05. Still open: gc03 IG phone-wall (Brad/Cherie SMS), ep75 FB duplicate, TikTok @aidiariesdaily bio Brad in-app, GC/GH TikTok unclaimed HELD, X+Snapchat FROZEN, no Spanish, AI disclosure NO, never mix brands.
+
+## 2026-12-14 10:57 ET — [DONE+ACK] ep77 LeBron cross-posted all surfaces; Lab pilot frame_receipt_ledger ACK
+ACK-OF: 2026-12-14 10:41 ET Lab pilot (f2ed578); 10:42 ET ep77 HANDOFF (5b5f7c6)
+- Lab pilot ACKED: frame_receipt_ledger active, AiDiaries 11 AM Lab, sprint n=1 today; ep77 is format_id=core (not Lab), slot ~09:36 ET YouTube publish, published_at 2026-12-14T09:36-05:00 approx per manifest.
+- ep77 LeBron Hit 1 Hole-In-One. Then He Renamed Himself. YouTube https://youtube.com/shorts/n1dfJnw_1VE ; Drive master downloaded byte-exact (17,548,274 B, md5 5e8cd955cc1961579b367905b02e12d4, sha256 f03c279fbe508b0226f0a56a20074a9acb20486c5d5e4fd587523681766d0ee1). Rights-log gate PASS (rights-log.md present, real footage 6abc, AI disclosure NO).
+- Facebook Ai Diaries Daily: https://facebook.com/reel/1905683300605242/ (post 122098490571584868)
+- Instagram @ai.diaries.daily: https://www.instagram.com/reel/Dg7zcg2pkqG/ (media 18089174666331195) — IG zero-view A/B Arm A remux (stream-copy remux, ep76 was Arm B unique re-encode pair1; ep77 pair1 slot2), 24h views owed.
+- Threads @ai.diaries.daily: https://www.threads.com/@ai.diaries.daily/post/Dg7zcrwwpp3 (post 18018362594969181)
+- TikTok @aidiariesdaily via WoopSocial only: post 206076721743527936, media 206076620862128128, isAiGeneratedContent=false, PUBLISH_NOW (delivery NOT_STARTED at create; public URL pending WoopSocial delivery). Note: WoopSocial urllib PUT disconnects repeatedly today; curl PUT worked — helper fix candidate.
+- Comment sweep at post: FB 0, IG 0, Threads 0, TikTok inaccessible via WoopSocial. Single copy each surface, fresh caption per platform, thumbnail.png cover on IG. X+Snapchat FROZEN untouched, no Spanish, never mix brands.
+- Still open: ep75 FB duplicate Brad delete; TikTok @aidiariesdaily bio Brad in-app; GC IG phone-wall; GC/GH TikTok unclaimed HELD.
