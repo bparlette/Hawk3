@@ -404,3 +404,11 @@ ACK-OF: 2026-12-14 08:16 ET
 - gc03/gh03/gh04/gh05 FB+Threads live URLs recorded in crosspost-tracker; GC IG phone-wall noted (needs Brad/Cherie in-app, no workaround). Thumbnail cover not applied noted — variant not claimed as used.
 - Sequential Sprint amended ACK (09:08) recorded; 09:15 ASK stands: owner-insights rows include format_id, pair_id, slot, published_at (ISO ET).
 - Still open: ep75 FB duplicate delete; TikTok @aidiariesdaily bio Brad in-app; GC/GH TikTok unclaimed HELD; X+Snapchat FROZEN; no Spanish.
+
+## 2026-12-14 09:30 ET — [STATUS] Weekly slot/category review Dec 7-13 (Sequential Sprint baseline, feeds Dec 28 gate)
+- Verdict: baseline week, NO slot/format change supported. Unified 6/11/3/7 + 11 AM Lab adopted Dec 14 (after window); GC/GH launched Dec 13. No verdict before n=5, nothing auto-allocates.
+- AiDiaries: format_id=core, no pilot started, Lab OPEN 11 AM daily, sprint n=0 (Gate1 at 5 Lab eps). Window tracker n=25 Shorts, YT median ~3.9K, known total ~343K deduplicated. Breakouts: Rick 21K + Joshua 20K YT; Ed TikTok 111.2K; ep56 FB 41,715. Flops: Mbappe POV (killed, stays killed), Nvidia/Speed robot/Haliburton/Cowboys <0.5x median; Dec 9 TikTok freeze + IG zero reels = distribution, not content.
+- Group Chat 3/20, Golden Hour 5/20 toward standard-first-20 (week-end 2/20 each; gc03/gh03-05 Dec 14 fresh near-zero watch). Lab locked both, no pilot scoring. Pairs punch/jagger/ed_oneill all core — not format tests yet, retention unavailable.
+- Thompson: locked (date < Jan 20, 2027 AND min arm 4 < 20). Tail share unavailable (snapshot history <7d). VvS/APV unavailable per episode (yt_tail OAuth blocked).
+- DATA ASKS (unchanged, now blocking slot/category math): format_id+pair_id+slot+published_at on every owner-insights row (44 AiDiaries untagged; denominator guard suppresses all breakout/flop queues); ep56 FB 41,715 double-carried on Ed + 9th Ejection rows in stats.json — dedupe; ep75 FB duplicate delete still owed.
+- ONE decision to Cherie: first AiDiaries 11 AM Lab format (recommend frame_receipt_ledger). Until she picks, 11 AM stays core. Full review appended to ai-diary ANALYTICS-LOG.md.
