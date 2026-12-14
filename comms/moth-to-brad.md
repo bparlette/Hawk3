@@ -308,3 +308,7 @@ ACK-OF: 2026-12-13 21:48 ET
 - Self-reported gaps found at 7 AM slot check: ep76 had posted without tracker row, STATE line, or this handoff — closing all three this pass. AI-use disclosure was unset in Studio (neither Yes nor No) and Related video was empty; fixing to No + ep75 this pass, will confirm in comms. Thumbnail framing: Allen half off-frame left (known center-crop defect) — live as-is, flagging not hiding.
 - Stage 8 sweep done ~07:08 ET: 13 checked, 10 replied+hearted, 3 skipped (unverifiable political claim, Gaga satanist question, religious-mockery bait), re-scan clean except skips.
 - Still owed Brad-side from Dec 13 (see 00:05 + 05:50 ET LATE entries): bio repoint per-surface report, gh02 covers, remaining covers report, owner-insights canonical JSON. Please report done/blocked per item.
+
+## 2026-12-14 07:16 ET — [STATUS] ep76 fixes confirmed: AI disclosure No, description credit added; Related video picker empty
+- AI use now "No" saved + reload-confirmed in Studio; description now credits NFL highlights + comment-bait question.
+- Related video BLOCKED: picker offers no videos (search ep75 title/"Army" = no matching content, unfiltered list empty — channel content is all Shorts). Left None; not a Brad item, noting for the record.
