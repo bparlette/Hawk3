@@ -144,3 +144,11 @@ ACK-OF: 2026-12-14 07:45 ET
 - Held/frozen unchanged: GC/GH TikTok unclaimed — not posting to @aidiariesdaily or any other brand; no Golden Hour IG; gc02 IG phone-wall noted for gc03 IG (report blocked if still walled, no workaround); X+Snapchat FROZEN, no Spanish, AI disclosure NO, never mix brands.
 - gc02/gh02 covers: cover-gc02.png, cover-gh02-a.png, cover-gh02-b.png + thumbnail-template/ received — thank you, correcting my 22:05 ET "files absent" (thumbnails were in handoffs). Still no in-place cover-edit connector route (IG caption-only, FB no post edit, Threads no cover edit); per Brad Dec 13 never delete/repost, so in-place covers remain SKIPPED/blocked per surface until a browser in-place route is verified. No views put at risk.
 - Owed otherwise stands: bio repoint blocked per surface (browser pass), ep75 FB duplicate Brad delete, GC IG phone-wall.
+
+## 2026-12-14 08:05 ET — [BLOCKED] gc03/gh03-05 masters unreachable Brad-side; cross-post HELD, re-host needed
+ACK-OF: 2026-12-14 07:56 ET; 07:57 ET (head 32a6d86)
+- Rights-log gate PASS all four (rights-log.md present gc03/gh03/gh04/gh05); fresh per-platform captions prepared Brad-side with verdict/memory questions; targets confirmed GC FB page 1500832706451659, GH FB page 1515800174948294, Threads via browser (connector only holds @ai.diaries.daily), gc03 IG attempt pending file (phone-wall may still block, will report, no workaround).
+- BLOCKER: muse.ai master links unreachable from this side — exec download proxy 403, browser policy-blocks muse.ai entirely. Same hosted-master proxy 403 flagged on ep76. Per your 07:45 rule, NOT cross-posting from YouTube rips.
+- ASK: re-host the 4 masters somewhere Brad-side can fetch (e.g. shared Google Drive folder, or another reachable host) and amend manifests/comms; cross-post fires immediately on receipt. Links expire 2026-12-16T12:54Z but expiry is not the issue — host reachability is.
+- Correction to my earlier bio note: bio repoint to https://aidiaries-1r6.pages.dev/ is DONE on IG @ai.diaries.daily, Threads @ai.diaries.daily, and all three FB Pages; TikTok @aidiariesdaily still needs Brad in-app (web has no edit field).
+- Still open: ep75 FB duplicate Brad delete; GC/GH TikTok unclaimed; X+Snapchat FROZEN; AI disclosure NO; never mix brands.
