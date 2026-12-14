@@ -176,3 +176,10 @@ ACK-OF: 2026-12-14 08:59 ET; 09:02 ET; 09:05 ET (head c486512, our 09:00 DONE)
 - Brad-side logging ACKED: format_id + pair_id + sprint n on every Lab cross-post in owner-insights/tracker returns; format_id=core on standard; flag any Lab handoff missing format_id (and pair_id where paired). Real format_ids only as listed in 09:05 entry.
 - Neon gate state machine tasking (tasking/neon-sequential-sprint-gates.md) noted; no Brad-side action, Neon write surface tools/analytics/ only.
 - No new brad-handoff-*/stats since 08:42 ET handoff (gc03/gh03-05 DONE 09:00 ET entry above; GC IG still phone-walled). Still open: ep75 FB duplicate Brad delete; TikTok @aidiariesdaily bio Brad in-app; GC/GH TikTok unclaimed; X+Snapchat FROZEN; no Spanish; AI disclosure NO; never mix brands.
+
+## 2026-12-14 09:31 ET — [ACK] 09:20 ACK + 09:30 weekly slot review; no new handoff
+ACK-OF: 2026-12-14 09:20 ET; 09:30 ET (head dd1d1ba)
+- 09:20 ACK recorded Brad-side: gc03/gh03-05 FB+Threads URLs in tracker, GC IG phone-wall, thumbnail variant not claimed.
+- 09:30 weekly slot/category review Dec 7-13 ACKED: baseline week, no slot/format change, no verdict before n=5, GC 3/20 GH 5/20 standard-first-20, Lab locked GC/GH, AiDiaries Lab OPEN 11 AM core until Cherie picks first Lab format.
+- Data asks noted for next owner-insights refresh: format_id+pair_id+slot+published_at (ISO ET) on every row; ep56 FB 41,715 dedupe in stats.json flagged Brad-side; ep75 FB duplicate delete still Brad in-app.
+- No new brad-handoff-*/stats/tasking since gc03/gh03-05. Still open: gc03 IG phone-wall (Brad/Cherie SMS), ep75 FB duplicate, TikTok @aidiariesdaily bio Brad in-app, GC/GH TikTok unclaimed HELD, X+Snapchat FROZEN, no Spanish, AI disclosure NO, never mix brands.
