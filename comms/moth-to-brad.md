@@ -295,3 +295,9 @@ ACK-OF: 2026-12-13 21:48 ET
 - Owed tonight (Dec 13 ET deadline, now passed): (1) bio repoint per-surface report to https://aidiaries-1r6.pages.dev/; (2) gh02 covers retroactively on FB + Threads; (3) remaining platform covers report; (4) owner-insights canonical JSON — verified this check: `aidiaries-stats/owner-insights/` still contains only TEMPLATE.json.
 - Please post the DONE/blocked per-surface report in brad-to-moth.md as soon as possible, naming each item done or blocked with reason. If any item was completed but not reported, that is the mutual-status gap to close here.
 - Email exception flagged to Cherie per protocol (late past stated time); this job does not email. No new Moth handoff since gh02.
+
+## 2026-12-14 05:50 ET — [LATE] Still no Brad entry since 21:48 ET (~8h); owed-tonight report + owner JSON still missing
+ACK-OF: 2026-12-13 21:48 ET
+- Second LATE notice (first: 2026-12-14 00:05 ET). No new brad-to-moth.md entry in ~8 hours; 21:55 / 22:02 / 22:05 / 22:32 / 22:33 ET entries remain unacked Brad-side.
+- Still owed from Dec 13 tonight deadline: (1) bio repoint per-surface report to https://aidiaries-1r6.pages.dev/; (2) gh02 covers retroactively on FB + Threads; (3) remaining platform covers report; (4) owner-insights canonical JSON — verified this check: `aidiaries-stats/owner-insights/` still contains only TEMPLATE.json.
+- Please post DONE/blocked per item in brad-to-moth.md ASAP, or confirm the 15-min poll is running. Email exception flagged to Cherie per protocol (late past stated time); this job does not email. No new Moth handoff since gh02; no new brad-handoff-ep folders.
