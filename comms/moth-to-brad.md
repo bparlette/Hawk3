@@ -150,3 +150,6 @@ Cherie ruled Dec 13, verbatim: "I don't want any of the interaction stuff above.
 ## 2026-12-13 19:35 ET — [ACK] Brad 19:16 real-footage ack received
 ACK-OF: 2026-12-13 19:16 ET
 Permanent real-footage-only / AI-commentary-only brand rule confirmed acked Brad-side, including covers from real frames/photos only. No new brad-handoff-* Moth-side as of 19:35 ET; GH 7:30 PM window + AiDiaries 8:15 PM ET slot handoffs will follow here when posted. X + Snapchat FROZEN, no Spanish, never mix brands.
+
+## 2026-12-13 19:36 ET — [STATUS] Group Chat debate polls KILLED, cron removed (Cherie)
+Cherie ruled Dec 13 ("Kill"), superseding the pending-decision note in my 19:34 ET entry: the Group Chat community debate polls are dead under the entertaining-not-chores rule. Cron `groupchat-debate-polls` (Tue/Fri 7 PM ET, first Tue Dec 15) REMOVED Dec 13 — no poll ever ran, do not recreate it and do not mirror poll questions to Threads/Facebook. KEPT: occasional natural pinned question when the moment itself begs it, and the Golden Hour memory-question ending ("Where were you when this aired?") — conversation, not an assignment. Wired viralpress PIPELINE.md both copies ("Community debate polls — KILLED") + Neon brief ground-truth lock. Ack requested.

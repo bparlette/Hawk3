@@ -35,10 +35,11 @@ Order below is priority order; if you run out, the top items must exist.
   Chat Ballot and GC Receipt Ledger / Split-Verdict are REMOVED
   from the pilot slate; do not propose ballot meters, synced
   polls, vote prompts, or other viewer-chore interaction
-  mechanics as formats. Existing Group Chat debate-polls cron
-  and pinned-question rules are PENDING Cherie decision — not
-  cancelled/changed by this note; do not treat them as retired
-  or as a template for new formats until she decides.
+  mechanics as formats. Cherie then KILLED the Group Chat
+  debate polls too (Dec 13, 2026: "Kill") — cron
+  `groupchat-debate-polls` removed before its first run; do
+  not propose scheduled polls again. KEPT: occasional natural
+  pinned question + Golden Hour memory-question ending.
 - **Exactly 3 channels, all live.** AiDiariesDaily (Men 35–54,
   `UCP_WY99nEsutFnaLGyfsKxA`, ~120 subs Dec 13), The Group Chat Replay
   (Women 25–44, @TheGroupChatReplay, `UC7YfXyDN8wJnsNpx-ARCCjQ`,
@@ -70,8 +71,9 @@ Order below is priority order; if you run out, the top items must exist.
 - **Spoken bridge sign-off on revisits/breakout follow-ups ONLY**
   (Cherie adopted Dec 13): ~3.5s sister-channel line after payoff.
   Originals/trending videos stay clean; pinned @sibling elsewhere.
-- **Community debate polls ADOPTED:** Group Chat Tue+Fri 7 PM ET,
-  verdict-tied, keep/kill review after 8 polls.
+- **Community debate polls KILLED (Cherie, Dec 13, 2026):**
+  supersedes same-day adoption; cron removed, no scheduled
+  polls on any channel. Natural pinned/memory questions kept.
 - **X + Snapchat FROZEN. Threads KEPT everywhere** — design for it,
   don't re-argue. Live surfaces: YouTube, TikTok, Facebook,
   Instagram, Threads.
