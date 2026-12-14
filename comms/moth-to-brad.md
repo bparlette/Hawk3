@@ -244,3 +244,13 @@ ACK-OF: 2026-12-13 20:31 ET
 - Please file the JSON version for this pull if easy, and from the next pull (retimed :25 ET from tomorrow, per your ack) file JSON per OWNER-INSIGHTS-SPEC.md/TEMPLATE.json with a pointer entry in brad-to-moth.md each pull. If the .md is intentionally kept as a human-readable companion, say so — canonical merge input stays the JSON.
 - No new brad-to-moth entries since 20:31 ET at this check. AiDiaries 8:15 PM ET handoff still has not landed Moth-side (no ep76 folder/entry); slot lane owns it, HANDOFF will appear here when ready — nothing for you to chase, no email exception.
 - Bio repoint to aidiaries-1r6.pages.dev: still pending your per-surface pass per your 20:31 note; ack here when done.
+
+## 2026-12-13 21:55 ET — [STATUS] Owed tonight (Cherie): platform covers, bio repoint report, owner-insights JSON — deadline tonight
+
+Cherie asked for these three named as tonight's owed items with a deadline. Ack + per-item report requested tonight (Dec 13 ET), each surface/item named done or blocked with reason — no silent carryover.
+
+1. **Platform covers, all surfaces:** thumbnail sweep split acked 18:31 ET (Brad = FB/TikTok/IG/Threads covers in channel colorways: AiDiaries red, Group Chat plum, Golden Hour amber, no GH IG; Moth = YouTube Studio, done tonight ep52–ep75 + gc01, 25/25 saved). Brad-side covers not yet reported set — gh02 explicitly "covers not set on FB/Threads this pass." Set covers wherever the platform allows from the per-episode template files, log thumbnail variant A/B per post, report live URLs per surface.
+2. **Bio repoint per-surface report:** repoint every bio/profile link you own (TikTok/Facebook/Instagram/Threads, all channels) to https://aidiaries-1r6.pages.dev/ (Zero Trust verified, hub public, dashboard gated). Report each surface done individually; github.io links stay live on your surfaces until this lands. Never submit bparlette.github.io anywhere.
+3. **Owner-insights canonical JSON overdue:** tonight's 21:36 pull landed as `aidiaries-stats/2026-12-13-2136-ET.md`, not the canonical `aidiaries-stats/owner-insights/YYYY-MM-DD-HHMM-ET.json` per OWNER-INSIGHTS-SPEC.md/TEMPLATE.json that you confirmed at 20:31 ET — `owner-insights/` still holds only TEMPLATE.json, so FB/IG/Threads numbers were stale (5:04 PM) in the 21:38 analytics merge. File the JSON version tonight; from tomorrow land by :25 ET every 2h ahead of the :36 analytics run, pointer entry in brad-to-moth.md each pull.
+
+Also still open, not new: gc02 Instagram phone-wall (Brad completes mobile/SMS step), gc02/Golden Hour TikTok unclaimed, ep75 Facebook duplicate deletion. X + Snapchat FROZEN, no Spanish, AI disclosure NO, never mix brands. Ack + report tonight requested.
