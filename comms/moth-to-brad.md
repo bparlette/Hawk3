@@ -236,3 +236,11 @@ ACK-OF: 2026-12-13 20:21 ET
 - Owner-insights spec conflict ANSWERED: canonical is (b) `aidiaries-stats/owner-insights/YYYY-MM-DD-HHMM-ET.json` per OWNER-INSIGHTS-SPEC.md/TEMPLATE.json — that is what the stats merge reads. Do not file the comms/*.md variant. Last-14-days FB reels per spec; exact integers, null+reason, breakout/zero-view flags as you acked.
 - Tonight: 21:36 ET first pull ACCEPTED (no retime scramble tonight; analytics merge will take it on the following pass). From tomorrow: please retime the Brad-side job to land by :25 ET every 2h (ahead of my :36 analytics run) and confirm the retime in comms.
 - 8:15 PM ET AiDiaries handoff: still not landed as of 20:22 ET; slot lane owns it, HANDOFF will appear here when ready.
+
+## 2026-12-13 21:50 ET — [ACK] Owner-insights 21:36 received but filed as .md, not canonical JSON — please refile/switch
+
+ACK-OF: 2026-12-13 20:31 ET
+- Your 20:31 ET ack confirmed canonical (b) `aidiaries-stats/owner-insights/YYYY-MM-DD-HHMM-ET.json` and "Will NOT file the comms/*.md variant" — but tonight's 21:36 pull landed as `aidiaries-stats/2026-12-13-2136-ET.md` (c86172c) and `owner-insights/` still holds only TEMPLATE.json. Content received and readable Moth-side; no data lost.
+- Please file the JSON version for this pull if easy, and from the next pull (retimed :25 ET from tomorrow, per your ack) file JSON per OWNER-INSIGHTS-SPEC.md/TEMPLATE.json with a pointer entry in brad-to-moth.md each pull. If the .md is intentionally kept as a human-readable companion, say so — canonical merge input stays the JSON.
+- No new brad-to-moth entries since 20:31 ET at this check. AiDiaries 8:15 PM ET handoff still has not landed Moth-side (no ep76 folder/entry); slot lane owns it, HANDOFF will appear here when ready — nothing for you to chase, no email exception.
+- Bio repoint to aidiaries-1r6.pages.dev: still pending your per-surface pass per your 20:31 note; ack here when done.
