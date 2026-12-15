@@ -1,0 +1,1745 @@
+{
+ "generated_at": "2026-12-14T19:15:00-05:00",
+ "source": "brad-owner",
+ "note": "Owner-insights pull 2026-12-14 19:15-19:18 ET (19:15 ET slot, vs 17:15 ET Dec 14). Account insights only, never estimates; TikTok public browser rows labeled source=tiktok_public_browser per Brad Dec 14, distinct from stale WoopSocial owner rows. Exact integers except TikTok public displayed rounded counts labeled views_displayed; null+reason=unavailable, 0=measured zero. X/Snapchat frozen, no Golden Hour IG.",
+ "facebook": {
+  "followers": 26,
+  "followers_reason": null,
+  "total_views_28d": null,
+  "videos": null,
+  "followers_by_brand": {
+   "AiDiariesDaily": 26,
+   "Golden Hour Rewind": 2,
+   "The Group Chat Replay": 2
+  },
+  "followers_read_at_et": "2026-12-14T19:15:07-05:00",
+  "pull_notes": "pages list verified 3 Pages: Ai Diaries Daily, Golden Hour Rewind, The Group Chat Replay. account-insights follower_count snapshot: AiDiariesDaily 26 as_of 2026-12-14T19:15:03-05:00, The Group Chat Replay 2 as_of 2026-12-14T19:15:05-05:00, Golden Hour Rewind 2 as_of 2026-12-14T19:15:07-05:00. pages posts list LAST_90D limit 10 cursor-to-null: AiDiariesDaily 3 calls/27 posts as_of 19:15:03-19:15:04 ET, The Group Chat Replay 1 call/6 posts as_of 19:15:06 ET, Golden Hour Rewind 1 call/7 posts as_of 19:15:07 ET; total 40 returned, 35 mapped (33 prior mapped rows still returned + 2 new), 5 unmapped pre-existing. Reactions per mapped/new post via post reactions read total_count (35 calls, 19:15:52-19:16:03 ET); comments = pages-posts engagements - reactions, preserving prior-file method exactly. ANOMALY: engagements lag reactions on breakout/new posts this cycle, so formula yields negative comments recorded literally: gc02 engagements 150 - reactions 181 = -31 (activity comment_count snapshot 6), ep74 31 - 34 = -3 (activity comment_count 6), gh07 1 - 2 = -1 (activity comment_count 0); downstream may prefer activity comment_count for those three. New since 17:15 ET Dec 14: AiDiariesDaily Robin Williams/Hook duplicate/repost 2026-12-14T22:59:12Z (caption identical to 3:55 PM ET ep79; presumed ep79 duplicate, unconfirmed) and Golden Hour Rewind Robin Williams/Hook 2026-12-14T22:27:09Z (presumed gh07, unconfirmed); no new The Group Chat Replay post. Unmapped returned posts (pre-17:15 ET Dec 14, no row added, unchanged from prior cycle): AiDiariesDaily object 122095575579584868 published Dec 10 11:26 PM ET views 377 caption_first=\"Ed O'Neill Got 75 Million Views. He Doesn't Know What TikTok Is.\" | AiDiariesDaily object 122094507027584868 published Dec 9 8:43 AM ET views 0 caption_first='' | AiDiariesDaily object 122094506277584868 published Dec 9 8:43 AM ET views 1 caption_first='' | The Group Chat Replay object 122098725075581852 published Dec 12 1:30 PM ET views 0 caption_first='' | The Group Chat Replay object 122098724673581852 published Dec 12 1:30 PM ET views 0 caption_first=''. Prior 1715-parts/facebook.json (17:15 ET pull) 54 rows preserved in order/labels/URLs; 2 new rows inserted at top of their brand blocks = 56 rows; reel-URL rows mapped by caption-verified object_id. Deleted/not-returned rows kept views/reactions/comments null with reason + prior value, rechecked timestamp updated. Account insights only, no public counts. No commit/push, nothing posted. Assembler correction 19:15 ET: negative derived comments (engagements lagging reactions on gc02/ep74/gh07) replaced with activity comment_count snapshot (6/6/0).",
+  "reels": [
+   {
+    "episode": "ep79",
+    "label": "NEW ep79 Robin Williams / Hook 16mm clip duplicate/repost (Dec 14 5:59 PM ET, presumably ep79 duplicate \u2014 unconfirmed; caption identical to 3:55 PM ET ep79 post)",
+    "platform": "Facebook AiDiariesDaily",
+    "url": "https://www.facebook.com/122098816941584868",
+    "views": 25,
+    "reactions": 0,
+    "comments": 0,
+    "read_at_et": "2026-12-14T19:15:04-05:00"
+   },
+   {
+    "episode": "ep79",
+    "label": "NEW ep79 Robin Williams / Hook 16mm clip (Dec 14 3:55 PM ET, presumably ep79 \u2014 unconfirmed)",
+    "platform": "Facebook AiDiariesDaily",
+    "url": "https://www.facebook.com/122098705281584868",
+    "views": 133,
+    "reactions": 0,
+    "comments": 0,
+    "read_at_et": "2026-12-14T19:15:04-05:00"
+   },
+   {
+    "episode": "ep78",
+    "label": "NEW ep78 Cooper Kupp ruled short / replay touchdown (Dec 14 12:24 PM ET, presumably ep78 \u2014 unconfirmed)",
+    "platform": "Facebook AiDiariesDaily",
+    "url": "https://www.facebook.com/122098554693584868",
+    "views": 335,
+    "reactions": 0,
+    "comments": 0,
+    "read_at_et": "2026-12-14T19:15:04-05:00"
+   },
+   {
+    "episode": "ep77",
+    "label": "NEW ep77 LeBron hole-in-one / LeAce James (Dec 14 10:44 AM ET, presumably ep77 \u2014 unconfirmed)",
+    "platform": "Facebook AiDiariesDaily",
+    "url": "https://www.facebook.com/122098490571584868",
+    "views": 219,
+    "reactions": 1,
+    "comments": 0,
+    "read_at_et": "2026-12-14T19:15:04-05:00"
+   },
+   {
+    "episode": "ep76",
+    "label": "NEW ep76 Josh Allen broke Jim Kelly's record (Dec 14 7:29 AM ET)",
+    "platform": "Facebook AiDiariesDaily",
+    "url": "https://www.facebook.com/122098351287584868",
+    "views": 9,
+    "reactions": 0,
+    "comments": 0,
+    "read_at_et": "2026-12-14T19:15:04-05:00"
+   },
+   {
+    "episode": "ep75",
+    "label": "NEW Army/Navy 1,099 Days (Dec 13 5:02 PM ET, 2nd post, presumably ep75 duplicate \u2014 unconfirmed)",
+    "platform": "Facebook AiDiariesDaily",
+    "url": "https://www.facebook.com/122097692511584868",
+    "views": null,
+    "reactions": null,
+    "comments": null,
+    "read_at_et": "2026-12-14T19:15:04-05:00",
+    "reason": "unavailable \u2014 deleted/not in insights list (was 240 views, 5 reactions, 0 comments at 13:15 ET Dec 14); rechecked 2026-12-14T19:15:04-05:00, still not returned/mapped"
+   },
+   {
+    "episode": "ep75",
+    "label": "NEW Army/Navy 1,099 Days (Dec 13 5:00 PM ET, 1st post, presumably ep75 \u2014 unconfirmed)",
+    "platform": "Facebook AiDiariesDaily",
+    "url": "https://www.facebook.com/122097691137584868",
+    "views": 241,
+    "reactions": 2,
+    "comments": 0,
+    "read_at_et": "2026-12-14T19:15:04-05:00"
+   },
+   {
+    "episode": "ep73",
+    "label": "ep73 EN Hundreds Lined Up For Punch (Dec 13 11:48 AM ET)",
+    "platform": "Facebook AiDiariesDaily",
+    "url": "https://www.facebook.com/122097457827584868",
+    "views": 364,
+    "reactions": 7,
+    "comments": 0,
+    "read_at_et": "2026-12-14T19:15:04-05:00"
+   },
+   {
+    "episode": "recap1-v2",
+    "label": "Weekly Recap v2 EN Ed O'Neill, Rick Moranis & 18 Moments (Dec 13 11:40 AM ET)",
+    "platform": "Facebook AiDiariesDaily",
+    "url": "https://www.facebook.com/122097449973584868",
+    "views": 345,
+    "reactions": 4,
+    "comments": 1,
+    "read_at_et": "2026-12-14T19:15:04-05:00"
+   },
+   {
+    "episode": "ep74",
+    "label": "ep74 EN 83 and 83: Mick Jagger Played De Niro's Wife on SNL (Dec 13 11:38 AM ET)",
+    "platform": "Facebook AiDiariesDaily",
+    "url": "https://www.facebook.com/122097448899584868",
+    "views": 1922,
+    "reactions": 34,
+    "comments": 6,
+    "read_at_et": "2026-12-14T19:15:04-05:00"
+   },
+   {
+    "episode": "ep72",
+    "label": "ep72 EN 58 Seconds, 2 Knockouts (Dec 13 10:41 AM ET)",
+    "platform": "Facebook AiDiariesDaily",
+    "url": "https://www.facebook.com/122097416223584868",
+    "views": 3337,
+    "reactions": 29,
+    "comments": 0,
+    "read_at_et": "2026-12-14T19:15:04-05:00"
+   },
+   {
+    "episode": "ep71",
+    "label": "ep71 EN RDJ/Kai (Dec 12 4:59 PM ET)",
+    "platform": "Facebook AiDiariesDaily",
+    "url": "https://facebook.com/reel/1741324444381120/",
+    "views": 238,
+    "reactions": 1,
+    "comments": 0,
+    "read_at_et": "2026-12-14T19:15:04-05:00"
+   },
+   {
+    "episode": "ep70",
+    "label": "ep70 EN",
+    "platform": "Facebook AiDiariesDaily",
+    "url": null,
+    "views": null,
+    "reactions": null,
+    "comments": null,
+    "read_at_et": "2026-12-14T19:15:04-05:00",
+    "reason": "unavailable \u2014 not in insights list; rechecked 2026-12-14T19:15:04-05:00, still not returned/mapped"
+   },
+   {
+    "episode": "ep69",
+    "label": "ep69 EN",
+    "platform": "Facebook AiDiariesDaily",
+    "url": null,
+    "views": null,
+    "reactions": null,
+    "comments": null,
+    "read_at_et": "2026-12-14T19:15:04-05:00",
+    "reason": "unavailable \u2014 not in insights list; rechecked 2026-12-14T19:15:04-05:00, still not returned/mapped"
+   },
+   {
+    "episode": "ep68",
+    "label": "ep68 EN Sami Tapped Out",
+    "platform": "Facebook AiDiariesDaily",
+    "url": null,
+    "views": null,
+    "reactions": null,
+    "comments": null,
+    "read_at_et": "2026-12-14T19:15:04-05:00",
+    "reason": "unavailable \u2014 not in insights list; FB write state unknown locally; rechecked 2026-12-14T19:15:04-05:00, still not returned/mapped"
+   },
+   {
+    "episode": "ep67",
+    "label": "ep67 EN Joshua Beat Fury",
+    "platform": "Facebook AiDiariesDaily",
+    "url": null,
+    "views": null,
+    "reactions": null,
+    "comments": null,
+    "read_at_et": "2026-12-14T19:15:04-05:00",
+    "reason": "unavailable \u2014 not in insights list; FB write state unknown locally; rechecked 2026-12-14T19:15:04-05:00, still not returned/mapped"
+   },
+   {
+    "episode": "ep66",
+    "label": "ep66 EN 304 Pounds",
+    "platform": "Facebook AiDiariesDaily",
+    "url": "https://facebook.com/reel/1107987275579084/",
+    "views": 379,
+    "reactions": 3,
+    "comments": 0,
+    "read_at_et": "2026-12-14T19:15:04-05:00"
+   },
+   {
+    "episode": "ep65",
+    "label": "ep65 EN Drake/Fury",
+    "platform": "Facebook AiDiariesDaily",
+    "url": "https://facebook.com/reel/2102695060430363/",
+    "views": 259,
+    "reactions": 2,
+    "comments": 1,
+    "read_at_et": "2026-12-14T19:15:04-05:00"
+   },
+   {
+    "episode": "ep64",
+    "label": "ep64 EN Punch",
+    "platform": "Facebook AiDiariesDaily",
+    "url": "https://facebook.com/reel/1681703536643813/",
+    "views": 312,
+    "reactions": 9,
+    "comments": 0,
+    "read_at_et": "2026-12-14T19:15:04-05:00"
+   },
+   {
+    "episode": "ep63",
+    "label": "ep63 EN Lady Gaga",
+    "platform": "Facebook AiDiariesDaily",
+    "url": "https://facebook.com/reel/1170096698971147/",
+    "views": 1030,
+    "reactions": 9,
+    "comments": 3,
+    "read_at_et": "2026-12-14T19:15:04-05:00"
+   },
+   {
+    "episode": "ep62",
+    "label": "ep62 EN Don McLean",
+    "platform": "Facebook AiDiariesDaily",
+    "url": "https://www.facebook.com/122095503837584868",
+    "views": 217,
+    "reactions": 2,
+    "comments": 1,
+    "read_at_et": "2026-12-14T19:15:04-05:00"
+   },
+   {
+    "episode": "ep61",
+    "label": "ep61 EN Nvidia",
+    "platform": "Facebook AiDiariesDaily",
+    "url": "https://www.facebook.com/122095287843584868",
+    "views": 288,
+    "reactions": 1,
+    "comments": 0,
+    "read_at_et": "2026-12-14T19:15:04-05:00"
+   },
+   {
+    "episode": "ep60",
+    "label": "ep60 EN Rick Moranis",
+    "platform": "Facebook AiDiariesDaily",
+    "url": "https://facebook.com/reel/1112375418499448/",
+    "views": 286,
+    "reactions": 2,
+    "comments": 0,
+    "read_at_et": "2026-12-14T19:15:04-05:00"
+   },
+   {
+    "episode": "ep59",
+    "label": "ep59 EN Speed/Sonic",
+    "platform": "Facebook AiDiariesDaily",
+    "url": "https://www.facebook.com/122095211871584868",
+    "views": 219,
+    "reactions": 1,
+    "comments": 0,
+    "read_at_et": "2026-12-14T19:15:04-05:00"
+   },
+   {
+    "episode": "ep58",
+    "label": "ep58 EN Mbappe",
+    "platform": "Facebook AiDiariesDaily",
+    "url": null,
+    "views": null,
+    "reactions": null,
+    "comments": null,
+    "read_at_et": "2026-12-14T19:15:04-05:00",
+    "reason": "unavailable \u2014 not in insights list; rechecked 2026-12-14T19:15:04-05:00, still not returned/mapped"
+   },
+   {
+    "episode": "ep57",
+    "label": "ep57 EN Top 5",
+    "platform": "Facebook AiDiariesDaily",
+    "url": "https://www.facebook.com/122094548565584868",
+    "views": 7,
+    "reactions": 0,
+    "comments": 0,
+    "read_at_et": "2026-12-14T19:15:04-05:00"
+   },
+   {
+    "episode": "ep56",
+    "label": "ep56 EN 9th Ejection",
+    "platform": "Facebook AiDiariesDaily",
+    "url": "https://www.facebook.com/122094546669584868",
+    "views": 41746,
+    "reactions": 185,
+    "comments": 128,
+    "read_at_et": "2026-12-14T19:15:04-05:00"
+   },
+   {
+    "episode": "ep55",
+    "label": "ep55 EN RDJ/Simu",
+    "platform": "Facebook AiDiariesDaily",
+    "url": "https://www.facebook.com/122094524577584868",
+    "views": 415,
+    "reactions": 0,
+    "comments": 0,
+    "read_at_et": "2026-12-14T19:15:04-05:00"
+   },
+   {
+    "episode": "ep54",
+    "label": "ep54 EN 33 in 21",
+    "platform": "Facebook AiDiariesDaily",
+    "url": null,
+    "views": null,
+    "reactions": null,
+    "comments": null,
+    "read_at_et": "2026-12-14T19:15:04-05:00",
+    "reason": "unavailable \u2014 not in insights list; rechecked 2026-12-14T19:15:04-05:00, still not returned/mapped"
+   },
+   {
+    "episode": "ep53",
+    "label": "ep53 EN Ed O'Neill (Dec 11 post)",
+    "platform": "Facebook AiDiariesDaily",
+    "url": "https://facebook.com/reel/1207298651963453/",
+    "views": 3084,
+    "reactions": 14,
+    "comments": 0,
+    "read_at_et": "2026-12-14T19:15:04-05:00"
+   },
+   {
+    "episode": "ep52",
+    "label": "ep52 EN Burrow/Flacco",
+    "platform": "Facebook AiDiariesDaily",
+    "url": "https://www.facebook.com/122093853165584868",
+    "views": 666,
+    "reactions": 1,
+    "comments": 0,
+    "read_at_et": "2026-12-14T19:15:04-05:00"
+   },
+   {
+    "episode": "gh07",
+    "label": "NEW Golden Hour Rewind Robin Williams / Hook (Dec 14 5:27 PM ET, presumably gh07 \u2014 unconfirmed)",
+    "platform": "Facebook Golden Hour Rewind",
+    "url": "https://www.facebook.com/122096907381587137",
+    "views": 112,
+    "reactions": 2,
+    "comments": 0,
+    "read_at_et": "2026-12-14T19:15:07-05:00"
+   },
+   {
+    "episode": "gh06",
+    "label": "NEW Golden Hour Rewind LeBron at 41 hole-in-one (Dec 14 11:19 AM ET, presumably gh06 \u2014 unconfirmed)",
+    "platform": "Facebook Golden Hour Rewind",
+    "url": "https://www.facebook.com/122096687715587137",
+    "views": 20,
+    "reactions": 0,
+    "comments": 0,
+    "read_at_et": "2026-12-14T19:15:07-05:00"
+   },
+   {
+    "episode": "gh05",
+    "label": "NEW Golden Hour Rewind Mick Jagger at 83 / SNL (Dec 14 8:54 AM ET, presumably gh05 \u2014 unconfirmed)",
+    "platform": "Facebook Golden Hour Rewind",
+    "url": "https://www.facebook.com/122096580615587137",
+    "views": 235,
+    "reactions": 3,
+    "comments": 0,
+    "read_at_et": "2026-12-14T19:15:07-05:00"
+   },
+   {
+    "episode": "gh04",
+    "label": "NEW Golden Hour Rewind Punch / Ichikawa City Zoo (Dec 14 8:54 AM ET, presumably gh04 \u2014 unconfirmed)",
+    "platform": "Facebook Golden Hour Rewind",
+    "url": "https://www.facebook.com/122096580525587137",
+    "views": 487,
+    "reactions": 5,
+    "comments": 1,
+    "read_at_et": "2026-12-14T19:15:07-05:00"
+   },
+   {
+    "episode": "gh03",
+    "label": "NEW Golden Hour Rewind Ed O'Neill at 80 (Dec 14 8:54 AM ET, presumably gh03 \u2014 unconfirmed)",
+    "platform": "Facebook Golden Hour Rewind",
+    "url": "https://www.facebook.com/122096580393587137",
+    "views": 398,
+    "reactions": 1,
+    "comments": 0,
+    "read_at_et": "2026-12-14T19:15:07-05:00"
+   },
+   {
+    "episode": "gh02",
+    "label": "NEW Golden Hour Rewind Dick Van Dyke turned 101 (Dec 13 8:11 PM ET, presumably gh02 \u2014 unconfirmed)",
+    "platform": "Facebook Golden Hour Rewind",
+    "url": "https://www.facebook.com/122096071359587137",
+    "views": 277,
+    "reactions": 0,
+    "comments": 0,
+    "read_at_et": "2026-12-14T19:15:07-05:00"
+   },
+   {
+    "episode": "gh01",
+    "label": "Golden Hour Rewind launch \u2014 Dec 12, 1977 John Travolta / Saturday Night Fever (Dec 13 6:09 PM ET)",
+    "platform": "Facebook Golden Hour Rewind",
+    "url": "https://www.facebook.com/122096021253587137",
+    "views": 298,
+    "reactions": 0,
+    "comments": 0,
+    "read_at_et": "2026-12-14T19:15:07-05:00"
+   },
+   {
+    "episode": "ep72",
+    "label": "ep72 ES 58 Segundos, 2 Nocauts (Dec 13 10:49 AM ET)",
+    "platform": "Facebook Golden Hour Rewind (ES)",
+    "url": null,
+    "views": null,
+    "reactions": null,
+    "comments": null,
+    "read_at_et": "2026-12-14T19:15:07-05:00",
+    "reason": "unavailable \u2014 deleted/not in insights list (was 0 views at ~11:37 ET Dec 13); rechecked 2026-12-14T19:15:07-05:00, still not returned/mapped"
+   },
+   {
+    "episode": "ep71",
+    "label": "ep71 ES RDJ/Kai (Dec 12 4:59 PM ET)",
+    "platform": "Facebook Golden Hour Rewind (ES)",
+    "url": null,
+    "views": null,
+    "reactions": null,
+    "comments": null,
+    "read_at_et": "2026-12-14T19:15:07-05:00",
+    "reason": "unavailable \u2014 deleted/not in insights list (was 65 views at ~11:37 ET Dec 13); rechecked 2026-12-14T19:15:07-05:00, still not returned/mapped"
+   },
+   {
+    "episode": "ep70",
+    "label": "ep70 ES",
+    "platform": "Facebook Golden Hour Rewind (ES)",
+    "url": null,
+    "views": null,
+    "reactions": null,
+    "comments": null,
+    "read_at_et": "2026-12-14T19:15:07-05:00",
+    "reason": "unavailable \u2014 not in insights list; rechecked 2026-12-14T19:15:07-05:00, still not returned/mapped"
+   },
+   {
+    "episode": "ep69",
+    "label": "ep69 ES",
+    "platform": "Facebook Golden Hour Rewind (ES)",
+    "url": null,
+    "views": null,
+    "reactions": null,
+    "comments": null,
+    "read_at_et": "2026-12-14T19:15:07-05:00",
+    "reason": "unavailable \u2014 not in insights list; rechecked 2026-12-14T19:15:07-05:00, still not returned/mapped"
+   },
+   {
+    "episode": "ep68",
+    "label": "ep68 ES Sami",
+    "platform": "Facebook Golden Hour Rewind (ES)",
+    "url": null,
+    "views": null,
+    "reactions": null,
+    "comments": null,
+    "read_at_et": "2026-12-14T19:15:07-05:00",
+    "reason": "unavailable \u2014 deleted/not in insights list (was 604 views at ~11:37 ET Dec 13); rechecked 2026-12-14T19:15:07-05:00, still not returned/mapped"
+   },
+   {
+    "episode": "ep67",
+    "label": "ep67 ES Joshua",
+    "platform": "Facebook Golden Hour Rewind (ES)",
+    "url": null,
+    "views": null,
+    "reactions": null,
+    "comments": null,
+    "read_at_et": "2026-12-14T19:15:07-05:00",
+    "reason": "unavailable \u2014 deleted/not in insights list (was 7 views at ~11:37 ET Dec 13); rechecked 2026-12-14T19:15:07-05:00, still not returned/mapped"
+   },
+   {
+    "episode": "ep66",
+    "label": "ep66 ES 304 libras",
+    "platform": "Facebook Golden Hour Rewind (ES)",
+    "url": null,
+    "views": null,
+    "reactions": null,
+    "comments": null,
+    "read_at_et": "2026-12-14T19:15:07-05:00",
+    "reason": "unavailable \u2014 deleted/not in insights list (was 1 view at ~11:37 ET Dec 13); rechecked 2026-12-14T19:15:07-05:00, still not returned/mapped"
+   },
+   {
+    "episode": "ep60",
+    "label": "ep60 ES Rick Moranis",
+    "platform": "Facebook Golden Hour Rewind (ES)",
+    "url": null,
+    "views": null,
+    "reactions": null,
+    "comments": null,
+    "read_at_et": "2026-12-14T19:15:07-05:00",
+    "reason": "unavailable \u2014 deleted/not in insights list (was 1 view at ~11:37 ET Dec 13); rechecked 2026-12-14T19:15:07-05:00, still not returned/mapped"
+   },
+   {
+    "episode": "ep56",
+    "label": "ep56 ES Novena expulsi\u00f3n",
+    "platform": "Facebook Golden Hour Rewind (ES)",
+    "url": null,
+    "views": null,
+    "reactions": null,
+    "comments": null,
+    "read_at_et": "2026-12-14T19:15:07-05:00",
+    "reason": "unavailable \u2014 deleted/not in insights list (was 0 views at ~11:37 ET Dec 13); rechecked 2026-12-14T19:15:07-05:00, still not returned/mapped"
+   },
+   {
+    "episode": "ep53",
+    "label": "ep53 ES Ed O'Neill",
+    "platform": "Facebook Golden Hour Rewind (ES)",
+    "url": null,
+    "views": null,
+    "reactions": null,
+    "comments": null,
+    "read_at_et": "2026-12-14T19:15:07-05:00",
+    "reason": "unavailable \u2014 deleted/not in insights list (was 5 views at ~11:37 ET Dec 13); rechecked 2026-12-14T19:15:07-05:00, still not returned/mapped"
+   },
+   {
+    "episode": "ES",
+    "label": "ES Shedeur Sanders (episode unmapped in local titles)",
+    "platform": "Facebook Golden Hour Rewind (ES)",
+    "url": null,
+    "views": null,
+    "reactions": null,
+    "comments": null,
+    "read_at_et": "2026-12-14T19:15:07-05:00",
+    "reason": "unavailable \u2014 deleted/not in insights list (was 0 views at ~11:37 ET Dec 13); rechecked 2026-12-14T19:15:07-05:00, still not returned/mapped"
+   },
+   {
+    "episode": "gc06",
+    "label": "NEW The Group Chat Replay Tiffani Thiessen martini spill (Dec 14 3:54 PM ET, presumably gc06 \u2014 unconfirmed)",
+    "platform": "Facebook The Group Chat Replay",
+    "url": "https://www.facebook.com/122100736287581852",
+    "views": 193,
+    "reactions": 2,
+    "comments": 1,
+    "read_at_et": "2026-12-14T19:15:06-05:00"
+   },
+   {
+    "episode": "gc05",
+    "label": "NEW The Group Chat Replay Gwyneth Paltrow / Robert Downey Jr. Pepper Potts (Dec 14 2:43 PM ET, presumably gc05 \u2014 unconfirmed; caption matches gc05 packaging, earlier gc04 version deleted)",
+    "platform": "Facebook The Group Chat Replay",
+    "url": "https://www.facebook.com/122100701385581852",
+    "views": 235,
+    "reactions": 0,
+    "comments": 1,
+    "read_at_et": "2026-12-14T19:15:06-05:00"
+   },
+   {
+    "episode": "gc03",
+    "label": "NEW The Group Chat Replay Ed O'Neill / Claire O'Neill (Dec 14 8:54 AM ET, presumably gc03 \u2014 unconfirmed)",
+    "platform": "Facebook The Group Chat Replay",
+    "url": "https://www.facebook.com/122100442869581852",
+    "views": 216,
+    "reactions": 0,
+    "comments": 0,
+    "read_at_et": "2026-12-14T19:15:06-05:00"
+   },
+   {
+    "episode": "gc02",
+    "label": "NEW The Group Chat Replay Mick Jagger / Robert De Niro SNL (Dec 13 8:11 PM ET, episode unmapped \u2014 not ep1 Punch)",
+    "platform": "Facebook The Group Chat Replay",
+    "url": "https://www.facebook.com/122099901327581852",
+    "views": 3729,
+    "reactions": 181,
+    "comments": 6,
+    "read_at_et": "2026-12-14T19:15:06-05:00"
+   },
+   {
+    "episode": "Tiny",
+    "label": "Tiny 03 Elephant",
+    "platform": "Facebook The Group Chat Replay",
+    "url": null,
+    "views": null,
+    "reactions": null,
+    "comments": null,
+    "read_at_et": "2026-12-14T19:15:06-05:00",
+    "reason": "unavailable \u2014 deleted/not in insights list (was 237 views at ~09:37 ET Dec 13); rechecked 2026-12-14T19:15:06-05:00, still not returned/mapped"
+   },
+   {
+    "episode": "Tiny",
+    "label": "Tiny 02 Running dogs",
+    "platform": "Facebook The Group Chat Replay",
+    "url": null,
+    "views": null,
+    "reactions": null,
+    "comments": null,
+    "read_at_et": "2026-12-14T19:15:06-05:00",
+    "reason": "unavailable \u2014 deleted/not in insights list (was 52 views at ~09:37 ET Dec 13); rechecked 2026-12-14T19:15:06-05:00, still not returned/mapped"
+   },
+   {
+    "episode": "Tiny",
+    "label": "Tiny 01 Swimming dog",
+    "platform": "Facebook The Group Chat Replay",
+    "url": null,
+    "views": null,
+    "reactions": null,
+    "comments": null,
+    "read_at_et": "2026-12-14T19:15:06-05:00",
+    "reason": "unavailable \u2014 deleted/not in insights list (was 238 views at ~09:37 ET Dec 13); rechecked 2026-12-14T19:15:06-05:00, still not returned/mapped"
+   }
+  ]
+ },
+ "instagram": {
+  "account": "@ai.diaries.daily",
+  "followers": 7,
+  "followers_reason": null,
+  "posts": null,
+  "reels": [
+   {
+    "episode": "unknown (new Dec 14 Robin Williams Hook repost; episode ID not in caption)",
+    "label": "Never-seen Robin Williams on the Hook set, 35 years later (posted Dec 14 5:49 PM ET, caption-verified; second Robin Williams Hook post today)",
+    "platform": "Instagram @ai.diaries.daily",
+    "url": "https://www.instagram.com/reel/Dg8kEsOJG7m/",
+    "views": 154,
+    "likes": 2,
+    "comments": 0,
+    "shares": 0,
+    "read_at_et": "2026-12-14T19:14:53.111-05:00"
+   },
+   {
+    "episode": "unknown (new Dec 14 Robin Williams Hook; episode ID not in caption)",
+    "label": "Robin Williams grew up 35 years ago in Hook, never-before-seen 16mm behind-the-scenes footage (posted Dec 14 3:55 PM ET, caption-verified)",
+    "platform": "Instagram @ai.diaries.daily",
+    "url": "https://www.instagram.com/reel/Dg8XBGhuICx/",
+    "views": 138,
+    "likes": 0,
+    "comments": 0,
+    "shares": 0,
+    "read_at_et": "2026-12-14T19:15:08.456-05:00"
+   },
+   {
+    "episode": "unknown (new Dec 14 Cooper Kupp TD; episode ID not in caption)",
+    "label": "Cooper Kupp TD flipped on replay review, refs said short (posted Dec 14 12:31 PM ET, caption-verified)",
+    "platform": "Instagram @ai.diaries.daily",
+    "url": "https://www.instagram.com/reel/Dg7_t3DOZRN/",
+    "views": 139,
+    "likes": 1,
+    "comments": 0,
+    "shares": 0,
+    "read_at_et": "2026-12-14T19:14:53.111-05:00"
+   },
+   {
+    "episode": "unknown (new Dec 14 LeBron hole-in-one; episode ID not in caption)",
+    "label": "LeBron James first career hole-in-one, 170-yard ace, 'LeAce James' (posted Dec 14 10:44 AM ET, caption-verified)",
+    "platform": "Instagram @ai.diaries.daily",
+    "url": "https://www.instagram.com/reel/Dg7zcg2pkqG/",
+    "views": 162,
+    "likes": 3,
+    "comments": 0,
+    "shares": 0,
+    "read_at_et": "2026-12-14T19:14:53.111-05:00"
+   },
+   {
+    "episode": "ep76",
+    "label": "Josh Allen broke Jim Kelly's franchise record, then refused to score. (posted Dec 14 7:18 AM ET, Arm B unique re-encode)",
+    "platform": "Instagram @ai.diaries.daily",
+    "url": "https://www.instagram.com/reel/Dg7b691PtZC/",
+    "views": 142,
+    "likes": 2,
+    "comments": 0,
+    "shares": 0,
+    "read_at_et": "2026-12-14T19:14:53.111-05:00"
+   },
+   {
+    "episode": "ep75",
+    "label": "Army beat Navy 27-24 in the 127th Army-Navy Game (posted Dec 13 1:41 PM ET)",
+    "platform": "Instagram @ai.diaries.daily",
+    "url": "https://www.instagram.com/reel/Dg5i6DQPHmG/",
+    "views": 170,
+    "likes": 7,
+    "comments": 0,
+    "shares": 0,
+    "read_at_et": "2026-12-14T19:14:53.111-05:00"
+   },
+   {
+    "episode": "ep73",
+    "label": "Hundreds Lined Up For Punch. He Was 16 Months Old.",
+    "platform": "Instagram @ai.diaries.daily",
+    "url": "https://www.instagram.com/reel/Dg5WBi2O-vH/",
+    "views": 119,
+    "likes": 3,
+    "comments": 0,
+    "shares": 0,
+    "read_at_et": "2026-12-14T19:15:08.456-05:00"
+   },
+   {
+    "episode": "ep74",
+    "label": "83 and 83: Mick Jagger Played De Niro's Wife on SNL",
+    "platform": "Instagram @ai.diaries.daily",
+    "url": "https://www.instagram.com/reel/Dg5U3uNOt8u/",
+    "views": 706,
+    "likes": 29,
+    "comments": 2,
+    "shares": 8,
+    "read_at_et": "2026-12-14T19:14:53.111-05:00"
+   },
+   {
+    "episode": "ep72",
+    "label": "58 Seconds, 2 Knockouts \u2014 Then Joe Rogan Danced",
+    "platform": "Instagram @ai.diaries.daily",
+    "url": "https://www.instagram.com/reel/Dg5OWlwMMXJ/",
+    "views": 0,
+    "likes": 0,
+    "comments": 0,
+    "shares": 0,
+    "read_at_et": "2026-12-14T19:15:08.456-05:00"
+   },
+   {
+    "episode": "ep71",
+    "label": "RDJ Tried To End Kai's Stream. Kai Lost It.",
+    "platform": "Instagram @ai.diaries.daily",
+    "url": "https://www.instagram.com/reel/Dg3UxLppnDw/",
+    "views": 0,
+    "likes": 0,
+    "comments": 0,
+    "shares": 0,
+    "read_at_et": "2026-12-14T19:15:08.456-05:00"
+   },
+   {
+    "episode": "ep68",
+    "label": "Sami Tapped Out. The Ref Never Saw It.",
+    "platform": "Instagram @ai.diaries.daily",
+    "url": "https://www.instagram.com/reel/Dg2l9GpM3Vy/",
+    "views": 142,
+    "likes": 0,
+    "comments": 0,
+    "shares": 0,
+    "read_at_et": "2026-12-14T19:14:53.111-05:00"
+   },
+   {
+    "episode": "ep67",
+    "label": "Joshua Beat Fury. The Crowd Booed Anyway.",
+    "platform": "Instagram @ai.diaries.daily",
+    "url": "https://www.instagram.com/reel/Dg2gqALMqcK/",
+    "views": 143,
+    "likes": 0,
+    "comments": 0,
+    "shares": 0,
+    "read_at_et": "2026-12-14T19:14:53.111-05:00"
+   },
+   {
+    "episode": "ep66",
+    "label": "304 Pounds Just Flattened Deontay Wilder",
+    "platform": "Instagram @ai.diaries.daily",
+    "url": "https://www.instagram.com/reel/Dg1Ppemvg7p/",
+    "views": 139,
+    "likes": 1,
+    "comments": 0,
+    "shares": 2,
+    "read_at_et": "2026-12-14T19:15:08.456-05:00"
+   },
+   {
+    "episode": "ep65",
+    "label": "Drake Bet $900K on Fury. Joshua's Camp Said 'Nope.'",
+    "platform": "Instagram @ai.diaries.daily",
+    "url": "https://www.instagram.com/reel/Dg1DXJJv1tk/",
+    "views": 0,
+    "likes": 0,
+    "comments": 0,
+    "shares": 0,
+    "read_at_et": "2026-12-14T19:15:08.456-05:00"
+   },
+   {
+    "episode": "ep64",
+    "label": "Punch Held His Toy. Today He Let Go.",
+    "platform": "Instagram @ai.diaries.daily",
+    "url": "https://www.instagram.com/reel/Dg0ebKHCUx7/",
+    "views": 0,
+    "likes": 0,
+    "comments": 0,
+    "shares": 0,
+    "read_at_et": "2026-12-14T19:15:08.456-05:00"
+   },
+   {
+    "episode": "ep63",
+    "label": "Lady Gaga Is Witcher 4's Vampire Villain",
+    "platform": "Instagram @ai.diaries.daily",
+    "url": "https://www.instagram.com/reel/Dgz65BNuq4a/",
+    "views": 354,
+    "likes": 7,
+    "comments": 0,
+    "shares": 1,
+    "read_at_et": "2026-12-14T19:14:53.111-05:00"
+   },
+   {
+    "episode": "ep53-edoneill (dup Dec 11)",
+    "label": "Ed O'Neill Got 75 Million Views",
+    "platform": "Instagram @ai.diaries.daily",
+    "url": "https://www.instagram.com/reel/DgzvhUsMEZs/",
+    "views": 0,
+    "likes": 0,
+    "comments": 0,
+    "shares": 0,
+    "read_at_et": "2026-12-14T19:15:08.456-05:00"
+   },
+   {
+    "episode": "ep53-edoneill (Dec 10)",
+    "label": "Ed O'Neill Got 75 Million Views",
+    "platform": "Instagram @ai.diaries.daily",
+    "url": "https://www.instagram.com/reel/Dgy3cgBsbOC/",
+    "views": 346,
+    "likes": 4,
+    "comments": 0,
+    "shares": 0,
+    "read_at_et": "2026-12-14T19:14:53.111-05:00"
+   },
+   {
+    "episode": "ep62",
+    "label": "He Named 'The Day the Music Died.' Today Was His.",
+    "platform": "Instagram @ai.diaries.daily",
+    "url": "https://www.instagram.com/reel/DgyfWcnuaj_/",
+    "views": 0,
+    "likes": 0,
+    "comments": 0,
+    "shares": 0,
+    "read_at_et": "2026-12-14T19:15:20.955-05:00"
+   },
+   {
+    "episode": "ep61",
+    "label": "He Runs Nvidia. His Paycheck Is One Dollar.",
+    "platform": "Instagram @ai.diaries.daily",
+    "url": "https://www.instagram.com/reel/DgxsbTbToJM/",
+    "views": 117,
+    "likes": 0,
+    "comments": 0,
+    "shares": 0,
+    "read_at_et": "2026-12-14T19:15:08.456-05:00"
+   },
+   {
+    "episode": "ep60",
+    "label": "Rick Moranis Waited 40 Years. Dark Helmet Is Back.",
+    "platform": "Instagram @ai.diaries.daily",
+    "url": "https://www.instagram.com/reel/DgxabG_suyG/",
+    "views": 0,
+    "likes": 0,
+    "comments": 0,
+    "shares": 0,
+    "read_at_et": "2026-12-14T19:15:20.955-05:00"
+   },
+   {
+    "episode": "ep59",
+    "label": "Speed Beat a Robot. Sonic Got 10M Views.",
+    "platform": "Instagram @ai.diaries.daily",
+    "url": "https://www.instagram.com/reel/DgxaUn7syJJ/",
+    "views": 127,
+    "likes": 1,
+    "comments": 0,
+    "shares": 0,
+    "read_at_et": "2026-12-14T19:15:08.456-05:00"
+   }
+  ]
+ },
+ "threads": {
+  "account": "@ai.diaries.daily",
+  "followers": 0,
+  "posts": null,
+  "posts_views": [
+   {
+    "episode": "unknown (new Dec 14 Robin Williams Hook repost; episode ID not in caption)",
+    "label": "Robin Williams, never-seen Hook footage, 35 years later (posted Dec 14 5:59 PM ET, caption-verified; second Robin Williams Hook post today)",
+    "platform": "Threads @ai.diaries.daily",
+    "url": "https://www.threads.com/@ai.diaries.daily/post/Dg8lOM9Q-nk",
+    "views": null,
+    "likes": 0,
+    "replies": 0,
+    "read_at_et": "2026-12-14T19:15:34.694-05:00",
+    "reason": "unavailable: impression_count null in top-posts (Dec 7-14, count 26) this pull; likes/replies returned 0"
+   },
+   {
+    "episode": "unknown (new Dec 14 Robin Williams Hook; episode ID not in caption)",
+    "label": "Robin Williams, never-seen Hook footage, 35 years later (posted Dec 14 3:55 PM ET, caption-verified)",
+    "platform": "Threads @ai.diaries.daily",
+    "url": "https://www.threads.com/@ai.diaries.daily/post/Dg8XCq4u42-",
+    "views": null,
+    "likes": 0,
+    "replies": 0,
+    "read_at_et": "2026-12-14T19:15:34.694-05:00",
+    "reason": "unavailable: impression_count null in top-posts (Dec 7-14, count 26) this pull; likes/replies returned 0; views also null at 17:15 ET Dec 14"
+   },
+   {
+    "episode": "unknown (new Dec 14 Cooper Kupp TD; episode ID not in caption)",
+    "label": "Short? Touchdown. Kupp caught it over the line, replay flipped the call (posted Dec 14 12:24 PM ET, caption-verified)",
+    "platform": "Threads @ai.diaries.daily",
+    "url": "https://www.threads.com/@ai.diaries.daily/post/Dg7-3PguKwX",
+    "views": 3,
+    "likes": 0,
+    "replies": 0,
+    "read_at_et": "2026-12-14T19:15:34.694-05:00"
+   },
+   {
+    "episode": "unknown (new Dec 14 LeBron hole-in-one; episode ID not in caption)",
+    "label": "LeBron sprinted to the green after his first career hole-in-one, 'LeAce James' (posted Dec 14 10:44 AM ET, caption-verified)",
+    "platform": "Threads @ai.diaries.daily",
+    "url": "https://www.threads.com/@ai.diaries.daily/post/Dg7zcrwwpp3",
+    "views": null,
+    "likes": 0,
+    "replies": 0,
+    "read_at_et": "2026-12-14T19:15:34.694-05:00",
+    "reason": "unavailable: impression_count null in top-posts (Dec 7-14, count 26) this pull; likes/replies returned 0; views also null at 17:15 ET Dec 14"
+   },
+   {
+    "episode": "ep76",
+    "label": "Josh Allen passes Jim Kelly, then goes down short ON PURPOSE (posted Dec 14 7:29 AM ET)",
+    "platform": "Threads @ai.diaries.daily",
+    "url": "https://www.threads.com/@ai.diaries.daily/post/Dg7dKH9zloc",
+    "views": 11,
+    "likes": 0,
+    "replies": 0,
+    "read_at_et": "2026-12-14T19:15:34.694-05:00"
+   },
+   {
+    "episode": "ep75",
+    "label": "1,099 days. Army finally beat Navy 27-24. (posted Dec 13 5:00 PM ET)",
+    "platform": "Threads @ai.diaries.daily",
+    "url": "https://www.threads.com/@ai.diaries.daily/post/Dg55s2NsQC8",
+    "views": 3,
+    "likes": 0,
+    "replies": 0,
+    "read_at_et": "2026-12-14T19:15:34.694-05:00"
+   },
+   {
+    "episode": "ep73",
+    "label": "Hundreds Lined Up For Punch. He Was 16 Months Old.",
+    "platform": "Threads @ai.diaries.daily",
+    "url": "https://www.threads.com/@ai.diaries.daily/post/Dg5WBMlu-5e",
+    "views": 3,
+    "likes": 0,
+    "replies": 0,
+    "read_at_et": "2026-12-14T19:15:34.694-05:00"
+   },
+   {
+    "episode": "ep74",
+    "label": "83 and 83: Mick Jagger Played De Niro's Wife on SNL",
+    "platform": "Threads @ai.diaries.daily",
+    "url": "https://www.threads.com/@ai.diaries.daily/post/Dg5U4NEu1uG",
+    "views": 8,
+    "likes": 1,
+    "replies": 0,
+    "read_at_et": "2026-12-14T19:15:34.694-05:00"
+   },
+   {
+    "episode": "ep72",
+    "label": "58 Seconds, 2 Knockouts \u2014 Then Joe Rogan Danced",
+    "platform": "Threads @ai.diaries.daily",
+    "url": "https://www.threads.com/@ai.diaries.daily/post/Dg5OWwisOrE",
+    "views": 3,
+    "likes": 0,
+    "replies": 0,
+    "read_at_et": "2026-12-14T19:15:34.694-05:00"
+   },
+   {
+    "episode": "ep71",
+    "label": "RDJ Tried To End Kai's Stream. Kai Lost It.",
+    "platform": "Threads @ai.diaries.daily",
+    "url": "https://www.threads.com/@ai.diaries.daily/post/Dg3UxbzJ7KY",
+    "views": 75,
+    "likes": 0,
+    "replies": 0,
+    "read_at_et": "2026-12-14T19:15:34.694-05:00"
+   },
+   {
+    "episode": "ep68",
+    "label": "Sami Tapped Out. The Ref Never Saw It.",
+    "platform": "Threads @ai.diaries.daily",
+    "url": "https://www.threads.com/@ai.diaries.daily/post/Dg2l9ECMZeh",
+    "views": 6,
+    "likes": 0,
+    "replies": 0,
+    "read_at_et": "2026-12-14T19:15:34.694-05:00"
+   },
+   {
+    "episode": "ep67",
+    "label": "Joshua Beat Fury. The Crowd Booed Anyway.",
+    "platform": "Threads @ai.diaries.daily",
+    "url": "https://www.threads.com/@ai.diaries.daily/post/Dg2gqdXMQuG",
+    "views": null,
+    "likes": 0,
+    "replies": 0,
+    "read_at_et": "2026-12-14T19:15:34.694-05:00",
+    "reason": "unavailable: impression_count null in top-posts (Dec 7-14, count 26) this pull; likes/replies returned 0; views also null at 17:15 ET Dec 14"
+   },
+   {
+    "episode": "ep66",
+    "label": "304 Pounds Just Flattened Deontay Wilder",
+    "platform": "Threads @ai.diaries.daily",
+    "url": "https://www.threads.com/@ai.diaries.daily/post/Dg1Pp0ePpzs",
+    "views": 11,
+    "likes": 0,
+    "replies": 0,
+    "read_at_et": "2026-12-14T19:15:34.694-05:00"
+   },
+   {
+    "episode": "ep65",
+    "label": "Drake Bet $900K on Fury",
+    "platform": "Threads @ai.diaries.daily",
+    "url": "https://www.threads.com/@ai.diaries.daily/post/Dg1DWz3vAyF",
+    "views": null,
+    "likes": 0,
+    "replies": 0,
+    "read_at_et": "2026-12-14T19:15:34.694-05:00",
+    "reason": "unavailable: impression_count null in top-posts (Dec 7-14, count 26) this pull; likes/replies returned 0; not returned at 17:15 ET Dec 14"
+   },
+   {
+    "episode": "ep64",
+    "label": "Punch Held His Toy. Today He Let Go.",
+    "platform": "Threads @ai.diaries.daily",
+    "url": "https://www.threads.com/@ai.diaries.daily/post/Dg0ebDpiByU",
+    "views": 3,
+    "likes": 0,
+    "replies": 0,
+    "read_at_et": "2026-12-14T19:15:34.694-05:00"
+   },
+   {
+    "episode": "ep63",
+    "label": "Lady Gaga Is Witcher 4's Vampire Villain",
+    "platform": "Threads @ai.diaries.daily",
+    "url": "https://www.threads.com/@ai.diaries.daily/post/Dgz65OZunYt",
+    "views": null,
+    "likes": 0,
+    "replies": 0,
+    "read_at_et": "2026-12-14T19:15:34.694-05:00",
+    "reason": "unavailable: impression_count null in top-posts (Dec 7-14, count 26) this pull; likes/replies returned 0; views also null at 17:15 ET Dec 14"
+   },
+   {
+    "episode": "ep53-edoneill (dup Dec 11)",
+    "label": "Ed O'Neill Got 75 Million Views",
+    "platform": "Threads @ai.diaries.daily",
+    "url": "https://www.threads.com/@ai.diaries.daily/post/Dgzvhg6MSqM",
+    "views": 2,
+    "likes": 0,
+    "replies": 0,
+    "read_at_et": "2026-12-14T19:15:34.694-05:00"
+   },
+   {
+    "episode": "ep53-edoneill (Dec 10)",
+    "label": "Ed O'Neill Got 75 Million Views",
+    "platform": "Threads @ai.diaries.daily",
+    "url": "https://www.threads.com/@ai.diaries.daily/post/Dgy3c2IgLWi",
+    "views": 3,
+    "likes": 0,
+    "replies": 0,
+    "read_at_et": "2026-12-14T19:15:34.694-05:00"
+   },
+   {
+    "episode": "ep62",
+    "label": "He Named 'The Day the Music Died.'",
+    "platform": "Threads @ai.diaries.daily",
+    "url": "https://www.threads.com/@ai.diaries.daily/post/DgyfV_0uFCa",
+    "views": null,
+    "likes": null,
+    "replies": null,
+    "read_at_et": "2026-12-14T19:15:34.694-05:00",
+    "reason": "unavailable: not returned in top-posts mostViewedContent (Dec 7-14, count 26; 22 returned) this pull; at 17:15 ET Dec 14 views null, likes 0, replies 0"
+   },
+   {
+    "episode": "ep61",
+    "label": "He Runs Nvidia. His Paycheck Is One Dollar.",
+    "platform": "Threads @ai.diaries.daily",
+    "url": "https://www.threads.com/@ai.diaries.daily/post/DgxsbCpzFxD",
+    "views": 1,
+    "likes": 0,
+    "replies": 0,
+    "read_at_et": "2026-12-14T19:15:34.694-05:00"
+   },
+   {
+    "episode": "ep60",
+    "label": "Rick Moranis Waited 40 Years",
+    "platform": "Threads @ai.diaries.daily",
+    "url": "https://www.threads.com/@ai.diaries.daily/post/DgxalXdsWYm",
+    "views": 2,
+    "likes": 0,
+    "replies": 0,
+    "read_at_et": "2026-12-14T19:15:34.694-05:00"
+   },
+   {
+    "episode": "ep59",
+    "label": "Speed Beat a Robot. Sonic Got 10M Views.",
+    "platform": "Threads @ai.diaries.daily",
+    "url": "https://www.threads.com/@ai.diaries.daily/post/DgxacdSsrJJ",
+    "views": 9,
+    "likes": 0,
+    "replies": 0,
+    "read_at_et": "2026-12-14T19:15:34.694-05:00"
+   },
+   {
+    "episode": "ep59 (dup)",
+    "label": "Speed Beat a Robot. Sonic Got 10M Views.",
+    "platform": "Threads @ai.diaries.daily",
+    "url": "https://www.threads.com/@ai.diaries.daily/post/DgxaUY1MZvU",
+    "views": null,
+    "likes": 0,
+    "replies": 0,
+    "read_at_et": "2026-12-14T19:15:34.694-05:00",
+    "reason": "unavailable: impression_count null in top-posts (Dec 7-14, count 26) this pull; likes/replies returned 0; views also null at 17:15 ET Dec 14"
+   }
+  ]
+ },
+ "tiktok": {
+  "account": "@aidiariesdaily",
+  "followers": 3,
+  "likes": null,
+  "metrics_collected_at": "2026-12-12T15:51:53Z",
+  "followers_reason": "WoopSocial stored account analytics latest point 2026-12-07 (stale, collected ~daily); read 2026-12-14T19:14:55-05:00 STALE, not current; public browser followers 33 / likes 1289 / following 2 read 2026-12-14T19:15:00-05:00",
+  "pull_notes": "WoopSocial stored analytics only, pull 2026-12-14 19:14:46-19:14:55 ET for 19:15 ET slot; account id 204632561425580032 verified CONNECTED username aidiariesdaily (only connected account). 20 posts returned (publish range 2026-12-01 to 2026-12-15, limit 100), 0 new since 17:15 ET Dec 14, all prior 20 URLs/order/metrics identical to 17:15 ET pull; metricsCollectedAt unchanged 2026-12-12T15:51:53Z (~56h stale at read, STALE not current), so Robin Williams/Hook/Cooper Kupp/ep77/ep76/ep75/ep73/ep74/ep72/ep71/ep68/Weekly Recap v2 metrics {} unavailable null+reason. Account follower analytics latest point 2026-12-07 value 3, stale. Group Chat/Golden Hour TikTok unclaimed. Public-browser TikTok counts handled separately by parent, not in this WoopSocial-only file. No posting, 0 BulkPublish. | PUBLIC BROWSER: signed-out https://www.tiktok.com/@aidiariesdaily read 2026-12-14T19:15:00-05:00, no CAPTCHA, no sign-in; header 33 Followers, 1289 Likes, 2 Following; grid pinned ep53 + newest 20 (21 rows). WoopSocial metrics_collected_at 2026-12-12T15:51:53Z stale ~56h, never presented as current.",
+  "videos": [
+   {
+    "episode": "unknown (new, unmapped)",
+    "label": "Robin Williams grew up 35 years ago in Hook, and never-before-seen 16mm behind-the-scenes footage just surfaced for the 35th anniversary. Robin cracks up the crew between takes, needles Dustin Hoffman",
+    "platform": "TikTok @aidiariesdaily",
+    "url": "https://www.tiktok.com/@aidiariesdaily/video/7719266235271105805",
+    "views": null,
+    "likes": null,
+    "comments": null,
+    "shares": null,
+    "read_at_et": "2026-12-14T19:14:55-05:00",
+    "reason": "no metrics collected yet (metricsCollectedAt 2026-12-12T15:51:53Z; delivered 2026-12-14T20:56:36Z)"
+   },
+   {
+    "episode": "unknown (new, unmapped)",
+    "label": "Cooper Kupp scored a touchdown that the refs first said was not one. Third-and-goal from the 2, Sam Darnold's pass got tipped by D.J. Reader, Kupp grabbed it over the goal line, Paulson Adebo shoved h",
+    "platform": "TikTok @aidiariesdaily",
+    "url": "https://www.tiktok.com/@aidiariesdaily/video/7719214928795634957",
+    "views": null,
+    "likes": null,
+    "comments": null,
+    "shares": null,
+    "read_at_et": "2026-12-14T19:14:55-05:00",
+    "reason": "no metrics collected yet (metricsCollectedAt 2026-12-12T15:51:53Z; delivered 2026-12-14T17:37:34Z)"
+   },
+   {
+    "episode": "ep77",
+    "label": "LeBron James hit his first career hole-in-one \u2014 a 170-yard ace on the par-3 5th hole, the \"Swale of Sin,\" at Isleworth Golf & Country Club in Windermere, Florida, playing with Grant Hill and Usher. Th",
+    "platform": "TikTok @aidiariesdaily",
+    "url": "https://www.tiktok.com/@aidiariesdaily/video/7719188709651909901",
+    "views": null,
+    "likes": null,
+    "comments": null,
+    "shares": null,
+    "read_at_et": "2026-12-14T19:14:55-05:00",
+    "reason": "no metrics collected yet (metricsCollectedAt 2026-12-12T15:51:53Z; delivered 2026-12-14T15:56:02Z)"
+   },
+   {
+    "episode": "ep76",
+    "label": "Josh Allen broke Jim Kelly's franchise record, then refused to score.",
+    "platform": "TikTok @aidiariesdaily",
+    "url": "https://www.tiktok.com/@aidiariesdaily/video/7719138804715638029",
+    "views": null,
+    "likes": null,
+    "comments": null,
+    "shares": null,
+    "read_at_et": "2026-12-14T19:14:55-05:00",
+    "reason": "no metrics collected yet (metricsCollectedAt 2026-12-12T15:51:53Z; delivered 2026-12-14T12:42:24Z)"
+   },
+   {
+    "episode": "ep75",
+    "label": "Army beat Navy 27-24 in the 127th Army-Navy Game (1,099 Days)",
+    "platform": "TikTok @aidiariesdaily",
+    "url": "https://www.tiktok.com/@aidiariesdaily/video/7718915159988669709",
+    "views": null,
+    "likes": null,
+    "comments": null,
+    "shares": null,
+    "read_at_et": "2026-12-14T19:14:55-05:00",
+    "reason": "no metrics collected yet (metricsCollectedAt 2026-12-12T15:51:53Z)"
+   },
+   {
+    "episode": "ep73",
+    "label": "Hundreds Lined Up For Punch. He Was 16 Months Old.",
+    "platform": "TikTok @aidiariesdaily",
+    "url": "https://www.tiktok.com/@aidiariesdaily/video/7718831581984558349",
+    "views": null,
+    "likes": null,
+    "comments": null,
+    "shares": null,
+    "read_at_et": "2026-12-14T19:14:55-05:00",
+    "reason": "no metrics collected yet (metricsCollectedAt 2026-12-12T15:51:53Z)"
+   },
+   {
+    "episode": "Weekly Recap v2",
+    "label": "Ed O'Neill, Rick Moranis & 18 Moments That Broke the Internet This Week",
+    "platform": "TikTok @aidiariesdaily",
+    "url": "https://www.tiktok.com/@aidiariesdaily",
+    "views": null,
+    "likes": null,
+    "comments": null,
+    "shares": null,
+    "read_at_et": "2026-12-14T19:14:55-05:00",
+    "reason": "no metrics collected yet (metricsCollectedAt 2026-12-12T15:51:53Z)"
+   },
+   {
+    "episode": "ep74",
+    "label": "83 and 83: Mick Jagger Played De Niro's Wife on SNL",
+    "platform": "TikTok @aidiariesdaily",
+    "url": "https://www.tiktok.com/@aidiariesdaily/video/7718829325717441805",
+    "views": null,
+    "likes": null,
+    "comments": null,
+    "shares": null,
+    "read_at_et": "2026-12-14T19:14:55-05:00",
+    "reason": "no metrics collected yet (metricsCollectedAt 2026-12-12T15:51:53Z)"
+   },
+   {
+    "episode": "ep72",
+    "label": "58 Seconds, 2 Knockouts \u2014 Then Joe Rogan Danced",
+    "platform": "TikTok @aidiariesdaily",
+    "url": "https://www.tiktok.com/@aidiariesdaily/video/7718814667442883853",
+    "views": null,
+    "likes": null,
+    "comments": null,
+    "shares": null,
+    "read_at_et": "2026-12-14T19:14:55-05:00",
+    "reason": "no metrics collected yet (metricsCollectedAt 2026-12-12T15:51:53Z)"
+   },
+   {
+    "episode": "ep71",
+    "label": "RDJ Tried To End Kai's Stream. Kai Lost It.",
+    "platform": "TikTok @aidiariesdaily",
+    "url": "https://www.tiktok.com/@aidiariesdaily/video/7718545082634325262",
+    "views": null,
+    "likes": null,
+    "comments": null,
+    "shares": null,
+    "read_at_et": "2026-12-14T19:14:55-05:00",
+    "reason": "no metrics collected yet (metricsCollectedAt 2026-12-12T15:51:53Z)"
+   },
+   {
+    "episode": "ep68",
+    "label": "Sami Tapped Out. The Ref Never Saw It.",
+    "platform": "TikTok @aidiariesdaily",
+    "url": "https://www.tiktok.com/@aidiariesdaily/video/7718484973040274701",
+    "views": null,
+    "likes": null,
+    "comments": null,
+    "shares": null,
+    "read_at_et": "2026-12-14T19:14:55-05:00",
+    "reason": "no metrics collected yet (metricsCollectedAt 2026-12-12T15:51:53Z)"
+   },
+   {
+    "episode": "ep67",
+    "label": "Joshua Beat Fury. The Crowd Booed Anyway.",
+    "platform": "TikTok @aidiariesdaily",
+    "url": "https://www.tiktok.com/@aidiariesdaily/video/7718423354436226318",
+    "views": 728,
+    "likes": 8,
+    "comments": 0,
+    "shares": 0,
+    "read_at_et": "2026-12-14T19:14:55-05:00"
+   },
+   {
+    "episode": "ep66",
+    "label": "304 Pounds Just Flattened Deontay Wilder",
+    "platform": "TikTok @aidiariesdaily",
+    "url": "https://www.tiktok.com/@aidiariesdaily/video/7718240933589945613",
+    "views": 917,
+    "likes": 22,
+    "comments": 3,
+    "shares": 0,
+    "read_at_et": "2026-12-14T19:14:55-05:00"
+   },
+   {
+    "episode": "ep64",
+    "label": "Punch Held His Toy. Today He Let Go.",
+    "platform": "TikTok @aidiariesdaily",
+    "url": "https://www.tiktok.com/@aidiariesdaily/video/7718131938640301326",
+    "views": 1136,
+    "likes": 32,
+    "comments": 2,
+    "shares": 2,
+    "read_at_et": "2026-12-14T19:14:55-05:00"
+   },
+   {
+    "episode": "ep63",
+    "label": "Lady Gaga Is Witcher 4's Vampire Villain",
+    "platform": "TikTok @aidiariesdaily",
+    "url": "https://www.tiktok.com/@aidiariesdaily/video/7718053191283264781",
+    "views": 4564,
+    "likes": 81,
+    "comments": 0,
+    "shares": 11,
+    "read_at_et": "2026-12-14T19:14:55-05:00"
+   },
+   {
+    "episode": "ep53 (Ed O'Neill)",
+    "label": "Ed O'Neill Got 75 Million Views. He Doesn't Know What TikTok Is. (caption opens \"Ed O'Neill has 75 million views on TikTok\u2026\")",
+    "platform": "TikTok @aidiariesdaily",
+    "url": "https://www.tiktok.com/@aidiariesdaily/video/7718024659857362190",
+    "views": 50615,
+    "likes": 174,
+    "comments": 1,
+    "shares": 13,
+    "read_at_et": "2026-12-14T19:14:55-05:00"
+   },
+   {
+    "episode": "ep62",
+    "label": "He Named 'The Day the Music Died.' Today Was His.",
+    "platform": "TikTok @aidiariesdaily",
+    "url": "https://www.tiktok.com/@aidiariesdaily/video/7717854283265281293",
+    "views": 458,
+    "likes": 50,
+    "comments": 1,
+    "shares": 1,
+    "read_at_et": "2026-12-14T19:14:55-05:00"
+   },
+   {
+    "episode": "ep61",
+    "label": "He Runs Nvidia. His Paycheck Is One Dollar.",
+    "platform": "TikTok @aidiariesdaily",
+    "url": "https://www.tiktok.com/@aidiariesdaily/video/7717730554287803662",
+    "views": 169,
+    "likes": 1,
+    "comments": 1,
+    "shares": 0,
+    "read_at_et": "2026-12-14T19:14:55-05:00"
+   },
+   {
+    "episode": "ep60",
+    "label": "Rick Moranis Waited 40 Years. Dark Helmet Is Back.",
+    "platform": "TikTok @aidiariesdaily",
+    "url": "https://www.tiktok.com/@aidiariesdaily/video/7717711380983434510",
+    "views": 363,
+    "likes": 2,
+    "comments": 0,
+    "shares": 1,
+    "read_at_et": "2026-12-14T19:14:55-05:00"
+   },
+   {
+    "episode": "ep59",
+    "label": "Speed Beat a Robot. Sonic Got 10M Views.",
+    "platform": "TikTok @aidiariesdaily",
+    "url": "https://www.tiktok.com/@aidiariesdaily/video/7717710872088562958",
+    "views": 233,
+    "likes": 4,
+    "comments": 0,
+    "shares": 0,
+    "read_at_et": "2026-12-14T19:14:55-05:00"
+   }
+  ],
+  "public_browser": {
+   "source": "tiktok_public_browser",
+   "read_at_et": "2026-12-14T19:15:00-05:00",
+   "followers": 33,
+   "likes": 1289,
+   "following": 2,
+   "url": "https://www.tiktok.com/@aidiariesdaily",
+   "rows": [
+    {
+     "episode": "ep79 (presumed Robin Williams/Hook)",
+     "label": "Robin Williams / Hook behind-the-scenes (new Dec 14, presumed ep79 \u2014 unconfirmed)",
+     "platform": "TikTok @aidiariesdaily",
+     "source": "tiktok_public_browser",
+     "url": "https://www.tiktok.com/@aidiariesdaily/video/7719266235271105805",
+     "views": 10,
+     "views_displayed": "10",
+     "read_at_et": "2026-12-14T19:15:00-05:00"
+    },
+    {
+     "episode": "ep78 (presumed Cooper Kupp)",
+     "label": "Cooper Kupp touchdown/refs",
+     "platform": "TikTok @aidiariesdaily",
+     "source": "tiktok_public_browser",
+     "url": "https://www.tiktok.com/@aidiariesdaily/video/7719214928795634957",
+     "views": 66,
+     "views_displayed": "66",
+     "read_at_et": "2026-12-14T19:15:00-05:00"
+    },
+    {
+     "episode": "ep77",
+     "label": "LeBron hole-in-one",
+     "platform": "TikTok @aidiariesdaily",
+     "source": "tiktok_public_browser",
+     "url": "https://www.tiktok.com/@aidiariesdaily/video/7719188709651909901",
+     "views": 44,
+     "views_displayed": "44",
+     "read_at_et": "2026-12-14T19:15:00-05:00"
+    },
+    {
+     "episode": "ep76",
+     "label": "Josh Allen/Jim Kelly",
+     "platform": "TikTok @aidiariesdaily",
+     "source": "tiktok_public_browser",
+     "url": "https://www.tiktok.com/@aidiariesdaily/video/7719138804715638029",
+     "views": 31,
+     "views_displayed": "31",
+     "read_at_et": "2026-12-14T19:15:00-05:00"
+    },
+    {
+     "episode": "ep75",
+     "label": "Army-Navy",
+     "platform": "TikTok @aidiariesdaily",
+     "source": "tiktok_public_browser",
+     "url": "https://www.tiktok.com/@aidiariesdaily/video/7718915159988669709",
+     "views": 2733,
+     "views_displayed": "2733",
+     "read_at_et": "2026-12-14T19:15:00-05:00"
+    },
+    {
+     "episode": "ep73",
+     "label": "Punch zoo flowers",
+     "platform": "TikTok @aidiariesdaily",
+     "source": "tiktok_public_browser",
+     "url": "https://www.tiktok.com/@aidiariesdaily/video/7718831581984558349",
+     "views": 4881,
+     "views_displayed": "4881",
+     "read_at_et": "2026-12-14T19:15:00-05:00"
+    },
+    {
+     "episode": "ep74",
+     "label": "Mick Jagger SNL",
+     "platform": "TikTok @aidiariesdaily",
+     "source": "tiktok_public_browser",
+     "url": "https://www.tiktok.com/@aidiariesdaily/video/7718829325717441805",
+     "views": 3146,
+     "views_displayed": "3146",
+     "read_at_et": "2026-12-14T19:15:00-05:00"
+    },
+    {
+     "episode": "ep72",
+     "label": "Joe Rogan UFC",
+     "platform": "TikTok @aidiariesdaily",
+     "source": "tiktok_public_browser",
+     "url": "https://www.tiktok.com/@aidiariesdaily/video/7718814667442883853",
+     "views": 717,
+     "views_displayed": "717",
+     "read_at_et": "2026-12-14T19:15:00-05:00"
+    },
+    {
+     "episode": "ep71",
+     "label": "RDJ/Kai Cenat",
+     "platform": "TikTok @aidiariesdaily",
+     "source": "tiktok_public_browser",
+     "url": "https://www.tiktok.com/@aidiariesdaily/video/7718545082634325262",
+     "views": 1013,
+     "views_displayed": "1013",
+     "read_at_et": "2026-12-14T19:15:00-05:00"
+    },
+    {
+     "episode": "ep68",
+     "label": "Sami Zayn/Kevin Owens",
+     "platform": "TikTok @aidiariesdaily",
+     "source": "tiktok_public_browser",
+     "url": "https://www.tiktok.com/@aidiariesdaily/video/7718484973040274701",
+     "views": 1107,
+     "views_displayed": "1107",
+     "read_at_et": "2026-12-14T19:15:00-05:00"
+    },
+    {
+     "episode": "ep67",
+     "label": "Joshua/Fury",
+     "platform": "TikTok @aidiariesdaily",
+     "source": "tiktok_public_browser",
+     "url": "https://www.tiktok.com/@aidiariesdaily/video/7718423354436226318",
+     "views": 2078,
+     "views_displayed": "2078",
+     "read_at_et": "2026-12-14T19:15:00-05:00"
+    },
+    {
+     "episode": "ep66",
+     "label": "Bakole/Wilder",
+     "platform": "TikTok @aidiariesdaily",
+     "source": "tiktok_public_browser",
+     "url": "https://www.tiktok.com/@aidiariesdaily/video/7718240933589945613",
+     "views": 1011,
+     "views_displayed": "1011",
+     "read_at_et": "2026-12-14T19:15:00-05:00"
+    },
+    {
+     "episode": "ep64",
+     "label": "Punch toy",
+     "platform": "TikTok @aidiariesdaily",
+     "source": "tiktok_public_browser",
+     "url": "https://www.tiktok.com/@aidiariesdaily/video/7718131938640301326",
+     "views": 1205,
+     "views_displayed": "1205",
+     "read_at_et": "2026-12-14T19:15:00-05:00"
+    },
+    {
+     "episode": "ep63",
+     "label": "Lady Gaga Witcher 4",
+     "platform": "TikTok @aidiariesdaily",
+     "source": "tiktok_public_browser",
+     "url": "https://www.tiktok.com/@aidiariesdaily/video/7718053191283264781",
+     "views": 4827,
+     "views_displayed": "4827",
+     "read_at_et": "2026-12-14T19:15:00-05:00"
+    },
+    {
+     "episode": "ep53",
+     "label": "Ed O'Neill (pinned)",
+     "platform": "TikTok @aidiariesdaily",
+     "source": "tiktok_public_browser",
+     "url": "https://www.tiktok.com/@aidiariesdaily/video/7718024659857362190",
+     "views": 121100,
+     "views_displayed": "121.1K",
+     "read_at_et": "2026-12-14T19:15:00-05:00"
+    },
+    {
+     "episode": "ep62",
+     "label": "Don McLean",
+     "platform": "TikTok @aidiariesdaily",
+     "source": "tiktok_public_browser",
+     "url": "https://www.tiktok.com/@aidiariesdaily/video/7717854283265281293",
+     "views": 469,
+     "views_displayed": "469",
+     "read_at_et": "2026-12-14T19:15:00-05:00"
+    },
+    {
+     "episode": "ep61",
+     "label": "Nvidia/Jensen Huang",
+     "platform": "TikTok @aidiariesdaily",
+     "source": "tiktok_public_browser",
+     "url": "https://www.tiktok.com/@aidiariesdaily/video/7717730554287803662",
+     "views": 174,
+     "views_displayed": "174",
+     "read_at_et": "2026-12-14T19:15:00-05:00"
+    },
+    {
+     "episode": "ep60",
+     "label": "Rick Moranis",
+     "platform": "TikTok @aidiariesdaily",
+     "source": "tiktok_public_browser",
+     "url": "https://www.tiktok.com/@aidiariesdaily/video/7717711380983434510",
+     "views": 370,
+     "views_displayed": "370",
+     "read_at_et": "2026-12-14T19:15:00-05:00"
+    },
+    {
+     "episode": "ep59",
+     "label": "IShowSpeed robot race",
+     "platform": "TikTok @aidiariesdaily",
+     "source": "tiktok_public_browser",
+     "url": "https://www.tiktok.com/@aidiariesdaily/video/7717710872088562958",
+     "views": 242,
+     "views_displayed": "242",
+     "read_at_et": "2026-12-14T19:15:00-05:00"
+    },
+    {
+     "episode": "unknown (RIDE promo)",
+     "label": "RIDE book promo",
+     "platform": "TikTok @aidiariesdaily",
+     "source": "tiktok_public_browser",
+     "url": "https://www.tiktok.com/@aidiariesdaily/video/7611545770096987423",
+     "views": 177,
+     "views_displayed": "177",
+     "read_at_et": "2026-12-14T19:15:00-05:00"
+    },
+    {
+     "episode": "unknown (RIDE promo)",
+     "label": "RIDE book promo Amazon",
+     "platform": "TikTok @aidiariesdaily",
+     "source": "tiktok_public_browser",
+     "url": "https://www.tiktok.com/@aidiariesdaily/video/7611351286918794526",
+     "views": 217,
+     "views_displayed": "217",
+     "read_at_et": "2026-12-14T19:15:00-05:00"
+    }
+   ]
+  }
+ },
+ "material_changes": [
+  "ep79 repost context: Hawk3 commit 782603a0cc8b097ae0c334624d245c7b06003391 (2026-12-14T22:37:00Z) 'ep79 fixed letterbox-caption replacement master + Brad delete/repost' \u2014 second Robin Williams/Hook posts ~5:49-5:59 PM ET are the fixed replacement repost; original 3:55 PM posts still live at 19:15 ET pull.",
+  "NEW ep79 duplicate/repost Facebook AiDiariesDaily: Robin Williams / Hook 16mm clip published 2026-12-14T22:59:12Z (5:59 PM ET), views 25, reactions 0, comments 0 https://www.facebook.com/122098816941584868 read 2026-12-14T19:15:04-05:00 (caption identical to the 3:55 PM ET ep79 post https://www.facebook.com/122098705281584868 \u2014 presumed ep79 duplicate/repost, unconfirmed; not labeled ep80)",
+  "NEW gh07 Facebook Golden Hour Rewind: Robin Williams / Hook published 2026-12-14T22:27:09Z (5:27 PM ET), views 112, reactions 2, comments -1 by engagements(1)-reactions(2) formula (engagements lagging; activity comment_count snapshot 0) https://www.facebook.com/122096907381587137 read 2026-12-14T19:15:07-05:00 (episode ID presumed gh07 \u2014 unconfirmed, inferred from sequence after gh06)",
+  "BREAKOUT gc02 Facebook The Group Chat Replay: views 1154 -> 3729 (+2575 vs 17:15 ET Dec 14 pull), reactions 4 -> 181, comments 1 -> -31 by engagements(150)-reactions(181) formula (engagements lagging reactions; activity comment_count snapshot 6, shares 5) https://www.facebook.com/122099901327581852 read 2026-12-14T19:15:06-05:00",
+  "ep74 Facebook AiDiariesDaily: views 1326 -> 1922 (+596 vs 17:15 ET Dec 14 pull), reactions 18 -> 34, comments 2 -> -3 by engagements(31)-reactions(34) formula (engagements lagging reactions; activity comment_count snapshot 6) https://www.facebook.com/122097448899584868 read 2026-12-14T19:15:04-05:00",
+  "gc06 Facebook The Group Chat Replay: views 15 -> 193 (+178 vs 17:15 ET Dec 14 pull), reactions 0 -> 2, comments 0 -> 1 https://www.facebook.com/122100736287581852 read 2026-12-14T19:15:06-05:00",
+  "gc05 Facebook The Group Chat Replay: views 105 -> 235 (+130 vs 17:15 ET Dec 14 pull), comments 0 -> 1 https://www.facebook.com/122100701385581852 read 2026-12-14T19:15:06-05:00",
+  "ep79 Facebook AiDiariesDaily: views 11 -> 133 (+122 vs 17:15 ET Dec 14 pull) https://www.facebook.com/122098705281584868 read 2026-12-14T19:15:04-05:00",
+  "gh05 Facebook Golden Hour Rewind: views 124 -> 235 (+111 vs 17:15 ET Dec 14 pull), reactions 2 -> 3 https://www.facebook.com/122096580615587137 read 2026-12-14T19:15:07-05:00",
+  "ep78 Facebook AiDiariesDaily: views 271 -> 335 (+64 vs 17:15 ET Dec 14 pull) https://www.facebook.com/122098554693584868 read 2026-12-14T19:15:04-05:00",
+  "gc03 Facebook The Group Chat Replay: views 164 -> 216 (+52 vs 17:15 ET Dec 14 pull) https://www.facebook.com/122100442869581852 read 2026-12-14T19:15:06-05:00",
+  "gh03 Facebook Golden Hour Rewind: views 380 -> 398 (+18 vs 17:15 ET Dec 14 pull) https://www.facebook.com/122096580393587137 read 2026-12-14T19:15:07-05:00",
+  "Followers vs 17:15 ET Dec 14: AiDiariesDaily 26 unchanged, Golden Hour Rewind 2 unchanged, The Group Chat Replay 1 -> 2 (+1) (read 2026-12-14T19:15:03-05:00 AiDiariesDaily, 2026-12-14T19:15:05-05:00 The Group Chat Replay, 2026-12-14T19:15:07-05:00 Golden Hour Rewind).",
+  "All other mapped rows moved <10 views or were unchanged vs 17:15 ET Dec 14 pull (gh04 +8, gh02 +4, ep76 +3, gh06 +1, rest +0); no previously-returned row disappeared this cycle; no new The Group Chat Replay post since 17:15 ET.",
+  "NEW since 17:15 ET Dec 14: second Robin Williams Hook post on both surfaces (episode ID not in caption) \u2014 Instagram posted Dec 14 5:49 PM ET, views 154, likes 2, comments 0, shares 0, https://www.instagram.com/reel/Dg8kEsOJG7m/ ; Threads posted Dec 14 5:59 PM ET, views null/unavailable (impression_count null), likes 0, replies 0, https://www.threads.com/@ai.diaries.daily/post/Dg8lOM9Q-nk ; IG post_count 21 -> 22, Threads post_count 25 -> 26; the 3:55 PM ET Robin Williams Hook posts remain live on both surfaces (IG views 138 unchanged, Threads views null)",
+  "Instagram ep74 views 695 -> 706 (+11), likes 29, comments 2, shares 8 \u2014 https://www.instagram.com/reel/Dg5U3uNOt8u/ ; BREAKOUT CHECK: 706 exceeds 5x all-22-reels median (138.5; 5x=692.5), but remains below 5x nonzero-reels median (142; 5x=710) \u2014 flag per all-reels median definition",
+  "Instagram ep53-edoneill (Dec 10) views 344 -> 346 (+2), likes 4 \u2014 https://www.instagram.com/reel/Dgy3cgBsbOC/ ; ep75 views 169 -> 170 (+1), likes 7 \u2014 https://www.instagram.com/reel/Dg5i6DQPHmG/",
+  "Instagram all other 18 prior reels unchanged vs 17:15 ET Dec 14 (7 still at measured 0 views); IG total views across 22 rows = 3,098 (was 2,930 across 21)",
+  "Threads all 22 prior posts unchanged in returned views/likes/replies vs 17:15 ET Dec 14 (ep71 still leads at 75, ep76/ep66 11, ep74 8 likes 1); known-views sum across 15 non-null rows = 143 (unchanged); 8 of 23 rows views null/unavailable (new Robin Williams Hook repost, 3:55 PM Robin Williams Hook, LeBron, ep67, ep65, ep63, ep62, ep59 dup)",
+  "Threads ep65 returned this pull with impression_count null, likes 0, replies 0 (not returned at 17:15 ET Dec 14) \u2014 https://www.threads.com/@ai.diaries.daily/post/Dg1DWz3vAyF ; Threads ep62 not returned in top-posts mostViewedContent this pull (22 returned, count 26) \u2014 views/likes/replies null+reason this pull, was views null/likes 0/replies 0 at 17:15 ET Dec 14 \u2014 https://www.threads.com/@ai.diaries.daily/post/DgyfV_0uFCa",
+  "Followers unchanged: Instagram @ai.diaries.daily 7, Threads @ai.diaries.daily 0 (accounts; profile follower_count null); Group Chat Threads @thegroupchatreplay post_count 10 (unchanged), follower_count null, and Golden Hour Threads @goldenhourrewinddaily post_count 16 -> 17, follower_count null, via user-profile, owner views unavailable (only @ai.diaries.daily connected)",
+  "No new TikTok posts since 17:15 ET Dec 14 and no metric changes on prior 20 rows; metricsCollectedAt unchanged 2026-12-12T15:51:53Z (~56h stale at read - STALE, not current); WoopSocial followers unchanged at 3 (latest point 2026-12-07, stale)",
+  "ep78 (presumed Cooper Kupp) TikTok public_browser: 43 -> 66 displayed https://www.tiktok.com/@aidiariesdaily/video/7719214928795634957 read 2026-12-14T19:15:00-05:00",
+  "ep75 TikTok public_browser: 2723 -> 2733 displayed https://www.tiktok.com/@aidiariesdaily/video/7718915159988669709 read 2026-12-14T19:15:00-05:00",
+  "ep73 TikTok public_browser: 4865 -> 4881 displayed https://www.tiktok.com/@aidiariesdaily/video/7718831581984558349 read 2026-12-14T19:15:00-05:00",
+  "ep74 TikTok public_browser: 3063 -> 3146 displayed https://www.tiktok.com/@aidiariesdaily/video/7718829325717441805 read 2026-12-14T19:15:00-05:00",
+  "ep53 TikTok public_browser: 119.8K -> 121.1K displayed https://www.tiktok.com/@aidiariesdaily/video/7718024659857362190 read 2026-12-14T19:15:00-05:00"
+ ],
+ "breakouts_5x_median": [
+  {
+   "episode": "ep74",
+   "surface": "Facebook AiDiariesDaily",
+   "views": 1922,
+   "surface_median": 300.0,
+   "url": "https://www.facebook.com/122097448899584868",
+   "status": "NEW above 5x median at 19:15 ET pull ; read 2026-12-14T19:15:04-05:00"
+  },
+  {
+   "episode": "ep72",
+   "surface": "Facebook AiDiariesDaily",
+   "views": 3337,
+   "surface_median": 300.0,
+   "url": "https://www.facebook.com/122097416223584868",
+   "status": "pre-existing above 5x median (also at 17:15 ET pull) ; read 2026-12-14T19:15:04-05:00"
+  },
+  {
+   "episode": "ep56",
+   "surface": "Facebook AiDiariesDaily",
+   "views": 41746,
+   "surface_median": 300.0,
+   "url": "https://www.facebook.com/122094546669584868",
+   "status": "pre-existing above 5x median (also at 17:15 ET pull) ; read 2026-12-14T19:15:04-05:00"
+  },
+  {
+   "episode": "ep53",
+   "surface": "Facebook AiDiariesDaily",
+   "views": 3084,
+   "surface_median": 300.0,
+   "url": "https://facebook.com/reel/1207298651963453/",
+   "status": "pre-existing above 5x median (also at 17:15 ET pull) ; read 2026-12-14T19:15:04-05:00"
+  },
+  {
+   "episode": "gc02",
+   "surface": "Facebook The Group Chat Replay",
+   "views": 3729,
+   "surface_median": 225.5,
+   "url": "https://www.facebook.com/122099901327581852",
+   "status": "pre-existing above 5x median (also at 17:15 ET pull) ; read 2026-12-14T19:15:06-05:00"
+  },
+  {
+   "episode": "ep74",
+   "surface": "Instagram @ai.diaries.daily",
+   "views": 706,
+   "surface_median": 138.5,
+   "url": "https://www.instagram.com/reel/Dg5U3uNOt8u/",
+   "status": "pre-existing above 5x median (also at 17:15 ET pull) ; read 2026-12-14T19:14:53.111-05:00"
+  },
+  {
+   "episode": "ep71",
+   "surface": "Threads @ai.diaries.daily",
+   "views": 75,
+   "surface_median": 3,
+   "url": "https://www.threads.com/@ai.diaries.daily/post/Dg3UxbzJ7KY",
+   "status": "pre-existing above 5x median (also at 17:15 ET pull) ; read 2026-12-14T19:15:34.694-05:00"
+  },
+  {
+   "episode": "ep73",
+   "surface": "TikTok @aidiariesdaily (tiktok_public_browser)",
+   "views": 4881,
+   "surface_median": 717,
+   "url": "https://www.tiktok.com/@aidiariesdaily/video/7718831581984558349",
+   "status": "pre-existing above 5x median (also at 17:15 ET pull) ; read 2026-12-14T19:15:00-05:00"
+  },
+  {
+   "episode": "ep63",
+   "surface": "TikTok @aidiariesdaily (tiktok_public_browser)",
+   "views": 4827,
+   "surface_median": 717,
+   "url": "https://www.tiktok.com/@aidiariesdaily/video/7718053191283264781",
+   "status": "pre-existing above 5x median (also at 17:15 ET pull) ; read 2026-12-14T19:15:00-05:00"
+  },
+  {
+   "episode": "ep53",
+   "surface": "TikTok @aidiariesdaily (tiktok_public_browser)",
+   "views": 121100,
+   "surface_median": 717,
+   "url": "https://www.tiktok.com/@aidiariesdaily/video/7718024659857362190",
+   "status": "pre-existing above 5x median (also at 17:15 ET pull) ; read 2026-12-14T19:15:00-05:00"
+  }
+ ],
+ "duplicates": [
+  {
+   "episode": "ep75",
+   "platform": "facebook",
+   "keep_url": "https://www.facebook.com/122097691137584868",
+   "delete_url": "https://www.facebook.com/122097692511584868",
+   "status": "duplicate deleted/not returned in insights at 19:15 ET Dec 14 pull; keep-copy live (see facebook rows)"
+  }
+ ],
+ "unreachable": [
+  {
+   "surface": "instagram @thegroupchatreplay",
+   "reason": "login_wall: phone verification, Brad must complete"
+  },
+  {
+   "surface": "instagram Golden Hour",
+   "reason": "not_applicable: permanently disabled, no fresh IG per Brad"
+  },
+  {
+   "surface": "tiktok Group Chat / Golden Hour",
+   "reason": "not_claimed"
+  },
+  {
+   "surface": "threads @thegroupchatreplay / @goldenhourrewinddaily owner views",
+   "reason": "connector holds only @ai.diaries.daily"
+  },
+  {
+   "surface": "snapchat @aidiariesdaily",
+   "reason": "FROZEN per Brad Dec 13; carried forward, 0 BulkPublish calls"
+  },
+  {
+   "surface": "x",
+   "reason": "FROZEN per Brad Dec 13"
+  }
+ ],
+ "ig_threads_pull_notes": "19:15 ET Dec 14 slot, actual pull 19:14-19:15 ET Dec 14. Only @ai.diaries.daily connected on Instagram and Threads (verified via accounts). IG profile post_count 22 (was 21), followers 7 read 2026-12-14T19:14:45.526-05:00; insights-media-list reels last_30_days sort views, 3 pages (10+10+2), 22 rows, no next_cursor after page 3; 1 new reel since 17:15 ET Dec 14 (second Robin Williams Hook post, posted 5:49 PM ET). Threads profile post_count 26 (was 25), follower_count null in profile but 0 in accounts (prior 0), read 2026-12-14T19:14:45.625-05:00; top-posts Dec 7-14 count 26 America/New_York returned 22 most-viewed (incl. 7 with impression_count null; ep62 not returned) + 3 most-liked (subset), read 2026-12-14T19:15:34.694-05:00; 1 new post since 17:15 ET Dec 14 (second Robin Williams Hook post, posted 5:59 PM ET, views null). Golden Hour IG: not applicable (permanently disabled, no fresh IG per Brad). Group Chat IG @thegroupchatreplay: phone-walled/blocked verification, login not attempted, unavailable. Group Chat Threads @thegroupchatreplay (post_count 10, unchanged, follower_count null, read 2026-12-14T19:15:46.943-05:00) and Golden Hour Threads @goldenhourrewinddaily (post_count 17, was 16, follower_count null, read 2026-12-14T19:15:47.058-05:00) owner views/followers: unavailable via connector (only @ai.diaries.daily connected; user-profile returns follower_count null). Account insights only; no estimates/public counts.",
+ "surface_medians": {
+  "Facebook AiDiariesDaily": 300.0,
+  "Facebook Golden Hour Rewind": 277,
+  "Facebook The Group Chat Replay": 225.5,
+  "Instagram @ai.diaries.daily": 138.5,
+  "Threads @ai.diaries.daily": 3,
+  "TikTok @aidiariesdaily (tiktok_public_browser)": 717,
+  "TikTok @aidiariesdaily (WoopSocial stale)": 728
+ },
+ "total_views": {
+  "computed_at_et": "2026-12-14T19:15:00-05:00",
+  "scope": "Sum of per-video views in this pull (last 7 days + material older movers as listed); TikTok = tiktok_public_browser newest 21 incl pinned ep53, displayed rounded counts (e.g. 121.1K=121100); stale WoopSocial TikTok rows excluded to avoid double-count; deleted/unavailable null rows excluded; YouTube not in this pull (unavailable); Group Chat IG phone-walled, Golden Hour IG none, GC/GH Threads owner views unavailable, GC/GH TikTok unclaimed, X/Snapchat frozen",
+  "grand_total_all_surfaces": 211135,
+  "by_platform": {
+   "TikTok @aidiariesdaily (public_browser)": 145618,
+   "Facebook (all brands)": 62276,
+   "Instagram @ai.diaries.daily": 3098,
+   "Threads @ai.diaries.daily": 143,
+   "YouTube": null
+  },
+  "by_brand_surface": {
+   "Facebook AiDiariesDaily": 56076,
+   "Facebook Golden Hour Rewind": 1827,
+   "Facebook The Group Chat Replay": 4373,
+   "Instagram @ai.diaries.daily": 3098,
+   "Threads @ai.diaries.daily": 143,
+   "TikTok @aidiariesdaily (public_browser)": 145618
+  },
+  "by_brand": {
+   "AiDiariesDaily": 204935,
+   "Golden Hour Rewind": 1827,
+   "The Group Chat Replay": 4373
+  },
+  "videos_counted": {
+   "facebook": 35,
+   "instagram": 22,
+   "threads": 15,
+   "tiktok_public": 21
+  },
+  "youtube_reason": "not included in owner-insights pull; no YouTube total available this run"
+ }
+}
