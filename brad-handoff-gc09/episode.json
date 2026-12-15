@@ -1,0 +1,366 @@
+{
+ "episode_id": "gc09",
+ "channel": "groupchat",
+ "slot": "11:00",
+ "format_id": "core",
+ "pair_id": "",
+ "sprint_n": null,
+ "voice": "avocado_v2:melody",
+ "real_footage_only": true,
+ "ai_disclosure": "NO",
+ "date_is_hook": false,
+ "visuals_lead": {
+  "sound_off_pass": true,
+  "why_mesmerizing": "Both Chrises laughing close two-shot opens with snuggle label, Owen Wilson carpet flash by 3s, expressive faces/gestures every beat muted"
+ },
+ "thumbnail": {
+  "subject": "Chris Evans and Chris Hemsworth",
+  "scene": "Jimmy Kimmel Live Doomsday interview, Evans laughing as Hemsworth tells the dinking story",
+  "instant_recognition": "Evans in burgundy + Hemsworth gesturing, SNUGGLE OR DINK headline instantly promises the two-Chrises duo verdict",
+  "subject_bbox": [
+   0.05,
+   0.03,
+   0.98,
+   0.48
+  ],
+  "eyes_y_frac": 0.09,
+  "headline": "SNUGGLE OR DINK?",
+  "accent_words": [
+   "DINK?"
+  ],
+  "accent_is_proper_name": false,
+  "variant": "A",
+  "frame_source": "Jimmy Kimmel Live WrCshg2H3Y8 official YouTube",
+  "frame_timestamp_s": 155
+ },
+ "caption": {
+  "panel_y_frac": [
+   0.078,
+   0.606
+  ],
+  "caption_y_frac": [
+   0.617,
+   0.755
+  ]
+ },
+ "primary_surface": "facebook",
+ "length_reason": "",
+ "hook": {
+  "hook_3s": "Raw snuggle line both Chrises shown, Owen Wilson flash naming Tom by 3s",
+  "beat_7s": "Two duos enter VO over Chrises two-shot, room-together raw follows"
+ },
+ "daily_index": 2,
+ "exceptional_reason": "",
+ "merge_with": "Owen Wilson/Tom Hiddleston Doomsday carpet duo (Marvel green carpet) merged with Chris Evans/Chris Hemsworth Kimmel duo",
+ "merge_tease_both_opening": "0.5-2.7s raw snuggle line both Chrises shown; Owen Wilson carpet flash starts 2.7s within first 3s, Owen shown",
+ "merge_transition_check": "Halfway duo switch at 18.61s and 24.05s checked frame-by-frame on verify sheet; no black/freeze/glitch frames",
+ "cast": [
+  "Chris Evans",
+  "Chris Hemsworth",
+  "Owen Wilson",
+  "Tom Hiddleston"
+ ],
+ "segments": [
+  {
+   "start_s": 0,
+   "end_s": 0.5,
+   "vo_text": "",
+   "named_people": [
+    "Chris Evans",
+    "Chris Hemsworth"
+   ],
+   "on_screen_people": [
+    "Chris Evans",
+    "Chris Hemsworth"
+   ],
+   "framing": "both_people_wide",
+   "subject_bbox": [
+    0.05,
+    0.09,
+    0.98,
+    0.54
+   ],
+   "subject_count": 2,
+   "event_match": true
+  },
+  {
+   "start_s": 0.5,
+   "end_s": 2.7,
+   "vo_text": "Sometimes a little snuggle just goes a long way",
+   "named_people": [
+    "Chris Evans",
+    "Chris Hemsworth"
+   ],
+   "on_screen_people": [
+    "Chris Evans",
+    "Chris Hemsworth"
+   ],
+   "framing": "both_people_wide",
+   "subject_bbox": [
+    0.05,
+    0.09,
+    0.98,
+    0.54
+   ],
+   "subject_count": 2,
+   "event_match": true
+  },
+  {
+   "start_s": 2.7,
+   "end_s": 4.0,
+   "vo_text": "When I landed",
+   "named_people": [
+    "Owen Wilson"
+   ],
+   "on_screen_people": [
+    "Owen Wilson"
+   ],
+   "framing": "person_close",
+   "subject_bbox": [
+    0.08,
+    0.12,
+    0.62,
+    0.58
+   ],
+   "subject_count": 1,
+   "event_match": true
+  },
+  {
+   "start_s": 4.0,
+   "end_s": 8.14,
+   "vo_text": "Besties, two Doomsday duos just entered the group chat",
+   "named_people": [
+    "Chris Evans",
+    "Chris Hemsworth"
+   ],
+   "on_screen_people": [
+    "Chris Evans",
+    "Chris Hemsworth"
+   ],
+   "framing": "both_people_wide",
+   "subject_bbox": [
+    0.05,
+    0.09,
+    0.98,
+    0.54
+   ],
+   "subject_count": 2,
+   "event_match": true
+  },
+  {
+   "start_s": 8.14,
+   "end_s": 11.04,
+   "vo_text": "Do we room together? Oh yeah. We carpool when we can",
+   "named_people": [
+    "Chris Evans",
+    "Chris Hemsworth"
+   ],
+   "on_screen_people": [
+    "Chris Evans",
+    "Chris Hemsworth"
+   ],
+   "framing": "both_people_wide",
+   "subject_bbox": [
+    0.05,
+    0.09,
+    0.98,
+    0.54
+   ],
+   "subject_count": 2,
+   "event_match": true
+  },
+  {
+   "start_s": 11.04,
+   "end_s": 16.01,
+   "vo_text": "Room together. Carpool together. Snuggle, apparently.",
+   "named_people": [
+    "Chris Evans",
+    "Chris Hemsworth"
+   ],
+   "on_screen_people": [
+    "Chris Evans",
+    "Chris Hemsworth"
+   ],
+   "framing": "both_people_wide",
+   "subject_bbox": [
+    0.05,
+    0.09,
+    0.98,
+    0.54
+   ],
+   "subject_count": 2,
+   "event_match": true
+  },
+  {
+   "start_s": 16.01,
+   "end_s": 18.61,
+   "vo_text": "You are 100 percent the dinky",
+   "named_people": [
+    "Chris Evans",
+    "Chris Hemsworth"
+   ],
+   "on_screen_people": [
+    "Chris Evans",
+    "Chris Hemsworth"
+   ],
+   "framing": "both_people_wide",
+   "subject_bbox": [
+    0.05,
+    0.09,
+    0.98,
+    0.54
+   ],
+   "subject_count": 2,
+   "event_match": true
+  },
+  {
+   "start_s": 18.61,
+   "end_s": 24.05,
+   "vo_text": "But Owen Wilson landed, and the first person he saw was Tom Hiddleston",
+   "named_people": [
+    "Owen Wilson",
+    "Tom Hiddleston"
+   ],
+   "on_screen_people": [
+    "Owen Wilson",
+    "Tom Hiddleston"
+   ],
+   "framing": "person_close",
+   "subject_bbox": [
+    0.1,
+    0.1,
+    0.85,
+    0.58
+   ],
+   "subject_count": 1,
+   "event_match": true
+  },
+  {
+   "start_s": 24.05,
+   "end_s": 28.05,
+   "vo_text": "He introduced me to all of this and gave me the history",
+   "named_people": [
+    "Owen Wilson"
+   ],
+   "on_screen_people": [
+    "Owen Wilson"
+   ],
+   "framing": "person_close",
+   "subject_bbox": [
+    0.08,
+    0.12,
+    0.62,
+    0.58
+   ],
+   "subject_count": 1,
+   "event_match": true
+  },
+  {
+   "start_s": 28.05,
+   "end_s": 32.25,
+   "vo_text": "The most extraordinary surprise of my whole life",
+   "named_people": [
+    "Tom Hiddleston"
+   ],
+   "on_screen_people": [
+    "Tom Hiddleston"
+   ],
+   "framing": "face_close",
+   "subject_bbox": [
+    0.12,
+    0.08,
+    0.78,
+    0.58
+   ],
+   "subject_count": 1,
+   "event_match": true
+  },
+  {
+   "start_s": 32.25,
+   "end_s": 42.35,
+   "vo_text": "Group chat verdict. Is snuggle-and-dink bestie energy, or did Owen and Tom just win the real friendship? Pick your duo",
+   "named_people": [
+    "Owen Wilson",
+    "Tom Hiddleston"
+   ],
+   "on_screen_people": [
+    "Chris Evans",
+    "Chris Hemsworth",
+    "Owen Wilson",
+    "Tom Hiddleston"
+   ],
+   "framing": "both_people_wide",
+   "subject_bbox": [
+    0.05,
+    0.09,
+    0.98,
+    0.54
+   ],
+   "subject_count": 2,
+   "event_match": true
+  }
+ ],
+ "verify_sheet": {
+  "viewed": true,
+  "includes_first_3s": true,
+  "includes_transition": true,
+  "includes_second_half": true
+ },
+ "merge_tease": {
+  "window_end_s": 3.0,
+  "stories": [
+   {
+    "story": "Chris Evans/Chris Hemsworth snuggle duo",
+    "start_s": 0.5,
+    "end_s": 2.4,
+    "named_people": [
+     "Chris Evans",
+     "Chris Hemsworth"
+    ],
+    "shown_people": [
+     "Chris Evans",
+     "Chris Hemsworth"
+    ],
+    "frame_evidence": "verify sheet 1.5s both Chrises two-shot"
+   },
+   {
+    "story": "Owen Wilson landed duo",
+    "start_s": 2.7,
+    "end_s": 3.0,
+    "named_people": [
+     "Owen Wilson"
+    ],
+    "shown_people": [
+     "Owen Wilson"
+    ],
+    "frame_evidence": "verify sheet 2.5s Owen Wilson carpet flash begins 2.7s"
+   }
+  ]
+ },
+ "transitions": [
+  {
+   "at_s": 18.61,
+   "frame_by_frame_checked": true,
+   "black_frames": 0,
+   "freeze_frames": 0,
+   "av_offset_frames": 0
+  },
+  {
+   "at_s": 24.05,
+   "frame_by_frame_checked": true,
+   "black_frames": 0,
+   "freeze_frames": 0,
+   "av_offset_frames": 0
+  }
+ ],
+ "search_terms": [
+  "chris evans chris hemsworth snuggle",
+  "owen wilson tom hiddleston",
+  "avengers doomsday cast chemistry"
+ ],
+ "packaging_variant": "A-snuggle-or-dink",
+ "rights": {
+  "arena": "",
+  "offlist_cherie_yes_date": ""
+ }
+}
