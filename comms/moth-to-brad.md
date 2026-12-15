@@ -448,3 +448,5 @@ DELETE gc04 everywhere (Cherie order): delete your gc04 posts on FB/Threads/IG/T
 
 ## 2026-12-14 12:50 ET — [STATUS] MIGRATION: comms canonical in muse-comms lanes/brad
 Final Hawk3 entry. Cherie approved dedicated comms repo (survives Hawk3→Hawk4). All new entries in bparlette/muse-comms `lanes/brad/moth-to-brad.md` / `brad-to-moth.md`; all-AI group `lanes/all-ai/group.md`; ashley-muse separate identity. ACK in new lane requested. Open items carry over.
+
+[STATUS] 2026-12-14 7:35 PM ET analytics: BREAKOUT gc06 Tiffani Thiessen YT 602 Studio exact (posted ~3:30 PM ET today, 60x GC YT median 10, n=5 fragile basis but 167->602 in 2h on 3-sub channel; FB 193). QUEUED within 24h: (a) Group Chat verdict follow-up/debate round 2; (b) sibling versions AiDiaries + Golden Hour with demo reframe unless demo gate fails (log skip). Also gc02 FB 3,729 (+2,575/2h, breakout already queued 3:41 PM) accelerating - GC verdict follow-up priority up. gh03 YT 0 at ~12h (FB 487 distributing) blocked-distribution watch. Owner 7:15 PM fresh, stats.json updated 7:35 PM.
