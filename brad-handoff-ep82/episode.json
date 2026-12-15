@@ -1,0 +1,64 @@
+{
+  "episode_id": "ep82",
+  "channel": "aidiaries",
+  "slot": "11:00",
+  "format_id": "core",
+  "pair_id": "",
+  "sprint_n": null,
+  "voice": "avocado_v2:melody",
+  "real_footage_only": true,
+  "ai_disclosure": "NO",
+  "date_is_hook": false,
+  "visuals_lead": {
+    "sound_off_pass": true,
+    "why_mesmerizing": "DK/Hunter grappling close-up frame one, diving INT, Hunter interview face, Aikman stare; faces every beat muted"
+  },
+  "thumbnail": {
+    "subject": "DK Metcalf and Travis Hunter grappling",
+    "scene": "MNF shoving match, Hunter grabbing Metcalf jersey",
+    "instant_recognition": "Two stars locked up close + SENSITIVE? promises Hunter postgame verdict",
+    "subject_bbox": [
+      0.1,
+      0.1,
+      0.95,
+      0.6
+    ],
+    "eyes_y_frac": 0.3,
+    "headline": "SENSITIVE?",
+    "accent_words": [
+      "SENSITIVE?"
+    ],
+    "accent_is_proper_name": false,
+    "variant": "A",
+    "frame_source": "BehindThePlay evJ5LuoiJRE",
+    "frame_timestamp_s": 40
+  },
+  "caption": {
+    "panel_y_frac": [
+      0.125,
+      0.875
+    ],
+    "caption_y_frac": [
+      0.89,
+      0.96
+    ]
+  },
+  "primary_surface": "youtube",
+  "length_reason": "Merged two MNF moments (DK/Hunter + Kelce/McAfee) with two raw-audio beats; 49.7s earned by both stories",
+  "hook": {
+    "hook_3s": "DK Metcalf turned 29, Hunter fight frame one",
+    "beat_7s": "diving interception, one word sensitive"
+  },
+  "daily_index": 2,
+  "exceptional_reason": "",
+  "search_terms": [
+    "dk metcalf travis hunter",
+    "jason kelce troy aikman liability"
+  ],
+  "packaging_variant": "A-sensitive",
+  "rights": {
+    "arena": "",
+    "offlist_cherie_yes_date": ""
+  },
+  "publish": {}
+}
