@@ -4,6 +4,7 @@
 <title>BLACK BRIAN: 76-Second Chaos</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@600;800;900&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="./title-bg.webp" type="image/webp">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#07080d;color:#fff;font-family:Inter,system-ui,sans-serif;touch-action:none;overscroll-behavior:none}
@@ -24,12 +25,30 @@ h1 span{color:#ffb703}.sub{color:#cbd5e1;font-size:14px;line-height:1.45;margin:
 .hint{font-size:11px;color:#94a3b8;line-height:1.5;margin-top:12px}.track{font-size:11px;color:#a7f3d0;min-height:16px;font-weight:800}
 .hidden{display:none!important}.rank{font-family:"Archivo Black";font-size:74px;color:#ffb703;line-height:1;text-shadow:0 5px #78350f}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0}.box{background:#0b101e;border:1px solid #334155;border-radius:14px;padding:10px;text-align:left}.box small{display:block;color:#94a3b8;font-weight:900;font-size:9px;letter-spacing:.08em}.box b{font-size:19px}
+
+/* Title screen matched to the uploaded video: red elf at left, Brian poster at right, wood table below. */
+#title{padding:0;align-items:stretch;justify-content:flex-end;background:#11100f;overflow:hidden}
+#title .titleBg{position:absolute;inset:0;width:100%;height:44dvh;object-fit:cover;object-position:center 42%;display:block;background:#222}
+#title .titleShade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.08) 0,transparent 30%,rgba(12,10,9,.18) 43%,#17120f 52%,#100d0c 100%)}
+#title .card{position:relative;width:100%;max-width:none;margin-top:auto;padding:10px 18px calc(14px + env(safe-area-inset-bottom));border:0;border-top:5px solid #c98a4b;border-radius:0;background:linear-gradient(180deg,rgba(38,29,23,.96),rgba(12,10,9,.99) 34%);box-shadow:0 -18px 42px #000b}
+#title .badge{background:#d71920;box-shadow:0 3px #65090d}
+#title h1{font-size:42px;letter-spacing:.01em;color:#f5f1e8;text-shadow:3px 3px #111,-2px 0 #d71920,0 0 24px #000;transform:rotate(-1deg);margin:9px 0 5px}
+#title h1 span{color:#e11d25}
+#title .sub{font-size:13px;margin-bottom:11px;color:#e7ded2}
+#title .big{padding:14px;margin:7px 0}
+#title .play{background:linear-gradient(#e8262e,#9f0d16);box-shadow:0 6px #4d0509,inset 0 1px #fff8}
+#title .load{background:linear-gradient(#e0aa62,#a96f35);color:#241407}
+#title .chips{margin-top:9px}
+#title .chip{background:#211a16;border-color:#6b5542}
+#title .chip.on{background:#e9e2d5;color:#17120f;border-color:#d71920}
+#title .hint{margin-top:8px;color:#cbbda9}
+@media(max-height:700px){#title .titleBg{height:39dvh}#title h1{font-size:36px}#title .sub{display:none}#title .hint{display:none}}
 #toast{left:50%;bottom:calc(190px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#0f172af2;border:1px solid #ffb703;border-radius:999px;padding:9px 13px;font-size:12px;font-weight:900;white-space:nowrap}
 </style></head><body>
 <div id="wrap"><canvas id="cv"></canvas></div>
 <div class="ui" id="topBtns"><button class="mini" id="pauseBtn">❚❚</button><button class="mini" id="muteBtn">SOUND ON</button></div>
 
-<section class="ui panel" id="title"><div class="card">
+<section class="ui panel" id="title"><picture><source srcset="./title-bg.webp" type="image/webp"><img class="titleBg" src="./title-bg.gif" alt="Animated scene from the Black Brian video: a red elf beside Brian’s poster on a wood table" fetchpriority="high"></picture><div class="titleShade"></div><div class="card">
 <div class="badge">76-SECOND RHYTHM GAUNTLET</div>
 <h1>BLACK<br><span>BRIAN</span></h1>
 <p class="sub">Blast Scott with warm soda, rescue the yard boots, shout at Brad’s, then tear through Laurel in the ’87 Celica GT.</p>
