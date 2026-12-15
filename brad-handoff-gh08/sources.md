@@ -1,0 +1,3 @@
+- NBC YouTube dZywK1s5tcw (NBC100 Cheers/Frasier/Good Place reunion, Dec 10 2026 special, clip Dec 11 2026)
+- Parade Dec 11 2026; USA Today Dec 10 2026 live updates; JoBlo Dec 11 2026 (1.5M views/day pace reported by Trari Dec 12)
+- Cheers finale May 20, 1993 (33 years to Dec 2026)
