@@ -1,0 +1,9 @@
+- Rotten Tomatoes Classic Trailers UsOnSlh7Lns "Young Frankenstein (1974) Trailer #1 | Movieclips Classic Trailers" (~217K views at pick) — Wilder wild-hair lab visual + thumbnail A frame, audio stripped
+- JoBlo Movie Clips nx8LjVmoSZk "YOUNG FRANKENSTEIN Frau Blucher Clip (1974)" (~1.6M views) — Frau Blucher raw dialogue + horse neigh
+- Movie Clips Classics rHetse6nUT8 "Young Frankenstein (1974) - Puttin' On The Ritz" — Ritz top-hat visual only, song audio stripped/muted under Marty
+- Z7L3PcrhnEg "Abby normal scene" (~177K views) — Abby Normal raw beat + Wilder lab visual
+- 5Pr36CANB04 "Young Frankenstein - What Hump?" (~339K views) — Fronkensteen + What hump raw beats
+- Good Morning America oea2cZgbcYU "Mel Brooks at 100 has no plans to retire" (~116K views) — Brooks at 100 faces, chyron cropped out, audio stripped
+- NBC and Peacock LcepVMue328 "Jimmy Fallon and Mel Brooks' Love Letter to Comedy | NBC100" — checked for Brooks voiceover wording, not used in master
+- Facts verified Dec 15, 2026: Young Frankenstein released Dec 15, 1974 (20th Century Fox); Brooks in 2014 called it by far his finest (not funniest) film; Brooks 100, NBC100 prerecorded voiceover Dec 11, 2026 "even when things are bad, laughter gets us through" (People/Parade); Very Young Frankenstein ordered to series at FX May 18, 2026, Zach Galifianakis starring, Brooks executive producer; Gene Wilder died Aug 29, 2016 age 83
+- Viral-check log Dec 15, 2026 14:45 ET recheck: RDJ Walk of Fame star no clip velocity yet, Narnia trailer trending-hard queued AiDiaries 7PM, 3PM nostalgia protected; Young Frankenstein 52nd exact anniversary + Brooks-at-100 merge held from 11AM (gh10 Letterman) to this 3PM core slot

@@ -1,0 +1,368 @@
+{
+ "episode_id": "",
+ "channel": "goldenhour",
+ "slot": "15:00",
+ "format_id": "core",
+ "pair_id": "",
+ "sprint_n": null,
+ "voice": "avocado_v2:vd2_warm_storybook",
+ "real_footage_only": true,
+ "ai_disclosure": "NO",
+ "date_is_hook": true,
+ "visuals_lead": {
+  "sound_off_pass": true,
+  "why_mesmerizing": "Igor wild-eyes Fronkensteen close-up first, Wilder wild-hair lab, Frau Blucher three-shot, Ritz top hats, Brooks laughing at 100; faces every segment muted"
+ },
+ "thumbnail": {
+  "subject": "Gene Wilder",
+  "scene": "Young Frankenstein lab, Frederick wild hair with stethoscope, trailer frame 14s",
+  "instant_recognition": "Wild-haired Gene Wilder fills frame in the lab, IT'S FRONKENSTEEN headline and MEL BROOKS AT 100 kicker promise the anniversary joke",
+  "subject_bbox": [
+   0.08,
+   0.1,
+   0.78,
+   0.56
+  ],
+  "eyes_y_frac": 0.3,
+  "headline": "IT'S FRONKENSTEEN",
+  "accent_words": [
+   "FRONKENSTEEN"
+  ],
+  "accent_is_proper_name": false,
+  "variant": "A",
+  "frame_source": "Rotten Tomatoes Classic Trailers UsOnSlh7Lns clean source frame",
+  "frame_timestamp_s": 14,
+  "first_frame_is_thumbnail": true
+ },
+ "caption": {
+  "panel_y_frac": [
+   0.127,
+   0.655
+  ],
+  "caption_y_frac": [
+   0.719,
+   0.83
+  ]
+ },
+ "primary_surface": "youtube",
+ "length_reason": "48.7s highlights: four raw dialogue beats plus five Marty bridges, anniversary plus Brooks-at-100 merge, no padding",
+ "hook": {
+  "hook_3s": "Raw Igor/Wilder: It's pronounced Fronkensteen, wild-eyes close-up, MEL BROOKS AT 100 label teases second story",
+  "beat_7s": "52 YEARS TODAY Wilder lab into Brooks laughing at 100"
+ },
+ "daily_index": 3,
+ "exceptional_reason": "",
+ "merge_with": "Mel Brooks at 100 still working (NBC100 voiceover Dec 11 2026) plus FX Very Young Frankenstein series",
+ "merge_tease_both_opening": "Frame 1 thumbnail: Wilder lab IT'S FRONKENSTEEN headline (Young Frankenstein 52nd) with MEL BROOKS AT 100 kicker; raw Fronkensteen beat 0.5-4.3s carries MEL BROOKS AT 100 top-letterbox label; Marty names both stories by 12s and Brooks face shown at 8.3s",
+ "merge_transition_check": "Join at 12.2s (Brooks laughing to Frau Blucher raw) and 39.2s checked frame-by-frame in verify sheet and master frames: no black/freeze/glitch frames, audio offset within 1 frame",
+ "cast": [
+  "Gene Wilder",
+  "Mel Brooks",
+  "Marty Feldman",
+  "Peter Boyle",
+  "Cloris Leachman"
+ ],
+ "segments": [
+  {
+   "start_s": 0,
+   "end_s": 4.3,
+   "vo_text": "You're putting me on. No. It's pronounced Fronkensteen.",
+   "named_people": [],
+   "on_screen_people": [
+    "Marty Feldman"
+   ],
+   "framing": "face_close",
+   "subject_bbox": [
+    0.05,
+    0.15,
+    0.95,
+    0.62
+   ],
+   "subject_count": 1,
+   "event_match": true
+  },
+  {
+   "start_s": 4.3,
+   "end_s": 12.21,
+   "vo_text": "Young Frankenstein opened fifty-two years ago today, and Mel Brooks is one hundred and still working.",
+   "named_people": [
+    "Mel Brooks"
+   ],
+   "on_screen_people": [
+    "Gene Wilder",
+    "Mel Brooks"
+   ],
+   "framing": "both_people_wide",
+   "subject_bbox": [
+    0.05,
+    0.15,
+    0.95,
+    0.62
+   ],
+   "subject_count": 2,
+   "event_match": true
+  },
+  {
+   "start_s": 12.21,
+   "end_s": 17.21,
+   "vo_text": "May I present, Frau Blucher.",
+   "named_people": [],
+   "on_screen_people": [
+    "Gene Wilder",
+    "Cloris Leachman",
+    "Teri Garr"
+   ],
+   "framing": "both_people_wide",
+   "subject_bbox": [
+    0.05,
+    0.15,
+    0.95,
+    0.62
+   ],
+   "subject_count": 3,
+   "event_match": true
+  },
+  {
+   "start_s": 17.21,
+   "end_s": 24.19,
+   "vo_text": "He called it by far his finest film. Not his funniest. His finest.",
+   "named_people": [],
+   "on_screen_people": [
+    "Gene Wilder",
+    "Peter Boyle"
+   ],
+   "framing": "both_people_wide",
+   "subject_bbox": [
+    0.05,
+    0.15,
+    0.95,
+    0.62
+   ],
+   "subject_count": 2,
+   "event_match": true
+  },
+  {
+   "start_s": 24.19,
+   "end_s": 28.69,
+   "vo_text": "Abby normal.",
+   "named_people": [],
+   "on_screen_people": [
+    "Marty Feldman",
+    "Gene Wilder"
+   ],
+   "framing": "both_people_wide",
+   "subject_bbox": [
+    0.05,
+    0.15,
+    0.95,
+    0.62
+   ],
+   "subject_count": 2,
+   "event_match": true
+  },
+  {
+   "start_s": 28.69,
+   "end_s": 33.49,
+   "vo_text": "Perhaps I could help you with that hump. What hump?",
+   "named_people": [],
+   "on_screen_people": [
+    "Gene Wilder",
+    "Marty Feldman"
+   ],
+   "framing": "both_people_wide",
+   "subject_bbox": [
+    0.05,
+    0.15,
+    0.95,
+    0.62
+   ],
+   "subject_count": 2,
+   "event_match": true
+  },
+  {
+   "start_s": 33.49,
+   "end_s": 39.23,
+   "vo_text": "Gene Wilder is gone, but Very Young Frankenstein is coming to FX.",
+   "named_people": [
+    "Gene Wilder"
+   ],
+   "on_screen_people": [
+    "Gene Wilder",
+    "Marty Feldman"
+   ],
+   "framing": "both_people_wide",
+   "subject_bbox": [
+    0.05,
+    0.15,
+    0.95,
+    0.62
+   ],
+   "subject_count": 2,
+   "event_match": true
+  },
+  {
+   "start_s": 39.23,
+   "end_s": 45.36,
+   "vo_text": "At one hundred, Brooks says even when things are bad, laughter gets us through.",
+   "named_people": [
+    "Mel Brooks"
+   ],
+   "on_screen_people": [
+    "Mel Brooks",
+    "Gene Wilder",
+    "Peter Boyle"
+   ],
+   "framing": "both_people_wide",
+   "subject_bbox": [
+    0.05,
+    0.15,
+    0.95,
+    0.62
+   ],
+   "subject_count": 2,
+   "event_match": true
+  },
+  {
+   "start_s": 45.36,
+   "end_s": 48.66,
+   "vo_text": "Who did you watch it with the first time?",
+   "named_people": [],
+   "on_screen_people": [
+    "Gene Wilder",
+    "Peter Boyle"
+   ],
+   "framing": "both_people_wide",
+   "subject_bbox": [
+    0.05,
+    0.15,
+    0.95,
+    0.62
+   ],
+   "subject_count": 2,
+   "event_match": true
+  }
+ ],
+ "verify_sheet": {
+  "viewed": true,
+  "includes_first_3s": true,
+  "includes_transition": true,
+  "includes_second_half": true
+ },
+ "merge_tease": {
+  "window_end_s": 3.0,
+  "stories": [
+   {
+    "story": "Young Frankenstein 52nd anniversary Fronkensteen hook",
+    "start_s": 0,
+    "end_s": 3.0,
+    "named_people": [
+     "Gene Wilder"
+    ],
+    "shown_people": [
+     "Gene Wilder",
+     "Marty Feldman"
+    ],
+    "frame_evidence": "verify sheet 0.5s/1.5s/2.5s Igor close-up plus thumbnail frame Wilder lab"
+   },
+   {
+    "story": "Mel Brooks at 100 teased by thumbnail kicker and opening label text",
+    "start_s": 0,
+    "end_s": 3.0,
+    "named_people": [],
+    "shown_people": [
+     "Gene Wilder",
+     "Marty Feldman"
+    ],
+    "frame_evidence": "verify sheet thumbnail frame kicker MEL BROOKS AT 100 and 0.5-2.5s top-letterbox label MEL BROOKS AT 100"
+   }
+  ]
+ },
+ "transitions": [
+  {
+   "at_s": 12.21,
+   "frame_by_frame_checked": true,
+   "black_frames": 0,
+   "freeze_frames": 0,
+   "av_offset_frames": 0
+  },
+  {
+   "at_s": 39.23,
+   "frame_by_frame_checked": true,
+   "black_frames": 0,
+   "freeze_frames": 0,
+   "av_offset_frames": 0
+  }
+ ],
+ "pick_record": {
+  "decided_at": "2026-12-15T14:45:00-05:00",
+  "pick_moment": "Young Frankenstein 52nd exact anniversary merged with Mel Brooks at 100, Golden Hour 15:00 core nostalgia slot",
+  "tiktok_influence": "TikTok Discover/search depth showed Hart/Rock and Narnia as the velocity leaders, but 15:00 is the protected nostalgia core slot: Narnia trending-hard was queued to AiDiaries 19:00, RDJ Walk of Fame star had no clip velocity at 14:45 recheck, so the exact-anniversary Young Frankenstein plus Brooks-at-100 merge stood for Golden Hour despite TikTok's top moments belonging to other slots",
+  "past_learnings_cited": [
+   "tiktok-depth-not-topics",
+   "velocity-not-cumulative"
+  ],
+  "tiktok_reads": [
+   {
+    "reader": "brad",
+    "surface": "search",
+    "read_at": "2026-12-15T13:58:00-05:00",
+    "moments": [
+     {
+      "moment": "Kevin Hart young Rock TikTok @fallontonight wig floral fake teeth",
+      "delta_hr": 22400,
+      "prior_delta_hr": null,
+      "total": 326600,
+      "age_h": 13,
+      "url_or_search_term": "@fallontonight Kevin Hart young Rock"
+     },
+     {
+      "moment": "Narnia trailer RT TikTok clip",
+      "delta_hr": 6800,
+      "prior_delta_hr": null,
+      "total": 42100,
+      "age_h": 4,
+      "url_or_search_term": "Narnia trailer RT TikTok"
+     }
+    ]
+   },
+   {
+    "reader": "moth",
+    "surface": "search",
+    "read_at": "2026-12-15T14:17:00-05:00",
+    "moments": [
+     {
+      "moment": "Kevin Hart young Rock TikTok @fallontonight 333.7K likes",
+      "delta_hr": 22700,
+      "prior_delta_hr": 22400,
+      "total": 333700,
+      "age_h": 13.3,
+      "url_or_search_term": "@fallontonight Kevin Hart young Rock"
+     }
+    ]
+   }
+  ]
+ },
+ "search_terms": [
+  "Young Frankenstein 52 years",
+  "Mel Brooks 100",
+  "its pronounced Fronkensteen",
+  "Frau Blucher",
+  "Very Young Frankenstein FX"
+ ],
+ "packaging_variant": "A its-fronkensteen amber, kicker mel-brooks-at-100",
+ "token_budget": {
+  "stage": "build",
+  "context_tokens": 8000,
+  "tier": "big",
+  "big_reason": "pick already decided at recheck; script, merge tease, thumbnail and voice-video match are judgment calls"
+ },
+ "rights": {
+  "arena": "",
+  "offlist_cherie_yes_date": ""
+ },
+ "phone_verification": "never",
+ "publish": {
+  "youtube_video_id": "HvrQLxpi3lo",
+  "youtube_url": "https://youtube.com/shorts/HvrQLxpi3lo"
+ }
+}
