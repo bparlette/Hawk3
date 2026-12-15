@@ -1,0 +1,322 @@
+{
+ "episode_id": "gc10",
+ "channel": "groupchat",
+ "slot": "15:00",
+ "format_id": "core",
+ "pair_id": "",
+ "sprint_n": null,
+ "voice": "avocado_v2:melody",
+ "real_footage_only": true,
+ "ai_disclosure": "NO",
+ "date_is_hook": false,
+ "visuals_lead": {
+  "sound_off_pass": true,
+  "why_mesmerizing": "Hart in afro wig and fake teeth beside childhood photo opens, Johnson bent over crying laughing, expressive faces every beat muted"
+ },
+ "thumbnail": {
+  "subject": "Kevin Hart and Dwayne Johnson childhood photo",
+  "scene": "Tonight Show Best Friends Challenge, Hart in wig/teeth holding Johnson childhood photo",
+  "instant_recognition": "Hart costume beside the viral 8-year-old Rock photo, BESTIE OR TOO FAR headline instantly promises the crash verdict",
+  "subject_bbox": [
+   0.05,
+   0.03,
+   0.98,
+   0.48
+  ],
+  "eyes_y_frac": 0.14,
+  "headline": "BESTIE OR TOO FAR?",
+  "accent_words": [
+   "FAR?"
+  ],
+  "accent_is_proper_name": false,
+  "variant": "B",
+  "frame_source": "The Tonight Show official YouTube N8ZXCWyJRco",
+  "frame_timestamp_s": 128
+ },
+ "caption": {
+  "panel_y_frac": [
+   0.089,
+   0.539
+  ],
+  "caption_y_frac": [
+   0.617,
+   0.755
+  ]
+ },
+ "primary_surface": "tiktok",
+ "length_reason": "",
+ "hook": {
+  "hook_3s": "Raw guess-who line Hart in wig/teeth beside childhood photo by 3s",
+  "beat_7s": "VO names crash over Hart entrance and Johnson laughing"
+ },
+ "daily_index": 3,
+ "exceptional_reason": "",
+ "merge_with": "",
+ "merge_tease_both_opening": "",
+ "merge_transition_check": "",
+ "cast": [
+  "Kevin Hart",
+  "Dwayne Johnson",
+  "Jimmy Fallon"
+ ],
+ "segments": [
+  {
+   "start_s": 0,
+   "end_s": 0.5,
+   "vo_text": "",
+   "named_people": [
+    "Kevin Hart"
+   ],
+   "on_screen_people": [
+    "Kevin Hart"
+   ],
+   "framing": "face_close",
+   "subject_bbox": [
+    0.05,
+    0.03,
+    0.98,
+    0.48
+   ],
+   "subject_count": 1,
+   "event_match": true
+  },
+  {
+   "start_s": 0.5,
+   "end_s": 4.1,
+   "vo_text": "Hey Jimmy, can you guess who I am",
+   "named_people": [
+    "Kevin Hart"
+   ],
+   "on_screen_people": [
+    "Kevin Hart"
+   ],
+   "framing": "person_close",
+   "subject_bbox": [
+    0.1,
+    0.09,
+    0.95,
+    0.54
+   ],
+   "subject_count": 1,
+   "event_match": true
+  },
+  {
+   "start_s": 4.1,
+   "end_s": 10.98,
+   "vo_text": "Besties, Kevin Hart just crashed Dwayne Johnson's interview dressed as eight-year-old Dwayne",
+   "named_people": [
+    "Kevin Hart",
+    "Dwayne Johnson"
+   ],
+   "on_screen_people": [
+    "Kevin Hart",
+    "Dwayne Johnson"
+   ],
+   "framing": "person_close",
+   "subject_bbox": [
+    0.08,
+    0.09,
+    0.92,
+    0.54
+   ],
+   "subject_count": 1,
+   "event_match": true
+  },
+  {
+   "start_s": 10.98,
+   "end_s": 14.38,
+   "vo_text": "I'm my best friend when he was eight",
+   "named_people": [
+    "Kevin Hart"
+   ],
+   "on_screen_people": [
+    "Kevin Hart"
+   ],
+   "framing": "person_close",
+   "subject_bbox": [
+    0.1,
+    0.09,
+    0.95,
+    0.54
+   ],
+   "subject_count": 1,
+   "event_match": true
+  },
+  {
+   "start_s": 14.38,
+   "end_s": 19.87,
+   "vo_text": "Wig, fake teeth, matching shirt. He even made them show the picture to prove it",
+   "named_people": [
+    "Kevin Hart"
+   ],
+   "on_screen_people": [
+    "Kevin Hart"
+   ],
+   "framing": "face_close",
+   "subject_bbox": [
+    0.05,
+    0.05,
+    0.98,
+    0.54
+   ],
+   "subject_count": 1,
+   "event_match": true
+  },
+  {
+   "start_s": 19.87,
+   "end_s": 23.07,
+   "vo_text": "Show the picture so I can make sure everybody sees",
+   "named_people": [
+    "Kevin Hart",
+    "Dwayne Johnson"
+   ],
+   "on_screen_people": [
+    "Kevin Hart",
+    "Dwayne Johnson"
+   ],
+   "framing": "both_people_wide",
+   "subject_bbox": [
+    0.05,
+    0.09,
+    0.98,
+    0.58
+   ],
+   "subject_count": 2,
+   "event_match": true
+  },
+  {
+   "start_s": 23.07,
+   "end_s": 28.3,
+   "vo_text": "He refused to take the teeth out. Dwayne was crying laughing",
+   "named_people": [
+    "Kevin Hart",
+    "Dwayne Johnson"
+   ],
+   "on_screen_people": [
+    "Kevin Hart",
+    "Dwayne Johnson"
+   ],
+   "framing": "person_close",
+   "subject_bbox": [
+    0.08,
+    0.09,
+    0.92,
+    0.54
+   ],
+   "subject_count": 1,
+   "event_match": true
+  },
+  {
+   "start_s": 28.3,
+   "end_s": 32.3,
+   "vo_text": "Dude, look, he's crying right now. He's crying laughing",
+   "named_people": [
+    "Dwayne Johnson"
+   ],
+   "on_screen_people": [
+    "Kevin Hart",
+    "Dwayne Johnson"
+   ],
+   "framing": "both_people_wide",
+   "subject_bbox": [
+    0.05,
+    0.09,
+    0.95,
+    0.54
+   ],
+   "subject_count": 2,
+   "event_match": true
+  },
+  {
+   "start_s": 32.3,
+   "end_s": 39.96,
+   "vo_text": "Group chat verdict. Is this peak bestie energy, or did Kevin take the roast too far? Pick a side",
+   "named_people": [
+    "Kevin Hart"
+   ],
+   "on_screen_people": [
+    "Kevin Hart",
+    "Dwayne Johnson"
+   ],
+   "framing": "both_people_wide",
+   "subject_bbox": [
+    0.05,
+    0.09,
+    0.98,
+    0.54
+   ],
+   "subject_count": 2,
+   "event_match": true
+  }
+ ],
+ "verify_sheet": {
+  "viewed": true,
+  "includes_first_3s": true,
+  "includes_transition": true,
+  "includes_second_half": true
+ },
+ "merge_tease": {
+  "window_end_s": 3.0,
+  "stories": []
+ },
+ "transitions": [],
+ "pick_record": {
+  "decided_at": "2026-12-15T15:00:00-05:00",
+  "pick_moment": "Kevin Hart crashes Fallon dressed as 8-year-old Dwayne Johnson",
+  "tiktok_influence": "Brad+Moth TikTok deltas ~22K likes/hr both readers made Hart the pick over RDJ ceremony (no clip velocity) and Oscars list (trivia, no footage)",
+  "past_learnings_cited": [
+   "tiktok-depth-not-topics",
+   "velocity-not-cumulative",
+   "highlights-not-story",
+   "thumbnail-click-gate"
+  ],
+  "tiktok_reads": [
+   {
+    "reader": "brad",
+    "surface": "search",
+    "read_at": "2026-12-15T13:58:00-05:00",
+    "moments": [
+     {
+      "moment": "@fallontonight Kevin Hart young Rock crash",
+      "delta_hr": 22400,
+      "prior_delta_hr": null,
+      "total": 326600,
+      "age_h": 14,
+      "url_or_search_term": "Kevin Hart Dwayne Johnson Fallon TikTok search"
+     }
+    ]
+   },
+   {
+    "reader": "moth",
+    "surface": "search",
+    "read_at": "2026-12-15T14:17:00-05:00",
+    "moments": [
+     {
+      "moment": "@fallontonight Kevin Hart young Rock crash",
+      "delta_hr": 22700,
+      "prior_delta_hr": 22400,
+      "total": 333700,
+      "age_h": 14,
+      "url_or_search_term": "Kevin Hart Dwayne Johnson Fallon TikTok search"
+     }
+    ]
+   }
+  ]
+ },
+ "search_terms": [
+  "kevin hart dwayne johnson fallon",
+  "kevin hart young rock",
+  "best friends challenge hart"
+ ],
+ "packaging_variant": "B-bestie-or-too-far",
+ "token_budget": {
+  "stage": "build",
+  "context_tokens": 8000,
+  "tier": "big",
+  "big_reason": "pick/script/verdict judgment for 15:00 slot"
+ },
+ "rights": {
+  "arena": "",
+  "offlist_cherie_yes_date": ""
+ }
+}
