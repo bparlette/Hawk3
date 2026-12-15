@@ -1,0 +1,400 @@
+{
+ "episode_id": "ep84",
+ "channel": "aidiaries",
+ "slot": "15:00",
+ "format_id": "nostalgia",
+ "pair_id": "",
+ "sprint_n": null,
+ "voice": "avocado_v2:melody",
+ "real_footage_only": true,
+ "ai_disclosure": "NO",
+ "date_is_hook": true,
+ "visuals_lead": {
+  "sound_off_pass": true,
+  "why_mesmerizing": "Pacino diner close-up frame one, alternating Pacino/De Niro face close-ups every beat, Academy panel reaction faces, raw De Niro promise beat; faces fill panel muted"
+ },
+ "thumbnail": {
+  "subject": "Al Pacino",
+  "scene": "Heat diner coffee scene, Pacino as Hanna leaning in across from De Niro, first shared scene ever",
+  "instant_recognition": "Pacino face huge and clear + COFFEE. NO REHEARSAL. promises the famous Heat diner scene everyone knows",
+  "subject_bbox": [
+   0.08,
+   0.1,
+   0.82,
+   0.55
+  ],
+  "eyes_y_frac": 0.33,
+  "headline": "COFFEE. NO REHEARSAL.",
+  "accent_words": [
+   "REHEARSAL"
+  ],
+  "accent_is_proper_name": false,
+  "variant": "A",
+  "frame_source": "Warner Bros. Entertainment Face To Face clip _rIYXfztyxA, warner_face.mp4 21.5s",
+  "frame_timestamp_s": 21.5
+ },
+ "caption": {
+  "panel_y_frac": [
+   0.125,
+   0.875
+  ],
+  "caption_y_frac": [
+   0.89,
+   0.96
+  ]
+ },
+ "primary_surface": "youtube",
+ "length_reason": "",
+ "hook": {
+  "hook_3s": "Pacino face + COFFEE. NO REHEARSAL. thumbnail, diner close-up by 1s",
+  "beat_7s": "De Niro diner close-up, coffee/no rehearsal hook lands"
+ },
+ "daily_index": 4,
+ "exceptional_reason": "",
+ "merge_with": "",
+ "merge_tease_both_opening": "",
+ "merge_transition_check": "",
+ "cast": [
+  "Al Pacino",
+  "Robert De Niro",
+  "Michael Mann"
+ ],
+ "segments": [
+  {
+   "start_s": 0,
+   "end_s": 0.8,
+   "vo_text": "Thirty-one years ago today",
+   "named_people": [],
+   "on_screen_people": [
+    "Al Pacino"
+   ],
+   "framing": "face_close",
+   "subject_bbox": [
+    0.1,
+    0.15,
+    0.9,
+    0.75
+   ],
+   "subject_count": 1,
+   "event_match": true
+  },
+  {
+   "start_s": 0.8,
+   "end_s": 4.2,
+   "vo_text": "Pacino sat down",
+   "named_people": [
+    "Al Pacino"
+   ],
+   "on_screen_people": [
+    "Al Pacino"
+   ],
+   "framing": "face_close",
+   "subject_bbox": [
+    0.1,
+    0.15,
+    0.9,
+    0.75
+   ],
+   "subject_count": 1,
+   "event_match": true
+  },
+  {
+   "start_s": 4.2,
+   "end_s": 7.771,
+   "vo_text": "across from De Niro. Coffee, no rehearsal, movie history.",
+   "named_people": [
+    "Robert De Niro"
+   ],
+   "on_screen_people": [
+    "Robert De Niro"
+   ],
+   "framing": "face_close",
+   "subject_bbox": [
+    0.1,
+    0.15,
+    0.9,
+    0.75
+   ],
+   "subject_count": 1,
+   "event_match": true
+  },
+  {
+   "start_s": 7.771,
+   "end_s": 11.281,
+   "vo_text": "Heat opened December fifteenth, nineteen ninety-five.",
+   "named_people": [],
+   "on_screen_people": [
+    "Al Pacino"
+   ],
+   "framing": "face_close",
+   "subject_bbox": [
+    0.1,
+    0.15,
+    0.9,
+    0.75
+   ],
+   "subject_count": 1,
+   "event_match": true
+  },
+  {
+   "start_s": 11.281,
+   "end_s": 14.793,
+   "vo_text": "Both were in The Godfather Part Two, never in the same scene.",
+   "named_people": [],
+   "on_screen_people": [
+    "Al Pacino"
+   ],
+   "framing": "face_close",
+   "subject_bbox": [
+    0.1,
+    0.15,
+    0.9,
+    0.75
+   ],
+   "subject_count": 1,
+   "event_match": true
+  },
+  {
+   "start_s": 14.793,
+   "end_s": 17.135,
+   "vo_text": "So Mann sat the cop across from the thief.",
+   "named_people": [
+    "Michael Mann"
+   ],
+   "on_screen_people": [
+    "Michael Mann"
+   ],
+   "framing": "face_close",
+   "subject_bbox": [
+    0.1,
+    0.15,
+    0.9,
+    0.75
+   ],
+   "subject_count": 1,
+   "event_match": true
+  },
+  {
+   "start_s": 17.135,
+   "end_s": 19.475,
+   "vo_text": "Six minutes, one table.",
+   "named_people": [],
+   "on_screen_people": [
+    "Al Pacino"
+   ],
+   "framing": "face_close",
+   "subject_bbox": [
+    0.1,
+    0.15,
+    0.9,
+    0.75
+   ],
+   "subject_count": 1,
+   "event_match": true
+  },
+  {
+   "start_s": 19.475,
+   "end_s": 23.475,
+   "vo_text": "But I will not hesitate. Not for a second.",
+   "named_people": [],
+   "on_screen_people": [
+    "Robert De Niro"
+   ],
+   "framing": "face_close",
+   "subject_bbox": [
+    0.1,
+    0.15,
+    0.9,
+    0.75
+   ],
+   "subject_count": 1,
+   "event_match": true
+  },
+  {
+   "start_s": 23.475,
+   "end_s": 27.191,
+   "vo_text": "De Niro asked to skip rehearsal, so it would feel real.",
+   "named_people": [
+    "Robert De Niro"
+   ],
+   "on_screen_people": [
+    "Robert De Niro"
+   ],
+   "framing": "face_close",
+   "subject_bbox": [
+    0.1,
+    0.15,
+    0.9,
+    0.75
+   ],
+   "subject_count": 1,
+   "event_match": true
+  },
+  {
+   "start_s": 27.191,
+   "end_s": 30.907,
+   "vo_text": "Mann ran cameras on both faces, and kept take eleven.",
+   "named_people": [
+    "Michael Mann"
+   ],
+   "on_screen_people": [
+    "Michael Mann"
+   ],
+   "framing": "face_close",
+   "subject_bbox": [
+    0.1,
+    0.15,
+    0.9,
+    0.75
+   ],
+   "subject_count": 1,
+   "event_match": true
+  },
+  {
+   "start_s": 30.907,
+   "end_s": 33.907,
+   "vo_text": "Heat made one hundred eighty-seven million dollars.",
+   "named_people": [],
+   "on_screen_people": [
+    "Al Pacino"
+   ],
+   "framing": "face_close",
+   "subject_bbox": [
+    0.1,
+    0.15,
+    0.9,
+    0.75
+   ],
+   "subject_count": 1,
+   "event_match": true
+  },
+  {
+   "start_s": 33.907,
+   "end_s": 37.278,
+   "vo_text": "That quiet coffee still beats most shootouts.",
+   "named_people": [],
+   "on_screen_people": [
+    "Robert De Niro"
+   ],
+   "framing": "face_close",
+   "subject_bbox": [
+    0.1,
+    0.15,
+    0.9,
+    0.75
+   ],
+   "subject_count": 1,
+   "event_match": true
+  },
+  {
+   "start_s": 37.278,
+   "end_s": 40.766,
+   "vo_text": "No explosion, no chase, just two faces locked in.",
+   "named_people": [],
+   "on_screen_people": [
+    "Al Pacino"
+   ],
+   "framing": "face_close",
+   "subject_bbox": [
+    0.1,
+    0.15,
+    0.9,
+    0.75
+   ],
+   "subject_count": 1,
+   "event_match": true
+  },
+  {
+   "start_s": 40.766,
+   "end_s": 44.255,
+   "vo_text": "Greatest scene ever, or does another one beat it?",
+   "named_people": [],
+   "on_screen_people": [
+    "Robert De Niro"
+   ],
+   "framing": "face_close",
+   "subject_bbox": [
+    0.1,
+    0.15,
+    0.9,
+    0.75
+   ],
+   "subject_count": 1,
+   "event_match": true
+  }
+ ],
+ "verify_sheet": {
+  "viewed": true,
+  "includes_first_3s": true,
+  "includes_transition": true,
+  "includes_second_half": true
+ },
+ "transitions": [
+  {
+   "at_s": 19.475,
+   "frame_by_frame_checked": true,
+   "black_frames": 0,
+   "freeze_frames": 0,
+   "av_offset_frames": 0
+  }
+ ],
+ "pick_record": {
+  "decided_at": "2026-12-15T15:40:00-05:00",
+  "pick_moment": "Heat 31st anniversary diner scene, protected 15:00 nostalgia slot slate pick (exact-date anniversary Dec 15 1995)",
+  "tiktok_influence": "Brad+Moth fresh TikTok Discover/search reads confirm Hart/Rock is the top uncapped viral moment (+22.6K likes/hr Brad 14:58, Moth 362.6K likes 15:38 = +13.4K/40m ~20.1K/hr) and Narnia accelerating; both queued 19:00 flagship/GH per 15:15 viral-check log. Ordinary viral does not displace protected 15:00 nostalgia anchor; trending-hard Hart/Narnia post at 19:00 instead. Nostalgia pick stands.",
+  "past_learnings_cited": [
+   "tiktok-depth-not-topics",
+   "velocity-not-cumulative",
+   "visuals-lead-sound-off",
+   "thumbnail-click-gate"
+  ],
+  "tiktok_reads": [
+   {
+    "reader": "brad",
+    "surface": "discover",
+    "read_at": "2026-12-15T14:58:00-05:00",
+    "moments": [
+     {
+      "moment": "Kevin Hart as eight-year-old Rock @fallontonight TikTok 326.6K->349.2K likes accelerating",
+      "delta_hr": 22600,
+      "prior_delta_hr": 22700,
+      "total": 349200,
+      "age_h": 15,
+      "url_or_search_term": "https://www.tiktok.com/@fallontonight/video/7719392452615900446"
+     }
+    ]
+   },
+   {
+    "reader": "moth",
+    "surface": "search",
+    "read_at": "2026-12-15T15:38:00-05:00",
+    "moments": [
+     {
+      "moment": "Kevin Hart as eight-year-old Rock @fallontonight TikTok 362.6K likes (349.2K at 14:58, +13.4K/40m)",
+      "delta_hr": 20100,
+      "prior_delta_hr": 22600,
+      "total": 362600,
+      "age_h": 15,
+      "url_or_search_term": "https://www.tiktok.com/@fallontonight/video/7719392452615900446"
+     }
+    ]
+   }
+  ]
+ },
+ "search_terms": [
+  "heat diner scene",
+  "pacino de niro coffee scene",
+  "heat 1995 anniversary"
+ ],
+ "packaging_variant": "A-coffee-no-rehearsal",
+ "token_budget": {
+  "stage": "build",
+  "context_tokens": 8000,
+  "tier": "big",
+  "big_reason": "nostalgia pick verification, script, thumbnail and verdict judgment"
+ },
+ "rights": {
+  "arena": "",
+  "offlist_cherie_yes_date": ""
+ }
+}
