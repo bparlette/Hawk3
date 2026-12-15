@@ -1,0 +1,64 @@
+{
+ "episode_id": "gc08",
+ "channel": "groupchat",
+ "slot": "06:00",
+ "format_id": "core",
+ "pair_id": "",
+ "sprint_n": null,
+ "voice": "avocado_v2:melody",
+ "real_footage_only": true,
+ "ai_disclosure": "NO",
+ "date_is_hook": false,
+ "visuals_lead": {
+  "sound_off_pass": true,
+  "why_mesmerizing": "Florence Pugh laughing close-up in yellow premiere dress opens, Channing Tatum close-ups and her expressive pause carry muted; faces and dress every beat"
+ },
+ "thumbnail": {
+  "subject": "Florence Pugh",
+  "scene": "Avengers Doomsday green carpet, Florence naming Channing Tatum as her biggest tease",
+  "instant_recognition": "Florence Pugh laughing close-up with TEASING OR LOVE headline instantly promises her Channing verdict",
+  "subject_bbox": [
+   0.22,
+   0.05,
+   0.82,
+   0.42
+  ],
+  "eyes_y_frac": 0.16,
+  "headline": "TEASING OR LOVE?",
+  "accent_words": [
+   "LOVE?"
+  ],
+  "accent_is_proper_name": false,
+  "variant": "B",
+  "frame_source": "Marvel Entertainment Dj0l04Qd2Qc replay",
+  "frame_timestamp_s": 2882
+ },
+ "caption": {
+  "panel_y_frac": [
+   0.078,
+   0.606
+  ],
+  "caption_y_frac": [
+   0.617,
+   0.755
+  ]
+ },
+ "primary_surface": "facebook",
+ "length_reason": "",
+ "hook": {
+  "hook_3s": "Florence raw: Channing takes the piss out of me the best, laughing face frame one",
+  "beat_7s": "Channing Tatum close-up as her biggest on-set tease is named"
+ },
+ "daily_index": 1,
+ "exceptional_reason": "",
+ "search_terms": [
+  "florence pugh channing tatum",
+  "avengers doomsday premiere",
+  "florence pugh jacket potato"
+ ],
+ "packaging_variant": "B-teasing-or-love",
+ "rights": {
+  "arena": "",
+  "offlist_cherie_yes_date": ""
+ }
+}
