@@ -1,29 +1,29 @@
 {
  "accounts": [
   {
-   "as_of": "2026-12-15T05:34:00-05:00",
+   "as_of": "2026-12-15T07:34:00-05:00",
    "badge": "YT",
    "followers": 139,
    "followers_label": "subscribers",
    "handle": "@AiDiariesDaily",
    "likes": null,
-   "missing": "About total lagging held 164,275; exact per-video from Studio content list (ep80 realtime 1,056 ahead of content-list 986)",
-   "note": "Subs 139 (-1 vs 140 at 3:36 AM, as read), 124 uploads counted (94 long-form + 30 Shorts); Studio exact 5:34 AM Dec 15: ep80 986 content-list (1,056 realtime), ep79 1,248, ep78 5,043, ep77 1,050, ep76 4,022, ep75 2,496, ep74 11,665, ep73 2,797, ep72 3,001, ep71 6,356, ep70 5,191, ep69 11,602; 48h views 52,889, 443 last 60m",
+   "missing": "About total lagging held 164,275; exact per-video from Studio content list (ep81 realtime 131 ahead of content-list 108)",
+   "note": "Subs 139 flat, 125 uploads (94 long-form + 31 Shorts); Studio exact 7:32 AM Dec 15: ep81 108 content-list (131 realtime), ep80 1,063, ep79 1,291, ep78 5,331, ep77 1,056, ep76 4,117, ep75 2,497, ep74 11,838, ep73 2,864, ep72 3,016, ep71 6,378, ep70 5,213, ep69 11,623; 48h views 51,388, 594 last 60m",
    "platform": "YouTube",
    "source_type": "signed-in Studio exact (@AiDiariesDaily verified)",
    "total_views": 164275,
    "url": "https://www.youtube.com/@AiDiariesDaily",
-   "videos": 124
+   "videos": 125
   },
   {
-   "as_of": "2026-12-15T05:34:00-05:00",
+   "as_of": "2026-12-15T07:34:00-05:00",
    "badge": "TT",
    "followers": 35,
    "followers_label": "followers",
    "handle": "@aidiariesdaily",
-   "likes": 1371,
-   "missing": "channel total views (not published by TikTok); signed-out session, public grid read; visible grid 22 tiles vs 94 held prior count",
-   "note": "Followers 35 (+1), likes 1,371 (+6); Ed variant pinned 126.8K rounded (+~0.5K/2h displayed), ep80 110, ep79 68, ep78 328, ep77 157, ep76 459, ep75 2,763, ep73 4,959, ep74 3,486; total_views null (not published); TikTok signed out, no login attempt burned this run (restore rate-limited 3:35 AM), public counts used; no 0-1 tile among 22 visible",
+   "likes": 1377,
+   "missing": "channel total views (not published by TikTok); signed-out session, public grid read",
+   "note": "Followers 35 flat, likes 1,377 (+6); Ed variant pinned 128K rounded (was 126.8K at 5:34 AM), ep80 121, ep79 68, ep78 329, ep77 158, ep76 459, ep75 2,768, ep73 4,970, ep74 3,549; no ep81 tile yet; total_views null (not published); TikTok signed out, no login attempt burned (restore rate-limited 3:35 AM), public counts used; no 0-1 tile visible",
    "platform": "TikTok",
    "source_type": "public grid (@aidiariesdaily verified; signed out, restore rate-limited)",
    "total_views": null,
@@ -38,7 +38,7 @@
    "handle": "Ai Diaries Daily",
    "likes": null,
    "missing": "total_views,videos (not in owner file)",
-   "note": "Owner 11:15 PM: 34 followers (+3; GC Page 7, GH Page 2); gc02 13,047 (+3,511/2h breakout accelerating), gc07 180, gc06 408, gc03 338, gh08 214, ep80 0 new, ep78 387, ep53 3,256, ep74 1,922, ep56 41,754, ep72 3,339; held at 5:34 AM Dec 15 run (newest owner file 11:15 PM Dec 14, quiet window 11 PM-7 AM)",
+   "note": "Owner 11:15 PM: 34 followers (+3; GC Page 7, GH Page 2); gc02 13,047 (+3,511/2h breakout accelerating), gc07 180, gc06 408, gc03 338, gh08 214, ep80 0 new, ep78 387, ep53 3,256, ep74 1,922, ep56 41,754, ep72 3,339; held at 7:34 AM Dec 15 run (newest owner file 11:15 PM Dec 14, STALE >8h, first waking run past quiet window, flagged)",
    "platform": "Facebook",
    "source_type": "Brad owner-insights 2026-12-14 23:15 ET",
    "total_views": null,
@@ -53,7 +53,7 @@
    "handle": "@ai.diaries.daily",
    "likes": null,
    "missing": "total_views",
-   "note": "Owner 11:15 PM: 7 followers flat, 22 posts; ep80 0 new, ep79 repost 186, ep78 139, ep77 163, ep76 143, ep74 736; 7 zero-view reels unchanged (known set); held at 5:34 AM Dec 15 run (newest owner file 11:15 PM Dec 14, quiet window 11 PM-7 AM)",
+   "note": "Owner 11:15 PM: 7 followers flat, 22 posts; ep80 0 new, ep79 repost 186, ep78 139, ep77 163, ep76 143, ep74 736; 7 zero-view reels unchanged (known set); held at 7:34 AM Dec 15 run (newest owner file 11:15 PM Dec 14, STALE >8h, first waking run past quiet window, flagged)",
    "platform": "Instagram",
    "source_type": "Brad owner-insights 2026-12-14 23:15 ET",
    "total_views": null,
@@ -68,7 +68,7 @@
    "handle": "@ai.diaries.daily",
    "likes": null,
    "missing": "total_views; GC/GH Threads owner views unavailable",
-   "note": "Owner 11:15 PM: 0 followers, 27 posts, 143 total views flat; ep80 0 new, ep79 repost 0, ep77 0 (>12h, known C2), ep71 75 leads; GC/GH Threads owner views unavailable; held at 5:34 AM Dec 15 run (newest owner file 11:15 PM Dec 14, quiet window 11 PM-7 AM)",
+   "note": "Owner 11:15 PM: 0 followers, 27 posts, 143 total views flat; ep80 0 new, ep79 repost 0, ep77 0 (>12h, known C2), ep71 75 leads; GC/GH Threads owner views unavailable; held at 7:34 AM Dec 15 run (newest owner file 11:15 PM Dec 14, STALE >8h, first waking run past quiet window, flagged)",
    "platform": "Threads",
    "source_type": "Brad owner-insights 2026-12-14 23:15 ET",
    "total_views": null,
@@ -76,34 +76,34 @@
    "videos": 27
   },
   {
-   "as_of": "2026-12-15T05:34:00-05:00",
+   "as_of": "2026-12-15T07:34:00-05:00",
    "badge": "GC",
    "followers": 3,
    "followers_label": "subscribers",
    "handle": "@TheGroupChatReplay",
    "likes": null,
    "missing": "IG phone-walled; Threads owner views unavailable",
-   "note": "Subs 3 YT (FB Page 7 followers owner 11:15 PM held), 6 videos; Studio exact 5:34 AM Dec 15 gc07 5, gc06 4,673 surge (breakout already queued), gc05 9, gc03 7, gc02 10, gc01 1,198; FB owner held quiet window; IG phone-walled, Threads owner views unavailable",
+   "note": "Subs 3 YT (FB Page 7 followers owner 11:15 PM held stale), 7 videos; Studio exact 7:31 AM Dec 15 gc08 6, gc07 5, gc06 5,124 surge (breakout already queued), gc05 9, gc03 10, gc02 10, gc01 1,198; FB owner held stale; IG phone-walled, Threads owner views unavailable",
    "platform": "Group Chat",
    "source_type": "signed-in Studio exact (@TheGroupChatReplay verified) + Brad owner-insights FB 23:15 ET Dec 14 held",
    "total_views": null,
    "url": "https://www.youtube.com/@TheGroupChatReplay",
-   "videos": 6
+   "videos": 7
   },
   {
-   "as_of": "2026-12-15T05:34:00-05:00",
+   "as_of": "2026-12-15T07:34:00-05:00",
    "badge": "GH",
    "followers": 7,
    "followers_label": "subscribers",
    "handle": "@GoldenHourRewindDaily",
    "likes": null,
    "missing": "legacy About total excluded (Diario residue, never summed); no GH Instagram",
-   "note": "Subs 7 YT (FB Page 2 followers owner 11:15 PM held), 8 videos; Studio exact 5:34 AM Dec 15 gh08 5, gh07 5, gh06 5, gh05 8, gh04 24, gh03 0 (known anomaly, persists), gh02 1,086, gh01 526; legacy About total excluded (Diario residue), total_views null",
+   "note": "Subs 7 YT (FB Page 2 followers owner 11:15 PM held stale), 9 videos; Studio exact 7:33 AM Dec 15 gh09 6, gh08 5, gh07 5, gh06 5, gh05 8, gh04 24, gh03 0 (known anomaly, persists ~1 day), gh02 1,089, gh01 528; legacy About total excluded (Diario residue), total_views null",
    "platform": "Golden Hour",
    "source_type": "signed-in Studio exact (@GoldenHourRewindDaily verified) + Brad owner-insights FB 23:15 ET Dec 14 held",
    "total_views": null,
    "url": "https://www.youtube.com/@GoldenHourRewindDaily",
-   "videos": 8
+   "videos": 9
   },
   {
    "as_of": null,
@@ -137,56 +137,56 @@
   }
  ],
  "data_quality": {
-  "audited_at": "2026-12-15T05:34:00-05:00",
+  "audited_at": "2026-12-15T07:34:00-05:00",
   "gaps_open": [
-   "FB total_views/videos + IG/Threads totals (not in owner file); GC IG phone-wall; GC/GH Threads owner views unavailable",
-   "gh03 YT 0 ~20h anomaly persists (FB distributing, already flagged); ep77 Threads 0 >12h C2 known; ep80 FB/IG/Threads 0 at ~8 min old owner 23:15 ET, recheck next owner file/12h",
-   "TikTok signed out, restore rate-limited 3:35 AM Dec 15 - retry later, no attempt burned 5:34 AM; public grid counts used, visible grid 22 tiles vs 94 held",
-   "gh03/gh04/gh05 FB owner presumed ids rotated - caption-remapped, owner-side id fix owed",
+   "FB/IG/Threads owner-insights STALE: newest file 2026-12-14 23:15 ET, >8h old at 7:34 AM Dec 15 (first waking run past quiet window) - flagged; FB total_views/videos + IG/Threads totals not in owner file; GC IG phone-wall; GC/GH Threads owner views unavailable",
+   "gh03 YT 0 ~1 day anomaly persists (FB distributing, already flagged); ep80/ep81/gc08/gh09 FB/IG/Threads owner-pending recheck on next owner file",
+   "TikTok signed out, restore rate-limited 3:35 AM Dec 15 - retry later, no attempt burned 7:34 AM; public grid counts used",
+   "gh09 URL not yet in crosspost tracker",
    "Pages dashboard redeploy route (served snapshot lags source; hub/dashboard verify each run)"
   ],
   "rule": "every null must carry missing+as_of+source_type; owner surfaces refresh via Brad file every 2h (OWNER-INSIGHTS-SPEC.md); YT exact counts from Studio not rounded grid; GH legacy About total never summed; served Pages dashboard is static snapshot until redeploy route wired \u2014 source generated_at is truth"
  },
- "generated_at": "2026-12-15T05:34:00-05:00",
- "source": "YouTube Studio exact all 3 channels 2026-12-15 01:31-01:32 ET (handles verified, channel-switched same account) + TikTok public grid 01:34 ET (@aidiariesdaily verified, signed out - restore rate-limited) + Brad owner-insights 2026-12-14 23:15 ET held for FB/IG/Threads (quiet window)",
- "stale": false,
- "stale_note": "Owner file 23:15 ET Dec 14 held in 11 PM-7 AM quiet window (not stale-flagged). TikTok signed out, restore rejected maximum attempts 1:33 AM Dec 15 - retry later, public counts used. X/Snapchat FROZEN Dec 13. Served Pages dashboard is static snapshot until redeploy route wired; source generated_at is truth.",
+ "generated_at": "2026-12-15T07:34:00-05:00",
+ "source": "YouTube Studio exact all 3 channels 2026-12-15 07:31-07:33 ET (handles verified, channel-switched same account, restored to @AiDiariesDaily) + TikTok public grid 07:34 ET (@aidiariesdaily verified, signed out) + Brad owner-insights 2026-12-14 23:15 ET held for FB/IG/Threads (STALE, flagged)",
+ "stale": true,
+ "stale_note": "Owner file 23:15 ET Dec 14 is >8h old at 7:34 AM Dec 15, first waking run past 11 PM-7 AM quiet window - stale-owner flag raised in log/report. TikTok signed out, restore rate-limited 3:35 AM - public counts used. X/Snapchat FROZEN Dec 13. Served Pages dashboard is static snapshot until redeploy route wired; source generated_at is truth.",
  "summaries": {
   "catalog_tail_24h": {
    "known_views_delta": null,
    "label": "Catalog tail 24h (>7d episodes)",
-   "note": "collecting - per-video 24h baseline / snapshot history <7d (tail_math); older catalog compounding (Ed TikTok variant 126.8K, +~0.5K/2h displayed; ep69 YT 11,602, ep70 5,191) but >7d 24h gain not fabricable yet",
+   "note": "collecting - per-video 24h baseline / snapshot history <7d (tail_math); older catalog compounding (Ed TikTok variant 128K rounded, ep69 YT 11,623, ep74 11,838) but >7d 24h gain not fabricable yet",
    "tail_share_pct": null,
    "top_tail_gainers": []
   },
   "last_24h": {
-   "known_views_delta": 32213,
+   "known_views_delta": 43867,
    "label": "Last 24h",
-   "note": "Matched-row per-video delta vs 2026-12-14T05:32:00-05:00 (same episode+platform; new coverage excluded)",
+   "note": "Matched-row per-video delta vs 2026-12-14T07:32:00-05:00 (same episode+platform; new coverage excluded)",
    "tiktok_followers_delta": 4,
    "tiktok_likes_delta": 177,
    "yt_subs_delta": 10
   },
   "last_2h": {
-   "known_views_delta": 2322,
+   "known_views_delta": 2700,
    "label": "Last 2h",
-   "note": "Approx known since 3:36 AM Dec 15: YT Studio exact gains ~+1,750 (ep78 +490, gc06 +349, ep74 +303, ep80 +204 content-list, ep76 +160) + TikTok public ~+572 (Ed variant +~0.5K displayed); FB/IG/Threads owner held 11:15 PM Dec 14 quiet window, gains unknown - labeled approx",
-   "tiktok_followers_delta": 1,
+   "note": "Approx known since 5:34 AM Dec 15: YT Studio exact gains ~+1,400 (gc06 +451, ep78 +288, ep74 +173, ep81 108 new, ep76 +95, ep80 +77) + TikTok public ~+1.3K (Ed variant 126.8K->128K rounded displayed); FB/IG/Threads owner held stale 11:15 PM Dec 14, gains unknown - labeled approx",
+   "tiktok_followers_delta": 0,
    "tiktok_likes_delta": 6,
-   "yt_subs_delta": -1
+   "yt_subs_delta": 0
   },
   "last_week": {
    "known_views_delta": null,
    "label": "Since 2026-12-11",
    "note": "Collecting full week since Dec 12; follower deltas vs 2026-12-11 snapshot; views delta needs 7d baseline",
    "tiktok_followers_delta": 31,
-   "tiktok_likes_delta": 1030,
+   "tiktok_likes_delta": 1036,
    "yt_subs_delta": 107
   },
   "total": {
    "known_views_delta": null,
    "label": "Total",
-   "note": "YT About 164,275 held lagging; TikTok Ed variant 126.8K rounded; FB owner ep56 41,754 + gc02 13,047 held 11:15 PM Dec 14; GC gc06 4,673 + gc01 1,198 exact; GH gh02 1,086 exact, legacy About excluded; owner grand excl YT 225,858 (23:15 scope)",
+   "note": "YT About 164,275 held lagging; TikTok Ed variant 128K rounded; FB owner ep56 41,754 + gc02 13,047 held stale 11:15 PM Dec 14; GC gc06 5,124 + gc01 1,198 exact; GH gh02 1,089 exact, legacy About excluded; owner grand excl YT 225,858 (23:15 scope)",
    "tiktok_followers_delta": null,
    "tiktok_likes_delta": null,
    "yt_subs_delta": null
@@ -194,16 +194,43 @@
  },
  "videos": [
   {
+   "episode": "ep81",
+   "note": "Posted Dec 15 ~6:35 AM ET 6 AM viral slot; YT 108 Studio content-list 7:32 AM (131 realtime first 59m); FB/IG/Threads/TikTok queued to cross-post, owner-pending | 7:34 AM Dec 15 read.",
+   "title": "Patrick Stewart's 9th Xavier Is His Last. Critics Split On Doomsday.",
+   "url": "https://www.youtube.com/shorts/8xO10_Lq0R0",
+   "views": {
+    "YouTube": 108
+   }
+  },
+  {
+   "episode": "gc08",
+   "note": "Posted Dec 15 ~6:51 AM ET; YT 6 Studio content-list 7:31 AM (7 dashboard first 47m); FB/Threads queued, IG phone-walled known | 7:34 AM Dec 15 read.",
+   "title": "Florence Pugh Named Channing Tatum. Teasing or Love?",
+   "url": "https://youtube.com/shorts/mIQkEmQMbFU",
+   "views": {
+    "YouTube": 6
+   }
+  },
+  {
+   "episode": "gh09",
+   "note": "Posted Dec 15 morning; YT 6 Studio content-list 7:33 AM (7 dashboard first 50m); URL not yet in crosspost tracker, FB owner-pending | 7:34 AM Dec 15 read.",
+   "title": "Patrick Stewart, One Last Time",
+   "url": null,
+   "views": {
+    "YouTube": 6
+   }
+  },
+  {
    "episode": "ep80",
-   "note": "Merged Doomsday+Gollum 5th post Dec 14 ~10:51 PM ET; YT 986 Studio content-list 5:34 AM Dec 15 (1,056 realtime last-48h, 36 last 60m, first 6h40m), TikTok 110 public, FB/IG/Threads 0 owner 11:15 PM Dec 14 held (quiet window, owner recheck owed) | 5:34 AM Dec 15 read.",
+   "note": "Merged Doomsday+Gollum 5th post Dec 14 ~10:51 PM ET; YT 1,063 Studio content-list 7:32 AM Dec 15, TikTok 121 public, FB/IG/Threads 0 owner 11:15 PM Dec 14 held (owner file stale, recheck owed) | 7:34 AM Dec 15 read.",
    "title": "Ian McKellen Stole Two Franchises in One Week. Magneto or Gandalf?",
    "url": "https://youtube.com/shorts/ttN2hXVye5Q",
    "views": {
     "Facebook": 0,
     "Instagram": 0,
     "Threads": 0,
-    "TikTok": 110,
-    "YouTube": 986
+    "TikTok": 121,
+    "YouTube": 1063
    }
   },
   {
@@ -236,7 +263,7 @@
     "Instagram": 186,
     "Threads": 0,
     "TikTok": 68,
-    "YouTube": 1248
+    "YouTube": 1291
    }
   },
   {
@@ -256,7 +283,7 @@
    "url": "https://youtube.com/shorts/c4wiew0TF-Q",
    "views": {
     "Facebook": 408,
-    "YouTube": 4673
+    "YouTube": 5124
    }
   },
   {
@@ -268,8 +295,8 @@
     "Facebook": 387,
     "Instagram": 139,
     "Threads": 3,
-    "TikTok": 328,
-    "YouTube": 5043
+    "TikTok": 329,
+    "YouTube": 5331
    }
   },
   {
@@ -291,8 +318,8 @@
     "Facebook": 220,
     "Instagram": 163,
     "Threads": 0,
-    "TikTok": 157,
-    "YouTube": 1050
+    "TikTok": 158,
+    "YouTube": 1056
    }
   },
   {
@@ -315,7 +342,7 @@
     "Instagram": 143,
     "Threads": 11,
     "TikTok": 459,
-    "YouTube": 4022
+    "YouTube": 4117
    }
   },
   {
@@ -325,7 +352,7 @@
    "url": "https://youtube.com/shorts/NiQlw0EUoaM",
    "views": {
     "Facebook": 338,
-    "YouTube": 7
+    "YouTube": 10
    }
   },
   {
@@ -365,7 +392,7 @@
    "url": "https://youtube.com/shorts/EpNxo3DlvO0",
    "views": {
     "Facebook": 284,
-    "YouTube": 1086
+    "YouTube": 1089
    }
   },
   {
@@ -385,7 +412,7 @@
    "url": "https://youtube.com/shorts/XOC2CRj07Yw",
    "views": {
     "Facebook": 298,
-    "YouTube": 526
+    "YouTube": 528
    }
   },
   {
@@ -397,8 +424,8 @@
     "Facebook": 241,
     "Instagram": 171,
     "Threads": 3,
-    "TikTok": 2763,
-    "YouTube": 2496
+    "TikTok": 2768,
+    "YouTube": 2497
    }
   },
   {
@@ -410,8 +437,8 @@
     "Facebook": 1922,
     "Instagram": 736,
     "Threads": 8,
-    "TikTok": 3486,
-    "YouTube": 11665
+    "TikTok": 3549,
+    "YouTube": 11838
    }
   },
   {
@@ -423,8 +450,8 @@
     "Facebook": 364,
     "Instagram": 119,
     "Threads": 3,
-    "TikTok": 4959,
-    "YouTube": 2797
+    "TikTok": 4970,
+    "YouTube": 2864
    }
   },
   {
@@ -446,7 +473,7 @@
     "Instagram": 0,
     "Threads": 3,
     "TikTok": 722,
-    "YouTube": 3001
+    "YouTube": 3016
    }
   },
   {
@@ -470,7 +497,7 @@
     "Instagram": 0,
     "Threads": 75,
     "TikTok": 1017,
-    "YouTube": 6356
+    "YouTube": 6378
    }
   },
   {
@@ -479,7 +506,7 @@
    "title": "ep70 Speed desk",
    "url": null,
    "views": {
-    "YouTube": 5191
+    "YouTube": 5213
    }
   },
   {
@@ -488,7 +515,7 @@
    "title": "Gunther/Balor",
    "url": null,
    "views": {
-    "YouTube": 11602
+    "YouTube": 11623
    }
   },
   {
