@@ -1,0 +1,388 @@
+{
+ "episode_id": "ep83",
+ "channel": "aidiaries",
+ "slot": "11:00",
+ "format_id": "frame_receipt_ledger",
+ "pair_id": "",
+ "sprint_n": 2,
+ "voice": "avocado_v2:melody",
+ "real_footage_only": true,
+ "ai_disclosure": "NO",
+ "date_is_hook": false,
+ "visuals_lead": {
+  "sound_off_pass": true,
+  "why_mesmerizing": "Allen face frame one, slide-short pile, Moore down at the 2, sneak pile, fake Lambeau Leap and thumbs-down; face/action every beat muted"
+ },
+ "thumbnail": {
+  "subject": "Josh Allen",
+  "scene": "Allen arms-up celebration after game-winning sneak at Lambeau, fake Leap sequence",
+  "instant_recognition": "Allen 17 close-up face clear + HE SLID SHORT?! promises the refused-touchdown clock play everyone argued about",
+  "subject_bbox": [
+   0.0,
+   0.24,
+   0.48,
+   0.6
+  ],
+  "eyes_y_frac": 0.34,
+  "headline": "HE SLID SHORT?!",
+  "accent_words": [
+   "SHORT"
+  ],
+  "accent_is_proper_name": false,
+  "variant": "B",
+  "frame_source": "buffalobills.com Allen 5-TD highlights tail 84.2s (source 229.2s)",
+  "frame_timestamp_s": 229.2
+ },
+ "caption": {
+  "panel_y_frac": [
+   0.125,
+   0.875
+  ],
+  "caption_y_frac": [
+   0.89,
+   0.96
+  ]
+ },
+ "primary_surface": "youtube",
+ "length_reason": "",
+ "hook": {
+  "hook_3s": "Allen face + HE SLID SHORT thumbnail, slide-short pile by 1s",
+  "beat_7s": "Receipt 1 Moore down inside the 2, clock running"
+ },
+ "daily_index": 3,
+ "exceptional_reason": "",
+ "merge_with": "",
+ "cast": [
+  "Josh Allen",
+  "D.J. Moore"
+ ],
+ "segments": [
+  {
+   "start_s": 0,
+   "end_s": 0.8,
+   "vo_text": "Josh Allen refused a touchdown",
+   "named_people": [
+    "Josh Allen"
+   ],
+   "on_screen_people": [
+    "Josh Allen"
+   ],
+   "framing": "face_close",
+   "subject_bbox": [
+    0.1,
+    0.15,
+    0.9,
+    0.75
+   ],
+   "subject_count": 1,
+   "event_match": true
+  },
+  {
+   "start_s": 0.8,
+   "end_s": 3.0,
+   "vo_text": "with the game on the line. Receipts out.",
+   "named_people": [],
+   "on_screen_people": [
+    "Josh Allen"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.1,
+    0.15,
+    0.9,
+    0.75
+   ],
+   "subject_count": 3,
+   "event_match": true
+  },
+  {
+   "start_s": 3.0,
+   "end_s": 4.38,
+   "vo_text": "Receipts out.",
+   "named_people": [],
+   "on_screen_people": [
+    "Josh Allen"
+   ],
+   "framing": "person_close",
+   "subject_bbox": [
+    0.1,
+    0.15,
+    0.9,
+    0.75
+   ],
+   "subject_count": 1,
+   "event_match": true
+  },
+  {
+   "start_s": 4.38,
+   "end_s": 6.98,
+   "vo_text": "Receipt one: third and eight, Allen hits",
+   "named_people": [
+    "Josh Allen"
+   ],
+   "on_screen_people": [
+    "Josh Allen"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.1,
+    0.15,
+    0.9,
+    0.75
+   ],
+   "subject_count": 3,
+   "event_match": true
+  },
+  {
+   "start_s": 6.98,
+   "end_s": 10.08,
+   "vo_text": "D.J. Moore for nine.",
+   "named_people": [
+    "D.J. Moore"
+   ],
+   "on_screen_people": [
+    "D.J. Moore"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.1,
+    0.15,
+    0.9,
+    0.75
+   ],
+   "subject_count": 2,
+   "event_match": true
+  },
+  {
+   "start_s": 10.08,
+   "end_s": 13.27,
+   "vo_text": "Moore goes down inside the two instead of scoring. Clock runs.",
+   "named_people": [
+    "D.J. Moore"
+   ],
+   "on_screen_people": [
+    "D.J. Moore"
+   ],
+   "framing": "person_close",
+   "subject_bbox": [
+    0.1,
+    0.15,
+    0.9,
+    0.75
+   ],
+   "subject_count": 1,
+   "event_match": true
+  },
+  {
+   "start_s": 13.27,
+   "end_s": 16.77,
+   "vo_text": "Receipt two: first and goal, Allen slides short on purpose.",
+   "named_people": [
+    "Josh Allen"
+   ],
+   "on_screen_people": [
+    "Josh Allen"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.1,
+    0.15,
+    0.9,
+    0.75
+   ],
+   "subject_count": 3,
+   "event_match": true
+  },
+  {
+   "start_s": 16.77,
+   "end_s": 20.74,
+   "vo_text": "Green Bay has no timeouts. Buffalo burns the clock.",
+   "named_people": [],
+   "on_screen_people": [
+    "Josh Allen"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.1,
+    0.15,
+    0.9,
+    0.75
+   ],
+   "subject_count": 3,
+   "event_match": true
+  },
+  {
+   "start_s": 20.74,
+   "end_s": 23.94,
+   "vo_text": "Receipt three: second and goal, twenty-one seconds left,",
+   "named_people": [
+    "Josh Allen"
+   ],
+   "on_screen_people": [
+    "Josh Allen"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.1,
+    0.15,
+    0.9,
+    0.75
+   ],
+   "subject_count": 3,
+   "event_match": true
+  },
+  {
+   "start_s": 23.94,
+   "end_s": 27.44,
+   "vo_text": "Allen sneaks in. Fifth touchdown.",
+   "named_people": [
+    "Josh Allen"
+   ],
+   "on_screen_people": [
+    "Josh Allen"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.1,
+    0.15,
+    0.9,
+    0.75
+   ],
+   "subject_count": 3,
+   "event_match": true
+  },
+  {
+   "start_s": 27.44,
+   "end_s": 28.94,
+   "vo_text": "Buffalo forty, Green Bay thirty-seven.",
+   "named_people": [],
+   "on_screen_people": [
+    "Josh Allen"
+   ],
+   "framing": "face_close",
+   "subject_bbox": [
+    0.1,
+    0.15,
+    0.9,
+    0.75
+   ],
+   "subject_count": 1,
+   "event_match": true
+  },
+  {
+   "start_s": 28.94,
+   "end_s": 32.44,
+   "vo_text": "Receipt four: the fake Lambeau Leap.",
+   "named_people": [],
+   "on_screen_people": [
+    "Josh Allen"
+   ],
+   "framing": "person_close",
+   "subject_bbox": [
+    0.1,
+    0.15,
+    0.9,
+    0.75
+   ],
+   "subject_count": 1,
+   "event_match": true
+  },
+  {
+   "start_s": 32.44,
+   "end_s": 35.54,
+   "vo_text": "Ball to a Bills fan, double thumbs-down to Green Bay.",
+   "named_people": [],
+   "on_screen_people": [
+    "Josh Allen"
+   ],
+   "framing": "person_close",
+   "subject_bbox": [
+    0.1,
+    0.15,
+    0.9,
+    0.75
+   ],
+   "subject_count": 1,
+   "event_match": true
+  },
+  {
+   "start_s": 35.54,
+   "end_s": 38.54,
+   "vo_text": "Seventeen points down, and the smartest play was not scoring.",
+   "named_people": [],
+   "on_screen_people": [
+    "Josh Allen"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.1,
+    0.15,
+    0.9,
+    0.75
+   ],
+   "subject_count": 3,
+   "event_match": true
+  },
+  {
+   "start_s": 38.54,
+   "end_s": 40.54,
+   "vo_text": "Genius, or one slip from disaster?",
+   "named_people": [],
+   "on_screen_people": [
+    "Josh Allen"
+   ],
+   "framing": "face_close",
+   "subject_bbox": [
+    0.1,
+    0.15,
+    0.9,
+    0.75
+   ],
+   "subject_count": 1,
+   "event_match": true
+  },
+  {
+   "start_s": 40.54,
+   "end_s": 42.63,
+   "vo_text": "Genius, or one slip from disaster?",
+   "named_people": [],
+   "on_screen_people": [
+    "Josh Allen"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.1,
+    0.15,
+    0.9,
+    0.75
+   ],
+   "subject_count": 3,
+   "event_match": true
+  }
+ ],
+ "verify_sheet": {
+  "viewed": true,
+  "includes_first_3s": true,
+  "includes_transition": true,
+  "includes_second_half": true
+ },
+ "transitions": [
+  {
+   "at_s": 20.74,
+   "frame_by_frame_checked": true,
+   "black_frames": 0,
+   "freeze_frames": 0,
+   "av_offset_frames": 0
+  }
+ ],
+ "search_terms": [
+  "josh allen slide short",
+  "josh allen fake lambeau leap",
+  "bills packers 40 37"
+ ],
+ "packaging_variant": "B-he-slid-short",
+ "rights": {
+  "arena": "NFL",
+  "offlist_cherie_yes_date": ""
+ }
+}

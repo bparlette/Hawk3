@@ -1,0 +1,15 @@
+# ep83 rights log — format_id=frame_receipt_ledger, sprint_n=2 (11 AM Lab Sprint)
+Pick/recheck (Dec 15, 2026 ~11:00 ET): Doomsday cast-chemistry cap-blocked (3rd/24h). gc07 Jagger/Joseph breakout sibling owed but 5th cut of same SNL sketch and a poor fit for the disputed-play Ledger format; held for 7 PM/10:30 PM distinct angle. Josh Allen chosen: cap-safe flagship, famous 35+ face, Ledger-native clock receipts. No stronger cap-safe pick in recheck; Oscars shortlists still unverified, not used. Women-35+ AiDiaries pick still owed today (Allen is not it) — log for later slot.
+Merge/reaction: no merge pair (single-story Ledger; merging would dilute receipts). Reaction scene: fake Lambeau Leap + double thumbs-down is the reacted-to scene, included as Receipt 4 payoff.
+Sources (real video only, no AI stills/video; NFL allowlist arena):
+- Buffalo Bills official site, "Josh Allen's highlights from 5-TD game vs. Packers | Week 14" https://www.buffalobills.com/video/josh-allen-s-highlights-from-5-td-game-vs-packers-week-14 (1280x720; downloaded final tail section of the 231s clip via yt-dlp nfl.com extractor; NBC SNF broadcast footage via buffalobills.com). Local tail time = source-145s.
+- SM Highlights post of Allen slide-short play https://pic.twitter.com/MQrB4WrQT8 (1280x720, 12.1s, NBC SNF footage; yt-dlp). The Bills highlights cut omitted the slide-short play itself, so this second source supplies Receipt 2.
+YouTube official uploads (Bills _-hBzQNp398, NFL AF9YtxR9Cas) bot-check/SABR-blocked across android/android_vr/ios/tv/mweb/web clients; team-site route used per ep78 precedent.
+Windows (each <=5s, each used once; see build.py segs): slide close 7.5-9.7, tail 83.0-85.26, tail 45-47.5, 48-51, 51-53.97, slide 1.5-5.0, slide 7-11.01, tail 54-57.5, 64-68, 82-83.72, 74-77.5, 79.5-82.44, 68-71, 83.72-85.72, 57.5-59.31. Longest 4.01s. Thumbnail frame tail 84.2s (source 229.2s) real frame + labeled graphics; first frame is thumbnail.
+Source audio stripped entirely: broadcast commentary throughout, no clean crowd/referee-only beat, so NO raw-audio beat; Melody commentary-over (avocado_v2:melody, speed 105 via atempo 1.05).
+Framing: center-zoom subject panel 1080x1440 at y240 over blurred fill, per-beat crop_x measured on contact sheets; banner/ticker in top letterbox, captions in bottom letterbox, never over faces.
+Facts verified Dec 15, 2026: Bills official (17-pt comeback, 40-37, sneak TD 21s left, first rushing TD vs 31 teams, Moore slide/clock, Allen intentional short), Sky Sports (Moore 9yd 3rd-and-8, 1st-and-goal from 2, 1:08 left, Allen down short, 28/34 256 4TD), Heavy (fake Lambeau Leap, ball to Bills fan, double thumbs-down), AP/Score (30-13 hole, 11-2).
+Thumbnail: variant B (no kicker, text ends 77.5%) — ep82 was A, alternating. Variant A file alongside. Headline HE SLID / SHORT?!
+AI disclosure: NO (Melody narration over unaltered real clips; labeled receipt/ticker graphics only).
+
+Transformative commentary: original receipt-by-receipt clock analysis and verdict over short muted windows; never a plain re-upload.
