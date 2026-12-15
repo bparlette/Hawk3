@@ -159,6 +159,39 @@
    "top_tail_gainers": []
   },
   "last_24h": {
+   "drivers": [
+    {
+     "episode": "ep74",
+     "platform": "Facebook AiDiariesDaily",
+     "share_pct": 55.8,
+     "title": "83 and 83: Mick Jagger Played De Niro's Wife on SNL",
+     "url": "https://www.facebook.com/122097448899584868",
+     "views_delta": 60277,
+     "views_from": 1326,
+     "views_total": 61603
+    },
+    {
+     "episode": "gc02",
+     "platform": "Facebook The Group Chat Replay",
+     "share_pct": 26.0,
+     "title": "Mick Jagger, 83, Played Mary's Mom. In-Law Verdict?",
+     "url": "https://www.facebook.com/122099901327581852",
+     "views_delta": 28082,
+     "views_from": 878,
+     "views_total": 28960
+    },
+    {
+     "episode": "ep53",
+     "platform": "TikTok @aidiariesdaily",
+     "share_pct": 14.4,
+     "title": "Ed O'Neill pinned",
+     "url": "https://www.tiktok.com/@aidiariesdaily/video/7718024659857362190",
+     "views_delta": 15600,
+     "views_from": 118300,
+     "views_total": 133900
+    }
+   ],
+   "drivers_note": "Top movers vs 2026-12-14-1515-ET.json (24.1h, matched rows)",
    "known_views_delta": 108044,
    "label": "Last 24h",
    "note": "Owner delta_cards 24.08h matched growth 90,409 excl TikTok + TikTok public matched 17,635 = 108,044 (excl YouTube, no 24h Studio baseline in owner file; new rows excluded)",
@@ -167,6 +200,59 @@
    "yt_subs_delta": 12
   },
   "last_2h": {
+   "drivers": [
+    {
+     "episode": "ep74",
+     "platform": "Facebook AiDiariesDaily",
+     "share_pct": 66.7,
+     "title": "83 and 83: Mick Jagger Played De Niro's Wife on SNL",
+     "url": "https://www.facebook.com/122097448899584868",
+     "views_delta": 47206,
+     "views_from": 14397,
+     "views_total": 61603
+    },
+    {
+     "episode": "gc07",
+     "platform": "Facebook The Group Chat Replay",
+     "share_pct": 22.5,
+     "title": "Mick Jagger Judged Joseph. Stricter Than De Niro?",
+     "url": "https://www.facebook.com/122100866787581852",
+     "views_delta": 15920,
+     "views_from": 38742,
+     "views_total": 54662
+    },
+    {
+     "episode": "gc02",
+     "platform": "Facebook The Group Chat Replay",
+     "share_pct": 3.2,
+     "title": "Mick Jagger, 83, Played Mary's Mom. In-Law Verdict?",
+     "url": "https://www.facebook.com/122099901327581852",
+     "views_delta": 2252,
+     "views_from": 26708,
+     "views_total": 28960
+    },
+    {
+     "episode": "ep82",
+     "platform": "Facebook AiDiariesDaily",
+     "share_pct": 3.0,
+     "title": "DK Turned 29, Fought Hunter. Hunter Called Him Sensitive.",
+     "url": "https://www.facebook.com/122099512947584868",
+     "views_delta": 2149,
+     "views_from": 1957,
+     "views_total": 4106
+    },
+    {
+     "episode": "gc06",
+     "platform": "YouTube",
+     "share_pct": 1.7,
+     "title": "Tiffani Thiessen Spilled 1 Martini. Nothing Wasted or Remake It?",
+     "url": "https://youtube.com/shorts/c4wiew0TF-Q",
+     "views_delta": 1213,
+     "views_from": 7580,
+     "views_total": 8793
+    }
+   ],
+   "drivers_note": "Top movers vs 2026-12-15-1315-ET.json (1.9h, matched rows)",
    "known_views_delta": 70826,
    "label": "Last 2h",
    "note": "Matched-row per-video delta vs 2026-12-15T13:41:00-05:00 (117 episode+platform rows, placeholder rows excluded; new gc10 excluded; TikTok Ed variant rounded excluded; ep74 FB +47,206, gc07 FB +15,920)",

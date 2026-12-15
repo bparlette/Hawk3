@@ -289,6 +289,16 @@
     padding-top: 2px;
   }
 
+
+  .drivers { margin-top:6px; border-top:1px dashed var(--border); padding-top:6px; display:flex; flex-direction:column; gap:5px; }
+  .drivers-head { font-size:11px; font-weight:800; letter-spacing:.05em; text-transform:uppercase; color:var(--pos); }
+  .driver { font-size:12px; line-height:1.35; }
+  .driver a { color:var(--ink); font-weight:700; text-decoration:none; }
+  .driver a:hover { text-decoration:underline; }
+  .driver .dplat { color:var(--muted); font-weight:700; }
+  .driver .ddelta { color:var(--pos); font-weight:800; }
+  .drivers-none { font-size:12px; color:var(--muted); }
+
   /* GLANCE LAYER: Totals Second */
   .totals-strip {
     margin-top: 8px;
@@ -1022,10 +1032,30 @@
       }
 
       const vsTxt = extractHorizon(s.note) || (p.key === "last_week" ? "Needs 7d history" : "");
+      let driversHtml = "";
+      if (p.key === "last_2h" || p.key === "last_24h") {
+        const drv = Array.isArray(s.drivers) ? s.drivers : null;
+        if (drv && drv.length) {
+          driversHtml = '<div class="drivers"><div class="drivers-head">\u{1F525} Going viral \u2014 driving this increase</div>' +
+            drv.map(function (m) {
+              return '<div class="driver"><a href="' + esc(m.url) + '" target="_blank" rel="noopener noreferrer">' +
+                esc(m.episode) + ' \u00B7 ' + esc(m.title) + ' \u2197</a><br>' +
+                '<span class="dplat">' + esc(m.platform) + '</span> ' +
+                '<span class="ddelta num">+' + esc(fmtInt(m.views_delta)) + '</span>' +
+                ' <span class="num">\u2192 ' + esc(fmtInt(m.views_total)) + ' total</span>' +
+                (typeof m.share_pct === "number" ? ' <span class="dplat">(' + esc(m.share_pct) + '% of increase)</span>' : '') +
+                '</div>';
+            }).join("") + '</div>';
+        } else if (drv) {
+          driversHtml = '<div class="drivers"><div class="drivers-head">Going viral?</div>' +
+            '<div class="drivers-none">None \u2014 no single video driving this increase.</div></div>';
+        }
+      }
       return '<div class="change-card' + (p.lead ? " lead" : "") + '">' +
         '<div class="change-label"><span>' + esc(s.label || p.fallbackTitle) + '</span><span>Δ</span></div>' +
         bigHtml +
         '<div class="delta-chips">' + chips.join("") + '</div>' +
+        driversHtml +
         (vsTxt ? '<div class="change-vs">' + esc(vsTxt) + '</div>' : '') +
       '</div>';
     }).join("");
