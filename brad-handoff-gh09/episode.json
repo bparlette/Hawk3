@@ -1,0 +1,66 @@
+{
+ "episode_id": "gh09",
+ "channel": "goldenhour",
+ "slot": "06:00",
+ "format_id": "core",
+ "pair_id": "",
+ "sprint_n": null,
+ "voice": "avocado_v2:vd2_warm_storybook",
+ "real_footage_only": true,
+ "ai_disclosure": "NO",
+ "date_is_hook": false,
+ "visuals_lead": {
+  "sound_off_pass": true,
+  "why_mesmerizing": "Stewart close smiling face first frame, then Xavier wheelchair, McKellen laughing beside him, Jackman, crew applause - famous faces every segment muted"
+ },
+ "thumbnail": {
+  "subject": "Patrick Stewart",
+  "scene": "Marvel tribute montage, Stewart laughing beside Ian McKellen",
+  "instant_recognition": "Patrick Stewart face fills frame smiling, instantly Professor X/Picard, ONE LAST TIME promises final bow",
+  "subject_bbox": [
+   0.2,
+   0.24,
+   0.86,
+   0.56
+  ],
+  "eyes_y_frac": 0.4,
+  "headline": "ONE LAST TIME",
+  "accent_words": [
+   "LAST"
+  ],
+  "accent_is_proper_name": false,
+  "variant": "B",
+  "frame_source": "Marvel tribute DA6n5sc-V_w clean source frame",
+  "frame_timestamp_s": 44,
+  "first_frame_is_thumbnail": true
+ },
+ "caption": {
+  "panel_y_frac": [
+   0.127,
+   0.655
+  ],
+  "caption_y_frac": [
+   0.719,
+   0.83
+  ]
+ },
+ "primary_surface": "youtube",
+ "length_reason": "48s memorial highlights: five raw voice beats (Stewart/McKellen/Jackman) each earned, no padding",
+ "hook": {
+  "hook_3s": "Stewart own voice: Playing Charles since 1999, Xavier wheelchair face by 3s",
+  "beat_7s": "legacy line lands, Marvel said goodbye bridge with Xavier close-up"
+ },
+ "daily_index": 1,
+ "exceptional_reason": "",
+ "search_terms": [
+  "Patrick Stewart tribute",
+  "Professor X final film",
+  "Avengers Doomsday Patrick Stewart"
+ ],
+ "packaging_variant": "B one-last-time amber",
+ "rights": {
+  "arena": "",
+  "offlist_cherie_yes_date": ""
+ },
+ "phone_verification": "never"
+}

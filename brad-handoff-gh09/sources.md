@@ -1,0 +1,4 @@
+- Marvel Entertainment YouTube DA6n5sc-V_w "In loving memory of Sir Patrick Stewart" (Dec 14, 2026)
+- TheWrap Dec 15, 2026: tribute played before premiere screenings; Stewart died October age 86; final role
+- Variety India / Parade Dec 14, 2026: ninth Xavier outing, last on-screen performance, film dedicated to him, opens Dec 18
+- Viral-check log Dec 15, 2026 05:45 ET: Stewart tribute velocity ~85K/hr, Doomsday reaction wave broadening
