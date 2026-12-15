@@ -1,0 +1,63 @@
+{
+ "episode_id": "ep81",
+ "channel": "aidiaries",
+ "slot": "06:00",
+ "format_id": "core",
+ "pair_id": "",
+ "sprint_n": null,
+ "voice": "avocado_v2:melody",
+ "real_footage_only": true,
+ "ai_disclosure": "NO",
+ "date_is_hook": false,
+ "visuals_lead": {
+  "sound_off_pass": true,
+  "why_mesmerizing": "Stewart laughing close-up frame one, last-day applause, premiere ensemble in smoke, Doom mask; faces every beat muted"
+ },
+ "thumbnail": {
+  "subject": "Patrick Stewart as Professor Xavier",
+  "scene": "Marvel tribute last day on Doomsday set, Stewart laughing in Xavier costume",
+  "instant_recognition": "Stewart bald Xavier close-up + HIS LAST XAVIER promises final performance farewell",
+  "subject_bbox": [
+   0.12,
+   0.12,
+   0.92,
+   0.6
+  ],
+  "eyes_y_frac": 0.27,
+  "headline": "HIS LAST XAVIER",
+  "accent_words": [
+   "LAST"
+  ],
+  "accent_is_proper_name": false,
+  "variant": "A",
+  "frame_source": "Marvel Entertainment DA6n5sc-V_w",
+  "frame_timestamp_s": 79.5
+ },
+ "caption": {
+  "panel_y_frac": [
+   0.125,
+   0.875
+  ],
+  "caption_y_frac": [
+   0.89,
+   0.96
+  ]
+ },
+ "primary_surface": "youtube",
+ "length_reason": "",
+ "hook": {
+  "hook_3s": "Stewart last day on set applause, face frame one",
+  "beat_7s": "Avengers assembled premiere ensemble, dedication reveal"
+ },
+ "daily_index": 1,
+ "exceptional_reason": "",
+ "search_terms": [
+  "avengers doomsday",
+  "patrick stewart tribute"
+ ],
+ "packaging_variant": "A-his-last-xavier",
+ "rights": {
+  "arena": "",
+  "offlist_cherie_yes_date": ""
+ }
+}
