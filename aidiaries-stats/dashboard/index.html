@@ -1604,10 +1604,18 @@
   }
 
   function loadStats() {
-    return fetch("stats.json", { cache: "no-store" })
-      .then(function (r) {
+    // Live source first: analytics pushes stats.json to Hawk3 every 2h, so the
+    // dashboard self-updates with NO Cloudflare redeploy (Dec 14, 2026 workaround
+    // for dashboard sign-in failures). Local stats.json is the offline fallback.
+    var LIVE = "https://raw.githubusercontent.com/bparlette/Hawk3/main/aidiaries-stats/stats.json";
+    function tryFetch(url) {
+      return fetch(url, { cache: "no-store" }).then(function (r) {
         if (!r.ok) throw new Error("HTTP " + r.status);
         return r.json();
+      });
+    }
+    return tryFetch(LIVE).catch(function () { return tryFetch("stats.json"); })
+      .then(function (data) { return data;
       })
       .then(function (json) {
         state.data = json;
