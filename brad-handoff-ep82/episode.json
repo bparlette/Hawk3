@@ -1,64 +1,262 @@
 {
-  "episode_id": "ep82",
-  "channel": "aidiaries",
-  "slot": "11:00",
-  "format_id": "core",
-  "pair_id": "",
-  "sprint_n": null,
-  "voice": "avocado_v2:melody",
-  "real_footage_only": true,
-  "ai_disclosure": "NO",
-  "date_is_hook": false,
-  "visuals_lead": {
-    "sound_off_pass": true,
-    "why_mesmerizing": "DK/Hunter grappling close-up frame one, diving INT, Hunter interview face, Aikman stare; faces every beat muted"
-  },
-  "thumbnail": {
-    "subject": "DK Metcalf and Travis Hunter grappling",
-    "scene": "MNF shoving match, Hunter grabbing Metcalf jersey",
-    "instant_recognition": "Two stars locked up close + SENSITIVE? promises Hunter postgame verdict",
-    "subject_bbox": [
-      0.1,
-      0.1,
-      0.95,
-      0.6
-    ],
-    "eyes_y_frac": 0.3,
-    "headline": "SENSITIVE?",
-    "accent_words": [
-      "SENSITIVE?"
-    ],
-    "accent_is_proper_name": false,
-    "variant": "A",
-    "frame_source": "BehindThePlay evJ5LuoiJRE",
-    "frame_timestamp_s": 40
-  },
-  "caption": {
-    "panel_y_frac": [
-      0.125,
-      0.875
-    ],
-    "caption_y_frac": [
-      0.89,
-      0.96
-    ]
-  },
-  "primary_surface": "youtube",
-  "length_reason": "Merged two MNF moments (DK/Hunter + Kelce/McAfee) with two raw-audio beats; 49.7s earned by both stories",
-  "hook": {
-    "hook_3s": "DK Metcalf turned 29, Hunter fight frame one",
-    "beat_7s": "diving interception, one word sensitive"
-  },
-  "daily_index": 2,
-  "exceptional_reason": "",
-  "search_terms": [
-    "dk metcalf travis hunter",
-    "jason kelce troy aikman liability"
+ "episode_id": "ep82",
+ "channel": "aidiaries",
+ "slot": "11:00",
+ "format_id": "core",
+ "pair_id": "",
+ "sprint_n": null,
+ "voice": "avocado_v2:melody",
+ "real_footage_only": true,
+ "ai_disclosure": "NO",
+ "date_is_hook": false,
+ "visuals_lead": {
+  "sound_off_pass": true,
+  "why_mesmerizing": "DK/Hunter grappling close-up frame one, diving INT, Hunter interview face, Aikman stare; faces every beat muted"
+ },
+ "thumbnail": {
+  "subject": "DK Metcalf and Travis Hunter grappling",
+  "scene": "MNF shoving match, Hunter grabbing Metcalf jersey",
+  "instant_recognition": "Two stars locked up close + SENSITIVE? promises Hunter postgame verdict",
+  "subject_bbox": [
+   0.1,
+   0.1,
+   0.95,
+   0.6
   ],
-  "packaging_variant": "A-sensitive",
-  "rights": {
-    "arena": "",
-    "offlist_cherie_yes_date": ""
+  "eyes_y_frac": 0.3,
+  "headline": "SENSITIVE?",
+  "accent_words": [
+   "SENSITIVE?"
+  ],
+  "accent_is_proper_name": false,
+  "variant": "A",
+  "frame_source": "BehindThePlay evJ5LuoiJRE",
+  "frame_timestamp_s": 40
+ },
+ "caption": {
+  "panel_y_frac": [
+   0.125,
+   0.875
+  ],
+  "caption_y_frac": [
+   0.89,
+   0.96
+  ]
+ },
+ "primary_surface": "youtube",
+ "length_reason": "Merged two MNF moments (DK/Hunter + Kelce/McAfee) with two raw-audio beats; 49.7s earned by both stories",
+ "hook": {
+  "hook_3s": "DK versus Hunter, plus the Aikman lie - both shown",
+  "beat_7s": "diving interception, sensitive"
+ },
+ "daily_index": 2,
+ "exceptional_reason": "",
+ "search_terms": [
+  "dk metcalf travis hunter",
+  "jason kelce troy aikman liability"
+ ],
+ "packaging_variant": "A-sensitive",
+ "rights": {
+  "arena": "",
+  "offlist_cherie_yes_date": ""
+ },
+ "publish": {},
+ "merge_with": "Kelce/McAfee Aikman liability clip",
+ "merge_tease_both_opening": "First 3.1s: DK/Hunter fight, Kelce+McAfee both, Aikman close; VO DK versus Hunter, plus the Aikman lie!",
+ "merge_transition_check": "Halfway join 30.49s frame-by-frame checked, no black/freeze",
+ "merge_tease": {
+  "window_end_s": 3.0,
+  "stories": [
+   {
+    "story": "DK vs Hunter",
+    "start_s": 0,
+    "end_s": 1.03,
+    "named_people": [
+     "DK Metcalf",
+     "Travis Hunter"
+    ],
+    "shown_people": [
+     "DK Metcalf",
+     "Travis Hunter"
+    ],
+    "frame_evidence": "verify-v2.jpg t=0.5s fight close"
+   },
+   {
+    "story": "Kelce Aikman lie",
+    "start_s": 1.03,
+    "end_s": 3.0,
+    "named_people": [
+     "Jason Kelce",
+     "Troy Aikman"
+    ],
+    "shown_people": [
+     "Jason Kelce",
+     "Pat McAfee",
+     "Troy Aikman"
+    ],
+    "frame_evidence": "verify-v2.jpg t=1.5s Kelce+McAfee, t=2.6s Aikman close"
+   }
+  ]
+ },
+ "transitions": [
+  {
+   "at_s": 30.49,
+   "frame_by_frame_checked": true,
+   "black_frames": 0,
+   "freeze_frames": 0,
+   "av_offset_frames": 0
+  }
+ ],
+ "verify_sheet": {
+  "viewed": true,
+  "includes_first_3s": true,
+  "includes_transition": true,
+  "includes_second_half": true
+ },
+ "cast": [
+  "DK Metcalf",
+  "Travis Hunter",
+  "Jason Kelce",
+  "Pat McAfee",
+  "Troy Aikman"
+ ],
+ "segments": [
+  {
+   "start_s": 0,
+   "end_s": 3.1,
+   "vo_text": "DK versus Hunter, plus the Aikman lie!",
+   "named_people": [],
+   "on_screen_people": [
+    "DK Metcalf",
+    "Travis Hunter",
+    "Jason Kelce",
+    "Pat McAfee",
+    "Troy Aikman"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.1,
+    0.2,
+    0.9,
+    0.75
+   ],
+   "subject_count": 2,
+   "event_match": true
   },
-  "publish": {}
+  {
+   "start_s": 3.1,
+   "end_s": 12.11,
+   "vo_text": "DK Metcalf turned 29 on Monday. Travis Hunter gave him a fight, a diving interception, and one word: sensitive.",
+   "named_people": [],
+   "on_screen_people": [
+    "DK Metcalf",
+    "Travis Hunter"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.1,
+    0.2,
+    0.9,
+    0.75
+   ],
+   "subject_count": 1,
+   "event_match": true
+  },
+  {
+   "start_s": 12.11,
+   "end_s": 24.69,
+   "vo_text": "Jacksonville beat Pittsburgh 27 to 9 in the rain. Hunter's pick set up a touchdown. Then jerseys got grabbed, they shoved, and jawed again after the whistle. No flags. No handshake.",
+   "named_people": [],
+   "on_screen_people": [
+    "DK Metcalf",
+    "Travis Hunter"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.1,
+    0.2,
+    0.9,
+    0.75
+   ],
+   "subject_count": 1,
+   "event_match": true
+  },
+  {
+   "start_s": 24.69,
+   "end_s": 30.49,
+   "vo_text": "Hunter raw audio sensitive quote",
+   "named_people": [],
+   "on_screen_people": [
+    "Travis Hunter"
+   ],
+   "framing": "face_close",
+   "subject_bbox": [
+    0.1,
+    0.2,
+    0.9,
+    0.75
+   ],
+   "subject_count": 1,
+   "event_match": true
+  },
+  {
+   "start_s": 30.49,
+   "end_s": 42.47,
+   "vo_text": "Same night, the internet swore McAfee called Troy Aikman a liability on a hot mic. Kelce says nope: not a hot mic, not about Troy, just a friend who got four people drunk in the lobby.",
+   "named_people": [],
+   "on_screen_people": [
+    "Pat McAfee",
+    "Jason Kelce",
+    "Troy Aikman"
+   ],
+   "framing": "both_people_wide",
+   "subject_bbox": [
+    0.1,
+    0.2,
+    0.9,
+    0.75
+   ],
+   "subject_count": 2,
+   "event_match": true
+  },
+  {
+   "start_s": 42.47,
+   "end_s": 47.17,
+   "vo_text": "McAfee raw audio Troy we love you",
+   "named_people": [],
+   "on_screen_people": [
+    "Troy Aikman",
+    "Pat McAfee"
+   ],
+   "framing": "face_close",
+   "subject_bbox": [
+    0.1,
+    0.2,
+    0.9,
+    0.75
+   ],
+   "subject_count": 1,
+   "event_match": true
+  },
+  {
+   "start_s": 47.17,
+   "end_s": 54.15,
+   "vo_text": "So who won Monday? Hunter, DK, or Troy, who said absolutely nothing? Fight it out in the comments.",
+   "named_people": [],
+   "on_screen_people": [
+    "DK Metcalf",
+    "Travis Hunter",
+    "Troy Aikman"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.1,
+    0.2,
+    0.9,
+    0.75
+   ],
+   "subject_count": 1,
+   "event_match": true
+  }
+ ]
 }
