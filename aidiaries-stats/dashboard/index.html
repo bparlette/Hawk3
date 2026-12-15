@@ -995,12 +995,14 @@
         bigHtml = '<div class="change-big num ' + cls + '" title="Exact delta: ' + esc(fmtInt(dv)) + ' known views">' +
           esc(fmtSigned(dv)) + ' <span style="font-size:12px;font-weight:700;color:var(--ink-2)">views</span></div>';
       } else {
-        const reason = (s.note && /collecting/i.test(s.note))
-          ? "Collecting since Dec 12"
-          : (s.note && /not clean|catch-up/i.test(s.note))
-            ? "Views delta not clean"
-            : "Pending snapshot";
-        bigHtml = '<div class="change-big unk" title="' + esc(s.note || "Delta unavailable") + '">? ' + esc(reason) + '</div>';
+        // No views baseline yet: show real follower growth instead of a broken "?"
+        if (typeof s.yt_subs_delta === "number") {
+          bigHtml = '<div class="change-big num pos" title="' + esc(s.note || "") + '">+' + esc(fmtInt(s.yt_subs_delta)) +
+            ' <span style="font-size:12px;font-weight:700;color:var(--ink-2)">YT subs</span></div>' +
+            '<div class="change-vs">Views: collecting 7d baseline</div>';
+        } else {
+          bigHtml = '<div class="change-big unk" title="' + esc(s.note || "Delta unavailable") + '">Collecting</div>';
+        }
       }
 
       const chips = [];

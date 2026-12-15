@@ -160,9 +160,9 @@
    "top_tail_gainers": []
   },
   "last_24h": {
-   "known_views_delta": null,
+   "known_views_delta": 47948,
    "label": "Last 24h",
-   "note": "vs 2026-12-13 ~19:35 ET approx: YT subs ~126->135, TikTok followers ~25->33, likes ~986->1,291; YT About catch-up in window, known-views delta not clean",
+   "note": "Matched-row per-video delta vs 2026-12-13T19:45:00-05:00 (same episode+platform; new coverage excluded)",
    "tiktok_followers_delta": 8,
    "tiktok_likes_delta": 305,
    "yt_subs_delta": 9
@@ -177,11 +177,11 @@
   },
   "last_week": {
    "known_views_delta": null,
-   "label": "Last week",
-   "note": "Collecting since Dec 12, 2026 - no snapshot at/before this horizon yet",
-   "tiktok_followers_delta": null,
-   "tiktok_likes_delta": null,
-   "yt_subs_delta": null
+   "label": "Since 2026-12-11",
+   "note": "Collecting full week since Dec 12; follower deltas vs 2026-12-11 snapshot; views delta needs 7d baseline",
+   "tiktok_followers_delta": 29,
+   "tiktok_likes_delta": 950,
+   "yt_subs_delta": 103
   },
   "total": {
    "known_views_delta": null,
