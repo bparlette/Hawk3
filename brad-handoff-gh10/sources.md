@@ -1,0 +1,5 @@
+- Netflix YouTube xjCzJV580xE "My Next Guest Needs No Introduction With David Letterman: Season 7 | Official Teaser" (~628K views at pick)
+- Netflix YouTube dq6czj04-uM "Season 7 | Sneak Peek #2" (Matt Damon / The Gilded Age background acting, ~216K views at pick)
+- Catalyst calendar Dec 15, 2026: My Next Guest season 7 (Netflix) guests Jimmy Kimmel, Matt Damon, Julia Roberts, Alex Honnold, all four episodes Dec 15
+- Search Dec 15, 2026: Roberts wears "I Love David Letterman" shirt, bowling balls off buildings reviving classic Late Night gag; Kimmel fly fishing, "didn't know how to do a talk show" exchange; Damon/Letterman background cameo in The Gilded Age
+- Viral-check log Dec 15, 2026 10:45 ET: oracle GoldenHour top Letterman S7; gc07 Jagger sibling candidate held for 7PM (3PM nostalgia protected), not duplicated here

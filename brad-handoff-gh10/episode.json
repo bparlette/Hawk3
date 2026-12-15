@@ -1,0 +1,269 @@
+{
+ "episode_id": "gh10",
+ "channel": "goldenhour",
+ "slot": "11:00",
+ "format_id": "core",
+ "pair_id": "",
+ "sprint_n": null,
+ "voice": "avocado_v2:vd2_warm_storybook",
+ "real_footage_only": true,
+ "ai_disclosure": "NO",
+ "date_is_hook": false,
+ "visuals_lead": {
+  "sound_off_pass": true,
+  "why_mesmerizing": "Damon top-hat mustache laugh first, Dave+Julia rooftop bowling drop, Kimmel fishing, period-costume Dave/Damon faces every segment muted"
+ },
+ "thumbnail": {
+  "subject": "David Letterman",
+  "scene": "Netflix season 7 teaser rooftop, Letterman and Julia Roberts dropping bowling ball",
+  "instant_recognition": "White-beard Letterman fills frame beside Julia Roberts on rooftop, DAVE IS BACK promises return",
+  "subject_bbox": [
+   0.08,
+   0.18,
+   0.72,
+   0.58
+  ],
+  "eyes_y_frac": 0.34,
+  "headline": "DAVE IS BACK",
+  "accent_words": [
+   "BACK"
+  ],
+  "accent_is_proper_name": false,
+  "variant": "A",
+  "frame_source": "Netflix teaser xjCzJV580xE clean source frame",
+  "frame_timestamp_s": 4,
+  "first_frame_is_thumbnail": true
+ },
+ "caption": {
+  "panel_y_frac": [
+   0.127,
+   0.655
+  ],
+  "caption_y_frac": [
+   0.719,
+   0.83
+  ]
+ },
+ "primary_surface": "youtube",
+ "length_reason": "43.8s highlights: four raw Damon/Letterman beats plus three guest bridges, no padding",
+ "hook": {
+  "hook_3s": "Damon raw: Oh God I cant laugh, this mustache comes right off, top-hat close-up",
+  "beat_7s": "Julia Roberts rooftop bowling-ball revival with Dave"
+ },
+ "daily_index": 2,
+ "exceptional_reason": "",
+ "cast": [
+  "David Letterman",
+  "Julia Roberts",
+  "Jimmy Kimmel",
+  "Matt Damon"
+ ],
+ "segments": [
+  {
+   "start_s": 0,
+   "end_s": 3.5,
+   "vo_text": "Oh God I cant laugh this mustache comes right off",
+   "named_people": [
+    "Matt Damon"
+   ],
+   "on_screen_people": [
+    "Matt Damon"
+   ],
+   "framing": "face_close",
+   "subject_bbox": [
+    0.05,
+    0.15,
+    0.95,
+    0.62
+   ],
+   "subject_count": 1,
+   "event_match": true
+  },
+  {
+   "start_s": 3.5,
+   "end_s": 10.1,
+   "vo_text": "David Letterman returned today and Julia Roberts revived his bowling ball drop",
+   "named_people": [
+    "David Letterman",
+    "Julia Roberts"
+   ],
+   "on_screen_people": [
+    "David Letterman",
+    "Julia Roberts"
+   ],
+   "framing": "both_people_wide",
+   "subject_bbox": [
+    0.05,
+    0.15,
+    0.95,
+    0.62
+   ],
+   "subject_count": 2,
+   "event_match": true
+  },
+  {
+   "start_s": 10.1,
+   "end_s": 16.0,
+   "vo_text": "Jimmy Kimmel went fishing with his hero and caught exactly nothing",
+   "named_people": [
+    "Jimmy Kimmel"
+   ],
+   "on_screen_people": [
+    "Jimmy Kimmel",
+    "David Letterman"
+   ],
+   "framing": "both_people_wide",
+   "subject_bbox": [
+    0.05,
+    0.15,
+    0.95,
+    0.62
+   ],
+   "subject_count": 2,
+   "event_match": true
+  },
+  {
+   "start_s": 16.0,
+   "end_s": 19.6,
+   "vo_text": "Youre in the wrong profession",
+   "named_people": [],
+   "on_screen_people": [
+    "Matt Damon",
+    "David Letterman"
+   ],
+   "framing": "both_people_wide",
+   "subject_bbox": [
+    0.05,
+    0.15,
+    0.95,
+    0.62
+   ],
+   "subject_count": 2,
+   "event_match": true
+  },
+  {
+   "start_s": 19.6,
+   "end_s": 25.0,
+   "vo_text": "And Matt Damon made Dave a background extra on The Gilded Age",
+   "named_people": [
+    "Matt Damon"
+   ],
+   "on_screen_people": [
+    "Matt Damon",
+    "David Letterman"
+   ],
+   "framing": "both_people_wide",
+   "subject_bbox": [
+    0.05,
+    0.15,
+    0.95,
+    0.62
+   ],
+   "subject_count": 2,
+   "event_match": true
+  },
+  {
+   "start_s": 25.0,
+   "end_s": 29.8,
+   "vo_text": "I was acting did you see me acting I was nervous",
+   "named_people": [
+    "David Letterman"
+   ],
+   "on_screen_people": [
+    "David Letterman",
+    "Matt Damon"
+   ],
+   "framing": "both_people_wide",
+   "subject_bbox": [
+    0.05,
+    0.15,
+    0.95,
+    0.62
+   ],
+   "subject_count": 2,
+   "event_match": true
+  },
+  {
+   "start_s": 29.8,
+   "end_s": 34.9,
+   "vo_text": "Thirty-three years of late night and Dave still gets nervous",
+   "named_people": [
+    "David Letterman"
+   ],
+   "on_screen_people": [
+    "Julia Roberts",
+    "David Letterman"
+   ],
+   "framing": "both_people_wide",
+   "subject_bbox": [
+    0.05,
+    0.15,
+    0.95,
+    0.62
+   ],
+   "subject_count": 2,
+   "event_match": true
+  },
+  {
+   "start_s": 34.9,
+   "end_s": 39.7,
+   "vo_text": "You played him as a real creep well now that part wasnt acting",
+   "named_people": [],
+   "on_screen_people": [
+    "Matt Damon",
+    "David Letterman"
+   ],
+   "framing": "both_people_wide",
+   "subject_bbox": [
+    0.05,
+    0.15,
+    0.95,
+    0.62
+   ],
+   "subject_count": 2,
+   "event_match": true
+  },
+  {
+   "start_s": 39.7,
+   "end_s": 43.84,
+   "vo_text": "Who did you stay up late for Dave or Johnny",
+   "named_people": [
+    "David Letterman"
+   ],
+   "on_screen_people": [
+    "David Letterman",
+    "Matt Damon"
+   ],
+   "framing": "both_people_wide",
+   "subject_bbox": [
+    0.05,
+    0.15,
+    0.95,
+    0.62
+   ],
+   "subject_count": 2,
+   "event_match": true
+  }
+ ],
+ "verify_sheet": {
+  "viewed": true,
+  "includes_first_3s": true,
+  "includes_transition": true,
+  "includes_second_half": true
+ },
+ "search_terms": [
+  "David Letterman season 7",
+  "Julia Roberts bowling ball Letterman",
+  "Matt Damon Letterman Gilded Age"
+ ],
+ "packaging_variant": "A dave-is-back amber",
+ "rights": {
+  "arena": "",
+  "offlist_cherie_yes_date": ""
+ },
+ "phone_verification": "never",
+ "publish": {
+  "youtube_video_id": "eQxCZTexrTk",
+  "youtube_url": "https://youtube.com/shorts/eQxCZTexrTk"
+ }
+}
