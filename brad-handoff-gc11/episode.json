@@ -1,0 +1,319 @@
+{
+ "episode_id": "gc11",
+ "channel": "groupchat",
+ "slot": "19:00",
+ "format_id": "core",
+ "pair_id": "",
+ "sprint_n": null,
+ "voice": "avocado_v2:melody",
+ "real_footage_only": true,
+ "ai_disclosure": "NO",
+ "date_is_hook": false,
+ "rules_read_full": true,
+ "rules_read_files": [
+  "viralpress/SKILL.md top rules",
+  "viralpress/PIPELINE.md top rules",
+  "viralpress/PAST-LEARNINGS.md",
+  "tools/gates/rules.json"
+ ],
+ "visuals_lead": {
+  "sound_off_pass": true,
+  "why_mesmerizing": "Colorful-mane Aslan close opens muted, winged horse, Liam Aslan face close, cosmic Aslan silhouette, Jadis fiery eyes and Emma Mackey eyes close-up; subject/motion every segment"
+ },
+ "thumbnail": {
+  "subject": "Aslan",
+  "scene": "Colorful-mane Aslan in newborn Narnia, Netflix trailer frame 81.5s",
+  "instant_recognition": "Aslan fills left-center frame with rainbow mane, MERYL STREEP IS ASLAN kicker and LIAM OR MERYL headline instantly promise the voice verdict",
+  "subject_bbox": [
+   0.18,
+   0.06,
+   0.55,
+   0.45
+  ],
+  "eyes_y_frac": 0.18,
+  "headline": "LIAM OR MERYL?",
+  "accent_words": [
+   "MERYL?"
+  ],
+  "accent_is_proper_name": true,
+  "variant": "A",
+  "frame_source": "Netflix IG trailer reel Dg9LrcGqeX7 frame",
+  "frame_timestamp_s": 81.5
+ },
+ "caption": {
+  "panel_y_frac": [
+   0.089,
+   0.539
+  ],
+  "caption_y_frac": [
+   0.617,
+   0.72
+  ]
+ },
+ "primary_surface": "youtube",
+ "length_reason": "",
+ "hook": {
+  "hook_3s": "Thumbnail Aslan then VO Meryl Streep growled as Aslan over colorful-mane Aslan close by 3s",
+  "beat_7s": "Winged horse then raw Liam Neeson Do not cite the deep magic line"
+ },
+ "daily_index": 4,
+ "exceptional_reason": "",
+ "merge_with": "",
+ "merge_tease_both_opening": "",
+ "merge_transition_check": "",
+ "cast": [
+  "Meryl Streep",
+  "Liam Neeson",
+  "Emma Mackey",
+  "Aslan"
+ ],
+ "segments": [
+  {
+   "start_s": 0,
+   "end_s": 0.5,
+   "vo_text": "",
+   "named_people": [
+    "Meryl Streep"
+   ],
+   "on_screen_people": [
+    "Meryl Streep",
+    "Aslan"
+   ],
+   "framing": "face_close",
+   "subject_bbox": [
+    0.18,
+    0.06,
+    0.55,
+    0.45
+   ],
+   "subject_count": 1,
+   "event_match": true,
+   "note": "Voice actor named is Aslan on screen (voice performance); character shown in segment"
+  },
+  {
+   "start_s": 0.5,
+   "end_s": 6.34,
+   "vo_text": "Besties, Meryl Streep growled as Aslan, and the group chat split in two.",
+   "named_people": [
+    "Meryl Streep"
+   ],
+   "on_screen_people": [
+    "Meryl Streep",
+    "Aslan"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.05,
+    0.09,
+    0.95,
+    0.54
+   ],
+   "subject_count": 1,
+   "event_match": true,
+   "note": "Voice actor named is Aslan on screen (voice performance); character shown in segment"
+  },
+  {
+   "start_s": 6.34,
+   "end_s": 11.04,
+   "vo_text": "Do not cite the deep magic to me, witch.",
+   "named_people": [
+    "Liam Neeson"
+   ],
+   "on_screen_people": [
+    "Liam Neeson",
+    "Aslan"
+   ],
+   "framing": "face_close",
+   "subject_bbox": [
+    0.05,
+    0.09,
+    0.95,
+    0.54
+   ],
+   "subject_count": 1,
+   "event_match": true,
+   "note": "Voice actor named is Aslan on screen (voice performance); character shown in segment"
+  },
+  {
+   "start_s": 11.04,
+   "end_s": 17.7,
+   "vo_text": "That was Liam Neeson. Pure thunder. Meryl is lower, colder. A warning.",
+   "named_people": [
+    "Liam Neeson",
+    "Meryl Streep"
+   ],
+   "on_screen_people": [
+    "Liam Neeson",
+    "Meryl Streep",
+    "Aslan"
+   ],
+   "framing": "face_close",
+   "subject_bbox": [
+    0.05,
+    0.09,
+    0.95,
+    0.54
+   ],
+   "subject_count": 1,
+   "event_match": true,
+   "note": "Voice actor named is Aslan on screen (voice performance); character shown in segment"
+  },
+  {
+   "start_s": 17.7,
+   "end_s": 21.7,
+   "vo_text": "Have you ever seen a world born?",
+   "named_people": [
+    "Meryl Streep"
+   ],
+   "on_screen_people": [
+    "Meryl Streep",
+    "Aslan"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.05,
+    0.09,
+    0.95,
+    0.54
+   ],
+   "subject_count": 1,
+   "event_match": true,
+   "note": "Voice actor named is Aslan on screen (voice performance); character shown in segment"
+  },
+  {
+   "start_s": 21.7,
+   "end_s": 27.53,
+   "vo_text": "And Emma Mackey as Jadis? Those eyes just started a whole other war.",
+   "named_people": [
+    "Emma Mackey"
+   ],
+   "on_screen_people": [
+    "Emma Mackey"
+   ],
+   "framing": "face_close",
+   "subject_bbox": [
+    0.05,
+    0.09,
+    0.95,
+    0.54
+   ],
+   "subject_count": 1,
+   "event_match": true,
+   "note": "Voice actor named is Aslan on screen (voice performance); character shown in segment"
+  },
+  {
+   "start_s": 27.53,
+   "end_s": 33.8,
+   "vo_text": "Group chat verdict. Liam or Meryl, who is your Aslan? Pick a side.",
+   "named_people": [
+    "Liam Neeson",
+    "Meryl Streep"
+   ],
+   "on_screen_people": [
+    "Liam Neeson",
+    "Meryl Streep",
+    "Aslan"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.05,
+    0.09,
+    0.95,
+    0.54
+   ],
+   "subject_count": 1,
+   "event_match": true,
+   "note": "Voice actor named is Aslan on screen (voice performance); character shown in segment"
+  }
+ ],
+ "verify_sheet": {
+  "viewed": true,
+  "includes_first_3s": true,
+  "includes_transition": true,
+  "includes_second_half": true
+ },
+ "merge_tease": {
+  "window_end_s": 3.0,
+  "stories": []
+ },
+ "transitions": [],
+ "pick_record": {
+  "decided_at": "2026-12-15T19:02:00-05:00",
+  "pick_moment": "Narnia trailer Meryl Streep Aslan growl vs Liam Neeson, Emma Mackey Jadis, Group Chat Liam-or-Meryl verdict",
+  "tiktok_influence": "Brad 18:04 search: Narnia ~5.9K/hr decelerating total 75.8K age10h while RDJ Walk led TikTok velocity 66.8K/hr; Moth 18:44 search/public @netflix 77.2K likes ~3.5K/hr. TikTok velocity alone would rank RDJ first, visuals-before-velocity overrides: Narnia Aslan/Jadis mesmerizing sound-off, RDJ Walk boring visual0 killed as flagship. YT trailer 5.8M/10h to 6.92M confirms demand inside visual tier.",
+  "past_learnings_cited": [
+   "tiktok-depth-not-topics",
+   "visuals-before-velocity",
+   "visuals-lead-sound-off",
+   "highlights-not-story",
+   "thumbnail-click-gate",
+   "replica-one-formula"
+  ],
+  "visual_first": {
+   "chosen_visual_score": 9,
+   "eligible_runner_up_visual_score": 4,
+   "sound_off_pass": true,
+   "boring_footage": false,
+   "rank_basis": "visual_score>velocity>search",
+   "comparison": "Narnia colorful-mane Aslan + cosmic roar + Jadis/Emma eyes + winged horse = 9/10 mesmerizing muted (visual tier 2); RDJ Walk boring visual0/4-10 despite TT 66.8K/hr killed; Hart already gc10, Doomsday visual0/1 + GC cap, Jagger duplicate. Boring never outranks mesmerizing."
+  },
+  "tiktok_reads": [
+   {
+    "reader": "brad",
+    "surface": "search",
+    "read_at": "2026-12-15T18:04:00-05:00",
+    "moments": [
+     {
+      "moment": "Narnia trailer TikTok clip Streep Aslan",
+      "delta_hr": 5900,
+      "prior_delta_hr": 6000,
+      "total": 75800,
+      "age_h": 10,
+      "url_or_search_term": "Narnia trailer Aslan TikTok search"
+     },
+     {
+      "moment": "RDJ Walk of Fame clip",
+      "delta_hr": 66800,
+      "prior_delta_hr": 18900,
+      "total": 81500,
+      "age_h": 1,
+      "url_or_search_term": "RDJ Walk of Fame TikTok search"
+     }
+    ]
+   },
+   {
+    "reader": "moth",
+    "surface": "search",
+    "read_at": "2026-12-15T18:44:00-05:00",
+    "moments": [
+     {
+      "moment": "Narnia @netflix TikTok clip 77.2K likes",
+      "delta_hr": 3500,
+      "prior_delta_hr": 5900,
+      "total": 77200,
+      "age_h": 10.5,
+      "url_or_search_term": "https://www.tiktok.com/@netflix Narnia search/public"
+     }
+    ]
+   }
+  ]
+ },
+ "search_terms": [
+  "Narnia trailer",
+  "Meryl Streep Aslan",
+  "Liam Neeson Aslan",
+  "Emma Mackey Jadis",
+  "Magicians Nephew"
+ ],
+ "packaging_variant": "A-liam-or-meryl",
+ "token_budget": {
+  "stage": "build",
+  "context_tokens": 8000,
+  "tier": "big",
+  "big_reason": "pick/script/verdict judgment for 19:00 slot, rules read full"
+ },
+ "rights": {
+  "arena": "",
+  "offlist_cherie_yes_date": ""
+ }
+}
