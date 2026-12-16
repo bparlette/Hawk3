@@ -1,0 +1,325 @@
+{
+ "episode_id": "ep87",
+ "channel": "aidiaries",
+ "slot": "06:00",
+ "format_id": "core",
+ "pair_id": "",
+ "sprint_n": null,
+ "voice": "avocado_v2:melody",
+ "real_footage_only": true,
+ "ai_disclosure": "NO",
+ "date_is_hook": false,
+ "rules_read_full": true,
+ "rules_read_files": [
+  "viralpress/SKILL.md top-rules banner",
+  "viralpress/PIPELINE.md top rules",
+  "viralpress/PAST-LEARNINGS.md",
+  "tools/gates/rules.json"
+ ],
+ "visuals_lead": {
+  "sound_off_pass": true,
+  "why_mesmerizing": "Muted: shocked Ayat hand-over-mouth betrayal face in first 2s, massed national flags/fireworks, colorful wipe-team board, Roman Colosseum aerial, MrBeast close-up; faces/action every beat, center-zoom panel 72.4% height"
+ },
+ "thumbnail": {
+  "subject": "MrBeast and Roman Colosseum",
+  "scene": "Beast Games World Champions Colosseum trailer + MrBeast $5 million challenge close-up",
+  "instant_recognition": "MrBeast face beside lit Roman Colosseum, 196 COUNTRIES ONE BETRAYAL instantly promises country-vs-cash betrayal",
+  "subject_bbox": [
+   0.05,
+   0.05,
+   0.62,
+   0.72
+  ],
+  "eyes_y_frac": 0.22,
+  "headline": "196 COUNTRIES ONE BETRAYAL",
+  "accent_words": [
+   "BETRAYAL"
+  ],
+  "accent_is_proper_name": false,
+  "variant": "B",
+  "frame_source": "https://www.instagram.com/reel/Dg9DZtXInw5/ + https://www.instagram.com/reel/Dgfj0PICUo9/",
+  "frame_timestamp_s": 16.8
+ },
+ "caption": {
+  "panel_y_frac": [
+   0.078,
+   0.802
+  ],
+  "caption_y_frac": [
+   0.83,
+   0.94
+  ],
+  "panel_coverage_frac": 0.724
+ },
+ "primary_surface": "tiktok",
+ "length_reason": "",
+ "hook": {
+  "hook_3s": "Raw backstabbed-by-my-captain line, shocked face by 3s",
+  "beat_7s": "VO 196 countries five million over massed flags"
+ },
+ "daily_index": 1,
+ "exceptional_reason": "",
+ "merge_with": "",
+ "merge_tease_both_opening": "",
+ "merge_transition_check": "",
+ "cast": [
+  "MrBeast"
+ ],
+ "segments": [
+  {
+   "start_s": 0,
+   "end_s": 0.5,
+   "vo_text": "",
+   "named_people": [
+    "MrBeast"
+   ],
+   "on_screen_people": [
+    "MrBeast"
+   ],
+   "framing": "face_close",
+   "subject_bbox": [
+    0.05,
+    0.05,
+    0.62,
+    0.72
+   ],
+   "subject_count": 1,
+   "event_match": true
+  },
+  {
+   "start_s": 0.5,
+   "end_s": 3.8,
+   "vo_text": "She just played you. I was backstabbed by my captain.",
+   "named_people": [],
+   "on_screen_people": [
+    "Ayat (Iraq)"
+   ],
+   "framing": "face_close",
+   "subject_bbox": [
+    0.05,
+    0.078,
+    0.98,
+    0.802
+   ],
+   "subject_count": 1,
+   "event_match": true
+  },
+  {
+   "start_s": 3.8,
+   "end_s": 8.35,
+   "vo_text": "196 countries, five million dollars, one winner.",
+   "named_people": [],
+   "on_screen_people": [
+    "Beast Games contestants with flags"
+   ],
+   "framing": "person_close",
+   "subject_bbox": [
+    0.05,
+    0.078,
+    0.98,
+    0.802
+   ],
+   "subject_count": 3,
+   "event_match": true
+  },
+  {
+   "start_s": 8.35,
+   "end_s": 13.25,
+   "vo_text": "This season started with one contestant from every country on the planet. Let's go!",
+   "named_people": [],
+   "on_screen_people": [
+    "Beast Games contestants with flags"
+   ],
+   "framing": "person_close",
+   "subject_bbox": [
+    0.05,
+    0.078,
+    0.98,
+    0.802
+   ],
+   "subject_count": 3,
+   "event_match": true
+  },
+  {
+   "start_s": 13.25,
+   "end_s": 16.7,
+   "vo_text": "One bribe can wipe your entire team.",
+   "named_people": [],
+   "on_screen_people": [
+    "Beast Games contestants"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.05,
+    0.078,
+    0.98,
+    0.802
+   ],
+   "subject_count": 2,
+   "event_match": true
+  },
+  {
+   "start_s": 16.7,
+   "end_s": 21.5,
+   "vo_text": "We're taking over the actual Roman Colosseum.",
+   "named_people": [],
+   "on_screen_people": [
+    "Roman Colosseum"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.05,
+    0.078,
+    0.98,
+    0.802
+   ],
+   "subject_count": 1,
+   "event_match": true
+  },
+  {
+   "start_s": 21.5,
+   "end_s": 25.37,
+   "vo_text": "First games there in over fifteen hundred years.",
+   "named_people": [],
+   "on_screen_people": [
+    "Roman Colosseum",
+    "Beast Games contestants"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.05,
+    0.078,
+    0.98,
+    0.802
+   ],
+   "subject_count": 2,
+   "event_match": true
+  },
+  {
+   "start_s": 25.37,
+   "end_s": 30.17,
+   "vo_text": "Find out who in the world has what it takes in this season of Beast Games.",
+   "named_people": [],
+   "on_screen_people": [
+    "MrBeast"
+   ],
+   "framing": "face_close",
+   "subject_bbox": [
+    0.05,
+    0.078,
+    0.98,
+    0.802
+   ],
+   "subject_count": 1,
+   "event_match": true
+  },
+  {
+   "start_s": 30.17,
+   "end_s": 34.49,
+   "vo_text": "Country or cash: backstab your captain for five million?",
+   "named_people": [],
+   "on_screen_people": [
+    "Beast Games contestants with flags"
+   ],
+   "framing": "face_close",
+   "subject_bbox": [
+    0.05,
+    0.078,
+    0.98,
+    0.802
+   ],
+   "subject_count": 2,
+   "event_match": true
+  }
+ ],
+ "verify_sheet": {
+  "viewed": true,
+  "includes_first_3s": true,
+  "includes_transition": true,
+  "includes_second_half": true
+ },
+ "merge_tease": {
+  "window_end_s": 3.0,
+  "stories": []
+ },
+ "transitions": [],
+ "pick_record": {
+  "decided_at": "2026-12-16T03:45:00-05:00",
+  "pick_moment": "Beast Games World Champions 196 nations $5M betrayal, Colosseum trailer leads, fresh official TikTok flags clip as context (Cherie authorized 3:30 AM flagship, 06:00 slot pulled early, daily_index=1)",
+  "tiktok_influence": "Brad 03:05 fresh official @beastgames clip 0/0/0 at 03:02 + Rock wax runner ~76.5K/hr; Moth 03:35-03:41 signed-out search login-gated (logged honestly), official clip likes 638->751 (+113/5m, delta_hr 1356), comments 50->60, grid views 7490->8625, visuals weak opening/no Colosseum/no MrBeast close so fresh clip is context only and Colosseum visual9 leads hook; no other fresh moments verified Moth-side",
+  "past_learnings_cited": [
+   "tiktok-depth-not-topics",
+   "visuals-before-velocity",
+   "panel-coverage-full-vertical",
+   "highlights-not-story",
+   "thumbnail-click-gate",
+   "captions-never-over-faces",
+   "visuals-lead-sound-off",
+   "voice-matches-video"
+  ],
+  "visual_first": {
+   "chosen_visual_score": 9,
+   "eligible_runner_up_visual_score": 8,
+   "sound_off_pass": true,
+   "boring_footage": false,
+   "rank_basis": "visual_score>velocity>search",
+   "comparison": "Chosen Colosseum betrayal visual9 (shocked/crying faces, tug, Colosseum aerial, IG likes 158376) + fresh flags context visual7; runner-up MrBeast $5M contestants visual8 (IG likes 1809) used as raw close beat; Rock wax visual7 velocity leader ~76.5K/hr not chosen over visual9 Beast flagship authorized by Cherie"
+  },
+  "tiktok_reads": [
+   {
+    "reader": "brad",
+    "surface": "discover_search",
+    "read_at": "2026-12-16T03:05:00-05:00",
+    "moments": [
+     {
+      "moment": "Beast Games official clip welcome players to Beast City",
+      "delta_hr": 0,
+      "prior_delta_hr": null,
+      "total": 0,
+      "age_h": 0.05,
+      "url_or_search_term": "https://www.tiktok.com/@beastgames/video/7719808538696092941"
+     },
+     {
+      "moment": "Rock wax figure Fallon runner-up context",
+      "delta_hr": 76500,
+      "prior_delta_hr": 81800,
+      "total": 244300,
+      "age_h": 3.0,
+      "url_or_search_term": "Rock wax TikTok search"
+     }
+    ]
+   },
+   {
+    "reader": "moth",
+    "surface": "search",
+    "read_at": "2026-12-16T03:40:00-05:00",
+    "moments": [
+     {
+      "moment": "Beast Games official clip welcome players to Beast City, likes 638@03:35 to 751@03:40, comments 50 to 60, views 7490@03:37 to 8625@03:41, search login-gated signed out",
+      "delta_hr": 1356,
+      "prior_delta_hr": 0,
+      "total": 751,
+      "age_h": 0.7,
+      "url_or_search_term": "https://www.tiktok.com/@beastgames/video/7719808538696092941"
+     }
+    ]
+   }
+  ]
+ },
+ "search_terms": [
+  "beast games world champions",
+  "mrbeast 196 countries",
+  "beast games colosseum betrayal"
+ ],
+ "packaging_variant": "B-196-countries-one-betrayal",
+ "token_budget": {
+  "stage": "build",
+  "context_tokens": 8000,
+  "tier": "big",
+  "big_reason": "flagship pick/script/verdict judgment, visuals-first gate"
+ },
+ "rights": {
+  "arena": "",
+  "offlist_cherie_yes_date": ""
+ }
+}
