@@ -1,0 +1,360 @@
+{
+ "episode_id": "ep86",
+ "channel": "aidiaries",
+ "slot": "22:30",
+ "format_id": "core",
+ "pair_id": "",
+ "sprint_n": null,
+ "voice": "avocado_v2:melody",
+ "real_footage_only": true,
+ "ai_disclosure": "NO",
+ "date_is_hook": false,
+ "rules_read_full": true,
+ "rules_read_files": [
+  "viralpress/SKILL.md top-rules banner",
+  "viralpress/PIPELINE.md top rules",
+  "viralpress/PAST-LEARNINGS.md",
+  "tools/gates/rules.json"
+ ],
+ "visuals_lead": {
+  "sound_off_pass": true,
+  "why_mesmerizing": "Hart in afro wig/fake teeth beside childhood photo, Johnson bent over crying laughing; expressive faces every beat muted, center-zoom panel faces clear"
+ },
+ "thumbnail": {
+  "subject": "Kevin Hart and Dwayne Johnson childhood photo",
+  "scene": "Tonight Show Best Friends Challenge, Hart in wig/teeth holding Johnson childhood photo",
+  "instant_recognition": "Hart costume beside viral 8-year-old Rock photo, MINI ROCK HART DID THAT instantly promises roast",
+  "subject_bbox": [
+   0.05,
+   0.03,
+   0.98,
+   0.48
+  ],
+  "eyes_y_frac": 0.14,
+  "headline": "MINI ROCK HART DID",
+  "accent_words": [
+   "HART"
+  ],
+  "accent_is_proper_name": true,
+  "variant": "B",
+  "frame_source": "The Tonight Show official YouTube N8ZXCWyJRco",
+  "frame_timestamp_s": 128
+ },
+ "caption": {
+  "panel_y_frac": [
+   0.089,
+   0.539
+  ],
+  "caption_y_frac": [
+   0.617,
+   0.755
+  ]
+ },
+ "primary_surface": "tiktok",
+ "length_reason": "",
+ "hook": {
+  "hook_3s": "Raw guess-who line, Hart in wig/teeth beside childhood photo by 3s",
+  "beat_7s": "VO names mini Rock over Hart entrance and Johnson laughing"
+ },
+ "daily_index": 5,
+ "exceptional_reason": "",
+ "merge_with": "",
+ "merge_tease_both_opening": "",
+ "merge_transition_check": "",
+ "cast": [
+  "Kevin Hart",
+  "Dwayne Johnson",
+  "Jimmy Fallon"
+ ],
+ "segments": [
+  {
+   "start_s": 0,
+   "end_s": 0.5,
+   "vo_text": "",
+   "named_people": [
+    "Kevin Hart"
+   ],
+   "on_screen_people": [
+    "Kevin Hart"
+   ],
+   "framing": "face_close",
+   "subject_bbox": [
+    0.05,
+    0.09,
+    0.98,
+    0.54
+   ],
+   "subject_count": 1,
+   "event_match": true
+  },
+  {
+   "start_s": 0.5,
+   "end_s": 4.1,
+   "vo_text": "Hey Jimmy, can you guess who I am",
+   "named_people": [
+    "Kevin Hart"
+   ],
+   "on_screen_people": [
+    "Kevin Hart",
+    "Dwayne Johnson"
+   ],
+   "framing": "person_close",
+   "subject_bbox": [
+    0.05,
+    0.09,
+    0.98,
+    0.54
+   ],
+   "subject_count": 2,
+   "event_match": true
+  },
+  {
+   "start_s": 4.1,
+   "end_s": 10.5,
+   "vo_text": "Kevin Hart walked in dressed as eight-year-old Dwayne Johnson, and The Rock completely lost it",
+   "named_people": [
+    "Kevin Hart",
+    "Dwayne Johnson"
+   ],
+   "on_screen_people": [
+    "Kevin Hart",
+    "Dwayne Johnson"
+   ],
+   "framing": "person_close",
+   "subject_bbox": [
+    0.05,
+    0.09,
+    0.98,
+    0.54
+   ],
+   "subject_count": 2,
+   "event_match": true
+  },
+  {
+   "start_s": 10.5,
+   "end_s": 13.9,
+   "vo_text": "I'm my best friend when he was eight",
+   "named_people": [
+    "Kevin Hart"
+   ],
+   "on_screen_people": [
+    "Kevin Hart"
+   ],
+   "framing": "person_close",
+   "subject_bbox": [
+    0.05,
+    0.09,
+    0.98,
+    0.54
+   ],
+   "subject_count": 1,
+   "event_match": true
+  },
+  {
+   "start_s": 13.9,
+   "end_s": 19.56,
+   "vo_text": "Afro wig, fake teeth, matching shirt. He made them show the childhood photo to prove it",
+   "named_people": [
+    "Kevin Hart"
+   ],
+   "on_screen_people": [
+    "Kevin Hart"
+   ],
+   "framing": "face_close",
+   "subject_bbox": [
+    0.05,
+    0.09,
+    0.98,
+    0.54
+   ],
+   "subject_count": 1,
+   "event_match": true
+  },
+  {
+   "start_s": 19.56,
+   "end_s": 22.76,
+   "vo_text": "Show the picture so I can make sure everybody sees",
+   "named_people": [
+    "Kevin Hart",
+    "Dwayne Johnson"
+   ],
+   "on_screen_people": [
+    "Kevin Hart",
+    "Dwayne Johnson"
+   ],
+   "framing": "both_people_wide",
+   "subject_bbox": [
+    0.05,
+    0.09,
+    0.98,
+    0.54
+   ],
+   "subject_count": 2,
+   "event_match": true
+  },
+  {
+   "start_s": 22.76,
+   "end_s": 28.32,
+   "vo_text": "Hart refused to take the teeth out, and Johnson was crying laughing at his own mini-me",
+   "named_people": [
+    "Kevin Hart",
+    "Dwayne Johnson"
+   ],
+   "on_screen_people": [
+    "Kevin Hart",
+    "Dwayne Johnson"
+   ],
+   "framing": "person_close",
+   "subject_bbox": [
+    0.05,
+    0.09,
+    0.98,
+    0.54
+   ],
+   "subject_count": 2,
+   "event_match": true
+  },
+  {
+   "start_s": 28.32,
+   "end_s": 32.32,
+   "vo_text": "Dude, look, he's crying right now. He's crying laughing",
+   "named_people": [
+    "Dwayne Johnson"
+   ],
+   "on_screen_people": [
+    "Jimmy Fallon",
+    "Dwayne Johnson"
+   ],
+   "framing": "both_people_wide",
+   "subject_bbox": [
+    0.05,
+    0.09,
+    0.98,
+    0.54
+   ],
+   "subject_count": 2,
+   "event_match": true
+  },
+  {
+   "start_s": 32.32,
+   "end_s": 37.35,
+   "vo_text": "Funniest best-friend roast ever, or did Kevin Hart finally take it too far?",
+   "named_people": [
+    "Kevin Hart"
+   ],
+   "on_screen_people": [
+    "Kevin Hart",
+    "Dwayne Johnson"
+   ],
+   "framing": "both_people_wide",
+   "subject_bbox": [
+    0.05,
+    0.09,
+    0.98,
+    0.54
+   ],
+   "subject_count": 2,
+   "event_match": true
+  }
+ ],
+ "verify_sheet": {
+  "viewed": true,
+  "includes_first_3s": true,
+  "includes_transition": true,
+  "includes_second_half": true
+ },
+ "merge_tease": {
+  "window_end_s": 3.0,
+  "stories": []
+ },
+ "transitions": [],
+ "pick_record": {
+  "decided_at": "2026-12-15T21:22:38-05:00",
+  "pick_moment": "Kevin Hart dressed as 8-year-old Dwayne Johnson on Fallon, AiDiaries sibling of gc10 per Cherie decision",
+  "tiktok_influence": "Brad 20:31 + Moth 21:04 TikTok Discover/search Hart deltas kept Hart flagship lead; Cherie chose Hart after top-two links and views check",
+  "past_learnings_cited": [
+   "tiktok-depth-not-topics",
+   "visuals-before-velocity",
+   "fifth-video-top-two-links",
+   "velocity-not-cumulative",
+   "highlights-not-story",
+   "thumbnail-click-gate",
+   "captions-never-over-faces",
+   "replica-one-formula"
+  ],
+  "fifth_video_top_two": {
+   "shown_to_cherie": true,
+   "shown_at": "2026-12-15T21:15:00-05:00",
+   "advice": "Advice first Hart visual8 over Wemby visual7; revised Adams visual9/Voice visual8 also shown 21:19 with views, Cherie still chose Hart",
+   "cherie_decision": "Ok heart for ai studio now (Hart for AiDiaries now) 21:22 ET",
+   "options": [
+    {
+     "moment": "Kevin Hart as 8-year-old Rock Fallon crash",
+     "url": "https://www.youtube.com/watch?v=N8ZXCWyJRco",
+     "visual_score": 8
+    },
+    {
+     "moment": "Wembanyama behind-back step-back three vs Cavs",
+     "url": "https://br.app.link/aMfXiCY9T8b",
+     "visual_score": 7
+    }
+   ]
+  },
+  "visual_first": {
+   "chosen_visual_score": 8,
+   "eligible_runner_up_visual_score": 9,
+   "sound_off_pass": true,
+   "boring_footage": false,
+   "rank_basis": "visual_score>velocity>search",
+   "comparison": "Hart visual8 mesmerizing faces/reaction; Adams visual9 runner-up shown, Voice visual8, Wemby visual7; Cherie decision Hart after links+views (Hart IG 1,028,011 likes vs Adams 106,391, Voice 78,166, Wemby 1,009)"
+  },
+  "tiktok_reads": [
+   {
+    "reader": "brad",
+    "surface": "discover_search",
+    "read_at": "2026-12-15T20:31:00-05:00",
+    "moments": [
+     {
+      "moment": "Kevin Hart young Rock Fallon crash",
+      "delta_hr": 13900,
+      "prior_delta_hr": 17300,
+      "total": 434600,
+      "age_h": 20,
+      "url_or_search_term": "Kevin Hart Dwayne Johnson Fallon TikTok search"
+     }
+    ]
+   },
+   {
+    "reader": "moth",
+    "surface": "search",
+    "read_at": "2026-12-15T21:04:00-05:00",
+    "moments": [
+     {
+      "moment": "@fallontonight Kevin Hart young Rock crash",
+      "delta_hr": 100000,
+      "prior_delta_hr": 100000,
+      "total": 3000000,
+      "age_h": 21,
+      "url_or_search_term": "Kevin Hart Dwayne Johnson Fallon TikTok search"
+     }
+    ]
+   }
+  ]
+ },
+ "search_terms": [
+  "kevin hart dwayne johnson fallon",
+  "kevin hart young rock",
+  "kevin hart dressed as the rock"
+ ],
+ "packaging_variant": "B-mini-rock-hart-did-that",
+ "token_budget": {
+  "stage": "build",
+  "context_tokens": 8000,
+  "tier": "big",
+  "big_reason": "5th-video pick/script/verdict judgment, Cherie decision"
+ },
+ "rights": {
+  "arena": "",
+  "offlist_cherie_yes_date": ""
+ }
+}
