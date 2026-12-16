@@ -1,0 +1,416 @@
+{
+ "episode_id": "gc14",
+ "channel": "groupchat",
+ "slot": "15:00",
+ "format_id": "core",
+ "pair_id": "",
+ "sprint_n": null,
+ "voice": "avocado_v2:melody",
+ "real_footage_only": true,
+ "ai_disclosure": "NO",
+ "date_is_hook": false,
+ "rules_read_full": true,
+ "rules_read_files": [
+  "viralpress/SKILL.md top rules",
+  "viralpress/PIPELINE.md top rules",
+  "viralpress/PAST-LEARNINGS.md",
+  "tools/gates/rules.json"
+ ],
+ "visuals_lead": {
+  "sound_off_pass": true,
+  "why_mesmerizing": "Jennifer Lawrence eyelid-pull extreme close-up in first 2s, Kim face close, matching Christmas pajamas, sister hug beat; face/reaction every segment muted"
+ },
+ "thumbnail": {
+  "subject": "Jennifer Lawrence",
+  "scene": "Jennifer Lawrence pulling her eyelid up to prove no upper bleph, Kim Kardashian pajama party source 102s",
+  "instant_recognition": "Jennifer Lawrence eyes fill frame with eyelid pulled up, SHE PULLED IT UP kicker and DOES THIS LOOK NORMAL headline promise the verdict",
+  "subject_bbox": [
+   0.05,
+   0.07,
+   0.95,
+   0.82
+  ],
+  "eyes_y_frac": 0.35,
+  "headline": "DOES THIS LOOK NORMAL?",
+  "accent_words": [
+   "NORMAL"
+  ],
+  "accent_is_proper_name": false,
+  "variant": "A",
+  "frame_source": "Kim Kardashian Instagram pajama party via TMZ reel Dg-sa7RT2Ri frame",
+  "frame_timestamp_s": 102
+ },
+ "caption": {
+  "panel_y_frac": [
+   0.073,
+   0.823
+  ],
+  "caption_y_frac": [
+   0.839,
+   0.94
+  ]
+ },
+ "footage_payoff": {
+  "footage_type": "payoff",
+  "mrbeast_trailer": false,
+  "has_payoff_clip": true,
+  "payoff_fact": "Naomi begged for next invite promising perimenopause tips",
+  "payoff_evidence": "Source beats 98.7-103.2 eyelid pull does that look normal, 38.5-42.5 everybody thinks upper bleph did you no, 127.2-130.7 tonight I met my sister; EW Dec 16 Naomi Watts perimenopause comment",
+  "sources": [
+   {
+    "url_or_file": "https://www.instagram.com/reel/Dg-sa7RT2Ri/",
+    "width": 1080,
+    "height": 1920,
+    "bitrate_mbps": 2.03,
+    "upscale_factor": 1.125,
+    "crop_width_px": 960,
+    "panel_width_px": 1080,
+    "already_vertical": true,
+    "manufactured_zoom": false,
+    "reduced_panel": true
+   }
+  ]
+ },
+ "primary_surface": "instagram",
+ "length_reason": "",
+ "hook": {
+  "hook_3s": "Thumbnail eyelid close then raw does that look normal by 3s",
+  "beat_7s": "VO Kim asked Jennifer point blank over Kim close-up"
+ },
+ "daily_index": 3,
+ "exceptional_reason": "",
+ "merge_with": "",
+ "merge_tease_both_opening": "",
+ "merge_transition_check": "",
+ "cast": [
+  "Kim Kardashian",
+  "Jennifer Lawrence"
+ ],
+ "segments": [
+  {
+   "start_s": 0,
+   "end_s": 0.5,
+   "vo_text": "",
+   "named_people": [
+    "Jennifer Lawrence"
+   ],
+   "on_screen_people": [
+    "Jennifer Lawrence"
+   ],
+   "framing": "face_close",
+   "subject_bbox": [
+    0.05,
+    0.07,
+    0.95,
+    0.82
+   ],
+   "subject_count": 1,
+   "event_match": true
+  },
+  {
+   "start_s": 0.5,
+   "end_s": 5.0,
+   "vo_text": "This is what my eyes would look like. Does that look normal to you?",
+   "named_people": [
+    "Jennifer Lawrence"
+   ],
+   "on_screen_people": [
+    "Jennifer Lawrence"
+   ],
+   "framing": "face_close",
+   "subject_bbox": [
+    0.05,
+    0.07,
+    0.95,
+    0.82
+   ],
+   "subject_count": 1,
+   "event_match": true
+  },
+  {
+   "start_s": 5.0,
+   "end_s": 8.0,
+   "vo_text": "Besties, Kim Kardashian asked",
+   "named_people": [
+    "Kim Kardashian"
+   ],
+   "on_screen_people": [
+    "Kim Kardashian"
+   ],
+   "framing": "face_close",
+   "subject_bbox": [
+    0.05,
+    0.07,
+    0.95,
+    0.82
+   ],
+   "subject_count": 1,
+   "event_match": true
+  },
+  {
+   "start_s": 8.0,
+   "end_s": 11.01,
+   "vo_text": "Jennifer Lawrence point blank if she got an upper bleph",
+   "named_people": [
+    "Jennifer Lawrence"
+   ],
+   "on_screen_people": [
+    "Jennifer Lawrence"
+   ],
+   "framing": "face_close",
+   "subject_bbox": [
+    0.05,
+    0.07,
+    0.95,
+    0.82
+   ],
+   "subject_count": 1,
+   "event_match": true
+  },
+  {
+   "start_s": 11.01,
+   "end_s": 14.01,
+   "vo_text": "in matching Christmas pajamas",
+   "named_people": [
+    "Jennifer Lawrence"
+   ],
+   "on_screen_people": [
+    "Jennifer Lawrence"
+   ],
+   "framing": "face_close",
+   "subject_bbox": [
+    0.05,
+    0.07,
+    0.95,
+    0.82
+   ],
+   "subject_count": 1,
+   "event_match": true
+  },
+  {
+   "start_s": 14.01,
+   "end_s": 18.01,
+   "vo_text": "Everybody thinks I just got an upper bleph. Did you? No.",
+   "named_people": [
+    "Jennifer Lawrence"
+   ],
+   "on_screen_people": [
+    "Jennifer Lawrence"
+   ],
+   "framing": "face_close",
+   "subject_bbox": [
+    0.05,
+    0.07,
+    0.95,
+    0.82
+   ],
+   "subject_count": 1,
+   "event_match": true
+  },
+  {
+   "start_s": 18.01,
+   "end_s": 21.58,
+   "vo_text": "Jennifer pulled her own eyelid up to prove it",
+   "named_people": [
+    "Jennifer Lawrence"
+   ],
+   "on_screen_people": [
+    "Jennifer Lawrence"
+   ],
+   "framing": "face_close",
+   "subject_bbox": [
+    0.05,
+    0.07,
+    0.95,
+    0.82
+   ],
+   "subject_count": 1,
+   "event_match": true
+  },
+  {
+   "start_s": 21.58,
+   "end_s": 25.15,
+   "vo_text": "while Kim said everyone thinks she had a nose job too",
+   "named_people": [
+    "Kim Kardashian"
+   ],
+   "on_screen_people": [
+    "Kim Kardashian"
+   ],
+   "framing": "face_close",
+   "subject_bbox": [
+    0.05,
+    0.07,
+    0.95,
+    0.82
+   ],
+   "subject_count": 1,
+   "event_match": true
+  },
+  {
+   "start_s": 25.15,
+   "end_s": 28.65,
+   "vo_text": "Tonight I met my sister",
+   "named_people": [
+    "Kim Kardashian"
+   ],
+   "on_screen_people": [
+    "Kim Kardashian"
+   ],
+   "framing": "face_close",
+   "subject_bbox": [
+    0.05,
+    0.07,
+    0.95,
+    0.82
+   ],
+   "subject_count": 1,
+   "event_match": true
+  },
+  {
+   "start_s": 28.65,
+   "end_s": 32.44,
+   "vo_text": "Then Naomi begged for the next invite, promising perimenopause tips",
+   "named_people": [
+    "Kim Kardashian"
+   ],
+   "on_screen_people": [
+    "Kim Kardashian"
+   ],
+   "framing": "face_close",
+   "subject_bbox": [
+    0.05,
+    0.07,
+    0.95,
+    0.82
+   ],
+   "subject_count": 1,
+   "event_match": true
+  },
+  {
+   "start_s": 32.44,
+   "end_s": 36.22,
+   "vo_text": "Group chat verdict. Invite Naomi, or keep it just Kim and Jen?",
+   "named_people": [
+    "Jennifer Lawrence"
+   ],
+   "on_screen_people": [
+    "Jennifer Lawrence"
+   ],
+   "framing": "face_close",
+   "subject_bbox": [
+    0.05,
+    0.07,
+    0.95,
+    0.82
+   ],
+   "subject_count": 1,
+   "event_match": true
+  },
+  {
+   "start_s": 36.22,
+   "end_s": 40.01,
+   "vo_text": "Pick a side",
+   "named_people": [
+    "Jennifer Lawrence"
+   ],
+   "on_screen_people": [
+    "Jennifer Lawrence"
+   ],
+   "framing": "face_close",
+   "subject_bbox": [
+    0.05,
+    0.07,
+    0.95,
+    0.82
+   ],
+   "subject_count": 1,
+   "event_match": true
+  }
+ ],
+ "verify_sheet": {
+  "viewed": true,
+  "includes_first_3s": true,
+  "includes_transition": true,
+  "includes_second_half": true
+ },
+ "merge_tease": {
+  "window_end_s": 3.0,
+  "stories": []
+ },
+ "transitions": [],
+ "pick_record": {
+  "decided_at": "2026-12-16T15:02:00-05:00",
+  "pick_moment": "Jennifer Lawrence eyelid-pull proof at Kim Kardashian Christmas pajama party, Group Chat invite-Naomi verdict",
+  "tiktok_influence": "Brad 13:54 TikTok depth: Jokic big angle +11K/hr proven but AiDiaries 19:00 lead and weak Group Chat women fit, Sonia re-accel ep91 15:00 flagship duplicate same slot, Rock/Hart saturation-killed. Moth 15:02 TikTok search re-read Sonia 3424 likes +468/hr steady confirming ep91 stands and no new TikTok trending-hard women moment displaced the visual8 Kim/Jen Christmas pajama verdict; visuals-before-velocity keeps boring RDJ/Kimmel visual3 killed despite Virlo velocity.",
+  "past_learnings_cited": [
+   "tiktok-depth-not-topics",
+   "visuals-before-velocity",
+   "trailer-payoff-not-premise",
+   "visuals-lead-sound-off",
+   "highlights-not-story",
+   "thumbnail-click-gate",
+   "panel-coverage-full-vertical",
+   "celebrity-moment-saturation"
+  ],
+  "visual_first": {
+   "chosen_visual_score": 8,
+   "eligible_runner_up_visual_score": 7,
+   "sound_off_pass": true,
+   "boring_footage": false,
+   "rank_basis": "visual_score>velocity>search",
+   "comparison": "Visual-first: visual8-9 Sonia ep91 AiDiaries 15:00 duplicate ineligible, visual8 Jokic AiDiaries 19:00 lead weak GC fit ineligible, visual8 Kim/Jen eyelid close-up plus matching Christmas pajamas chosen top GC-eligible, visual7 Angel Tree tag verdict and visual7 Ashanti/Nelly laugh runner-ups with no clean clip or proven delta, visual3 RDJ/Kimmel talking head killed despite velocity. Christmas pajama angle satisfies ramp, gc13 already carried Christmas today."
+  },
+  "tiktok_reads": [
+   {
+    "reader": "brad",
+    "surface": "search",
+    "read_at": "2026-12-16T13:54:00-05:00",
+    "moments": [
+     {
+      "moment": "Jokic Morant ejection big angle TikTok",
+      "delta_hr": 11000,
+      "prior_delta_hr": 2100,
+      "total": 139200,
+      "age_h": 18,
+      "url_or_search_term": "https://www.tiktok.com/@bleacherreport/video/7719802049705053454"
+     }
+    ]
+   },
+   {
+    "reader": "moth",
+    "surface": "search",
+    "read_at": "2026-12-16T15:02:00-05:00",
+    "moments": [
+     {
+      "moment": "Sonia Beast Games heart smash TikTok 3424 likes",
+      "delta_hr": 468,
+      "prior_delta_hr": 489,
+      "total": 103000,
+      "age_h": 12,
+      "url_or_search_term": "https://www.tiktok.com/@primevideoaunz/video/7719808612457434388"
+     }
+    ]
+   }
+  ],
+  "saturation_check": "Kevin Hart paused; Kim/Jen 0 episodes last 24h all channels; same-moment count 0; Tiffani Thiessen duplicate gc06 rejected",
+  "merge_considered": "no merge pair gate-complete; Kim/Jen single payoff story",
+  "reaction_scene": "Jennifer eyelid pull 98.7-103.2 raw included; Kim did-you face 38.5-42.5; sister beat 127.2-130.7"
+ },
+ "search_terms": [
+  "Jennifer Lawrence Kim Kardashian pajama party",
+  "Jennifer Lawrence upper bleph",
+  "Kim Kardashian Jennifer Lawrence Naomi Watts"
+ ],
+ "packaging_variant": "A eyelid close DOES THIS LOOK NORMAL",
+ "token_budget": {
+  "stage": "build",
+  "context_tokens": 8000,
+  "tier": "big",
+  "big_reason": "pick/script/verdict judgment for Group Chat 15:00 slot"
+ },
+ "rights": {
+  "arena": "",
+  "offlist_cherie_yes_date": ""
+ }
+}
