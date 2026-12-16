@@ -382,7 +382,8 @@
    "thumbnail-click-gate",
    "captions-never-over-faces",
    "visuals-lead-sound-off",
-   "voice-matches-video"
+   "voice-matches-video",
+   "audio-ducking-under-vo"
   ],
   "visual_first": {
    "chosen_visual_score": 9,
@@ -464,5 +465,26 @@
  "rights": {
   "arena": "",
   "offlist_cherie_yes_date": ""
+ },
+ "audio_mix": {
+  "source_under_vo_db": -24,
+  "measured": true,
+  "method": "fixed bg gain volume=0.06 (-24.4dB) + sidechaincompress ratio12 keyed by Melody VO; raw beats seg0/2/4 full level; fix_mix.py Dec 16 2026 after Cherie deleted original -9dB mix",
+  "raw_beats_full": [
+   "0.5-3.5 Oh my god",
+   "9.04-14.04 candy",
+   "18.54-23.54 disrespectful gift"
+  ]
+ },
+ "replacement_status": "action version approved 2026-12-16 16:14 ET, publish now",
+ "publish": {
+  "channel": "aidiaries",
+  "title": "196 Countries, 3 Episodes, One $500,000 Betrayal",
+  "description": "Beast Games: World Champions dropped three episodes at once. 196 countries, 100 gone in episode one, a heart smashed for $10,000, then half a million dollars to betray your team. Would you press the button for your country?\n\nClips: Prime Video AU/NZ and Beast Games official. Commentary and review by AiDiaries.\n\n#BeastGames #MrBeast #WorldChampions",
+  "media_path": "ep91-action.mp4",
+  "thumbnail": "thumbnail-c.png",
+  "daily_index": 3,
+  "approved_by_cherie_at": "2026-12-16T16:14:00-05:00",
+  "note": "Action version approved Cherie 16:14 ET; replaces deleted ep91 (audio defect + talk-only ep2/3). No intro/field/flags."
  }
 }
