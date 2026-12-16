@@ -1,0 +1,352 @@
+{
+ "episode_id": "gh12",
+ "channel": "goldenhour",
+ "slot": "19:00",
+ "format_id": "core",
+ "pair_id": "",
+ "sprint_n": null,
+ "voice": "avocado_v2:vd2_warm_storybook",
+ "real_footage_only": true,
+ "ai_disclosure": "NO",
+ "date_is_hook": false,
+ "rules_read_full": true,
+ "rules_read_files": [
+  "viralpress/SKILL.md top rules",
+  "viralpress/PIPELINE.md",
+  "viralpress/PAST-LEARNINGS.md",
+  "tools/gates/rules.json",
+  "viralpress/BRANDS.md",
+  "viralpress/VOICE-AND-BUILDERS.md"
+ ],
+ "visuals_lead": {
+  "sound_off_pass": true,
+  "why_mesmerizing": "Cosmic Aslan roars a world into being in first 2s, colorful-mane Aslan close, Neeson Aslan face close, Jadis eyes, winged horse; motion/face every segment muted"
+ },
+ "thumbnail": {
+  "subject": "Aslan",
+  "scene": "Colorful-mane Aslan standing in newborn Narnia valley, trailer frame 81s",
+  "instant_recognition": "Aslan lion fills frame with rainbow mane, ASLAN SPEAKS headline promises Streep voice reveal",
+  "subject_bbox": [
+   0.3,
+   0.08,
+   0.95,
+   0.56
+  ],
+  "eyes_y_frac": 0.25,
+  "headline": "ASLAN SPEAKS",
+  "accent_words": [
+   "SPEAKS"
+  ],
+  "accent_is_proper_name": false,
+  "variant": "A",
+  "frame_source": "Netflix IG trailer reel Dg9LrcGqeX7 frame",
+  "frame_timestamp_s": 81,
+  "first_frame_is_thumbnail": true
+ },
+ "caption": {
+  "panel_y_frac": [
+   0.127,
+   0.655
+  ],
+  "caption_y_frac": [
+   0.719,
+   0.83
+  ]
+ },
+ "primary_surface": "youtube",
+ "length_reason": "",
+ "hook": {
+  "hook_3s": "Raw cosmic Aslan roar with Have you ever seen a world born, ASLAN SPEAKS label",
+  "beat_7s": "Colorful-mane Aslan close, Marty names Meryl Streep new voice"
+ },
+ "daily_index": 4,
+ "exceptional_reason": "",
+ "merge_with": "",
+ "merge_tease_both_opening": "",
+ "merge_transition_check": "",
+ "cast": [
+  "Meryl Streep",
+  "Liam Neeson",
+  "Emma Mackey",
+  "Greta Gerwig",
+  "Aslan"
+ ],
+ "segments": [
+  {
+   "start_s": 0,
+   "end_s": 4.5,
+   "vo_text": "Have you ever seen a world born?",
+   "named_people": [],
+   "on_screen_people": [
+    "Aslan"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.05,
+    0.15,
+    0.95,
+    0.62
+   ],
+   "subject_count": 1,
+   "event_match": true,
+   "note": "Voice actor named is Aslan on screen (voice performance); character shown in segment"
+  },
+  {
+   "start_s": 4.5,
+   "end_s": 8.88,
+   "vo_text": "That growl is Meryl Streep, the new voice of Aslan.",
+   "named_people": [
+    "Meryl Streep"
+   ],
+   "on_screen_people": [
+    "Meryl Streep",
+    "Aslan"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.05,
+    0.15,
+    0.95,
+    0.62
+   ],
+   "subject_count": 1,
+   "event_match": true,
+   "note": "Voice actor named is Aslan on screen (voice performance); character shown in segment"
+  },
+  {
+   "start_s": 8.88,
+   "end_s": 13.58,
+   "vo_text": "Do not cite the deep magic to me, witch.",
+   "named_people": [],
+   "on_screen_people": [
+    "Aslan"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.05,
+    0.15,
+    0.95,
+    0.62
+   ],
+   "subject_count": 1,
+   "event_match": true,
+   "note": "Voice actor named is Aslan on screen (voice performance); character shown in segment"
+  },
+  {
+   "start_s": 13.58,
+   "end_s": 17.23,
+   "vo_text": "Liam Neeson owned that roar in 2005.",
+   "named_people": [
+    "Liam Neeson"
+   ],
+   "on_screen_people": [
+    "Liam Neeson",
+    "Aslan"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.05,
+    0.15,
+    0.95,
+    0.62
+   ],
+   "subject_count": 1,
+   "event_match": true,
+   "note": "Voice actor named is Aslan on screen (voice performance); character shown in segment"
+  },
+  {
+   "start_s": 17.23,
+   "end_s": 20.88,
+   "vo_text": "Now Emma Mackey is the White Witch.",
+   "named_people": [
+    "Emma Mackey"
+   ],
+   "on_screen_people": [
+    "Emma Mackey"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.05,
+    0.15,
+    0.95,
+    0.62
+   ],
+   "subject_count": 1,
+   "event_match": true,
+   "note": "Voice actor named is Aslan on screen (voice performance); character shown in segment"
+  },
+  {
+   "start_s": 20.88,
+   "end_s": 25.08,
+   "vo_text": "But beware. You have awakened evil.",
+   "named_people": [],
+   "on_screen_people": [
+    "Aslan"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.05,
+    0.15,
+    0.95,
+    0.62
+   ],
+   "subject_count": 1,
+   "event_match": true,
+   "note": "Voice actor named is Aslan on screen (voice performance); character shown in segment"
+  },
+  {
+   "start_s": 25.08,
+   "end_s": 27.53,
+   "vo_text": "Narnia is sung into being,",
+   "named_people": [],
+   "on_screen_people": [
+    "Aslan"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.05,
+    0.15,
+    0.95,
+    0.62
+   ],
+   "subject_count": 1,
+   "event_match": true,
+   "note": "Voice actor named is Aslan on screen (voice performance); character shown in segment"
+  },
+  {
+   "start_s": 27.53,
+   "end_s": 29.98,
+   "vo_text": "in theaters February twelfth.",
+   "named_people": [],
+   "on_screen_people": [
+    "Aslan"
+   ],
+   "framing": "both_people_wide",
+   "subject_bbox": [
+    0.05,
+    0.15,
+    0.95,
+    0.62
+   ],
+   "subject_count": 3,
+   "event_match": true,
+   "note": "Voice actor named is Aslan on screen (voice performance); character shown in segment"
+  },
+  {
+   "start_s": 29.98,
+   "end_s": 33.75,
+   "vo_text": "Who did you first walk through the wardrobe with?",
+   "named_people": [],
+   "on_screen_people": [
+    "Digory",
+    "Polly"
+   ],
+   "framing": "both_people_wide",
+   "subject_bbox": [
+    0.05,
+    0.15,
+    0.95,
+    0.62
+   ],
+   "subject_count": 2,
+   "event_match": true,
+   "note": "Voice actor named is Aslan on screen (voice performance); character shown in segment"
+  }
+ ],
+ "verify_sheet": {
+  "viewed": true,
+  "includes_first_3s": true,
+  "includes_transition": true,
+  "includes_second_half": true
+ },
+ "transitions": [
+  {
+   "at_s": 13.58,
+   "frame_by_frame_checked": true,
+   "black_frames": 0,
+   "freeze_frames": 0,
+   "av_offset_frames": 0
+  }
+ ],
+ "pick_record": {
+  "decided_at": "2026-12-15T18:45:00-05:00",
+  "tiktok_influence": "Brad 18:04 Discover/search depth: Narnia TikTok ~5.9K/hr decelerating while RDJ Walk led TikTok velocity; Moth 18:44 public @netflix clip read 77.2K likes (+1.4K/24m vs 18:20 read, ~3.5K/hr) after Discover/search login-wall. TikTok alone would rank RDJ first, but visuals-before-velocity overrides: Narnia Aslan roar/colorful mane is mesmerizing sound-off, RDJ Walk footage is boring, and YouTube trailer velocity 5.8M/10h confirms demand. Pick stands on visual tier first, TikTok decel noted.",
+  "past_learnings_cited": [
+   "visuals-before-velocity",
+   "tiktok-depth-not-topics",
+   "visuals-lead-sound-off",
+   "highlights-not-story",
+   "reaction-scene-included",
+   "rules-read-full-diffs-comms-only"
+  ],
+  "visual_first": {
+   "chosen_visual_score": 9,
+   "eligible_runner_up_visual_score": 4,
+   "sound_off_pass": true,
+   "boring_footage": false,
+   "rank_basis": "visual_score>velocity>search",
+   "comparison": "Narnia cosmic Aslan roar + colorful-mane Aslan close + Jadis eyes + winged horse = 9/10 mesmerizing muted; RDJ Walk of Fame push-ups/star unveiling = 4/10 boring despite higher TikTok velocity; Kevin Hart young Rock already shipped gc10 today. Boring never outranks mesmerizing."
+  },
+  "tiktok_reads": [
+   {
+    "reader": "brad",
+    "surface": "search",
+    "read_at": "2026-12-15T18:04:00-05:00",
+    "moments": [
+     {
+      "moment": "Narnia trailer TikTok clip Streep Aslan",
+      "delta_hr": 5900,
+      "prior_delta_hr": 6000,
+      "total": 75800,
+      "age_h": 10,
+      "url_or_search_term": "Narnia trailer Aslan TikTok search"
+     },
+     {
+      "moment": "RDJ Walk of Fame @marvel push-ups clip",
+      "delta_hr": 66800,
+      "prior_delta_hr": 18900,
+      "total": 81500,
+      "age_h": 1,
+      "url_or_search_term": "@marvel RDJ Walk of Fame"
+     }
+    ]
+   },
+   {
+    "reader": "moth",
+    "surface": "search",
+    "read_at": "2026-12-15T18:44:00-05:00",
+    "moments": [
+     {
+      "moment": "Narnia @netflix TikTok Welcome to the beginning of Narnia 77.2K likes 646.3K views",
+      "delta_hr": 3500,
+      "prior_delta_hr": 5900,
+      "total": 77200,
+      "age_h": 10.5,
+      "url_or_search_term": "https://www.tiktok.com/@netflix Narnia (Discover/search login-walled, public creator clip numeric read)"
+     }
+    ]
+   }
+  ],
+  "pick_moment": "Narnia Magician's Nephew trailer Meryl Streep Aslan voice reveal vs Liam Neeson 2005, Golden Hour 19:00 memory slot"
+ },
+ "search_terms": [
+  "Narnia trailer",
+  "Meryl Streep Aslan",
+  "Aslan voice",
+  "Magician's Nephew",
+  "Liam Neeson Aslan"
+ ],
+ "packaging_variant": "A aslan-speaks amber",
+ "token_budget": {
+  "stage": "build",
+  "context_tokens": 8000,
+  "tier": "big",
+  "big_reason": "Cherie ordered production; pick/script/thumbnail judgment, rules read full"
+ },
+ "rights": {
+  "arena": "",
+  "offlist_cherie_yes_date": ""
+ },
+ "phone_verification": "never",
+ "publish": {}
+}
