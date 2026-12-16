@@ -1,0 +1,316 @@
+{
+ "episode_id": "gc13",
+ "channel": "groupchat",
+ "slot": "11:00",
+ "format_id": "core",
+ "pair_id": "",
+ "sprint_n": null,
+ "voice": "avocado_v2:melody",
+ "real_footage_only": true,
+ "ai_disclosure": "NO",
+ "date_is_hook": false,
+ "rules_read_full": true,
+ "rules_read_files": [
+  "viralpress/SKILL.md top rules",
+  "viralpress/PIPELINE.md top rules",
+  "viralpress/PAST-LEARNINGS.md",
+  "tools/gates/rules.json"
+ ],
+ "visuals_lead": {
+  "sound_off_pass": true,
+  "why_mesmerizing": "Rannells panic face close, Fallon hands-on-face collapse, head-back Well Robin guess; face/reaction every segment muted"
+ },
+ "thumbnail": {
+  "subject": "Andrew Rannells",
+  "scene": "Rannells realizing he does not know which actress is Robin, Tonight Show source 44s",
+  "instant_recognition": "Rannells wide-eyed panic face fills frame, HE NEVER WATCHED IT kicker and WHICH ONE IS ROBIN headline promise the fake-it verdict",
+  "subject_bbox": [
+   0.15,
+   0.18,
+   0.9,
+   0.72
+  ],
+  "eyes_y_frac": 0.36,
+  "headline": "WHICH ONE IS ROBIN?",
+  "accent_words": [
+   "ROBIN"
+  ],
+  "accent_is_proper_name": true,
+  "variant": "A",
+  "frame_source": "@fallontonight TikTok 7719763078975327519 frame",
+  "frame_timestamp_s": 44
+ },
+ "caption": {
+  "panel_y_frac": [
+   0.073,
+   0.823
+  ],
+  "caption_y_frac": [
+   0.839,
+   0.94
+  ]
+ },
+ "footage_payoff": {
+  "footage_type": "payoff",
+  "mrbeast_trailer": false,
+  "has_payoff_clip": true,
+  "payoff_fact": "Andrew guessed eyes ceiling, sweating started, Christmas George Bailey Broadway role",
+  "payoff_evidence": "Tonight Show TikTok beats 43.8-48.2 I dont know which one Robin is, 58.6-62.4 grab both hands, 66.4-70.6 Well Robin head back; BroadwayWorld Dec 16 George Bailey Its a Wonderful Life",
+  "sources": [
+   {
+    "url_or_file": "https://www.tiktok.com/@fallontonight/video/7719763078975327519",
+    "width": 1080,
+    "height": 1918,
+    "bitrate_mbps": 1.18,
+    "upscale_factor": 1.125,
+    "crop_width_px": 960,
+    "panel_width_px": 1080,
+    "already_vertical": true,
+    "manufactured_zoom": false,
+    "reduced_panel": true
+   }
+  ]
+ },
+ "primary_surface": "tiktok",
+ "length_reason": "",
+ "hook": {
+  "hook_3s": "Thumbnail panic face then raw I dont know which one Robin is by 3s",
+  "beat_7s": "VO he never watched it over Rannells close-up"
+ },
+ "daily_index": 2,
+ "exceptional_reason": "",
+ "merge_with": "",
+ "merge_tease_both_opening": "",
+ "merge_transition_check": "",
+ "cast": [
+  "Andrew Rannells",
+  "Jimmy Fallon"
+ ],
+ "segments": [
+  {
+   "start_s": 0,
+   "end_s": 0.5,
+   "vo_text": "",
+   "named_people": [
+    "Andrew Rannells"
+   ],
+   "on_screen_people": [
+    "Andrew Rannells"
+   ],
+   "framing": "face_close",
+   "subject_bbox": [
+    0.05,
+    0.07,
+    0.95,
+    0.82
+   ],
+   "subject_count": 1,
+   "event_match": true
+  },
+  {
+   "start_s": 0.5,
+   "end_s": 4.9,
+   "vo_text": "I don't know which one Robin is.",
+   "named_people": [
+    "Andrew Rannells"
+   ],
+   "on_screen_people": [
+    "Andrew Rannells"
+   ],
+   "framing": "face_close",
+   "subject_bbox": [
+    0.05,
+    0.07,
+    0.95,
+    0.82
+   ],
+   "subject_count": 1,
+   "event_match": true
+  },
+  {
+   "start_s": 4.9,
+   "end_s": 11.0,
+   "vo_text": "Besties, Andrew Rannells booked How I Met Your Mother without ever watching it.",
+   "named_people": [
+    "Andrew Rannells"
+   ],
+   "on_screen_people": [
+    "Andrew Rannells"
+   ],
+   "framing": "face_close",
+   "subject_bbox": [
+    0.05,
+    0.07,
+    0.95,
+    0.82
+   ],
+   "subject_count": 1,
+   "event_match": true
+  },
+  {
+   "start_s": 11.0,
+   "end_s": 14.8,
+   "vo_text": "Were you just going to grab both their hands?",
+   "named_people": [
+    "Jimmy Fallon"
+   ],
+   "on_screen_people": [
+    "Jimmy Fallon"
+   ],
+   "framing": "face_close",
+   "subject_bbox": [
+    0.05,
+    0.07,
+    0.95,
+    0.82
+   ],
+   "subject_count": 1,
+   "event_match": true
+  },
+  {
+   "start_s": 14.8,
+   "end_s": 22.46,
+   "vo_text": "His first line was to Robin, with both actresses sitting right there. So he guessed, eyes to the ceiling.",
+   "named_people": [
+    "Andrew Rannells"
+   ],
+   "on_screen_people": [
+    "Andrew Rannells"
+   ],
+   "framing": "face_close",
+   "subject_bbox": [
+    0.05,
+    0.07,
+    0.95,
+    0.82
+   ],
+   "subject_count": 1,
+   "event_match": true
+  },
+  {
+   "start_s": 22.46,
+   "end_s": 26.66,
+   "vo_text": "Well, Robin...",
+   "named_people": [
+    "Andrew Rannells"
+   ],
+   "on_screen_people": [
+    "Andrew Rannells"
+   ],
+   "framing": "face_close",
+   "subject_bbox": [
+    0.05,
+    0.07,
+    0.95,
+    0.82
+   ],
+   "subject_count": 1,
+   "event_match": true
+  },
+  {
+   "start_s": 26.66,
+   "end_s": 37.23,
+   "vo_text": "This Christmas he is George Bailey on Broadway. Group chat verdict. Fake it like Andrew, or fess up before the sweating starts? Pick a side.",
+   "named_people": [
+    "Andrew Rannells"
+   ],
+   "on_screen_people": [
+    "Andrew Rannells"
+   ],
+   "framing": "face_close",
+   "subject_bbox": [
+    0.05,
+    0.07,
+    0.95,
+    0.82
+   ],
+   "subject_count": 1,
+   "event_match": true
+  }
+ ],
+ "verify_sheet": {
+  "viewed": true,
+  "includes_first_3s": true,
+  "includes_transition": true,
+  "includes_second_half": true
+ },
+ "merge_tease": {
+  "window_end_s": 3.0,
+  "stories": []
+ },
+ "transitions": [],
+ "pick_record": {
+  "decided_at": "2026-12-16T11:03:00-05:00",
+  "pick_moment": "Andrew Rannells HIMYM Robin panic on Tonight Show, Group Chat fake-it-or-fess-up verdict, Christmas George Bailey angle",
+  "tiktok_influence": "Brad 09:54 Discover/search depth: Rannells re-accelerating, Adams TT +134/hr Lab-confirmed AiDiaries, Hans identity-fail, Rock saturation-killed. Moth 10:08 668.8K plays ~70K/hr re-accel, 11:03 fresh 712.3K plays/76.3K likes ~47K plays/hr cooling but still velocity leader among GC-eligible visual tier. TikTok depth moved Rannells from AiDiaries Lab runner-up (Cherie 08:41 GC candidate) to GC 11AM pick; visuals-before-velocity keeps visual9 Adams on AiDiaries Lab and visual8 Voice flat/Jokic no-TikTok-delta below eligible GC verdict fit.",
+  "past_learnings_cited": [
+   "tiktok-depth-not-topics",
+   "visuals-before-velocity",
+   "trailer-payoff-not-premise",
+   "visuals-lead-sound-off",
+   "highlights-not-story",
+   "thumbnail-click-gate",
+   "panel-coverage-full-vertical",
+   "celebrity-moment-saturation"
+  ],
+  "visual_first": {
+   "chosen_visual_score": 7,
+   "eligible_runner_up_visual_score": 8,
+   "sound_off_pass": true,
+   "boring_footage": false,
+   "rank_basis": "visual_score>velocity>search",
+   "comparison": "Visual-first: visual9 Adams taken AiDiaries 11AM Lab (Cherie override), visual9 Narnia trailer/covered gc11, visual8 Voice flat Dec14 + visual8 Jokic/Morant no TikTok delta/clip hunt owed (runner-up ineligible at decision), then visual7 Rannells panic face+Fallon collapse+head-back guess top GC-eligible with proven TikTok velocity; Christmas George Bailey angle satisfies ramp preference without displacing trending moment. Kevin saturation-paused, Beast promo/MrBeast trailer banned, Bucky visual3-4 killed."
+  },
+  "tiktok_reads": [
+   {
+    "reader": "brad",
+    "surface": "search",
+    "read_at": "2026-12-16T09:54:00-05:00",
+    "moments": [
+     {
+      "moment": "Andrew Rannells panic Fallon TikTok",
+      "delta_hr": 70000,
+      "prior_delta_hr": 55000,
+      "total": 668800,
+      "age_h": 10,
+      "url_or_search_term": "https://www.tiktok.com/@fallontonight/video/7719763078975327519"
+     }
+    ]
+   },
+   {
+    "reader": "moth",
+    "surface": "search",
+    "read_at": "2026-12-16T11:03:00-05:00",
+    "moments": [
+     {
+      "moment": "Andrew Rannells panic Fallon TikTok 712.3K plays 76.3K likes",
+      "delta_hr": 47000,
+      "prior_delta_hr": 70000,
+      "total": 712300,
+      "age_h": 11,
+      "url_or_search_term": "https://www.tiktok.com/@fallontonight/video/7719763078975327519"
+     }
+    ]
+   }
+  ],
+  "saturation_check": "Kevin Hart paused (gc12/gh13/ep86 last 24h, Cherie Dec16); Rannells 0 episodes last 24h all channels; same-moment count 0",
+  "merge_considered": "no merge pair gate-complete; Rannells single payoff story",
+  "reaction_scene": "Fallon hands-on-face oh my god + grab both hands line included raw 58.6-62.4; Rannells head-back Well Robin 66.4-70.6 thumbnail-adjacent payoff"
+ },
+ "search_terms": [
+  "Andrew Rannells How I Met Your Mother Robin",
+  "Andrew Rannells Fallon panic",
+  "Andrew Rannells George Bailey Broadway"
+ ],
+ "packaging_variant": "A-which-one-is-robin",
+ "token_budget": {
+  "big_reason": "pick/script/verdict judgment for 11:00 slot, rules read full",
+  "context_tokens": 8000,
+  "stage": "build",
+  "tier": "big"
+ },
+ "rights": {
+  "arena": "",
+  "offlist_cherie_yes_date": ""
+ }
+}
