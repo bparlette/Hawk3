@@ -1,0 +1,368 @@
+{
+ "episode_id": "gh14",
+ "channel": "goldenhour",
+ "slot": "11:00",
+ "format_id": "core",
+ "pair_id": "",
+ "sprint_n": null,
+ "voice": "avocado_v2:vd2_warm_storybook",
+ "real_footage_only": true,
+ "ai_disclosure": "NO",
+ "date_is_hook": false,
+ "rules_read_full": true,
+ "rules_read_files": [
+  "viralpress/SKILL.md top rules",
+  "viralpress/PIPELINE.md top rules",
+  "viralpress/PAST-LEARNINGS.md",
+  "tools/gates/rules.json",
+  "golden-hour/STATE.md"
+ ],
+ "visuals_lead": {
+  "sound_off_pass": true,
+  "why_mesmerizing": "Muted first 2s: Dick Van Dyke laughing face fills panel under COME BACK AT 100 label; then barefoot dancing at 98, young Bert cutaways, bowler-hat laugh with his wife, face/reaction every segment"
+ },
+ "thumbnail": {
+  "subject": "Dick Van Dyke",
+  "scene": "Dick Van Dyke laughing beside Chris Martin at the piano, ALL MY LOVE director's cut frame 422s, the come-back-when-I-turn-100 moment",
+  "instant_recognition": "Dick Van Dyke white-bearded laughing face fills frame, AT 101 headline promises the 101st-birthday payoff",
+  "subject_bbox": [
+   0.15,
+   0.17,
+   0.95,
+   0.62
+  ],
+  "eyes_y_frac": 0.34,
+  "headline": "AT 101!",
+  "accent_words": [
+   "101"
+  ],
+  "accent_is_proper_name": false,
+  "variant": "A",
+  "frame_source": "Coldplay official YouTube o4OlL0OpbW8 frame",
+  "frame_timestamp_s": 422,
+  "first_frame_is_thumbnail": true
+ },
+ "caption": {
+  "panel_y_frac": [
+   0.078,
+   0.801
+  ],
+  "caption_y_frac": [
+   0.812,
+   0.96
+  ]
+ },
+ "footage_payoff": {
+  "footage_type": "reaction",
+  "mrbeast_trailer": false,
+  "has_payoff_clip": true,
+  "payoff_fact": "His wife surprised him in Malibu with a Mary Poppins flash mob and shared their Santa hat dance for Christmas",
+  "payoff_evidence": "People Dec 13 2026 101st coverage + USA TODAY 68sBrJ3AEg0 flash mob; master raw Dick dialogue 421.6s come back when I turn 100, dancing 98s, bowler-hat laugh 231.8s in o4OlL0OpbW8",
+  "sources": [
+   {
+    "url_or_file": "https://www.youtube.com/watch?v=o4OlL0OpbW8",
+    "width": 2560,
+    "height": 1440,
+    "bitrate_mbps": 1.56,
+    "upscale_factor": 0.964,
+    "crop_width_px": 1120,
+    "panel_width_px": 1080,
+    "already_vertical": false,
+    "manufactured_zoom": false,
+    "reduced_panel": false
+   }
+  ]
+ },
+ "primary_surface": "youtube",
+ "length_reason": "",
+ "hook": {
+  "hook_3s": "Thumbnail hold then raw Dick laughing face: come back when I turn 100",
+  "beat_7s": "Marty: turned 101, feels 13 over barefoot dancing"
+ },
+ "daily_index": 2,
+ "exceptional_reason": "",
+ "merge_with": "",
+ "merge_tease_both_opening": "",
+ "merge_transition_check": "",
+ "cast": [
+  "Dick Van Dyke"
+ ],
+ "segments": [
+  {
+   "start_s": 0,
+   "end_s": 5.0,
+   "vo_text": "Come back when I turn 100 years old.",
+   "named_people": [],
+   "on_screen_people": [
+    "Dick Van Dyke"
+   ],
+   "framing": "face_close",
+   "subject_bbox": [
+    0.05,
+    0.1,
+    0.95,
+    0.72
+   ],
+   "subject_count": 2,
+   "event_match": true
+  },
+  {
+   "start_s": 5.0,
+   "end_s": 12.54,
+   "vo_text": "Dick Van Dyke just turned one hundred and one. And he says he still feels about thirteen.",
+   "named_people": [
+    "Dick Van Dyke"
+   ],
+   "on_screen_people": [
+    "Dick Van Dyke"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.05,
+    0.1,
+    0.95,
+    0.72
+   ],
+   "subject_count": 1,
+   "event_match": true
+  },
+  {
+   "start_s": 12.54,
+   "end_s": 16.34,
+   "vo_text": "Okay, I'm too old for this. I'll pass out.",
+   "named_people": [],
+   "on_screen_people": [
+    "Dick Van Dyke"
+   ],
+   "framing": "face_close",
+   "subject_bbox": [
+    0.05,
+    0.1,
+    0.95,
+    0.72
+   ],
+   "subject_count": 1,
+   "event_match": true
+  },
+  {
+   "start_s": 16.34,
+   "end_s": 24.86,
+   "vo_text": "His wife surprised him in Malibu with a Mary Poppins flash mob, then shared their Santa hat dance for Christmas.",
+   "named_people": [],
+   "on_screen_people": [
+    "Dick Van Dyke"
+   ],
+   "framing": "face_close",
+   "subject_bbox": [
+    0.05,
+    0.1,
+    0.95,
+    0.72
+   ],
+   "subject_count": 2,
+   "event_match": true
+  },
+  {
+   "start_s": 24.86,
+   "end_s": 29.86,
+   "vo_text": "I'm one of those lucky people who got to do for a living what I would have done.",
+   "named_people": [],
+   "on_screen_people": [
+    "Dick Van Dyke"
+   ],
+   "framing": "both_people_wide",
+   "subject_bbox": [
+    0.05,
+    0.1,
+    0.95,
+    0.72
+   ],
+   "subject_count": 2,
+   "event_match": true
+  },
+  {
+   "start_s": 29.86,
+   "end_s": 37.35,
+   "vo_text": "Sixty-two years after Mary Poppins, Bert the chimney sweep is still dancing barefoot.",
+   "named_people": [],
+   "on_screen_people": [
+    "Dick Van Dyke"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.05,
+    0.1,
+    0.95,
+    0.72
+   ],
+   "subject_count": 1,
+   "event_match": true
+  },
+  {
+   "start_s": 37.35,
+   "end_s": 42.77,
+   "vo_text": "Who did you dance with at Christmas, and would you still dance with them today?",
+   "named_people": [],
+   "on_screen_people": [
+    "Dick Van Dyke"
+   ],
+   "framing": "face_close",
+   "subject_bbox": [
+    0.05,
+    0.1,
+    0.95,
+    0.72
+   ],
+   "subject_count": 1,
+   "event_match": true
+  }
+ ],
+ "verify_sheet": {
+  "viewed": true,
+  "includes_first_3s": true,
+  "includes_transition": true,
+  "includes_second_half": true
+ },
+ "transitions": [
+  {
+   "at_s": 0.5,
+   "frame_by_frame_checked": true,
+   "black_frames": 0,
+   "freeze_frames": 0,
+   "av_offset_frames": 0
+  },
+  {
+   "at_s": 5.0,
+   "frame_by_frame_checked": true,
+   "black_frames": 0,
+   "freeze_frames": 0,
+   "av_offset_frames": 0
+  },
+  {
+   "at_s": 12.54,
+   "frame_by_frame_checked": true,
+   "black_frames": 0,
+   "freeze_frames": 0,
+   "av_offset_frames": 0
+  },
+  {
+   "at_s": 16.34,
+   "frame_by_frame_checked": true,
+   "black_frames": 0,
+   "freeze_frames": 0,
+   "av_offset_frames": 0
+  },
+  {
+   "at_s": 24.86,
+   "frame_by_frame_checked": true,
+   "black_frames": 0,
+   "freeze_frames": 0,
+   "av_offset_frames": 0
+  },
+  {
+   "at_s": 29.86,
+   "frame_by_frame_checked": true,
+   "black_frames": 0,
+   "freeze_frames": 0,
+   "av_offset_frames": 0
+  },
+  {
+   "at_s": 37.35,
+   "frame_by_frame_checked": true,
+   "black_frames": 0,
+   "freeze_frames": 0,
+   "av_offset_frames": 0
+  }
+ ],
+ "pick_record": {
+  "decided_at": "2026-12-16T11:02:00-05:00",
+  "pick_moment": "Dick Van Dyke at 101 (Dec 13) Santa hat Christmas dance throwback + Mary Poppins flash mob, Golden Hour Christmas-ramp memory moment Dec 16",
+  "tiktok_influence": "Brad 09:54 + Moth 10:08-10:10 TikTok depth: Adams visual9 Lab / Rannells visual7 GC / Kevin saturation-killed left no GH-fit trending-hard moment; visuals-before-velocity Christmas memory pick Dick Van Dyke visual8 over Schweddy/Bing static visual7. No TikTok velocity invented for Dick.",
+  "past_learnings_cited": [
+   "tiktok-depth-not-topics",
+   "visuals-before-velocity",
+   "trailer-payoff-not-premise",
+   "visuals-lead-sound-off",
+   "highlights-not-story",
+   "thumbnail-click-gate",
+   "captions-never-over-faces",
+   "panel-coverage-full-vertical",
+   "celebrity-moment-saturation",
+   "rules-read-full-diffs-comms-only"
+  ],
+  "visual_first": {
+   "chosen_visual_score": 8,
+   "eligible_runner_up_visual_score": 7,
+   "sound_off_pass": true,
+   "boring_footage": false,
+   "rank_basis": "visual_score>velocity>search",
+   "comparison": "visual8 Dick Van Dyke laughing face + barefoot dancing + bowler-hat laugh, 101st Dec 13, Santa hat Christmas throwback > visual7 SNL Schweddy Balls deadpan (1080p source fails upscale cap at 72% panel) = visual7 Bing/Bowie piano faces (720p AI-upscaled source, music-strip weakens) > visual7 Tiffani Thiessen spill (demo fit fail 55-75) > visual6 JC Chasez stage wide. Kevin Hart paused/saturation. Boring never outranks mesmerizing."
+  },
+  "tiktok_reads": [
+   {
+    "reader": "brad",
+    "surface": "search",
+    "read_at": "2026-12-16T09:54:00-05:00",
+    "moments": [
+     {
+      "moment": "Steven Adams bench explosion",
+      "delta_hr": 134,
+      "prior_delta_hr": 100,
+      "total": 4418,
+      "age_h": 12,
+      "url_or_search_term": "Steven Adams TikTok search Brad 09:54"
+     },
+     {
+      "moment": "Andrew Rannells panic Fallon",
+      "delta_hr": 55000,
+      "prior_delta_hr": 40000,
+      "total": 598700,
+      "age_h": 18,
+      "url_or_search_term": "https://www.tiktok.com/@fallontonight/video/7719763078975327519"
+     }
+    ]
+   },
+   {
+    "reader": "moth",
+    "surface": "search",
+    "read_at": "2026-12-16T10:10:00-05:00",
+    "moments": [
+     {
+      "moment": "Andrew Rannells panic re-accelerating",
+      "delta_hr": 70100,
+      "prior_delta_hr": 55000,
+      "total": 668800,
+      "age_h": 19,
+      "url_or_search_term": "https://www.tiktok.com/@fallontonight/video/7719763078975327519"
+     },
+     {
+      "moment": "Beast Games promo official",
+      "delta_hr": 18200,
+      "prior_delta_hr": 16200,
+      "total": 140200,
+      "age_h": 20,
+      "url_or_search_term": "https://www.tiktok.com/@beastgames/video/7719808538696092941"
+     }
+    ]
+   }
+  ]
+ },
+ "search_terms": [
+  "Dick Van Dyke 101",
+  "Dick Van Dyke birthday",
+  "Dick Van Dyke dancing",
+  "Mary Poppins Bert now"
+ ],
+ "packaging_variant": "A at-101 amber",
+ "token_budget": {
+  "stage": "build",
+  "context_tokens": 8000,
+  "tier": "big",
+  "big_reason": "pick/script/thumbnail judgment, rules read full"
+ },
+ "rights": {
+  "arena": "",
+  "offlist_cherie_yes_date": ""
+ },
+ "phone_verification": "never"
+}
