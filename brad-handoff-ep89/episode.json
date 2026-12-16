@@ -1,0 +1,389 @@
+{
+ "episode_id": "ep89",
+ "channel": "aidiaries",
+ "slot": "06:00",
+ "format_id": "core",
+ "pair_id": "",
+ "sprint_n": null,
+ "voice": "avocado_v2:melody",
+ "real_footage_only": true,
+ "ai_disclosure": "NO",
+ "date_is_hook": false,
+ "rules_read_full": true,
+ "rules_read_files": [
+  "viralpress/SKILL.md top-rules banner",
+  "viralpress/PIPELINE.md top rules",
+  "viralpress/PAST-LEARNINGS.md",
+  "tools/gates/rules.json"
+ ],
+ "visuals_lead": {
+  "sound_off_pass": true,
+  "why_mesmerizing": "Muted: faceless white humanoid robot hand on MrBeast shoulder in first 2s, dishes smashed, hammer through light switch, trash dumped on porch, dog payoff, green checklist ticks every beat; panel 75% height, no upscale"
+ },
+ "thumbnail": {
+  "subject": "MrBeast and NEO robot",
+  "scene": "NEO robot hand on MrBeast shoulder, chores hook",
+  "instant_recognition": "MrBeast beside faceless white humanoid robot with hand on his shoulder, $20K ROBOT ELIMINATED promises robot Beast Games failure",
+  "subject_bbox": [
+   0.05,
+   0.05,
+   0.98,
+   0.75
+  ],
+  "eyes_y_frac": 0.18,
+  "headline": "$20K ROBOT ELIMINATED?",
+  "accent_words": [
+   "ELIMINATED"
+  ],
+  "accent_is_proper_name": false,
+  "variant": "A",
+  "frame_source": "https://x.com/murzik52/status/2132069761458540886",
+  "frame_timestamp_s": 0.6
+ },
+ "caption": {
+  "panel_y_frac": [
+   0.0625,
+   0.8125
+  ],
+  "caption_y_frac": [
+   0.83,
+   0.97
+  ],
+  "panel_coverage_frac": 0.75
+ },
+ "footage_payoff": {
+  "footage_type": "payoff",
+  "has_payoff_clip": true,
+  "payoff_fact": "dishes smashed, light switch hammered, trash dumped on porch, four green checks",
+  "payoff_evidence": "Source beats 5.4-8.9 dishes smashed, 11.9-14.6 hammer switch, 21.2-23.8 trash on porch, 28.2-31.65 dog treats four green checks; Beast Games premiered Dec 16 196 nations cut to 96 in VO",
+  "sources": [
+   {
+    "url_or_file": "https://x.com/murzik52/status/2132069761458540886",
+    "width": 1080,
+    "height": 1920,
+    "bitrate_mbps": 4.1,
+    "upscale_factor": 1.0,
+    "crop_width_px": 1080,
+    "panel_width_px": 1080,
+    "already_vertical": true,
+    "manufactured_zoom": false,
+    "reduced_panel": false
+   }
+  ]
+ },
+ "primary_surface": "youtube",
+ "length_reason": "",
+ "hook": {
+  "hook_3s": "Robot hand on MrBeast shoulder, $20,000 robot raw line, BEAST GAMES CHORE EDITION banner by 3s",
+  "beat_7s": "Dishes smashed with 196 nations cut to 96, player 197 VO by 7s"
+ },
+ "daily_index": 1,
+ "exceptional_reason": "",
+ "merge_with": "",
+ "merge_tease_both_opening": "",
+ "merge_transition_check": "",
+ "cast": [
+  "MrBeast",
+  "NEO robot"
+ ],
+ "segments": [
+  {
+   "start_s": 0,
+   "end_s": 0.5,
+   "vo_text": "",
+   "named_people": [],
+   "on_screen_people": [
+    "MrBeast",
+    "NEO robot"
+   ],
+   "framing": "both_people_wide",
+   "subject_bbox": [
+    0.05,
+    0.05,
+    0.98,
+    0.75
+   ],
+   "subject_count": 2,
+   "event_match": true
+  },
+  {
+   "start_s": 0.5,
+   "end_s": 3.85,
+   "vo_text": "I just bought a $20,000 robot. Let's see how it handles the chores.",
+   "named_people": [],
+   "on_screen_people": [
+    "MrBeast",
+    "NEO robot"
+   ],
+   "framing": "both_people_wide",
+   "subject_bbox": [
+    0.05,
+    0.0625,
+    0.98,
+    0.8125
+   ],
+   "subject_count": 2,
+   "event_match": true
+  },
+  {
+   "start_s": 3.85,
+   "end_s": 5.85,
+   "vo_text": "Hey, can you throw the dishes in the dishwasher?",
+   "named_people": [],
+   "on_screen_people": [
+    "MrBeast",
+    "NEO robot"
+   ],
+   "framing": "both_people_wide",
+   "subject_bbox": [
+    0.05,
+    0.0625,
+    0.98,
+    0.8125
+   ],
+   "subject_count": 2,
+   "event_match": true
+  },
+  {
+   "start_s": 5.85,
+   "end_s": 10.1,
+   "vo_text": "Cut to 96 today. Player 197.",
+   "named_people": [],
+   "on_screen_people": [
+    "NEO robot"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.05,
+    0.0625,
+    0.98,
+    0.8125
+   ],
+   "subject_count": 1,
+   "event_match": true
+  },
+  {
+   "start_s": 10.1,
+   "end_s": 12.6,
+   "vo_text": "Go kill the lights.",
+   "named_people": [],
+   "on_screen_people": [
+    "MrBeast",
+    "NEO robot"
+   ],
+   "framing": "both_people_wide",
+   "subject_bbox": [
+    0.05,
+    0.0625,
+    0.98,
+    0.8125
+   ],
+   "subject_count": 2,
+   "event_match": true
+  },
+  {
+   "start_s": 12.6,
+   "end_s": 16.35,
+   "vo_text": "Lights challenge. He took kill personally.",
+   "named_people": [],
+   "on_screen_people": [
+    "NEO robot"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.05,
+    0.0625,
+    0.98,
+    0.8125
+   ],
+   "subject_count": 1,
+   "event_match": true
+  },
+  {
+   "start_s": 16.35,
+   "end_s": 18.65,
+   "vo_text": "Technology's awesome. I don't have to do chores anymore.",
+   "named_people": [],
+   "on_screen_people": [
+    "MrBeast"
+   ],
+   "framing": "face_close",
+   "subject_bbox": [
+    0.05,
+    0.0625,
+    0.98,
+    0.8125
+   ],
+   "subject_count": 1,
+   "event_match": true
+  },
+  {
+   "start_s": 18.65,
+   "end_s": 21.75,
+   "vo_text": "All right, throw out the trash. You got it.",
+   "named_people": [],
+   "on_screen_people": [
+    "MrBeast",
+    "NEO robot"
+   ],
+   "framing": "both_people_wide",
+   "subject_bbox": [
+    0.05,
+    0.0625,
+    0.98,
+    0.8125
+   ],
+   "subject_count": 2,
+   "event_match": true
+  },
+  {
+   "start_s": 21.75,
+   "end_s": 25.16,
+   "vo_text": "Trash challenge. Porch counts as out.",
+   "named_people": [],
+   "on_screen_people": [
+    "NEO robot"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.05,
+    0.0625,
+    0.98,
+    0.8125
+   ],
+   "subject_count": 1,
+   "event_match": true
+  },
+  {
+   "start_s": 25.16,
+   "end_s": 28.86,
+   "vo_text": "Can you feed the dogs? They really like the treats in the shelf.",
+   "named_people": [],
+   "on_screen_people": [
+    "MrBeast",
+    "NEO robot"
+   ],
+   "framing": "both_people_wide",
+   "subject_bbox": [
+    0.05,
+    0.0625,
+    0.98,
+    0.8125
+   ],
+   "subject_count": 2,
+   "event_match": true
+  },
+  {
+   "start_s": 28.86,
+   "end_s": 32.36,
+   "vo_text": "Four green checks. Eliminated, or champion?",
+   "named_people": [],
+   "on_screen_people": [
+    "NEO robot",
+    "dog"
+   ],
+   "framing": "both_people_wide",
+   "subject_bbox": [
+    0.05,
+    0.0625,
+    0.98,
+    0.8125
+   ],
+   "subject_count": 2,
+   "event_match": true
+  }
+ ],
+ "verify_sheet": {
+  "viewed": true,
+  "includes_first_3s": true,
+  "includes_transition": true,
+  "includes_second_half": true
+ },
+ "merge_tease": {
+  "window_end_s": 3.0,
+  "stories": []
+ },
+ "transitions": [],
+ "pick_record": {
+  "decided_at": "2026-12-16T07:10:00-05:00",
+  "pick_moment": "Cherie-directed mock Beast Games: MrBeast $20,000 NEO robot chores sketch as player 197, Chore Edition (replacement morning post, daily_index=1)",
+  "tiktok_influence": "Brad 06:05 and Moth 06:04 TikTok Discover/search top was Rock wax Kevin Hart ~58-61K likes/hr, now saturation-paused by Cherie; Beast official TikTok only 6,199 likes +2,565/hr small-base with no episode payoff clip. TikTok read killed Kevin repeat and trailer Beast, leaving Cherie-directed robot payoff merge as pick; robot clip itself proven on YouTube ~29M first 24h, 100M+ in under a month, X repost not viral.",
+  "past_learnings_cited": [
+   "tiktok-depth-not-topics",
+   "visuals-before-velocity",
+   "trailer-payoff-not-premise",
+   "celebrity-moment-saturation",
+   "panel-coverage-full-vertical",
+   "highlights-not-story",
+   "thumbnail-click-gate",
+   "captions-never-over-faces",
+   "visuals-lead-sound-off",
+   "voice-matches-video",
+   "merge-two-viral"
+  ],
+  "visual_first": {
+   "chosen_visual_score": 9,
+   "eligible_runner_up_visual_score": 9,
+   "sound_off_pass": true,
+   "boring_footage": false,
+   "rank_basis": "visual_score>velocity>search",
+   "comparison": "Visual-first: visual9 robot payoff (faceless humanoid, smashed dishes, hammer switch, porch trash, dogs) tied visual9 Narnia covered/fit-rejected and visual9 Adams slam runner-up; Cherie directed robot mock Beast Games merge, velocity only inside tier"
+  },
+  "tiktok_reads": [
+   {
+    "reader": "brad",
+    "surface": "discover_search",
+    "read_at": "2026-12-16T06:05:00-05:00",
+    "moments": [
+     {
+      "moment": "Rock wax figure Fallon Kevin Hart payback",
+      "delta_hr": 58400,
+      "prior_delta_hr": 60500,
+      "total": 416000,
+      "age_h": 5.2,
+      "url_or_search_term": "https://www.tiktok.com/@fallontonight/video/7719755620659842335"
+     }
+    ]
+   },
+   {
+    "reader": "moth",
+    "surface": "search",
+    "read_at": "2026-12-16T06:04:00-05:00",
+    "moments": [
+     {
+      "moment": "Rock wax figure Fallon Kevin Hart payback",
+      "delta_hr": 60600,
+      "prior_delta_hr": 61000,
+      "total": 424300,
+      "age_h": 5.2,
+      "url_or_search_term": "https://www.tiktok.com/@fallontonight/video/7719755620659842335"
+     },
+     {
+      "moment": "Beast Games official premiere clip",
+      "delta_hr": 2565,
+      "prior_delta_hr": null,
+      "total": 6199,
+      "age_h": 3.0,
+      "url_or_search_term": "https://www.tiktok.com/@beastgames/video/7719808538696092941"
+     }
+    ]
+   }
+  ]
+ },
+ "search_terms": [
+  "mrbeast robot chores",
+  "beast games world champions",
+  "neo robot 20000"
+ ],
+ "packaging_variant": "A-20k-robot-eliminated",
+ "token_budget": {
+  "stage": "build",
+  "context_tokens": 8000,
+  "tier": "big",
+  "big_reason": "Cherie-directed pick production/script/verdict judgment, visuals-first gate"
+ },
+ "rights": {
+  "arena": "",
+  "offlist_cherie_yes_date": ""
+ }
+}

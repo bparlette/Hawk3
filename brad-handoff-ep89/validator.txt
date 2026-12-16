@@ -1,0 +1,5 @@
+WARN [title] thumbnail subject 'MrBeast and NEO robot' not named in title
+WARN [thumbnail] channel colour strip not detected at top
+WARN [thumbnail] no face-detector on box: subject identity = manifest attestation + verify-sheet visual check (must be viewed, not assumed)
+PASS /home/hatch/workspace/ai-diary/ep89-robot (0 fail, 3 warn, 4 pass)
+exit:0
