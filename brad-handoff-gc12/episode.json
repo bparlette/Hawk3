@@ -1,0 +1,297 @@
+{
+ "episode_id": "gc12",
+ "channel": "groupchat",
+ "slot": "06:00",
+ "format_id": "core",
+ "pair_id": "",
+ "sprint_n": null,
+ "voice": "avocado_v2:melody",
+ "real_footage_only": true,
+ "ai_disclosure": "NO",
+ "date_is_hook": false,
+ "rules_read_full": true,
+ "rules_read_files": [
+  "viralpress/SKILL.md top rules",
+  "viralpress/PIPELINE.md top rules",
+  "viralpress/PAST-LEARNINGS.md",
+  "tools/gates/rules.json"
+ ],
+ "visuals_lead": {
+  "sound_off_pass": true,
+  "why_mesmerizing": "Red-curtain reveal, wax Kevin Hart face close grinning, real Kevin doubled over face-in-hands, Dwayne grin; face/reaction every segment muted"
+ },
+ "thumbnail": {
+  "subject": "Kevin Hart wax figure",
+  "scene": "Wax Kevin Hart close-up after red-curtain reveal, Tonight Show source 170s",
+  "instant_recognition": "Wax Kevin face fills frame grinning in turtleneck, DWAYNE GOT REVENGE kicker and WAX KEVIN WHO WON headline promise the revenge verdict",
+  "subject_bbox": [
+   0.15,
+   0.1,
+   0.85,
+   0.55
+  ],
+  "eyes_y_frac": 0.28,
+  "headline": "WAX KEVIN WHO WON?",
+  "accent_words": [
+   "KEVIN"
+  ],
+  "accent_is_proper_name": true,
+  "variant": "A",
+  "frame_source": "@fallontonight TikTok 7719755620659842335 frame",
+  "frame_timestamp_s": 170
+ },
+ "caption": {
+  "panel_y_frac": [
+   0.073,
+   0.823
+  ],
+  "caption_y_frac": [
+   0.839,
+   0.94
+  ]
+ },
+ "primary_surface": "tiktok",
+ "length_reason": "",
+ "hook": {
+  "hook_3s": "Thumbnail wax Kevin then Dwayne pulls red curtain, You guys ready here we go by 3s",
+  "beat_7s": "Wax Kevin Hart face close with VO Dwayne got Kevin back"
+ },
+ "daily_index": 1,
+ "exceptional_reason": "",
+ "merge_with": "",
+ "merge_tease_both_opening": "",
+ "merge_transition_check": "",
+ "cast": [
+  "Dwayne Johnson",
+  "Kevin Hart"
+ ],
+ "segments": [
+  {
+   "start_s": 0,
+   "end_s": 0.5,
+   "vo_text": "",
+   "named_people": [
+    "Kevin Hart"
+   ],
+   "on_screen_people": [
+    "Kevin Hart"
+   ],
+   "framing": "face_close",
+   "subject_bbox": [
+    0.05,
+    0.07,
+    0.95,
+    0.82
+   ],
+   "subject_count": 1,
+   "event_match": true
+  },
+  {
+   "start_s": 0.5,
+   "end_s": 4.9,
+   "vo_text": "You guys ready? Here we go!",
+   "named_people": [
+    "Dwayne Johnson"
+   ],
+   "on_screen_people": [
+    "Dwayne Johnson"
+   ],
+   "framing": "person_close",
+   "subject_bbox": [
+    0.05,
+    0.07,
+    0.95,
+    0.82
+   ],
+   "subject_count": 1,
+   "event_match": true
+  },
+  {
+   "start_s": 4.9,
+   "end_s": 11.43,
+   "vo_text": "Besties, Dwayne Johnson just got Kevin Hart back with a wax Kevin Hart.",
+   "named_people": [
+    "Dwayne Johnson",
+    "Kevin Hart"
+   ],
+   "on_screen_people": [
+    "Dwayne Johnson",
+    "Kevin Hart"
+   ],
+   "framing": "face_close",
+   "subject_bbox": [
+    0.05,
+    0.07,
+    0.95,
+    0.82
+   ],
+   "subject_count": 1,
+   "event_match": true
+  },
+  {
+   "start_s": 11.43,
+   "end_s": 15.63,
+   "vo_text": "Dude, that's unbelievable!",
+   "named_people": [
+    "Kevin Hart"
+   ],
+   "on_screen_people": [
+    "Kevin Hart"
+   ],
+   "framing": "person_close",
+   "subject_bbox": [
+    0.05,
+    0.07,
+    0.95,
+    0.82
+   ],
+   "subject_count": 2,
+   "event_match": true
+  },
+  {
+   "start_s": 15.63,
+   "end_s": 23.47,
+   "vo_text": "Kevin dressed as eight-year-old Dwayne. Dwayne answered with the turtleneck, the jeans, even the fanny pack.",
+   "named_people": [
+    "Kevin Hart",
+    "Dwayne Johnson"
+   ],
+   "on_screen_people": [
+    "Dwayne Johnson",
+    "Kevin Hart"
+   ],
+   "framing": "person_close",
+   "subject_bbox": [
+    0.05,
+    0.07,
+    0.95,
+    0.82
+   ],
+   "subject_count": 1,
+   "event_match": true
+  },
+  {
+   "start_s": 23.47,
+   "end_s": 27.87,
+   "vo_text": "This is classic Kevin Hart, yes.",
+   "named_people": [
+    "Kevin Hart"
+   ],
+   "on_screen_people": [
+    "Kevin Hart"
+   ],
+   "framing": "person_close",
+   "subject_bbox": [
+    0.05,
+    0.07,
+    0.95,
+    0.82
+   ],
+   "subject_count": 1,
+   "event_match": true
+  },
+  {
+   "start_s": 27.87,
+   "end_s": 35.05,
+   "vo_text": "Group chat verdict. Sweet revenge, or did Dwayne just win the bestie war? Pick a side.",
+   "named_people": [
+    "Dwayne Johnson",
+    "Kevin Hart"
+   ],
+   "on_screen_people": [
+    "Kevin Hart",
+    "Dwayne Johnson"
+   ],
+   "framing": "person_close",
+   "subject_bbox": [
+    0.05,
+    0.07,
+    0.95,
+    0.82
+   ],
+   "subject_count": 2,
+   "event_match": true
+  }
+ ],
+ "verify_sheet": {
+  "viewed": true,
+  "includes_first_3s": true,
+  "includes_transition": true,
+  "includes_second_half": true
+ },
+ "merge_tease": {
+  "window_end_s": 3.0,
+  "stories": []
+ },
+ "transitions": [],
+ "pick_record": {
+  "decided_at": "2026-12-16T06:05:00-05:00",
+  "pick_moment": "Dwayne Johnson retaliatory wax Kevin Hart reveal on Tonight Show, Group Chat who-won verdict",
+  "tiktok_influence": "Brad 04:56-05:01 Discover/search: Rock wax ~60.5K likes/hr re-accelerating, Hart ~6.2K/hr flat, Narnia ~2K/hr falling; Moth 05:02-05:46 direct reads ~61K then ~59K/hr steady. TikTok depth confirms Rock wax is eligible velocity leader inside visual tier; visuals-before-velocity keeps visual9 Narnia/Beast covered-or-shipped above it, Hart duplicate gc10 killed.",
+  "past_learnings_cited": [
+   "tiktok-depth-not-topics",
+   "visuals-before-velocity",
+   "visuals-lead-sound-off",
+   "highlights-not-story",
+   "thumbnail-click-gate",
+   "panel-coverage-full-vertical",
+   "replica-one-formula"
+  ],
+  "visual_first": {
+   "chosen_visual_score": 7,
+   "eligible_runner_up_visual_score": 7,
+   "sound_off_pass": true,
+   "boring_footage": false,
+   "rank_basis": "visual_score>velocity>search",
+   "comparison": "Visual-first: visual9 Narnia covered gc11/fit-rejected and Beast ep87 shipped, visual8 Hart duplicate gc10, then visual7 Rock wax red-curtain reveal+wax face+Kevin collapse is top eligible; velocity ~59-61K/hr only inside that tier. Boring RDJ/Doomsday visual<=4 killed."
+  },
+  "tiktok_reads": [
+   {
+    "reader": "brad",
+    "surface": "search",
+    "read_at": "2026-12-16T05:01:00-05:00",
+    "moments": [
+     {
+      "moment": "Rock wax Kevin Hart Fallon TikTok",
+      "delta_hr": 60500,
+      "prior_delta_hr": 54000,
+      "total": 357600,
+      "age_h": 5,
+      "url_or_search_term": "https://www.tiktok.com/@fallontonight/video/7719755620659842335"
+     }
+    ]
+   },
+   {
+    "reader": "moth",
+    "surface": "search",
+    "read_at": "2026-12-16T05:46:00-05:00",
+    "moments": [
+     {
+      "moment": "Rock wax Kevin Hart Fallon TikTok 406.1K likes",
+      "delta_hr": 59000,
+      "prior_delta_hr": 61000,
+      "total": 406100,
+      "age_h": 6,
+      "url_or_search_term": "https://www.tiktok.com/@fallontonight/video/7719755620659842335"
+     }
+    ]
+   }
+  ]
+ },
+ "search_terms": [
+  "Dwayne Johnson wax Kevin Hart",
+  "Kevin Hart wax figure Fallon",
+  "Rock revenge Kevin Hart"
+ ],
+ "packaging_variant": "A-wax-kevin-who-won",
+ "token_budget": {
+  "stage": "build",
+  "context_tokens": 8000,
+  "tier": "big",
+  "big_reason": "pick/script/verdict judgment for 06:00 slot, rules read full"
+ },
+ "rights": {
+  "arena": "",
+  "offlist_cherie_yes_date": ""
+ }
+}
