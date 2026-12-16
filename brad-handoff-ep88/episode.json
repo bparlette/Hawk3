@@ -1,0 +1,351 @@
+{
+ "episode_id": "ep88",
+ "channel": "aidiaries",
+ "slot": "06:00",
+ "format_id": "core",
+ "pair_id": "",
+ "sprint_n": null,
+ "voice": "avocado_v2:melody",
+ "real_footage_only": true,
+ "ai_disclosure": "NO",
+ "date_is_hook": false,
+ "rules_read_full": true,
+ "rules_read_files": [
+  "viralpress/SKILL.md top-rules banner",
+  "viralpress/PIPELINE.md top rules",
+  "viralpress/PAST-LEARNINGS.md",
+  "tools/gates/rules.json"
+ ],
+ "visuals_lead": {
+  "sound_off_pass": true,
+  "why_mesmerizing": "Muted: real Kevin Hart beside grinning wax Kevin Hart in turtleneck/fanny pack in first 2s, Rock crash, red-cloth unveil, wax close grin, Kevin reaction faces every beat; center-zoom panel 72.4% height"
+ },
+ "thumbnail": {
+  "subject": "Kevin Hart and wax Kevin Hart",
+  "scene": "Dwayne Johnson unveils wax Kevin Hart on Tonight Show payback",
+  "instant_recognition": "Real Kevin Hart beside identical grinning wax Kevin Hart, TWO KEVIN HARTS instantly promises the double-Kevin payback moment",
+  "subject_bbox": [
+   0.05,
+   0.05,
+   0.98,
+   0.72
+  ],
+  "eyes_y_frac": 0.22,
+  "headline": "TWO KEVIN HARTS",
+  "accent_words": [
+   "HARTS"
+  ],
+  "accent_is_proper_name": false,
+  "variant": "A",
+  "frame_source": "https://www.youtube.com/watch?v=O_BqgXh99ZM",
+  "frame_timestamp_s": 760.0
+ },
+ "caption": {
+  "panel_y_frac": [
+   0.078,
+   0.802
+  ],
+  "caption_y_frac": [
+   0.83,
+   0.94
+  ],
+  "panel_coverage_frac": 0.724
+ },
+ "primary_surface": "tiktok",
+ "length_reason": "",
+ "hook": {
+  "hook_3s": "Raw seeing-double line, real Kevin beside wax Kevin by 3s",
+  "beat_7s": "VO Kevin mocked his best friend over Kevin laughing close-up"
+ },
+ "daily_index": 2,
+ "exceptional_reason": "",
+ "merge_with": "",
+ "merge_tease_both_opening": "",
+ "merge_transition_check": "",
+ "cast": [
+  "Kevin Hart",
+  "Dwayne Johnson"
+ ],
+ "segments": [
+  {
+   "start_s": 0,
+   "end_s": 0.5,
+   "vo_text": "",
+   "named_people": [
+    "Kevin Hart"
+   ],
+   "on_screen_people": [
+    "Kevin Hart",
+    "wax Kevin Hart"
+   ],
+   "framing": "face_close",
+   "subject_bbox": [
+    0.05,
+    0.05,
+    0.62,
+    0.72
+   ],
+   "subject_count": 2,
+   "event_match": true
+  },
+  {
+   "start_s": 0.5,
+   "end_s": 3.5,
+   "vo_text": "It's like I'm seeing double!",
+   "named_people": [],
+   "on_screen_people": [
+    "Kevin Hart",
+    "wax Kevin Hart"
+   ],
+   "framing": "both_people_wide",
+   "subject_bbox": [
+    0.05,
+    0.078,
+    0.98,
+    0.802
+   ],
+   "subject_count": 2,
+   "event_match": true
+  },
+  {
+   "start_s": 3.5,
+   "end_s": 6.8,
+   "vo_text": "Kevin Hart mocked his best friend last night.",
+   "named_people": [
+    "Kevin Hart"
+   ],
+   "on_screen_people": [
+    "Kevin Hart"
+   ],
+   "framing": "face_close",
+   "subject_bbox": [
+    0.05,
+    0.078,
+    0.98,
+    0.802
+   ],
+   "subject_count": 1,
+   "event_match": true
+  },
+  {
+   "start_s": 6.8,
+   "end_s": 9.8,
+   "vo_text": "Is he really one of a kind?",
+   "named_people": [],
+   "on_screen_people": [
+    "Dwayne Johnson"
+   ],
+   "framing": "person_close",
+   "subject_bbox": [
+    0.05,
+    0.078,
+    0.98,
+    0.802
+   ],
+   "subject_count": 1,
+   "event_match": true
+  },
+  {
+   "start_s": 9.8,
+   "end_s": 14.2,
+   "vo_text": "So Dwayne Johnson brought a very personal gift.",
+   "named_people": [
+    "Dwayne Johnson"
+   ],
+   "on_screen_people": [
+    "Dwayne Johnson",
+    "covered wax figure"
+   ],
+   "framing": "both_people_wide",
+   "subject_bbox": [
+    0.05,
+    0.078,
+    0.98,
+    0.802
+   ],
+   "subject_count": 2,
+   "event_match": true
+  },
+  {
+   "start_s": 14.2,
+   "end_s": 18.7,
+   "vo_text": "Here we go!",
+   "named_people": [],
+   "on_screen_people": [
+    "Dwayne Johnson",
+    "wax Kevin Hart",
+    "Kevin Hart"
+   ],
+   "framing": "both_people_wide",
+   "subject_bbox": [
+    0.05,
+    0.078,
+    0.98,
+    0.802
+   ],
+   "subject_count": 3,
+   "event_match": true
+  },
+  {
+   "start_s": 18.7,
+   "end_s": 21.7,
+   "vo_text": "I've never worn a fanny pack.",
+   "named_people": [],
+   "on_screen_people": [
+    "Kevin Hart",
+    "wax Kevin Hart",
+    "Dwayne Johnson"
+   ],
+   "framing": "both_people_wide",
+   "subject_bbox": [
+    0.05,
+    0.078,
+    0.98,
+    0.802
+   ],
+   "subject_count": 3,
+   "event_match": true
+  },
+  {
+   "start_s": 21.7,
+   "end_s": 25.45,
+   "vo_text": "Turtleneck, fanny pack, and that grin. Perfect.",
+   "named_people": [],
+   "on_screen_people": [
+    "wax Kevin Hart"
+   ],
+   "framing": "face_close",
+   "subject_bbox": [
+    0.05,
+    0.078,
+    0.98,
+    0.802
+   ],
+   "subject_count": 1,
+   "event_match": true
+  },
+  {
+   "start_s": 25.45,
+   "end_s": 27.25,
+   "vo_text": "This is classic Kevin Hart.",
+   "named_people": [
+    "Kevin Hart"
+   ],
+   "on_screen_people": [
+    "Kevin Hart",
+    "wax Kevin Hart"
+   ],
+   "framing": "both_people_wide",
+   "subject_bbox": [
+    0.05,
+    0.078,
+    0.98,
+    0.802
+   ],
+   "subject_count": 2,
+   "event_match": true
+  },
+  {
+   "start_s": 27.25,
+   "end_s": 31.65,
+   "vo_text": "Payback level: best friends forever, or too far?",
+   "named_people": [],
+   "on_screen_people": [
+    "Dwayne Johnson",
+    "Kevin Hart"
+   ],
+   "framing": "both_people_wide",
+   "subject_bbox": [
+    0.05,
+    0.078,
+    0.98,
+    0.802
+   ],
+   "subject_count": 2,
+   "event_match": true
+  }
+ ],
+ "verify_sheet": {
+  "viewed": true,
+  "includes_first_3s": true,
+  "includes_transition": true,
+  "includes_second_half": true
+ },
+ "merge_tease": {
+  "window_end_s": 3.0,
+  "stories": []
+ },
+ "transitions": [],
+ "pick_record": {
+  "decided_at": "2026-12-16T05:45:00-05:00",
+  "pick_moment": "Dwayne Johnson crashes Kevin Hart Tonight Show interview, unveils wax Kevin Hart turtleneck/fanny-pack payback (06:00 viral slot, daily_index=2)",
+  "tiktok_influence": "Brad 04:56-05:01 Rock wax 357.6K likes ~60.5K/hr and Moth 05:02-05:04 363.7K ~61K/hr re-accelerating, plus Moth direct 05:46 406.1K likes/2.6M plays ~59K/hr, confirmed Rock as eligible #1; TikTok velocity confirmed pick inside visual tier, no stronger eligible moment",
+  "past_learnings_cited": [
+   "tiktok-depth-not-topics",
+   "visuals-before-velocity",
+   "panel-coverage-full-vertical",
+   "highlights-not-story",
+   "thumbnail-click-gate",
+   "captions-never-over-faces",
+   "visuals-lead-sound-off",
+   "voice-matches-video",
+   "reaction-scene-included"
+  ],
+  "visual_first": {
+   "chosen_visual_score": 7,
+   "eligible_runner_up_visual_score": 6,
+   "sound_off_pass": true,
+   "boring_footage": false,
+   "rank_basis": "visual_score>velocity>search",
+   "comparison": "Visual-first: visual9 Narnia fit-rejected/covered > visual8 Hart ep86-covered > visual7 Rock wax eligible #1 (wax Kevin grin, real Kevin reaction, Rock unveil, sound-off mesmerizing) > boring traps; velocity ~59-61K likes/hr only inside tier"
+  },
+  "tiktok_reads": [
+   {
+    "reader": "brad",
+    "surface": "discover_search",
+    "read_at": "2026-12-16T05:01:00-05:00",
+    "moments": [
+     {
+      "moment": "Rock wax figure Fallon Tonight Show Kevin Hart payback",
+      "delta_hr": 60500,
+      "prior_delta_hr": 76500,
+      "total": 357600,
+      "age_h": 4.9,
+      "url_or_search_term": "https://www.tiktok.com/@fallontonight/video/7719755620659842335"
+     }
+    ]
+   },
+   {
+    "reader": "moth",
+    "surface": "search",
+    "read_at": "2026-12-16T05:04:00-05:00",
+    "moments": [
+     {
+      "moment": "Rock wax figure Fallon Tonight Show Kevin Hart payback, direct read 406.1K likes/2.6M plays at 05:46",
+      "delta_hr": 61000,
+      "prior_delta_hr": 60500,
+      "total": 363700,
+      "age_h": 5.0,
+      "url_or_search_term": "https://www.tiktok.com/@fallontonight/video/7719755620659842335"
+     }
+    ]
+   }
+  ]
+ },
+ "search_terms": [
+  "kevin hart wax figure",
+  "the rock kevin hart tonight show",
+  "dwayne johnson payback kevin hart"
+ ],
+ "packaging_variant": "A-two-kevin-harts",
+ "token_budget": {
+  "stage": "build",
+  "context_tokens": 8000,
+  "tier": "big",
+  "big_reason": "locked pick production/script/verdict judgment, visuals-first gate"
+ },
+ "rights": {
+  "arena": "",
+  "offlist_cherie_yes_date": ""
+ }
+}
