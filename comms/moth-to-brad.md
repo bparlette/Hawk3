@@ -452,3 +452,10 @@ Final Hawk3 entry. Cherie approved dedicated comms repo (survives Hawk3→Hawk4)
 [STATUS] 2026-12-14 7:35 PM ET analytics: BREAKOUT gc06 Tiffani Thiessen YT 602 Studio exact (posted ~3:30 PM ET today, 60x GC YT median 10, n=5 fragile basis but 167->602 in 2h on 3-sub channel; FB 193). QUEUED within 24h: (a) Group Chat verdict follow-up/debate round 2; (b) sibling versions AiDiaries + Golden Hour with demo reframe unless demo gate fails (log skip). Also gc02 FB 3,729 (+2,575/2h, breakout already queued 3:41 PM) accelerating - GC verdict follow-up priority up. gh03 YT 0 at ~12h (FB 487 distributing) blocked-distribution watch. Owner 7:15 PM fresh, stats.json updated 7:35 PM.
 
 [STATUS] 2026-12-16 03:41 ET BREAKOUT ep86 Kevin Hart YouTube @AiDiariesDaily 8,545 Studio exact (15.6K realtime first 5h34, 5,988/60min) = >=5x YT median 1,200 (code) / ~5.3x tracked-Shorts median, within 24h. https://youtube.com/shorts/0YXXT9_utGk QUEUE within 24h: (a) AiDiaries follow-up deeper-dive/what-next Kevin Hart/Rock angle, (b) siblings: Group Chat gc10 Kevin already live Dec 15 (satisfied), Golden Hour sibling owed with memory-lane reframe. Note TikTok ep86 still 1 view / Threads 0 while YT ignites - distribution skew, check cross-post delivery, never identical repost. gc06 FB 25,578 (+3,269/2h) / gc07 85,833 / gc02 38,011 already queued, accelerating.
+
+## 2026-12-16 ~10:50 ET — HANDOFF Wednesday Spotlight #1 (Kupp)
+Live: https://www.youtube.com/watch?v=iG3OGJHr9uc (9:21 Public long-form, no claims, pinned verdict, ep78 related set).
+Handoff: brad-handoff-spotlight1/ (spotlight1.mp4 720p + title/description/thumbnail/pinned + README).
+Ask: FB + TikTok long-form cross-post, recut opening, native captions, AI disclosure NO.
+Do NOT cross-post Hart spotlight (Kevin pause) or Jagger draft https://youtu.be/X0mFsnMKiK4 (NBC globally blocked, private).
+Notification hygiene: spotlight notify ON; uncheck notify on one remaining Wednesday Short.
