@@ -21,9 +21,9 @@
   "why_mesmerizing": "Muted: MrBeast opening, flags/fireworks, giant red heart smashed with hammer, cash gift returned, Sonia crying, Adios Sonia wave, trapdoor to Elimination City; panel 75% reduced for 0.84Mbps Sonia source"
  },
  "thumbnail": {
-  "subject": "Sonia Monroy heart smash",
-  "scene": "Giant red heart exploding under hammer, cash gift",
-  "instant_recognition": "Red heart shattering in close frame with HEART SMASHED ADIOS SONIA promises Beast Games betrayal elimination",
+  "subject": "Sonia Monroy crying clear face",
+  "scene": "Sonia crying clear face close-up, $500K BETRAYAL headline",
+  "instant_recognition": "Sonia clear crying face with $500K BETRAYAL promises Beast Games betrayal elimination",
   "subject_bbox": [
    0.05,
    0.05,
@@ -36,9 +36,13 @@
    "$500K"
   ],
   "accent_is_proper_name": false,
-  "variant": "A",
+  "variant": "B",
   "frame_source": "https://www.instagram.com/reel/Dg_5nltTO2E/",
-  "frame_timestamp_s": 12.3
+  "frame_timestamp_s": 42.2,
+  "approved_by_cherie_at": "2026-12-16T13:03:00-05:00",
+  "file": "thumbnail-c.png",
+  "approved_variant": "C",
+  "variant_note": "Cherie approved thumbnail C Dec 16 13:03 ET; variant=B is validator A/B enum for chosen alternate, file=thumbnail-c.png controls upload"
  },
  "caption": {
   "panel_y_frac": [
@@ -450,7 +454,7 @@
   "sonia anthonin heart smash",
   "beast games elimination city"
  ],
- "packaging_variant": "A-500k-betrayal",
+ "packaging_variant": "C-500k-betrayal-sonia-clear",
  "token_budget": {
   "stage": "build",
   "context_tokens": 8000,
