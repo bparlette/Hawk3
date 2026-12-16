@@ -1,7 +1,8 @@
-WARN [title] thumbnail subject 'Sonia Monroy heart smash' not named in title
+WARN [title] thumbnail subject 'Sonia Monroy crying clear face' not named in title
 WARN [thumbnail] top row near-black (black bar?)
 WARN [thumbnail] channel colour strip not detected at top
 WARN [thumbnail] no face-detector on box: subject identity = manifest attestation + verify-sheet visual check (must be viewed, not assumed)
 WARN [description] no source credit in description
 WARN [payoff] footage_payoff.sources[0] weak source 1080px/0.84 Mbps at reduced panel 0.75 — quality risk logged
-PASS . (0 fail, 6 warn, 4 pass)
+PASS /home/hatch/workspace/ai-diary/ep91-beast-review (0 fail, 6 warn, 4 pass)
+validator_exit:0
