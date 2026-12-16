@@ -28,7 +28,7 @@
    0.05,
    0.03,
    0.98,
-   0.48
+   0.75
   ],
   "eyes_y_frac": 0.14,
   "headline": "MINI ROCK HART DID",
@@ -42,13 +42,14 @@
  },
  "caption": {
   "panel_y_frac": [
-   0.089,
-   0.539
+   0.078,
+   0.801
   ],
   "caption_y_frac": [
-   0.617,
-   0.755
-  ]
+   0.813,
+   0.91
+  ],
+  "panel_coverage_frac": 0.723
  },
  "primary_surface": "tiktok",
  "length_reason": "",
@@ -80,9 +81,9 @@
    "framing": "face_close",
    "subject_bbox": [
     0.05,
-    0.09,
+    0.078,
     0.98,
-    0.54
+    0.801
    ],
    "subject_count": 1,
    "event_match": true
@@ -101,9 +102,9 @@
    "framing": "person_close",
    "subject_bbox": [
     0.05,
-    0.09,
+    0.078,
     0.98,
-    0.54
+    0.801
    ],
    "subject_count": 2,
    "event_match": true
@@ -123,9 +124,9 @@
    "framing": "person_close",
    "subject_bbox": [
     0.05,
-    0.09,
+    0.078,
     0.98,
-    0.54
+    0.801
    ],
    "subject_count": 2,
    "event_match": true
@@ -143,9 +144,9 @@
    "framing": "person_close",
    "subject_bbox": [
     0.05,
-    0.09,
+    0.078,
     0.98,
-    0.54
+    0.801
    ],
    "subject_count": 1,
    "event_match": true
@@ -163,9 +164,9 @@
    "framing": "face_close",
    "subject_bbox": [
     0.05,
-    0.09,
+    0.078,
     0.98,
-    0.54
+    0.801
    ],
    "subject_count": 1,
    "event_match": true
@@ -185,9 +186,9 @@
    "framing": "both_people_wide",
    "subject_bbox": [
     0.05,
-    0.09,
+    0.078,
     0.98,
-    0.54
+    0.801
    ],
    "subject_count": 2,
    "event_match": true
@@ -207,9 +208,9 @@
    "framing": "person_close",
    "subject_bbox": [
     0.05,
-    0.09,
+    0.078,
     0.98,
-    0.54
+    0.801
    ],
    "subject_count": 2,
    "event_match": true
@@ -228,9 +229,9 @@
    "framing": "both_people_wide",
    "subject_bbox": [
     0.05,
-    0.09,
+    0.078,
     0.98,
-    0.54
+    0.801
    ],
    "subject_count": 2,
    "event_match": true
@@ -249,9 +250,9 @@
    "framing": "both_people_wide",
    "subject_bbox": [
     0.05,
-    0.09,
+    0.078,
     0.98,
-    0.54
+    0.801
    ],
    "subject_count": 2,
    "event_match": true
@@ -280,7 +281,8 @@
    "highlights-not-story",
    "thumbnail-click-gate",
    "captions-never-over-faces",
-   "replica-one-formula"
+   "replica-one-formula",
+   "panel-coverage-full-vertical"
   ],
   "fifth_video_top_two": {
    "shown_to_cherie": true,
