@@ -1,0 +1,5 @@
+- Netflix Instagram trailer reel https://www.instagram.com/reel/Dg9LrcGqeX7/ (146s, downloaded Dec 15 2026) — Aslan cosmic roar ~68.5s, colorful-mane Aslan ~80s, Jadis eyes ~102s, winged horse ~133s; raw Aslan audio windows only, Rolling Stones music muted under VO segments
+- Netflix YouTube official new trailer https://www.youtube.com/watch?v=rUDxKRL2MPU — 5,804,386 views at ~10h (18:02 ET log), 6.92M at 18:43 ET check; download bot-walled, IG reel used as source
+- meJane Instagram reel https://www.instagram.com/reel/DfSFPKKopTz/ — Liam Neeson 2005 Aslan "Do not cite the deep magic to me, witch" window ~50.3s, panel cropped
+- Facts verified Dec 15 2026: People/TheWrap — Streep Aslan voice first heard in Dec 15 trailer, low growl; Emma Mackey Jadis/White Witch; Daniel Craig Uncle Andrew; theaters Feb 12 2027, Netflix Apr 2 2027; trailer set to Rolling Stones
+- Trending logs: first read 11:05 ET, trending-hard 13:15 ET, queued 19:00 all afternoon (TikTok gate), Cherie ordered production 18:38 ET

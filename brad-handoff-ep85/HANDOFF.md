@@ -1,0 +1,1 @@
+ep85 AiDiaries Narnia sibling — YouTube publish by Moth (URL to follow in muse-comms). Brad cross-post: TikTok + Facebook + Instagram + Threads. X/Snapchat frozen. Master ep85.mp4 (small encode, <10MB), thumbnail-a STREEP IS ASLAN. Per-platform text fb/ig/threads/tiktok.txt fresh. Pinned verdict comment in pinned-comment.txt.
