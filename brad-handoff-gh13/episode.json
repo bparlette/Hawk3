@@ -1,0 +1,362 @@
+{
+ "episode_id": "gh13",
+ "channel": "goldenhour",
+ "slot": "06:00",
+ "format_id": "core",
+ "pair_id": "",
+ "sprint_n": null,
+ "voice": "avocado_v2:vd2_warm_storybook",
+ "real_footage_only": true,
+ "ai_disclosure": "NO",
+ "date_is_hook": false,
+ "rules_read_full": true,
+ "rules_read_files": [
+  "viralpress/SKILL.md top rules",
+  "viralpress/PIPELINE.md",
+  "viralpress/PAST-LEARNINGS.md",
+  "tools/gates/rules.json"
+ ],
+ "visuals_lead": {
+  "sound_off_pass": true,
+  "why_mesmerizing": "Muted first 2s: Kevin Hart in afro wig, fake teeth and loud 70s shirt beside Dwayne Johnson childhood photo; faces, laughter, photo reveal every segment, instantly readable then-vs-now"
+ },
+ "thumbnail": {
+  "subject": "Kevin Hart",
+  "scene": "Hart dressed as 8-year-old Dwayne Johnson holding Johnson childhood photo, Tonight Show frame 130s",
+  "instant_recognition": "Hart face in wig/teeth fills left frame, young Johnson photo right, AT AGE 8 headline promises the transformation",
+  "subject_bbox": [
+   0.0,
+   0.02,
+   0.68,
+   0.58
+  ],
+  "eyes_y_frac": 0.24,
+  "headline": "AT AGE 8!",
+  "accent_words": [
+   "AGE"
+  ],
+  "accent_is_proper_name": false,
+  "variant": "A",
+  "frame_source": "The Tonight Show official YouTube N8ZXCWyJRco frame",
+  "frame_timestamp_s": 130,
+  "first_frame_is_thumbnail": true
+ },
+ "caption": {
+  "panel_y_frac": [
+   0.078,
+   0.801
+  ],
+  "caption_y_frac": [
+   0.812,
+   0.92
+  ]
+ },
+ "primary_surface": "youtube",
+ "length_reason": "",
+ "hook": {
+  "hook_3s": "Thumbnail hold then raw Hart in wig/teeth asking guess who I am, GUESS WHO label",
+  "beat_7s": "Marty names Hart became Johnson at eight over Hart close and photo"
+ },
+ "daily_index": 1,
+ "exceptional_reason": "",
+ "merge_with": "",
+ "merge_tease_both_opening": "",
+ "merge_transition_check": "",
+ "cast": [
+  "Kevin Hart",
+  "Dwayne Johnson"
+ ],
+ "segments": [
+  {
+   "start_s": 0,
+   "end_s": 4.1,
+   "vo_text": "Hey Jimmy, can you guess who I am?",
+   "named_people": [],
+   "on_screen_people": [
+    "Kevin Hart",
+    "Dwayne Johnson"
+   ],
+   "framing": "face_close",
+   "subject_bbox": [
+    0.05,
+    0.1,
+    0.95,
+    0.72
+   ],
+   "subject_count": 2,
+   "event_match": true
+  },
+  {
+   "start_s": 4.1,
+   "end_s": 8.62,
+   "vo_text": "Kevin Hart just became Dwayne Johnson at eight years old.",
+   "named_people": [
+    "Kevin Hart",
+    "Dwayne Johnson"
+   ],
+   "on_screen_people": [
+    "Kevin Hart",
+    "Dwayne Johnson"
+   ],
+   "framing": "face_close",
+   "subject_bbox": [
+    0.05,
+    0.1,
+    0.95,
+    0.72
+   ],
+   "subject_count": 2,
+   "event_match": true
+  },
+  {
+   "start_s": 8.62,
+   "end_s": 12.03,
+   "vo_text": "I'm my best friend when he was eight.",
+   "named_people": [],
+   "on_screen_people": [
+    "Kevin Hart",
+    "Dwayne Johnson"
+   ],
+   "framing": "face_close",
+   "subject_bbox": [
+    0.05,
+    0.1,
+    0.95,
+    0.72
+   ],
+   "subject_count": 2,
+   "event_match": true
+  },
+  {
+   "start_s": 12.03,
+   "end_s": 18.43,
+   "vo_text": "The wig, the teeth, that shirt. Copied from Johnson's own childhood photo.",
+   "named_people": [
+    "Dwayne Johnson"
+   ],
+   "on_screen_people": [
+    "Kevin Hart",
+    "Dwayne Johnson"
+   ],
+   "framing": "face_close",
+   "subject_bbox": [
+    0.05,
+    0.1,
+    0.95,
+    0.72
+   ],
+   "subject_count": 2,
+   "event_match": true
+  },
+  {
+   "start_s": 18.43,
+   "end_s": 21.63,
+   "vo_text": "Show the picture so I can make sure everybody sees.",
+   "named_people": [],
+   "on_screen_people": [
+    "Kevin Hart",
+    "Dwayne Johnson"
+   ],
+   "framing": "face_close",
+   "subject_bbox": [
+    0.05,
+    0.1,
+    0.95,
+    0.72
+   ],
+   "subject_count": 2,
+   "event_match": true
+  },
+  {
+   "start_s": 21.63,
+   "end_s": 26.91,
+   "vo_text": "Johnson could not stop crying laughing at his own mini-me.",
+   "named_people": [
+    "Dwayne Johnson"
+   ],
+   "on_screen_people": [
+    "Dwayne Johnson",
+    "Kevin Hart"
+   ],
+   "framing": "face_close",
+   "subject_bbox": [
+    0.05,
+    0.1,
+    0.95,
+    0.72
+   ],
+   "subject_count": 2,
+   "event_match": true
+  },
+  {
+   "start_s": 26.91,
+   "end_s": 30.91,
+   "vo_text": "Dude, look, he's crying right now. He's crying laughing.",
+   "named_people": [],
+   "on_screen_people": [
+    "Kevin Hart",
+    "Dwayne Johnson"
+   ],
+   "framing": "face_close",
+   "subject_bbox": [
+    0.05,
+    0.1,
+    0.95,
+    0.72
+   ],
+   "subject_count": 2,
+   "event_match": true
+  },
+  {
+   "start_s": 30.91,
+   "end_s": 36.56,
+   "vo_text": "Who was your best friend at eight, and could they still make you laugh like that?",
+   "named_people": [],
+   "on_screen_people": [
+    "Dwayne Johnson",
+    "Kevin Hart"
+   ],
+   "framing": "face_close",
+   "subject_bbox": [
+    0.05,
+    0.1,
+    0.95,
+    0.72
+   ],
+   "subject_count": 2,
+   "event_match": true
+  }
+ ],
+ "verify_sheet": {
+  "viewed": true,
+  "includes_first_3s": true,
+  "includes_transition": true,
+  "includes_second_half": true
+ },
+ "transitions": [
+  {
+   "at_s": 0.5,
+   "frame_by_frame_checked": true,
+   "black_frames": 0,
+   "freeze_frames": 0,
+   "av_offset_frames": 0
+  },
+  {
+   "at_s": 4.1,
+   "frame_by_frame_checked": true,
+   "black_frames": 0,
+   "freeze_frames": 0,
+   "av_offset_frames": 0
+  },
+  {
+   "at_s": 12.03,
+   "frame_by_frame_checked": true,
+   "black_frames": 0,
+   "freeze_frames": 0,
+   "av_offset_frames": 0
+  },
+  {
+   "at_s": 21.63,
+   "frame_by_frame_checked": true,
+   "black_frames": 0,
+   "freeze_frames": 0,
+   "av_offset_frames": 0
+  },
+  {
+   "at_s": 30.91,
+   "frame_by_frame_checked": true,
+   "black_frames": 0,
+   "freeze_frames": 0,
+   "av_offset_frames": 0
+  }
+ ],
+ "pick_record": {
+  "decided_at": "2026-12-16T06:03:00-05:00",
+  "pick_moment": "Kevin Hart dressed as 8-year-old Dwayne Johnson, Golden Hour breakout sibling of ep86, then-vs-now memory lane",
+  "tiktok_influence": "Brad+Moth TikTok depth: Rock wax velocity leader ~59-60.5K likes/hr but visual7 and AiDiaries 06:00 flagship; Hart visual8 breakout sibling queued <=24h outranks on visuals and GH memory fit; One Day at a Time anniversary visual3 no velocity killed. Visuals before velocity.",
+  "past_learnings_cited": [
+   "tiktok-depth-not-topics",
+   "visuals-before-velocity",
+   "breakout-siblings",
+   "visuals-lead-sound-off",
+   "thumbnail-click-gate",
+   "captions-never-over-faces",
+   "panel-coverage-full-vertical",
+   "rules-read-full-diffs-comms-only"
+  ],
+  "visual_first": {
+   "chosen_visual_score": 8,
+   "eligible_runner_up_visual_score": 7,
+   "sound_off_pass": true,
+   "boring_footage": false,
+   "rank_basis": "visual_score>velocity>search",
+   "comparison": "visual8 Hart wig/teeth/photo then-vs-now + ep86 breakout > visual7 Rock wax TT ~59K likes/hr (AiDiaries flagship, weaker GH memory) > visual3 One Day at a Time 51st anniversary no velocity. Boring never outranks mesmerizing."
+  },
+  "tiktok_reads": [
+   {
+    "reader": "brad",
+    "surface": "search",
+    "read_at": "2026-12-16T05:01:00-05:00",
+    "moments": [
+     {
+      "moment": "Rock wax Fallon re-upload",
+      "delta_hr": 60500,
+      "prior_delta_hr": 52800,
+      "total": 362500,
+      "age_h": 6,
+      "url_or_search_term": "https://www.tiktok.com/@fallontonight/video/7719755620659842335"
+     },
+     {
+      "moment": "Kevin Hart young Rock clip",
+      "delta_hr": 6200,
+      "prior_delta_hr": 6100,
+      "total": 6200,
+      "age_h": 12,
+      "url_or_search_term": "Kevin Hart Dwayne Johnson eight TikTok search"
+     }
+    ]
+   },
+   {
+    "reader": "moth",
+    "surface": "search",
+    "read_at": "2026-12-16T05:46:00-05:00",
+    "moments": [
+     {
+      "moment": "Rock wax Fallon direct read 406.1K likes 2.6M plays",
+      "delta_hr": 59000,
+      "prior_delta_hr": 61000,
+      "total": 406100,
+      "age_h": 6.5,
+      "url_or_search_term": "https://www.tiktok.com/@fallontonight/video/7719755620659842335"
+     },
+     {
+      "moment": "Hart ep86 own breakout accelerating",
+      "delta_hr": 4032,
+      "prior_delta_hr": 2300,
+      "total": 13173,
+      "age_h": 7,
+      "url_or_search_term": "https://youtube.com/shorts/0YXXT9_utGk"
+     }
+    ]
+   }
+  ]
+ },
+ "search_terms": [
+  "Kevin Hart Dwayne Johnson eight",
+  "young The Rock photo",
+  "Kevin Hart mini Rock",
+  "Dwayne Johnson childhood"
+ ],
+ "packaging_variant": "A at-age-8 amber",
+ "token_budget": {
+  "stage": "build",
+  "context_tokens": 8000,
+  "tier": "big",
+  "big_reason": "pick/script/thumbnail judgment, rules read full"
+ },
+ "rights": {
+  "arena": "",
+  "offlist_cherie_yes_date": ""
+ },
+ "phone_verification": "never"
+}
