@@ -1,0 +1,464 @@
+{
+ "episode_id": "ep91",
+ "channel": "aidiaries",
+ "slot": "15:00",
+ "format_id": "core",
+ "pair_id": "",
+ "sprint_n": null,
+ "voice": "avocado_v2:melody",
+ "real_footage_only": true,
+ "ai_disclosure": "NO",
+ "date_is_hook": false,
+ "rules_read_full": true,
+ "rules_read_files": [
+  "viralpress/SKILL.md top-rules banner",
+  "viralpress/PIPELINE.md top rules",
+  "viralpress/PAST-LEARNINGS.md",
+  "tools/gates/rules.json"
+ ],
+ "visuals_lead": {
+  "sound_off_pass": true,
+  "why_mesmerizing": "Muted: MrBeast opening, flags/fireworks, giant red heart smashed with hammer, cash gift returned, Sonia crying, Adios Sonia wave, trapdoor to Elimination City; panel 75% reduced for 0.84Mbps Sonia source"
+ },
+ "thumbnail": {
+  "subject": "Sonia Monroy heart smash",
+  "scene": "Giant red heart exploding under hammer, cash gift",
+  "instant_recognition": "Red heart shattering in close frame with HEART SMASHED ADIOS SONIA promises Beast Games betrayal elimination",
+  "subject_bbox": [
+   0.05,
+   0.05,
+   0.98,
+   0.75
+  ],
+  "eyes_y_frac": 0.3,
+  "headline": "$500K BETRAYAL",
+  "accent_words": [
+   "$500K"
+  ],
+  "accent_is_proper_name": false,
+  "variant": "A",
+  "frame_source": "https://www.instagram.com/reel/Dg_5nltTO2E/",
+  "frame_timestamp_s": 12.3
+ },
+ "caption": {
+  "panel_y_frac": [
+   0.0625,
+   0.8125
+  ],
+  "caption_y_frac": [
+   0.83,
+   0.97
+  ],
+  "panel_coverage_frac": 0.75
+ },
+ "footage_payoff": {
+  "footage_type": "payoff",
+  "has_payoff_clip": true,
+  "payoff_fact": "Sonia smashes heart for $10,000, Anthonin tit-for-tat eliminates her, Elimination City 10 can return, Ep1 196 to 96",
+  "payoff_evidence": "Official Prime AU reel beats 9-14 heart smash, 24-29 she paid to break my heart first, 38-43 dream/Adios Sonia, 43-46.8 trapdoor; recap Ep1 196->96 100 out",
+  "sources": [
+   {
+    "url_or_file": "https://www.instagram.com/reel/Dg_5nltTO2E/",
+    "width": 1080,
+    "height": 1920,
+    "bitrate_mbps": 0.84,
+    "upscale_factor": 1.0,
+    "crop_width_px": 1080,
+    "panel_width_px": 1080,
+    "already_vertical": true,
+    "manufactured_zoom": false,
+    "reduced_panel": true
+   },
+   {
+    "url_or_file": "https://www.instagram.com/reel/Dg_oFCevYEC/",
+    "width": 1080,
+    "height": 1920,
+    "bitrate_mbps": 2.72,
+    "upscale_factor": 1.0,
+    "crop_width_px": 1080,
+    "panel_width_px": 1080,
+    "already_vertical": true,
+    "manufactured_zoom": false,
+    "reduced_panel": true
+   }
+  ]
+ },
+ "primary_surface": "youtube",
+ "length_reason": "3-episode review, highlights earned: Sonia climax + bribe/Magnus/RPS verdict, 55.8s under 58.5 cap",
+ "hook": {
+  "hook_3s": "Thumbnail heart smash 0.5s then MrBeast Oh my god opening, BEAST GAMES HEART SMASH banner",
+  "beat_7s": "Flags/fireworks with 196 nations, 100 gone episode one VO by 7s"
+ },
+ "daily_index": 3,
+ "exceptional_reason": "",
+ "merge_with": "Beast Games eps1-3 review",
+ "merge_tease_both_opening": "Thumb $500K BETRAYAL 0.5s, MrBeast Oh my god, 196 countries 100 gone by 7s; Sonia/bribe/Magnus/RPS named in VO",
+ "merge_transition_check": "Halfway join at ~32s checked on verify sheet + segment concat, no black/freeze frames in sampled frames",
+ "cast": [
+  "MrBeast",
+  "Sonia Monroy",
+  "Anthonin Fabre"
+ ],
+ "segments": [
+  {
+   "start_s": 0,
+   "end_s": 0.5,
+   "vo_text": "",
+   "named_people": [],
+   "on_screen_people": [
+    "Sonia Monroy"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.05,
+    0.05,
+    0.98,
+    0.75
+   ],
+   "subject_count": 1,
+   "event_match": true
+  },
+  {
+   "start_s": 0.5,
+   "end_s": 3.5,
+   "vo_text": "Oh my god.",
+   "named_people": [],
+   "on_screen_people": [
+    "Beast Games players"
+   ],
+   "framing": "both_people_wide",
+   "subject_bbox": [
+    0.05,
+    0.0625,
+    0.98,
+    0.8125
+   ],
+   "subject_count": 2,
+   "event_match": true
+  },
+  {
+   "start_s": 3.5,
+   "end_s": 9.04,
+   "vo_text": "Three episodes. 196 countries. 100 gone in episode one.",
+   "named_people": [],
+   "on_screen_people": [
+    "Beast Games players"
+   ],
+   "framing": "both_people_wide",
+   "subject_bbox": [
+    0.05,
+    0.0625,
+    0.98,
+    0.8125
+   ],
+   "subject_count": 2,
+   "event_match": true
+  },
+  {
+   "start_s": 9.04,
+   "end_s": 14.04,
+   "vo_text": "I would never spend $10,000 to break candy.",
+   "named_people": [],
+   "on_screen_people": [
+    "Sonia Monroy",
+    "Anthonin Fabre"
+   ],
+   "framing": "both_people_wide",
+   "subject_bbox": [
+    0.05,
+    0.0625,
+    0.98,
+    0.8125
+   ],
+   "subject_count": 2,
+   "event_match": true
+  },
+  {
+   "start_s": 14.04,
+   "end_s": 18.54,
+   "vo_text": "Spain smashed France's heart for ten thousand dollars.",
+   "named_people": [],
+   "on_screen_people": [
+    "Sonia Monroy"
+   ],
+   "framing": "face_close",
+   "subject_bbox": [
+    0.05,
+    0.0625,
+    0.98,
+    0.8125
+   ],
+   "subject_count": 1,
+   "event_match": true
+  },
+  {
+   "start_s": 18.54,
+   "end_s": 23.54,
+   "vo_text": "It's really disrespectful to give back gifts, but she paid to break my heart first.",
+   "named_people": [],
+   "on_screen_people": [
+    "Anthonin Fabre",
+    "Sonia Monroy"
+   ],
+   "framing": "both_people_wide",
+   "subject_bbox": [
+    0.05,
+    0.0625,
+    0.98,
+    0.8125
+   ],
+   "subject_count": 2,
+   "event_match": true
+  },
+  {
+   "start_s": 23.54,
+   "end_s": 28.04,
+   "vo_text": "France returned the gift. Tit for tat. Adios, Sonia.",
+   "named_people": [],
+   "on_screen_people": [
+    "Anthonin Fabre",
+    "Sonia Monroy"
+   ],
+   "framing": "both_people_wide",
+   "subject_bbox": [
+    0.05,
+    0.0625,
+    0.98,
+    0.8125
+   ],
+   "subject_count": 2,
+   "event_match": true
+  },
+  {
+   "start_s": 28.04,
+   "end_s": 31.84,
+   "vo_text": "Elimination City. Ten can fight back.",
+   "named_people": [],
+   "on_screen_people": [
+    "Sonia Monroy"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.05,
+    0.0625,
+    0.98,
+    0.8125
+   ],
+   "subject_count": 1,
+   "event_match": true
+  },
+  {
+   "start_s": 31.84,
+   "end_s": 38.87,
+   "vo_text": "Episode two: half a million dollars to betray your team. Rif pressed it. Franko refused.",
+   "named_people": [],
+   "on_screen_people": [
+    "Beast Games players"
+   ],
+   "framing": "both_people_wide",
+   "subject_bbox": [
+    0.05,
+    0.0625,
+    0.98,
+    0.8125
+   ],
+   "subject_count": 2,
+   "event_match": true
+  },
+  {
+   "start_s": 38.87,
+   "end_s": 43.87,
+   "vo_text": "Magnus Carlsen. Trapdoor chess. Sixty-four doors under the board.",
+   "named_people": [],
+   "on_screen_people": [
+    "Beast Games players"
+   ],
+   "framing": "both_people_wide",
+   "subject_bbox": [
+    0.05,
+    0.0625,
+    0.98,
+    0.8125
+   ],
+   "subject_count": 2,
+   "event_match": true
+  },
+  {
+   "start_s": 43.87,
+   "end_s": 50.75,
+   "vo_text": "Life-sized rock, paper, scissors sent two more home. Episode three: the price of power.",
+   "named_people": [],
+   "on_screen_people": [
+    "Beast Games players"
+   ],
+   "framing": "both_people_wide",
+   "subject_bbox": [
+    0.05,
+    0.0625,
+    0.98,
+    0.8125
+   ],
+   "subject_count": 2,
+   "event_match": true
+  },
+  {
+   "start_s": 50.75,
+   "end_s": 55.75,
+   "vo_text": "Would you press the button for your country? Fair, or foul?",
+   "named_people": [],
+   "on_screen_people": [
+    "Beast Games players"
+   ],
+   "framing": "both_people_wide",
+   "subject_bbox": [
+    0.05,
+    0.0625,
+    0.98,
+    0.8125
+   ],
+   "subject_count": 2,
+   "event_match": true
+  }
+ ],
+ "verify_sheet": {
+  "viewed": true,
+  "includes_first_3s": true,
+  "includes_transition": true,
+  "includes_second_half": true
+ },
+ "merge_tease": {
+  "window_end_s": 3.0,
+  "stories": [
+   {
+    "story": "Sonia heart smash $500K betrayal thumb",
+    "start_s": 0,
+    "end_s": 0.5,
+    "named_people": [
+     "Sonia Monroy"
+    ],
+    "shown_people": [
+     "Sonia Monroy"
+    ],
+    "frame_evidence": "verify_sheet thumb heart exploding 0s"
+   },
+   {
+    "story": "196 countries opening ceremony",
+    "start_s": 0.5,
+    "end_s": 3.0,
+    "named_people": [],
+    "shown_people": [
+     "Beast Games players"
+    ],
+    "frame_evidence": "verify_sheet flags ceremony first frames"
+   }
+  ]
+ },
+ "transitions": [
+  {
+   "at_s": 32.0,
+   "from": "Sonia Elimination City",
+   "to": "Ep2 bribe review",
+   "black_frames": 0,
+   "freeze_frames": 0,
+   "av_offset_ms": 0,
+   "evidence": "verify sheet second half flags/arena, concat segments",
+   "frame_by_frame_checked": true
+  }
+ ],
+ "pick_record": {
+  "decided_at": "2026-12-16T10:01:00-05:00",
+  "pick_moment": "Cherie 10:01 ET: merged Beast Games eps1-3 review MUST post 15:00 kids off school, replacing Christmas nostalgia; Sonia climax, bribe verdict, Magnus, RPS, Elimination City",
+  "tiktok_influence": "Brad 09:54 ET Studio restored, Adams +134/hr Lab, Beast read routed 10:02 ACK; Moth 09:53 Sonia IG 924->2.1K accelerating, 10:02 hunt no clean bribe/Magnus clip, trailer banned. Visual9 Sonia only receipted velocity.",
+  "past_learnings_cited": [
+   "tiktok-depth-not-topics",
+   "visuals-before-velocity",
+   "trailer-payoff-not-premise",
+   "panel-coverage-full-vertical",
+   "highlights-not-story",
+   "thumbnail-click-gate",
+   "captions-never-over-faces",
+   "visuals-lead-sound-off",
+   "voice-matches-video"
+  ],
+  "visual_first": {
+   "chosen_visual_score": 9,
+   "eligible_runner_up_visual_score": 8,
+   "sound_off_pass": true,
+   "boring_footage": false,
+   "rank_basis": "visual_score>velocity>search",
+   "comparison": "Visual9 heart smash betrayal/crying/Adios payoff beats visual8 opening ceremony spectacle with no elimination; velocity second Sonia reel 924->976 likes between ~09:04-09:06 reads, opening 2830->2850"
+  },
+  "tiktok_reads": [
+   {
+    "reader": "brad",
+    "surface": "discover_search",
+    "read_at": "2026-12-16T09:54:00-05:00",
+    "moments": [
+     {
+      "moment": "Beast Games official TikTok promo (trailer-kill measurement)",
+      "delta_hr": 1500,
+      "prior_delta_hr": 1719,
+      "total": 10900,
+      "age_h": 6.0,
+      "url_or_search_term": "https://www.tiktok.com/@beastgames/video/7719808538696092941"
+     },
+     {
+      "moment": "Steven Adams strips Brunson slam",
+      "delta_hr": 123,
+      "prior_delta_hr": null,
+      "total": 4293,
+      "age_h": 24.0,
+      "url_or_search_term": "Steven Adams Brunson"
+     },
+     {
+      "moment": "Kevin Hart as 8-year-old The Rock wax (saturation-killed)",
+      "delta_hr": 74700,
+      "prior_delta_hr": 73000,
+      "total": 629600,
+      "age_h": 24.0,
+      "url_or_search_term": "https://www.tiktok.com/@fallontonight/video/7719755620659842335"
+     }
+    ]
+   },
+   {
+    "reader": "moth",
+    "surface": "search",
+    "read_at": "2026-12-16T10:02:00-05:00",
+    "moments": [
+     {
+      "moment": "Beast Games official TikTok promo plays",
+      "delta_hr": 16200,
+      "prior_delta_hr": null,
+      "total": 122000,
+      "age_h": 6.1,
+      "url_or_search_term": "https://www.tiktok.com/@beastgames/video/7719808538696092941"
+     },
+     {
+      "moment": "Beast Games official TikTok promo likes",
+      "delta_hr": 1500,
+      "prior_delta_hr": 1719,
+      "total": 10900,
+      "age_h": 6.1,
+      "url_or_search_term": "Beast Games World Champions Sonia"
+     }
+    ]
+   }
+  ]
+ },
+ "search_terms": [
+  "beast games world champions",
+  "sonia anthonin heart smash",
+  "beast games elimination city"
+ ],
+ "packaging_variant": "A-500k-betrayal",
+ "token_budget": {
+  "stage": "build",
+  "context_tokens": 8000,
+  "tier": "big",
+  "big_reason": "Cherie-directed pick production/script/verdict judgment, visuals-first gate"
+ },
+ "rights": {
+  "arena": "",
+  "offlist_cherie_yes_date": ""
+ }
+}
