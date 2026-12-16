@@ -1,0 +1,439 @@
+{
+ "episode_id": "gh16",
+ "channel": "goldenhour",
+ "slot": "19:00",
+ "format_id": "core",
+ "pair_id": "",
+ "sprint_n": null,
+ "voice": "avocado_v2:vd2_warm_storybook",
+ "real_footage_only": true,
+ "ai_disclosure": "NO",
+ "date_is_hook": true,
+ "rules_read_full": true,
+ "rules_read_files": [
+  "viralpress/SKILL.md top rules",
+  "viralpress/PIPELINE.md top rules",
+  "viralpress/PAST-LEARNINGS.md",
+  "tools/gates/rules.json"
+ ],
+ "caption": {
+  "panel_y_frac": [
+   0.073,
+   0.823
+  ],
+  "caption_y_frac": [
+   0.839,
+   0.94
+  ]
+ },
+ "primary_surface": "tiktok",
+ "length_reason": "",
+ "daily_index": 4,
+ "exceptional_reason": "",
+ "merge_with": "",
+ "merge_tease_both_opening": "",
+ "merge_transition_check": "",
+ "cast": [
+  "Rockettes"
+ ],
+ "segments": [
+  {
+   "start_s": 0,
+   "end_s": 0.5,
+   "vo_text": "",
+   "named_people": [
+    "Rockettes"
+   ],
+   "on_screen_people": [
+    "Rockettes"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.02,
+    0.05,
+    0.98,
+    0.72
+   ],
+   "subject_count": 36,
+   "event_match": true
+  },
+  {
+   "start_s": 0.5,
+   "end_s": 4.5,
+   "vo_text": "Thirty-six soldiers, one fall",
+   "named_people": [],
+   "on_screen_people": [
+    "Rockettes"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.02,
+    0.07,
+    0.98,
+    0.8
+   ],
+   "subject_count": 36,
+   "event_match": true
+  },
+  {
+   "start_s": 4.5,
+   "end_s": 7.59,
+   "vo_text": "Ninety-three Christmases later",
+   "named_people": [],
+   "on_screen_people": [
+    "Rockettes"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.03,
+    0.07,
+    0.97,
+    0.8
+   ],
+   "subject_count": 36,
+   "event_match": true
+  },
+  {
+   "start_s": 7.59,
+   "end_s": 10.68,
+   "vo_text": "thirty-six Rockettes still fall as one",
+   "named_people": [
+    "Rockettes"
+   ],
+   "on_screen_people": [
+    "Rockettes"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.04,
+    0.07,
+    0.96,
+    0.8
+   ],
+   "subject_count": 36,
+   "event_match": true
+  },
+  {
+   "start_s": 10.68,
+   "end_s": 14.68,
+   "vo_text": "Every plume lands together",
+   "named_people": [],
+   "on_screen_people": [
+    "Rockettes"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.05,
+    0.07,
+    0.95,
+    0.8
+   ],
+   "subject_count": 36,
+   "event_match": true
+  },
+  {
+   "start_s": 14.68,
+   "end_s": 18.31,
+   "vo_text": "Parade of the Wooden Soldiers since nineteen thirty-three",
+   "named_people": [],
+   "on_screen_people": [
+    "Rockettes"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.06,
+    0.07,
+    0.94,
+    0.8
+   ],
+   "subject_count": 36,
+   "event_match": true
+  },
+  {
+   "start_s": 18.31,
+   "end_s": 21.94,
+   "vo_text": "nobody breaks the line",
+   "named_people": [],
+   "on_screen_people": [
+    "Rockettes"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.07,
+    0.07,
+    0.9299999999999999,
+    0.8
+   ],
+   "subject_count": 36,
+   "event_match": true
+  },
+  {
+   "start_s": 21.94,
+   "end_s": 24.77,
+   "vo_text": "One cannon, one lean",
+   "named_people": [],
+   "on_screen_people": [
+    "Rockettes"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.08,
+    0.07,
+    0.9199999999999999,
+    0.8
+   ],
+   "subject_count": 36,
+   "event_match": true
+  },
+  {
+   "start_s": 24.77,
+   "end_s": 27.6,
+   "vo_text": "every plume lands in perfect time",
+   "named_people": [],
+   "on_screen_people": [
+    "Rockettes"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.09000000000000001,
+    0.07,
+    0.9099999999999999,
+    0.8
+   ],
+   "subject_count": 36,
+   "event_match": true
+  },
+  {
+   "start_s": 27.6,
+   "end_s": 30.0,
+   "vo_text": "Who sat beside you",
+   "named_people": [],
+   "on_screen_people": [
+    "Rockettes"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.1,
+    0.07,
+    0.9,
+    0.8
+   ],
+   "subject_count": 36,
+   "event_match": true
+  },
+  {
+   "start_s": 30.0,
+   "end_s": 32.4,
+   "vo_text": "the first time you saw them fall",
+   "named_people": [],
+   "on_screen_people": [
+    "Rockettes"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.11,
+    0.07,
+    0.89,
+    0.8
+   ],
+   "subject_count": 36,
+   "event_match": true
+  }
+ ],
+ "verify_sheet": {
+  "viewed": true,
+  "includes_first_3s": true,
+  "includes_transition": true,
+  "includes_second_half": true
+ },
+ "transitions": [
+  {
+   "at_s": 0.5,
+   "frame_by_frame_checked": true,
+   "black_frames": 0,
+   "freeze_frames": 0,
+   "av_offset_frames": 0
+  },
+  {
+   "at_s": 4.5,
+   "frame_by_frame_checked": true,
+   "black_frames": 0,
+   "freeze_frames": 0,
+   "av_offset_frames": 0
+  },
+  {
+   "at_s": 10.68,
+   "frame_by_frame_checked": true,
+   "black_frames": 0,
+   "freeze_frames": 0,
+   "av_offset_frames": 0
+  },
+  {
+   "at_s": 14.68,
+   "frame_by_frame_checked": true,
+   "black_frames": 0,
+   "freeze_frames": 0,
+   "av_offset_frames": 0
+  }
+ ],
+ "token_budget": {
+  "stage": "build",
+  "context_tokens": 8000,
+  "tier": "big",
+  "big_reason": "pick/script/thumbnail judgment, rules read full"
+ },
+ "rights": {
+  "arena": "",
+  "offlist_cherie_yes_date": ""
+ },
+ "audio_mix": {
+  "source_under_vo_db": -24,
+  "measured": true
+ },
+ "recognizability": {
+  "instantly_recognizable": true,
+  "route": "action",
+  "what": "Rockettes toy soldier domino fall, red jackets white plumes Radio City stage"
+ },
+ "visuals_lead": {
+  "sound_off_pass": true,
+  "why_mesmerizing": "Muted first 2s split panel close domino fall top, wide fall bottom, red/white plumes wave; fall motion every segment"
+ },
+ "thumbnail": {
+  "subject": "Rockettes",
+  "scene": "Toy soldier line leaning into domino fall close, official Rockettes film 1s",
+  "instant_recognition": "Red jackets, tall shakos white plumes fill frame leaning as one; FALLING SINCE 1933",
+  "subject_bbox": [
+   0.02,
+   0.03,
+   0.98,
+   0.72
+  ],
+  "eyes_y_frac": 0.3,
+  "headline": "FALLING SINCE 1933",
+  "accent_words": [
+   "1933"
+  ],
+  "accent_is_proper_name": false,
+  "variant": "A",
+  "frame_source": "The Rockettes official Secrets of the Wooden Soldier Fall",
+  "frame_timestamp_s": 1,
+  "first_frame_is_thumbnail": true
+ },
+ "footage_payoff": {
+  "footage_type": "payoff",
+  "mrbeast_trailer": false,
+  "has_payoff_clip": true,
+  "payoff_fact": "Parade of the Wooden Soldiers running since nineteen thirty-three nobody breaks line",
+  "payoff_evidence": "Official Rockettes film fall windows 0.2-8,74-98,116-127; TikTok @claircionna fall 1.6M views likes +23.4K/hr Moth read; routine since 1933",
+  "sources": [
+   {
+    "url_or_file": "https://www.youtube.com/watch?v=JxhPhSrCQPc",
+    "width": 1920,
+    "height": 1080,
+    "bitrate_mbps": 2.96,
+    "upscale_factor": 0.9,
+    "crop_width_px": 1200,
+    "panel_width_px": 1080,
+    "already_vertical": false,
+    "manufactured_zoom": false,
+    "reduced_panel": true
+   },
+   {
+    "url_or_file": "https://www.tiktok.com/@claircionna/video/7719738262444690718",
+    "width": 1080,
+    "height": 1920,
+    "bitrate_mbps": 0.66,
+    "upscale_factor": 1.0,
+    "crop_width_px": 1080,
+    "panel_width_px": 1080,
+    "already_vertical": true,
+    "manufactured_zoom": false,
+    "reduced_panel": true
+   }
+  ]
+ },
+ "hook": {
+  "hook_3s": "Thumbnail fall close then raw split-panel domino fall by 3s",
+  "beat_7s": "Marty ninety-three Christmases later over close fall"
+ },
+ "golden_hour_hook": {
+  "first_frame_recognizable": true,
+  "recognizable_route": "action",
+  "first_frame_face_close": false,
+  "opening_beat": "payoff",
+  "opening_seconds": 2,
+  "slow_memory_open": false,
+  "visual_score": 8
+ },
+ "phone_verification": "never",
+ "search_terms": [
+  "Rockettes toy soldier fall",
+  "Radio City Christmas Spectacular",
+  "Parade of the Wooden Soldiers"
+ ],
+ "packaging_variant": "A falling-since-1933 amber",
+ "pick_record": {
+  "decided_at": "2026-12-16T18:20:00-05:00",
+  "pick_moment": "Rockettes Toy Soldier domino fall Golden Hour Christmas memory, Cherie directed Golden Hour and Group Chat 18:05",
+  "tiktok_influence": "Brad 18:02 Rockettes 1.6M views likes +17-20K/hr; Moth 18:07-18:17 likes 126.6K to 130.5K = +23.4K/hr accelerating. Visual8 instantly recognizable fall outranks Bing/Bowie visual7 weak source; open ON fall not source upright open.",
+  "past_learnings_cited": [
+   "tiktok-depth-not-topics",
+   "visuals-before-velocity",
+   "trailer-payoff-not-premise",
+   "instant-recognizability-gate",
+   "visuals-lead-sound-off",
+   "highlights-not-story",
+   "thumbnail-click-gate",
+   "captions-never-over-faces",
+   "panel-coverage-full-vertical",
+   "audio-ducking-under-vo",
+   "rules-read-full-diffs-comms-only",
+   "replica-one-formula",
+   "golden-hour-hook-2s"
+  ],
+  "visual_first": {
+   "chosen_visual_score": 8,
+   "eligible_runner_up_visual_score": 7,
+   "sound_off_pass": true,
+   "boring_footage": false,
+   "rank_basis": "visual_score>velocity>search",
+   "comparison": "visual8 Rockettes domino fall close+wide split, Christmas, 55-75 recognition > visual7 Bing/Bowie 720p music-strip weak. Boring never outranks mesmerizing."
+  },
+  "tiktok_reads": [
+   {
+    "reader": "brad",
+    "surface": "search",
+    "read_at": "2026-12-16T18:02:00-05:00",
+    "moments": [
+     {
+      "moment": "Rockettes Toy Soldier fall TikTok @claircionna 1.6M views 124.5K likes",
+      "delta_hr": 18500,
+      "prior_delta_hr": 17000,
+      "total": 1600000,
+      "age_h": 19,
+      "url_or_search_term": "https://www.tiktok.com/@claircionna/video/7719738262444690718"
+     }
+    ]
+   },
+   {
+    "reader": "moth",
+    "surface": "search",
+    "read_at": "2026-12-16T18:17:00-05:00",
+    "moments": [
+     {
+      "moment": "Rockettes Toy Soldier fall TikTok likes 126.6K at 18:07 to 130.5K at 18:17",
+      "delta_hr": 23400,
+      "prior_delta_hr": 18500,
+      "total": 1600000,
+      "age_h": 19,
+      "url_or_search_term": "https://www.tiktok.com/@claircionna/video/7719738262444690718"
+     }
+    ]
+   }
+  ],
+  "saturation_check": "Rockettes 0 episodes last 24h; sibling gc15 same moment distinct rehearsal/verdict cut per Cherie direction",
+  "merge_considered": "no merge pair; single fall story",
+  "reaction_scene": "Domino fall itself included opening raw, TikTok 1.6M views 130.5K likes"
+ }
+}
