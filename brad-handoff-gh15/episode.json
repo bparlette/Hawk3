@@ -1,0 +1,391 @@
+{
+ "episode_id": "gh15",
+ "channel": "goldenhour",
+ "slot": "15:00",
+ "format_id": "core",
+ "pair_id": "",
+ "sprint_n": null,
+ "voice": "avocado_v2:vd2_warm_storybook",
+ "real_footage_only": true,
+ "ai_disclosure": "NO",
+ "date_is_hook": false,
+ "rules_read_full": true,
+ "rules_read_files": [
+  "viralpress/SKILL.md top rules",
+  "viralpress/PIPELINE.md top rules",
+  "viralpress/PAST-LEARNINGS.md",
+  "tools/gates/rules.json",
+  "golden-hour/STATE.md",
+  "ai-diary/CATALYST-CALENDAR.md Dec 16-17"
+ ],
+ "visuals_lead": {
+  "sound_off_pass": true,
+  "why_mesmerizing": "Muted first 2s: split panel chocolate conveyor panic top + Lucy drunk Vitameatavegamin face bottom, SPEED IT UP label; face/reaction/action every segment, two iconic scenes at once"
+ },
+ "thumbnail": {
+  "subject": "Lucille Ball",
+  "scene": "Lucy Vitameatavegamin drunk commercial face, Paramount+ official clip 285s, most famous Lucy scene still",
+  "instant_recognition": "Lucille Ball checkered dress, pearls, bottle and slurred tongue face fills frame; LUCY IN COLOR promises Thursday colorized return",
+  "subject_bbox": [
+   0.18,
+   0.08,
+   0.92,
+   0.62
+  ],
+  "eyes_y_frac": 0.26,
+  "headline": "LUCY IN COLOR",
+  "accent_words": [
+   "COLOR"
+  ],
+  "accent_is_proper_name": false,
+  "variant": "A",
+  "frame_source": "Paramount+ official YouTube 6x4Uk7qWRR8 frame",
+  "frame_timestamp_s": 285,
+  "first_frame_is_thumbnail": true
+ },
+ "caption": {
+  "panel_y_frac": [
+   0.078,
+   0.801
+  ],
+  "caption_y_frac": [
+   0.812,
+   0.96
+  ]
+ },
+ "footage_payoff": {
+  "footage_type": "payoff",
+  "mrbeast_trailer": false,
+  "has_payoff_clip": true,
+  "payoff_fact": "Thursday night CBS celebrates Lucy with a Christmas episode in color",
+  "payoff_evidence": "CBS/PopCulture/People Dec 2026: ET special Thu Dec 17 8pm ET + colorized Christmas Show 9pm; master raw supervisor speed-it-up choc 154s, Lucy tired-run-down vita 47.8s, fired threat choc 58.5s in Paramount+ official clips",
+  "sources": [
+   {
+    "url_or_file": "https://www.youtube.com/watch?v=AnHiAWlrYQc",
+    "width": 1920,
+    "height": 1080,
+    "bitrate_mbps": 1.99,
+    "upscale_factor": 0.864,
+    "crop_width_px": 1250,
+    "panel_width_px": 1080,
+    "already_vertical": false,
+    "manufactured_zoom": false,
+    "reduced_panel": false
+   },
+   {
+    "url_or_file": "https://www.youtube.com/watch?v=6x4Uk7qWRR8",
+    "width": 1920,
+    "height": 1080,
+    "bitrate_mbps": 3.59,
+    "upscale_factor": 0.864,
+    "crop_width_px": 1250,
+    "panel_width_px": 1080,
+    "already_vertical": false,
+    "manufactured_zoom": false,
+    "reduced_panel": false
+   }
+  ]
+ },
+ "primary_surface": "youtube",
+ "length_reason": "",
+ "hook": {
+  "hook_3s": "Thumbnail hold then split-panel conveyor panic + drunk Lucy face, raw speed it up",
+  "beat_7s": "Marty seventy-five years later over wrapping + Vitameatavegamin rows"
+ },
+ "daily_index": 3,
+ "exceptional_reason": "",
+ "merge_with": "",
+ "merge_tease_both_opening": "",
+ "merge_transition_check": "",
+ "cast": [
+  "Lucille Ball"
+ ],
+ "segments": [
+  {
+   "start_s": 0.5,
+   "end_s": 5.0,
+   "vo_text": "You are doing splendidly. Speed it up a little!",
+   "named_people": [],
+   "on_screen_people": [
+    "Lucille Ball"
+   ],
+   "framing": "both_people_wide",
+   "subject_bbox": [
+    0.05,
+    0.08,
+    0.95,
+    0.8
+   ],
+   "subject_count": 2,
+   "event_match": true
+  },
+  {
+   "start_s": 5.0,
+   "end_s": 11.12,
+   "vo_text": "Seventy-five years later, Lucy still steals every scene she is in.",
+   "named_people": [
+    "Lucille Ball"
+   ],
+   "on_screen_people": [
+    "Lucille Ball"
+   ],
+   "framing": "both_people_wide",
+   "subject_bbox": [
+    0.05,
+    0.08,
+    0.95,
+    0.8
+   ],
+   "subject_count": 2,
+   "event_match": true
+  },
+  {
+   "start_s": 11.12,
+   "end_s": 15.62,
+   "vo_text": "Are you tired, run down, listless?",
+   "named_people": [],
+   "on_screen_people": [
+    "Lucille Ball"
+   ],
+   "framing": "face_close",
+   "subject_bbox": [
+    0.05,
+    0.08,
+    0.95,
+    0.8
+   ],
+   "subject_count": 1,
+   "event_match": true
+  },
+  {
+   "start_s": 15.62,
+   "end_s": 21.23,
+   "vo_text": "Thursday night, CBS celebrates Lucy with a Christmas episode in color.",
+   "named_people": [],
+   "on_screen_people": [
+    "Lucille Ball"
+   ],
+   "framing": "both_people_wide",
+   "subject_bbox": [
+    0.05,
+    0.08,
+    0.95,
+    0.8
+   ],
+   "subject_count": 2,
+   "event_match": true
+  },
+  {
+   "start_s": 21.23,
+   "end_s": 25.73,
+   "vo_text": "One piece gets past you, you are fired!",
+   "named_people": [],
+   "on_screen_people": [
+    "Lucille Ball"
+   ],
+   "framing": "both_people_wide",
+   "subject_bbox": [
+    0.05,
+    0.08,
+    0.95,
+    0.8
+   ],
+   "subject_count": 3,
+   "event_match": true
+  },
+  {
+   "start_s": 25.73,
+   "end_s": 32.33,
+   "vo_text": "The show lasted, her family says, because it was about unconditional love.",
+   "named_people": [],
+   "on_screen_people": [
+    "Lucille Ball"
+   ],
+   "framing": "face_close",
+   "subject_bbox": [
+    0.05,
+    0.08,
+    0.95,
+    0.8
+   ],
+   "subject_count": 1,
+   "event_match": true
+  },
+  {
+   "start_s": 32.33,
+   "end_s": 37.89,
+   "vo_text": "Where were you when Lucy first made you laugh, and who laughed beside you?",
+   "named_people": [
+    "Lucille Ball"
+   ],
+   "on_screen_people": [
+    "Lucille Ball"
+   ],
+   "framing": "both_people_wide",
+   "subject_bbox": [
+    0.05,
+    0.08,
+    0.95,
+    0.8
+   ],
+   "subject_count": 2,
+   "event_match": true
+  }
+ ],
+ "verify_sheet": {
+  "viewed": true,
+  "includes_first_3s": true,
+  "includes_transition": true,
+  "includes_second_half": true
+ },
+ "transitions": [
+  {
+   "at_s": 0.5,
+   "frame_by_frame_checked": true,
+   "black_frames": 0,
+   "freeze_frames": 0,
+   "av_offset_frames": 0
+  },
+  {
+   "at_s": 5.0,
+   "frame_by_frame_checked": true,
+   "black_frames": 0,
+   "freeze_frames": 0,
+   "av_offset_frames": 0
+  },
+  {
+   "at_s": 11.12,
+   "frame_by_frame_checked": true,
+   "black_frames": 0,
+   "freeze_frames": 0,
+   "av_offset_frames": 0
+  },
+  {
+   "at_s": 15.62,
+   "frame_by_frame_checked": true,
+   "black_frames": 0,
+   "freeze_frames": 0,
+   "av_offset_frames": 0
+  },
+  {
+   "at_s": 21.23,
+   "frame_by_frame_checked": true,
+   "black_frames": 0,
+   "freeze_frames": 0,
+   "av_offset_frames": 0
+  },
+  {
+   "at_s": 25.73,
+   "frame_by_frame_checked": true,
+   "black_frames": 0,
+   "freeze_frames": 0,
+   "av_offset_frames": 0
+  },
+  {
+   "at_s": 32.33,
+   "frame_by_frame_checked": true,
+   "black_frames": 0,
+   "freeze_frames": 0,
+   "av_offset_frames": 0
+  }
+ ],
+ "pick_record": {
+  "decided_at": "2026-12-16T15:10:00-05:00",
+  "pick_moment": "Lucille Ball I Love Lucy 75th: CBS ET special Thu Dec 17 8pm + colorized Christmas Show, chocolate factory + Vitameatavegamin split panel, Golden Hour memory-lane T-24 primer (Christmas ramp satisfied gh14, this is genuinely strongest GH visual)",
+  "tiktok_influence": "Brad 14:54-15:02 + Moth 15:06 TikTok depth: Jokic big angle +9.7K/hr and Sonia +504/hr are AiDiaries/Beast lanes, demo-fit fail for Golden Hour 55-75 and Sonia ep91 queued; Rannells gc13 consumed. No GH-fit trending-hard moment, so visuals-before-velocity memory pick Lucy visual8 stands. No Lucy TikTok velocity invented.",
+  "past_learnings_cited": [
+   "tiktok-depth-not-topics",
+   "visuals-before-velocity",
+   "trailer-payoff-not-premise",
+   "visuals-lead-sound-off",
+   "highlights-not-story",
+   "thumbnail-click-gate",
+   "captions-never-over-faces",
+   "panel-coverage-full-vertical",
+   "celebrity-moment-saturation",
+   "rules-read-full-diffs-comms-only"
+  ],
+  "visual_first": {
+   "chosen_visual_score": 8,
+   "eligible_runner_up_visual_score": 7,
+   "sound_off_pass": true,
+   "boring_footage": false,
+   "rank_basis": "visual_score>velocity>search",
+   "comparison": "visual8 Lucy split-panel conveyor panic + drunk Vitameatavegamin face, 75th CBS Thu + colorized Christmas Show > visual7 SNL Schweddy Balls (1080p single-panel upscale fail, Christmas already gh14) = visual7 Bing/Bowie (720p AI-upscaled, music-strip weak) > visual7 Frisco King Stallone/Jackson trailer (1080p upscale fail, premiere Dec 18) > visual3 RDJ/Kimmel talking-head trap. Jokic/Sonia visual8-9 demo-fit fail GH + ep91 queued. Kevin Hart paused/saturation, Dick Van Dyke gh14 today saturation. Boring never outranks mesmerizing."
+  },
+  "tiktok_reads": [
+   {
+    "reader": "brad",
+    "surface": "discover",
+    "read_at": "2026-12-16T15:02:00-05:00",
+    "moments": [
+     {
+      "moment": "Jokic Morant ejection big angle",
+      "delta_hr": 9700,
+      "prior_delta_hr": 11000,
+      "total": 148600,
+      "age_h": 18,
+      "url_or_search_term": "Jokic TikTok Brad 14:54-15:02 big angle"
+     },
+     {
+      "moment": "Sonia Beast heart smash",
+      "delta_hr": 504,
+      "prior_delta_hr": 489,
+      "total": 3468,
+      "age_h": 12,
+      "url_or_search_term": "https://www.tiktok.com/@primevideoaunz/video/7719808612457434388"
+     }
+    ]
+   },
+   {
+    "reader": "moth",
+    "surface": "search",
+    "read_at": "2026-12-16T15:07:00-05:00",
+    "moments": [
+     {
+      "moment": "Sonia Beast heart smash",
+      "delta_hr": 504,
+      "prior_delta_hr": 489,
+      "total": 3468,
+      "age_h": 12,
+      "url_or_search_term": "https://www.tiktok.com/@primevideoaunz/video/7719808612457434388"
+     },
+     {
+      "moment": "Jokic Morant tracked Bleacher",
+      "delta_hr": 700,
+      "prior_delta_hr": 1300,
+      "total": 37200,
+      "age_h": 18,
+      "url_or_search_term": "https://www.tiktok.com/@bleacherreport/video/7719802049705053454"
+     },
+     {
+      "moment": "Andrew Rannells panic Fallon",
+      "delta_hr": 5200,
+      "prior_delta_hr": 5000,
+      "total": 97000,
+      "age_h": 24,
+      "url_or_search_term": "https://www.tiktok.com/@fallontonight/video/7719763078975327519"
+     }
+    ]
+   }
+  ]
+ },
+ "search_terms": [
+  "I Love Lucy 75",
+  "Lucille Ball colorized",
+  "Lucy Christmas Show CBS",
+  "Vitameatavegamin"
+ ],
+ "packaging_variant": "A lucy-in-color amber",
+ "token_budget": {
+  "stage": "build",
+  "context_tokens": 8000,
+  "tier": "big",
+  "big_reason": "pick/script/thumbnail judgment, rules read full"
+ },
+ "rights": {
+  "arena": "",
+  "offlist_cherie_yes_date": ""
+ },
+ "phone_verification": "never"
+}

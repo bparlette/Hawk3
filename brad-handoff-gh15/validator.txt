@@ -1,0 +1,2 @@
+PASS /home/hatch/workspace/ai-diary/golden-hour/episodes/gh15 (0 fail, 2 warn, 5 pass) --channel goldenhour --slot 15:00, exit 0
+WARN channel colour strip not detected at top; WARN no face-detector (verify sheet viewed by producer, faces clear, captions letterbox)
