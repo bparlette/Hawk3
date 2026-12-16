@@ -1,0 +1,349 @@
+{
+ "episode_id": "ep90",
+ "channel": "aidiaries",
+ "slot": "11:00",
+ "format_id": "frame_receipt_ledger",
+ "pair_id": "",
+ "sprint_n": 3,
+ "voice": "avocado_v2:melody",
+ "real_footage_only": true,
+ "ai_disclosure": "NO",
+ "date_is_hook": false,
+ "rules_read_full": true,
+ "rules_read_files": [
+  "viralpress/SKILL.md top-rules banner",
+  "viralpress/PIPELINE.md top rules",
+  "viralpress/PAST-LEARNINGS.md",
+  "tools/gates/rules.json"
+ ],
+ "visuals_lead": {
+  "sound_off_pass": true,
+  "why_mesmerizing": "Muted: seven-footer strips Brunson, eurostep one-hand slam, bench explosion faces, freeze receipts; panel 75% height, no upscale"
+ },
+ "thumbnail": {
+  "subject": "Steven Adams and Jalen Brunson",
+  "scene": "Adams dunk aftermath, Brunson center, Rockets bench erupting behind hoop",
+  "instant_recognition": "Adams in red Rockets 12 beside Brunson in blue Knicks 11 with bench arms up; POCKET PICKED headline",
+  "subject_bbox": [
+   0.28,
+   0.45,
+   0.82,
+   0.68
+  ],
+  "eyes_y_frac": 0.5,
+  "headline": "POCKET PICKED!",
+  "accent_words": [
+   "PICKED"
+  ],
+  "accent_is_proper_name": false,
+  "variant": "A",
+  "frame_source": "https://www.youtube.com/shorts/GbyrstZpSFU",
+  "frame_timestamp_s": 7.8
+ },
+ "caption": {
+  "panel_y_frac": [
+   0.125,
+   0.875
+  ],
+  "caption_y_frac": [
+   0.89,
+   0.98
+  ],
+  "panel_coverage_frac": 0.75
+ },
+ "footage_payoff": {
+  "footage_type": "payoff",
+  "mrbeast_trailer": false,
+  "has_payoff_clip": true,
+  "payoff_fact": "thirteen rebounds eighteen minutes Knicks still won final",
+  "payoff_evidence": "Strip Q1 3:42, eurostep slam cut lead 16-13, bench eruption raw audio 26.4-28.2s in master; Adams 13 reb/18 min/6 pts, Knicks won 113-107 (AP + Yardbarker verified Dec 16)",
+  "sources": [
+   {
+    "url_or_file": "https://www.youtube.com/shorts/GbyrstZpSFU",
+    "width": 1080,
+    "height": 1920,
+    "bitrate_mbps": 4.92,
+    "upscale_factor": 1.0,
+    "crop_width_px": 1080,
+    "panel_width_px": 1080,
+    "already_vertical": true,
+    "manufactured_zoom": false,
+    "reduced_panel": false
+   },
+   {
+    "url_or_file": "https://www.instagram.com/reel/Dg9BEkutM7q/",
+    "width": 1080,
+    "height": 1350,
+    "bitrate_mbps": 0.82,
+    "upscale_factor": 1.0,
+    "crop_width_px": 1080,
+    "panel_width_px": 1080,
+    "already_vertical": true,
+    "manufactured_zoom": false,
+    "reduced_panel": true
+   }
+  ]
+ },
+ "primary_surface": "instagram",
+ "length_reason": "Frame Receipt Ledger Lab: four receipts plus raw bench-audio beat and verdict loop need 47s; no padding, every segment face/action/receipt",
+ "hook": {
+  "hook_3s": "Thumbnail still 0.5s then eurostep slam; Steven Adams robbed Jalen Brunson named with four seconds by 3s",
+  "beat_7s": "Bench explosion faces by 7s, receipts framing set"
+ },
+ "daily_index": 2,
+ "exceptional_reason": "",
+ "merge_with": "",
+ "merge_tease_both_opening": "",
+ "merge_transition_check": "",
+ "cast": [
+  "Steven Adams",
+  "Jalen Brunson"
+ ],
+ "segments": [
+  {
+   "start_s": 0,
+   "end_s": 0.5,
+   "vo_text": "",
+   "named_people": [],
+   "on_screen_people": [
+    "Steven Adams",
+    "Jalen Brunson"
+   ],
+   "framing": "both_people_wide",
+   "subject_bbox": [
+    0.05,
+    0.125,
+    0.98,
+    0.875
+   ],
+   "subject_count": 2,
+   "event_match": true
+  },
+  {
+   "start_s": 0.5,
+   "end_s": 5.694,
+   "vo_text": "Steven Adams just robbed Jalen Brunson in four seconds. Receipts out.",
+   "named_people": [
+    "Steven Adams",
+    "Jalen Brunson"
+   ],
+   "on_screen_people": [
+    "Steven Adams",
+    "Jalen Brunson"
+   ],
+   "framing": "both_people_wide",
+   "subject_bbox": [
+    0.05,
+    0.125,
+    0.98,
+    0.875
+   ],
+   "subject_count": 2,
+   "event_match": true
+  },
+  {
+   "start_s": 5.694,
+   "end_s": 13.364,
+   "vo_text": "Receipt one, the strip. First quarter, Brunson brings it up, and a seven-footer reaches in like a guard. Gone.",
+   "named_people": [
+    "Jalen Brunson"
+   ],
+   "on_screen_people": [
+    "Steven Adams",
+    "Jalen Brunson"
+   ],
+   "framing": "both_people_wide",
+   "subject_bbox": [
+    0.05,
+    0.125,
+    0.98,
+    0.875
+   ],
+   "subject_count": 2,
+   "event_match": true
+  },
+  {
+   "start_s": 13.364,
+   "end_s": 20.501,
+   "vo_text": "Receipt two, the eurostep. No outlet pass. Adams pushes it himself, sidesteps the defense, one-hand slam.",
+   "named_people": [
+    "Steven Adams"
+   ],
+   "on_screen_people": [
+    "Steven Adams",
+    "Jalen Brunson"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.05,
+    0.125,
+    0.98,
+    0.875
+   ],
+   "subject_count": 2,
+   "event_match": true
+  },
+  {
+   "start_s": 20.501,
+   "end_s": 26.381,
+   "vo_text": "Receipt three, the bench. Listen to Houston lose it. That is not a normal center play.",
+   "named_people": [],
+   "on_screen_people": [
+    "Steven Adams"
+   ],
+   "framing": "both_people_wide",
+   "subject_bbox": [
+    0.05,
+    0.125,
+    0.98,
+    0.875
+   ],
+   "subject_count": 2,
+   "event_match": true
+  },
+  {
+   "start_s": 26.381,
+   "end_s": 28.181,
+   "vo_text": "",
+   "named_people": [],
+   "on_screen_people": [
+    "Steven Adams"
+   ],
+   "framing": "both_people_wide",
+   "subject_bbox": [
+    0.05,
+    0.125,
+    0.98,
+    0.875
+   ],
+   "subject_count": 2,
+   "event_match": true
+  },
+  {
+   "start_s": 28.181,
+   "end_s": 38.137,
+   "vo_text": "Receipt four, the ledger. Thirteen rebounds in eighteen minutes, six points on two shots. And New York still won, one thirteen to one oh seven.",
+   "named_people": [],
+   "on_screen_people": [
+    "Steven Adams",
+    "Jalen Brunson"
+   ],
+   "framing": "both_people_wide",
+   "subject_bbox": [
+    0.05,
+    0.125,
+    0.98,
+    0.875
+   ],
+   "subject_count": 2,
+   "event_match": true
+  },
+  {
+   "start_s": 38.137,
+   "end_s": 47.102,
+   "vo_text": "So is that the steal of the season, or did Brunson just get receipted by a center? Because Steven Adams just robbed Jalen Brunson.",
+   "named_people": [
+    "Steven Adams",
+    "Jalen Brunson"
+   ],
+   "on_screen_people": [
+    "Steven Adams",
+    "Jalen Brunson"
+   ],
+   "framing": "both_people_wide",
+   "subject_bbox": [
+    0.05,
+    0.125,
+    0.98,
+    0.875
+   ],
+   "subject_count": 2,
+   "event_match": true
+  }
+ ],
+ "verify_sheet": {
+  "viewed": true,
+  "includes_first_3s": true,
+  "includes_transition": true,
+  "includes_second_half": true
+ },
+ "merge_tease": {
+  "window_end_s": 3.0,
+  "stories": []
+ },
+ "transitions": [],
+ "pick_record": {
+  "decided_at": "2026-12-16T09:35:00-05:00",
+  "pick_moment": "Cherie 08:41 ET override: Steven Adams strips Jalen Brunson, eurostep slam, Knicks at Rockets Dec 14 (11:00 Lab, Frame Receipt Ledger)",
+  "tiktok_influence": "Brad 08:54 ET TikTok read: Adams clip 4,293 likes +123/hr slight accel, confirming Lab pick not trending-hard (no early post); Moth 09:29 ET direct-clip read: Rannells Fallon 630.9K plays ~60K plays/hr cooling, visual7 below Adams visual9, so TikTok velocity does not displace Cherie visual-first pick; Rannells stays Group Chat candidate. Brad depth was stale 07:10 until 09:06 STATUS landed 08:54 data; TikTok Studio session lost per Brad, public clips readable. Recheck Brad freshness again at 11:00 before upload.",
+  "past_learnings_cited": [
+   "tiktok-depth-not-topics",
+   "visuals-before-velocity",
+   "trailer-payoff-not-premise",
+   "celebrity-moment-saturation",
+   "panel-coverage-full-vertical",
+   "highlights-not-story",
+   "thumbnail-click-gate",
+   "captions-never-over-faces",
+   "visuals-lead-sound-off",
+   "voice-matches-video",
+   "reaction-scene-included"
+  ],
+  "visual_first": {
+   "chosen_visual_score": 9,
+   "eligible_runner_up_visual_score": 7,
+   "sound_off_pass": true,
+   "boring_footage": false,
+   "rank_basis": "visual_score>velocity>search",
+   "comparison": "Visual-first: visual9 Adams strip/eurostep/bench (IG 109,675 likes 09:29 ET +~156/hr flat, BR YT 72,619 views) > visual7 Rannells panic (~60K plays/hr) > visual7 Beast promo trailer-gated > Bucky visual3-4 stills; Kevin/Rock saturation-killed; no tier-higher or 2x trending-hard challenger, Cherie override stands, not trending-hard so no early post"
+  },
+  "tiktok_reads": [
+   {
+    "reader": "brad",
+    "surface": "discover_search",
+    "read_at": "2026-12-16T08:54:00-05:00",
+    "moments": [
+     {
+      "moment": "Steven Adams strips Brunson eurostep slam",
+      "delta_hr": 123,
+      "prior_delta_hr": 118,
+      "total": 4293,
+      "age_h": 36.0,
+      "url_or_search_term": "Steven Adams Brunson pocket"
+     }
+    ]
+   },
+   {
+    "reader": "moth",
+    "surface": "search",
+    "read_at": "2026-12-16T09:29:00-05:00",
+    "moments": [
+     {
+      "moment": "Andrew Rannells Fallon panic",
+      "delta_hr": 60000,
+      "prior_delta_hr": 68000,
+      "total": 630900,
+      "age_h": 30.0,
+      "url_or_search_term": "https://www.tiktok.com/@fallontonight/video/7719763078975327519"
+     }
+    ]
+   }
+  ]
+ },
+ "search_terms": [
+  "steven adams brunson pocket",
+  "adams eurostep dunk",
+  "rockets knicks adams steal"
+ ],
+ "packaging_variant": "A-pocket-picked",
+ "token_budget": {
+  "stage": "build",
+  "context_tokens": 8000,
+  "tier": "big",
+  "big_reason": "Cherie-directed Lab pick production/script/verdict judgment, visuals-first gate"
+ },
+ "rights": {
+  "arena": "NBA",
+  "offlist_cherie_yes_date": ""
+ }
+}
