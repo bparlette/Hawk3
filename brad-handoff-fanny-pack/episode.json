@@ -1,0 +1,50 @@
+{
+ "channel": "aidiaries",
+ "title": "The Fanny Pack Was Rock's First \u2014 Genius Payback or Too Far?",
+ "thumbnail": {
+  "subject": "Wax Kevin in fanny pack",
+  "scene": "THE FANNY PACK PAYBACK",
+  "instant_recognition": "Large single-scene literal screenshot of Wax Kevin in fanny pack, instantly recognizable payoff moment",
+  "subject_bbox": [
+   0.12,
+   0.05,
+   0.95,
+   0.9
+  ],
+  "headline": "THE FANNY PACK PAYBACK",
+  "accent_words": [
+   "FANNY"
+  ],
+  "variant": "A",
+  "frame_source": "master.mp4 literal screenshot t=24.0s, tight crop",
+  "frame_timestamp_s": 24.0,
+  "layout": "single_scene",
+  "scene_type": "action_closeup",
+  "subjects": [
+   {
+    "name": "Wax Kevin in fanny pack",
+    "bbox": [
+     0.12,
+     0.05,
+     0.95,
+     0.9
+    ],
+    "fully_in_frame": true
+   }
+  ],
+  "action_objects": [
+   {
+    "name": "fanny pack",
+    "bbox": [
+     0.28,
+     0.72,
+     0.72,
+     0.9
+    ],
+    "visible": true
+   }
+  ],
+  "verify_sheet_bbox_checked": true,
+  "headline_band_frac": 0.078
+ }
+}
