@@ -1,0 +1,32 @@
+# Group Chat TikTok parity queue — fire on claim (Cherie Dec 17, 2026 15:49 ET "Unblock TikTok")
+
+Account to claim: @thegroupchatreplay (fallbacks @groupchatreplay, @thegroupchatreplaydaily, @groupchatreplaydaily).
+Display name: The Group Chat Replay
+Bio (exact): CELEBRITY MOMENTS - BEAUTY FAILS - GROUP CHAT VERDICTS - EVERY DAY
+Profile pic: groupchat-avatar-fixed.png (this folder; plum-on-cream, same as YouTube/Facebook).
+Bio/website link: DIRECT https://www.youtube.com/@AiDiariesDaily/shorts (never hub/slug).
+Anonymous brand only, no personal info. Never post Group Chat videos to @aidiariesdaily.
+
+Pacing (Cherie): 2 now on claim, then 2 every 2 hours until all 14 posted. Duplicate-check before every post.
+Order: best Facebook performers first (gc07 ~94,936 FB views, gc06 63,936, gc02 ~42,933 — proven hooks seed the new account), then newest-first for freshness.
+Per post: caption from tiktok.txt where present (else adapt fb.txt/description, keep verdict-question ending), cover = thumbnail.png/thumbnail-a.png in handoff folder, pinned verdict comment, Ashley hook comment per link plan (comments only, never in video): tailored hook + "RIDE free on Kindle Unlimited. WRECK Dec 31, preorder now." + per-post tracked book redirect + "Watch more on YouTube @AiDiariesDaily" https://aidiaries-1r6.pages.dev/yt/tiktok-groupchat/ . Book destinations Wreck https://a.co/d/0d7LZK1G Hustle https://a.co/d/0iSjF887 Ride https://a.co/d/092TF3Vz via tracked /book/ slugs only.
+Masters >10MB: re-encode <10MB handoff copy before transfer (1080x1920, verify duration/audio); do not recut content. gc04 deleted — never post.
+
+| # | Ep | Title | Package | Master | Caption | Pin |
+|---|---|---|---|---|---|---|
+| 1 | gc07 | Mick Jagger Judged Joseph. Stricter Than De Niro? | brad-handoff-gc07/ | episode_vertical.mp4 (26MB) | tiktok.txt | verdict question from title/description |
+| 2 | gc06 | Tiffani Thiessen Spilled 1 Martini. Nothing Wasted or Remake It? | brad-handoff-gc06/ | episode_vertical.mp4 (27MB) | description.txt (adapt) | verdict question from title/description |
+| 3 | gc02 | Mick Jagger, 83, Played Mary's Mom. In-Law Verdict? | brad-handoff-gc02/ | NO MASTER in handoff — use episode folder master, re-encode <10MB | description.txt (adapt) | verdict question from title/description |
+| 4 | gc15 | 36 Rockettes Trust-Fall in Heels: Could Your Friends? | brad-handoff-gc15/ | episode_vertical.mp4 (8MB) | tiktok.txt | pinned-comment.txt |
+| 5 | gc14 | Jennifer Lawrence Pulled Her Eyelid Up for Kim. Invite Naomi or Not? | brad-handoff-gc14/ | episode_vertical.mp4 (8MB) | tiktok.txt | pinned-comment.txt |
+| 6 | gc13 | Andrew Rannells Didn't Know Which of 2 Was Robin. Fake It or Fess Up? | brad-handoff-gc13/ | episode_vertical.mp4 (7MB) | tiktok.txt | pinned-comment.txt |
+| 7 | gc12 | Dwayne Johnson Unveiled a Wax Kevin Hart. Who Won? | brad-handoff-gc12/ | episode_vertical.mp4 (7MB) | description.txt (adapt) | pinned-comment.txt |
+| 8 | gc11 | Meryl Streep Growled as Aslan. Liam or Meryl? | brad-handoff-gc11/ | episode_vertical.mp4 (7MB) | description.txt (adapt) | verdict question from title/description |
+| 9 | gc10 | Kevin Hart Became 8-Year-Old Rock. Bestie or Too Far? | brad-handoff-gc10/ | episode_vertical.mp4 (8MB) | description.txt (adapt) | verdict question from title/description |
+| 10 | gc09 | 2 Chrises Snuggle. Evans and Hemsworth: Besties or Too Close? | brad-handoff-gc09/ | episode_vertical.mp4 (8MB), gc09-small.mp4 (6MB) | tiktok.txt | verdict question from title/description |
+| 11 | gc08 | Florence Pugh Named Channing Tatum. Teasing or Love? | brad-handoff-gc08/ | episode_vertical.mp4 (14MB) | tiktok.txt | verdict question from title/description |
+| 12 | gc05 | Gwyneth Asked RDJ If Tony Was The Bad Guy | brad-handoff-gc05/ | episode_vertical.mp4 (41MB) | description.txt (adapt) | verdict question from title/description |
+| 13 | gc03 | Ed O'Neill's Daughter Trapped Him. Would Your Dad Fall for It? | brad-handoff-gc03/ | NO MASTER in handoff — use episode folder master, re-encode <10MB | description.txt (adapt) | verdict question from title/description |
+| 14 | gc01 | 16-Month-Old Punch Got Flowers From Hundreds. Too Much? | brad-handoff-gc01/ | episode_vertical.mp4 (8MB) | fb.txt (adapt) | pinned-comment.txt |
+
+Status log: append posted TikTok URLs here as each batch lands; queue done at 14/14.
