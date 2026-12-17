@@ -1,0 +1,657 @@
+{
+ "episode_id": "ep96",
+ "channel": "aidiaries",
+ "slot": "06:00",
+ "format_id": "core",
+ "pair_id": "",
+ "sprint_n": null,
+ "voice": "avocado_v2:melody",
+ "real_footage_only": true,
+ "ai_disclosure": "NO",
+ "date_is_hook": false,
+ "rules_read_full": true,
+ "rules_read_files": [
+  "viralpress/SKILL.md top rules",
+  "viralpress/PIPELINE.md top rules",
+  "viralpress/PAST-LEARNINGS.md",
+  "tools/gates/rules.json"
+ ],
+ "visuals_lead": {
+  "sound_off_pass": true,
+  "why_mesmerizing": "Muted rapid Luka step-back threes, close Lakers 77 face, bench celebration and layup payoff every few seconds, visual 8.7"
+ },
+ "thumbnail": {
+  "subject": "Luka Doncic",
+  "scene": "Luka close face in Lakers 77 jersey stacked over Q1 layup payoff",
+  "instant_recognition": "Luka face large in Lakers jersey, headline LUKA 31?! instantly reads record quarter",
+  "subject_bbox": [
+   0.08,
+   0.08,
+   0.92,
+   0.52
+  ],
+  "eyes_y_frac": 0.22,
+  "headline": "LUKA 31?!",
+  "accent_words": [
+   "LUKA"
+  ],
+  "accent_is_proper_name": true,
+  "variant": "A",
+  "frame_source": "https://x.com/NBA/status/2133404705078350298",
+  "frame_timestamp_s": 135,
+  "first_frame_is_thumbnail": true
+ },
+ "caption": {
+  "panel_y_frac": [
+   0.0625,
+   0.9375
+  ],
+  "caption_y_frac": [
+   0.94,
+   0.99
+  ],
+  "panel_coverage_frac": 0.875
+ },
+ "footage_payoff": {
+  "footage_type": "payoff",
+  "mrbeast_trailer": false,
+  "has_payoff_clip": true,
+  "payoff_fact": "Luka alone outscored Minnesota thirty-one to thirty in that quarter in his first game back from a bruised calf",
+  "payoff_evidence": "NBA official X clip Q1 windows 18-165s showing step-backs, layup, bench celebration and 49-30 quarter score; Lakers won 121-118, Luka finished 42",
+  "sources": [
+   {
+    "url_or_file": "https://x.com/NBA/status/2133404705078350298",
+    "width": 1080,
+    "height": 1080,
+    "bitrate_mbps": 5.48,
+    "upscale_factor": 1.0,
+    "crop_width_px": 1080,
+    "panel_width_px": 1080,
+    "already_vertical": false,
+    "manufactured_zoom": false,
+    "reduced_panel": false
+   }
+  ]
+ },
+ "storytelling": {
+  "energy": "pardon_interruption_funny_rage_bait",
+  "opening_line": "Minnesota brought a whole roster. Luka brought one quarter and zero chill.",
+  "opening_type": "roster_vs_one_man_accusation",
+  "recent_openings_checked": [
+   "Somebody built Rainbow Road in real life and made grown adults race it like rent was due",
+   "Grandma just exposed the whole family tree in one word",
+   "Rock unveils wax Kevin revenge one night after Mini Rock",
+   "36 Rockettes fall like dominoes precision or trust"
+  ],
+  "unique_opening": "Roster versus one man accusation about Luka quarter, unlike Rainbow Road, grandma twins, Hart revenge and Rockettes domino openings",
+  "story_angle": "One injured star outscoring a whole team and erasing Kobe quarter record, top-three Laker debate",
+  "structure_beats": [
+   "raw layup face tease",
+   "seven threes Kobe record receipt",
+   "31 to 30 alone payoff",
+   "bruised calf return twist",
+   "top-three Laker crash out verdict"
+  ],
+  "current_news_connection": "Luka 31-point first quarter Lakers at Timberwolves Dec 16 2026, broke Kobe Bryant 30-point Lakers quarter record from Dec 20 2005, Lakers won 121-118",
+  "current_slang_terms": [
+   "zero chill",
+   "bro",
+   "crash out"
+  ],
+  "rage_bait_verdict": "Is Luka already a top-three Laker ever, or are Kobe fans about to crash out?"
+ },
+ "primary_surface": "tiktok",
+ "length_reason": "38s rapid step-back receipts plus 31-30 payoff and top-three Laker verdict",
+ "hook": {
+  "hook_3s": "Thumbnail Luka face then raw layup and face tease with crowd audio",
+  "beat_7s": "Step-back action, seven threes and Kobe record receipt"
+ },
+ "daily_index": 1,
+ "exceptional_reason": "",
+ "merge_with": "",
+ "merge_tease_both_opening": "",
+ "merge_transition_check": "",
+ "cast": [
+  "Luka Doncic"
+ ],
+ "segments": [
+  {
+   "start_s": 0.0,
+   "end_s": 0.5,
+   "vo_text": "[thumbnail hold: Luka face LUKA 31?!]",
+   "named_people": [],
+   "on_screen_people": [
+    "Luka Doncic"
+   ],
+   "framing": "face_close",
+   "subject_bbox": [
+    0.08,
+    0.08,
+    0.92,
+    0.52
+   ],
+   "subject_count": 1,
+   "event_match": true,
+   "src": "https://x.com/NBA/status/2133404705078350298",
+   "src_start": 132,
+   "src_end": 132.5,
+   "kind": "raw"
+  },
+  {
+   "start_s": 0.5,
+   "end_s": 2.53,
+   "vo_text": "[raw Luka layup and face tease]",
+   "named_people": [],
+   "on_screen_people": [
+    "Luka Doncic"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.05,
+    0.08,
+    0.95,
+    0.92
+   ],
+   "subject_count": 3,
+   "event_match": true,
+   "src": "https://x.com/NBA/status/2133404705078350298",
+   "src_start": 152,
+   "src_end": 154.0,
+   "kind": "raw"
+  },
+  {
+   "start_s": 2.53,
+   "end_s": 8.43,
+   "vo_text": "Minnesota brought a whole roster. Luka brought one quarter and zero chill.",
+   "named_people": [
+    "Luka Doncic"
+   ],
+   "on_screen_people": [
+    "Luka Doncic"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.05,
+    0.08,
+    0.95,
+    0.92
+   ],
+   "subject_count": 3,
+   "event_match": true,
+   "src": "https://x.com/NBA/status/2133404705078350298",
+   "src_start": 20,
+   "src_end": 92.95,
+   "kind": "vo"
+  },
+  {
+   "start_s": 8.43,
+   "end_s": 16.93,
+   "vo_text": "Seven threes in twelve minutes, and Kobe Bryant's Lakers quarter record from 2005 did not survive the night.",
+   "named_people": [
+    "Luka Doncic"
+   ],
+   "on_screen_people": [
+    "Luka Doncic"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.05,
+    0.08,
+    0.95,
+    0.92
+   ],
+   "subject_count": 3,
+   "event_match": true,
+   "src": "https://x.com/NBA/status/2133404705078350298",
+   "src_start": 68,
+   "src_end": 138.25,
+   "kind": "vo"
+  },
+  {
+   "start_s": 16.93,
+   "end_s": 23.84,
+   "vo_text": "Here is the wild part. Luka alone outscored Minnesota thirty-one to thirty in that quarter.",
+   "named_people": [
+    "Luka Doncic"
+   ],
+   "on_screen_people": [
+    "Luka Doncic"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.05,
+    0.08,
+    0.95,
+    0.92
+   ],
+   "subject_count": 3,
+   "event_match": true,
+   "src": "https://x.com/NBA/status/2133404705078350298",
+   "src_start": 143,
+   "src_end": 155.45,
+   "kind": "vo"
+  },
+  {
+   "start_s": 23.84,
+   "end_s": 30.94,
+   "vo_text": "And this was his first game back from a bruised calf. Bro was supposed to ease in, not speedrun history.",
+   "named_people": [
+    "Luka Doncic"
+   ],
+   "on_screen_people": [
+    "Luka Doncic"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.05,
+    0.08,
+    0.95,
+    0.92
+   ],
+   "subject_count": 3,
+   "event_match": true,
+   "src": "https://x.com/NBA/status/2133404705078350298",
+   "src_start": 134,
+   "src_end": 86.55,
+   "kind": "vo"
+  },
+  {
+   "start_s": 30.94,
+   "end_s": 38.25,
+   "vo_text": "Is Luka already a top-three Laker ever, or are Kobe fans about to crash out? Fight below.",
+   "named_people": [
+    "Luka Doncic"
+   ],
+   "on_screen_people": [
+    "Luka Doncic"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.05,
+    0.08,
+    0.95,
+    0.92
+   ],
+   "subject_count": 3,
+   "event_match": true,
+   "src": "https://x.com/NBA/status/2133404705078350298",
+   "src_start": 123,
+   "src_end": 155.65,
+   "kind": "vo"
+  }
+ ],
+ "verify_sheet": {
+  "viewed": true,
+  "includes_first_3s": true,
+  "includes_transition": true,
+  "includes_second_half": true
+ },
+ "merge_tease": {
+  "window_end_s": 3.0,
+  "stories": []
+ },
+ "transitions": [
+  {
+   "at_s": 0.5,
+   "frame_by_frame_checked": true,
+   "black_frames": 0,
+   "freeze_frames": 0,
+   "av_offset_frames": 0
+  },
+  {
+   "at_s": 2.53,
+   "frame_by_frame_checked": true,
+   "black_frames": 0,
+   "freeze_frames": 0,
+   "av_offset_frames": 0
+  },
+  {
+   "at_s": 8.43,
+   "frame_by_frame_checked": true,
+   "black_frames": 0,
+   "freeze_frames": 0,
+   "av_offset_frames": 0
+  },
+  {
+   "at_s": 16.93,
+   "frame_by_frame_checked": true,
+   "black_frames": 0,
+   "freeze_frames": 0,
+   "av_offset_frames": 0
+  },
+  {
+   "at_s": 23.84,
+   "frame_by_frame_checked": true,
+   "black_frames": 0,
+   "freeze_frames": 0,
+   "av_offset_frames": 0
+  },
+  {
+   "at_s": 30.94,
+   "frame_by_frame_checked": true,
+   "black_frames": 0,
+   "freeze_frames": 0,
+   "av_offset_frames": 0
+  }
+ ],
+ "pick_record": {
+  "decided_at": "2026-12-17T06:10:00-05:00",
+  "pick_moment": "Luka Doncic 31-point first quarter Lakers at Timberwolves Dec 16, broke Kobe Bryant 30-pt Lakers quarter record, outscored Minnesota 31-30 alone, first game back bruised calf, 7 threes, finished 42, Lakers won 121-118",
+  "tiktok_influence": "Brad 05:54 ET signed-in depth muse-comms e0778a8: Luka HoH 22.6K/7h, Overtime 21.5K, NBC 17.3K, NBA 13.2K cap50 first-read velocity unknown labeled views/hr unknown; @overtime 422.8K about 11.6K likes/hr decel rights-held; Rockettes 266.9K about 8.4K/hr accel under 10K shipped ep92; Survivor dead 383/6h. Moth boards/search 05:02-05:05 ET per-surface log cross-check. TikTok depth points to Luka as fresh famous-face sports moment, no eligible TikTok winner displaces it. views-per-hour-always-listed applied in ranking text.",
+  "past_learnings_cited": [
+   "visuals-before-velocity",
+   "tiktok-depth-not-topics",
+   "trailer-payoff-not-premise",
+   "no-template-pardon-interruption",
+   "viralshooter-hourly-velocity",
+   "clipshort-us-48h-outlier-30d",
+   "external-boards-hourly",
+   "stats-lead-channel-filter",
+   "instant-recognizability-gate",
+   "visuals-lead-sound-off",
+   "audio-ducking-under-vo",
+   "ypp-tier1-first-originality"
+  ],
+  "visual_first": {
+   "chosen_visual_score": 9,
+   "eligible_runner_up_visual_score": 9,
+   "runner_up_visual_score": 9,
+   "sound_off_pass": true,
+   "boring_footage": false,
+   "rank_basis": "gate>stats>channel",
+   "comparison": "visual 8.7 rounded 9 Luka rapid step-back threes sound-off pass, views/hr unknown first-read cap50; Rockettes visual9 shipped ep92 ineligible revisit under 10K/hr, Randle poster visual9 face-gate borderline ineligible, so no eligible runner-up outranks chosen; velocity only inside visual tier"
+  },
+  "tiktok_reads": [
+   {
+    "reader": "brad",
+    "surface": "search",
+    "read_at": "2026-12-17T05:54:00-05:00",
+    "moments": [
+     {
+      "moment": "Luka 31 Q1 HoH likes 22.6K age7h cap50",
+      "delta_hr": 3229,
+      "prior_delta_hr": null,
+      "total": 22600,
+      "age_h": 7,
+      "url_or_search_term": "Luka Doncic 31 first quarter TikTok Brad signed-in muse-comms e0778a8"
+     },
+     {
+      "moment": "@overtime likes 422.8K decel rights-held",
+      "delta_hr": 11600,
+      "prior_delta_hr": 13600,
+      "total": 422800,
+      "age_h": 30,
+      "url_or_search_term": "@overtime TikTok Brad 05:54 ET"
+     },
+     {
+      "moment": "Rockettes likes 266.9K accel shipped ep92",
+      "delta_hr": 8400,
+      "prior_delta_hr": 7800,
+      "total": 266900,
+      "age_h": 36,
+      "url_or_search_term": "https://www.tiktok.com/@claircionna/video/7719738262444690718"
+     },
+     {
+      "moment": "Survivor clip dead 383 in 6h",
+      "delta_hr": 64,
+      "prior_delta_hr": null,
+      "total": 383,
+      "age_h": 6,
+      "url_or_search_term": "Survivor 51 TikTok Brad 05:54 ET"
+     }
+    ]
+   },
+   {
+    "reader": "moth",
+    "surface": "search",
+    "read_at": "2026-12-17T05:05:00-05:00",
+    "moments": [
+     {
+      "moment": "Rockettes likes 258.4K re-accel shipped ep92",
+      "delta_hr": 7500,
+      "prior_delta_hr": 6000,
+      "total": 258400,
+      "age_h": 35,
+      "url_or_search_term": "https://www.tiktok.com/@claircionna/video/7719738262444690718"
+     },
+     {
+      "moment": "@overtime likes 411.2K flat rights-held",
+      "delta_hr": 13600,
+      "prior_delta_hr": 13100,
+      "total": 411200,
+      "age_h": 29,
+      "url_or_search_term": "@overtime TikTok Moth boards/search 05:02 ET"
+     }
+    ]
+   }
+  ],
+  "off_brand": false,
+  "off_brand_justification": "",
+  "viralshooter_read": {
+   "read_at": "2026-12-17T05:48:00-05:00",
+   "source_url": "https://viralshooter.com/trending-youtube-shorts",
+   "influence": "ViralShooter 05:48 ET all top flags killed AI/animation/subscribe-bait/non-English, no gate-passer displaces Luka",
+   "moments": [
+    {
+     "moment": "RickPaw 237x likely AI",
+     "url": "https://viralshooter.com/trending-youtube-shorts",
+     "views_per_hr": 2000000,
+     "total": 19000000,
+     "age_h": 9,
+     "filter": "kill",
+     "filter_reason": "likely AI real footage fail",
+     "outlier_ratio_30d": 237,
+     "outlier_basis": "board channel usual multiple"
+    },
+    {
+     "moment": "Plot Riot 68x AI labeled",
+     "url": "https://viralshooter.com/trending-youtube-shorts",
+     "views_per_hr": 2000000,
+     "total": 11000000,
+     "age_h": 9,
+     "filter": "kill",
+     "filter_reason": "AI labeled real footage fail",
+     "outlier_ratio_30d": 68,
+     "outlier_basis": "board channel usual multiple"
+    },
+    {
+     "moment": "Md Kabir 13x non-English",
+     "url": "https://viralshooter.com/trending-youtube-shorts",
+     "views_per_hr": 3000000,
+     "total": 9000000,
+     "age_h": 3,
+     "filter": "kill",
+     "filter_reason": "non-English unrecognizable",
+     "outlier_ratio_30d": 13,
+     "outlier_basis": "board channel usual multiple"
+    },
+    {
+     "moment": "VFX 233x animation",
+     "url": "https://viralshooter.com/trending-youtube-shorts",
+     "views_per_hr": 884000,
+     "total": 4000000,
+     "age_h": 5,
+     "filter": "kill",
+     "filter_reason": "animation VFX not real footage",
+     "outlier_ratio_30d": 233,
+     "outlier_basis": "board channel usual multiple"
+    },
+    {
+     "moment": "Double Trouble subscribe bait",
+     "url": "https://viralshooter.com/trending-youtube-shorts",
+     "views_per_hr": 193000,
+     "total": 1000000,
+     "age_h": 5,
+     "filter": "kill",
+     "filter_reason": "subscribe bait decel",
+     "outlier_ratio_30d": 1000,
+     "outlier_basis": "board channel usual multiple over 1000x"
+    }
+   ]
+  },
+  "clipshort_read": {
+   "read_at": "2026-12-17T05:02:00-05:00",
+   "source_url": "https://www.clip-short.com/trending/youtube-shorts-today/united-states",
+   "influence": "Clip-Short 05:02 ET stale totals identical, no outlier or views/hr, no current winner displaces Luka",
+   "moments": [
+    {
+     "moment": "Mud-baked pomfret stale total",
+     "url": "https://www.youtube.com/shorts/XXHy8BMYBlc",
+     "total": 27700000,
+     "age_h": 48,
+     "outlier_ratio_30d": 90,
+     "outlier_basis": "estimated vs channel usual board total",
+     "filter": "kill",
+     "filter_reason": "stale 48h average not current velocity food off lane"
+    },
+    {
+     "moment": "Christmas stale duplicate",
+     "url": "https://www.clip-short.com/trending/youtube-shorts-today/united-states",
+     "total": 26400000,
+     "age_h": 48,
+     "outlier_ratio_30d": 50,
+     "outlier_basis": "estimated vs channel usual board total",
+     "filter": "kill",
+     "filter_reason": "stale duplicate no velocity"
+    },
+    {
+     "moment": "Narnia trailer stale",
+     "url": "https://www.youtube.com/shorts/rUDxKRL2MPU",
+     "total": 21900000,
+     "age_h": 39,
+     "outlier_ratio_30d": 25,
+     "outlier_basis": "estimated vs channel usual",
+     "filter": "kill",
+     "filter_reason": "trailer already covered current velocity unknown"
+    }
+   ]
+  },
+  "external_boards": [
+   {
+    "board": "revid",
+    "read_at": "2026-12-17T05:02:00-05:00",
+    "source_url": "https://www.revid.ai/tiktok-viral-trends-today",
+    "status": "ok",
+    "influence": "Revid pass-watch Jokic Ja flat peaked, animation skit AI kills, none displaces Luka",
+    "moments": [
+     {
+      "moment": "Jokic Ja plus 2.2M 24h total1.9M age22h",
+      "url": "https://www.revid.ai/tiktok-viral-trends-today",
+      "metric_name": "views_gain_24h",
+      "metric_value": 2200000,
+      "filter": "kill",
+      "filter_reason": "pass-watch flat peaked already covered lane"
+     }
+    ]
+   },
+   {
+    "board": "vosscore",
+    "read_at": "2026-12-17T05:02:00-05:00",
+    "source_url": "https://vosscore.com/",
+    "status": "ok",
+    "influence": "Vosscore CarterPCs decel pass-watch visual unproven, prank clip-dump kills",
+    "moments": [
+     {
+      "moment": "CarterPCs 16.3x 172.7K/hr decel",
+      "url": "https://vosscore.com/",
+      "metric_name": "views_per_hr",
+      "metric_value": 172700,
+      "filter": "kill",
+      "filter_reason": "decelerating visual unproven"
+     }
+    ]
+   },
+   {
+    "board": "trenmo",
+    "read_at": "2026-12-17T05:03:00-05:00",
+    "source_url": "https://trenmo.app/viral-videos",
+    "status": "ok",
+    "influence": "Trenmo stale weekly pass-watch Owala, greenscreen and unidentifiable kills, velocity unknown",
+    "moments": [
+     {
+      "moment": "Owala Southwest stale outlier",
+      "url": "https://trenmo.app/viral-videos",
+      "metric_name": "total_views",
+      "metric_value": 12100000,
+      "filter": "kill",
+      "filter_reason": "stale weekly velocity unknown"
+     }
+    ]
+   },
+   {
+    "board": "sorsa",
+    "read_at": "2026-12-17T05:03:00-05:00",
+    "source_url": "https://api.sorsa.io/playground/viral-tweets",
+    "status": "unavailable",
+    "influence": "Sorsa unavailable topic form only fallback Brad X observe and boards",
+    "moments": [],
+    "reason": "Sorsa topic form only no live ranked list examples stale, X observe-only frozen, fallback boards no fabricated read."
+   },
+   {
+    "board": "throk",
+    "read_at": "2026-12-17T05:03:00-05:00",
+    "source_url": "https://www.throk.ai/en",
+    "status": "ok",
+    "influence": "Throk cat kitty pass-watch, AI concept and vague kills",
+    "moments": [
+     {
+      "moment": "cat 190184 plus 3321 likes/hr decel",
+      "url": "https://www.throk.ai/en",
+      "metric_name": "likes_per_hr",
+      "metric_value": 3321,
+      "filter": "kill",
+      "filter_reason": "pass-watch decel off lane"
+     }
+    ]
+   },
+   {
+    "board": "sortviral",
+    "read_at": "2026-12-17T05:03:00-05:00",
+    "source_url": "https://www.sortviral.com/",
+    "status": "free_limit",
+    "influence": "SortViral extension unavailable fallback Vosscore Trenmo",
+    "moments": [],
+    "reason": "SortViral Chrome extension only no public board Aug example stale, fallback Vosscore Trenmo no fabricated read."
+   },
+   {
+    "board": "eden",
+    "read_at": "2026-12-17T05:03:00-05:00",
+    "source_url": "https://eden.so/features/discover/",
+    "status": "free_limit",
+    "influence": "Eden login gated stale samples fallback Vosscore Trenmo",
+    "moments": [],
+    "reason": "Eden Discover login app gated Sep18 samples stale calls unspent, fallback Vosscore Trenmo no fabricated read."
+   }
+  ]
+ },
+ "search_terms": [
+  "luka doncic 31 first quarter",
+  "luka kobe record quarter",
+  "lakers timberwolves luka 42"
+ ],
+ "packaging_variant": "A LUKA 31?! slim red band stacked Luka face close plus layup",
+ "token_budget": {
+  "stage": "build",
+  "context_tokens": 6000,
+  "tier": "big",
+  "big_reason": "06:00 slot pick script verdict gate judgment"
+ },
+ "rights": {
+  "arena": "NBA",
+  "offlist_cherie_yes_date": ""
+ },
+ "title": "Luka Scored 31 in One Quarter and Erased Kobe",
+ "audio_mix": {
+  "source_under_vo_db": -26,
+  "measured": true
+ },
+ "audio_treatment": "source ducked volume 0.05 under VO (-26dB), raw crowd/announcer tease open at full level",
+ "recognizability": {
+  "instantly_recognizable": true,
+  "route": "face",
+  "what": "Luka Doncic face close in Lakers 77 jersey plus step-back three action"
+ },
+ "youtube_url": "https://youtube.com/shorts/yO9qiPYmVOg",
+ "published_at": "2026-12-17T06:45:00-05:00",
+ "publish_note": "Published Dec 17 2026 ~06:45 ET, 06:00 slot daily_index=1 @AiDiariesDaily. Public, not made for kids, comments ON, AI disclosure NO, custom thumbnail LUKA 31?!, Going Viral playlist, related ep95, pinned verdict comment. No copyright/CG issues. Stage 8: 23 checked, 19 hearted+replied, 4 skipped (unverifiable accusations/insult), rescan zero other unreplied."
+}
