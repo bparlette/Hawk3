@@ -1,0 +1,647 @@
+{
+ "episode_id": "ep97",
+ "channel": "aidiaries",
+ "slot": "11:00",
+ "format_id": "core",
+ "pair_id": "",
+ "sprint_n": null,
+ "voice": "avocado_v2:melody",
+ "real_footage_only": true,
+ "ai_disclosure": "NO",
+ "date_is_hook": false,
+ "rules_read_full": true,
+ "rules_read_files": [
+  "viralpress/SKILL.md top rules",
+  "viralpress/PIPELINE.md top rules",
+  "viralpress/PAST-LEARNINGS.md",
+  "tools/gates/rules.json"
+ ],
+ "visuals_lead": {
+  "sound_off_pass": true,
+  "why_mesmerizing": "Muted Morant-Jokic grapple close, bench crash, scrum and Jokic face every few seconds, visual 9"
+ },
+ "thumbnail": {
+  "subject": "Nikola Jokic and Ja Morant",
+  "scene": "Morant 1 grappling Jokic close with referee separating, stacked over Jokic face close",
+  "instant_recognition": "MORANT 1 nameplate and Jokic face in grapple, headline BOTH TOSSED?! instantly reads double ejection",
+  "subject_bbox": [
+   0.08,
+   0.08,
+   0.92,
+   0.52
+  ],
+  "eyes_y_frac": 0.22,
+  "headline": "BOTH TOSSED?!",
+  "accent_words": [
+   "BOTH"
+  ],
+  "accent_is_proper_name": false,
+  "variant": "A",
+  "frame_source": "https://www.youtube.com/watch?v=iFT882rQWKM",
+  "frame_timestamp_s": 154,
+  "first_frame_is_thumbnail": true
+ },
+ "caption": {
+  "panel_y_frac": [
+   0.0625,
+   0.9375
+  ],
+  "caption_y_frac": [
+   0.94,
+   0.99
+  ],
+  "panel_coverage_frac": 0.875
+ },
+ "footage_payoff": {
+  "footage_type": "payoff",
+  "mrbeast_trailer": false,
+  "has_payoff_clip": true,
+  "payoff_fact": "That was Jokic tenth career ejection and the league still had not ruled on discipline as of Dec 17 05:34 ET",
+  "payoff_evidence": "Source windows show kick sequence, inbounds bench crash, grapple and ejection scrum 2:45 left, Denver 120-111 Portland Dec 15, Jokic 30pts Morant 21, Jokic tenth career ejection Morant sixth",
+  "sources": [
+   {
+    "url_or_file": "https://www.youtube.com/watch?v=iFT882rQWKM",
+    "width": 1920,
+    "height": 1080,
+    "bitrate_mbps": 3.49,
+    "upscale_factor": 1.0,
+    "crop_width_px": 1080,
+    "panel_width_px": 1080,
+    "already_vertical": false,
+    "manufactured_zoom": false,
+    "reduced_panel": false
+   }
+  ]
+ },
+ "storytelling": {
+  "energy": "pardon_interruption_funny_rage_bait",
+  "opening_line": "Two stars, one kick below the belt, and somehow BOTH got tossed. Make it make sense.",
+  "opening_type": "two_stars_one_kick_double_toss_accusation",
+  "recent_openings_checked": [
+   "Minnesota brought a whole roster. Luka brought one quarter and zero chill.",
+   "Somebody built Rainbow Road in real life and made grown adults race it like rent was due",
+   "Grandma just exposed the whole family tree in one word",
+   "36 Rockettes fall like dominoes precision or trust"
+  ],
+  "unique_opening": "Two-stars one-kick double-toss accusation, unlike ep96 Luka roster, ep95 Rainbow Road, ep94 grandma twins and ep92 Rockettes domino openings",
+  "story_angle": "Kick below the belt with no foul, then bench-crash double ejection and disputed villain verdict",
+  "structure_beats": [
+   "raw grapple tease",
+   "kick non-reviewable receipt",
+   "inbounds bench crash ejection",
+   "son quote villain debate",
+   "tenth ejection league ruling verdict"
+  ],
+  "current_news_connection": "Nikola Jokic and Ja Morant double ejection Denver 120-111 Portland Tue Dec 15 2026, no discipline announced as of Dec 17 05:34 ET, league review pending",
+  "current_slang_terms": [
+   "bro",
+   "wild",
+   "pick a villain"
+  ],
+  "rage_bait_verdict": "Who deserved the toss, or were the refs just scared?"
+ },
+ "primary_surface": "tiktok",
+ "length_reason": "42s kick receipt, bench-crash ejection payoff, quotes and tenth-ejection league-ruling verdict",
+ "hook": {
+  "hook_3s": "Thumbnail Morant-Jokic grapple then raw grapple tease with crowd audio, two stars one kick named in first 3s of VO",
+  "beat_7s": "Bench crash and grapple receipts, both tossed verdict setup"
+ },
+ "daily_index": 2,
+ "exceptional_reason": "",
+ "merge_with": "",
+ "merge_tease_both_opening": "",
+ "merge_transition_check": "",
+ "cast": [
+  "Nikola Jokic",
+  "Ja Morant"
+ ],
+ "segments": [
+  {
+   "start_s": 0.0,
+   "end_s": 0.5,
+   "vo_text": "[thumbnail hold: Morant Jokic grapple BOTH TOSSED?!]",
+   "named_people": [],
+   "on_screen_people": [
+    "Nikola Jokic",
+    "Ja Morant"
+   ],
+   "framing": "face_close",
+   "subject_bbox": [
+    0.08,
+    0.08,
+    0.92,
+    0.52
+   ],
+   "subject_count": 2,
+   "event_match": true,
+   "src": "https://www.youtube.com/watch?v=iFT882rQWKM",
+   "src_start": 154,
+   "src_end": 154.5,
+   "kind": "raw"
+  },
+  {
+   "start_s": 0.5,
+   "end_s": 2.53,
+   "vo_text": "[raw Jokic Morant grapple tease]",
+   "named_people": [],
+   "on_screen_people": [
+    "Nikola Jokic",
+    "Ja Morant"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.05,
+    0.08,
+    0.95,
+    0.92
+   ],
+   "subject_count": 3,
+   "event_match": true,
+   "src": "https://www.youtube.com/watch?v=iFT882rQWKM",
+   "src_start": 152,
+   "src_end": 154.0,
+   "kind": "raw"
+  },
+  {
+   "start_s": 2.53,
+   "end_s": 9.16,
+   "vo_text": "Two stars, one kick below the belt, and somehow BOTH got tossed. Make it make sense.",
+   "named_people": [
+    "Ja Morant",
+    "Nikola Jokic"
+   ],
+   "on_screen_people": [
+    "Nikola Jokic",
+    "Ja Morant"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.05,
+    0.08,
+    0.95,
+    0.92
+   ],
+   "subject_count": 3,
+   "event_match": true,
+   "src": "https://www.youtube.com/watch?v=iFT882rQWKM",
+   "src_start": 76,
+   "src_end": 155.3,
+   "kind": "vo"
+  },
+  {
+   "start_s": 9.16,
+   "end_s": 17.6,
+   "vo_text": "Ja Morant shoved Jokic first, Jokic fell, and that leg flew back. Refs called it non-reviewable. Zero foul. Wild.",
+   "named_people": [
+    "Ja Morant",
+    "Nikola Jokic"
+   ],
+   "on_screen_people": [
+    "Nikola Jokic",
+    "Ja Morant"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.05,
+    0.08,
+    0.95,
+    0.92
+   ],
+   "subject_count": 3,
+   "event_match": true,
+   "src": "https://www.youtube.com/watch?v=iFT882rQWKM",
+   "src_start": 2,
+   "src_end": 14.219999999999999,
+   "kind": "vo"
+  },
+  {
+   "start_s": 17.6,
+   "end_s": 25.56,
+   "vo_text": "A minute later Ja grabbed him on the inbounds, they crashed into the bench, and both got ejected with 2:45 left.",
+   "named_people": [
+    "Ja Morant",
+    "Nikola Jokic"
+   ],
+   "on_screen_people": [
+    "Nikola Jokic",
+    "Ja Morant"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.05,
+    0.08,
+    0.95,
+    0.92
+   ],
+   "subject_count": 3,
+   "event_match": true,
+   "src": "https://www.youtube.com/watch?v=iFT882rQWKM",
+   "src_start": 76,
+   "src_end": 87.97,
+   "kind": "vo"
+  },
+  {
+   "start_s": 25.56,
+   "end_s": 32.99,
+   "vo_text": "Jokic asked why he was ejected. Ja said Jokic grabbed his head like he was his son. Bro, pick a villain.",
+   "named_people": [
+    "Nikola Jokic",
+    "Ja Morant"
+   ],
+   "on_screen_people": [
+    "Nikola Jokic",
+    "Ja Morant"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.05,
+    0.08,
+    0.95,
+    0.92
+   ],
+   "subject_count": 3,
+   "event_match": true,
+   "src": "https://www.youtube.com/watch?v=iFT882rQWKM",
+   "src_start": 103,
+   "src_end": 118.7,
+   "kind": "vo"
+  },
+  {
+   "start_s": 32.99,
+   "end_s": 41.82,
+   "vo_text": "That was Jokic's tenth career ejection, and the league still has not ruled. Who deserved the toss, or were the refs just scared?",
+   "named_people": [
+    "Nikola Jokic",
+    "Ja Morant"
+   ],
+   "on_screen_people": [
+    "Nikola Jokic",
+    "Ja Morant"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.05,
+    0.08,
+    0.95,
+    0.92
+   ],
+   "subject_count": 3,
+   "event_match": true,
+   "src": "https://www.youtube.com/watch?v=iFT882rQWKM",
+   "src_start": 128,
+   "src_end": 164.41,
+   "kind": "vo"
+  }
+ ],
+ "verify_sheet": {
+  "viewed": true,
+  "includes_first_3s": true,
+  "includes_transition": true,
+  "includes_second_half": true
+ },
+ "merge_tease": {
+  "window_end_s": 3.0,
+  "stories": []
+ },
+ "transitions": [
+  {
+   "at_s": 0.5,
+   "frame_by_frame_checked": true,
+   "black_frames": 0,
+   "freeze_frames": 0,
+   "av_offset_frames": 0
+  },
+  {
+   "at_s": 2.53,
+   "frame_by_frame_checked": true,
+   "black_frames": 0,
+   "freeze_frames": 0,
+   "av_offset_frames": 0
+  },
+  {
+   "at_s": 9.16,
+   "frame_by_frame_checked": true,
+   "black_frames": 0,
+   "freeze_frames": 0,
+   "av_offset_frames": 0
+  },
+  {
+   "at_s": 17.6,
+   "frame_by_frame_checked": true,
+   "black_frames": 0,
+   "freeze_frames": 0,
+   "av_offset_frames": 0
+  },
+  {
+   "at_s": 25.56,
+   "frame_by_frame_checked": true,
+   "black_frames": 0,
+   "freeze_frames": 0,
+   "av_offset_frames": 0
+  },
+  {
+   "at_s": 32.99,
+   "frame_by_frame_checked": true,
+   "black_frames": 0,
+   "freeze_frames": 0,
+   "av_offset_frames": 0
+  }
+ ],
+ "pick_record": {
+  "decided_at": "2026-12-17T09:28:00-05:00",
+  "pick_moment": "Nikola Jokic-Ja Morant fight double ejection Denver 120-111 Portland Tue Dec 15: Morant shoved/back-screened Jokic, Jokic fell leg kicked back below waist intent disputed, non-reviewable no foul; about a minute later Morant grabbed/fronted Jokic on inbounds, tangled into Portland bench, both technicals ejected 2:45 left, Jokic tenth career ejection 30pts, Morant sixth 21pts, league review pending no discipline Dec17 05:34 ET",
+  "tiktok_influence": "TikTok/Revid Jokic-Ja Bleacher Report 1.9M views 101K likes, Revid +2.2M/24h pointed pick; HoH IG 280K likes 11K comments Dec16 02:10 ET, NBA on ESPN FB 49K likes 9.5K comments. Rockettes shipped ep92 under 10K/hr, overtime rights-held. Visual 9 gate then stats then channel.",
+  "past_learnings_cited": [
+   "visuals-before-velocity",
+   "stats-lead-channel-filter",
+   "tiktok-depth-not-topics",
+   "trailer-payoff-not-premise",
+   "no-template-pardon-interruption",
+   "viralshooter-hourly-velocity",
+   "clipshort-us-48h-outlier-30d",
+   "external-boards-hourly"
+  ],
+  "visual_first": {
+   "chosen_visual_score": 9,
+   "eligible_runner_up_visual_score": 8.5,
+   "runner_up_visual_score": 9,
+   "sound_off_pass": true,
+   "boring_footage": false,
+   "rank_basis": "gate>stats>channel",
+   "comparison": "visual9 Jokic-Morant grapple bench crash sound-off pass, BR TikTok 1.9M Revid +2.2M/24h; Rockettes visual9 shipped ep92 under 10K/hr ineligible, Tatum visual8.5 eligible runner-up below chosen, McIlroy visual7-8; velocity only inside visual tier"
+  },
+  "tiktok_reads": [
+   {
+    "reader": "brad",
+    "surface": "discover/search",
+    "read_at": "2026-12-17T08:54:00-05:00",
+    "moments": [
+     {
+      "moment": "Rockettes likes delta 9200/hr total 3.6M plays age34.6h shipped ep92 under 10K",
+      "delta_hr": 9200,
+      "prior_delta_hr": null,
+      "total": 3600000,
+      "age_h": 34.6,
+      "url_or_search_term": "https://www.tiktok.com/@claircionna/video/7719738262444690718"
+     },
+     {
+      "moment": "@overtime likes delta 17500/hr total 4.7M plays age21.4h rights-held",
+      "delta_hr": 17500,
+      "prior_delta_hr": null,
+      "total": 4700000,
+      "age_h": 21.4,
+      "url_or_search_term": "https://www.tiktok.com/@overtime/video/7719942012555840781"
+     }
+    ]
+   },
+   {
+    "reader": "moth",
+    "surface": "discover/search",
+    "read_at": "2026-12-17T09:03:00-05:00",
+    "moments": [
+     {
+      "moment": "Rockettes +9.2K likes/hr plays3.6M likes293.8K age34.6h slight re-accel under 10K shipped ep92",
+      "delta_hr": 9200,
+      "prior_delta_hr": null,
+      "total": 3600000,
+      "age_h": 34.6,
+      "url_or_search_term": "https://www.tiktok.com/@claircionna/video/7719738262444690718"
+     },
+     {
+      "moment": "@overtime 17.5K likes/hr plays4.7M likes464.3K age21.4h accel rights-held",
+      "delta_hr": 17500,
+      "prior_delta_hr": null,
+      "total": 4700000,
+      "age_h": 21.4,
+      "url_or_search_term": "https://www.tiktok.com/@overtime/video/7719942012555840781"
+     }
+    ]
+   }
+  ],
+  "off_brand": false,
+  "off_brand_justification": "",
+  "runner_ups": [
+   "McIlroy putter visual7-8 over 2M X views",
+   "Tatum visual8.5 170K IG likes",
+   "Rockettes visual9 shipped ep92 under 10K/hr",
+   "Fortnite visual5-6 premise HOLD",
+   "Haaland visual7 velocity unproven",
+   "Khare visual8 stale/rights"
+  ],
+  "viralshooter_read": {
+   "read_at": "2026-12-17T09:03:00-05:00",
+   "source_url": "https://viralshooter.com/trending-youtube-shorts",
+   "influence": "ViralShooter 09:03 ET Girl Smile gate-unproven verify queue, Shashank and Double Trouble subscribe-bait kills, no clean gate-passer displaces Jokic-Ja visual9",
+   "moments": [
+    {
+     "moment": "Girl Smile candy over 1000x 950K/hr age4h total3M rising gate-unproven",
+     "url": "https://viralshooter.com/trending-youtube-shorts",
+     "views_per_hr": 950000,
+     "total": 3000000,
+     "age_h": 4,
+     "filter": "kill",
+     "filter_reason": "gate-unproven minor template rights no direct URL",
+     "outlier_ratio_30d": 1000,
+     "outlier_basis": "board channel usual multiple over 1000x"
+    },
+    {
+     "moment": "Shashank salmon ladder over 1000x 5M/hr age9h total22M",
+     "url": "https://viralshooter.com/trending-youtube-shorts",
+     "views_per_hr": 5000000,
+     "total": 22000000,
+     "age_h": 9,
+     "filter": "kill",
+     "filter_reason": "subscribe-bait title",
+     "outlier_ratio_30d": 1000,
+     "outlier_basis": "board channel usual multiple over 1000x"
+    },
+    {
+     "moment": "Double Trouble 210K/hr subscribe bait",
+     "url": "https://viralshooter.com/trending-youtube-shorts",
+     "views_per_hr": 210000,
+     "total": 1000000,
+     "age_h": 5,
+     "filter": "kill",
+     "filter_reason": "subscribe bait",
+     "outlier_ratio_30d": 1000,
+     "outlier_basis": "board channel usual multiple over 1000x"
+    },
+    {
+     "moment": "RJSHORTFACT 18x 2M/hr non-English",
+     "url": "https://viralshooter.com/trending-youtube-shorts",
+     "views_per_hr": 2000000,
+     "total": 9000000,
+     "age_h": 5,
+     "filter": "kill",
+     "filter_reason": "non-English unrecognizable",
+     "outlier_ratio_30d": 18,
+     "outlier_basis": "board channel usual multiple"
+    }
+   ]
+  },
+  "clipshort_read": {
+   "read_at": "2026-12-17T09:03:00-05:00",
+   "source_url": "https://www.clip-short.com/trending/youtube-shorts-today/united-states",
+   "influence": "Clip-Short 09:03 ET stale totals identical no outlier or views/hr, no current winner displaces Jokic-Ja",
+   "moments": [
+    {
+     "moment": "pomfret visual8 27.7M age2d stale",
+     "url": "https://www.clip-short.com/trending/youtube-shorts-today/united-states",
+     "total": 27700000,
+     "age_h": 48,
+     "outlier_ratio_30d": 90,
+     "outlier_basis": "estimated vs channel usual board total",
+     "filter": "kill",
+     "filter_reason": "stale velocity unknown food off lane"
+    },
+    {
+     "moment": "Double Trouble Christmas 26.4M age3d",
+     "url": "https://www.clip-short.com/trending/youtube-shorts-today/united-states",
+     "total": 26400000,
+     "age_h": 48,
+     "outlier_ratio_30d": 50,
+     "outlier_basis": "estimated vs channel usual board total",
+     "filter": "kill",
+     "filter_reason": "subscribe bait stale"
+    },
+    {
+     "moment": "Narnia visual9 21.9M age39h trailer",
+     "url": "https://www.youtube.com/shorts/rUDxKRL2MPU",
+     "total": 21900000,
+     "age_h": 39,
+     "outlier_ratio_30d": 25,
+     "outlier_basis": "estimated vs channel usual",
+     "filter": "kill",
+     "filter_reason": "trailer payoff required already covered"
+    }
+   ]
+  },
+  "external_boards": [
+   {
+    "board": "revid",
+    "read_at": "2026-12-17T09:03:00-05:00",
+    "source_url": "https://www.revid.ai/tiktok-viral-trends-today",
+    "status": "ok",
+    "influence": "Revid Jokic/Ja +2.2M/24h total1.9M age22h pass-watch flat pointed pick with TikTok depth, borek off-brand, Roblox template kill",
+    "moments": [
+     {
+      "moment": "Jokic Ja plus 2.2M 24h total1.9M age22h",
+      "url": "https://www.revid.ai/tiktok-viral-trends-today",
+      "metric_name": "views_gain_24h",
+      "metric_value": 2200000,
+      "filter": "pass",
+      "filter_reason": "visual9 famous-face grapple payoff, flat velocity noted"
+     }
+    ]
+   },
+   {
+    "board": "vosscore",
+    "read_at": "2026-12-17T09:03:00-05:00",
+    "source_url": "https://vosscore.com/",
+    "status": "ok",
+    "influence": "Vosscore CarterPCs decel pass-watch, Ronaldo VFX fake-real kill, foldable-bike prank kill",
+    "moments": [
+     {
+      "moment": "CarterPCs 14.3x 150.6K/hr age31h total4.7M decel",
+      "url": "https://vosscore.com/",
+      "metric_name": "views_per_hr",
+      "metric_value": 150600,
+      "filter": "kill",
+      "filter_reason": "decelerating off-brand"
+     }
+    ]
+   },
+   {
+    "board": "trenmo",
+    "read_at": "2026-12-17T09:03:00-05:00",
+    "source_url": "https://trenmo.app/viral-videos",
+    "status": "ok",
+    "influence": "Trenmo stale Dec16 Owala pass-watch only velocity unknown, unidentifiable and subscribe-bait kills",
+    "moments": [
+     {
+      "moment": "Owala Southwest 4200x 12.1M stale",
+      "url": "https://trenmo.app/viral-videos",
+      "metric_name": "total_views",
+      "metric_value": 12100000,
+      "filter": "kill",
+      "filter_reason": "stale velocity unknown"
+     }
+    ]
+   },
+   {
+    "board": "sorsa",
+    "read_at": "2026-12-17T09:03:00-05:00",
+    "source_url": "https://api.sorsa.io/playground/viral-tweets",
+    "status": "unavailable",
+    "influence": "Sorsa unavailable topic form only fallback Brad X observe and boards",
+    "moments": [],
+    "reason": "Sorsa topic form only no live ranked list, X observe-only frozen, fallback boards no fabricated read."
+   },
+   {
+    "board": "throk",
+    "read_at": "2026-12-17T09:03:00-05:00",
+    "source_url": "https://www.throk.ai/en",
+    "status": "ok",
+    "influence": "Throk cat rising pass-watch off-brand under 10K, kitty flat, vague premise kills",
+    "moments": [
+     {
+      "moment": "cat 213404 plus 7711 likes/hr rising",
+      "url": "https://www.throk.ai/en",
+      "metric_name": "likes_per_hr",
+      "metric_value": 7711,
+      "filter": "kill",
+      "filter_reason": "pass-watch off-brand animal under 10K"
+     }
+    ]
+   },
+   {
+    "board": "sortviral",
+    "read_at": "2026-12-17T09:03:00-05:00",
+    "source_url": "https://www.sortviral.com/",
+    "status": "free_limit",
+    "influence": "SortViral extension unavailable fallback Vosscore Trenmo",
+    "moments": [],
+    "reason": "SortViral Chrome extension only no public board Aug example stale, fallback Vosscore Trenmo no fabricated read."
+   },
+   {
+    "board": "eden",
+    "read_at": "2026-12-17T09:03:00-05:00",
+    "source_url": "https://eden.so/features/discover/",
+    "status": "free_limit",
+    "influence": "Eden login gated stale samples fallback Vosscore Trenmo Revid",
+    "moments": [],
+    "reason": "Eden Discover login app gated Sep18 samples stale calls unspent, fallback Vosscore Trenmo Revid no fabricated read."
+   }
+  ]
+ },
+ "search_terms": [
+  "jokic ja morant ejected",
+  "jokic kick morant fight",
+  "nuggets blazers ejection"
+ ],
+ "packaging_variant": "A BOTH TOSSED?! slim red band stacked Morant-Jokic grapple close plus Jokic face close",
+ "token_budget": {
+  "stage": "build",
+  "context_tokens": 6000,
+  "tier": "big",
+  "big_reason": "11:00 Lab slot pick script verdict gate judgment"
+ },
+ "rights": {
+  "arena": "NBA",
+  "offlist_cherie_yes_date": ""
+ },
+ "title": "Jokic and Ja Morant Both Got Ejected After One Kick",
+ "audio_mix": {
+  "source_under_vo_db": -26,
+  "measured": true
+ },
+ "audio_treatment": "source ducked volume 0.05 under VO (-26dB), raw grapple/crowd tease open at natural level",
+ "recognizability": {
+  "instantly_recognizable": true,
+  "route": "face",
+  "what": "Morant 1 nameplate grappling Jokic face close plus bench-crash scrum"
+ },
+ "youtube_url": "https://youtube.com/shorts/lXSUsOq4DD0",
+ "published_at": "2026-12-17T10:26:00-05:00",
+ "publish_note": "Produced Dec 17 2026 for 11:00 Lab slot daily_index=2, post-early trending-hard (spacing since ep96 06:45 ET >1h). NOT uploaded in this run. AI disclosure NO, no Ashley end-card."
+}
