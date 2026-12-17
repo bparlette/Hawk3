@@ -1,0 +1,574 @@
+{
+ "episode_id": "ep94",
+ "channel": "aidiaries",
+ "slot": "super_viral",
+ "format_id": "core",
+ "pair_id": "",
+ "sprint_n": null,
+ "voice": "avocado_v2:melody",
+ "real_footage_only": true,
+ "ai_disclosure": "NO",
+ "date_is_hook": false,
+ "rules_read_full": true,
+ "rules_read_files": [
+  "viralpress/PIPELINE.md top rules",
+  "viralpress/PAST-LEARNINGS.md",
+  "tools/gates/rules.json"
+ ],
+ "visuals_lead": {
+  "sound_off_pass": true,
+  "why_mesmerizing": "Muted first 2s toddler in pink snowsuit + grandma TWINS payoff + snow on mom hair, instantly readable family moment"
+ },
+ "thumbnail": {
+  "subject": "Toddler in pink snowsuit and grandma",
+  "scene": "Snow driveway TWINS payoff frame",
+  "instant_recognition": "Pink snowsuit toddler, snow-capped mom, grandma, headline TWINS",
+  "subject_bbox": [
+   0.05,
+   0.15,
+   0.95,
+   0.95
+  ],
+  "eyes_y_frac": 0.35,
+  "headline": "TWINS?!",
+  "accent_words": [
+   "TWINS"
+  ],
+  "accent_is_proper_name": false,
+  "variant": "A",
+  "frame_source": "https://www.youtube.com/shorts/Q4MXu2-76yw",
+  "frame_timestamp_s": 8.8,
+  "first_frame_is_thumbnail": true
+ },
+ "caption": {
+  "panel_y_frac": [
+   0.0625,
+   1.0
+  ],
+  "caption_y_frac": [
+   0.86,
+   0.93
+  ],
+  "panel_coverage_frac": 0.9375
+ },
+ "footage_payoff": {
+  "footage_type": "payoff",
+  "mrbeast_trailer": false,
+  "has_payoff_clip": true,
+  "payoff_fact": "Grandma yells twins after toddler puts snow on mom hair",
+  "payoff_evidence": "Source 7.6-10.8s TWINS text and grandma reaction, ViralShooter 394K views/hr",
+  "sources": [
+   {
+    "url_or_file": "https://www.youtube.com/shorts/Q4MXu2-76yw",
+    "width": 1080,
+    "height": 1920,
+    "bitrate_mbps": 3.43,
+    "upscale_factor": 1.0,
+    "crop_width_px": 1080,
+    "panel_width_px": 1080,
+    "already_vertical": true,
+    "manufactured_zoom": false,
+    "reduced_panel": false
+   }
+  ]
+ },
+ "storytelling": {
+  "energy": "pardon_interruption_funny_rage_bait",
+  "opening_line": "Grandma just exposed the whole family tree in one word.",
+  "opening_type": "accusation",
+  "recent_openings_checked": [
+   "Rock unveils wax Kevin revenge one night after Mini Rock",
+   "36 Rockettes fall like dominoes precision or trust",
+   "Steven Adams pocket pick on Brunson"
+  ],
+  "unique_opening": "Accusation opening about grandma exposing family tree, unlike Hart revenge, Rockettes domino, Adams pocket pick openings",
+  "story_angle": "Toddler snow cap makes mom and grandma twins, genetics verdict",
+  "structure_beats": [
+   "raw TWINS payoff",
+   "snow dump receipt",
+   "matching caps verdict",
+   "three generations fight"
+  ],
+  "current_news_connection": "Christmas snow family moment surging on ViralShooter tonight Dec 16, family category gaining on TikTok Revid",
+  "current_slang_terms": [
+   "no cap",
+   "speedrun"
+  ],
+  "rage_bait_verdict": "Is Mom becoming Grandma already, or did the toddler just speedrun three generations?"
+ },
+ "primary_surface": "youtube",
+ "length_reason": "",
+ "hook": {
+  "hook_3s": "TWINS payoff toddler grandma snow",
+  "beat_7s": "Toddler dumps snow on mom hair"
+ },
+ "daily_index": 6,
+ "exceptional_reason": "Super-viral sixth Dec 16: ViralShooter 393752 views/hr rising, outlier 104x, Cherie do it now; coaster and Chipotle killed AI/CGI real-footage gate",
+ "merge_with": "",
+ "merge_tease_both_opening": "",
+ "merge_transition_check": "",
+ "cast": [
+  "Toddler",
+  "Mom",
+  "Grandma"
+ ],
+ "segments": [
+  {
+   "start_s": 0.0,
+   "end_s": 2.0,
+   "vo_text": "[raw TWINS]",
+   "named_people": [],
+   "on_screen_people": [
+    "Toddler",
+    "Mom",
+    "Grandma"
+   ],
+   "framing": "both_people_wide",
+   "subject_bbox": [
+    0.05,
+    0.12,
+    0.95,
+    0.97
+   ],
+   "subject_count": 3,
+   "event_match": true,
+   "src": "source.webm",
+   "src_start": 8.8,
+   "src_end": 10.8,
+   "kind": "raw"
+  },
+  {
+   "start_s": 2.0,
+   "end_s": 6.57,
+   "vo_text": "Grandma just exposed the whole family tree in one word.",
+   "named_people": [],
+   "on_screen_people": [
+    "Toddler",
+    "Mom",
+    "Grandma"
+   ],
+   "framing": "both_people_wide",
+   "subject_bbox": [
+    0.05,
+    0.12,
+    0.95,
+    0.97
+   ],
+   "subject_count": 3,
+   "event_match": true,
+   "src": "source.webm",
+   "src_start": 6.336875,
+   "src_end": 10.9,
+   "kind": "vo"
+  },
+  {
+   "start_s": 6.57,
+   "end_s": 12.02,
+   "vo_text": "Toddler dumps snow on Mom's hair, dead serious, like she's finishing the look.",
+   "named_people": [],
+   "on_screen_people": [
+    "Toddler",
+    "Mom",
+    "Grandma"
+   ],
+   "framing": "both_people_wide",
+   "subject_bbox": [
+    0.05,
+    0.12,
+    0.95,
+    0.97
+   ],
+   "subject_count": 3,
+   "event_match": true,
+   "src": "source.webm",
+   "src_start": 0.2,
+   "src_end": 5.1000000000000005,
+   "kind": "vo"
+  },
+  {
+   "start_s": 12.02,
+   "end_s": 18.8,
+   "vo_text": "Then Grandma sees the matching snow caps and yells, twins. No cap, genetics is undefeated.",
+   "named_people": [],
+   "on_screen_people": [
+    "Toddler",
+    "Mom",
+    "Grandma"
+   ],
+   "framing": "both_people_wide",
+   "subject_bbox": [
+    0.05,
+    0.12,
+    0.95,
+    0.97
+   ],
+   "subject_count": 3,
+   "event_match": true,
+   "src": "source.webm",
+   "src_start": 4.165457999999999,
+   "src_end": 9.065458,
+   "kind": "vo"
+  },
+  {
+   "start_s": 18.8,
+   "end_s": 25.87,
+   "vo_text": "Is Mom becoming Grandma already, or did the toddler just speedrun three generations? Fight below.",
+   "named_people": [],
+   "on_screen_people": [
+    "Toddler",
+    "Mom",
+    "Grandma"
+   ],
+   "framing": "both_people_wide",
+   "subject_bbox": [
+    0.05,
+    0.12,
+    0.95,
+    0.97
+   ],
+   "subject_count": 3,
+   "event_match": true,
+   "src": "source.webm",
+   "src_start": 3.83925,
+   "src_end": 8.73925,
+   "kind": "vo"
+  }
+ ],
+ "verify_sheet": {
+  "viewed": true,
+  "includes_first_3s": true,
+  "includes_transition": true,
+  "includes_second_half": true
+ },
+ "merge_tease": {
+  "window_end_s": 3.0,
+  "stories": [
+   {
+    "story": "FILL story one",
+    "start_s": 0,
+    "end_s": 1.5,
+    "named_people": [
+     "FILL"
+    ],
+    "shown_people": [
+     "FILL"
+    ],
+    "frame_evidence": "FILL verify-sheet timestamp"
+   },
+   {
+    "story": "FILL story two",
+    "start_s": 1.5,
+    "end_s": 3.0,
+    "named_people": [
+     "FILL"
+    ],
+    "shown_people": [
+     "FILL"
+    ],
+    "frame_evidence": "FILL verify-sheet timestamp"
+   }
+  ]
+ },
+ "transitions": [
+  {
+   "at_s": 2.0,
+   "frame_by_frame_checked": true,
+   "black_frames": 0,
+   "freeze_frames": 0,
+   "av_offset_frames": 0
+  },
+  {
+   "at_s": 6.57,
+   "frame_by_frame_checked": true,
+   "black_frames": 0,
+   "freeze_frames": 0,
+   "av_offset_frames": 0
+  },
+  {
+   "at_s": 12.02,
+   "frame_by_frame_checked": true,
+   "black_frames": 0,
+   "freeze_frames": 0,
+   "av_offset_frames": 0
+  },
+  {
+   "at_s": 18.8,
+   "frame_by_frame_checked": true,
+   "black_frames": 0,
+   "freeze_frames": 0,
+   "av_offset_frames": 0
+  }
+ ],
+ "pick_record": {
+  "decided_at": "2026-12-16T23:02:00-05:00",
+  "pick_moment": "Off-brand mesmerizing twin snow moment super-viral sixth, coaster AI killed, Chipotle CGI killed",
+  "tiktok_influence": "Brad 22:54 Rockettes 20.7K likes/hr accel shipped ep92, overtime 20.8K rights-held; Moth 23:02 Rockettes likes 208.7K plays 2.6M about 19K likes/hr. TikTok family category +875K/24h Revid supports family snow moment; no TikTok moment displaces 394K/hr YouTube board winner.",
+  "past_learnings_cited": [
+   "tiktok-depth-not-topics",
+   "visuals-before-velocity",
+   "trailer-payoff-not-premise",
+   "no-template-pardon-interruption",
+   "off-brand-mesmerizing-allowed",
+   "super-viral-over-five",
+   "viralshooter-hourly-velocity",
+   "clipshort-us-48h-outlier-30d",
+   "external-boards-hourly",
+   "stats-lead-channel-filter",
+   "instant-recognizability-gate",
+   "visuals-lead-sound-off",
+   "audio-ducking-under-vo",
+   "ypp-tier1-first-originality"
+  ],
+  "fifth_video_top_two": {
+   "shown_to_cherie": false,
+   "shown_at": "FILL ISO ET shown to Cherie (<= decided_at)",
+   "advice": "FILL advice first",
+   "cherie_decision": "FILL her choice; no decision = hold/skip 5th, never publish unshown",
+   "options": [
+    {
+     "moment": "FILL option 1",
+     "url": "FILL direct link to existing video",
+     "visual_score": null
+    },
+    {
+     "moment": "FILL option 2",
+     "url": "FILL direct link to existing video",
+     "visual_score": null
+    }
+   ]
+  },
+  "visual_first": {
+   "chosen_visual_score": 8,
+   "sound_off_pass": true,
+   "boring_footage": false,
+   "rank_basis": "gate>stats>channel",
+   "comparison": "visual8 real twin payoff 394K/hr pass; coaster visual9 AI-generated kill real-footage; Chipotle CGI/low-res kill",
+   "runner_up_visual_score": 9
+  },
+  "tiktok_reads": [
+   {
+    "reader": "brad",
+    "surface": "discover",
+    "read_at": "2026-12-16T22:54:00-05:00",
+    "moments": [
+     {
+      "moment": "Rockettes Toy Soldier fall likes 207K",
+      "delta_hr": 20700,
+      "prior_delta_hr": 18500,
+      "total": 207000,
+      "age_h": 25,
+      "url_or_search_term": "https://www.tiktok.com/@claircionna/video/7719738262444690718"
+     },
+     {
+      "moment": "@overtime Beast promo likes 323.5K",
+      "delta_hr": 20800,
+      "prior_delta_hr": 18000,
+      "total": 323500,
+      "age_h": 30,
+      "url_or_search_term": "@overtime TikTok Brad TRENDING 22:54 ET"
+     }
+    ]
+   },
+   {
+    "reader": "moth",
+    "surface": "search",
+    "read_at": "2026-12-16T23:02:00-05:00",
+    "moments": [
+     {
+      "moment": "Rockettes Toy Soldier fall likes 208.7K plays 2.6M",
+      "delta_hr": 19000,
+      "prior_delta_hr": 15700,
+      "total": 2600000,
+      "age_h": 25.2,
+      "url_or_search_term": "https://www.tiktok.com/@claircionna/video/7719738262444690718"
+     }
+    ]
+   }
+  ],
+  "off_brand": true,
+  "off_brand_justification": "Universal mesmerizing family snow moment, real footage, original Melody verdict, views count same for monetization sprint",
+  "viralshooter_read": {
+   "read_at": "2026-12-16T22:58:00-05:00",
+   "source_url": "https://viralshooter.com/trending-youtube-shorts",
+   "influence": "Coaster 1.127M/hr killed AI-generated real-footage gate, Chipotle 543K/hr CGI kill, twin 394K/hr real payoff pass super-viral sixth",
+   "moments": [
+    {
+     "moment": "Riding Prehistoric Era Roller Coaster",
+     "url": "https://www.youtube.com/shorts/DBP4LkBxo1I",
+     "views_per_hr": 1127032,
+     "total": 1224773,
+     "age_h": 2,
+     "filter": "kill",
+     "filter_reason": "AI-generated surreal POV, real footage only brand rule",
+     "outlier_ratio_30d": 15.2,
+     "outlier_basis": "board channel usual multiple"
+    },
+    {
+     "moment": "Chipotle hack Speed McQueen",
+     "url": "https://www.youtube.com/shorts/TycD9kh-sHk",
+     "views_per_hr": 543000,
+     "total": 2000000,
+     "age_h": 12,
+     "filter": "kill",
+     "filter_reason": "CGI Zack D animation mixed, 360px low quality",
+     "outlier_ratio_30d": 10,
+     "outlier_basis": "board ramping estimate"
+    },
+    {
+     "moment": "She really thought there were two of them",
+     "url": "https://www.youtube.com/shorts/Q4MXu2-76yw",
+     "views_per_hr": 393752,
+     "total": 565304,
+     "age_h": 3,
+     "filter": "pass",
+     "filter_reason": "real family snow payoff instantly readable off-brand mesmerizing",
+     "outlier_ratio_30d": 104.2,
+     "outlier_basis": "board channel usual multiple"
+    }
+   ]
+  },
+  "clipshort_read": {
+   "read_at": "2026-12-16T22:58:00-05:00",
+   "source_url": "https://www.clip-short.com/trending/youtube-shorts-today/united-states",
+   "influence": "Clip-Short US 48h older totals, no fresh current velocity displaces twin 394K/hr",
+   "moments": [
+    {
+     "moment": "Mud-baked pomfret",
+     "url": "https://www.clip-short.com/trending/youtube-shorts-today/united-states",
+     "total": 27700000,
+     "age_h": 48,
+     "outlier_ratio_30d": 90,
+     "outlier_basis": "estimated vs channel usual board total",
+     "filter": "kill",
+     "filter_reason": "48h average not current velocity"
+    },
+    {
+     "moment": "Dude Perfect routine AGAIN",
+     "url": "https://www.clip-short.com/trending/youtube-shorts-today/united-states",
+     "total": 21200000,
+     "age_h": 48,
+     "outlier_ratio_30d": 60,
+     "outlier_basis": "estimated vs channel usual board total",
+     "filter": "kill",
+     "filter_reason": "demand only current velocity unproven"
+    },
+    {
+     "moment": "Narnia trailer",
+     "url": "https://www.clip-short.com/trending/youtube-shorts-today/united-states",
+     "total": 21900000,
+     "age_h": 35,
+     "outlier_ratio_30d": 25,
+     "outlier_basis": "estimated vs channel usual",
+     "filter": "kill",
+     "filter_reason": "trailer already covered"
+    }
+   ]
+  },
+  "external_boards": [
+   {
+    "board": "revid",
+    "read_at": "2026-12-16T22:58:00-05:00",
+    "source_url": "https://www.revid.ai/tiktok-viral-trends-today",
+    "status": "ok",
+    "influence": "Revid family +875K/24h supports twin family moment, borek food kill",
+    "moments": [
+     {
+      "moment": "Borek cooking +4.5M/24h",
+      "url": "https://www.revid.ai/tiktok-viral-trends-today",
+      "metric_name": "views_gain_24h",
+      "metric_value": 4500000,
+      "filter": "kill",
+      "filter_reason": "food no payoff moment for flagship tonight"
+     }
+    ]
+   },
+   {
+    "board": "vosscore",
+    "read_at": "2026-12-16T22:58:00-05:00",
+    "source_url": "https://vosscore.com/en/explore?platform=tiktok",
+    "status": "free_limit",
+    "influence": "Vosscore free limit fallback ViralShooter outlier",
+    "moments": [],
+    "reason": "Vosscore free analyses rationed tonight, fallback ViralShooter views/hr and outlier read, no fabricated read."
+   },
+   {
+    "board": "trenmo",
+    "read_at": "2026-12-16T22:58:00-05:00",
+    "source_url": "https://trenmo.app/outlier-finder",
+    "status": "free_limit",
+    "influence": "Trenmo credits rationed fallback ViralShooter",
+    "moments": [],
+    "reason": "Trenmo agent search credits rationed free tier, fallback ViralShooter outlier multiple, no fabricated read."
+   },
+   {
+    "board": "sorsa",
+    "read_at": "2026-12-16T22:58:00-05:00",
+    "source_url": "https://api.sorsa.io/playground/viral-tweets",
+    "status": "unavailable",
+    "influence": "Sorsa X observe-only frozen fallback boards",
+    "moments": [],
+    "reason": "Sorsa interactive X query unavailable and X posting frozen, fallback ViralShooter and Revid, no fabricated read."
+   },
+   {
+    "board": "throk",
+    "read_at": "2026-12-16T22:58:00-05:00",
+    "source_url": "https://www.throk.ai/en/stats",
+    "status": "free_limit",
+    "influence": "Throk credits rationed fallback Revid",
+    "moments": [],
+    "reason": "Throk free credits rationed tonight, fallback Revid TikTok gain read, no fabricated read."
+   },
+   {
+    "board": "sortviral",
+    "read_at": "2026-12-16T22:58:00-05:00",
+    "source_url": "https://www.sortviral.com/",
+    "status": "free_limit",
+    "influence": "SortViral extension unavailable fallback ViralShooter",
+    "moments": [],
+    "reason": "SortViral Chrome extension not installed in this lane, fallback ViralShooter outlier read, no fabricated read."
+   },
+   {
+    "board": "eden",
+    "read_at": "2026-12-16T22:58:00-05:00",
+    "source_url": "https://eden.so/features/discover/",
+    "status": "free_limit",
+    "influence": "Eden free calls rationed fallback boards",
+    "moments": [],
+    "reason": "Eden free research calls rationed and login gated, fallback ViralShooter Revid Clip-Short, no fabricated read."
+   }
+  ]
+ },
+ "search_terms": [
+  "twins grandma snow toddler",
+  "mom becoming grandma",
+  "funny family snow moment"
+ ],
+ "packaging_variant": "A TWINS slim red band",
+ "token_budget": {
+  "stage": "build",
+  "context_tokens": 6000,
+  "tier": "big",
+  "big_reason": "super-viral sixth pick script verdict gate judgment"
+ },
+ "rights": {
+  "arena": "",
+  "offlist_cherie_yes_date": ""
+ },
+ "super_viral_evidence": {
+  "basis": "delta_hr",
+  "value": 393752,
+  "moment_url": "https://www.youtube.com/shorts/Q4MXu2-76yw",
+  "read_at": "2026-12-16T22:58:00-05:00"
+ },
+ "audio_mix": {
+  "source_under_vo_db": -24,
+  "measured": true
+ },
+ "recognizability": {
+  "instantly_recognizable": true,
+  "route": "scene",
+  "what": "toddler pink snowsuit snow mom grandma TWINS"
+ },
+ "audio_treatment": "source ducked volume 0.05 under VO, raw payoff open",
+ "title": "1 Word From Grandma: Twins in the Snow"
+}

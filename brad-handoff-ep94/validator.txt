@@ -1,0 +1,5 @@
+WARN [title] thumbnail subject 'Toddler in pink snowsuit and grandma' not named in title
+WARN [thumbnail] bottom row near-black (black bar?)
+WARN [thumbnail] no face-detector on box: subject identity = manifest attestation + verify-sheet visual check (must be viewed, not assumed)
+WARN [rights] ranges over 5s present [10.75] — confirm they are timeline, not source windows
+PASS . (0 fail, 4 warn, 7 pass)

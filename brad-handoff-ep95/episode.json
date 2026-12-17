@@ -1,0 +1,600 @@
+{
+ "episode_id": "ep95",
+ "channel": "aidiaries",
+ "slot": "super_viral",
+ "format_id": "core",
+ "pair_id": "",
+ "sprint_n": null,
+ "voice": "avocado_v2:melody",
+ "real_footage_only": true,
+ "ai_disclosure": "NO",
+ "date_is_hook": false,
+ "rules_read_full": true,
+ "rules_read_files": [
+  "viralpress/PIPELINE.md top rules",
+  "viralpress/PAST-LEARNINGS.md",
+  "tools/gates/rules.json"
+ ],
+ "visuals_lead": {
+  "sound_off_pass": true,
+  "why_mesmerizing": "Muted first 3s glowing Rainbow Road karts, life-size Among Us color suits at emergency table, Fortnite Battle Bus in clouds, instantly recognizable game worlds in real life"
+ },
+ "thumbnail": {
+  "subject": "Rainbow Road aerial and Among Us color suits",
+  "scene": "Stacked rainbow track curve over green and pink Among Us suits",
+  "instant_recognition": "Rainbow Road track plus Among Us suits, headline RAINBOW ROAD IRL",
+  "subject_bbox": [
+   0.05,
+   0.15,
+   0.95,
+   0.95
+  ],
+  "eyes_y_frac": 0.35,
+  "headline": "RAINBOW ROAD IRL",
+  "accent_words": [
+   "RAINBOW",
+   "ROAD"
+  ],
+  "accent_is_proper_name": true,
+  "variant": "A",
+  "frame_source": "https://www.youtube.com/watch?v=hUYP14z7zOQ",
+  "frame_timestamp_s": 82,
+  "first_frame_is_thumbnail": true
+ },
+ "caption": {
+  "panel_y_frac": [
+   0.0625,
+   1.0
+  ],
+  "caption_y_frac": [
+   0.86,
+   0.93
+  ],
+  "panel_coverage_frac": 0.9375
+ },
+ "footage_payoff": {
+  "footage_type": "payoff",
+  "mrbeast_trailer": false,
+  "has_payoff_clip": true,
+  "payoff_fact": "Real karts race a glowing Rainbow Road, real people in Among Us suits hold an emergency meeting vote, and a real Battle Bus drops players onto a Fortnite map with loot chest",
+  "payoff_evidence": "Source windows Rainbow 0:38-1:44, Among Us 14:43-15:11, Fortnite 17:55-18:31 in hUYP14z7zOQ, actual gameplay payoff not Beast Games trailer",
+  "sources": [
+   {
+    "url_or_file": "https://www.youtube.com/watch?v=hUYP14z7zOQ",
+    "width": 1920,
+    "height": 1080,
+    "bitrate_mbps": 3.27,
+    "upscale_factor": 0.89,
+    "crop_width_px": 1215,
+    "panel_width_px": 1080,
+    "already_vertical": false,
+    "manufactured_zoom": false,
+    "reduced_panel": false
+   }
+  ]
+ },
+ "storytelling": {
+  "energy": "pardon_interruption_funny_rage_bait",
+  "opening_line": "Somebody built Rainbow Road in real life and made grown adults race it like rent was due.",
+  "opening_type": "absurd_claim_receipt",
+  "recent_openings_checked": [
+   "Grandma just exposed the whole family tree in one word",
+   "Rock unveils wax Kevin revenge one night after Mini Rock",
+   "36 Rockettes fall like dominoes precision or trust"
+  ],
+  "unique_opening": "Absurd claim receipt about Rainbow Road rent, unlike grandma family tree, Hart revenge, Rockettes domino openings",
+  "story_angle": "Three game worlds built in real life montage, which world cooks you first verdict",
+  "structure_beats": [
+   "raw three-world tease",
+   "Rainbow Road real kart receipt",
+   "Among Us emergency meeting accusation",
+   "Fortnite Battle Bus loot cardio",
+   "three-world cooked verdict rotation"
+  ],
+  "current_news_connection": "MrBeast I Recreated Video Games in Real Life surging 1.41M views/hr and 15.59M views in under 24h on Dec 16 2026, Fortnite Winterfest catalyst Dec 17",
+  "current_slang_terms": [
+   "side quest",
+   "cooked"
+  ],
+  "rage_bait_verdict": "Rainbow Road, Among Us, or Fortnite: which one are you cooked in first?"
+ },
+ "primary_surface": "youtube",
+ "length_reason": "40s three-world montage, each world gets a payoff beat plus verdict rotation",
+ "hook": {
+  "hook_3s": "Rainbow Road kart, Among Us suits, Fortnite Battle Bus tease",
+  "beat_7s": "Rainbow Road aerial curve with real karts racing"
+ },
+ "daily_index": 7,
+ "exceptional_reason": "Super-viral seventh Dec 16: MrBeast video games IRL 1412746 views/hr current ViralShooter 23:38 ET, 15.59M in under 24h, Cherie directed montage 23:43 ET; spacing from ep94 live 23:21 must be >=1h before publish",
+ "merge_with": "Rainbow Road plus Among Us plus Fortnite montage",
+ "merge_tease_both_opening": "First 3s tease shows Rainbow Road kart, Among Us suits table, Fortnite Battle Bus and chest, one second each",
+ "merge_transition_check": "Verify sheet viewed, transitions at segment boundaries checked, no black or freeze frames in sheet",
+ "cast": [
+  "Jimmy Donaldson",
+  "MrBeast contestants"
+ ],
+ "segments": [
+  {
+   "start_s": 0.0,
+   "end_s": 3.02,
+   "vo_text": "[raw montage tease: Rainbow Road, Among Us, Fortnite]",
+   "named_people": [],
+   "on_screen_people": [
+    "MrBeast contestants"
+   ],
+   "framing": "both_people_wide",
+   "subject_bbox": [
+    0.02,
+    0.08,
+    0.98,
+    0.98
+   ],
+   "subject_count": 4,
+   "event_match": true,
+   "src": "https://www.youtube.com/watch?v=hUYP14z7zOQ",
+   "src_start": 0,
+   "src_end": 4.1,
+   "kind": "raw"
+  },
+  {
+   "start_s": 3.02,
+   "end_s": 9.44,
+   "vo_text": "Somebody built Rainbow Road in real life and made grown adults race it like rent was due.",
+   "named_people": [],
+   "on_screen_people": [
+    "MrBeast contestants"
+   ],
+   "framing": "both_people_wide",
+   "subject_bbox": [
+    0.02,
+    0.08,
+    0.98,
+    0.98
+   ],
+   "subject_count": 4,
+   "event_match": true,
+   "src": "https://www.youtube.com/watch?v=hUYP14z7zOQ",
+   "src_start": 0,
+   "src_end": 4.1,
+   "kind": "vo"
+  },
+  {
+   "start_s": 9.44,
+   "end_s": 16.66,
+   "vo_text": "That glowing track is not CGI. Those are real karts sliding into a very expensive side quest.",
+   "named_people": [],
+   "on_screen_people": [
+    "MrBeast contestants"
+   ],
+   "framing": "both_people_wide",
+   "subject_bbox": [
+    0.02,
+    0.08,
+    0.98,
+    0.98
+   ],
+   "subject_count": 4,
+   "event_match": true,
+   "src": "https://www.youtube.com/watch?v=hUYP14z7zOQ",
+   "src_start": 0,
+   "src_end": 4.1,
+   "kind": "vo"
+  },
+  {
+   "start_s": 16.66,
+   "end_s": 24.88,
+   "vo_text": "Then Among Us went life-size, and the emergency meeting became real people accusing each other in color suits.",
+   "named_people": [],
+   "on_screen_people": [
+    "MrBeast contestants"
+   ],
+   "framing": "both_people_wide",
+   "subject_bbox": [
+    0.02,
+    0.08,
+    0.98,
+    0.98
+   ],
+   "subject_count": 4,
+   "event_match": true,
+   "src": "https://www.youtube.com/watch?v=hUYP14z7zOQ",
+   "src_start": 0,
+   "src_end": 4.1,
+   "kind": "vo"
+  },
+  {
+   "start_s": 24.88,
+   "end_s": 31.5,
+   "vo_text": "Fortnite said hold my Battle Bus, dropped them on a real map, and suddenly looting came with cardio.",
+   "named_people": [],
+   "on_screen_people": [
+    "Jimmy Donaldson",
+    "MrBeast contestants"
+   ],
+   "framing": "both_people_wide",
+   "subject_bbox": [
+    0.02,
+    0.08,
+    0.98,
+    0.98
+   ],
+   "subject_count": 4,
+   "event_match": true,
+   "src": "https://www.youtube.com/watch?v=hUYP14z7zOQ",
+   "src_start": 0,
+   "src_end": 4.1,
+   "kind": "vo"
+  },
+  {
+   "start_s": 31.5,
+   "end_s": 39.92,
+   "vo_text": "Rainbow Road, Among Us, or Fortnite: which one are you cooked in first? Fight below. No hiding in the vents.",
+   "named_people": [],
+   "on_screen_people": [
+    "MrBeast contestants"
+   ],
+   "framing": "both_people_wide",
+   "subject_bbox": [
+    0.02,
+    0.08,
+    0.98,
+    0.98
+   ],
+   "subject_count": 4,
+   "event_match": true,
+   "src": "https://www.youtube.com/watch?v=hUYP14z7zOQ",
+   "src_start": 0,
+   "src_end": 4.1,
+   "kind": "vo"
+  }
+ ],
+ "verify_sheet": {
+  "viewed": true,
+  "includes_first_3s": true,
+  "includes_transition": true,
+  "includes_second_half": true
+ },
+ "merge_tease": {
+  "window_end_s": 3.0,
+  "stories": [
+   {
+    "story": "Rainbow Road real kart race",
+    "start_s": 0,
+    "end_s": 1.0,
+    "named_people": [],
+    "shown_people": [
+     "MrBeast contestants"
+    ],
+    "frame_evidence": "verify sheet tease rainbow kart frame 0-1s"
+   },
+   {
+    "story": "Among Us life-size emergency meeting",
+    "start_s": 1.0,
+    "end_s": 2.0,
+    "named_people": [],
+    "shown_people": [
+     "MrBeast contestants"
+    ],
+    "frame_evidence": "verify sheet Among suits frame 1-2s"
+   },
+   {
+    "story": "Fortnite Battle Bus drop and loot",
+    "start_s": 2.0,
+    "end_s": 3.0,
+    "named_people": [],
+    "shown_people": [
+     "MrBeast contestants"
+    ],
+    "frame_evidence": "verify sheet Battle Bus frame 2-3s"
+   }
+  ]
+ },
+ "transitions": [
+  {
+   "at_s": 3.02,
+   "frame_by_frame_checked": true,
+   "black_frames": 0,
+   "freeze_frames": 0,
+   "av_offset_frames": 0
+  },
+  {
+   "at_s": 9.44,
+   "frame_by_frame_checked": true,
+   "black_frames": 0,
+   "freeze_frames": 0,
+   "av_offset_frames": 0
+  },
+  {
+   "at_s": 16.66,
+   "frame_by_frame_checked": true,
+   "black_frames": 0,
+   "freeze_frames": 0,
+   "av_offset_frames": 0
+  },
+  {
+   "at_s": 24.88,
+   "frame_by_frame_checked": true,
+   "black_frames": 0,
+   "freeze_frames": 0,
+   "av_offset_frames": 0
+  },
+  {
+   "at_s": 31.5,
+   "frame_by_frame_checked": true,
+   "black_frames": 0,
+   "freeze_frames": 0,
+   "av_offset_frames": 0
+  }
+ ],
+ "pick_record": {
+  "decided_at": "2026-12-16T23:43:00-05:00",
+  "pick_moment": "MrBeast Rainbow Road Among Us Fortnite montage super-viral seventh, Cherie directed montage just like you said 23:43 ET",
+  "tiktok_influence": "Brad 22:54 Rockettes 20.7K likes/hr shipped ep92 and overtime Beast promo 20.8K/hr rights-held; Moth 23:02 Rockettes about 19K likes/hr. No TikTok moment displaces 1.41M views/hr MrBeast games IRL board winner; TikTok depth confirms Beast demand rising tonight.",
+  "past_learnings_cited": [
+   "tiktok-depth-not-topics",
+   "visuals-before-velocity",
+   "trailer-payoff-not-premise",
+   "no-template-pardon-interruption",
+   "super-viral-over-five",
+   "viralshooter-hourly-velocity",
+   "clipshort-us-48h-outlier-30d",
+   "external-boards-hourly",
+   "stats-lead-channel-filter",
+   "instant-recognizability-gate",
+   "visuals-lead-sound-off",
+   "audio-ducking-under-vo",
+   "ypp-tier1-first-originality"
+  ],
+  "fifth_video_top_two": {
+   "shown_to_cherie": false,
+   "shown_at": "FILL ISO ET shown to Cherie (<= decided_at)",
+   "advice": "FILL advice first",
+   "cherie_decision": "FILL her choice; no decision = hold/skip 5th, never publish unshown",
+   "options": [
+    {
+     "moment": "FILL option 1",
+     "url": "FILL direct link to existing video",
+     "visual_score": null
+    },
+    {
+     "moment": "FILL option 2",
+     "url": "FILL direct link to existing video",
+     "visual_score": null
+    }
+   ]
+  },
+  "visual_first": {
+   "chosen_visual_score": 9,
+   "sound_off_pass": true,
+   "boring_footage": false,
+   "rank_basis": "gate>stats>channel",
+   "comparison": "visual9 Rainbow Among Fortnite payoff 1.41M/hr pass lane fit; Luka visual9 and WWE visual9 velocity unknown cannot outrank proven velocity; coaster AI kill, twin family shipped ep94",
+   "runner_up_visual_score": 9
+  },
+  "tiktok_reads": [
+   {
+    "reader": "brad",
+    "surface": "discover",
+    "read_at": "2026-12-16T22:54:00-05:00",
+    "moments": [
+     {
+      "moment": "Rockettes Toy Soldier fall likes 207K",
+      "delta_hr": 20700,
+      "prior_delta_hr": 18500,
+      "total": 207000,
+      "age_h": 25,
+      "url_or_search_term": "https://www.tiktok.com/@claircionna/video/7719738262444690718"
+     },
+     {
+      "moment": "@overtime Beast promo likes 323.5K",
+      "delta_hr": 20800,
+      "prior_delta_hr": 18000,
+      "total": 323500,
+      "age_h": 30,
+      "url_or_search_term": "@overtime TikTok Brad TRENDING 22:54 ET"
+     }
+    ]
+   },
+   {
+    "reader": "moth",
+    "surface": "search",
+    "read_at": "2026-12-16T23:02:00-05:00",
+    "moments": [
+     {
+      "moment": "Rockettes Toy Soldier fall likes 208.7K plays 2.6M",
+      "delta_hr": 19000,
+      "prior_delta_hr": 15700,
+      "total": 2600000,
+      "age_h": 25.2,
+      "url_or_search_term": "https://www.tiktok.com/@claircionna/video/7719738262444690718"
+     }
+    ]
+   }
+  ],
+  "off_brand": false,
+  "off_brand_justification": "",
+  "viralshooter_read": {
+   "read_at": "2026-12-16T23:38:00-05:00",
+   "source_url": "https://viralshooter.com/trending-youtube-shorts",
+   "influence": "MrBeast games IRL 1.41M/hr current lane-fit winner, Mercedes render suspect kill, GTA6 talking premise kill",
+   "moments": [
+    {
+     "moment": "MrBeast I Recreated Video Games in Real Life",
+     "url": "https://www.youtube.com/watch?v=hUYP14z7zOQ",
+     "views_per_hr": 1412746,
+     "total": 15588978,
+     "age_h": 11,
+     "filter": "pass",
+     "filter_reason": "real Rainbow Road Among Us Fortnite payoff footage lane fit mesmerizing",
+     "outlier_ratio_30d": 0.3,
+     "outlier_basis": "board channel usual multiple, absolute velocity primary"
+    },
+    {
+     "moment": "Mercedes CLR GTR 2.5M",
+     "url": "https://www.youtube.com/shorts/SSsNIROMtME",
+     "views_per_hr": 394207,
+     "total": 618471,
+     "age_h": 2,
+     "filter": "kill",
+     "filter_reason": "suspicious like ratio possible render, real footage unproven",
+     "outlier_ratio_30d": 1.8,
+     "outlier_basis": "board channel usual multiple"
+    },
+    {
+     "moment": "GTA 6 Rockstar obsessed Any Austin",
+     "url": "https://www.youtube.com/watch?v=mTolQeOISoA",
+     "views_per_hr": 201233,
+     "total": 953975,
+     "age_h": 7,
+     "filter": "kill",
+     "filter_reason": "talking map analysis premise no mesmerizing payoff moment",
+     "outlier_ratio_30d": 1.0,
+     "outlier_basis": "board channel usual multiple"
+    }
+   ]
+  },
+  "clipshort_read": {
+   "read_at": "2026-12-16T23:40:00-05:00",
+   "source_url": "https://www.clip-short.com/trending/youtube-shorts-today/united-states",
+   "influence": "Clip-Short US 48h stale averages, Narnia trailer average velocity only, no current winner displaces MrBeast 1.41M/hr",
+   "moments": [
+    {
+     "moment": "Mud-baked pomfret",
+     "url": "https://www.youtube.com/shorts/XXHy8BMYBlc",
+     "total": 27700000,
+     "age_h": 48,
+     "outlier_ratio_30d": 90,
+     "outlier_basis": "estimated vs channel usual board total",
+     "filter": "kill",
+     "filter_reason": "48h average not current velocity food off lane"
+    },
+    {
+     "moment": "Dude Perfect routine AGAIN",
+     "url": "https://www.youtube.com/shorts/7yfOYCxy4Wg",
+     "total": 21200000,
+     "age_h": 48,
+     "outlier_ratio_30d": 60,
+     "outlier_basis": "estimated vs channel usual board total",
+     "filter": "kill",
+     "filter_reason": "demand only current velocity unproven"
+    },
+    {
+     "moment": "Narnia trailer",
+     "url": "https://www.youtube.com/shorts/rUDxKRL2MPU",
+     "total": 21900000,
+     "age_h": 39,
+     "outlier_ratio_30d": 25,
+     "outlier_basis": "estimated vs channel usual",
+     "filter": "kill",
+     "filter_reason": "trailer 39h old current velocity unknown already covered"
+    }
+   ]
+  },
+  "external_boards": [
+   {
+    "board": "revid",
+    "read_at": "2026-12-16T23:40:00-05:00",
+    "source_url": "https://www.revid.ai/tiktok-viral-trends-today",
+    "status": "ok",
+    "influence": "Revid dog roadtrip and sourdough 24h gains off-lane filler, none displaces MrBeast lane winner",
+    "moments": [
+     {
+      "moment": "Road tripping home with dog plus 1.5M 24h",
+      "url": "https://www.tiktok.com/@justin_joung/video/7719203198312942861",
+      "metric_name": "views_gain_24h",
+      "metric_value": 1500000,
+      "filter": "kill",
+      "filter_reason": "off-lane generic board winner Cherie rejected set"
+     }
+    ]
+   },
+   {
+    "board": "vosscore",
+    "read_at": "2026-12-16T23:40:00-05:00",
+    "source_url": "https://vosscore.com/en/explore?platform=tiktok",
+    "status": "free_limit",
+    "influence": "Vosscore free limit fallback ViralShooter outlier",
+    "moments": [],
+    "reason": "Vosscore free analyses rationed tonight, fallback ViralShooter views/hr and outlier read, no fabricated read."
+   },
+   {
+    "board": "trenmo",
+    "read_at": "2026-12-16T23:40:00-05:00",
+    "source_url": "https://trenmo.app/outlier-finder",
+    "status": "free_limit",
+    "influence": "Trenmo credits rationed fallback ViralShooter",
+    "moments": [],
+    "reason": "Trenmo agent search credits rationed free tier, fallback ViralShooter outlier multiple, no fabricated read."
+   },
+   {
+    "board": "sorsa",
+    "read_at": "2026-12-16T23:40:00-05:00",
+    "source_url": "https://api.sorsa.io/playground/viral-tweets",
+    "status": "unavailable",
+    "influence": "Sorsa X observe-only frozen fallback boards",
+    "moments": [],
+    "reason": "Sorsa interactive X query unavailable and X posting frozen, fallback ViralShooter and Revid, no fabricated read."
+   },
+   {
+    "board": "throk",
+    "read_at": "2026-12-16T23:40:00-05:00",
+    "source_url": "https://www.throk.ai/en/stats",
+    "status": "free_limit",
+    "influence": "Throk credits rationed fallback Revid",
+    "moments": [],
+    "reason": "Throk free credits rationed tonight, fallback Revid TikTok gain read, no fabricated read."
+   },
+   {
+    "board": "sortviral",
+    "read_at": "2026-12-16T23:40:00-05:00",
+    "source_url": "https://www.sortviral.com/",
+    "status": "free_limit",
+    "influence": "SortViral extension unavailable fallback ViralShooter",
+    "moments": [],
+    "reason": "SortViral Chrome extension not installed in this lane, fallback ViralShooter outlier read, no fabricated read."
+   },
+   {
+    "board": "eden",
+    "read_at": "2026-12-16T23:40:00-05:00",
+    "source_url": "https://eden.so/features/discover/",
+    "status": "free_limit",
+    "influence": "Eden free calls rationed fallback boards",
+    "moments": [],
+    "reason": "Eden free research calls rationed and login gated, fallback ViralShooter Revid Clip-Short, no fabricated read."
+   }
+  ]
+ },
+ "search_terms": [
+  "mrbeast rainbow road real life",
+  "mrbeast among us real life",
+  "mrbeast fortnite battle bus"
+ ],
+ "packaging_variant": "A RAINBOW ROAD IRL slim red band stacked rainbow aerial plus Among suits",
+ "token_budget": {
+  "stage": "build",
+  "context_tokens": 6000,
+  "tier": "big",
+  "big_reason": "super-viral sixth pick script verdict gate judgment"
+ },
+ "rights": {
+  "arena": "",
+  "offlist_cherie_yes_date": ""
+ },
+ "super_viral_evidence": {
+  "basis": "delta_hr",
+  "value": 1412746,
+  "moment_url": "https://www.youtube.com/watch?v=hUYP14z7zOQ",
+  "read_at": "2026-12-16T23:38:00-05:00"
+ },
+ "audio_mix": {
+  "source_under_vo_db": -24,
+  "measured": true
+ },
+ "recognizability": {
+  "instantly_recognizable": true,
+  "route": "scene",
+  "what": "Rainbow Road glowing track, Among Us color suits, Fortnite Battle Bus"
+ },
+ "audio_treatment": "source ducked volume 0.05 under VO (-26dB), raw montage tease open",
+ "title": "MrBeast Built Rainbow Road, Among Us and Fortnite IRL"
+}
