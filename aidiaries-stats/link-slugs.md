@@ -605,3 +605,29 @@ Live status Dec 17: /book/ slugs live with older 2s interstitial redirect; insta
 | wax-yt-desc | https://aidiaries-1r6.pages.dev/yt/wax-yt-desc/ | https://www.youtube.com/@AiDiariesDaily/shorts | 0 |
 
 Parity slugs added Dec 17 16:26 ET: 528 new per-post slugs (AiDiaries ep68/ep69/ep70/wax/delaware/haaland/baby-rock/penn-state/lebron + Group Chat gc01-gc15 excl gc04; fb/tiktok/yt x comment/desc x Wreck/Hustle/Ride + per-post /yt/). Total slugs 596. Deploy of instant redirects pending Cloudflare Pages upload of rebuilt bundle.
+| fanny-pack-fb | https://aidiaries-1r6.pages.dev/book/fanny-pack-fb/ | https://a.co/d/0d7LZK1G | 0 |
+| hustle-fanny-pack-fb | https://aidiaries-1r6.pages.dev/book/hustle-fanny-pack-fb/ | https://a.co/d/0iSjF887 | 0 |
+| ride-fanny-pack-fb | https://aidiaries-1r6.pages.dev/book/ride-fanny-pack-fb/ | https://a.co/d/092TF3Vz | 0 |
+| fanny-pack-fb | https://aidiaries-1r6.pages.dev/yt/fanny-pack-fb/ | https://www.youtube.com/@AiDiariesDaily/shorts | 0 |
+| fanny-pack-fb-desc | https://aidiaries-1r6.pages.dev/book/fanny-pack-fb-desc/ | https://a.co/d/0d7LZK1G | 0 |
+| hustle-fanny-pack-fb-desc | https://aidiaries-1r6.pages.dev/book/hustle-fanny-pack-fb-desc/ | https://a.co/d/0iSjF887 | 0 |
+| ride-fanny-pack-fb-desc | https://aidiaries-1r6.pages.dev/book/ride-fanny-pack-fb-desc/ | https://a.co/d/092TF3Vz | 0 |
+| fanny-pack-fb-desc | https://aidiaries-1r6.pages.dev/yt/fanny-pack-fb-desc/ | https://www.youtube.com/@AiDiariesDaily/shorts | 0 |
+| fanny-pack-tiktok | https://aidiaries-1r6.pages.dev/book/fanny-pack-tiktok/ | https://a.co/d/0d7LZK1G | 0 |
+| hustle-fanny-pack-tiktok | https://aidiaries-1r6.pages.dev/book/hustle-fanny-pack-tiktok/ | https://a.co/d/0iSjF887 | 0 |
+| ride-fanny-pack-tiktok | https://aidiaries-1r6.pages.dev/book/ride-fanny-pack-tiktok/ | https://a.co/d/092TF3Vz | 0 |
+| fanny-pack-tiktok | https://aidiaries-1r6.pages.dev/yt/fanny-pack-tiktok/ | https://www.youtube.com/@AiDiariesDaily/shorts | 0 |
+| fanny-pack-tiktok-desc | https://aidiaries-1r6.pages.dev/book/fanny-pack-tiktok-desc/ | https://a.co/d/0d7LZK1G | 0 |
+| hustle-fanny-pack-tiktok-desc | https://aidiaries-1r6.pages.dev/book/hustle-fanny-pack-tiktok-desc/ | https://a.co/d/0iSjF887 | 0 |
+| ride-fanny-pack-tiktok-desc | https://aidiaries-1r6.pages.dev/book/ride-fanny-pack-tiktok-desc/ | https://a.co/d/092TF3Vz | 0 |
+| fanny-pack-tiktok-desc | https://aidiaries-1r6.pages.dev/yt/fanny-pack-tiktok-desc/ | https://www.youtube.com/@AiDiariesDaily/shorts | 0 |
+| fanny-pack-yt | https://aidiaries-1r6.pages.dev/book/fanny-pack-yt/ | https://a.co/d/0d7LZK1G | 0 |
+| hustle-fanny-pack-yt | https://aidiaries-1r6.pages.dev/book/hustle-fanny-pack-yt/ | https://a.co/d/0iSjF887 | 0 |
+| ride-fanny-pack-yt | https://aidiaries-1r6.pages.dev/book/ride-fanny-pack-yt/ | https://a.co/d/092TF3Vz | 0 |
+| fanny-pack-yt | https://aidiaries-1r6.pages.dev/yt/fanny-pack-yt/ | https://www.youtube.com/@AiDiariesDaily/shorts | 0 |
+| fanny-pack-yt-desc | https://aidiaries-1r6.pages.dev/book/fanny-pack-yt-desc/ | https://a.co/d/0d7LZK1G | 0 |
+| hustle-fanny-pack-yt-desc | https://aidiaries-1r6.pages.dev/book/hustle-fanny-pack-yt-desc/ | https://a.co/d/0iSjF887 | 0 |
+| ride-fanny-pack-yt-desc | https://aidiaries-1r6.pages.dev/book/ride-fanny-pack-yt-desc/ | https://a.co/d/092TF3Vz | 0 |
+| fanny-pack-yt-desc | https://aidiaries-1r6.pages.dev/yt/fanny-pack-yt-desc/ | https://www.youtube.com/@AiDiariesDaily/shorts | 0 |
+
+Fanny-pack slugs added Dec 17 18:35 ET: 24 per-post slugs (fb/tiktok/yt x comment/desc x Wreck/Hustle/Ride + per-post /yt/). Total slugs 620. Bundle rebuilt (624 files); deploy pending Cloudflare Pages browser upload (connector not_connected) — hold public use until live-verified.
