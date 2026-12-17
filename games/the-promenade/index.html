@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<link rel="icon" href="assets/hoop.png"><title>The Promenade — a painting you can walk through</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+html,body{width:100%;height:100%;overflow:hidden;background:#2b2f2c;font-family:Georgia,'Palatino Linotype',serif;color:#f3ead8;touch-action:none;overscroll-behavior:none}
+#cv{display:block;width:100vw;height:100dvh;touch-action:none}
+.overlay{position:fixed;inset:0;z-index:1200;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:24px 24px calc(40px + env(safe-area-inset-bottom));text-align:center;transition:opacity .7s,visibility .7s;background-size:cover;background-position:center}
+#menu{background-image:linear-gradient(180deg,rgba(20,24,22,.05) 35%,rgba(16,20,18,.88) 82%),url('assets/painting.webp')}
+#end h1{font-size:clamp(1.7rem,8.5vw,2.6rem)}
+#end{background:radial-gradient(circle at 50% 38%,rgba(30,34,30,.35),rgba(12,15,13,.9));justify-content:center}
+.overlay.hidden{opacity:0;visibility:hidden;pointer-events:none}
+.tag{font-family:system-ui,sans-serif;font-size:.68rem;letter-spacing:.34em;text-transform:uppercase;color:#e8c98a;text-shadow:0 2px 8px #000}
+h1{font-size:clamp(2.4rem,12vw,3.6rem);font-weight:400;letter-spacing:.14em;text-transform:uppercase;color:#f7efdb;text-shadow:0 4px 30px rgba(0,0,0,.7);line-height:1.1;margin:8px 0}
+.sub{font-style:italic;color:#e9dcc0;max-width:340px;line-height:1.5;text-shadow:0 2px 10px #000;margin-bottom:22px}
+.btn{font-family:Georgia,serif;font-size:1.05rem;letter-spacing:.16em;text-transform:uppercase;background:rgba(20,24,20,.55);color:#f7efdb;border:1px solid #e8c98a;border-radius:999px;padding:15px 42px;cursor:pointer;backdrop-filter:blur(3px)}
+.btn:active{transform:scale(.96);background:rgba(150,40,35,.6)}
+.how{margin-top:16px;font-family:system-ui,sans-serif;font-size:.78rem;color:#d8cdb2;text-shadow:0 1px 6px #000;line-height:1.7}
+#hud{position:fixed;top:calc(10px + env(safe-area-inset-top));left:0;right:0;z-index:1100;display:flex;justify-content:space-between;padding:0 16px;pointer-events:none;font-family:system-ui,sans-serif;font-size:.85rem;text-shadow:0 2px 8px #000}
+#hud .pill{background:rgba(18,22,19,.55);border:1px solid rgba(232,201,138,.5);border-radius:999px;padding:6px 14px}
+#toast{position:fixed;top:18%;left:0;right:0;z-index:1100;text-align:center;font-style:italic;font-size:1.25rem;color:#f7efdb;text-shadow:0 2px 14px #000;pointer-events:none;opacity:0;transition:opacity .4s}
+</style></head><body>
+<canvas id="cv"></canvas>
+<div id="hud" style="display:none"><div class="pill" id="score">◎ 0 &nbsp;♥ 0</div><div class="pill" id="poise">Poise ●●●</div><div class="pill" id="dusk">☀ dusk in 90</div></div>
+<div id="toast"></div>
+<div class="overlay" id="menu">
+  <div class="tag">An impressionist stroll</div>
+  <h1>The<br>Promenade</h1>
+  <div class="sub">Walk through the painting before dusk. Gather the golden hoops, greet the strollers, and mind the poodles.</div>
+  <button class="btn" id="startBtn">Begin the stroll</button>
+  <div class="how">Left thumb — walk &nbsp;·&nbsp; A — leap (hold to flutter)<br>B — greet a stroller &nbsp;·&nbsp; Keyboard: ← →, Space, G</div>
+</div>
+<div class="overlay hidden" id="end">
+  <div class="tag" id="endTag">Dusk falls on the lake</div>
+  <h1 id="endTitle">Home by lamplight</h1>
+  <div class="sub" id="endSub"></div>
+  <button class="btn" id="againBtn">Stroll again</button>
+</div>
+<script type="module">
+import { TouchController, isTouchDevice } from './gptouch.js';
+const cv=document.getElementById('cv'),ctx=cv.getContext('2d');
+let W=0,H=0,DPR=1;
+function resize(){DPR=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;ctx.setTransform(DPR,0,0,DPR,0,0);}
+addEventListener('resize',resize);resize();
+const ASSETS=['painting','path','walk0','walk1','walk2','walk3','jump','greet','dog-run','dog-sit','poodle','hoop','bench','lamp'];
+const img={};let loaded=0;
+for(const n of ASSETS){const i=new Image();i.src=`assets/${n}.${n==='painting'||n==='path'?'webp':'png'}`;i.onload=()=>loaded++;img[n]=i;}
+const TC=isTouchDevice()?new TouchController({buttons:[{id:'a',label:'⤒',size:84},{id:'b',label:'✋',size:64}],maxRadius:56,deadzone:.16}):null;
+const keys={};let jumpEdge=false,greetEdge=false;
+addEventListener('keydown',e=>{if(!keys[e.code]){if(e.code==='Space'||e.code==='ArrowUp')jumpEdge=true;if(e.code==='KeyG')greetEdge=true;}keys[e.code]=true;if(['Space','ArrowUp','ArrowDown'].includes(e.code))e.preventDefault();});
+addEventListener('keyup',e=>keys[e.code]=false);
+
+// ---- world layout (deterministic, hand-placed) ----
+const WORLD=6400, GROUND=()=>H*0.80;
+const hoops=[];for(let i=0;i<26;i++)hoops.push({x:520+i*225+(i%3)*40,yOff:[0,-95,-170,-95][i%4],got:false,ph:i*1.3});
+const poodles=[950,1750,2650,3550,4450,5350].map((x,i)=>({x,dir:i%2?1:-1,ph:i*2.1,cool:0}));
+const puddles=[1350,2250,3150,4050,4950,5750].map(x=>({x,w:120,cool:0}));
+const strollers=[700,1500,2400,3300,4200,5100,5900].map((x,i)=>({x,greeted:false,flip:i%2===0,h:0.92+ (i%3)*0.07}));
+const benches=[1100,2900,4700].map(x=>({x}));
+const lamps=[];for(let x=350;x<WORLD;x+=760)lamps.push(x);
+const GREETINGS=['“Bonjour, madame.”','“Lovely evening for it.”','“Your dog is a scandal.”','“Mind the poodles, dear.”','“The lake is showing off.”','“Home before the lamps, yes?”','“You walk like a painting.”'];
+
+let state='menu',t=0,last=0;
+let px,py,vy,vx,face,cam,poise,scoreHoops,scoreGreet,timeLeft,invuln,greetT,walkPh,dogX,dogY,dogVy,particles,shake;
+function reset(){px=180;py=GROUND();vy=0;vx=0;face=1;cam=0;poise=3;scoreHoops=0;scoreGreet=0;timeLeft=90;invuln=0;greetT=0;walkPh=0;dogX=90;dogY=GROUND();dogVy=0;particles=[];shake=0;
+  hoops.forEach(h=>h.got=false);strollers.forEach(s=>s.greeted=false);poodles.forEach(p=>p.cool=0);puddles.forEach(p=>p.cool=0);}
+reset();
+const $=id=>document.getElementById(id);
+function toast(s){const el=$('toast');el.textContent=s;el.style.opacity=1;clearTimeout(el._t);el._t=setTimeout(()=>el.style.opacity=0,1900);}
+function start(){reset();state='play';$('menu').classList.add('hidden');$('end').classList.add('hidden');$('hud').style.display='flex';toast('Home before the lamps are lit…');}
+$('startBtn').onclick=start;$('againBtn').onclick=start;
+function finish(win){state='end';$('hud').style.display='none';
+  $('endTag').textContent=win?'Dusk falls on the lake':'The lamps are lit without you';
+  $('endTitle').textContent=win?'Home by lamplight':'Lost in the brushstrokes';
+  const total=scoreHoops*10+scoreGreet*25+(win?Math.round(timeLeft)*2:0)+poise*15;
+  $('endSub').innerHTML=`Golden hoops ${scoreHoops}/26 · greetings ${scoreGreet}/7 · poise ${poise}/3<br><b>Score ${total}</b>${win&&scoreHoops===26&&scoreGreet===7?'<br>A perfect promenade. The painter approves.':''}`;
+  $('end').classList.remove('hidden');}
+function burst(x,y,col,n=14){for(let i=0;i<n;i++)particles.push({x,y,vx:(Math.random()-.5)*260,vy:-Math.random()*260-40,life:.9,col,r:1.5+Math.random()*2.5});}
+function stumble(x,msg){if(invuln>0)return;poise--;invuln=2.2;shake=8;burst(px,py-60,'#b03a30',16);toast(msg);
+  $('poise').textContent='Poise '+'●'.repeat(Math.max(poise,0))+'○'.repeat(3-Math.max(poise,0));
+  if(poise<=0)finish(false);}
+
+function update(dt){
+  t+=dt;
+  const ti=TC?TC.getInput():null;
+  if(state!=='play'){cam=(Math.sin(t*.07)*.5+.5)*900;return;}
+  timeLeft-=dt;if(timeLeft<=0){timeLeft=0;finish(false);return;}
+  const left=(ti&&ti.x<-0.3)||keys.ArrowLeft||keys.KeyA, right=(ti&&ti.x>0.3)||keys.ArrowRight||keys.KeyD;
+  const jumpHeld=(ti&&(ti.a||ti.aPressed))||keys.Space||keys.ArrowUp;
+  const jumpP=(ti&&ti.aPressed)||jumpEdge; jumpEdge=false;
+  const greetP=(ti&&ti.bPressed)||greetEdge; greetEdge=false;
+  const SPEED=315;
+  vx=((right?SPEED:0)-(left?SPEED:0));
+  if(vx)face=Math.sign(vx);
+  px=Math.max(60,Math.min(WORLD-80,px+vx*dt));
+  const gy=GROUND(),onGround=py>=gy-1;
+  if(jumpP&&onGround){vy=-880;burst(px,py,'#cfc4a8',8);}
+  vy+=2350*dt; if(jumpHeld&&vy>60)vy-=1500*dt; // dress-flutter glide
+  py+=vy*dt; if(py>gy){py=gy;vy=0;}
+  if(Math.abs(vx)>10&&onGround)walkPh+=dt*9; else if(onGround)walkPh=0;
+  if(greetT>0)greetT-=dt;
+  if(greetP){const s=strollers.find(s=>!s.greeted&&Math.abs(s.x-px)<120);
+    if(s){s.greeted=true;scoreGreet++;greetT=.8;burst(s.x,gy-150,'#c94f42',12);toast(GREETINGS[scoreGreet-1]||'“Bonjour.”');}
+    else{greetT=.5;}}
+  // dog companion: trots behind, hops puddles
+  const dogTarget=px-face*95; dogX+=(dogTarget-dogX)*Math.min(1,dt*3.2);
+  dogVy+=2350*dt;dogY+=dogVy*dt;
+  if(dogY>=gy){dogY=gy;dogVy=0;if(Math.abs(dogTarget-dogX)>70||puddles.some(p=>Math.abs(p.x-dogX)<70))dogVy=-620;}
+  // collect / hazards (only when low = on the path)
+  for(const h of hoops){if(!h.got&&Math.abs(h.x-px)<52&&Math.abs((gy-120+h.yOff)-(py-120))<95){h.got=true;scoreHoops++;burst(h.x,gy-120+h.yOff,'#e8c98a',16);if(scoreHoops%9===0)toast(`${scoreHoops} golden hoops`);}}
+  if(invuln>0)invuln-=dt;
+  for(const p of poodles){p.x+=Math.sin(t*.7+p.ph)*22*dt;if(p.cool>0)p.cool-=dt;
+    if(Math.abs(p.x-px)<34&&py>gy-70&&p.cool<=0){p.cool=2;stumble(p.x,'The poodle has opinions. −1 poise');}}
+  for(const p of puddles){if(p.cool>0)p.cool-=dt;
+    if(Math.abs(p.x-px)<p.w/3&&py>gy-14&&p.cool<=0){p.cool=2;stumble(p.x,'A puddle. The hem is ruined. −1 poise');}}
+  if(px>=WORLD-140)finish(true);
+  cam=Math.max(0,Math.min(WORLD-W,px-W*0.38));
+  particles=particles.filter(p=>(p.life-=dt)>0);for(const p of particles){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=500*dt;}
+  if(shake>0)shake=Math.max(0,shake-dt*26);
+  $('score').textContent=`◎ ${scoreHoops}/26  ♥ ${scoreGreet}/7`;
+  $('dusk').textContent=`${timeLeft>45?'☀':timeLeft>18?'🌇':'🌙'} dusk in ${Math.ceil(timeLeft)}`;
+}
+function drawSprite(name,x,yBottom,h,flip=false,alpha=1){
+  const im=img[name];if(!im.complete||!im.naturalWidth)return;
+  const w=h*im.naturalWidth/im.naturalHeight;
+  ctx.save();ctx.globalAlpha=alpha;ctx.translate(x,yBottom);if(flip)ctx.scale(-1,1);
+  ctx.drawImage(im,-w/2,-h,w,h);ctx.restore();
+}
+function draw(){
+  const gy=GROUND();
+  ctx.fillStyle='#3a4038';ctx.fillRect(0,0,W,H);
+  const sx=(Math.random()-.5)*shake, sy=(Math.random()-.5)*shake;
+  ctx.save();ctx.translate(sx,sy);
+  // far layer: the painting itself, mirrored tiling, slow parallax
+  const p=img.painting;
+  if(p.complete&&p.naturalWidth){
+    const ph=H*1.32,pw=ph*p.naturalWidth/p.naturalHeight;
+    let off=-(cam*0.35)%(pw*2);
+    for(let x=off-pw*2;x<W+pw;x+=pw){
+      ctx.drawImage(p,x,-H*0.20,pw,ph);
+      ctx.save();ctx.translate(x+pw*2,0);ctx.scale(-1,1);ctx.drawImage(p,0,-H*0.20,pw,ph);ctx.restore();
+    }
+  }
+  // foreground path strip, fast parallax
+  const path=img.path;
+  if(path.complete&&path.naturalWidth){
+    const ph2=H*0.24,pw2=ph2*path.naturalWidth/path.naturalHeight;
+    let off=-(cam*0.92)%(pw2*2);
+    for(let x=off-pw2*2;x<W+pw2;x+=pw2){
+      ctx.drawImage(path,x,H-ph2,pw2,ph2);
+      ctx.save();ctx.translate(x+pw2*2,0);ctx.scale(-1,1);ctx.drawImage(path,0,H-ph2,pw2,ph2);ctx.restore();
+    }
+  }
+  const X=wx=>wx-cam;
+  // puddles: painted ellipses with lake-light
+  for(const pd of puddles){const x=X(pd.x);if(x<-160||x>W+160)continue;
+    ctx.save();ctx.translate(x,gy+16);ctx.scale(1,.22);
+    const g=ctx.createRadialGradient(0,0,4,0,0,pd.w/2);g.addColorStop(0,'rgba(190,205,200,.85)');g.addColorStop(.7,'rgba(120,140,140,.7)');g.addColorStop(1,'rgba(90,105,100,0)');
+    ctx.fillStyle=g;ctx.beginPath();ctx.arc(0,0,pd.w/2,0,7);ctx.fill();ctx.restore();}
+  for(const lx of lamps){const x=X(lx);if(x<-120||x>W+120)continue;drawSprite('lamp',x,gy+12,H*0.37);}
+  for(const b of benches){const x=X(b.x);if(x<-220||x>W+220)continue;drawSprite('bench',x,gy+10,H*0.105);}
+  for(const s of strollers){const x=X(s.x);if(x<-140||x>W+140)continue;
+    drawSprite(s.greeted?'greet':'walk2',x,gy+6,H*0.27*s.h,s.flip,s.greeted?1:.92);
+    if(!s.greeted&&state==='play'&&Math.abs(s.x-px)<170){ctx.fillStyle='rgba(247,239,219,.95)';ctx.font='italic 15px Georgia';ctx.textAlign='center';ctx.fillText('✋ greet',x,gy-H*0.27*s.h-14);}}
+  for(const h of hoops){if(h.got)continue;const x=X(h.x);if(x<-90||x>W+90)continue;
+    const bob=Math.sin(t*2.4+h.ph)*7;drawSprite('hoop',x,gy-78+h.yOff+bob,74);}
+  for(const p of poodles){const x=X(p.x);if(x<-140||x>W+140)continue;
+    drawSprite('poodle',x,gy+10+Math.abs(Math.sin(t*5+p.ph))*4,H*0.14,Math.sin(t*.7+p.ph)<0);}
+  // finish: twin lamps + waiting dog
+  drawSprite('lamp',X(WORLD-170),gy+12,H*0.40);drawSprite('lamp',X(WORLD-30),gy+12,H*0.40);
+  drawSprite('dog-sit',X(WORLD-100),gy+12,H*0.11,true);
+  // companion dog
+  const dogMoving=Math.abs(px-face*95-dogX)>14;
+  drawSprite(dogMoving||dogY<gy-2?'dog-run':'dog-sit',X(dogX),dogY+12,H*0.105,face<0);
+  // player
+  const blink=invuln>0&&Math.floor(t*14)%2===0;
+  let spr='walk2';
+  if(py<gy-4)spr='jump';else if(greetT>0)spr='greet';else if(Math.abs(vx)>10)spr='walk'+(Math.floor(walkPh)%4);
+  // soft painted shadow
+  ctx.save();ctx.translate(X(px),gy+18);ctx.scale(1,.2);ctx.fillStyle='rgba(20,22,18,.35)';ctx.beginPath();ctx.arc(0,0,44,0,7);ctx.fill();ctx.restore();
+  drawSprite(spr,X(px),py+8,H*0.30,face<0,blink?.45:1);
+  for(const pt of particles){ctx.globalAlpha=Math.max(pt.life,0);ctx.fillStyle=pt.col;ctx.beginPath();ctx.arc(X(pt.x),pt.y,pt.r,0,7);ctx.fill();}
+  ctx.globalAlpha=1;
+  // dusk darkening + vignette
+  const dusk=state==='play'?1-timeLeft/90:0.25;
+  ctx.fillStyle=`rgba(24,26,48,${dusk*0.34})`;ctx.fillRect(-20,-20,W+40,H+40);
+  const vg=ctx.createRadialGradient(W/2,H/2,H*0.36,W/2,H/2,H*0.85);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(10,12,10,.42)');
+  ctx.fillStyle=vg;ctx.fillRect(-20,-20,W+40,H+40);
+  // progress thread
+  if(state==='play'){ctx.fillStyle='rgba(247,239,219,.35)';ctx.fillRect(16,H-14,W-32,3);
+    ctx.fillStyle='#c94f42';ctx.fillRect(16,H-14,(W-32)*Math.min(px/(WORLD-140),1),3);}
+  ctx.restore();
+}
+function frame(ts){const dt=Math.min((ts-last)/1000||0,.033);last=ts;update(dt);draw();requestAnimationFrame(frame);}
+requestAnimationFrame(frame);
+window.__game={get state(){return state},get px(){return px},get scoreHoops(){return scoreHoops},start};
+if(new URLSearchParams(location.search).has('auto')){setTimeout(()=>{start();keys.ArrowRight=true;setInterval(()=>{jumpEdge=true;keys.Space=true;setTimeout(()=>keys.Space=false,420);},2100);},600);}
+</script></body></html>
