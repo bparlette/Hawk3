@@ -1,0 +1,594 @@
+{
+ "episode_id": "ep97",
+ "channel": "aidiaries",
+ "slot": "11:00",
+ "format_id": "frame_receipt_ledger",
+ "pair_id": "",
+ "sprint_n": null,
+ "voice": "avocado_v2:melody",
+ "real_footage_only": false,
+ "ai_disclosure": "YES",
+ "date_is_hook": false,
+ "rules_read_full": true,
+ "rules_read_files": [
+  "viralpress/SKILL.md top rules",
+  "viralpress/PIPELINE.md top rules",
+  "viralpress/PAST-LEARNINGS.md",
+  "tools/gates/rules.json"
+ ],
+ "visuals_lead": {
+  "sound_off_pass": true,
+  "why_mesmerizing": "Muted clay Mom, flying statements/emails, duplicate Peacock cards and cancel stamps read instantly; Cherie picked claymation beautiful and thumbnail #2 email explosion"
+ },
+ "thumbnail": {
+  "subject": "Clay Mom and AI robot",
+  "scene": "Literal screenshot at 2s email explosion from finished claymation video, SAVE MOM $1,000 overlay only",
+  "instant_recognition": "Worried clay Mom, email blast, statements and robot instantly read subscription rescue",
+  "subject_bbox": [
+   0.05,
+   0.1,
+   0.95,
+   0.75
+  ],
+  "eyes_y_frac": 0.3,
+  "headline": "SAVE MOM $1,000",
+  "accent_words": [
+   "$1,000"
+  ],
+  "accent_is_proper_name": false,
+  "variant": "A",
+  "frame_source": "ep97.mp4 literal screenshot",
+  "frame_timestamp_s": 2,
+  "first_frame_is_thumbnail": false
+ },
+ "caption": {
+  "panel_y_frac": [
+   0,
+   1
+  ],
+  "caption_y_frac": [
+   0.9,
+   0.98
+  ],
+  "panel_coverage_frac": 1.0
+ },
+ "footage_payoff": {
+  "footage_type": "payoff",
+  "mrbeast_trailer": false,
+  "has_payoff_clip": true,
+  "payoff_fact": "Same Peacock channel can be charged yearly through Amazon, monthly through Amazon, and again through Apple, so statements plus email receipts expose duplicates",
+  "payoff_evidence": "Finished claymation beats: upload bank/card/Amazon/Apple, connect email, QR weekly, Peacock yearly+monthly+Apple again, Mom approves, cancel/refund emails, SAMPLE DATA NO GUARANTEE",
+  "sources": [
+   {
+    "url_or_file": "ep97.mp4 Brad Muse Video 2 claymation original AI explainer",
+    "width": 1080,
+    "height": 1920,
+    "bitrate_mbps": 4.1,
+    "upscale_factor": 1.0,
+    "crop_width_px": 1080,
+    "panel_width_px": 1080,
+    "already_vertical": true,
+    "manufactured_zoom": false,
+    "reduced_panel": false
+   }
+  ]
+ },
+ "storytelling": {
+  "energy": "pardon_interruption_funny_rage_bait",
+  "opening_line": "Simpler. Upload Mom's bank, credit card, Amazon and Apple subscription statements.",
+  "opening_type": "simple_instruction_receipt_first",
+  "recent_openings_checked": [
+   "Minnesota brought a whole roster. Luka brought one quarter and zero chill.",
+   "Rock unveils wax Kevin revenge one night after Mini Rock",
+   "36 Rockettes fall like dominoes precision or trust"
+  ],
+  "unique_opening": "Direct family-money instruction unlike sports roster, Hart revenge and Rockettes openings",
+  "story_angle": "Known textual hack as AI claymation explainer: statements plus email expose predatory duplicate subscriptions, Mom approves cancel/refund emails, sample data no guarantee",
+  "structure_beats": [
+   "upload statements connect email",
+   "AI calculates QR and Peacock duplicates",
+   "Mom approves",
+   "cancel refund emails fly",
+   "genius rescue or too much access verdict"
+  ],
+  "current_news_connection": "Cherie-directed AI explainer Lab test Dec 17 2026, holiday subscription cleanup, global-clean numbers/icons",
+  "current_slang_terms": [
+   "genius rescue"
+  ],
+  "rage_bait_verdict": "Genius rescue, or too much access?"
+ },
+ "primary_surface": "youtube",
+ "length_reason": "24s claymation explainer: upload statements, connect email, duplicates calculated, approve, cancel/refund emails",
+ "hook": {
+  "hook_3s": "Clay Mom worried, statements and email explosion by 2s",
+  "beat_7s": "AI robot calculates duplicate subscription cards"
+ },
+ "daily_index": 3,
+ "exceptional_reason": "",
+ "merge_with": "",
+ "merge_tease_both_opening": "",
+ "merge_transition_check": "",
+ "cast": [],
+ "segments": [
+  {
+   "start_s": 0,
+   "end_s": 5,
+   "vo_text": "Simpler. Upload Mom's bank, credit card, Amazon and Apple subscription statements. Connect her email.",
+   "named_people": [],
+   "on_screen_people": [],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.05,
+    0.05,
+    0.95,
+    0.95
+   ],
+   "subject_count": 2,
+   "event_match": true,
+   "src": "ep97.mp4",
+   "src_start": 0,
+   "src_end": 5,
+   "kind": "vo"
+  },
+  {
+   "start_s": 5,
+   "end_s": 12,
+   "vo_text": "AI calculates everything: a QR reader every week, Peacock yearly and monthly, the same channel again.",
+   "named_people": [],
+   "on_screen_people": [],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.05,
+    0.05,
+    0.95,
+    0.95
+   ],
+   "subject_count": 2,
+   "event_match": true,
+   "src": "ep97.mp4",
+   "src_start": 5,
+   "src_end": 12,
+   "kind": "vo"
+  },
+  {
+   "start_s": 12,
+   "end_s": 17,
+   "vo_text": "Mom approves.",
+   "named_people": [],
+   "on_screen_people": [],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.05,
+    0.05,
+    0.95,
+    0.95
+   ],
+   "subject_count": 2,
+   "event_match": true,
+   "src": "ep97.mp4",
+   "src_start": 12,
+   "src_end": 17,
+   "kind": "vo"
+  },
+  {
+   "start_s": 17,
+   "end_s": 21,
+   "vo_text": "Then AI emails every service: cancel this, refund that. Sample data, no guarantee.",
+   "named_people": [],
+   "on_screen_people": [],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.05,
+    0.05,
+    0.95,
+    0.95
+   ],
+   "subject_count": 2,
+   "event_match": true,
+   "src": "ep97.mp4",
+   "src_start": 17,
+   "src_end": 21,
+   "kind": "vo"
+  },
+  {
+   "start_s": 21,
+   "end_s": 24.021,
+   "vo_text": "Genius rescue, or too much access?",
+   "named_people": [],
+   "on_screen_people": [],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.05,
+    0.05,
+    0.95,
+    0.95
+   ],
+   "subject_count": 2,
+   "event_match": true,
+   "src": "ep97.mp4",
+   "src_start": 21,
+   "src_end": 24.021,
+   "kind": "vo"
+  }
+ ],
+ "verify_sheet": {
+  "viewed": true,
+  "includes_first_3s": true,
+  "includes_transition": true,
+  "includes_second_half": true
+ },
+ "merge_tease": {
+  "window_end_s": 3.0,
+  "stories": []
+ },
+ "transitions": [
+  {
+   "at_s": 5,
+   "frame_by_frame_checked": true,
+   "black_frames": 0,
+   "freeze_frames": 0,
+   "av_offset_frames": 0
+  },
+  {
+   "at_s": 12,
+   "frame_by_frame_checked": true,
+   "black_frames": 0,
+   "freeze_frames": 0,
+   "av_offset_frames": 0
+  },
+  {
+   "at_s": 17,
+   "frame_by_frame_checked": true,
+   "black_frames": 0,
+   "freeze_frames": 0,
+   "av_offset_frames": 0
+  },
+  {
+   "at_s": 21,
+   "frame_by_frame_checked": true,
+   "black_frames": 0,
+   "freeze_frames": 0,
+   "av_offset_frames": 0
+  }
+ ],
+ "pick_record": {
+  "decided_at": "2026-12-17T06:10:00-05:00",
+  "pick_moment": "Cherie ship claymation Mom subscriptions thumbnail 2 title Save Mom $1,000",
+  "tiktok_influence": "Lab explainer directed by Cherie Dec17; fresh scan found no clean super-viral candidate, AI explainer lane tied first",
+  "past_learnings_cited": [
+   "visuals-before-velocity",
+   "tiktok-depth-not-topics",
+   "trailer-payoff-not-premise",
+   "no-template-pardon-interruption",
+   "viralshooter-hourly-velocity",
+   "clipshort-us-48h-outlier-30d",
+   "external-boards-hourly"
+  ],
+  "visual_first": {
+   "chosen_visual_score": 9,
+   "eligible_runner_up_visual_score": 8,
+   "runner_up_visual_score": 8,
+   "sound_off_pass": true,
+   "boring_footage": false,
+   "rank_basis": "visual_score>velocity>search",
+   "comparison": "Claymation visual 9 Cherie beautiful vs paper/whiteboard 8; velocity unknown Lab test, visuals first"
+  },
+  "tiktok_reads": [
+   {
+    "reader": "brad",
+    "surface": "search",
+    "read_at": "2026-12-17T05:54:00-05:00",
+    "moments": [
+     {
+      "moment": "Luka 31 Q1 HoH likes 22.6K age7h cap50",
+      "delta_hr": 3229,
+      "prior_delta_hr": null,
+      "total": 22600,
+      "age_h": 7,
+      "url_or_search_term": "Luka Doncic 31 first quarter TikTok Brad signed-in muse-comms e0778a8"
+     },
+     {
+      "moment": "@overtime likes 422.8K decel rights-held",
+      "delta_hr": 11600,
+      "prior_delta_hr": 13600,
+      "total": 422800,
+      "age_h": 30,
+      "url_or_search_term": "@overtime TikTok Brad 05:54 ET"
+     },
+     {
+      "moment": "Rockettes likes 266.9K accel shipped ep92",
+      "delta_hr": 8400,
+      "prior_delta_hr": 7800,
+      "total": 266900,
+      "age_h": 36,
+      "url_or_search_term": "https://www.tiktok.com/@claircionna/video/7719738262444690718"
+     },
+     {
+      "moment": "Survivor clip dead 383 in 6h",
+      "delta_hr": 64,
+      "prior_delta_hr": null,
+      "total": 383,
+      "age_h": 6,
+      "url_or_search_term": "Survivor 51 TikTok Brad 05:54 ET"
+     }
+    ]
+   },
+   {
+    "reader": "moth",
+    "surface": "search",
+    "read_at": "2026-12-17T05:05:00-05:00",
+    "moments": [
+     {
+      "moment": "Rockettes likes 258.4K re-accel shipped ep92",
+      "delta_hr": 7500,
+      "prior_delta_hr": 6000,
+      "total": 258400,
+      "age_h": 35,
+      "url_or_search_term": "https://www.tiktok.com/@claircionna/video/7719738262444690718"
+     },
+     {
+      "moment": "@overtime likes 411.2K flat rights-held",
+      "delta_hr": 13600,
+      "prior_delta_hr": 13100,
+      "total": 411200,
+      "age_h": 29,
+      "url_or_search_term": "@overtime TikTok Moth boards/search 05:02 ET"
+     }
+    ]
+   }
+  ],
+  "off_brand": true,
+  "off_brand_justification": "Monetization sprint AI explainer Lab, Cherie directed ship",
+  "viralshooter_read": {
+   "read_at": "2026-12-17T05:48:00-05:00",
+   "source_url": "https://viralshooter.com/trending-youtube-shorts",
+   "influence": "ViralShooter 05:48 ET all top flags killed AI/animation/subscribe-bait/non-English, no gate-passer displaces Luka",
+   "moments": [
+    {
+     "moment": "RickPaw 237x likely AI",
+     "url": "https://viralshooter.com/trending-youtube-shorts",
+     "views_per_hr": 2000000,
+     "total": 19000000,
+     "age_h": 9,
+     "filter": "kill",
+     "filter_reason": "likely AI real footage fail",
+     "outlier_ratio_30d": 237,
+     "outlier_basis": "board channel usual multiple"
+    },
+    {
+     "moment": "Plot Riot 68x AI labeled",
+     "url": "https://viralshooter.com/trending-youtube-shorts",
+     "views_per_hr": 2000000,
+     "total": 11000000,
+     "age_h": 9,
+     "filter": "kill",
+     "filter_reason": "AI labeled real footage fail",
+     "outlier_ratio_30d": 68,
+     "outlier_basis": "board channel usual multiple"
+    },
+    {
+     "moment": "Md Kabir 13x non-English",
+     "url": "https://viralshooter.com/trending-youtube-shorts",
+     "views_per_hr": 3000000,
+     "total": 9000000,
+     "age_h": 3,
+     "filter": "kill",
+     "filter_reason": "non-English unrecognizable",
+     "outlier_ratio_30d": 13,
+     "outlier_basis": "board channel usual multiple"
+    },
+    {
+     "moment": "VFX 233x animation",
+     "url": "https://viralshooter.com/trending-youtube-shorts",
+     "views_per_hr": 884000,
+     "total": 4000000,
+     "age_h": 5,
+     "filter": "kill",
+     "filter_reason": "animation VFX not real footage",
+     "outlier_ratio_30d": 233,
+     "outlier_basis": "board channel usual multiple"
+    },
+    {
+     "moment": "Double Trouble subscribe bait",
+     "url": "https://viralshooter.com/trending-youtube-shorts",
+     "views_per_hr": 193000,
+     "total": 1000000,
+     "age_h": 5,
+     "filter": "kill",
+     "filter_reason": "subscribe bait decel",
+     "outlier_ratio_30d": 1000,
+     "outlier_basis": "board channel usual multiple over 1000x"
+    }
+   ]
+  },
+  "clipshort_read": {
+   "read_at": "2026-12-17T05:02:00-05:00",
+   "source_url": "https://www.clip-short.com/trending/youtube-shorts-today/united-states",
+   "influence": "Clip-Short 05:02 ET stale totals identical, no outlier or views/hr, no current winner displaces Luka",
+   "moments": [
+    {
+     "moment": "Mud-baked pomfret stale total",
+     "url": "https://www.youtube.com/shorts/XXHy8BMYBlc",
+     "total": 27700000,
+     "age_h": 48,
+     "outlier_ratio_30d": 90,
+     "outlier_basis": "estimated vs channel usual board total",
+     "filter": "kill",
+     "filter_reason": "stale 48h average not current velocity food off lane"
+    },
+    {
+     "moment": "Christmas stale duplicate",
+     "url": "https://www.clip-short.com/trending/youtube-shorts-today/united-states",
+     "total": 26400000,
+     "age_h": 48,
+     "outlier_ratio_30d": 50,
+     "outlier_basis": "estimated vs channel usual board total",
+     "filter": "kill",
+     "filter_reason": "stale duplicate no velocity"
+    },
+    {
+     "moment": "Narnia trailer stale",
+     "url": "https://www.youtube.com/shorts/rUDxKRL2MPU",
+     "total": 21900000,
+     "age_h": 39,
+     "outlier_ratio_30d": 25,
+     "outlier_basis": "estimated vs channel usual",
+     "filter": "kill",
+     "filter_reason": "trailer already covered current velocity unknown"
+    }
+   ]
+  },
+  "external_boards": [
+   {
+    "board": "revid",
+    "read_at": "2026-12-17T05:02:00-05:00",
+    "source_url": "https://www.revid.ai/tiktok-viral-trends-today",
+    "status": "ok",
+    "influence": "Revid pass-watch Jokic Ja flat peaked, animation skit AI kills, none displaces Luka",
+    "moments": [
+     {
+      "moment": "Jokic Ja plus 2.2M 24h total1.9M age22h",
+      "url": "https://www.revid.ai/tiktok-viral-trends-today",
+      "metric_name": "views_gain_24h",
+      "metric_value": 2200000,
+      "filter": "kill",
+      "filter_reason": "pass-watch flat peaked already covered lane"
+     }
+    ]
+   },
+   {
+    "board": "vosscore",
+    "read_at": "2026-12-17T05:02:00-05:00",
+    "source_url": "https://vosscore.com/",
+    "status": "ok",
+    "influence": "Vosscore CarterPCs decel pass-watch visual unproven, prank clip-dump kills",
+    "moments": [
+     {
+      "moment": "CarterPCs 16.3x 172.7K/hr decel",
+      "url": "https://vosscore.com/",
+      "metric_name": "views_per_hr",
+      "metric_value": 172700,
+      "filter": "kill",
+      "filter_reason": "decelerating visual unproven"
+     }
+    ]
+   },
+   {
+    "board": "trenmo",
+    "read_at": "2026-12-17T05:03:00-05:00",
+    "source_url": "https://trenmo.app/viral-videos",
+    "status": "ok",
+    "influence": "Trenmo stale weekly pass-watch Owala, greenscreen and unidentifiable kills, velocity unknown",
+    "moments": [
+     {
+      "moment": "Owala Southwest stale outlier",
+      "url": "https://trenmo.app/viral-videos",
+      "metric_name": "total_views",
+      "metric_value": 12100000,
+      "filter": "kill",
+      "filter_reason": "stale weekly velocity unknown"
+     }
+    ]
+   },
+   {
+    "board": "sorsa",
+    "read_at": "2026-12-17T05:03:00-05:00",
+    "source_url": "https://api.sorsa.io/playground/viral-tweets",
+    "status": "unavailable",
+    "influence": "Sorsa unavailable topic form only fallback Brad X observe and boards",
+    "moments": [],
+    "reason": "Sorsa topic form only no live ranked list examples stale, X observe-only frozen, fallback boards no fabricated read."
+   },
+   {
+    "board": "throk",
+    "read_at": "2026-12-17T05:03:00-05:00",
+    "source_url": "https://www.throk.ai/en",
+    "status": "ok",
+    "influence": "Throk cat kitty pass-watch, AI concept and vague kills",
+    "moments": [
+     {
+      "moment": "cat 190184 plus 3321 likes/hr decel",
+      "url": "https://www.throk.ai/en",
+      "metric_name": "likes_per_hr",
+      "metric_value": 3321,
+      "filter": "kill",
+      "filter_reason": "pass-watch decel off lane"
+     }
+    ]
+   },
+   {
+    "board": "sortviral",
+    "read_at": "2026-12-17T05:03:00-05:00",
+    "source_url": "https://www.sortviral.com/",
+    "status": "free_limit",
+    "influence": "SortViral extension unavailable fallback Vosscore Trenmo",
+    "moments": [],
+    "reason": "SortViral Chrome extension only no public board Aug example stale, fallback Vosscore Trenmo no fabricated read."
+   },
+   {
+    "board": "eden",
+    "read_at": "2026-12-17T05:03:00-05:00",
+    "source_url": "https://eden.so/features/discover/",
+    "status": "free_limit",
+    "influence": "Eden login gated stale samples fallback Vosscore Trenmo",
+    "moments": [],
+    "reason": "Eden Discover login app gated Sep18 samples stale calls unspent, fallback Vosscore Trenmo no fabricated read."
+   }
+  ]
+ },
+ "search_terms": [
+  "save mom subscriptions",
+  "duplicate subscriptions cancel",
+  "ai subscription audit"
+ ],
+ "packaging_variant": "A claymation email-explosion screenshot SAVE MOM $1,000",
+ "token_budget": {
+  "stage": "packaging",
+  "context_tokens": 1500,
+  "tier": "big",
+  "big_reason": "Cherie ship decision packaging validator"
+ },
+ "rights": {
+  "arena": "original AI claymation sample data",
+  "offlist_cherie_yes_date": "2026-12-17"
+ },
+ "title": "Save Mom $1,000",
+ "audio_mix": {
+  "source_under_vo_db": -18,
+  "measured": true
+ },
+ "audio_treatment": "Melody VO over generated sound ducked, stems vo_en_v2/me_stem_v2",
+ "recognizability": {
+  "instantly_recognizable": true,
+  "route": "scene",
+  "what": "Clay Mom, email explosion, subscription statements, AI robot"
+ },
+ "publish": {
+  "channel": "aidiaries",
+  "title": "Save Mom $1,000",
+  "description": "Upload Mom's bank, credit card, Amazon and Apple subscription statements. Connect her email. AI calculates duplicates, Mom approves, then cancel and refund emails go out.\n\nSample data only. No guarantee. AI-generated claymation explainer.\n\nGenius rescue, or too much access?",
+  "media_path": "ep97.mp4",
+  "thumbnail": "thumbnail.png",
+  "tags": [
+   "subscriptions",
+   "save money",
+   "AI",
+   "mom",
+   "Peacock",
+   "cancel subscriptions"
+  ],
+  "category_id": "24",
+  "language": "en",
+  "privacy": "public",
+  "first_comment": "Genius rescue or too much access? Sample data only, no guarantee. Would you let AI audit Mom's subscriptions if she approves every message? Fight below.",
+  "ai_disclosure": "YES",
+  "altered_content_disclosure": true
+ },
+ "ai_lane": {
+  "ai_visuals": true,
+  "altered_content_disclosure": true,
+  "original_commentary": true,
+  "verdict_or_new_fact": true,
+  "fake_real_claim": false
+ }
+}
