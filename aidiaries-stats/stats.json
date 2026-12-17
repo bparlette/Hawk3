@@ -1,16 +1,16 @@
 {
  "accounts": [
   {
-   "as_of": "2026-12-16T23:31:00-05:00",
+   "as_of": "2026-12-17T01:46:00-05:00",
    "badge": "YT",
-   "followers": 482,
+   "followers": 499,
    "followers_label": "subscribers",
    "handle": "@AiDiariesDaily",
    "likes": null,
-   "missing": "Studio not re-read 01:29 ET run (live-browser unavailable to this worker; assigned moth-aidiaries-youtube profile not exposed); prior Studio exact held with as_of; About total held 227,624 lagging; Analytics/Earn not read; ep91 absent everywhere (prior held)",
-   "note": "Subs 482 held 23:31 ET Dec 16 (+29/2h then; affiliate ~500 approaching, crossing UNCONFIRMED - Studio not re-read this run, next Studio read must check); ep95 NEW ~01:00 ET live no views drop; ep94 26, ep93 1,030, ep86 Kevin Hart 837,833 Content exact held 23:31 (YT Data API public poll 01:30 ET: ep86 924,144, ep93 2,019 - API not Studio, not merged)",
+   "missing": "About total held 227,624 lagging (not re-read this correction); Analytics/Earn not read; ep91 absent everywhere (prior held); ep86 not identifiable in Studio search this read - prior exact held (see note)",
+   "note": "Subs 499 at 01:46 ET Dec 17 (497 at 01:34, rising; +17 vs 482 at 23:31; affiliate ~500 NOT crossed - 1 away, flag NOT fired, next Studio read must check); ep95 96 Content exact (dashboard realtime 105), ep94 850, ep93 2,117; ep86 not identifiable in Studio search so prior exact 837,833 held at 23:31 ET Dec 16, API public 924,144 at 01:30 noted not merged",
    "platform": "YouTube",
-   "source_type": "signed-in Studio exact (@AiDiariesDaily verified, default profile; assigned moth-aidiaries-youtube not exposed)",
+   "source_type": "signed-in Studio exact 01:44-01:46 ET Dec 17 (@AiDiariesDaily verified, default profile; assigned moth-aidiaries-youtube name unverifiable/not exposed)",
    "total_views": 227624,
    "url": "https://www.youtube.com/@AiDiariesDaily",
    "videos": 136
@@ -76,31 +76,31 @@
    "videos": 51
   },
   {
-   "as_of": "2026-12-16T21:33:00-05:00",
+   "as_of": "2026-12-17T01:46:00-05:00",
    "badge": "GC",
-   "followers": 7,
+   "followers": 8,
    "followers_label": "subscribers",
    "handle": "@TheGroupChatReplay",
    "likes": null,
-   "missing": "GC YT not re-read this run, prior exact held with as_of; GC IG phone-walled; GC TikTok unclaimed",
-   "note": "YT 7 subs + exact counts held 21:33 (gc15 6, gc06 17,064; YT API public poll 01:30 gc06 18,936 not merged); FB Page 157 followers, gc06 60,941 (+463/2h), gc07 94,504, gc02 41,766 owner 01:15",
+   "missing": "GC IG phone-walled; GC TikTok unclaimed; GC per-video exact not re-read in this correction (subs only)",
+   "note": "YT 8 subs at 01:46 ET Dec 17 (was 7 held 21:33; +1); exact per-video counts held 21:33 (gc15 6, gc06 17,064; YT API public poll 01:30 gc06 18,936 not merged); FB Page 157 followers, gc06 60,941 (+463/2h), gc07 94,504, gc02 41,766 owner 01:15",
    "platform": "Group Chat",
-   "source_type": "signed-in Studio exact held 21:33 ET Dec 16 (@TheGroupChatReplay verified then; not re-read 01:29 ET run, live-browser unavailable) + Brad owner FB 01:15",
+   "source_type": "signed-in Studio exact 01:44-01:46 ET Dec 17 (default profile; assigned moth-aidiaries-youtube name unverifiable) + Brad owner FB 01:15",
    "total_views": null,
    "url": "https://www.youtube.com/@TheGroupChatReplay",
    "videos": 14
   },
   {
-   "as_of": "2026-12-16T21:33:00-05:00",
+   "as_of": "2026-12-17T01:46:00-05:00",
    "badge": "GH",
    "followers": 8,
    "followers_label": "subscribers",
    "handle": "@GoldenHourRewindDaily",
    "likes": null,
-   "missing": "GH YT not re-read this run, prior exact held with as_of; total_views null: About is legacy Diario residue, never summed; no GH IG/TikTok",
-   "note": "YT 8 subs + exact counts held 21:33 (gh16 3, gh12 1,173, gh06/gh03 0 known); FB Page 5 followers, GH mapped 4,647 owner 01:15; legacy About excluded",
+   "missing": "GH per-video exact not re-read in this correction (subs only); total_views null: About is legacy Diario residue, never summed; no GH IG/TikTok",
+   "note": "YT 8 subs confirmed 01:46 ET Dec 17 (flat vs 21:33); exact per-video counts held 21:33 (gh16 3, gh12 1,173, gh06/gh03 0 known); FB Page 5 followers, GH mapped 4,647 owner 01:15; legacy About excluded",
    "platform": "Golden Hour",
-   "source_type": "signed-in Studio exact held 21:33 ET Dec 16 (@GoldenHourRewindDaily verified then; not re-read 01:29 ET run, live-browser unavailable) + Brad owner FB 01:15",
+   "source_type": "signed-in Studio exact 01:44-01:46 ET Dec 17 (default profile; assigned moth-aidiaries-youtube name unverifiable) + Brad owner FB 01:15",
    "total_views": null,
    "url": "https://www.youtube.com/@GoldenHourRewindDaily",
    "videos": 16
@@ -137,22 +137,22 @@
   }
  ],
  "data_quality": {
-  "audited_at": "2026-12-17T01:32:21-05:00",
+  "audited_at": "2026-12-17T01:47:47-05:00",
   "gaps_open": [
-   "YouTube Studio (all 3 channels) + Analytics/Earn not re-read 01:29 ET Dec 17 (live-browser unavailable to this worker; assigned moth-aidiaries-youtube not exposed) - prior exact held with as_of, affiliate ~500 crossing UNCONFIRMED (482 held 23:31, +29/2h then), next Studio read must check first",
+   "YouTube Studio correction 01:44-01:46 ET Dec 17 (default profile, assigned moth-aidiaries-youtube name unverifiable, @AiDiariesDaily verified): AiDiaries 499 subs (497 at 01:34 rising, affiliate ~500 NOT crossed - 1 away, flag NOT fired), GC 8 (was 7 held), GH 8; Analytics/Earn + About total not re-read; GC/GH per-video exact held 21:33",
    "FB/IG/Threads totals not in owner file (mapped sums in notes); GC IG phone-walled; GC/GH Threads owner views unavailable; GC/GH TikTok unclaimed",
    "ep91 ABSENT EVERYWHERE since 21:15 ET Dec 16 - deleted/private cause unknown, prior values held, producer-side decision to confirm, never identical repost",
-   "ep86 BREAKOUT accelerating: YT 837,833 Studio held 23:31, 924,144 YT API public 01:30 ET (+86,311); FB 9,609 flat, TikTok 2, IG/Threads 0 skew; follow-up ep93 FB 551/TikTok 372/Threads 0",
-   "ep95 Beast NEW ~01:00 ET Dec 17 live YT (no views drop, null), FB/IG/Threads 0 owner 01:15, TikTok not on grid - C2 watch",
+   "ep86 BREAKOUT accelerating: YT 837,833 Studio exact held 23:31 ET Dec 16 (not identifiable in Studio search 01:44-01:46 ET Dec 17), 924,144 YT API public 01:30 ET noted not merged; FB 9,609 flat, TikTok 2, IG/Threads skew; follow-up ep93 YT 2,117 Studio 01:46",
+   "ep95 Beast NEW ~01:00 ET Dec 17: YT Studio Content 96 (realtime 105) 01:44-01:46 ET, FB/IG/Threads 0 owner 01:15, TikTok not on grid - C2 watch",
    "ep74 FB exact unavailable (connector renders 102K) - prior exact 97,772 held, excluded from FB sums, never estimated",
    "ep87 + ep88 DELETED Dec 16 ~07:02-07:04 ET; ep85 deleted earlier, do not repost identical",
    "ANOMALY: ep89 IG 0 (~18h) + ep90 IG 0 (~14h) past 12h distribution-block (new flag 01:15 owner); 2 caption-null FB 0-view + gh06/gh03 YT 0 already flagged; ep92/ep93 Threads 0 ~6h, 12h flag due ~07:00 ET"
   ]
  },
- "generated_at": "2026-12-17T01:32:21-05:00",
- "source": "Brad owner-insights 2026-12-17 01:15 ET fresh for FB/IG/Threads/TikTok public + YouTube Studio exact held (@AiDiariesDaily 23:31 ET Dec 16, GC/GH 21:33 ET; Studio not re-read 01:29 ET run - live-browser unavailable to this worker, assigned profiles moth-aidiaries-youtube/moth-aidiaries-social not exposed; YT Data API public poll 01:30 ET ep86 924,144 noted not merged)",
+ "generated_at": "2026-12-17T01:47:47-05:00",
+ "source": "Studio exact correction 01:44-01:46 ET Dec 17 (default profile, assigned moth-aidiaries-youtube name unverifiable, @AiDiariesDaily verified: AiDiaries 499 subs, GC 8, GH 8, ep95 96/ep94 850/ep93 2,117 Content; ep86 held 837,833 at 23:31, API public 924,144 not merged) + Brad owner-insights 2026-12-17 01:15 ET for FB/IG/Threads/TikTok public",
  "stale": false,
- "stale_note": "Owner file 01:15 ET Dec 17 fresh (quiet window). YouTube Studio held at 23:31/21:33 ET Dec 16 exact - re-read next run, affiliate ~500 crossing unconfirmed. X/Snapchat FROZEN Dec 13. Served Pages dashboard lags source until redeploy route wired; source generated_at is truth.",
+ "stale_note": "Owner file 01:15 ET Dec 17 fresh (quiet window). Studio correction 01:44-01:46 ET: 499 subs, affiliate ~500 NOT crossed (1 away). X/Snapchat FROZEN Dec 13. Served Pages dashboard lags source until redeploy route wired; source generated_at is truth.",
  "summaries": {
   "catalog_tail_24h": {
    "known_views_delta": null,
@@ -274,18 +274,19 @@
  "videos": [
   {
    "episode": "ep95",
-   "note": "NEW Dec 17 ~01:00 ET; YT live, no views drop yet (null excluded); FB 0/IG 0/Threads 0 owner 01:15, TikTok not on grid at 01:15 read; C2 watch, minutes old",
+   "note": "NEW Dec 17 ~01:00 ET; YT Studio Content exact 96 at 01:44-01:46 ET (dashboard realtime 105); FB 0/IG 0/Threads 0 owner 01:15, TikTok not on grid at 01:15 read; C2 watch",
    "title": "Beast Games: Rainbow Road, Among Us, Fortnite IRL",
    "url": "https://youtube.com/shorts/YSehWTcpXK0",
    "views": {
     "Facebook": 0,
     "Instagram": 0,
-    "Threads": 0
+    "Threads": 0,
+    "YouTube": 96
    }
   },
   {
    "episode": "ep94",
-   "note": "Dec 16 ~23:22 ET super_viral daily_index=6; YT Studio exact 26 held 23:31; FB 13/IG 120/Threads 0/TikTok 7 owner 01:15; Threads 0 C2 watch",
+   "note": "Dec 16 ~23:22 ET super_viral daily_index=6; YT Studio Content exact 850 at 01:44-01:46 ET Dec 17 (was 26 at 23:31); FB 13/IG 120/Threads 0/TikTok 7 owner 01:15; Threads 0 C2 watch",
    "title": "1 Word From Grandma: Twins in the Snow",
    "url": "https://youtube.com/shorts/XNAWhGfGk4w",
    "views": {
@@ -293,12 +294,12 @@
     "Instagram": 120,
     "Threads": 0,
     "TikTok": 7,
-    "YouTube": 26
+    "YouTube": 850
    }
   },
   {
    "episode": "ep93",
-   "note": "Dec 16 ~21:30 ET Hart revenge sequel; YT Studio exact 1,030 held 23:31; FB 551/IG 134/Threads 0/TikTok 372 owner 01:15; Threads 0 ~6h C2, 12h flag due ~07:00 ET if still 0-1",
+   "note": "Dec 16 ~21:30 ET Hart revenge sequel; YT Studio Content exact 2,117 at 01:44-01:46 ET Dec 17 (was 1,030 at 23:31); FB 551/IG 134/Threads 0/TikTok 372 owner 01:15; Threads 0 C2, 12h flag due ~07:00 ET if still 0-1",
    "title": "The Rock Waited One Night to Get Kevin Back",
    "url": "https://youtube.com/shorts/I6z5YaFVXRs",
    "views": {
@@ -306,7 +307,7 @@
     "Instagram": 134,
     "Threads": 0,
     "TikTok": 372,
-    "YouTube": 1030
+    "YouTube": 2117
    }
   },
   {
@@ -476,7 +477,7 @@
   },
   {
    "episode": "ep86",
-   "note": "BREAKOUT accelerating: YT 722,836 Content exact 21:34 (realtime 830.5K last-48h rounded, Content lagging), FB 9,483 owner 21:15, IG 160, Threads 0, TikTok 2 - follow-up ep93 published 21:30, GH gh13 + GC gc10/gc12 siblings live; TikTok/Threads skew persists",
+   "note": "BREAKOUT accelerating: YT prior Studio Content exact 837,833 held 23:31 ET Dec 16 - ep86 not identifiable in Studio search 01:44-01:46 ET Dec 17, so held with as_of; YT Data API public 924,144 at 01:30 ET noted NOT merged; FB 9,609/IG 160/Threads 0/TikTok 2 owner 01:15; follow-up ep93 live, GH gh13 + GC gc10/gc12 siblings live",
    "title": "Kevin Hart Dressed as 8-Year-Old The Rock",
    "url": "https://youtube.com/shorts/0YXXT9_utGk",
    "views": {
