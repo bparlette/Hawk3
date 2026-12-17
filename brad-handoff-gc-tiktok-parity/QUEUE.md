@@ -30,3 +30,4 @@ Masters >10MB: re-encode <10MB handoff copy before transfer (1080x1920, verify d
 | 14 | gc01 | 16-Month-Old Punch Got Flowers From Hundreds. Too Much? | brad-handoff-gc01/ | episode_vertical.mp4 (8MB) | fb.txt (adapt) | pinned-comment.txt |
 
 Status log: append posted TikTok URLs here as each batch lands; queue done at 14/14.
+- 2026-12-17 17:29 ET cron run 1: HELD, 0/14 posted, no handoff. Brad 16:00 claimed @thegroupchatreplay, but 16:54 FLAG: signed-in handle is @thegroupchatrepla (missing final y), https://www.tiktok.com/@thegroupchatreplay not found; 17:08/17:11/17:16-17:20 hold rename/logo/parity posting pending Brad/Cherie confirm exact handle. Blocker already surfaced to Cherie 17:08/17:11 — do not re-report on later runs unless new phone-verification screen or handle confirmation. Next on confirmation: gc07 + gc06.
