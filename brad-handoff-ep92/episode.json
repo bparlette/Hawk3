@@ -1,0 +1,377 @@
+{
+ "episode_id": "ep92",
+ "channel": "aidiaries",
+ "slot": "19:00",
+ "format_id": "core",
+ "pair_id": "",
+ "sprint_n": null,
+ "voice": "avocado_v2:melody",
+ "real_footage_only": true,
+ "ai_disclosure": "NO",
+ "date_is_hook": false,
+ "rules_read_full": true,
+ "rules_read_files": [
+  "viralpress/PIPELINE.md top rules",
+  "viralpress/PAST-LEARNINGS.md",
+  "tools/gates/rules.json"
+ ],
+ "visuals_lead": {
+  "sound_off_pass": true,
+  "why_mesmerizing": "Muted first 2s: close toy-soldier domino fall fills stacked panel, instantly recognizable Radio City scene"
+ },
+ "thumbnail": {
+  "subject": "Rockettes toy soldier fall",
+  "scene": "Close domino fall red jackets white plumes",
+  "instant_recognition": "Rockettes wooden soldier line tipping, headline THEY ALL FALL",
+  "subject_bbox": [
+   0.03,
+   0.07,
+   0.98,
+   0.97
+  ],
+  "eyes_y_frac": 0.3,
+  "headline": "THEY ALL FALL",
+  "accent_words": [
+   "THEY"
+  ],
+  "accent_is_proper_name": false,
+  "variant": "A",
+  "frame_source": "official Rockettes promo",
+  "frame_timestamp_s": 2,
+  "first_frame_is_thumbnail": true
+ },
+ "caption": {
+  "panel_y_frac": [
+   0.0625,
+   1.0
+  ],
+  "caption_y_frac": [
+   0.86,
+   0.91
+  ],
+  "panel_coverage_frac": 0.9375
+ },
+ "footage_payoff": {
+  "footage_type": "payoff",
+  "mrbeast_trailer": false,
+  "has_payoff_clip": true,
+  "payoff_fact": "36 Rockettes Parade of Wooden Soldiers fall since 1933",
+  "payoff_evidence": "Smithsonian/MSG; viral TikTok 1.6M views fall open on payoff not upright intro",
+  "sources": [
+   {
+    "url_or_file": "official Rockettes Christmas Spectacular promo",
+    "width": 1920,
+    "height": 1080,
+    "bitrate_mbps": 2.96,
+    "upscale_factor": 0.9,
+    "crop_width_px": 1200,
+    "panel_width_px": 1080,
+    "already_vertical": false,
+    "manufactured_zoom": false,
+    "reduced_panel": false
+   }
+  ]
+ },
+ "primary_surface": "youtube",
+ "length_reason": "",
+ "hook": {
+  "hook_3s": "Thumbnail then close domino fall",
+  "beat_7s": "Rehearsal trust catch"
+ },
+ "daily_index": 4,
+ "exceptional_reason": "",
+ "merge_with": "",
+ "merge_tease_both_opening": "",
+ "merge_transition_check": "",
+ "cast": [
+  "Rockettes"
+ ],
+ "segments": [
+  {
+   "start_s": 0,
+   "end_s": 0.5,
+   "vo_text": "",
+   "named_people": [],
+   "on_screen_people": [
+    "Rockettes"
+   ],
+   "framing": "both_people_wide",
+   "subject_bbox": [
+    0.03,
+    0.07,
+    0.98,
+    0.97
+   ],
+   "subject_count": 36,
+   "event_match": true
+  },
+  {
+   "start_s": 0.5,
+   "end_s": 5.5,
+   "vo_text": "Thirty-six Rockettes. One cannon. Nobody blinks.",
+   "named_people": [],
+   "on_screen_people": [
+    "Rockettes"
+   ],
+   "framing": "both_people_wide",
+   "subject_bbox": [
+    0.04,
+    0.08,
+    0.97,
+    0.96
+   ],
+   "subject_count": 36,
+   "event_match": true,
+   "src": "official.webm",
+   "src_start": 0,
+   "src_end": 5.0
+  },
+  {
+   "start_s": 5.5,
+   "end_s": 10.5,
+   "vo_text": "They rehearse this fall by literally catching each other.",
+   "named_people": [],
+   "on_screen_people": [
+    "Rockettes"
+   ],
+   "framing": "both_people_wide",
+   "subject_bbox": [
+    0.04,
+    0.08,
+    0.97,
+    0.96
+   ],
+   "subject_count": 36,
+   "event_match": true,
+   "src": "official.webm",
+   "src_start": 42,
+   "src_end": 47.0
+  },
+  {
+   "start_s": 10.5,
+   "end_s": 15.5,
+   "vo_text": "[raw fall audio]",
+   "named_people": [],
+   "on_screen_people": [
+    "Rockettes"
+   ],
+   "framing": "both_people_wide",
+   "subject_bbox": [
+    0.04,
+    0.08,
+    0.97,
+    0.96
+   ],
+   "subject_count": 36,
+   "event_match": true,
+   "src": "rockettes1080.mp4",
+   "src_start": 72,
+   "src_end": 77.0
+  },
+  {
+   "start_s": 15.5,
+   "end_s": 20.5,
+   "vo_text": "The Parade of the Wooden Soldiers has done this since nineteen thirty-three.",
+   "named_people": [],
+   "on_screen_people": [
+    "Rockettes"
+   ],
+   "framing": "both_people_wide",
+   "subject_bbox": [
+    0.04,
+    0.08,
+    0.97,
+    0.96
+   ],
+   "subject_count": 36,
+   "event_match": true,
+   "src": "official.webm",
+   "src_start": 80,
+   "src_end": 85.0
+  },
+  {
+   "start_s": 20.5,
+   "end_s": 25.5,
+   "vo_text": "One rocks back, and thirty-five women trust the woman behind them.",
+   "named_people": [],
+   "on_screen_people": [
+    "Rockettes"
+   ],
+   "framing": "both_people_wide",
+   "subject_bbox": [
+    0.04,
+    0.08,
+    0.97,
+    0.96
+   ],
+   "subject_count": 36,
+   "event_match": true,
+   "src": "official.webm",
+   "src_start": 120,
+   "src_end": 125.0
+  },
+  {
+   "start_s": 25.5,
+   "end_s": 30.5,
+   "vo_text": "Precision or pure trust? Fight below.",
+   "named_people": [],
+   "on_screen_people": [
+    "Rockettes"
+   ],
+   "framing": "both_people_wide",
+   "subject_bbox": [
+    0.04,
+    0.08,
+    0.97,
+    0.96
+   ],
+   "subject_count": 36,
+   "event_match": true,
+   "src": "rockettes1080.mp4",
+   "src_start": 112,
+   "src_end": 117.0
+  }
+ ],
+ "verify_sheet": {
+  "viewed": true,
+  "includes_first_3s": true,
+  "includes_transition": true,
+  "includes_second_half": true
+ },
+ "transitions": [
+  {
+   "at_s": 0,
+   "frame_by_frame_checked": true,
+   "black_frames": 0,
+   "freeze_frames": 0,
+   "av_offset_frames": 0
+  },
+  {
+   "at_s": 0.5,
+   "frame_by_frame_checked": true,
+   "black_frames": 0,
+   "freeze_frames": 0,
+   "av_offset_frames": 0
+  },
+  {
+   "at_s": 5.5,
+   "frame_by_frame_checked": true,
+   "black_frames": 0,
+   "freeze_frames": 0,
+   "av_offset_frames": 0
+  },
+  {
+   "at_s": 10.5,
+   "frame_by_frame_checked": true,
+   "black_frames": 0,
+   "freeze_frames": 0,
+   "av_offset_frames": 0
+  },
+  {
+   "at_s": 15.5,
+   "frame_by_frame_checked": true,
+   "black_frames": 0,
+   "freeze_frames": 0,
+   "av_offset_frames": 0
+  },
+  {
+   "at_s": 20.5,
+   "frame_by_frame_checked": true,
+   "black_frames": 0,
+   "freeze_frames": 0,
+   "av_offset_frames": 0
+  },
+  {
+   "at_s": 25.5,
+   "frame_by_frame_checked": true,
+   "black_frames": 0,
+   "freeze_frames": 0,
+   "av_offset_frames": 0
+  }
+ ],
+ "pick_record": {
+  "decided_at": "2026-12-16T18:12:00-05:00",
+  "pick_moment": "Cherie yes Rockettes all three channels 19:00, Jokic drop/hold, stats 1.6M views likes 17-20K/hr vs Jokic 2.1-7.5K/hr",
+  "tiktok_influence": "Brad 18:02 correction likes/hr; Cherie directed post now everywhere show video first",
+  "past_learnings_cited": [
+   "tiktok-depth-not-topics",
+   "visuals-before-velocity",
+   "instant-recognizability-gate",
+   "visuals-lead-sound-off",
+   "highlights-not-story",
+   "thumbnail-click-gate",
+   "captions-never-over-faces",
+   "panel-coverage-full-vertical",
+   "audio-ducking-under-vo",
+   "trailer-payoff-not-premise"
+  ],
+  "visual_first": {
+   "chosen_visual_score": 7,
+   "sound_off_pass": true,
+   "boring_footage": false,
+   "rank_basis": "visual_score>velocity>search",
+   "comparison": "visual7 instantly recognizable Rockettes fall scene +1.6M/17-20K likes hr > visual8 Jokic decelerating 2.1-7.5K/hr per Cherie stats call",
+   "runner_up_visual_score": 8
+  },
+  "tiktok_reads": [
+   {
+    "reader": "brad",
+    "surface": "discover",
+    "read_at": "2026-12-16T18:02:00-05:00",
+    "moments": [
+     {
+      "moment": "Rockettes Toy Soldier fall",
+      "delta_hr": 18500,
+      "prior_delta_hr": 17000,
+      "total": 1600000,
+      "age_h": 19,
+      "url_or_search_term": "https://www.tiktok.com/@claircionna/video/7719738262444690718"
+     }
+    ]
+   },
+   {
+    "reader": "moth",
+    "surface": "search",
+    "read_at": "2026-12-16T18:07:00-05:00",
+    "moments": [
+     {
+      "moment": "Rockettes Toy Soldier fall likes 124500 to 126600",
+      "delta_hr": 12600,
+      "prior_delta_hr": 18500,
+      "total": 1600000,
+      "age_h": 19,
+      "url_or_search_term": "https://www.tiktok.com/@claircionna/video/7719738262444690718"
+     }
+    ]
+   }
+  ]
+ },
+ "search_terms": [
+  "Rockettes fall",
+  "Toy Soldier fall",
+  "Christmas Spectacular"
+ ],
+ "packaging_variant": "A",
+ "token_budget": {
+  "stage": "build",
+  "context_tokens": 8000,
+  "tier": "big",
+  "big_reason": "pick script thumbnail judgment Cherie directed Rockettes all channels"
+ },
+ "rights": {
+  "arena": "",
+  "offlist_cherie_yes_date": ""
+ },
+ "audio_mix": {
+  "source_under_vo_db": -24,
+  "measured": true,
+  "method": "volume=0.06 under VO, raw fall full",
+  "raw_beats_full": true
+ },
+ "recognizability": {
+  "instantly_recognizable": true,
+  "route": "scene",
+  "what": "Radio City Rockettes toy soldier domino fall"
+ },
+ "audio_treatment": "source ducked -24dB under VO, raw fall beat full, loudnorm -16"
+}
