@@ -1,0 +1,5 @@
+# Brad return — fanny pack backstory Short #3 (Cherie approval, DO NOT PUBLISH)
+- brad-ai-insert.mp4: Muse Video 2, 4.000s, 720x1280, 4,408,982 bytes, H.264+AAC (sting/zip, no voices). Frame-inspected: black turtleneck+gold chain+jeans+fanny pack float in spotlight, thumb-tuck pose at pack, lands on generic featureless wax mannequin, ends held on dressed mannequin, no text/dialogue/letter/sad mood, no real face.
+- thumbnail.png: 1080x1920, wax Kevin in turtleneck/chain/fanny pack (sample t=18s frame), "ALWAYS TUCK THE THUMB" / "THE FANNY PACK WAS NEVER KEVIN'S". Replaces Moth thumbnail (back of Kevin, no pack visible, fails instant-recognizability).
+- Moth sample verified: fanny-pack-sample.mp4 25.577s 1080x1920. FLAGS for final cut: sample ends with Ashley Ride end-card — Cherie Dec 16 ruling NO end-cards in next videos, strip before publish; hug/sweet ending frame present (brief said avoid); tissue detail not added (unverified).
+- Altered-content disclosure YES if AI insert used. No publish without Cherie approval.
