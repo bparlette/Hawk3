@@ -1,0 +1,4 @@
+# Brad brief — Fanny pack photo backstory Short (sample, DO NOT PUBLISH without Cherie approval)
+Separate Short #3 of 3 backstory series (1 wax, 2 baby photo). NO combined cut. NO sweet letter opening. NO hard-life/mattress part unless Cherie re-adds.
+Story: 1996 Rock turtleneck/chain/jeans/fanny pack meme, thumb tuck, SNL recreation, Kevin copied Halloween 2019, Rock put outfit on Wax Kevin, Kevin "never wore a fanny pack" -> wears one now. Tissue detail: verify before adding, not in Moth sample.
+Moth sample: fanny-pack-sample.mp4 25.58s 1080x1920 Melody. Create Muse Video 2 AI insert from ai-video-prompt.txt, polish framing (avoid hug/sweet ending frame), captions not over faces, panel >=80%, beats <=5s, altered-content disclosure YES if AI used. Return clip+cut+thumbnail+measured stats for Cherie approval.

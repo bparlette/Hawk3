@@ -1,0 +1,4 @@
+# Brad brief — Rock baby/Hawaii photo backstory Short (sample, DO NOT PUBLISH without Cherie approval)
+Separate Short #2 of 3 backstory series (1 wax already passed, 3 fanny pack separate). NO combined cut. Fun only: NO hard-life/eviction/mattress part.
+Story: Hawaii second-grade yearbook, Rock caption 7yo buck teeth aloha shirt afro matted, Sexiest Man Alive joke -> won 2016, Tonight Show called 8, Kevin copied fake teeth/wig Dec 14. Verdict: seven or eight, who wore it better?
+Moth sample: baby-rock-sample.mp4 24.84s 1080x1920 Melody. Create your Muse Video 2 AI insert from ai-video-prompt.txt (Moth reference ai-insert-reference.mp4 included), polish framing/captions not over faces, panel >=80%, beats <=5s, altered-content disclosure YES if AI used. Return clip+cut+thumbnail+measured stats for Cherie approval.

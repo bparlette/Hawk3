@@ -1,0 +1,2 @@
+# Rights log — baby Rock sample (NOT published)
+Real beats: Tonight Show official clip N8ZXCWyJRco via local ep86 vertical master, 5 windows ~5s each, transformative Melody commentary. Facts: People Dec 2026 (Rock caption age 7 Hawaii buck teeth aloha shirt afro matted; Tonight Show framed 8; Kevin fake teeth/wig Dec 14); Sexiest Man Alive 2016. No hard-life/eviction/mattress content per Cherie. AI insert generated separately (yearbook dress-up kit, no real face) — altered-content disclosure YES if used on upload. Sample only, Cherie approval required.
