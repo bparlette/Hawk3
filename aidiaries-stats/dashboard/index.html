@@ -1152,7 +1152,24 @@
           '</div>' +
         '</div>' +
         '<div class="totals-excl">' + exclText + '</div>' +
-      '</section>';
+      '</section>' + renderLinkClicks(data);
+  }
+
+
+  function renderLinkClicks(data) {
+    const lc = data.link_clicks;
+    if (!lc || !Array.isArray(lc.slugs)) return "";
+    const top = lc.slugs.filter(function (r) { return r.clicks > 0; }).slice(0, 10);
+    const rows = top.map(function (r) {
+      return '<div class="tot-cell"><div class="tot-k">' + esc(r.placement) + '</div>' +
+        '<div class="tot-v num">' + esc(fmtInt(r.clicks)) + '</div>' +
+        '<div class="tot-sub">' + esc(r.kind) + ' clicks</div></div>';
+    }).join("");
+    return '<section class="totals-strip" aria-label="Tracked link clicks">' +
+      '<div class="sec-head"><span class="sec-title">Tracked Link Clicks</span>' +
+      '<span class="sec-sub">' + esc(fmtInt(lc.total_clicks)) + ' total · ' +
+      esc(fmtInt(lc.slug_count)) + ' slugs · ' + esc(lc.baseline || "") + '</span></div>' +
+      '<div class="totals-row">' + rows + '</div></section>';
   }
 
   function renderSurfaceRow(opts, refDate) {
