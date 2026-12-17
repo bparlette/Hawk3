@@ -1,0 +1,5 @@
+WARN [title] no number in title (number+famous face+curiosity gap)
+WARN [title] thumbnail subject 'Wax Kevin Hart doll' not named in title
+WARN [thumbnail] channel colour strip not detected at top
+WARN [thumbnail] no face-detector on box: subject identity = manifest attestation + verify-sheet visual check (must be viewed, not assumed)
+PASS /home/hatch/workspace/ai-diary/hart-revenge/ep93 (0 fail, 4 warn, 6 pass)

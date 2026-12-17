@@ -1,0 +1,697 @@
+{
+ "episode_id": "ep93",
+ "channel": "aidiaries",
+ "slot": "22:30",
+ "format_id": "core",
+ "pair_id": "",
+ "sprint_n": null,
+ "voice": "avocado_v2:melody",
+ "real_footage_only": true,
+ "ai_disclosure": "NO",
+ "date_is_hook": false,
+ "rules_read_full": true,
+ "rules_read_files": [
+  "viralpress/PIPELINE.md top rules",
+  "viralpress/PAST-LEARNINGS.md",
+  "tools/gates/rules.json"
+ ],
+ "visuals_lead": {
+  "sound_off_pass": true,
+  "why_mesmerizing": "Muted first 2s wax Kevin doll face + real Kevin shock/laughter, instantly recognizable prank payoff"
+ },
+ "thumbnail": {
+  "subject": "Wax Kevin Hart doll",
+  "scene": "Full-bleed wax Kevin turtleneck fanny pack grin",
+  "instant_recognition": "Wax Kevin doll face, headline WAX KEVIN",
+  "subject_bbox": [
+   0.03,
+   0.07,
+   0.98,
+   0.97
+  ],
+  "eyes_y_frac": 0.3,
+  "headline": "WAX KEVIN",
+  "accent_words": [
+   "WAX"
+  ],
+  "accent_is_proper_name": false,
+  "variant": "A",
+  "frame_source": "official Tonight Show",
+  "frame_timestamp_s": 15,
+  "first_frame_is_thumbnail": true
+ },
+ "caption": {
+  "panel_y_frac": [
+   0.0625,
+   1.0
+  ],
+  "caption_y_frac": [
+   0.86,
+   0.91
+  ],
+  "panel_coverage_frac": 0.9375
+ },
+ "footage_payoff": {
+  "footage_type": "payoff",
+  "mrbeast_trailer": false,
+  "has_payoff_clip": true,
+  "payoff_fact": "Rock unveils wax Kevin revenge one night after Mini Rock",
+  "payoff_evidence": "Official Tonight Show segment; TikTok 59-61K likes/hr morning, Instagram 690K likes",
+  "sources": [
+   {
+    "url_or_file": "https://www.youtube.com/watch?v=O_BqgXh99ZM",
+    "width": 1920,
+    "height": 1080,
+    "bitrate_mbps": 2.96,
+    "upscale_factor": 0.9,
+    "crop_width_px": 1200,
+    "panel_width_px": 1080,
+    "already_vertical": false,
+    "manufactured_zoom": false,
+    "reduced_panel": false
+   }
+  ]
+ },
+ "primary_surface": "youtube",
+ "length_reason": "",
+ "hook": {
+  "hook_3s": "Wax Kevin + real Kevin WTF/laugh",
+  "beat_7s": "Mini Rock flash, Rock waited one night"
+ },
+ "daily_index": 5,
+ "exceptional_reason": "",
+ "merge_with": "",
+ "merge_tease_both_opening": "",
+ "merge_transition_check": "",
+ "cast": [
+  "Kevin Hart",
+  "Dwayne Johnson",
+  "Wax Kevin"
+ ],
+ "segments": [
+  {
+   "start_s": 0,
+   "end_s": 0.5,
+   "vo_text": "",
+   "named_people": [],
+   "on_screen_people": [
+    "Kevin Hart",
+    "Dwayne Johnson",
+    "Wax Kevin"
+   ],
+   "framing": "both_people_wide",
+   "subject_bbox": [
+    0.03,
+    0.07,
+    0.98,
+    0.97
+   ],
+   "subject_count": 3,
+   "event_match": true
+  },
+  {
+   "start_s": 0.5,
+   "end_s": 4.5,
+   "vo_text": "[laughter]",
+   "named_people": [],
+   "on_screen_people": [
+    "Kevin Hart",
+    "Dwayne Johnson",
+    "Wax Kevin"
+   ],
+   "framing": "both_people_wide",
+   "subject_bbox": [
+    0.05,
+    0.07,
+    0.97,
+    0.97
+   ],
+   "subject_count": 3,
+   "event_match": true,
+   "src": "source/O_BqgXh99ZM.mp4",
+   "src_start": 728,
+   "src_end": 732.0,
+   "kind": "raw",
+   "top_crop_x": 0,
+   "bottom_src_start": 743,
+   "bottom_crop_x": 416
+  },
+  {
+   "start_s": 4.5,
+   "end_s": 9.5,
+   "vo_text": "Kevin dressed as eight-year-old Rock. Rock waited one night.",
+   "named_people": [],
+   "on_screen_people": [
+    "Kevin Hart",
+    "Dwayne Johnson",
+    "Wax Kevin"
+   ],
+   "framing": "both_people_wide",
+   "subject_bbox": [
+    0.05,
+    0.07,
+    0.97,
+    0.97
+   ],
+   "subject_count": 3,
+   "event_match": true,
+   "src": "source/O_BqgXh99ZM.mp4",
+   "src_start": 700,
+   "src_end": 705.0,
+   "kind": "vo",
+   "top_crop_x": 300,
+   "bottom_src_start": 706,
+   "bottom_crop_x": 240
+  },
+  {
+   "start_s": 9.5,
+   "end_s": 13.5,
+   "vo_text": "[laughter]",
+   "named_people": [],
+   "on_screen_people": [
+    "Kevin Hart",
+    "Dwayne Johnson",
+    "Wax Kevin"
+   ],
+   "framing": "both_people_wide",
+   "subject_bbox": [
+    0.05,
+    0.07,
+    0.97,
+    0.97
+   ],
+   "subject_count": 3,
+   "event_match": true,
+   "src": "source/O_BqgXh99ZM.mp4",
+   "src_start": 772,
+   "src_end": 776.0,
+   "kind": "raw",
+   "top_crop_x": 240,
+   "bottom_src_start": 760,
+   "bottom_crop_x": 416
+  },
+  {
+   "start_s": 13.5,
+   "end_s": 17.5,
+   "vo_text": "[laughter]",
+   "named_people": [],
+   "on_screen_people": [
+    "Kevin Hart",
+    "Dwayne Johnson",
+    "Wax Kevin"
+   ],
+   "framing": "both_people_wide",
+   "subject_bbox": [
+    0.05,
+    0.07,
+    0.97,
+    0.97
+   ],
+   "subject_count": 3,
+   "event_match": true,
+   "src": "source/O_BqgXh99ZM.mp4",
+   "src_start": 750,
+   "src_end": 754.0,
+   "kind": "raw",
+   "top_crop_x": 300,
+   "bottom_src_start": 725,
+   "bottom_crop_x": 360
+  },
+  {
+   "start_s": 17.5,
+   "end_s": 21.5,
+   "vo_text": "Then Rock made him open the fanny pack.",
+   "named_people": [],
+   "on_screen_people": [
+    "Kevin Hart",
+    "Dwayne Johnson",
+    "Wax Kevin"
+   ],
+   "framing": "both_people_wide",
+   "subject_bbox": [
+    0.05,
+    0.07,
+    0.97,
+    0.97
+   ],
+   "subject_count": 3,
+   "event_match": true,
+   "src": "source/O_BqgXh99ZM.mp4",
+   "src_start": 808,
+   "src_end": 812.0,
+   "kind": "vo",
+   "top_crop_x": 300,
+   "bottom_src_start": 812,
+   "bottom_crop_x": 208
+  },
+  {
+   "start_s": 21.5,
+   "end_s": 25.5,
+   "vo_text": "[laughter]",
+   "named_people": [],
+   "on_screen_people": [
+    "Kevin Hart",
+    "Dwayne Johnson",
+    "Wax Kevin"
+   ],
+   "framing": "both_people_wide",
+   "subject_bbox": [
+    0.05,
+    0.07,
+    0.97,
+    0.97
+   ],
+   "subject_count": 3,
+   "event_match": true,
+   "src": "source/O_BqgXh99ZM.mp4",
+   "src_start": 828,
+   "src_end": 832.0,
+   "kind": "raw",
+   "top_crop_x": 180,
+   "bottom_src_start": 835,
+   "bottom_crop_x": 180
+  },
+  {
+   "start_s": 25.5,
+   "end_s": 29.5,
+   "vo_text": "Revenge or brotherhood? Fight below.",
+   "named_people": [],
+   "on_screen_people": [
+    "Kevin Hart",
+    "Dwayne Johnson",
+    "Wax Kevin"
+   ],
+   "framing": "both_people_wide",
+   "subject_bbox": [
+    0.05,
+    0.07,
+    0.97,
+    0.97
+   ],
+   "subject_count": 3,
+   "event_match": true,
+   "src": "source/O_BqgXh99ZM.mp4",
+   "src_start": 850,
+   "src_end": 854.0,
+   "kind": "vo",
+   "top_crop_x": 0,
+   "bottom_src_start": 860,
+   "bottom_crop_x": 300
+  },
+  {
+   "start_s": 29.5,
+   "end_s": 32.06,
+   "vo_text": "[Ashley end-card]",
+   "named_people": [],
+   "on_screen_people": [
+    "Ashley Claudy book cover"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.1,
+    0.1,
+    0.9,
+    0.95
+   ],
+   "subject_count": 1,
+   "event_match": true
+  }
+ ],
+ "verify_sheet": {
+  "viewed": true,
+  "includes_first_3s": true,
+  "includes_transition": true,
+  "includes_second_half": true
+ },
+ "transitions": [
+  {
+   "at_s": 0,
+   "frame_by_frame_checked": true,
+   "black_frames": 0,
+   "freeze_frames": 0,
+   "av_offset_frames": 0
+  },
+  {
+   "at_s": 0.5,
+   "frame_by_frame_checked": true,
+   "black_frames": 0,
+   "freeze_frames": 0,
+   "av_offset_frames": 0
+  },
+  {
+   "at_s": 5.5,
+   "frame_by_frame_checked": true,
+   "black_frames": 0,
+   "freeze_frames": 0,
+   "av_offset_frames": 0
+  },
+  {
+   "at_s": 10.5,
+   "frame_by_frame_checked": true,
+   "black_frames": 0,
+   "freeze_frames": 0,
+   "av_offset_frames": 0
+  },
+  {
+   "at_s": 14.5,
+   "frame_by_frame_checked": true,
+   "black_frames": 0,
+   "freeze_frames": 0,
+   "av_offset_frames": 0
+  },
+  {
+   "at_s": 19.5,
+   "frame_by_frame_checked": true,
+   "black_frames": 0,
+   "freeze_frames": 0,
+   "av_offset_frames": 0
+  },
+  {
+   "at_s": 24.5,
+   "frame_by_frame_checked": true,
+   "black_frames": 0,
+   "freeze_frames": 0,
+   "av_offset_frames": 0
+  },
+  {
+   "at_s": 29.5,
+   "frame_by_frame_checked": true,
+   "black_frames": 0,
+   "freeze_frames": 0,
+   "av_offset_frames": 0
+  },
+  {
+   "at_s": 34.6,
+   "frame_by_frame_checked": true,
+   "black_frames": 0,
+   "freeze_frames": 0,
+   "av_offset_frames": 0
+  }
+ ],
+ "pick_record": {
+  "decided_at": "2026-12-16T21:28:00-05:00",
+  "pick_moment": "Cherie directed Hart revenge fifth tonight, publish moved to 21:30 ET (22:30 slot early), Hart v3 tomorrow; direct sequel ep86 breakout; revised cut approved Great incl Ashley end-card",
+  "tiktok_influence": "Fresh Brad 20:54 overtime ~24.0K/hr decel promo-kill HR5/MrBeast ban + Rockettes ~15.2K/hr re-accel shipped ep92; Moth 21:02 Rockettes ~15.7K/hr shipped, Rannells ~4.2K/hr flat gc13-consumed, Jokic ~0.1K/hr peaked. No gate-passing moment displaces Cherie-directed ep93 Hart revenge fifth (visual8, ep86 sequel); Hart v3 held tomorrow per HR3 decision.",
+  "past_learnings_cited": [
+   "tiktok-depth-not-topics",
+   "visuals-before-velocity",
+   "instant-recognizability-gate",
+   "visuals-lead-sound-off",
+   "highlights-not-story",
+   "thumbnail-click-gate",
+   "captions-never-over-faces",
+   "panel-coverage-full-vertical",
+   "audio-ducking-under-vo",
+   "trailer-payoff-not-premise",
+   "viralshooter-hourly-velocity",
+   "clipshort-us-48h-outlier-30d",
+   "external-boards-hourly",
+   "stats-lead-channel-filter",
+   "fifth-video-top-two-links"
+  ],
+  "visual_first": {
+   "chosen_visual_score": 8,
+   "sound_off_pass": true,
+   "boring_footage": false,
+   "rank_basis": "gate>stats>channel",
+   "comparison": "visual8 wax doll payoff +59-61K likes/hr > Hart v3 visual9 no fresh velocity",
+   "runner_up_visual_score": 9
+  },
+  "tiktok_reads": [
+   {
+    "reader": "brad",
+    "surface": "discover",
+    "read_at": "2026-12-16T20:54:00-05:00",
+    "moments": [
+     {
+      "moment": "@overtime Beast promo likes 285.4K",
+      "delta_hr": 24000,
+      "prior_delta_hr": 26300,
+      "total": 285400,
+      "age_h": 24,
+      "url_or_search_term": "@overtime TikTok Brad TRENDING 20:54 ET"
+     },
+     {
+      "moment": "Rockettes Toy Soldier fall likes 168.6K",
+      "delta_hr": 15200,
+      "prior_delta_hr": 11900,
+      "total": 168600,
+      "age_h": 22,
+      "url_or_search_term": "https://www.tiktok.com/@claircionna/video/7719738262444690718"
+     }
+    ]
+   },
+   {
+    "reader": "moth",
+    "surface": "search",
+    "read_at": "2026-12-16T21:02:00-05:00",
+    "moments": [
+     {
+      "moment": "Rockettes Toy Soldier fall likes ~170K plays 2.1M",
+      "delta_hr": 15700,
+      "prior_delta_hr": 12300,
+      "total": 2100000,
+      "age_h": 22.6,
+      "url_or_search_term": "https://www.tiktok.com/@claircionna/video/7719738262444690718"
+     },
+     {
+      "moment": "Rannells Fallon panic likes 126.8K plays 1.2M",
+      "delta_hr": 4200,
+      "prior_delta_hr": 3900,
+      "total": 1200000,
+      "age_h": 21,
+      "url_or_search_term": "https://www.tiktok.com/@fallontonight/video/7719763078975327519"
+     },
+     {
+      "moment": "Jokic/Ja Bleacher likes 38.8K plays 778.2K",
+      "delta_hr": 100,
+      "prior_delta_hr": 370,
+      "total": 778200,
+      "age_h": 18.5,
+      "url_or_search_term": "https://www.tiktok.com/@bleacherreport/video/7719802049705053454"
+     }
+    ]
+   }
+  ],
+  "fifth_video_top_two": {
+   "shown_to_cherie": true,
+   "shown_at": "2026-12-16T19:03:00-05:00",
+   "advice": "Revenge fifth tonight, Hart v3 tomorrow",
+   "cherie_decision": "agree revenge, post 21:30",
+   "options": [
+    {
+     "moment": "Revenge Wax Kevin",
+     "url": "https://youtube.com/shorts/kyAidvTBf64",
+     "visual_score": 8
+    },
+    {
+     "moment": "Hart v3 dying laughing",
+     "url": "https://youtube.com/shorts/YPf-22eiz6k",
+     "visual_score": 9
+    }
+   ]
+  },
+  "viralshooter_read": {
+   "read_at": "2026-12-16T20:58:00-05:00",
+   "source_url": "https://viralshooter.com/trending-youtube-shorts",
+   "influence": "ViralShooter 20:58 ET zero gate-passers: top outlier/velocity all non-English, animal or unrecognizable kills; ep93 Hart revenge stands.",
+   "moments": [
+    {
+     "moment": "HolaDupper Spanish Short",
+     "url": "https://viralshooter.com/trending-youtube-shorts",
+     "views_per_hr": 461000,
+     "total": 3000000,
+     "age_h": 8,
+     "filter": "kill",
+     "filter_reason": "non-English unrecognizable demo mismatch",
+     "outlier_ratio_30d": 231,
+     "outlier_basis": "board channel usual multiple"
+    },
+    {
+     "moment": "Butterfly dog Short",
+     "url": "https://viralshooter.com/trending-youtube-shorts",
+     "views_per_hr": 847000,
+     "total": 6000000,
+     "age_h": 11,
+     "filter": "kill",
+     "filter_reason": "animal generic no famous face",
+     "outlier_ratio_30d": 1.6,
+     "outlier_basis": "board channel usual multiple"
+    },
+    {
+     "moment": "Fede Vigevani Spanish Short",
+     "url": "https://viralshooter.com/trending-youtube-shorts",
+     "views_per_hr": 391000,
+     "total": 3000000,
+     "age_h": 8,
+     "filter": "kill",
+     "filter_reason": "Spanish unrecognizable demo mismatch",
+     "outlier_ratio_30d": 37,
+     "outlier_basis": "board channel usual multiple"
+    }
+   ]
+  },
+  "clipshort_read": {
+   "read_at": "2026-12-16T21:02:00-05:00",
+   "source_url": "https://www.clip-short.com/trending/youtube-shorts-today/united-states",
+   "influence": "Clip-Short US 48h 21:02 ET: Narnia trailer duplicate kill, Dude Perfect demand-only velocity unproven, pomfret food kill; board publishes no outlier_ratio_30d (outlier-unknown logged, prior estimates retained); ep93 stands.",
+   "moments": [
+    {
+     "moment": "Mud-baked pomfret",
+     "url": "https://www.clip-short.com/trending/youtube-shorts-today/united-states",
+     "total": 27700000,
+     "age_h": 48,
+     "outlier_ratio_30d": 90,
+     "outlier_basis": "estimated vs channel usual, board total",
+     "filter": "kill",
+     "filter_reason": "food closeup unrecognizable"
+    },
+    {
+     "moment": "Dude Perfect routine",
+     "url": "https://www.youtube.com/shorts/7yfOYCxy4Wg",
+     "total": 21200000,
+     "age_h": 48,
+     "outlier_ratio_30d": 60,
+     "outlier_basis": "outlier-unknown board total/age only, estimate retained",
+     "filter": "kill",
+     "filter_reason": "demand evidence only, current velocity unproven"
+    },
+    {
+     "moment": "Narnia trailer",
+     "url": "https://www.clip-short.com/trending/youtube-shorts-today/united-states",
+     "total": 21900000,
+     "age_h": 35,
+     "outlier_ratio_30d": 25,
+     "outlier_basis": "estimated vs channel usual",
+     "filter": "kill",
+     "filter_reason": "trailer already covered"
+    }
+   ]
+  },
+  "external_boards": [
+   {
+    "board": "revid",
+    "read_at": "2026-12-16T21:02:00-05:00",
+    "source_url": "https://www.revid.ai/tiktok-viral-trends-today",
+    "status": "ok",
+    "influence": "Revid 21:02 Dec16 sample filtered kill, ep93 stands",
+    "moments": [
+     {
+      "moment": "Borek cooking +4.5M/24h",
+      "url": "https://www.revid.ai/tiktok-viral-trends-today",
+      "metric_name": "views_gain_24h",
+      "metric_value": 4500000,
+      "filter": "kill",
+      "filter_reason": "food unrecognizable demo mismatch"
+     }
+    ]
+   },
+   {
+    "board": "vosscore",
+    "read_at": "2026-12-16T21:02:00-05:00",
+    "source_url": "https://vosscore.com/en/explore?platform=tiktok",
+    "status": "ok",
+    "influence": "Vosscore 21:02 free pool filtered kill, ep93 stands",
+    "moments": [
+     {
+      "moment": "Foldable bike prank 46.1x",
+      "url": "https://vosscore.com/",
+      "metric_name": "views_per_hr",
+      "metric_value": 495800,
+      "filter": "kill",
+      "filter_reason": "unknown prank unrecognizable"
+     }
+    ]
+   },
+   {
+    "board": "trenmo",
+    "read_at": "2026-12-16T21:02:00-05:00",
+    "source_url": "https://trenmo.app/outlier-finder",
+    "status": "ok",
+    "influence": "Trenmo 21:02 weekly filtered kill, ep93 stands",
+    "moments": [
+     {
+      "moment": "Owala Southwest 4200x usual",
+      "url": "https://trenmo.app/viral-videos",
+      "metric_name": "total_views",
+      "metric_value": 12100000,
+      "filter": "kill",
+      "filter_reason": "undescribed unrecognizable"
+     }
+    ]
+   },
+   {
+    "board": "sorsa",
+    "read_at": "2026-12-16T21:02:00-05:00",
+    "source_url": "https://api.sorsa.io/playground/viral-tweets",
+    "status": "unavailable",
+    "influence": "Sorsa 21:02 unavailable interactive query, X observe-only frozen, fallback ViralShooter+ClipShort",
+    "moments": [],
+    "reason": "Sorsa 21:02 unavailable interactive query, X observe-only frozen, fallback ViralShooter+ClipShort \u2014 explicit unavailable/free-limit, no fabricated read."
+   },
+   {
+    "board": "throk",
+    "read_at": "2026-12-16T21:02:00-05:00",
+    "source_url": "https://www.throk.ai/en/stats",
+    "status": "ok",
+    "influence": "Throk 21:02 stale 08:30 board filtered kill, ep93 stands",
+    "moments": [
+     {
+      "moment": "Orange family trending post",
+      "url": "https://www.throk.ai/en",
+      "metric_name": "likes_per_hr",
+      "metric_value": 2138,
+      "filter": "kill",
+      "filter_reason": "unrecognizable no channel fit"
+     }
+    ]
+   },
+   {
+    "board": "sortviral",
+    "read_at": "2026-12-16T21:02:00-05:00",
+    "source_url": "https://www.sortviral.com/sort-facebook-reels-by-views/",
+    "status": "free_limit",
+    "influence": "SortViral 21:02 free_limit extension not installed, fallback ViralShooter/Trenmo outlier reads",
+    "moments": [],
+    "reason": "SortViral 21:02 free_limit extension not installed, fallback ViralShooter/Trenmo outlier reads \u2014 explicit unavailable/free-limit, no fabricated read."
+   },
+   {
+    "board": "eden",
+    "read_at": "2026-12-16T21:02:00-05:00",
+    "source_url": "https://eden.so/help/discover/filtering-discover/",
+    "status": "free_limit",
+    "influence": "Eden 21:02 free_limit Discover login gated, fallback Trenmo/Vosscore outlier reads",
+    "moments": [],
+    "reason": "Eden 21:02 free_limit Discover login gated, fallback Trenmo/Vosscore outlier reads \u2014 explicit unavailable/free-limit, no fabricated read."
+   }
+  ]
+ },
+ "search_terms": [
+  "Rockettes fall",
+  "Toy Soldier fall",
+  "Christmas Spectacular"
+ ],
+ "packaging_variant": "A",
+ "token_budget": {
+  "stage": "build",
+  "context_tokens": 8000,
+  "tier": "big",
+  "big_reason": "pick script thumbnail judgment Cherie directed Rockettes all channels"
+ },
+ "rights": {
+  "arena": "",
+  "offlist_cherie_yes_date": ""
+ },
+ "audio_mix": {
+  "source_under_vo_db": -24,
+  "measured": true,
+  "method": "volume=0.06 under VO, raw fall full",
+  "raw_beats_full": true
+ },
+ "recognizability": {
+  "instantly_recognizable": true,
+  "route": "scene",
+  "what": "Radio City Rockettes toy soldier domino fall"
+ },
+ "audio_treatment": "source ducked -24dB under VO, raw fall beat full, loudnorm -16"
+}
