@@ -1,0 +1,629 @@
+{
+  "min_views_maturity_filter": 50,
+  "snapshot_count": 46,
+  "surfaces": {
+    "Facebook": {
+      "total_rows": 23,
+      "mature_rows": 22,
+      "immature_excluded": 1,
+      "median_views": 300.0,
+      "breakout_threshold_5x": 1500.0,
+      "breakouts": 3,
+      "breakout_rate_pct": 13.6,
+      "metric_predictors": {
+        "comment_rate": {
+          "n": 22,
+          "spearman_rho": 0.4041,
+          "pearson_r_log10": 0.724,
+          "roc_auc_5x_breakout": 0.6491,
+          "median_all": 0.0,
+          "median_breakout": 0.0,
+          "median_non_breakout": 0.0
+        }
+      },
+      "ret15_buckets": [],
+      "ret7_buckets": []
+    },
+    "Facebook AiDiariesDaily": {
+      "total_rows": 52,
+      "mature_rows": 39,
+      "immature_excluded": 13,
+      "median_views": 307.0,
+      "breakout_threshold_5x": 1535.0,
+      "breakouts": 7,
+      "breakout_rate_pct": 17.9,
+      "metric_predictors": {
+        "retention_3s": {
+          "n": 31,
+          "spearman_rho": 0.6403,
+          "pearson_r_log10": 0.5367,
+          "roc_auc_5x_breakout": 0.8462,
+          "median_all": 46.91,
+          "median_breakout": 62.73,
+          "median_non_breakout": 45.91
+        },
+        "retention_7s": {
+          "n": 30,
+          "spearman_rho": 0.6948,
+          "pearson_r_log10": 0.7852,
+          "roc_auc_5x_breakout": 0.9653,
+          "median_all": 25.25,
+          "median_breakout": 49.23,
+          "median_non_breakout": 22.41
+        },
+        "retention_15s": {
+          "n": 33,
+          "spearman_rho": 0.6611,
+          "pearson_r_log10": 0.7769,
+          "roc_auc_5x_breakout": 0.9383,
+          "median_all": 16.4,
+          "median_breakout": 33.61,
+          "median_non_breakout": 14.58
+        },
+        "avg_watch_s": {
+          "n": 37,
+          "spearman_rho": 0.679,
+          "pearson_r_log10": 0.8397,
+          "roc_auc_5x_breakout": 0.9857,
+          "median_all": 8.0,
+          "median_breakout": 16.0,
+          "median_non_breakout": 7.0
+        },
+        "avg_pct_viewed": {
+          "n": 37,
+          "spearman_rho": 0.5363,
+          "pearson_r_log10": 0.6658,
+          "roc_auc_5x_breakout": 0.8857,
+          "median_all": 21.43,
+          "median_breakout": 38.97,
+          "median_non_breakout": 18.82
+        },
+        "completion_rate": {
+          "n": 34,
+          "spearman_rho": 0.5375,
+          "pearson_r_log10": 0.7377,
+          "roc_auc_5x_breakout": 0.963,
+          "median_all": 4.1,
+          "median_breakout": 11.86,
+          "median_non_breakout": 3.42
+        },
+        "net_follows_per_1k_views": {
+          "n": 37,
+          "spearman_rho": 0.7001,
+          "pearson_r_log10": 0.3032,
+          "roc_auc_5x_breakout": 0.8762,
+          "median_all": 0.0,
+          "median_breakout": 0.81,
+          "median_non_breakout": 0.0
+        },
+        "engagement_rate": {
+          "n": 37,
+          "spearman_rho": -0.0075,
+          "pearson_r_log10": 0.3454,
+          "roc_auc_5x_breakout": 0.6286,
+          "median_all": 1.05,
+          "median_breakout": 0.98,
+          "median_non_breakout": 1.11
+        },
+        "comment_rate": {
+          "n": 39,
+          "spearman_rho": -0.491,
+          "pearson_r_log10": -0.3307,
+          "roc_auc_5x_breakout": 0.2277,
+          "median_all": 0.32,
+          "median_breakout": 0.05,
+          "median_non_breakout": 0.35
+        }
+      },
+      "ret15_buckets": [
+        {
+          "bucket": "<15%",
+          "n": 16,
+          "median_views": 260.0,
+          "max_views": 873,
+          "breakout_rate_pct": 0.0,
+          "median_follows_per_1k": 0.0
+        },
+        {
+          "bucket": "15-25%",
+          "n": 11,
+          "median_views": 425.0,
+          "max_views": 3693,
+          "breakout_rate_pct": 18.2,
+          "median_follows_per_1k": 0.0
+        },
+        {
+          "bucket": "25-35%",
+          "n": 4,
+          "median_views": 1970.5,
+          "max_views": 9881,
+          "breakout_rate_pct": 50.0,
+          "median_follows_per_1k": 0.65
+        },
+        {
+          "bucket": ">=35%",
+          "n": 2,
+          "median_views": 24357.5,
+          "max_views": 41789,
+          "breakout_rate_pct": 100.0,
+          "median_follows_per_1k": 0.34
+        }
+      ],
+      "ret7_buckets": [
+        {
+          "bucket": "<20%",
+          "n": 7,
+          "median_views": 232.0,
+          "max_views": 669,
+          "breakout_rate_pct": 0.0,
+          "median_follows_per_1k": 0.0
+        },
+        {
+          "bucket": "20-35%",
+          "n": 16,
+          "median_views": 311.5,
+          "max_views": 3693,
+          "breakout_rate_pct": 6.2,
+          "median_follows_per_1k": 0.0
+        },
+        {
+          "bucket": "35-50%",
+          "n": 4,
+          "median_views": 1951.5,
+          "max_views": 9881,
+          "breakout_rate_pct": 50.0,
+          "median_follows_per_1k": 0.14
+        },
+        {
+          "bucket": ">=50%",
+          "n": 3,
+          "median_views": 41789.0,
+          "max_views": 97772,
+          "breakout_rate_pct": 100.0,
+          "median_follows_per_1k": 0.38
+        }
+      ]
+    },
+    "Facebook Golden Hour Rewind": {
+      "total_rows": 18,
+      "mature_rows": 13,
+      "immature_excluded": 5,
+      "median_views": 284.0,
+      "breakout_threshold_5x": 1420.0,
+      "breakouts": 0,
+      "breakout_rate_pct": 0.0,
+      "metric_predictors": {
+        "retention_3s": {
+          "n": 11,
+          "spearman_rho": -0.0347,
+          "pearson_r_log10": 0.1093,
+          "roc_auc_5x_breakout": null,
+          "median_all": 100.0,
+          "median_breakout": null,
+          "median_non_breakout": 100.0
+        },
+        "retention_7s": {
+          "n": 12,
+          "spearman_rho": -0.007,
+          "pearson_r_log10": -0.1849,
+          "roc_auc_5x_breakout": null,
+          "median_all": 50.24,
+          "median_breakout": null,
+          "median_non_breakout": 50.24
+        },
+        "retention_15s": {
+          "n": 13,
+          "spearman_rho": 0.1868,
+          "pearson_r_log10": -0.106,
+          "roc_auc_5x_breakout": null,
+          "median_all": 27.37,
+          "median_breakout": null,
+          "median_non_breakout": 27.37
+        },
+        "avg_watch_s": {
+          "n": 13,
+          "spearman_rho": 0.1276,
+          "pearson_r_log10": 0.0571,
+          "roc_auc_5x_breakout": null,
+          "median_all": 7.0,
+          "median_breakout": null,
+          "median_non_breakout": 7.0
+        },
+        "avg_pct_viewed": {
+          "n": 13,
+          "spearman_rho": -0.2473,
+          "pearson_r_log10": -0.3912,
+          "roc_auc_5x_breakout": null,
+          "median_all": 14.3,
+          "median_breakout": null,
+          "median_non_breakout": 14.3
+        },
+        "completion_rate": {
+          "n": 13,
+          "spearman_rho": 0.1484,
+          "pearson_r_log10": -0.0768,
+          "roc_auc_5x_breakout": null,
+          "median_all": 2.97,
+          "median_breakout": null,
+          "median_non_breakout": 2.97
+        },
+        "net_follows_per_1k_views": {
+          "n": 13,
+          "spearman_rho": 0.0376,
+          "pearson_r_log10": -0.0012,
+          "roc_auc_5x_breakout": null,
+          "median_all": 0.0,
+          "median_breakout": null,
+          "median_non_breakout": 0.0
+        },
+        "engagement_rate": {
+          "n": 13,
+          "spearman_rho": 0.044,
+          "pearson_r_log10": 0.2031,
+          "roc_auc_5x_breakout": null,
+          "median_all": 1.17,
+          "median_breakout": null,
+          "median_non_breakout": 1.17
+        },
+        "comment_rate": {
+          "n": 13,
+          "spearman_rho": -0.5685,
+          "pearson_r_log10": -0.6945,
+          "roc_auc_5x_breakout": null,
+          "median_all": 0.0,
+          "median_breakout": null,
+          "median_non_breakout": 0.0
+        }
+      },
+      "ret15_buckets": [
+        {
+          "bucket": "<15%",
+          "n": 0,
+          "median_views": null,
+          "max_views": null,
+          "breakout_rate_pct": null,
+          "median_follows_per_1k": null
+        },
+        {
+          "bucket": "15-25%",
+          "n": 3,
+          "median_views": 284.0,
+          "max_views": 298,
+          "breakout_rate_pct": 0.0,
+          "median_follows_per_1k": 0.0
+        },
+        {
+          "bucket": "25-35%",
+          "n": 6,
+          "median_views": 287.5,
+          "max_views": 558,
+          "breakout_rate_pct": 0.0,
+          "median_follows_per_1k": 0.9
+        },
+        {
+          "bucket": ">=35%",
+          "n": 4,
+          "median_views": 355.5,
+          "max_views": 952,
+          "breakout_rate_pct": 0.0,
+          "median_follows_per_1k": 0.0
+        }
+      ],
+      "ret7_buckets": [
+        {
+          "bucket": "<20%",
+          "n": 0,
+          "median_views": null,
+          "max_views": null,
+          "breakout_rate_pct": null,
+          "median_follows_per_1k": null
+        },
+        {
+          "bucket": "20-35%",
+          "n": 0,
+          "median_views": null,
+          "max_views": null,
+          "breakout_rate_pct": null,
+          "median_follows_per_1k": null
+        },
+        {
+          "bucket": "35-50%",
+          "n": 6,
+          "median_views": 276.5,
+          "max_views": 498,
+          "breakout_rate_pct": 0.0,
+          "median_follows_per_1k": 0.0
+        },
+        {
+          "bucket": ">=50%",
+          "n": 6,
+          "median_views": 285.5,
+          "max_views": 952,
+          "breakout_rate_pct": 0.0,
+          "median_follows_per_1k": 0.0
+        }
+      ]
+    },
+    "Facebook The Group Chat Replay": {
+      "total_rows": 16,
+      "mature_rows": 14,
+      "immature_excluded": 2,
+      "median_views": 508.0,
+      "breakout_threshold_5x": 2540.0,
+      "breakouts": 4,
+      "breakout_rate_pct": 28.6,
+      "metric_predictors": {
+        "retention_3s": {
+          "n": 12,
+          "spearman_rho": -0.4255,
+          "pearson_r_log10": 0.1748,
+          "roc_auc_5x_breakout": 0.537,
+          "median_all": 99.9,
+          "median_breakout": 99.8,
+          "median_non_breakout": 100.0
+        },
+        "retention_7s": {
+          "n": 14,
+          "spearman_rho": 0.7319,
+          "pearson_r_log10": 0.7542,
+          "roc_auc_5x_breakout": 1.0,
+          "median_all": 57.98,
+          "median_breakout": 76.16,
+          "median_non_breakout": 54.46
+        },
+        "retention_15s": {
+          "n": 12,
+          "spearman_rho": 0.6573,
+          "pearson_r_log10": 0.6768,
+          "roc_auc_5x_breakout": 0.9062,
+          "median_all": 44.31,
+          "median_breakout": 51.7,
+          "median_non_breakout": 32.76
+        },
+        "avg_watch_s": {
+          "n": 14,
+          "spearman_rho": 0.777,
+          "pearson_r_log10": 0.8843,
+          "roc_auc_5x_breakout": 0.9875,
+          "median_all": 9.0,
+          "median_breakout": 15.0,
+          "median_non_breakout": 7.5
+        },
+        "avg_pct_viewed": {
+          "n": 14,
+          "spearman_rho": 0.6659,
+          "pearson_r_log10": 0.7282,
+          "roc_auc_5x_breakout": 1.0,
+          "median_all": 23.34,
+          "median_breakout": 31.44,
+          "median_non_breakout": 19.66
+        },
+        "completion_rate": {
+          "n": 11,
+          "spearman_rho": 0.8364,
+          "pearson_r_log10": 0.52,
+          "roc_auc_5x_breakout": 0.9167,
+          "median_all": 5.76,
+          "median_breakout": 7.34,
+          "median_non_breakout": 4.2
+        },
+        "net_follows_per_1k_views": {
+          "n": 14,
+          "spearman_rho": 0.4995,
+          "pearson_r_log10": 0.0017,
+          "roc_auc_5x_breakout": 0.7,
+          "median_all": 0.0,
+          "median_breakout": 0.76,
+          "median_non_breakout": 0.0
+        },
+        "engagement_rate": {
+          "n": 14,
+          "spearman_rho": 0.1912,
+          "pearson_r_log10": 0.2878,
+          "roc_auc_5x_breakout": 0.725,
+          "median_all": 1.44,
+          "median_breakout": 2.52,
+          "median_non_breakout": 1.29
+        },
+        "comment_rate": {
+          "n": 14,
+          "spearman_rho": -0.9648,
+          "pearson_r_log10": -0.7188,
+          "roc_auc_5x_breakout": 0.0,
+          "median_all": 0.49,
+          "median_breakout": 0.12,
+          "median_non_breakout": 0.66
+        }
+      },
+      "ret15_buckets": [
+        {
+          "bucket": "<15%",
+          "n": 0,
+          "median_views": null,
+          "max_views": null,
+          "breakout_rate_pct": null,
+          "median_follows_per_1k": null
+        },
+        {
+          "bucket": "15-25%",
+          "n": 2,
+          "median_views": 240.5,
+          "max_views": 250,
+          "breakout_rate_pct": 0.0,
+          "median_follows_per_1k": 0.0
+        },
+        {
+          "bucket": "25-35%",
+          "n": 2,
+          "median_views": 228.5,
+          "max_views": 268,
+          "breakout_rate_pct": 0.0,
+          "median_follows_per_1k": 0.0
+        },
+        {
+          "bucket": ">=35%",
+          "n": 8,
+          "median_views": 2036.0,
+          "max_views": 95158,
+          "breakout_rate_pct": 50.0,
+          "median_follows_per_1k": 0.3
+        }
+      ],
+      "ret7_buckets": [
+        {
+          "bucket": "<20%",
+          "n": 0,
+          "median_views": null,
+          "max_views": null,
+          "breakout_rate_pct": null,
+          "median_follows_per_1k": null
+        },
+        {
+          "bucket": "20-35%",
+          "n": 1,
+          "median_views": 250.0,
+          "max_views": 250,
+          "breakout_rate_pct": 0.0,
+          "median_follows_per_1k": 0.0
+        },
+        {
+          "bucket": "35-50%",
+          "n": 1,
+          "median_views": 268.0,
+          "max_views": 268,
+          "breakout_rate_pct": 0.0,
+          "median_follows_per_1k": 0.0
+        },
+        {
+          "bucket": ">=50%",
+          "n": 12,
+          "median_views": 583.0,
+          "max_views": 95158,
+          "breakout_rate_pct": 33.3,
+          "median_follows_per_1k": 0.0
+        }
+      ]
+    },
+    "Instagram": {
+      "total_rows": 17,
+      "mature_rows": 10,
+      "immature_excluded": 7,
+      "median_views": 142.5,
+      "breakout_threshold_5x": 712.5,
+      "breakouts": 0,
+      "breakout_rate_pct": 0.0,
+      "metric_predictors": {},
+      "ret15_buckets": [],
+      "ret7_buckets": []
+    },
+    "Instagram @ai.diaries.daily": {
+      "total_rows": 40,
+      "mature_rows": 29,
+      "immature_excluded": 11,
+      "median_views": 139.0,
+      "breakout_threshold_5x": 695.0,
+      "breakouts": 1,
+      "breakout_rate_pct": 3.4,
+      "metric_predictors": {
+        "avg_watch_s": {
+          "n": 28,
+          "spearman_rho": 0.7182,
+          "pearson_r_log10": 0.6968,
+          "roc_auc_5x_breakout": 1.0,
+          "median_all": 10.0,
+          "median_breakout": 25.0,
+          "median_non_breakout": 10.0
+        },
+        "net_follows_per_1k_views": {
+          "n": 28,
+          "spearman_rho": 0.448,
+          "pearson_r_log10": 0.8189,
+          "roc_auc_5x_breakout": 1.0,
+          "median_all": 0.0,
+          "median_breakout": 5.67,
+          "median_non_breakout": 0.0
+        },
+        "engagement_rate": {
+          "n": 28,
+          "spearman_rho": 0.4213,
+          "pearson_r_log10": 0.7029,
+          "roc_auc_5x_breakout": 1.0,
+          "median_all": 0.88,
+          "median_breakout": 6.24,
+          "median_non_breakout": 0.8
+        },
+        "comment_rate": {
+          "n": 29,
+          "spearman_rho": 0.317,
+          "pearson_r_log10": 0.7676,
+          "roc_auc_5x_breakout": 1.0,
+          "median_all": 0.0,
+          "median_breakout": 0.23,
+          "median_non_breakout": 0.0
+        }
+      },
+      "ret15_buckets": [],
+      "ret7_buckets": []
+    },
+    "Threads": {
+      "total_rows": 13,
+      "mature_rows": 1,
+      "immature_excluded": 12,
+      "median_views": 75.0,
+      "breakout_threshold_5x": 375.0,
+      "breakouts": 0,
+      "breakout_rate_pct": 0.0,
+      "metric_predictors": {},
+      "ret15_buckets": [],
+      "ret7_buckets": []
+    },
+    "Threads @ai.diaries.daily": {
+      "total_rows": 49,
+      "mature_rows": 1,
+      "immature_excluded": 48,
+      "median_views": 76.0,
+      "breakout_threshold_5x": 380.0,
+      "breakouts": 0,
+      "breakout_rate_pct": 0.0,
+      "metric_predictors": {},
+      "ret15_buckets": [],
+      "ret7_buckets": []
+    },
+    "TikTok @aidiariesdaily": {
+      "total_rows": 86,
+      "mature_rows": 68,
+      "immature_excluded": 18,
+      "median_views": 410.5,
+      "breakout_threshold_5x": 2052.5,
+      "breakouts": 13,
+      "breakout_rate_pct": 19.1,
+      "metric_predictors": {},
+      "ret15_buckets": [],
+      "ret7_buckets": []
+    },
+    "YouTube @AiDiariesDaily (stats.json)": {
+      "total_rows": 83,
+      "mature_rows": 62,
+      "immature_excluded": 21,
+      "median_views": 1887.0,
+      "breakout_threshold_5x": 9435.0,
+      "breakouts": 9,
+      "breakout_rate_pct": 14.5,
+      "metric_predictors": {},
+      "ret15_buckets": [],
+      "ret7_buckets": []
+    }
+  },
+  "youtube_telemetry_gap": {
+    "youtube_insights_dir_present": false,
+    "missing_fields": [
+      "engaged_views",
+      "engaged_to_public_ratio",
+      "viewed_vs_swiped_away_pct",
+      "yt_avg_pct_viewed",
+      "long_impressions_ctr",
+      "long_avd_s"
+    ],
+    "recommendation": "Export YouTube Studio Shorts & Longs CSV/JSON into aidiaries-stats/youtube-insights/ using youtube_insights_template.json so Engaged Views + VvS feed this regression directly."
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "channel": "@AiDiariesDaily",
+  "captured_at_et": "2026-12-18T09:00:00-05:00",
+  "videos": [
+    {
+      "episode_id": "ep86",
+      "video_id": "0YXXT9_utGk",
+      "format": "short",
+      "public_views": 1094014,
+      "engaged_views": null,
+      "viewed_vs_swiped_away_pct": null,
+      "avg_pct_viewed": null,
+      "avg_view_duration_s": null,
+      "subscribers_gained": null,
+      "shares": null,
+      "search_traffic_pct": null
+    },
+    {
+      "episode_id": "long-01",
+      "video_id": "",
+      "format": "long",
+      "impressions": null,
+      "impressions_ctr_pct": null,
+      "views": null,
+      "watch_hours": null,
+      "avg_view_duration_s": null,
+      "retention_30s_pct": null,
+      "related_short_clicks": null,
+      "subscribers_gained": null
+    }
+  ]
+}
