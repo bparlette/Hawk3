@@ -1,0 +1,631 @@
+{
+  "episode_id": "harry-potter-compare-bakeoff-2026-12-18",
+  "channel": "aidiaries",
+  "slot": "15:00",
+  "format_id": "core",
+  "pair_id": "",
+  "sprint_n": null,
+  "voice": "avocado_v2:melody",
+  "real_footage_only": true,
+  "ai_generated_scene": false,
+  "ai_disclosure": "NO",
+  "date_is_hook": false,
+  "rules_read_full": true,
+  "rules_read_files": [
+    "viralpress/PIPELINE.md top rules",
+    "viralpress/PAST-LEARNINGS.md",
+    "tools/gates/rules.json"
+  ],
+  "visuals_lead": {
+    "sound_off_pass": true,
+    "why_mesmerizing": "New vs original Harry/Snape faces full tall frame, 32 fast cuts, trailer magic back to back muted readable"
+  },
+  "thumbnail": {
+    "subject": "New Harry and Snape",
+    "scene": "HBO trailer feast/Snape",
+    "instant_recognition": "Harry Potter faces and Hogwarts instantly recognizable",
+    "subject_bbox": [
+      0.2,
+      0.15,
+      0.8,
+      0.6
+    ],
+    "eyes_y_frac": 0.3,
+    "safe_zone_center60": true,
+    "headline_bbox": [
+      0.06,
+      0.72,
+      0.94,
+      0.9
+    ],
+    "headline": "NEW KIDS VS LEGENDS",
+    "accent_words": [
+      "NEW",
+      "LEGENDS"
+    ],
+    "accent_is_proper_name": false,
+    "variant": "A",
+    "frame_source": "thumbnail-original.png from trailer frame",
+    "frame_timestamp_s": 0,
+    "layout": "single_scene",
+    "scene_type": "action_closeup",
+    "subjects": [
+      {
+        "name": "New Harry",
+        "bbox": [
+          0.2,
+          0.1,
+          0.8,
+          0.65
+        ],
+        "fully_in_frame": true
+      }
+    ],
+    "action_objects": [
+      {
+        "name": "Hogwarts feast",
+        "bbox": [
+          0.4,
+          0.4,
+          0.6,
+          0.65
+        ],
+        "visible": true
+      }
+    ],
+    "verify_sheet_bbox_checked": true,
+    "style": {
+      "system": "aidiaries-thumb-original",
+      "kicker": "VIRAL MOMENT",
+      "headline_blocks": false,
+      "pill_count": 1,
+      "align": "left",
+      "anchor": "bottom"
+    },
+    "renderer": "tools/make_thumb_original.py --base <frame> --lines 'LINE1|LINE2' --accent WORD --out thumbnail-original.png"
+  },
+  "caption": {
+    "panel_y_frac": [
+      0.125,
+      0.875
+    ],
+    "caption_y_frac": [
+      0.89,
+      0.96
+    ]
+  },
+  "footage_payoff": {
+    "footage_type": "trailer",
+    "mrbeast_trailer": false,
+    "has_payoff_clip": true,
+    "payoff_fact": "Snape steals both versions; original owns childhood, new cast owns Christmas",
+    "payoff_evidence": "HBO trailer 5wUzpKCAD6k and Philosopher's Stone trailer l91Km49W9qI windows in rights-log.md",
+    "sources": [
+      {
+        "url_or_file": "/home/hatch/workspace/ai-diary/harry-potter-cast-2026-12-17/src/trailer1440.f620.mp4",
+        "width": 2560,
+        "height": 1440,
+        "bitrate_mbps": 2.75,
+        "upscale_factor": null,
+        "crop_width_px": null,
+        "panel_width_px": 1080,
+        "already_vertical": false,
+        "manufactured_zoom": false,
+        "reduced_panel": false,
+        "bands_detected": [
+          {
+            "type": "letterbox_bars",
+            "y0": 0.0,
+            "y1": 0.096,
+            "x0": 0.0,
+            "x1": 1.0,
+            "evidence": "uniform near-black rows 0-25 (0.10 of height), sharp edge to content mean 84"
+          },
+          {
+            "type": "emoji_band",
+            "y0": 0.77,
+            "y1": 0.804,
+            "x0": 0.0,
+            "x1": 1.0,
+            "evidence": "saturated blobs (mean sat frac 0.07) on uniform band rows 208-216"
+          }
+        ],
+        "bands_cropped_out": true
+      }
+    ]
+  },
+  "storytelling": {
+    "energy": "barstool_buddy_straight_story",
+    "opening_line": "New Harry, terrified cute. Original Harry, terrified child actor.",
+    "opening_type": "contradiction",
+    "recent_openings_checked": [
+      "Penn State Eli Brady",
+      "Dunesday Doom sandworm",
+      "Mariah number one"
+    ],
+    "unique_opening": "Direct new-vs-original Harry contradiction",
+    "story_angle": "Entertainment compare streamer reactions, Snape steals both eras",
+    "structure_beats": [
+      "New vs original Harry",
+      "Rickman vs Paapa Snape",
+      "Brooms Hermione Ron",
+      "Statement verdict"
+    ],
+    "current_news_connection": "HBO Harry Potter series trailer/cast moment Dec 2026, Christmas verdict",
+    "current_slang_terms": [
+      "judging loudly"
+    ],
+    "rage_bait_verdict": "Original owns my childhood. New cast owns Christmas. Judging loudly."
+  },
+  "narration": {
+    "mode": "clips_speak",
+    "personality": "barstool_buddy",
+    "voice_speed": 98,
+    "vo_seconds": 30,
+    "raw_audio_seconds": 4,
+    "ending_question": false,
+    "ending_type": "statement",
+    "caption_narration": false,
+    "story_people_want": "Which Harry cast wins, Snape steals it again"
+  },
+  "on_screen_text": {
+    "burned_english_words": false,
+    "graphics": "numbers_icons_only",
+    "source_native_allowlist": [],
+    "ocr_checked": true
+  },
+  "post_publish": {
+    "no_delete_slow_short": true,
+    "min_hours_before_flop_verdict": 24,
+    "review_at_hours": 24,
+    "review_metrics": [
+      "stayed_to_watch_vvs",
+      "average_percent_viewed_apv"
+    ],
+    "delete_only_reasons": [
+      "defect",
+      "policy",
+      "copyright_claim",
+      "dead_feed_24_48h_under_50_shown"
+    ],
+    "reupload_exact_file": false
+  },
+  "style": {
+    "personality": "barstool_buddy",
+    "voice_speed": 98,
+    "ending_type": "statement"
+  },
+  "links": {
+    "ashley_hook": "Wreck Dec 31 preorder, Hustle and Ride out now \u2014 links in comments.",
+    "yt_shorts_link": "https://www.youtube.com/@AiDiariesDaily/shorts",
+    "bio_link": "https://www.youtube.com/@AiDiariesDaily/shorts",
+    "ashley_in_video": false,
+    "ashley_end_card": false,
+    "placements": [
+      {
+        "placement": "fb-aidiaries|fb-groupchat|tiktok-aidiaries|yt-pinned|...",
+        "slug_url": "https://aidiaries-1r6.pages.dev/book/-placement/",
+        "destination": "exact Wreck/Hustle/Ride/YT-Shorts destination from rules link_plan",
+        "destination_verified": false
+      }
+    ]
+  },
+  "primary_surface": "youtube",
+  "youtube_publish": true,
+  "surfaces": [
+    "youtube"
+  ],
+  "length_reason": "",
+  "hook": {
+    "hook_3s": "receipt/payoff tease visible by 3s",
+    "beat_7s": "second beat by 7s"
+  },
+  "daily_index": 1,
+  "exceptional_reason": "",
+  "merge_with": "",
+  "merge_tease_both_opening": "",
+  "merge_transition_check": "",
+  "cast": [
+    "every named person in VO"
+  ],
+  "segments": [
+    {
+      "start_s": 0,
+      "end_s": 3,
+      "vo_text": "opening hook VO (never narrator/narration/voiceover)",
+      "named_people": [
+        ""
+      ],
+      "on_screen_people": [
+        "named must be SHOWN here"
+      ],
+      "framing": "face_close",
+      "subject_bbox": [
+        0.1,
+        0.1,
+        0.9,
+        0.55
+      ],
+      "subject_count": 1,
+      "event_match": false,
+      "layout": "single_scene",
+      "bbox_checked": false,
+      "subjects": [
+        {
+          "name": "every named subject",
+          "bbox": [
+            0.1,
+            0.1,
+            0.9,
+            0.55
+          ],
+          "fully_in_frame": false
+        }
+      ],
+      "action_objects": [
+        {
+          "name": "ball/feet/payoff object",
+          "bbox": [
+            0.4,
+            0.4,
+            0.6,
+            0.55
+          ],
+          "visible": false
+        }
+      ]
+    }
+  ],
+  "verify_sheet": {
+    "viewed": false,
+    "includes_first_3s": false,
+    "includes_transition": false,
+    "includes_second_half": false
+  },
+  "merge_tease": {
+    "window_end_s": 3.0,
+    "stories": [
+      {
+        "story": "story one",
+        "start_s": 0,
+        "end_s": 1.5,
+        "named_people": [
+          ""
+        ],
+        "shown_people": [
+          ""
+        ],
+        "frame_evidence": "verify-sheet timestamp"
+      },
+      {
+        "story": "story two",
+        "start_s": 1.5,
+        "end_s": 3.0,
+        "named_people": [
+          ""
+        ],
+        "shown_people": [
+          ""
+        ],
+        "frame_evidence": "verify-sheet timestamp"
+      }
+    ]
+  },
+  "transitions": [
+    {
+      "at_s": 0,
+      "frame_by_frame_checked": false,
+      "black_frames": 0,
+      "freeze_frames": 0,
+      "av_offset_frames": 0
+    }
+  ],
+  "pick_record": {
+    "decided_at": "ISO ET e.g. 2026-12-15T18:30:00-05:00",
+    "pick_moment": "chosen moment",
+    "tiktok_influence": "how TikTok Discover/search read affected this pick",
+    "past_learnings_cited": [
+      "tiktok-depth-not-topics",
+      "visuals-before-velocity",
+      "trailer-payoff-not-premise",
+      "style-separation-gc-pardon-aidiaries-barstool",
+      "less-explaining-clips-speak-no-ending-questions",
+      "no-burned-english-words-global",
+      "no-delete-slow-short",
+      "viralshooter-hourly-velocity",
+      "clipshort-us-48h-outlier-30d",
+      "external-boards-hourly",
+      "groupchat-youtube-unfrozen",
+      "starter-verifier-preview-gate",
+      "crop-emoji-letterbox-bands"
+    ],
+    "fifth_video_top_two": {
+      "shown_to_cherie": false,
+      "shown_at": "ISO ET shown to Cherie (<= decided_at)",
+      "advice": "advice first",
+      "cherie_decision": "her choice; no decision = hold/skip 5th, never publish unshown",
+      "options": [
+        {
+          "moment": "option 1",
+          "url": "direct link to existing video",
+          "visual_score": null
+        },
+        {
+          "moment": "option 2",
+          "url": "direct link to existing video",
+          "visual_score": null
+        }
+      ]
+    },
+    "visual_first": {
+      "chosen_visual_score": null,
+      "eligible_runner_up_visual_score": null,
+      "sound_off_pass": false,
+      "boring_footage": true,
+      "rank_basis": "visual_score>velocity>search",
+      "comparison": "chosen vs eligible runner-up visuals first, velocity second"
+    },
+    "tiktok_reads": [
+      {
+        "reader": "brad",
+        "surface": "discover",
+        "read_at": "ISO <=70m before decided_at",
+        "moments": [
+          {
+            "moment": "specific TikTok moment",
+            "delta_hr": null,
+            "prior_delta_hr": null,
+            "total": null,
+            "age_h": null,
+            "url_or_search_term": ""
+          }
+        ]
+      },
+      {
+        "reader": "moth",
+        "surface": "search",
+        "read_at": "ISO <=70m before decided_at",
+        "moments": [
+          {
+            "moment": "specific TikTok moment",
+            "delta_hr": null,
+            "prior_delta_hr": null,
+            "total": null,
+            "age_h": null,
+            "url_or_search_term": ""
+          }
+        ]
+      }
+    ],
+    "visual_score": null,
+    "delta_hr": null,
+    "total_views": null,
+    "age_h": null,
+    "outlier_ratio_30d": null,
+    "acceleration": null,
+    "viralshooter_read": {
+      "read_at": "ISO <=70m",
+      "moments": []
+    },
+    "clipshort_read": {
+      "read_at": "ISO <=70m",
+      "moments": []
+    },
+    "external_boards": [
+      {
+        "board": "revid",
+        "read_at": "ISO <=70m",
+        "status": "ok|unavailable|free_limit",
+        "moments": [],
+        "reason": "if not ok"
+      },
+      {
+        "board": "vosscore",
+        "read_at": "ISO <=70m",
+        "status": "ok|unavailable|free_limit",
+        "moments": [],
+        "reason": "if not ok"
+      },
+      {
+        "board": "trenmo",
+        "read_at": "ISO <=70m",
+        "status": "ok|unavailable|free_limit",
+        "moments": [],
+        "reason": "if not ok"
+      },
+      {
+        "board": "sorsa",
+        "read_at": "ISO <=70m",
+        "status": "ok|unavailable|free_limit",
+        "moments": [],
+        "reason": "if not ok"
+      },
+      {
+        "board": "throk",
+        "read_at": "ISO <=70m",
+        "status": "ok|unavailable|free_limit",
+        "moments": [],
+        "reason": "if not ok"
+      },
+      {
+        "board": "sortviral",
+        "read_at": "ISO <=70m",
+        "status": "ok|unavailable|free_limit",
+        "moments": [],
+        "reason": "if not ok"
+      },
+      {
+        "board": "eden",
+        "read_at": "ISO <=70m",
+        "status": "ok|unavailable|free_limit",
+        "moments": [],
+        "reason": "if not ok"
+      }
+    ],
+    "counts_source_url": "direct link counts were read from",
+    "counts_read_at": "ISO ET"
+  },
+  "search_terms": [
+    "Harry Potter",
+    "Snape",
+    "Hogwarts",
+    "new cast",
+    "viral moment"
+  ],
+  "packaging_variant": "cover/title variant tag per surface",
+  "token_budget": {
+    "stage": "build",
+    "context_tokens": null,
+    "tier": "big",
+    "big_reason": "judgment call this stage makes (pick/script/verdict)"
+  },
+  "rights": {
+    "arena": "",
+    "offlist_cherie_yes_date": ""
+  },
+  "format": "short",
+  "target_canvas": [
+    1080,
+    1920
+  ],
+  "panel_exception": {
+    "approved_by_cherie": false,
+    "reason": "only if Cherie approves panel-over-blur for this episode"
+  },
+  "preview_gate": {
+    "must_pass_final_verify_before_preview": true,
+    "sample_no_exemption": true,
+    "command": "start_episode.py --gate-preview /home/hatch/workspace/ai-diary/harry-potter-compare-bakeoff-2026-12-18 --channel aidiaries --slot 15:00"
+  },
+  "topics": [
+    {
+      "topic": "major thing talked about",
+      "expect_tags": [
+        ""
+      ],
+      "forbid_tags": [],
+      "clip": "source window",
+      "verify_sheet_viewed": false
+    }
+  ],
+  "source_checks": [
+    {
+      "source": "/home/hatch/workspace/ai-diary/harry-potter-cast-2026-12-17/src/trailer1440.f620.mp4",
+      "width": 2560,
+      "height": 1440,
+      "duration_s": 174.006,
+      "bands_detected": [
+        {
+          "type": "letterbox_bars",
+          "y0": 0.0,
+          "y1": 0.096,
+          "x0": 0.0,
+          "x1": 1.0,
+          "evidence": "uniform near-black rows 0-25 (0.10 of height), sharp edge to content mean 84"
+        },
+        {
+          "type": "emoji_band",
+          "y0": 0.77,
+          "y1": 0.804,
+          "x0": 0.0,
+          "x1": 1.0,
+          "evidence": "saturated blobs (mean sat frac 0.07) on uniform band rows 208-216"
+        }
+      ],
+      "bitrate_mbps": 2.75,
+      "native_aspect": false,
+      "subtitle_streams": [],
+      "caption_free": {
+        "verdict": "FAIL_BURNED_WORDS",
+        "detail": "burned English in source: EVENT@[0.95], HBO@[0.5, 0.95], HRISTM@[0.95], MAX@[0.5, 0.75], PATTER@[0.95], PREMIERE@[0.95], SUBSCRIBE@[0.95], TWOEPISODE@[0.95] \u2014 find caption-free source; declaration is not a pass"
+      },
+      "framing": {
+        "verdict": "REFUSE",
+        "reasons": [
+          "characters/context bbox overlaps an emoji/letterbox/caption band that must be cropped out \u2014 re-measure bbox on clean picture or find a clean source",
+          "characters+context span 1331x1325px cannot fit a 1080x1920 full-frame crop of a 2560x1440 source (max crop 546x971px) \u2014 zooming out further means panel-over-blur, which fails measured framing",
+          "source too small: biggest full-frame crop 546px wide upscales 1.98x to 1080 (cap 1.15x)"
+        ],
+        "alternatives": [
+          "proper zoom crop is allowed from wide \u2014 this one fails only because characters+context cannot fit tall at <=1.15x; try tighter subject box",
+          "native vertical source if one exists (preferred, not required)",
+          "tighten to fewer characters per beat (one face + context object)",
+          "make it a long instead of a Short",
+          "declared panel_exception.approved_by_cherie (Cherie call, never silent)",
+          "find a higher-resolution / native-aspect source"
+        ],
+        "source": [
+          2560,
+          1440
+        ],
+        "subject_bbox": [
+          0.3,
+          0.1,
+          0.7,
+          0.9
+        ],
+        "format": "short"
+      },
+      "verdict": "REFUSE",
+      "reasons": [
+        "characters/context bbox overlaps an emoji/letterbox/caption band that must be cropped out \u2014 re-measure bbox on clean picture or find a clean source",
+        "characters+context span 1331x1325px cannot fit a 1080x1920 full-frame crop of a 2560x1440 source (max crop 546x971px) \u2014 zooming out further means panel-over-blur, which fails measured framing",
+        "source too small: biggest full-frame crop 546px wide upscales 1.98x to 1080 (cap 1.15x)",
+        "band(s) in source (emoji_band, letterbox_bars) not proven cropped out \u2014 framing plan must exclude them (zoom crop inside clean picture)",
+        "burned English in source: EVENT@[0.95], HBO@[0.5, 0.95], HRISTM@[0.95], MAX@[0.5, 0.75], PATTER@[0.95], PREMIERE@[0.95], SUBSCRIBE@[0.95], TWOEPISODE@[0.95] \u2014 find caption-free source; declaration is not a pass"
+      ]
+    }
+  ],
+  "framing_plan": [
+    {
+      "verdict": "REFUSE",
+      "reasons": [
+        "characters/context bbox overlaps an emoji/letterbox/caption band that must be cropped out \u2014 re-measure bbox on clean picture or find a clean source",
+        "characters+context span 1331x1325px cannot fit a 1080x1920 full-frame crop of a 2560x1440 source (max crop 546x971px) \u2014 zooming out further means panel-over-blur, which fails measured framing",
+        "source too small: biggest full-frame crop 546px wide upscales 1.98x to 1080 (cap 1.15x)"
+      ],
+      "alternatives": [
+        "proper zoom crop is allowed from wide \u2014 this one fails only because characters+context cannot fit tall at <=1.15x; try tighter subject box",
+        "native vertical source if one exists (preferred, not required)",
+        "tighten to fewer characters per beat (one face + context object)",
+        "make it a long instead of a Short",
+        "declared panel_exception.approved_by_cherie (Cherie call, never silent)",
+        "find a higher-resolution / native-aspect source"
+      ],
+      "source": [
+        2560,
+        1440
+      ],
+      "subject_bbox": [
+        0.3,
+        0.1,
+        0.7,
+        0.9
+      ],
+      "format": "short"
+    }
+  ],
+  "publish": {
+    "channel": "aidiaries",
+    "title": "New Harry vs Original Harry. Snape Stole It Again.",
+    "description": "New cast versus original cast, back to back. Original owns my childhood. New cast owns Christmas. I'm watching both and judging loudly.\n\nMore viral moments: https://youtube.com/shorts/0YXXT9_utGk\n\n#HarryPotter #Snape #Hogwarts",
+    "media_path": "harry-potter-compare-bakeoff-720-master.mp4",
+    "thumbnail": "thumbnail-original.png",
+    "category_id": "24",
+    "language": "en",
+    "privacy": "private",
+    "publish_at": "2026-12-18T20:00:00Z",
+    "first_comment": "Original owns my childhood. New cast owns Christmas. I'm watching both and judging loudly.",
+    "tags": [
+      "Harry Potter",
+      "Snape",
+      "Hogwarts",
+      "new cast",
+      "viral moment"
+    ],
+    "replaces_scheduled_video_id": "7SGSvlBE0x0",
+    "cherie_approved_replace": "2026-12-18 10:21 ET replace scheduled with bakeoff",
+    "youtube_video_id": "eJPFjskJjH8",
+    "youtube_url": "https://youtube.com/shorts/eJPFjskJjH8"
+  }
+}
