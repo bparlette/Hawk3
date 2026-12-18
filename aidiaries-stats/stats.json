@@ -1,106 +1,106 @@
 {
  "accounts": [
   {
-   "as_of": "2026-12-17T17:42:00-05:00",
+   "as_of": "2026-12-17T19:42:00-05:00",
    "badge": "YT",
-   "followers": 561,
+   "followers": 568,
    "followers_label": "subscribers",
    "handle": "@AiDiariesDaily",
    "likes": null,
-   "missing": "About total held 227,624 lagging (not re-read); Earn data as of Dec 12; GC non-gc06 YT rows held (Studio titles/counts did not reconcile, no decreases written)",
-   "note": "561 subs at 17:42 ET Dec 17 (+8/2h); Analytics 1,135,279 views last 48h exact 17:35; Earn (data as of Dec 12): qualified watch hours 20, qualified Shorts views 67K displayed; ep86 1,081,514 (+6,729/2h), ep93 11,257 (+1,390), baby-rock 1,695 (+1,302), wax-kevin 1,540, Santa Haaland 1,079, Jokic/Ja 1,147, ep96 1,206, Delaware 758, fanny-pack 14 NEW public 17:05, ep97 Save Mom 2 Scheduled Dec 18",
+   "missing": "About total held 227,624 lagging (not re-read); Earn data as of Dec 12; scheduled Eli/LeBron/Balloon/Save Mom 0-2 not public",
+   "note": "568 subs at 19:42 ET Dec 17 (+7/2h); Analytics 1,141,083 views last 48h exact 19:36; Earn (data as of Dec 12): qualified watch hours 20, qualified Shorts views 67K displayed; ep86 1,086,481 (+4,967/2h), ep93 11,835, baby-rock 3,093 BREAKOUT, wax 1,718, Jokic/Ja 1,251, ep96 1,265, Santa 1,142, Delaware 962, fanny-pack 30",
    "platform": "YouTube",
-   "source_type": "signed-in Studio exact 17:32-17:44 ET Dec 17 (@AiDiariesDaily verified, default profile; assigned moth-aidiaries-youtube not exposed)",
+   "source_type": "signed-in Studio exact 19:36-19:42 ET Dec 17 (@AiDiariesDaily verified, default profile; assigned moth-aidiaries-youtube not exposed)",
    "total_views": 227624,
    "url": "https://www.youtube.com/@AiDiariesDaily",
    "videos": 148
   },
   {
-   "as_of": "2026-12-17T17:42:00-05:00",
+   "as_of": "2026-12-17T19:42:00-05:00",
    "badge": "TT",
    "followers": 44,
    "followers_label": "followers",
    "handle": "@aidiariesdaily",
-   "likes": 1671,
-   "missing": "TikTok publishes no channel total: total_views null, grid sum in note; total video count not displayed; wax/Santa/Delaware/baby-rock/fanny tiles absent at check",
-   "note": "44 followers flat, 1,671 likes (+5); pinned Ed 162.3K displayed, ep93 561, Jokic/Ja 476, ep92 327, ep96 101, ep94 99, Speed/ep70 2 NEW, Gunther/ep69 1 NEW, ep97 Save Mom 0; 0-1 tiles ep69/ep97 (<12h/12h-flag 22:18); 61s/Shop trigger 8,000 far below",
+   "likes": 1680,
+   "missing": "TikTok publishes no channel total: total_views null, grid sum in note; Santa tile absent at check",
+   "note": "44 followers flat, 1,680 likes (+9); pinned Ed 163.7K displayed, ep93 574, Jokic/Ja 484, ep92 432, ep96 102, ep94 99, Delaware 2/wax 4/fanny 1/baby-rock 2 parity NEW (<12h), ep97 1; 61s/Shop trigger 8,000 far below",
    "platform": "TikTok",
-   "source_type": "public grid signed-out 17:42 ET Dec 17 (@aidiariesdaily verified; assigned moth-aidiaries-social not exposed) + owner public-browser 17:15",
+   "source_type": "public grid signed-out 19:38-19:42 ET Dec 17 (@aidiariesdaily verified; assigned moth-aidiaries-social not exposed) + owner public-browser 19:15",
    "total_views": null,
    "url": "https://www.tiktok.com/@aidiariesdaily",
    "videos": 38
   },
   {
-   "as_of": "2026-12-17T17:15:00-05:00",
+   "as_of": "2026-12-17T19:15:00-05:00",
    "badge": "FB",
    "followers": 166,
    "followers_label": "followers",
    "handle": "Ai Diaries Daily",
    "likes": null,
    "missing": "FB account total not in owner file (mapped sum in note); ep74 exact unavailable (renders 107K) excluded; caption-null 0-view posts past 12h already flagged",
-   "note": "AiDiaries Page 166 (+1), GC Page 159 (+1), GH Page 5; mapped 293,957 excl ep74 exact-null (AiDiaries 78,749/GC 210,475/GH 4,733); gc06 65,884 (+1,101), gc07 95,055, gc02 43,647, gc12 2,184 (+428), ep86 9,793, parity NEW ep69 375/ep70 250/gc01 200, ep95 3 past 12h FLAG standing",
+   "note": "AiDiaries Page 166 flat, GC Page 160 (+1), GH Page 5; mapped 296,014 excl ep74 exact-null (AiDiaries 78,863/GC 212,417/GH 4,734); gc06 67,012 (+1,128), gc07 95,093, gc02 43,736, gc12 2,640 (+456), ep86 9,793, fanny-pack 91 NEW, ep68/wax 2 parity NEW, ep95 4 past 12h FLAG standing",
    "platform": "Facebook",
-   "source_type": "Brad owner-insights 2026-12-17-1715-ET.json",
+   "source_type": "Brad owner-insights 2026-12-17-1915-ET.json",
    "total_views": null,
    "url": "https://facebook.com/profile.php?id=61597546041812",
    "videos": null
   },
   {
-   "as_of": "2026-12-17T17:15:00-05:00",
+   "as_of": "2026-12-17T19:15:00-05:00",
    "badge": "IG",
    "followers": 8,
    "followers_label": "followers",
    "handle": "@ai.diaries.daily",
    "likes": null,
    "missing": "IG total not in owner file (mapped sum in note); GC IG phone-walled",
-   "note": "8 followers flat, 36 posts, 4,887 mapped views (+16); Jokic/Ja 133, ep97 12, ep96 131; ep89 0 + ep90 0 past 12h = distribution-block standing flag (frozen)",
+   "note": "8 followers flat, 36 posts, 4,893 mapped views (+6); Jokic/Ja 133, ep97 12, ep96 132; ep89 0 + ep90 0 past 12h = distribution-block standing flag (frozen)",
    "platform": "Instagram",
-   "source_type": "Brad owner-insights 2026-12-17-1715-ET.json (posting frozen Dec 17, observe-only)",
+   "source_type": "Brad owner-insights 2026-12-17-1915-ET.json (posting frozen Dec 17, observe-only)",
    "total_views": null,
    "url": "https://www.instagram.com/ai.diaries.daily",
    "videos": 36
   },
   {
-   "as_of": "2026-12-17T17:15:00-05:00",
+   "as_of": "2026-12-17T19:15:00-05:00",
    "badge": "TH",
    "followers": 0,
    "followers_label": "followers",
    "handle": "@ai.diaries.daily",
    "likes": null,
    "missing": "Threads total not in owner file (mapped sum in note); GC/GH Threads owner views unavailable",
-   "note": "0 followers, 57 posts, 159 mapped views flat; ep97 0, Jokic/Ja 1, ep96/ep93/ep94/ep92 0; Threads zero-distribution standing (frozen)",
+   "note": "0 followers, 57 posts, 161 mapped views (+2); ep97 0, Jokic/Ja 1, ep96 0 past 12h FLAG (frozen); Threads zero-distribution standing",
    "platform": "Threads",
-   "source_type": "Brad owner-insights 2026-12-17-1715-ET.json (posting frozen Dec 17, observe-only)",
+   "source_type": "Brad owner-insights 2026-12-17-1915-ET.json (posting frozen Dec 17, observe-only)",
    "total_views": null,
    "url": "https://www.threads.net/@ai.diaries.daily",
    "videos": 57
   },
   {
-   "as_of": "2026-12-17T17:44:00-05:00",
+   "as_of": "2026-12-17T19:42:00-05:00",
    "badge": "GC",
    "followers": 8,
    "followers_label": "subscribers",
    "handle": "@TheGroupChatReplay",
    "likes": null,
    "missing": "Non-gc06 GC YT per-video rows held at prior exact values: 17:44 Studio title/count list did not reconcile with prior rows (apparent decreases), not overwritten; FB via owner 17:15",
-   "note": "8 subs flat; gc06 YT 22,674 exact 17:44 (+1,380 vs held), gc15 6; FB GC Page 159, gc06 FB 65,884, gc01 FB 200 NEW parity; GC TikTok claimed, no owner rows yet",
+   "note": "8 subs flat; gc06 Tiffani YT 23,305 exact (+631/2h), Punch 1,197, newest Rockettes 6/Jennifer Lawrence 9/Andrew Rannells 58; GC live YouTube+Facebook, TikTok handle unconfirmed",
    "platform": "Group Chat",
-   "source_type": "signed-in Studio exact 17:44 ET Dec 17 (@TheGroupChatReplay verified, default profile)",
+   "source_type": "signed-in Studio exact Dec 17 19:37-19:42 ET (@TheGroupChatReplay verified, channel-switched same account)",
    "total_views": null,
    "url": "https://www.youtube.com/@TheGroupChatReplay",
    "videos": 14
   },
   {
-   "as_of": "2026-12-17T17:44:00-05:00",
+   "as_of": "2026-12-17T19:42:00-05:00",
    "badge": "GH",
    "followers": 8,
    "followers_label": "subscribers",
    "handle": "@GoldenHourRewindDaily",
    "likes": null,
    "missing": "Legacy About total excluded, total_views null; Golden Hour killed everywhere Dec 17, catalog stays up",
-   "note": "8 subs flat; newest exact: gh16 1, gh15 19, gh14 2, gh13 65, gh12 1,229; no new production/posting",
+   "note": "8 subs flat (killed everywhere Dec 17, catalog measured only); newest Rockettes 1 past 12h standing; legacy About total excluded, total_views null",
    "platform": "Golden Hour",
-   "source_type": "signed-in Studio exact 17:44 ET Dec 17 (@GoldenHourRewindDaily verified, default profile)",
+   "source_type": "signed-in Studio exact Dec 17 19:37-19:42 ET (@GoldenHourRewindDaily verified, channel-switched same account)",
    "total_views": null,
    "url": "https://www.youtube.com/@GoldenHourRewindDaily",
    "videos": 16
@@ -137,20 +137,21 @@
   }
  ],
  "data_quality": {
-  "audited_at": "2026-12-17T17:50:00-05:00",
+  "audited_at": "2026-12-17T19:43:00-05:00",
   "gaps_open": [
-   "ep95 FB 3 flat past 12h at 17:15 ET Dec 17 - distribution-block flag standing, variant decision, never identical re-upload; YT Scheduled Dec 20 exact 119",
-   "ep97 Save Mom Scheduled Dec 18 exact 2 at 17:42 ET - FB 206/IG 12/Threads 0/TikTok 0; 12h C2 flag ~22:18 ET",
-   "NEW Dec 17: fanny-pack Public 14 exact 17:42 (FB/TikTok owed), baby-rock 1,695, Santa 1,079, wax 1,540, Delaware 758; parity FB ep69 375/ep70 250/gc01 200 + TikTok ep70 2/ep69 1 (<12h watch)",
-   "ep93 BREAKOUT YT 11,257 Studio exact 17:42 (+1,390/2h), queued Dec 17 09:45; ep86 BREAKOUT 1,081,514 (+6,729/2h), subs 561, Analytics 1,135,279/48h",
-   "AFFILIATE ~500 + newsletter/CMRA 500 crossed 03:30 ET Dec 17 (now 561) - flag fired once, never auto-apply; anonymous hub + CPA check",
-   "Earn tab (Studio data as of Dec 12): qualified watch hours 20, qualified Shorts views 67K displayed",
-   "Owner-insights newest 17:15 ET Dec 17 FRESH; FB/IG/Threads totals not in owner file (mapped sums in notes); GC IG phone-walled; GC/GH Threads owner views unavailable; GC TikTok claimed no owner rows; IG/Threads posting frozen Dec 17 observe-only; Golden Hour killed everywhere Dec 17",
-   "GC YT non-gc06 rows held: 17:44 Studio list did not reconcile (apparent decreases), prior exact values kept",
-   "ep74 FB exact unavailable (renders 107K) - excluded from FB sums, never estimated"
+   "baby-rock BREAKOUT NEW Dec 17 19:43: YT 3,093 Studio exact at ~4.5h = 5.8x YT median 536; follow-up origin + GC sibling queued within 24h, GH sibling skipped (killed Dec 17); TikTok tile 2, FB pending parity",
+   "ep96 Threads 0 past 12h (~18:45 ET Dec 17) distribution-block FLAG (frozen observe-only); ep97 Threads 0/TikTok 1 12h flag ~22:18 ET; ep95 FB 4, ep89/ep90 IG 0, caption-null FB zeros standing",
+   "Parity NEW <12h watch: Delaware TikTok 2, wax TikTok 4/FB 2, ep68 FB 2, fanny-pack TikTok 1/FB 91/YT 30, baby-rock TikTok 2",
+   "ep86 BREAKOUT YT 1,086,481 Studio exact 19:37 (+4,967/2h), subs 568, Analytics 1,141,083/48h; ep93 11,835 already queued",
+   "AFFILIATE ~500 + newsletter/CMRA 500 crossed 03:30 ET Dec 17 (now 568) - flag fired once, never auto-apply; anonymous hub + CPA check",
+   "Earn tab (Studio data as of Dec 12): qualified watch hours 20, qualified Shorts views 67K displayed - Tier1 subs met, views/hours far below",
+   "Owner-insights newest 19:15 ET Dec 17 FRESH; FB/IG/Threads totals not in owner file (mapped sums in notes); GC IG phone-walled; GC TikTok handle unconfirmed",
+   "Scheduled not public: Eli Manning + LeBron fight Dec 18, Balloon Dec 19, Save Mom Dec 18 (exact 0-2)",
+   "ep74 FB exact unavailable (renders 107K) - excluded from FB sums, never estimated",
+   "TikTok 44 followers <<8,000: 61s/Shop triggers not crossed; GH 8 subs <1,000, long-form <15,000 no-spend holds"
   ]
  },
- "generated_at": "2026-12-17T17:50:00-05:00",
+ "generated_at": "2026-12-17T19:43:00-05:00",
  "link_clicks": {
   "baseline": "154 hits/60 slugs 2026-12-17 15:25 ET (Brad)",
   "generated_at": "2026-12-17T15:44:16-05:00",
@@ -710,7 +711,7 @@
   "catalog_tail_24h": {
    "known_views_delta": null,
    "label": "Catalog tail 24h (>7d episodes)",
-   "note": "collecting - snapshot history <7d for true >7d tail (tail_math gain_24h_total_known 489,561, over-7d proxy 0); compounding movers ep86 YT 1,081,514 Studio exact 17:42, gc06 FB 65,884 owner 17:15, Ed TikTok pinned 162.3K displayed 17:42",
+   "note": "collecting - snapshot history <7d for true >7d tail; compounding movers ep86 YT 1,086,481 Studio exact 19:42, gc06 FB 67,012 owner 19:15, Ed TikTok pinned 163.7K displayed 19:42",
    "tail_share_pct": null,
    "top_tail_gainers": []
   },
@@ -719,116 +720,116 @@
     {
      "episode": "ep86",
      "platform": "YouTube",
-     "share_pct": 1978.4,
+     "share_pct": 1687.5,
      "title": "Kevin Hart Dressed as 8-Year-Old The Rock",
      "url": "https://youtube.com/shorts/0YXXT9_utGk",
-     "views_delta": 658922,
-     "views_from": 415863,
-     "views_total": 1074785
+     "views_delta": 555793,
+     "views_from": 525721,
+     "views_total": 1081514
     },
     {
      "episode": "ep53",
      "platform": "TikTok @aidiariesdaily",
-     "share_pct": 49.2,
+     "share_pct": 50.4,
      "title": "Ed O'Neill pinned",
      "url": "https://www.tiktok.com/@aidiariesdaily/video/7718024659857362190",
-     "views_delta": 16400,
-     "views_from": 145600,
-     "views_total": 162000
+     "views_delta": 16600,
+     "views_from": 146800,
+     "views_total": 163400
     },
     {
      "episode": "gc06",
      "platform": "Facebook The Group Chat Replay",
-     "share_pct": 27.7,
+     "share_pct": 27.3,
      "title": "Tiffani Thiessen Spilled 1 Martini. Nothing Wasted or Remake It?",
      "url": "https://www.facebook.com/122100736287581852",
-     "views_delta": 9229,
-     "views_from": 56655,
-     "views_total": 65884
+     "views_delta": 8999,
+     "views_from": 58013,
+     "views_total": 67012
     },
     {
      "episode": "gc06",
      "platform": "YouTube",
-     "share_pct": 20.3,
+     "share_pct": 22.4,
      "title": "Tiffani Thiessen Spilled 1 Martini. Nothing Wasted or Remake It?",
      "url": "https://youtube.com/shorts/c4wiew0TF-Q",
-     "views_delta": 6757,
-     "views_from": 14537,
-     "views_total": 21294
+     "views_delta": 7387,
+     "views_from": 15287,
+     "views_total": 22674
     },
     {
-     "episode": "gc02",
+     "episode": "gc12",
      "platform": "Facebook The Group Chat Replay",
-     "share_pct": 6.6,
-     "title": "Mick Jagger, 83, Played Mary's Mom. In-Law Verdict?",
-     "url": "https://www.facebook.com/122099901327581852",
-     "views_delta": 2203,
-     "views_from": 41444,
-     "views_total": 43647
+     "share_pct": 7.6,
+     "title": "Dwayne Johnson Unveiled a Wax Kevin Hart Who Won?",
+     "url": "https://www.facebook.com/122102343933581852",
+     "views_delta": 2512,
+     "views_from": 128,
+     "views_total": 2640
     }
    ],
-   "drivers_note": "Top movers vs 2026-12-16-1715-ET.json (23.9h, matched rows)",
-   "known_views_delta": 33306,
+   "drivers_note": "Top movers vs 2026-12-16-1915-ET.json (23.9h, matched rows)",
+   "known_views_delta": 32935,
    "label": "Last 24h",
-   "note": "Owner delta card 23.92h vs 2026-12-16-1715-ET: matched 33,306 (FB/IG/Threads 16,602 + TikTok public 16,704; excl YouTube; new rows excl). YouTube Analytics 1,135,279/48h exact 17:35. Top owner movers: Ed TikTok +16,400 displayed, gc06 FB +9,229, gc02 FB +2,203, gc12 FB +2,063, gc07 FB +936; ep86 YT 1,081,514 Studio exact."
+   "note": "Owner delta card 23.92h vs 2026-12-16-1915-ET: matched 32,935 (FB/IG/Threads 16,182 + TikTok public 16,753; excl YouTube; new rows excl). YouTube Analytics 1,141,083/48h exact 19:36. Top owner movers: Ed TikTok +16,600 displayed, gc06 FB +8,999, gc12 FB +2,512, gc02 FB +2,158; ep86 YT 1,086,481 Studio exact."
   },
   "last_2h": {
    "drivers": [
     {
      "episode": "ep86",
      "platform": "YouTube",
-     "share_pct": 99.4,
+     "share_pct": 81.5,
      "title": "Kevin Hart Dressed as 8-Year-Old The Rock",
      "url": "https://youtube.com/shorts/0YXXT9_utGk",
-     "views_delta": 11957,
-     "views_from": 1062828,
-     "views_total": 1074785
+     "views_delta": 6729,
+     "views_from": 1074785,
+     "views_total": 1081514
     },
     {
      "episode": "ep53",
      "platform": "TikTok @aidiariesdaily",
-     "share_pct": 14.1,
+     "share_pct": 17.0,
      "title": "Ed O'Neill pinned",
      "url": "https://www.tiktok.com/@aidiariesdaily/video/7718024659857362190",
-     "views_delta": 1700,
-     "views_from": 160300,
-     "views_total": 162000
+     "views_delta": 1400,
+     "views_from": 162000,
+     "views_total": 163400
     },
     {
      "episode": "ep93",
      "platform": "YouTube",
-     "share_pct": 9.8,
+     "share_pct": 16.8,
      "title": "The Rock Waited One Night to Get Kevin Back",
      "url": "https://youtube.com/shorts/I6z5YaFVXRs",
-     "views_delta": 1176,
-     "views_from": 8691,
-     "views_total": 9867
+     "views_delta": 1390,
+     "views_from": 9867,
+     "views_total": 11257
     },
     {
      "episode": "gc06",
-     "platform": "Facebook The Group Chat Replay",
-     "share_pct": 9.2,
+     "platform": "YouTube",
+     "share_pct": 16.7,
      "title": "Tiffani Thiessen Spilled 1 Martini. Nothing Wasted or Remake It?",
-     "url": "https://www.facebook.com/122100736287581852",
-     "views_delta": 1101,
-     "views_from": 64783,
-     "views_total": 65884
+     "url": "https://youtube.com/shorts/c4wiew0TF-Q",
+     "views_delta": 1380,
+     "views_from": 21294,
+     "views_total": 22674
     },
     {
-     "episode": "santa-haaland",
+     "episode": "baby-rock",
      "platform": "YouTube",
-     "share_pct": 6.5,
-     "title": "Santa Was Haaland All Along",
-     "url": "https://www.youtube.com/shorts/QTmmMueGV90",
-     "views_delta": 783,
-     "views_from": 16,
-     "views_total": 799
+     "share_pct": 15.8,
+     "title": "Kevin Hart Became Baby Rock. Who Wore It Better?",
+     "url": "https://youtube.com/shorts/eQWHm-jORyQ",
+     "views_delta": 1302,
+     "views_from": 393,
+     "views_total": 1695
     }
    ],
-   "drivers_note": "Top movers vs 2026-12-17-1515-ET.json (2.0h, matched rows)",
-   "known_views_delta": 12026,
+   "drivers_note": "Top movers vs 2026-12-17-1715-ET.json (2.0h, matched rows)",
+   "known_views_delta": 8255,
    "label": "Last 2h",
-   "note": "YouTube Studio exact known movers 15:47->17:42 ET Dec 17: ep86 +6,729 (1,074,785->1,081,514), ep93 +1,390, gc06 YT +1,380, baby-rock +1,302, wax-kevin +494, Santa +280, Delaware +234, ep96 +104, Jokic/Ja +90, fanny-pack +12, ep94 +11 = +12,026 tracked; owner 15:15->17:15 FB mapped +2,881/IG +16/Threads 0 (excl ep74 exact-null, incl parity new rows)"
+   "note": "YouTube Studio exact known movers 17:42->19:42 ET Dec 17: ep86 +4,967 (1,081,514->1,086,481), baby-rock +1,398 BREAKOUT, gc06 YT +631, ep93 +578, Delaware +204, wax +178, Jokic/Ja +104, Santa +63, ep96 +59, ep89 +45 = +8,255 tracked; owner 17:15->19:15 FB mapped +2,057/IG +6/Threads +2, TikTok pinned Ed 162.3K->163.7K displayed"
   },
   "last_week": {
    "known_views_delta": null,
@@ -840,13 +841,13 @@
   "total": {
    "known_views_delta": null,
    "label": "Total",
-   "note": "Owner grand 1,669,309 at 17:15 ET scope-labeled (YT rows 15:47 scope, do not subtract) + YT Studio known movers +12,026 since 15:47 = ~1,681,335 scope-labeled; FB mapped 293,957 excl ep74 exact-null; YT About held 227,624 lagging"
+   "note": "Owner grand 1,684,413 at 19:15 ET scope-labeled (YT rows 17:42 scope, do not subtract) + YT Studio known movers +8,255 since 17:42 = ~1,692,668 scope-labeled; FB mapped 296,014 excl ep74 exact-null; YT About held 227,624 lagging"
   }
  },
  "videos": [
   {
    "episode": "eli-manning",
-   "note": "NEW Scheduled Dec 18, Studio exact 0 at 15:47 ET Dec 17; not published",
+   "note": "SCHEDULED Dec 18, Studio exact 0 at 19:37; not yet public",
    "title": "Eli Manning Beat Tom Brady Again, 34-0 Nebraska Falls",
    "url": "https://youtube.com/shorts/wNTQhu5YHNM",
    "views": {
@@ -855,7 +856,7 @@
   },
   {
    "episode": "lebron-hole",
-   "note": "NEW Scheduled Dec 18, Studio exact 0 at 15:47 ET Dec 17; not published",
+   "note": "SCHEDULED Dec 18, Studio exact 0 at 19:37; not yet public",
    "title": "LeBron Hole In One From 170 Yards Started A Fight",
    "url": "https://youtube.com/shorts/8dwbrTps9t8",
    "views": {
@@ -864,26 +865,27 @@
   },
   {
    "episode": "santa-haaland",
-   "note": "Public Dec 17, Studio exact 1,079 at 17:42 ET; no TikTok tile 17:42",
+   "note": "Public Dec 17 13:30 ET; YT Studio exact 1,142 at 19:37; no TikTok tile 19:42, FB pending parity",
    "title": "Santa Was Haaland All Along",
    "url": "https://www.youtube.com/shorts/QTmmMueGV90",
    "views": {
-    "YouTube": 1079
+    "YouTube": 1142
    }
   },
   {
    "episode": "wax-kevin-burned",
-   "note": "Public Dec 17, Studio exact 1,540 at 17:42 ET; TikTok tile absent 17:42 (534 at 15:54 held in note, not overwritten)",
+   "note": "Public Dec 17; YT Studio exact 1,718 at 19:37, FB 2 + TikTok 4 parity NEW 18:31 ET (<12h watch), AI-scene disclosure YES",
    "title": "Kevin Burned Wax Kevin. Rock Brought Him Back.",
    "url": "https://youtube.com/shorts/x1oqYzrG1OU",
    "views": {
-    "TikTok": 534,
-    "YouTube": 1540
+    "Facebook": 2,
+    "TikTok": 4,
+    "YouTube": 1718
    }
   },
   {
    "episode": "balloon-thermostat",
-   "note": "Scheduled Dec 19, Studio exact 0 at 15:47 ET; not published",
+   "note": "SCHEDULED Dec 19, Studio exact 0 at 19:37; not yet public",
    "title": "A Balloon Beats the Hotel Thermostat?",
    "url": "https://youtube.com/shorts/PMmRoNNBC8c",
    "views": {
@@ -892,29 +894,33 @@
   },
   {
    "episode": "fanny-pack-rock",
-   "note": "Public Dec 17 17:05 ET, Studio exact 14 Content 17:42 ET (17 realtime first 33m); FB/TikTok cross-post owed",
+   "note": "Public Dec 17 17:05 ET; YT Studio exact 30 at 19:42, FB 91 owner 19:15, TikTok 1 (<12h watch)",
    "title": "The Fanny Pack Was Rock's First - Genius Payback or Too Far?",
    "url": "https://youtube.com/shorts/p3L1skC9LqY",
    "views": {
-    "YouTube": 14
+    "Facebook": 91,
+    "TikTok": 1,
+    "YouTube": 30
    }
   },
   {
    "episode": "baby-rock",
-   "note": "Public Dec 17 ~15:05 ET, Studio exact 1,695 at 17:42 ET (+1,302/2h); no TikTok tile 17:42",
+   "note": "Public Dec 17 15:05 ET; YT Studio exact 3,093 at 19:37 (+1,398/2h) = 5.8x YT median 536 BREAKOUT NEW Dec 17 19:43, follow-up+sibling queue; TikTok tile 2 NEW, FB pending parity",
    "title": "Kevin Hart Became Baby Rock. Who Wore It Better?",
    "url": "https://youtube.com/shorts/eQWHm-jORyQ",
    "views": {
-    "YouTube": 1695
+    "TikTok": 2,
+    "YouTube": 3093
    }
   },
   {
    "episode": "delaware-bttf",
-   "note": "Public Dec 17, Studio exact 758 at 17:42 ET; TikTok tile absent 17:42",
+   "note": "Public Dec 17; YT Studio exact 962 at 19:42, TikTok 2 parity NEW (<12h watch), FB pending parity",
    "title": "Delaware Back To The Future",
    "url": "https://www.youtube.com/shorts/ooB2GJY2Jmk",
    "views": {
-    "YouTube": 758
+    "TikTok": 2,
+    "YouTube": 962
    }
   },
   {
@@ -926,20 +932,20 @@
     "Facebook": 3,
     "Instagram": 133,
     "Threads": 1,
-    "TikTok": 476,
-    "YouTube": 1147
+    "TikTok": 484,
+    "YouTube": 1251
    }
   },
   {
    "episode": "ep97",
-   "note": "Save Mom Scheduled Dec 18, Studio exact 2 at 17:42 ET; FB 206/IG 12/Threads 0/TikTok 0 owner 17:15; 12h C2 flag ~22:18 ET",
+   "note": "Dec 17 11:00 Lab, YT Scheduled Dec 18 exact 2 at 19:37; FB 206/IG 12/Threads 0/TikTok 1 owner 19:15; 12h flag ~22:18 ET",
    "title": "Save Mom $1,000: The AI Subscription Audit",
    "url": "https://www.youtube.com/shorts/GCcvSVS8g50",
    "views": {
     "Facebook": 206,
     "Instagram": 12,
     "Threads": 0,
-    "TikTok": 0,
+    "TikTok": 1,
     "YouTube": 2
    }
   },
@@ -950,22 +956,22 @@
    "url": "https://youtube.com/shorts/yO9qiPYmVOg",
    "views": {
     "Facebook": 15,
-    "Instagram": 131,
+    "Instagram": 132,
     "Threads": 0,
-    "TikTok": 101,
-    "YouTube": 1206
+    "TikTok": 102,
+    "YouTube": 1265
    }
   },
   {
    "episode": "ep95",
-   "note": "MrBeast Rainbow Scheduled Dec 20, Studio exact 119; FB 3 past 12h distribution-block standing; IG/TikTok 6/Threads 1 owner 17:15",
+   "note": "YT Scheduled Dec 20 exact 119; FB 4 past 12h distribution-block standing, IG 139/TikTok 7/Threads 1; variant decision, never identical re-upload",
    "title": "Beast Games: Rainbow Road, Among Us, Fortnite IRL",
    "url": "https://youtube.com/shorts/YSehWTcpXK0",
    "views": {
-    "Facebook": 3,
+    "Facebook": 4,
     "Instagram": 139,
     "Threads": 1,
-    "TikTok": 6,
+    "TikTok": 7,
     "YouTube": 119
    }
   },
@@ -975,24 +981,24 @@
    "title": "1 Word From Grandma: Twins in the Snow",
    "url": "https://youtube.com/shorts/XNAWhGfGk4w",
    "views": {
-    "Facebook": 870,
+    "Facebook": 873,
     "Instagram": 139,
     "Threads": 0,
     "TikTok": 99,
-    "YouTube": 1793
+    "YouTube": 1797
    }
   },
   {
    "episode": "ep93",
-   "note": "BREAKOUT queued Dec 17 09:45; YT Studio exact 11,257 at 17:42 (+1,390/2h), TikTok 561, FB/IG owner 17:15, Threads 0 frozen",
+   "note": "BREAKOUT queued Dec 17 09:45; YT Studio exact 11,835 at 19:37 (+578/2h), FB 709/TikTok 574 owner 19:15",
    "title": "The Rock Waited One Night to Get Kevin Back",
    "url": "https://youtube.com/shorts/I6z5YaFVXRs",
    "views": {
-    "Facebook": 705,
+    "Facebook": 709,
     "Instagram": 134,
     "Threads": 0,
-    "TikTok": 561,
-    "YouTube": 11257
+    "TikTok": 574,
+    "YouTube": 11835
    }
   },
   {
@@ -1001,11 +1007,11 @@
    "title": "36 Rockettes Fall Like Dominoes. Precision or Trust?",
    "url": "https://youtube.com/shorts/42hk7GM0WEA",
    "views": {
-    "Facebook": 259,
+    "Facebook": 260,
     "Instagram": 182,
     "Threads": 0,
-    "TikTok": 327,
-    "YouTube": 771
+    "TikTok": 432,
+    "YouTube": 779
    }
   },
   {
@@ -1058,7 +1064,7 @@
    "url": "https://www.facebook.com/122098620591587137",
    "views": {
     "Facebook": 251,
-    "YouTube": 19
+    "YouTube": 5
    }
   },
   {
@@ -1068,7 +1074,7 @@
    "url": "https://www.youtube.com/watch?v=iG3OGJHr9uc",
    "views": {
     "Facebook": 287,
-    "TikTok": 56,
+    "TikTok": 57,
     "YouTube": 115
    }
   },
@@ -1082,7 +1088,7 @@
     "Instagram": 0,
     "Threads": 5,
     "TikTok": 295,
-    "YouTube": 1163
+    "YouTube": 1167
    }
   },
   {
@@ -1092,7 +1098,7 @@
    "url": "https://youtube.com/shorts/Pt7ff852KQc",
    "views": {
     "Facebook": 252,
-    "YouTube": 2
+    "YouTube": 11
    }
   },
   {
@@ -1102,7 +1108,7 @@
    "url": null,
    "views": {
     "Facebook": 231,
-    "YouTube": 49
+    "YouTube": 58
    }
   },
   {
@@ -1115,7 +1121,7 @@
     "Instagram": 0,
     "Threads": 0,
     "TikTok": 9,
-    "YouTube": 2723
+    "YouTube": 2768
    }
   },
   {
@@ -1133,7 +1139,7 @@
    "title": "Dwayne Johnson Unveiled a Wax Kevin Hart Who Won?",
    "url": "https://youtube.com/shorts/UveeQLRdGnE",
    "views": {
-    "Facebook": 2184,
+    "Facebook": 2640,
     "YouTube": 25
    }
   },
@@ -1162,7 +1168,7 @@
   },
   {
    "episode": "ep86",
-   "note": "BREAKOUT queued Dec 16; YT Studio exact 1,081,514 at 17:42 (+6,729/2h); FB owner 17:15",
+   "note": "BREAKOUT queued; YT Studio exact 1,086,481 at 19:37 (+4,967/2h), FB 9,793 owner 19:15, TikTok 2",
    "title": "Kevin Hart Dressed as 8-Year-Old The Rock",
    "url": "https://youtube.com/shorts/0YXXT9_utGk",
    "views": {
@@ -1170,7 +1176,7 @@
     "Instagram": 160,
     "Threads": 0,
     "TikTok": 2,
-    "YouTube": 1081514
+    "YouTube": 1086481
    }
   },
   {
@@ -1198,7 +1204,7 @@
    "title": "Meryl Streep Growled as Aslan (Group Chat)",
    "url": "https://youtube.com/shorts/AhDZElv5zhg",
    "views": {
-    "Facebook": 249,
+    "Facebook": 250,
     "YouTube": 13
    }
   },
@@ -1211,7 +1217,7 @@
     "Facebook": 2151,
     "Instagram": 125,
     "Threads": 0,
-    "TikTok": 13,
+    "TikTok": 15,
     "YouTube": 3659
    }
   },
@@ -1231,7 +1237,7 @@
    "title": "Kevin Hart Became 8-Year-Old Rock. Bestie or Too Far?",
    "url": "https://www.youtube.com/shorts/oZURbzjynLk",
    "views": {
-    "Facebook": 815,
+    "Facebook": 838,
     "YouTube": 35
    }
   },
@@ -1241,7 +1247,7 @@
    "title": "2 Chrises Snuggle. Evans and Hemsworth: Besties or Too Close?",
    "url": "https://youtube.com/shorts/RdKOZcO1VMA",
    "views": {
-    "Facebook": 263,
+    "Facebook": 266,
     "YouTube": 15
    }
   },
@@ -1277,7 +1283,7 @@
     "Facebook": 6911,
     "Instagram": 148,
     "Threads": 1,
-    "TikTok": 32,
+    "TikTok": 33,
     "YouTube": 4490
    }
   },
@@ -1323,7 +1329,7 @@
     "Facebook": 239,
     "Instagram": 139,
     "Threads": 0,
-    "TikTok": 586,
+    "TikTok": 634,
     "YouTube": 1770
    }
   },
@@ -1333,7 +1339,7 @@
    "title": "Mick Jagger Judged Joseph. Stricter Than De Niro?",
    "url": "https://youtube.com/shorts/w6hjiPU5vbo",
    "views": {
-    "Facebook": 95055,
+    "Facebook": 95093,
     "YouTube": 14
    }
   },
@@ -1376,8 +1382,8 @@
    "title": "Tiffani Thiessen Spilled 1 Martini. Nothing Wasted or Remake It?",
    "url": "https://youtube.com/shorts/c4wiew0TF-Q",
    "views": {
-    "Facebook": 65884,
-    "YouTube": 22674
+    "Facebook": 67012,
+    "YouTube": 23305
    }
   },
   {
@@ -1454,7 +1460,7 @@
    "title": "Ed O'Neill's Daughter Trapped Him. Would Your Dad Fall for It?",
    "url": "https://youtube.com/shorts/NiQlw0EUoaM",
    "views": {
-    "Facebook": 620,
+    "Facebook": 622,
     "YouTube": 91
    }
   },
@@ -1504,7 +1510,7 @@
    "title": "Mick Jagger, 83, Played Mary's Mom. In-Law Verdict?",
    "url": "https://youtube.com/shorts/D133oBFaBuk",
    "views": {
-    "Facebook": 43647,
+    "Facebook": 43736,
     "YouTube": 10
    }
   },
@@ -1538,7 +1544,7 @@
    "url": "https://youtube.com/shorts/uKyJsPDCKCY",
    "views": {
     "Facebook": 97772,
-    "Instagram": 875,
+    "Instagram": 879,
     "Threads": 9,
     "TikTok": 4247,
     "YouTube": 14599
@@ -1563,7 +1569,7 @@
    "title": "Group Chat ep1: 16-Month-Old Punch Got Flowers From Hundreds. Too Much?",
    "url": "https://youtube.com/shorts/BHgIdxP773I",
    "views": {
-    "Facebook": 200,
+    "Facebook": 401,
     "YouTube": 1197
    }
   },
@@ -1610,8 +1616,8 @@
    "title": "ep70 Speed desk",
    "url": null,
    "views": {
-    "Facebook": 250,
-    "TikTok": 2,
+    "Facebook": 251,
+    "TikTok": 3,
     "YouTube": 5564
    }
   },
@@ -1621,8 +1627,8 @@
    "title": "Gunther/Balor",
    "url": null,
    "views": {
-    "Facebook": 375,
-    "TikTok": 1,
+    "Facebook": 384,
+    "TikTok": 2,
     "YouTube": 11881
    }
   },
@@ -1632,6 +1638,7 @@
    "title": "Sami Tapped Out. The Ref Never Saw It.",
    "url": "https://youtube.com/shorts/Ig_vEYl4Zlc",
    "views": {
+    "Facebook": 2,
     "Instagram": 142,
     "Threads": 6,
     "TikTok": 1127,
