@@ -12716,5 +12716,109 @@
    "TRENDING 06:54 ET: dashboards RE-VERIFIED in pf2cfcd1e12ce 06:55-06:58 (TikTok Studio signed in, IG/Threads frozen signed in), Eli YT live 06:00, penguinz0 dropped out of viralshooter top-10 = decel, Lele abbr-flat exact NOT FOUND, 16 NEW \u2014 ADOPT re-verification standard + decel kill; COUNTER: cumulative hashtag totals (#christmas 28M posts/293B) are heat not velocity, never breakout evidence for own rows"
   ],
   "new_synthesis": "Own 05:15->07:15 data + trending together: GC FB catalog accelerated again (gc06 +516 vs +199 prior cycle, gc12 +254) and ep53 TT pinned +800 displayed while Eli FB opened at 1 view and external velocity faces remain exact-link-NOT-FOUND/decelerating \u2014 catalog compounding on GC FB + flagship YT (ep86/baby-rock/ep93) is carrying growth, so morning leverage is Eli/LeBron cross-post completion + retention_7s-screened siblings, not chasing unverifiable external heat. Retention interpretation only, numbers unaltered."
+ },
+ "delta_cards": {
+  "generated_from": "2026-12-18-0715-ET.json",
+  "cards": [
+   {
+    "window_hours": 24,
+    "status": "ok",
+    "baseline": "2026-12-17-0715-ET.json",
+    "current": "2026-12-18-0715-ET.json",
+    "actual_hours": 23.92,
+    "per_surface": {
+     "Facebook AiDiariesDaily": {
+      "matched_growth": 868,
+      "matched_rows": 36,
+      "new_rows_views": 1260,
+      "new_rows": 11
+     },
+     "Facebook Golden Hour Rewind": {
+      "matched_growth": 141,
+      "matched_rows": 18,
+      "new_rows_views": 0,
+      "new_rows": 0
+     },
+     "Facebook The Group Chat Replay": {
+      "matched_growth": 15440,
+      "matched_rows": 15,
+      "new_rows_views": 733,
+      "new_rows": 1
+     },
+     "Instagram @ai.diaries.daily": {
+      "matched_growth": 175,
+      "matched_rows": 34,
+      "new_rows_views": 155,
+      "new_rows": 2
+     },
+     "Threads @ai.diaries.daily": {
+      "matched_growth": 8,
+      "matched_rows": 41,
+      "new_rows_views": 1,
+      "new_rows": 4
+     },
+     "TikTok @aidiariesdaily": {
+      "matched_growth": 15544,
+      "matched_rows": 14,
+      "new_rows_views": 658,
+      "new_rows": 10
+     }
+    },
+    "matched_growth_total_excl_tiktok": 16632,
+    "new_rows_views_total_excl_tiktok": 2149,
+    "tiktok_status": "included_public_browser_vs_public_browser",
+    "tiktok_note": "TikTok counts only public_browser vs public_browser; stale WoopSocial/absent baseline = excluded entirely, never growth or new rows.",
+    "top_movers": [
+     {
+      "episode": "ep53",
+      "surface": "TikTok @aidiariesdaily",
+      "url": "https://www.tiktok.com/@aidiariesdaily/video/7718024659857362190",
+      "from": 153600,
+      "to": 168400,
+      "delta": 14800
+     },
+     {
+      "episode": "gc06",
+      "surface": "Facebook The Group Chat Replay",
+      "url": "https://www.facebook.com/122100736287581852",
+      "from": 61791,
+      "to": 70854,
+      "delta": 9063
+     },
+     {
+      "episode": "gc12",
+      "surface": "Facebook The Group Chat Replay",
+      "url": "https://www.facebook.com/122102343933581852",
+      "from": 154,
+      "to": 3933,
+      "delta": 3779
+     },
+     {
+      "episode": "gc02",
+      "surface": "Facebook The Group Chat Replay",
+      "url": "https://www.facebook.com/122099901327581852",
+      "from": 42037,
+      "to": 43831,
+      "delta": 1794
+     },
+     {
+      "episode": "ep92",
+      "surface": "TikTok @aidiariesdaily",
+      "url": "https://www.tiktok.com/@aidiariesdaily/video/7720065315945680158",
+      "from": 147,
+      "to": 676,
+      "delta": 529
+     }
+    ]
+   },
+   {
+    "window_hours": 168,
+    "status": "insufficient_baseline",
+    "earliest_snapshot": "2026-12-13-2136-ET.json",
+    "earliest_at_et": "2026-12-13T21:37:00-05:00",
+    "collecting_baseline_until_et": "2026-12-20T21:37:00-05:00",
+    "note": "No snapshot ~168h before 2026-12-18-0715-ET.json; earliest is 2026-12-13-2136-ET.json. Show 'collecting baseline', never a subtracted total."
+   }
+  ]
  }
 }
