@@ -1,0 +1,273 @@
+{
+ "episode_id": "harry-potter-cast-2026-12-17",
+ "channel": "aidiaries",
+ "status": "youtube_scheduled_dec18_1030_et_widescreen_normal",
+ "title": "Snape Stole the Harry Potter Premiere",
+ "style": "barstool_buddy",
+ "voice": "avocado_v2:melody",
+ "voice_speed": 98,
+ "ending_type": "statement",
+ "pinned_comment": "Hogwarts did not reboot. It got handed to the next kids.",
+ "ai_generated_scene": false,
+ "ai_disclosure": "NO",
+ "real_footage_only": true,
+ "master": "master.mp4",
+ "preview": "harry-potter-cast-preview540.mp4",
+ "thumbnail": {
+  "file": "thumbnail.png",
+  "headline": "SNAPE STOLE IT",
+  "layout": "single_scene",
+  "frame_source": "harry-potter-cast-master.mp4 literal screenshot",
+  "frame_timestamp_s": 1.0,
+  "safe_zone_center60": true,
+  "headline_bbox_frac": [
+   0.05,
+   0.56,
+   0.95,
+   0.8
+  ],
+  "eyes_y_frac": 0.36,
+  "subject": "Paapa Essiedu as Severus Snape",
+  "scene_type": "face_closeup_no_action",
+  "instant_recognition": "New Snape face filling frame in potions classroom, SNAPE STOLE IT big block \u2014 instantly reads as the recast debate winner",
+  "subjects": [
+   {
+    "name": "Paapa Essiedu as Snape",
+    "bbox": [
+     0.02,
+     0.28,
+     0.55,
+     0.56
+    ],
+    "fully_in_frame": true
+   }
+  ],
+  "action_objects": [],
+  "verify_sheet_bbox_checked": true,
+  "headline_bbox": [
+   0.05,
+   0.56,
+   0.95,
+   0.8
+  ],
+  "style": {
+   "system": "aidiaries-thumb-v3-bigblock",
+   "font": "Noto Sans Display Condensed ExtraBold",
+   "align": "left",
+   "band": "bottom_block",
+   "logo_bug": true,
+   "dash": false,
+   "lines": 2,
+   "block_frac": 0.42
+  }
+ },
+ "panel_y_frac": [
+  0.148,
+  0.852
+ ],
+ "panel_height_frac": 0.703,
+ "source_native_text_allowlist": [
+  "HBO max bug (trailer)",
+  "Harry Potter premiere backdrop lettering (photos)"
+ ],
+ "burned_english_words_added": false,
+ "numbers_only_overlay": [
+  "32,000"
+ ],
+ "sources": [
+  {
+   "url_or_file": "https://www.youtube.com/watch?v=5wUzpKCAD6k",
+   "width": 2560,
+   "height": 1440,
+   "crop_width_px": 1152,
+   "panel_width_px": 1080,
+   "upscale_factor": 0.94
+  },
+  {
+   "url_or_file": "https://www.justjared.com/2026/12/16/harry-potter-the-philosophers-stone-world-premiere-photos-every-cast-member-in-attendance-on-red-carpet-revealed/",
+   "width": 788,
+   "height": 1182,
+   "upscale_factor": 1.37,
+   "note": "premiere stills, Getty via Just Jared"
+  }
+ ],
+ "pick_record": null,
+ "pick_note": "Sample ordered by Cherie Dec 17 2026 9:53 PM ET from Virlo tracker item; no TikTok/board pick reads taken, none faked.",
+ "personality": "barstool_buddy",
+ "format_id": "core",
+ "slot": "sample",
+ "primary_surface": "youtube_shorts",
+ "search_terms": [
+  "harry potter hbo premiere",
+  "new snape paapa essiedu",
+  "harry potter christmas day"
+ ],
+ "visuals_lead": {
+  "sound_off_pass": true,
+  "why_mesmerizing": "Muted: Snape face close-up in potions classroom first 2s, full cast red carpet, Harry on train with giant 32,000, Warwick Davis on hoverboard grinning, Paapa Essiedu red carpet, Dumbledore close-up, Quidditch crowd cheering, Ron/Harry warmth. Faces and action every segment."
+ },
+ "hook": {
+  "hook_3s": "Snape close-up + 'loudest cheer was not for Harry' receipt by 3s",
+  "beat_7s": "Full cast premiere group shot, 25-year gap by 7s"
+ },
+ "storytelling": {
+  "unique_opening": "Loudest cheer was not for Harry \u2014 Snape-first framing, no template opening",
+  "barstool_energy": true
+ },
+ "narration": {
+  "mode": "barstool_buddy",
+  "vo_seconds": 37.4,
+  "raw_audio_seconds": 2.5,
+  "ending_question": false,
+  "caption_narration": false,
+  "story_people_want": "who the new cast is and whether the room bought it"
+ },
+ "on_screen_text": {
+  "burned_english_words": false,
+  "graphics": "numbers_icons_only",
+  "source_native_allowlist": [
+   "HBO max trailer bug",
+   "Harry Potter premiere backdrop lettering"
+  ],
+  "ocr_checked": false
+ },
+ "caption": {
+  "panel_y_frac": [
+   0.148,
+   0.852
+  ],
+  "caption_y_frac": [
+   0.97,
+   0.995
+  ]
+ },
+ "footage_payoff": {
+  "footage_type": "mixed",
+  "mrbeast_trailer": false,
+  "has_payoff_clip": true,
+  "payoff_fact": "Paapa Essiedu's Snape got the loudest cheer at the Dec 16 2026 world premiere; Warwick Davis is the only returning film actor; 32,000+ kids auditioned",
+  "payoff_evidence": "Variety premiere reporting via UK Herald Dec 17 2026; Tatler Asia/Radio Times cast guides; Scottish Sun audition count",
+  "sources": [
+   {
+    "url_or_file": "https://www.youtube.com/watch?v=5wUzpKCAD6k",
+    "width": 2560,
+    "height": 1440,
+    "crop_width_px": 1152,
+    "panel_width_px": 1080,
+    "upscale_factor": 0.94
+   },
+   {
+    "url_or_file": "https://www.justjared.com/2026/12/16/harry-potter-the-philosophers-stone-world-premiere-photos-every-cast-member-in-attendance-on-red-carpet-revealed/",
+    "width": 788,
+    "height": 1182,
+    "upscale_factor": 1.37,
+    "note": "premiere stills, Getty via Just Jared"
+   }
+  ],
+  "transformative_commentary": "Original Barstool script, genius-context backstory, verdict statement; clips <=5s as visual proof"
+ },
+ "verify_sheet": {
+  "viewed": true,
+  "includes_first_3s": true,
+  "includes_transition": true,
+  "includes_second_half": true,
+  "file": "verify-sheet.jpg"
+ },
+ "recognizability": {
+  "instantly_recognizable": true,
+  "route": "face"
+ },
+ "post_publish": {
+  "no_delete_slow_short": true,
+  "min_hours_before_flop_verdict": 24,
+  "review_at_hours": 24,
+  "metrics": [
+   "VvS",
+   "APV"
+  ],
+  "reupload_exact_file": false
+ },
+ "raw_audio_beats": [
+  {
+   "at_s": 36.0,
+   "what": "Quidditch crowd raw trailer audio 2.5s"
+  }
+ ],
+ "segments": [
+  {
+   "t": [
+    0,
+    3.9
+   ],
+   "vo": "loudest cheer not for Harry",
+   "visual": "Snape trailer close-up"
+  },
+  {
+   "t": [
+    3.9,
+    9.7
+   ],
+   "vo": "London met new trio, 25 years",
+   "visual": "premiere full-cast photo"
+  },
+  {
+   "t": [
+    9.7,
+    14.9
+   ],
+   "vo": "32,000 auditions",
+   "visual": "Harry on train + 32,000 graphic"
+  },
+  {
+   "t": [
+    14.9,
+    21.2
+   ],
+   "vo": "Warwick Davis only return",
+   "visual": "Warwick premiere photo"
+  },
+  {
+   "t": [
+    21.2,
+    27.7
+   ],
+   "vo": "Rickman to Essiedu, room lost it",
+   "visual": "Paapa premiere photo + potions class"
+  },
+  {
+   "t": [
+    27.7,
+    31.5
+   ],
+   "vo": "Rowling skipped carpet",
+   "visual": "Dumbledore trailer close-up"
+  },
+  {
+   "t": [
+    31.5,
+    36.0
+   ],
+   "vo": "Christmas Day, eight hours book one",
+   "visual": "Quidditch crowd + Hermione"
+  },
+  {
+   "t": [
+    36.0,
+    38.5
+   ],
+   "vo": "raw audio",
+   "visual": "Quidditch crowd raw"
+  },
+  {
+   "t": [
+    38.5,
+    43.5
+   ],
+   "vo": "handed to the next kids",
+   "visual": "Harry hug + Ron"
+  }
+ ],
+ "youtube_url": "https://youtu.be/m6WyCJkUy5o",
+ "format": "1280x720 true widescreen normal video (not a Short), 54.6s, full trailer frame, zero crop/zoom",
+ "crosspost": "Facebook + TikTok only; Instagram/Threads frozen; do not force vertical crop/zoom, format per platform fit"
+}
