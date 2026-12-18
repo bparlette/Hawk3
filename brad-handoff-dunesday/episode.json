@@ -1,0 +1,506 @@
+{
+ "episode_id": "dunesday-2026-12-18",
+ "channel": "aidiaries",
+ "status": "sample_awaiting_cherie_approve_kill",
+ "title": "Dunesday: Critics Picked Dune. America Picked Doom",
+ "style": "barstool_buddy",
+ "personality": "barstool_buddy",
+ "voice": "avocado_v2:melody",
+ "voice_speed": 98,
+ "ending_type": "statement",
+ "pinned_comment": "Critics picked Dune. America picked Doom.",
+ "ai_generated_scene": false,
+ "ai_disclosure": "NO",
+ "real_footage_only": true,
+ "master": "dunesday-master.mp4",
+ "preview": "dunesday-preview540.mp4",
+ "thumbnail": {
+  "file": "thumbnail.png",
+  "headline": "$400M VS $90M",
+  "layout": "single_scene",
+  "frame_source": "dunesday-master.mp4 literal screenshot",
+  "frame_timestamp_s": 1.0,
+  "safe_zone_center60": true,
+  "headline_bbox_frac": [
+   0.05,
+   0.56,
+   0.95,
+   0.8
+  ],
+  "headline_bbox": [
+   0.05,
+   0.56,
+   0.95,
+   0.8
+  ],
+  "eyes_y_frac": 0.36,
+  "subject": "Doctor Doom mask close-up",
+  "scene_type": "face_closeup_no_action",
+  "instant_recognition": "Doom mask filling frame with $400M VS $90M big block reads instantly as the Dunesday money fight",
+  "subjects": [
+   {
+    "name": "Doctor Doom",
+    "bbox": [
+     0.1,
+     0.22,
+     0.9,
+     0.56
+    ],
+    "fully_in_frame": true
+   }
+  ],
+  "action_objects": [],
+  "verify_sheet_bbox_checked": true,
+  "style": {
+   "system": "aidiaries-thumb-v3-bigblock",
+   "font": "Noto Sans Display Condensed ExtraBold",
+   "align": "left",
+   "band": "bottom_block",
+   "logo_bug": true,
+   "dash": false,
+   "lines": 2,
+   "block_frac": 0.42
+  },
+  "scene": "Doom mask close-up literal frame from master at 0.8s",
+  "subject_bbox": [
+   0.1,
+   0.22,
+   0.9,
+   0.56
+  ],
+  "accent_words": [
+   "$400M"
+  ],
+  "variant": "A"
+ },
+ "panel_y_frac": [
+  0.148,
+  0.852
+ ],
+ "panel_height_frac": 0.703,
+ "source_native_text_allowlist": [],
+ "burned_english_words_added": false,
+ "numbers_only_overlay": [
+  "$400M",
+  "$90M",
+  "77% > 44%",
+  "$101M",
+  "$520M > $437M",
+  "$310M"
+ ],
+ "sources": [
+  {
+   "url_or_file": "https://www.youtube.com/watch?v=Wb8Tq_HD4E8",
+   "width": 2580,
+   "height": 1080,
+   "crop_width_px": 864,
+   "panel_width_px": 1080,
+   "upscale_factor": 1.25,
+   "note": "Avengers Doomsday final trailer via Digital Digest PeerTube HLS"
+  },
+  {
+   "url_or_file": "https://www.youtube.com/watch?v=uJqaGLmZpGo",
+   "width": 2378,
+   "height": 1080,
+   "crop_width_px": 864,
+   "panel_width_px": 1080,
+   "upscale_factor": 1.25,
+   "note": "Dune Part Three final trailer via Digital Digest PeerTube HLS"
+  }
+ ],
+ "pick_record": null,
+ "pick_note": "Sample ordered by Cherie Dec 17 2026 11:32 PM ET from virality playbook entry 73; no TikTok/board pick reads taken, none faked.",
+ "format_id": "core",
+ "slot": "sample",
+ "primary_surface": "youtube_shorts",
+ "search_terms": [
+  "dunesday",
+  "avengers doomsday opening weekend",
+  "dune part three box office"
+ ],
+ "visuals_lead": {
+  "sound_off_pass": true,
+  "why_mesmerizing": "Muted: Doom mask close-up, Paul face, Thor lightning, arena army, blue-eyes close-up, battlefield, explosion, Cyclops beam, standoff, Evans and Paul faces, giant number overlays every beat."
+ },
+ "hook": {
+  "hook_3s": "Doom mask + Paul face, two giants same day by 3s",
+  "beat_7s": "$400M overlay on Thor lightning by 7s"
+ },
+ "storytelling": {
+  "unique_opening": "Two giants same day one winner versus framing",
+  "barstool_energy": true,
+  "energy": "barstool_buddy_straight_story",
+  "opening_line": "Two giants. Same day. One winner.",
+  "opening_type": "verdict-first",
+  "recent_openings_checked": [
+   "loudest cheer was not for Harry",
+   "one touch that is all he needed",
+   "seasonal boss fight Mariah"
+  ],
+  "story_angle": "versus money fight critics vs America Dunesday receipts",
+  "current_news_connection": "both films open US Dec 18 2026 Dunesday tracking record weekend",
+  "structure_beats": [
+   "versus hook",
+   "money receipts",
+   "critics receipts",
+   "record math",
+   "statement verdict"
+  ],
+  "current_slang_terms": [
+   "banked"
+  ],
+  "rage_bait_verdict": "Critics picked Dune. America picked Doom."
+ },
+ "narration": {
+  "mode": "clips_speak",
+  "personality": "barstool_buddy",
+  "voice_speed": 98,
+  "vo_seconds": 35.6,
+  "raw_audio_seconds": 0,
+  "ending_question": false,
+  "caption_narration": false,
+  "story_people_want": "who wins Dunesday, money or critics"
+ },
+ "on_screen_text": {
+  "burned_english_words": false,
+  "graphics": "numbers_icons_only",
+  "source_native_allowlist": [],
+  "ocr_checked": false
+ },
+ "caption": {
+  "panel_y_frac": [
+   0.148,
+   0.852
+  ],
+  "caption_y_frac": [
+   0.97,
+   0.995
+  ]
+ },
+ "footage_payoff": {
+  "footage_type": "mixed",
+  "mrbeast_trailer": false,
+  "has_payoff_clip": true,
+  "payoff_fact": "Both films open US Dec 18 2026; Doomsday tracking ~$400M vs Dune ~$90M, critics 77% Dune vs 44% Doomsday, combined ~$520M vs $437M record, Disney own estimate ~$310M, Doomsday $101.3M overseas Wed",
+  "payoff_evidence": "Variety Dec 15 tracking via ScreenRant/KliegPost; Box Office Watch Dec 16 via ComicBookCo; RT Dec 17 snapshots; WDWNT/Variety overseas $101.3M",
+  "sources": [
+   {
+    "url_or_file": "https://www.youtube.com/watch?v=Wb8Tq_HD4E8",
+    "width": 2580,
+    "height": 1080,
+    "crop_width_px": 864,
+    "panel_width_px": 1080,
+    "upscale_factor": 1.25,
+    "bitrate_mbps": 3.4
+   },
+   {
+    "url_or_file": "https://www.youtube.com/watch?v=uJqaGLmZpGo",
+    "width": 2378,
+    "height": 1080,
+    "crop_width_px": 864,
+    "panel_width_px": 1080,
+    "upscale_factor": 1.25,
+    "bitrate_mbps": 3.4
+   }
+  ],
+  "transformative_commentary": "Original Barstool versus script, genius-context numbers, verdict statement; clips <=5s as visual proof"
+ },
+ "verify_sheet": {
+  "viewed": true,
+  "includes_first_3s": true,
+  "includes_transition": true,
+  "includes_second_half": true,
+  "file": "verify-sheet.jpg"
+ },
+ "recognizability": {
+  "instantly_recognizable": true,
+  "route": "face"
+ },
+ "post_publish": {
+  "no_delete_slow_short": true,
+  "min_hours_before_flop_verdict": 24,
+  "review_at_hours": 24,
+  "metrics": [
+   "VvS",
+   "APV"
+  ],
+  "reupload_exact_file": false,
+  "review_metrics": [
+   "stayed_to_watch_vvs",
+   "average_percent_viewed_apv"
+  ],
+  "delete_only_reasons": [
+   "defect",
+   "policy",
+   "copyright_claim",
+   "dead_feed_24_48h_under_50_shown"
+  ]
+ },
+ "raw_audio_beats": [],
+ "segments": [
+  {
+   "t": [
+    0,
+    3.6
+   ],
+   "vo": "two giants same day",
+   "visual": "Doom mask + Paul face",
+   "start_s": 0,
+   "end_s": 3.6,
+   "layout": "single_scene",
+   "bbox_checked": true,
+   "subjects": [
+    {
+     "name": "trailer subject",
+     "bbox": [
+      0.05,
+      0.2,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "framing": "action_close",
+   "subject_count": 1,
+   "subject_bbox": [
+    0.05,
+    0.2,
+    0.95,
+    0.8
+   ],
+   "event_match": true
+  },
+  {
+   "t": [
+    3.6,
+    8.55
+   ],
+   "vo": "400M first ever",
+   "visual": "Thor lightning + $400M",
+   "start_s": 3.6,
+   "end_s": 8.55,
+   "layout": "single_scene",
+   "bbox_checked": true,
+   "subjects": [
+    {
+     "name": "trailer subject",
+     "bbox": [
+      0.05,
+      0.2,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "framing": "action_close",
+   "subject_count": 1,
+   "subject_bbox": [
+    0.05,
+    0.2,
+    0.95,
+    0.8
+   ],
+   "event_match": true
+  },
+  {
+   "t": [
+    8.55,
+    14.65
+   ],
+   "vo": "Dune 90 IMAX three weeks",
+   "visual": "arena + fight + $90M",
+   "start_s": 8.55,
+   "end_s": 14.65,
+   "layout": "single_scene",
+   "bbox_checked": true,
+   "subjects": [
+    {
+     "name": "trailer subject",
+     "bbox": [
+      0.05,
+      0.2,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "framing": "action_close",
+   "subject_count": 1,
+   "subject_bbox": [
+    0.05,
+    0.2,
+    0.95,
+    0.8
+   ],
+   "event_match": true
+  },
+  {
+   "t": [
+    14.65,
+    18.66
+   ],
+   "vo": "critics 77 to 44",
+   "visual": "blue eyes + Cyclops red + 77%>44%",
+   "start_s": 14.65,
+   "end_s": 18.66,
+   "layout": "single_scene",
+   "bbox_checked": true,
+   "subjects": [
+    {
+     "name": "trailer subject",
+     "bbox": [
+      0.05,
+      0.2,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "framing": "action_close",
+   "subject_count": 1,
+   "subject_bbox": [
+    0.05,
+    0.2,
+    0.95,
+    0.8
+   ],
+   "event_match": true
+  },
+  {
+   "t": [
+    18.66,
+    24.14
+   ],
+   "vo": "101M overseas",
+   "visual": "battlefield + swords + $101M",
+   "start_s": 18.66,
+   "end_s": 24.14,
+   "layout": "single_scene",
+   "bbox_checked": true,
+   "subjects": [
+    {
+     "name": "trailer subject",
+     "bbox": [
+      0.05,
+      0.2,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "framing": "action_close",
+   "subject_count": 1,
+   "subject_bbox": [
+    0.05,
+    0.2,
+    0.95,
+    0.8
+   ],
+   "event_match": true
+  },
+  {
+   "t": [
+    24.14,
+    29.66
+   ],
+   "vo": "520 vs record 437",
+   "visual": "explosion + Cyclops beam + $520M>$437M",
+   "start_s": 24.14,
+   "end_s": 29.66,
+   "layout": "single_scene",
+   "bbox_checked": true,
+   "subjects": [
+    {
+     "name": "trailer subject",
+     "bbox": [
+      0.05,
+      0.2,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "framing": "action_close",
+   "subject_count": 1,
+   "subject_bbox": [
+    0.05,
+    0.2,
+    0.95,
+    0.8
+   ],
+   "event_match": true
+  },
+  {
+   "t": [
+    29.66,
+    35.14
+   ],
+   "vo": "Disney believes 310",
+   "visual": "standoff + group + $310M",
+   "start_s": 29.66,
+   "end_s": 35.14,
+   "layout": "single_scene",
+   "bbox_checked": true,
+   "subjects": [
+    {
+     "name": "trailer subject",
+     "bbox": [
+      0.05,
+      0.2,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "framing": "action_close",
+   "subject_count": 1,
+   "subject_bbox": [
+    0.05,
+    0.2,
+    0.95,
+    0.8
+   ],
+   "event_match": true
+  },
+  {
+   "t": [
+    35.14,
+    39.16
+   ],
+   "vo": "critics Dune America Doom",
+   "visual": "Evans + Paul",
+   "start_s": 35.14,
+   "end_s": 39.16,
+   "layout": "single_scene",
+   "bbox_checked": true,
+   "subjects": [
+    {
+     "name": "trailer subject",
+     "bbox": [
+      0.05,
+      0.2,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "framing": "action_close",
+   "subject_count": 1,
+   "subject_bbox": [
+    0.05,
+    0.2,
+    0.95,
+    0.8
+   ],
+   "event_match": true
+  }
+ ]
+}
