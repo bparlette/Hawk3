@@ -1,0 +1,822 @@
+{
+ "episode_id": "penn-state-eli-brady",
+ "channel": "aidiaries",
+ "slot": "15:00",
+ "format_id": "core",
+ "pair_id": "",
+ "sprint_n": null,
+ "voice": "avocado_v2:melody",
+ "real_footage_only": true,
+ "ai_disclosure": "NO",
+ "date_is_hook": false,
+ "rules_read_full": true,
+ "rules_read_files": [
+  "viralpress/PIPELINE.md top rules",
+  "viralpress/PAST-LEARNINGS.md",
+  "tools/gates/rules.json"
+ ],
+ "visuals_lead": {
+  "sound_off_pass": true,
+  "why_mesmerizing": "Muted: 15-12 scorebug celebration, TOM BRADY title card, Eli post, Chad Powers face close, 2-0 numbers, match-point kill. Faces/action every segment."
+ },
+ "thumbnail": {
+  "subject": "Eli Manning",
+  "scene": "Chad Powers Penn State tryout frame at 20.8s of finished master",
+  "instant_recognition": "Eli in Chad Powers wig and Penn State 200 shirt, big-block ELI BEAT BRADY AGAIN",
+  "subject_bbox": [
+   0.18,
+   0.02,
+   0.98,
+   0.55
+  ],
+  "eyes_y_frac": 0.1,
+  "headline": "ELI BEAT BRADY AGAIN",
+  "accent_words": [
+   "BRADY",
+   "AGAIN"
+  ],
+  "accent_is_proper_name": true,
+  "variant": "A",
+  "frame_source": "penn-state-eli-brady-master.mp4 literal screenshot",
+  "frame_timestamp_s": 20.8,
+  "layout": "single_scene",
+  "scene_type": "face_closeup_no_action",
+  "subjects": [
+   {
+    "name": "Eli Manning",
+    "bbox": [
+     0.18,
+     0.02,
+     0.98,
+     0.55
+    ],
+    "fully_in_frame": true
+   }
+  ],
+  "action_objects": [
+   {
+    "name": "Penn State 200 shirt",
+    "bbox": [
+     0.3,
+     0.3,
+     0.98,
+     0.55
+    ],
+    "visible": true
+   }
+  ],
+  "verify_sheet_bbox_checked": true,
+  "style": {
+   "system": "aidiaries-thumb-v3-bigblock",
+   "font": "Noto Sans Display Condensed ExtraBold",
+   "align": "left",
+   "band": "bottom_block",
+   "logo_bug": true,
+   "lines": 2,
+   "dash": false,
+   "block_frac": 0.44
+  }
+ },
+ "caption": {
+  "panel_y_frac": [
+   0.125,
+   0.875
+  ],
+  "caption_y_frac": [
+   0.97,
+   0.995
+  ]
+ },
+ "footage_payoff": {
+  "footage_type": "mixed",
+  "mrbeast_trailer": false,
+  "has_payoff_clip": true,
+  "payoff_fact": "Coach texted Eli from their Chad Powers meeting and Penn State ended Nebraska at 34-1",
+  "payoff_evidence": "Match point kill 15-12 in movingon clip 3.0-8.0s; coach text per Stuff Somers Says Dec 11 2026",
+  "sources": [
+   {
+    "url_or_file": "https://x.com/danib18/status/2128489439533899855",
+    "width": 960,
+    "height": 720,
+    "bitrate_mbps": 1.35,
+    "upscale_factor": 1.13,
+    "crop_width_px": 960,
+    "panel_width_px": 1080,
+    "already_vertical": false,
+    "manufactured_zoom": false,
+    "reduced_panel": true
+   },
+   {
+    "url_or_file": "https://x.com/PennStateVBALL/status/2131088080950247544",
+    "width": 1920,
+    "height": 1080,
+    "bitrate_mbps": 4.39,
+    "upscale_factor": 1.33,
+    "crop_width_px": 810,
+    "panel_width_px": 1080,
+    "already_vertical": false,
+    "manufactured_zoom": false,
+    "reduced_panel": false
+   },
+   {
+    "url_or_file": "https://x.com/PennStateVBALL/status/2132250580592496939",
+    "width": 1280,
+    "height": 720,
+    "bitrate_mbps": 1.9,
+    "upscale_factor": 1.5,
+    "crop_width_px": 720,
+    "panel_width_px": 1080,
+    "already_vertical": false,
+    "manufactured_zoom": false,
+    "reduced_panel": false
+   },
+   {
+    "url_or_file": "https://x.com/kendallbaker/status/1571934901993361409",
+    "width": 1280,
+    "height": 720,
+    "bitrate_mbps": 0.98,
+    "upscale_factor": 2.0,
+    "crop_width_px": 540,
+    "panel_width_px": 1080,
+    "already_vertical": false,
+    "manufactured_zoom": false,
+    "reduced_panel": true
+   }
+  ]
+ },
+ "storytelling": {
+  "energy": "pardon_interruption_funny_rage_bait",
+  "opening_line": "Nebraska was thirty-four and oh.",
+  "opening_type": "receipt-first",
+  "recent_openings_checked": [
+   "United kid. Santa has questions.",
+   "That buck-tooth kid grew up to be The Rock.",
+   "The fanny pack was never Kevin's."
+  ],
+  "unique_opening": "Opens on the 34-0 record over the 15-12 celebration, no template phrase",
+  "story_angle": "Nebraska hired Brady to narrate perfection; Penn State answered with the one man who beat him twice",
+  "structure_beats": [
+   "34-0 tease celebration",
+   "Brady post and hype card",
+   "Eli post and hype line",
+   "Chad Powers coach-text backstory",
+   "2-0 Super Bowl receipt numbers",
+   "match point kill",
+   "held-the-bag verdict"
+  ],
+  "current_news_connection": "Penn State plays Louisville in the national semifinal Thu Dec 17 2026 6:30 PM ET",
+  "current_slang_terms": [
+   "held the bag"
+  ],
+  "rage_bait_verdict": "Thirty-four and one. Nebraska held the bag."
+ },
+ "narration": {
+  "mode": "clips_speak",
+  "personality": "barstool_buddy",
+  "voice_speed": 98,
+  "vo_seconds": 21.83,
+  "raw_audio_seconds": 14.1,
+  "ending_question": false,
+  "caption_narration": false,
+  "story_people_want": "How a coach text to Eli Manning turned into Nebraska's first loss"
+ },
+ "on_screen_text": {
+  "burned_english_words": false,
+  "graphics": "numbers_icons_only",
+  "source_native_allowlist": [
+   "about",
+   "athletes",
+   "brady",
+   "busboom",
+   "by",
+   "champions",
+   "dani",
+   "danib",
+   "dec",
+   "draw",
+   "elimanning",
+   "final",
+   "gotta",
+   "greatness",
+   "integrity",
+   "kelly",
+   "line",
+   "match",
+   "moment",
+   "narrated",
+   "ncaa",
+   "nebraska",
+   "of",
+   "org",
+   "our",
+   "own",
+   "penn",
+   "pennstatevball",
+   "poih",
+   "point",
+   "preserving",
+   "protecting",
+   "psu",
+   "pursuit",
+   "regional",
+   "remarkable",
+   "rise",
+   "somebody",
+   "stal",
+   "state",
+   "story",
+   "the",
+   "tom",
+   "tombrady",
+   "volleyball",
+   "weare",
+   "wins",
+   "women",
+   "womens",
+   "writing"
+  ],
+  "ocr_checked": true
+ },
+ "post_publish": {
+  "no_delete_slow_short": true,
+  "min_hours_before_flop_verdict": 24,
+  "review_at_hours": 24,
+  "review_metrics": [
+   "stayed_to_watch_vvs",
+   "average_percent_viewed_apv"
+  ],
+  "delete_only_reasons": [
+   "defect",
+   "policy",
+   "copyright_claim",
+   "dead_feed_24_48h_under_50_shown"
+  ],
+  "reupload_exact_file": false
+ },
+ "primary_surface": "youtube",
+ "length_reason": "",
+ "hook": {
+  "hook_3s": "15-12 scorebug celebration, Nebraska 34-0 line",
+  "beat_7s": "Brady post card then TOM BRADY hype card with Brady voice"
+ },
+ "daily_index": 1,
+ "exceptional_reason": "",
+ "merge_with": "",
+ "merge_tease_both_opening": "",
+ "merge_transition_check": "",
+ "cast": [
+  "Tom Brady",
+  "Eli Manning",
+  "Katie Schumacher-Cawley",
+  "Kennedy Martin"
+ ],
+ "segments": [
+  {
+   "start_s": 0,
+   "end_s": 3.4,
+   "vo_text": "Nebraska was thirty-four and oh.",
+   "named_people": [
+    "Penn State team"
+   ],
+   "on_screen_people": [
+    "Penn State team"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.15,
+    0.2,
+    0.85,
+    0.8
+   ],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "single_scene",
+   "bbox_checked": true,
+   "subjects": [
+    {
+     "name": "Penn State team",
+     "bbox": [
+      0.15,
+      0.2,
+      0.85,
+      0.8
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "15-12 scorebug",
+     "bbox": [
+      0.05,
+      0.72,
+      0.95,
+      0.82
+     ],
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 3.4,
+   "end_s": 6.5,
+   "vo_text": "So Nebraska brought in Tom Brady.",
+   "named_people": [
+    "Tom Brady"
+   ],
+   "on_screen_people": [
+    "Tom Brady"
+   ],
+   "framing": "person_close",
+   "subject_bbox": [
+    0.05,
+    0.16,
+    0.95,
+    0.84
+   ],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "single_scene",
+   "bbox_checked": true,
+   "subjects": [
+    {
+     "name": "Tom Brady",
+     "bbox": [
+      0.05,
+      0.16,
+      0.95,
+      0.84
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "post text",
+     "bbox": [
+      0.1,
+      0.3,
+      0.9,
+      0.55
+     ],
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 6.5,
+   "end_s": 11.0,
+   "vo_text": "[RAW AUDIO hype line]",
+   "named_people": [
+    "Nebraska team"
+   ],
+   "on_screen_people": [
+    "Nebraska team"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.1,
+    0.2,
+    0.9,
+    0.82
+   ],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "single_scene",
+   "bbox_checked": true,
+   "subjects": [
+    {
+     "name": "Nebraska team",
+     "bbox": [
+      0.1,
+      0.2,
+      0.9,
+      0.82
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "volleyball",
+     "bbox": [
+      0.4,
+      0.35,
+      0.65,
+      0.6
+     ],
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 11.0,
+   "end_s": 14.1,
+   "vo_text": "Penn State answered with Eli Manning.",
+   "named_people": [
+    "Eli Manning"
+   ],
+   "on_screen_people": [
+    "Eli Manning"
+   ],
+   "framing": "person_close",
+   "subject_bbox": [
+    0.05,
+    0.16,
+    0.95,
+    0.84
+   ],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "single_scene",
+   "bbox_checked": true,
+   "subjects": [
+    {
+     "name": "Eli Manning",
+     "bbox": [
+      0.05,
+      0.16,
+      0.95,
+      0.84
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "post text",
+     "bbox": [
+      0.1,
+      0.3,
+      0.9,
+      0.55
+     ],
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 14.1,
+   "end_s": 18.7,
+   "vo_text": "[RAW AUDIO hype line]",
+   "named_people": [
+    "Penn State team"
+   ],
+   "on_screen_people": [
+    "Penn State team"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.1,
+    0.2,
+    0.9,
+    0.82
+   ],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "single_scene",
+   "bbox_checked": true,
+   "subjects": [
+    {
+     "name": "Penn State team",
+     "bbox": [
+      0.1,
+      0.2,
+      0.9,
+      0.82
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "volleyball net",
+     "bbox": [
+      0.1,
+      0.45,
+      0.9,
+      0.7
+     ],
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 18.7,
+   "end_s": 23.7,
+   "vo_text": "Coach texted Eli. Chad Powers, twenty twenty-two. Yes, fast.",
+   "named_people": [
+    "Eli Manning"
+   ],
+   "on_screen_people": [
+    "Eli Manning"
+   ],
+   "framing": "face_close",
+   "subject_bbox": [
+    0.2,
+    0.15,
+    0.95,
+    0.85
+   ],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "single_scene",
+   "bbox_checked": true,
+   "subjects": [
+    {
+     "name": "Eli Manning",
+     "bbox": [
+      0.2,
+      0.15,
+      0.95,
+      0.85
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "200 shirt",
+     "bbox": [
+      0.35,
+      0.45,
+      0.95,
+      0.75
+     ],
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 23.7,
+   "end_s": 28.7,
+   "vo_text": "Two and oh against him in Super Bowls. Once, eighteen and oh.",
+   "named_people": [
+    "Eli Manning"
+   ],
+   "on_screen_people": [
+    "Eli Manning"
+   ],
+   "framing": "person_close",
+   "subject_bbox": [
+    0.1,
+    0.15,
+    0.7,
+    0.75
+   ],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "single_scene",
+   "bbox_checked": true,
+   "subjects": [
+    {
+     "name": "Eli Manning",
+     "bbox": [
+      0.1,
+      0.15,
+      0.7,
+      0.75
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "2-0 receipt numbers",
+     "bbox": [
+      0.05,
+      0.76,
+      0.95,
+      0.96
+     ],
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 28.7,
+   "end_s": 33.7,
+   "vo_text": "[RAW AUDIO match point]",
+   "named_people": [
+    "Penn State team"
+   ],
+   "on_screen_people": [
+    "Penn State team"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.15,
+    0.25,
+    0.85,
+    0.8
+   ],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "single_scene",
+   "bbox_checked": true,
+   "subjects": [
+    {
+     "name": "Penn State team",
+     "bbox": [
+      0.15,
+      0.25,
+      0.85,
+      0.8
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "volleyball",
+     "bbox": [
+      0.4,
+      0.35,
+      0.65,
+      0.6
+     ],
+     "visible": true
+    },
+    {
+     "name": "14-12 scorebug",
+     "bbox": [
+      0.05,
+      0.72,
+      0.95,
+      0.82
+     ],
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 33.7,
+   "end_s": 38.1,
+   "vo_text": "Thirty-four and one. Nebraska held the bag.",
+   "named_people": [
+    "Penn State team"
+   ],
+   "on_screen_people": [
+    "Penn State team"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.1,
+    0.15,
+    0.9,
+    0.85
+   ],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "single_scene",
+   "bbox_checked": true,
+   "subjects": [
+    {
+     "name": "Penn State team",
+     "bbox": [
+      0.1,
+      0.15,
+      0.9,
+      0.85
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "15-12 scorebug",
+     "bbox": [
+      0.05,
+      0.72,
+      0.95,
+      0.82
+     ],
+     "visible": true
+    }
+   ]
+  }
+ ],
+ "verify_sheet": {
+  "viewed": true,
+  "includes_first_3s": true,
+  "includes_transition": true,
+  "includes_second_half": true
+ },
+ "merge_tease": {
+  "window_end_s": 3.0,
+  "stories": []
+ },
+ "transitions": [
+  {
+   "at_s": 3.4,
+   "frame_by_frame_checked": true,
+   "black_frames": 0,
+   "freeze_frames": 0,
+   "av_offset_frames": 0
+  },
+  {
+   "at_s": 6.5,
+   "frame_by_frame_checked": true,
+   "black_frames": 0,
+   "freeze_frames": 0,
+   "av_offset_frames": 0
+  },
+  {
+   "at_s": 11.0,
+   "frame_by_frame_checked": true,
+   "black_frames": 0,
+   "freeze_frames": 0,
+   "av_offset_frames": 0
+  },
+  {
+   "at_s": 14.1,
+   "frame_by_frame_checked": true,
+   "black_frames": 0,
+   "freeze_frames": 0,
+   "av_offset_frames": 0
+  },
+  {
+   "at_s": 18.7,
+   "frame_by_frame_checked": true,
+   "black_frames": 0,
+   "freeze_frames": 0,
+   "av_offset_frames": 0
+  },
+  {
+   "at_s": 23.7,
+   "frame_by_frame_checked": true,
+   "black_frames": 0,
+   "freeze_frames": 0,
+   "av_offset_frames": 0
+  },
+  {
+   "at_s": 28.7,
+   "frame_by_frame_checked": true,
+   "black_frames": 0,
+   "freeze_frames": 0,
+   "av_offset_frames": 0
+  },
+  {
+   "at_s": 33.7,
+   "frame_by_frame_checked": true,
+   "black_frames": 0,
+   "freeze_frames": 0,
+   "av_offset_frames": 0
+  }
+ ],
+ "pick_record": {
+  "decided_at": "2026-12-17T14:20:00-05:00",
+  "pick_moment": "SAMPLE ONLY, not a slot pick: Penn State Eli Manning answer to Nebraska Tom Brady hype, upset 15-12 fifth set Dec 13",
+  "tiktok_influence": "No TikTok read taken for this sample; velocity not invented. Cumulative X post views only: Eli post 1,012,593, Brady post 520,603, moving-on post 809,708 at fetch Dec 17.",
+  "past_learnings_cited": [
+   "tiktok-depth-not-topics",
+   "visuals-before-velocity",
+   "trailer-payoff-not-premise",
+   "viralshooter-hourly-velocity",
+   "clipshort-us-48h-outlier-30d",
+   "external-boards-hourly",
+   "no-template-pardon-interruption",
+   "less-explaining-clips-speak-no-ending-questions",
+   "no-burned-english-words-global",
+   "no-delete-slow-short",
+   "stats-lead-channel-filter",
+   "voice-matches-video",
+   "thumbnail-words-channel-cohesive"
+  ],
+  "rank_basis": "gate>stats>channel (sample; stats = cumulative post views only, no delta/hr measured)",
+  "visual_score": 8,
+  "sound_off_pass": true,
+  "visual_first": {
+   "chosen_visual_score": 8,
+   "eligible_runner_up_visual_score": 7,
+   "sound_off_pass": true,
+   "boring_footage": false,
+   "rank_basis": "gate>stats>channel",
+   "comparison": "Sample: celebration/post cards/Chad face/match kill pass sound-off; runner-up generic highlights wide shot scored lower"
+  }
+ },
+ "search_terms": [
+  "Eli Manning Penn State Nebraska",
+  "Tom Brady Nebraska volleyball",
+  "Penn State Nebraska volleyball upset"
+ ],
+ "packaging_variant": "sample-A bigblock",
+ "token_budget": {
+  "stage": "build",
+  "context_tokens": 8000,
+  "tier": "big",
+  "big_reason": "script/verdict/framing judgment for sample"
+ },
+ "rights": {
+  "arena": "off-list college volleyball + ESPN segment; SAMPLE ONLY, Cherie yes required before publish",
+  "offlist_cherie_yes_date": ""
+ },
+ "title": "Eli Manning Beat Tom Brady Again, 34-0 Nebraska Falls",
+ "master": "penn-state-eli-brady-master.mp4",
+ "thumbnail_file": "thumbnail.png",
+ "recognizability": {
+  "instantly_recognizable": true,
+  "route": "face",
+  "what": "Eli Manning Chad Powers face and Penn State celebration"
+ }
+}
