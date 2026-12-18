@@ -1,0 +1,99 @@
+{
+  "episode_id": "box-kittens-showtime-2026-12-18",
+  "channel": "aidiaries",
+  "slot": "11:22",
+  "format": "short",
+  "format_id": "core",
+  "ai_generated_scene": true,
+  "ai_disclosure": "YES",
+  "real_footage_only": false,
+  "visuals_lead": {
+    "sound_off_pass": true,
+    "why_mesmerizing": "Tiny kittens in huge gift box distinct dance moves loop"
+  },
+  "thumbnail": {
+    "subject": "Tiny kittens in gift box",
+    "scene": "Christmas presents",
+    "instant_recognition": "Tiny Santa kittens in box",
+    "subject_bbox": [
+      0.2,
+      0.15,
+      0.8,
+      0.6
+    ],
+    "headline": "SHOWTIME",
+    "variant": "A",
+    "frame_source": "thumbnail-original.png",
+    "layout": "single_scene"
+  },
+  "on_screen_text": {
+    "burned_english_words": false,
+    "graphics": "numbers_icons_only",
+    "source_native_allowlist": [],
+    "ocr_checked": true
+  },
+  "post_publish": {
+    "no_delete_slow_short": true,
+    "min_hours_before_flop_verdict": 24,
+    "review_at_hours": 24,
+    "review_metrics": [
+      "stayed_to_watch_vvs",
+      "average_percent_viewed_apv"
+    ],
+    "delete_only_reasons": [
+      "defect",
+      "policy",
+      "copyright_claim"
+    ],
+    "reupload_exact_file": false
+  },
+  "style": {
+    "personality": "barstool_buddy",
+    "voice_speed": 98,
+    "ending_type": "statement"
+  },
+  "narration": {
+    "personality": "barstool_buddy",
+    "voice_speed": 98,
+    "ending_type": "statement",
+    "ending_question": false
+  },
+  "links": {
+    "ashley_hook": "RIDE free on Kindle Unlimited. WRECK Dec 31, preorder now.",
+    "yt_shorts_link": "https://aidiaries-1r6.pages.dev/yt/showtime-kittens/",
+    "ashley_in_video": false,
+    "placements": [
+      {
+        "placement": "yt-pinned",
+        "slug_url": "https://aidiaries-1r6.pages.dev/yt/showtime-kittens/",
+        "destination": "https://youtube.com/shorts/0YXXT9_utGk",
+        "destination_verified": false
+      }
+    ]
+  },
+  "recognizability": {
+    "instantly_recognizable": true,
+    "route": "action"
+  },
+  "publish": {
+    "channel": "aidiaries",
+    "title": "What's in the Christmas Present? Showtime",
+    "description": "The present was shaking. Then the lid came off. #cats #shorts #viral\n\nMore viral moments: https://youtube.com/shorts/0YXXT9_utGk",
+    "media_path": "showtime-kittens-master.mp4",
+    "thumbnail": "thumbnail-original.png",
+    "category_id": "15",
+    "language": "en",
+    "privacy": "public",
+    "first_comment": "The tiny ones run Christmas now.",
+    "tags": [
+      "cats",
+      "kittens",
+      "christmas",
+      "viral",
+      "shorts"
+    ],
+    "cherie_approved_post": "2026-12-18 11:21 ET Post it",
+    "youtube_video_id": "8AS7B4Mhe1k",
+    "youtube_url": "https://youtube.com/shorts/8AS7B4Mhe1k"
+  }
+}
