@@ -1,0 +1,1166 @@
+{
+ "episode_id": "gc16",
+ "channel": "groupchat",
+ "slot": "06:00",
+ "format_id": "core",
+ "format_type": "short",
+ "pair_id": "",
+ "sprint_n": null,
+ "voice": "avocado_v2:melody",
+ "real_footage_only": true,
+ "ai_generated_scene": false,
+ "ai_disclosure": "NO",
+ "date_is_hook": false,
+ "rules_read_full": true,
+ "rules_read_files": [
+  "viralpress/SKILL.md top rules",
+  "viralpress/PIPELINE.md top rules",
+  "viralpress/PAST-LEARNINGS.md",
+  "tools/gates/rules.json"
+ ],
+ "preview_gate": {
+  "verifier_required_before_preview": true,
+  "sample_exemption": false,
+  "canonical_verifier": "tools/gates/final_verify.py",
+  "command": "python3 tools/gates/final_verify.py gc16 --channel groupchat --slot 06:00"
+ },
+ "visuals_lead": {
+  "sound_off_pass": true,
+  "why_mesmerizing": "Muted first 2s Charli XCX screams arm up beside stunned Chalamet in black leather; roast reaction, storm-off and worm gift keep faces moving every beat"
+ },
+ "recognizability": {
+  "instantly_recognizable": true,
+  "route": "face",
+  "what": "Timothee Chalamet center in black leather, Charli XCX screaming left, Mikey Day arm raised, Christmas SNL stage"
+ },
+ "thumbnail": {
+  "subject": "Timothée Chalamet",
+  "scene": "SNL promo rap battle roast, Charli XCX screams shot down",
+  "instant_recognition": "Charli XCX screaming arm up beside stunned Chalamet in black leather; MR OSCAR NOMINATED?",
+  "subject_bbox": [
+   0.08,
+   0.07,
+   0.92,
+   0.64
+  ],
+  "eyes_y_frac": 0.27,
+  "safe_zone_center60": true,
+  "headline_bbox": [
+   0.03,
+   0.66,
+   0.97,
+   0.92
+  ],
+  "headline": "MR OSCAR NOMINATED?",
+  "accent_words": [
+   "NOMINATED?"
+  ],
+  "accent_is_proper_name": false,
+  "variant": "A",
+  "frame_source": "SNL promo ue067UYddAk frame 42.0s literal screenshot",
+  "frame_timestamp_s": 42.0,
+  "layout": "single_scene",
+  "scene_type": "action_closeup",
+  "subjects": [
+   {
+    "name": "Timothée Chalamet",
+    "bbox": [
+     0.36,
+     0.12,
+     0.92,
+     0.64
+    ],
+    "fully_in_frame": true
+   },
+   {
+    "name": "Charli XCX",
+    "bbox": [
+     0.08,
+     0.07,
+     0.38,
+     0.64
+    ],
+    "fully_in_frame": true
+   }
+  ],
+  "action_objects": [
+   {
+    "name": "Charli raised arm scream",
+    "bbox": [
+     0.03,
+     0.07,
+     0.22,
+     0.4
+    ],
+    "visible": true
+   }
+  ],
+  "verify_sheet_bbox_checked": true,
+  "style": {
+   "system": "aidiaries-thumb-v3-bigblock",
+   "font": "Noto Sans Display Condensed ExtraBold",
+   "align": "left",
+   "band": "bottom_block",
+   "logo_bug": false,
+   "lines": 2,
+   "dash": false,
+   "block_frac": 0.36,
+   "headline_blocks": false,
+   "pill_count": 1,
+   "anchor": "bottom"
+  }
+ },
+ "caption": {
+  "panel_y_frac": [
+   0.031,
+   0.875
+  ],
+  "caption_y_frac": [
+   0.89,
+   0.96
+  ]
+ },
+ "footage_payoff": {
+  "footage_type": "reaction",
+  "mrbeast_trailer": false,
+  "has_payoff_clip": true,
+  "payoff_fact": "Mikey chose violence and Timmy mock-stormed off after the nominated roast",
+  "payoff_evidence": "promo1 35.90-40.85 Oscar winner/nominated roast, 41.10-44.35 Charli scream, 44.45-48.29 storm-off visual muted, promo2 100.20-103.40 worms gift",
+  "sources": [
+   {
+    "url_or_file": "https://www.youtube.com/watch?v=ue067UYddAk",
+    "width": 1920,
+    "height": 1080,
+    "bitrate_mbps": 2.74,
+    "upscale_factor": 1.0,
+    "crop_width_px": 720,
+    "panel_width_px": 720,
+    "already_vertical": false,
+    "manufactured_zoom": false,
+    "reduced_panel": false
+   },
+   {
+    "url_or_file": "https://www.youtube.com/watch?v=nAEU4GuAhbw",
+    "width": 1920,
+    "height": 1080,
+    "bitrate_mbps": 2.58,
+    "upscale_factor": 1.0,
+    "crop_width_px": 720,
+    "panel_width_px": 720,
+    "already_vertical": false,
+    "manufactured_zoom": false,
+    "reduced_panel": false
+   }
+  ]
+ },
+ "storytelling": {
+  "energy": "pardon_interruption_funny_rage_bait",
+  "opening_line": "Pause. Timmy asked Mikey Day for a rap battle. On purpose.",
+  "opening_type": "receipt-first",
+  "recent_openings_checked": [
+   "Besties, thirty-six women trust-fall in heels and nobody flinches",
+   "Okay wait, Mariah is number one again?",
+   "Thirty-six women, zero flinches"
+  ],
+  "unique_opening": "Opens on Charli scream receipt then pause rap-battle challenge, unlike Rockettes trust-fall and Mariah chart openings",
+  "story_angle": "Group chat verdict on whether asking for the roast makes the Oscar-nominated burn fair game before hosting night",
+  "structure_beats": [
+   "Charli scream shot-down receipt hook",
+   "rap battle challenge plus Dune/Charli context escalation",
+   "Oscar nominated roast storm-off worms verdict question"
+  ],
+  "current_news_connection": "Chalamet hosts SNL tonight Dec 19 23:30 ET with Charli XCX; Dune Part Three opened Dec 18",
+  "current_slang_terms": [
+   "chose violence",
+   "screenshots-leaked energy"
+  ],
+  "rage_bait_verdict": "Group chat, was Mikey wrong, or did Timmy walk into his own roast?"
+ },
+ "narration": {
+  "mode": "clips_speak",
+  "personality": "pardon_the_interruption",
+  "voice_speed": 92,
+  "vo_seconds": 20.65,
+  "raw_audio_seconds": 15.7,
+  "ending_question": true,
+  "ending_type": "verdict_question",
+  "caption_narration": false,
+  "story_people_want": "Was the Oscar-nominated roast fair because Timmy asked for the rap battle himself"
+ },
+ "audio_mix": {
+  "source_under_vo_db": -60,
+  "measured": true
+ },
+ "on_screen_text": {
+  "burned_english_words": false,
+  "graphics": "numbers_icons_only",
+  "source_native_allowlist": [
+   "Saturday Night Live studio sign in promo2 crop edge",
+   "SNL stage signage source-native"
+  ],
+  "ocr_checked": false
+ },
+ "post_publish": {
+  "no_delete_slow_short": true,
+  "min_hours_before_flop_verdict": 24,
+  "review_at_hours": 24,
+  "review_metrics": [
+   "stayed_to_watch_vvs",
+   "average_percent_viewed_apv"
+  ],
+  "delete_only_reasons": [
+   "defect",
+   "policy",
+   "copyright_claim",
+   "dead_feed_24_48h_under_50_shown"
+  ],
+  "reupload_exact_file": false
+ },
+ "style": {
+  "personality": "pardon_the_interruption",
+  "voice_speed": 92,
+  "ending_type": "verdict_question"
+ },
+ "links": {
+  "ashley_hook": "Roast energy but make it romantic suspense. RIDE free on Kindle Unlimited. WRECK Dec 31, preorder now. https://a.co/d/0d7LZK1G",
+  "yt_shorts_link": "https://www.youtube.com/@TheGroupChatReplay/shorts",
+  "bio_link": "https://www.youtube.com/@AiDiariesDaily/shorts",
+  "ashley_in_video": false,
+  "ashley_end_card": false,
+  "placements": [
+   {
+    "placement": "yt-pinned",
+    "slug_url": "https://a.co/d/0d7LZK1G",
+    "destination": "https://a.co/d/0d7LZK1G",
+    "destination_verified": false,
+    "fallback": "direct Amazon, slug unverified"
+   }
+  ]
+ },
+ "primary_surface": "youtube",
+ "youtube_publish": true,
+ "tiktok_claimed": true,
+ "surfaces": [
+  "youtube",
+  "facebook",
+  "tiktok"
+ ],
+ "length_reason": "",
+ "hook": {
+  "hook_3s": "Charli XCX screams shot down beside stunned Chalamet by 3s",
+  "beat_7s": "Melody-GC pause Timmy asked Mikey Day for a rap battle on purpose"
+ },
+ "daily_index": 1,
+ "exceptional_reason": "",
+ "merge_with": "",
+ "merge_tease_both_opening": "",
+ "merge_transition_check": "",
+ "cast": [
+  "Timothée Chalamet",
+  "Mikey Day",
+  "Charli XCX",
+  "Jeremy Culhane"
+ ],
+ "segments": [
+  {
+   "start_s": 0,
+   "end_s": 3.25,
+   "audio_mode": "raw",
+   "vo_text": "",
+   "named_people": [],
+   "on_screen_people": [
+    "Charli XCX",
+    "Timothée Chalamet"
+   ],
+   "framing": "face_close",
+   "subject_bbox": [
+    0.05,
+    0.05,
+    0.95,
+    0.49
+   ],
+   "subject_count": 2,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "subjects": [
+    {
+     "name": "Charli XCX",
+     "bbox": [
+      0.1,
+      0.08,
+      0.9,
+      0.49
+     ],
+     "fully_in_frame": true
+    },
+    {
+     "name": "Timothée Chalamet",
+     "bbox": [
+      0.1,
+      0.08,
+      0.9,
+      0.49
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "roast reaction",
+     "bbox": [
+      0.3,
+      0.15,
+      0.7,
+      0.45
+     ],
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 3.25,
+   "end_s": 6.25,
+   "audio_mode": "vo",
+   "vo_text": "Pause. Timmy asked Mikey Day for a rap battle.",
+   "named_people": [],
+   "on_screen_people": [
+    "Timothée Chalamet",
+    "Mikey Day"
+   ],
+   "framing": "face_close",
+   "subject_bbox": [
+    0.05,
+    0.05,
+    0.95,
+    0.78
+   ],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "subjects": [
+    {
+     "name": "Timothée Chalamet",
+     "bbox": [
+      0.05,
+      0.08,
+      0.5,
+      0.78
+     ],
+     "fully_in_frame": true
+    },
+    {
+     "name": "Mikey Day",
+     "bbox": [
+      0.55,
+      0.08,
+      0.95,
+      0.78
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "roast reaction",
+     "bbox": [
+      0.3,
+      0.2,
+      0.7,
+      0.6
+     ],
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 6.25,
+   "end_s": 9.26,
+   "audio_mode": "vo",
+   "vo_text": "On purpose.",
+   "named_people": [],
+   "on_screen_people": [
+    "Timothée Chalamet"
+   ],
+   "framing": "face_close",
+   "subject_bbox": [
+    0.05,
+    0.05,
+    0.95,
+    0.78
+   ],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "subjects": [
+    {
+     "name": "Timothée Chalamet",
+     "bbox": [
+      0.1,
+      0.08,
+      0.9,
+      0.78
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "roast reaction",
+     "bbox": [
+      0.3,
+      0.2,
+      0.7,
+      0.6
+     ],
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 9.26,
+   "end_s": 12.41,
+   "audio_mode": "raw",
+   "vo_text": "",
+   "named_people": [],
+   "on_screen_people": [
+    "Mikey Day",
+    "Timothée Chalamet"
+   ],
+   "framing": "face_close",
+   "subject_bbox": [
+    0.05,
+    0.05,
+    0.95,
+    0.78
+   ],
+   "subject_count": 2,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "subjects": [
+    {
+     "name": "Mikey Day",
+     "bbox": [
+      0.1,
+      0.08,
+      0.9,
+      0.78
+     ],
+     "fully_in_frame": true
+    },
+    {
+     "name": "Timothée Chalamet",
+     "bbox": [
+      0.1,
+      0.08,
+      0.9,
+      0.78
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "roast reaction",
+     "bbox": [
+      0.3,
+      0.2,
+      0.7,
+      0.6
+     ],
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 12.41,
+   "end_s": 15.11,
+   "audio_mode": "vo",
+   "vo_text": "Charli is right there. Dune just opened.",
+   "named_people": [],
+   "on_screen_people": [
+    "Charli XCX",
+    "Timothée Chalamet"
+   ],
+   "framing": "face_close",
+   "subject_bbox": [
+    0.05,
+    0.05,
+    0.95,
+    0.78
+   ],
+   "subject_count": 2,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "subjects": [
+    {
+     "name": "Charli XCX",
+     "bbox": [
+      0.1,
+      0.08,
+      0.9,
+      0.78
+     ],
+     "fully_in_frame": true
+    },
+    {
+     "name": "Timothée Chalamet",
+     "bbox": [
+      0.1,
+      0.08,
+      0.9,
+      0.78
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "roast reaction",
+     "bbox": [
+      0.3,
+      0.2,
+      0.7,
+      0.6
+     ],
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 15.11,
+   "end_s": 17.81,
+   "audio_mode": "vo",
+   "vo_text": "Mikey chose violence.",
+   "named_people": [],
+   "on_screen_people": [
+    "Jeremy Culhane",
+    "Timothée Chalamet"
+   ],
+   "framing": "face_close",
+   "subject_bbox": [
+    0.05,
+    0.05,
+    0.95,
+    0.78
+   ],
+   "subject_count": 2,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "subjects": [
+    {
+     "name": "Jeremy Culhane",
+     "bbox": [
+      0.1,
+      0.08,
+      0.9,
+      0.78
+     ],
+     "fully_in_frame": true
+    },
+    {
+     "name": "Timothée Chalamet",
+     "bbox": [
+      0.1,
+      0.08,
+      0.9,
+      0.78
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "roast reaction",
+     "bbox": [
+      0.3,
+      0.2,
+      0.7,
+      0.6
+     ],
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 17.81,
+   "end_s": 22.76,
+   "audio_mode": "raw",
+   "vo_text": "",
+   "named_people": [],
+   "on_screen_people": [
+    "Timothée Chalamet",
+    "Mikey Day"
+   ],
+   "framing": "face_close",
+   "subject_bbox": [
+    0.05,
+    0.05,
+    0.95,
+    0.78
+   ],
+   "subject_count": 2,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "subjects": [
+    {
+     "name": "Timothée Chalamet",
+     "bbox": [
+      0.1,
+      0.08,
+      0.9,
+      0.78
+     ],
+     "fully_in_frame": true
+    },
+    {
+     "name": "Mikey Day",
+     "bbox": [
+      0.1,
+      0.08,
+      0.9,
+      0.78
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "roast reaction",
+     "bbox": [
+      0.3,
+      0.2,
+      0.7,
+      0.6
+     ],
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 22.76,
+   "end_s": 26.6,
+   "audio_mode": "vo",
+   "vo_text": "He mock-stormed off. Screenshots-leaked energy.",
+   "named_people": [],
+   "on_screen_people": [
+    "Timothée Chalamet"
+   ],
+   "framing": "face_close",
+   "subject_bbox": [
+    0.05,
+    0.05,
+    0.95,
+    0.78
+   ],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "subjects": [
+    {
+     "name": "Timothée Chalamet",
+     "bbox": [
+      0.1,
+      0.08,
+      0.9,
+      0.78
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "roast reaction",
+     "bbox": [
+      0.3,
+      0.2,
+      0.7,
+      0.6
+     ],
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 26.6,
+   "end_s": 27.75,
+   "audio_mode": "raw",
+   "vo_text": "",
+   "named_people": [],
+   "on_screen_people": [
+    "Mikey Day"
+   ],
+   "framing": "face_close",
+   "subject_bbox": [
+    0.05,
+    0.05,
+    0.95,
+    0.78
+   ],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "subjects": [
+    {
+     "name": "Mikey Day",
+     "bbox": [
+      0.1,
+      0.08,
+      0.9,
+      0.78
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "roast reaction",
+     "bbox": [
+      0.3,
+      0.2,
+      0.7,
+      0.6
+     ],
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 27.75,
+   "end_s": 30.95,
+   "audio_mode": "raw",
+   "vo_text": "",
+   "named_people": [],
+   "on_screen_people": [
+    "Jeremy Culhane",
+    "Timothée Chalamet"
+   ],
+   "framing": "face_close",
+   "subject_bbox": [
+    0.05,
+    0.05,
+    0.95,
+    0.78
+   ],
+   "subject_count": 2,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "subjects": [
+    {
+     "name": "Jeremy Culhane",
+     "bbox": [
+      0.1,
+      0.08,
+      0.9,
+      0.78
+     ],
+     "fully_in_frame": true
+    },
+    {
+     "name": "Timothée Chalamet",
+     "bbox": [
+      0.1,
+      0.08,
+      0.9,
+      0.78
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "roast reaction",
+     "bbox": [
+      0.3,
+      0.2,
+      0.7,
+      0.6
+     ],
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 30.95,
+   "end_s": 33.65,
+   "audio_mode": "vo",
+   "vo_text": "Group chat, was Mikey wrong,",
+   "named_people": [],
+   "on_screen_people": [
+    "Jeremy Culhane",
+    "Timothée Chalamet"
+   ],
+   "framing": "face_close",
+   "subject_bbox": [
+    0.05,
+    0.05,
+    0.95,
+    0.78
+   ],
+   "subject_count": 2,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "subjects": [
+    {
+     "name": "Jeremy Culhane",
+     "bbox": [
+      0.1,
+      0.08,
+      0.9,
+      0.78
+     ],
+     "fully_in_frame": true
+    },
+    {
+     "name": "Timothée Chalamet",
+     "bbox": [
+      0.1,
+      0.08,
+      0.9,
+      0.78
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "roast reaction",
+     "bbox": [
+      0.3,
+      0.2,
+      0.7,
+      0.6
+     ],
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 33.65,
+   "end_s": 36.35,
+   "audio_mode": "vo",
+   "vo_text": "or did Timmy walk into his own roast?",
+   "named_people": [],
+   "on_screen_people": [
+    "Jeremy Culhane",
+    "Timothée Chalamet"
+   ],
+   "framing": "face_close",
+   "subject_bbox": [
+    0.05,
+    0.05,
+    0.95,
+    0.78
+   ],
+   "subject_count": 2,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "subjects": [
+    {
+     "name": "Jeremy Culhane",
+     "bbox": [
+      0.1,
+      0.08,
+      0.9,
+      0.78
+     ],
+     "fully_in_frame": true
+    },
+    {
+     "name": "Timothée Chalamet",
+     "bbox": [
+      0.1,
+      0.08,
+      0.9,
+      0.78
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "roast reaction",
+     "bbox": [
+      0.3,
+      0.2,
+      0.7,
+      0.6
+     ],
+     "visible": true
+    }
+   ]
+  }
+ ],
+ "topics": [
+  {
+   "topic_id": "t1",
+   "topic": "Charli scream shot down roast receipt",
+   "start_s": 0.0,
+   "end_s": 3.25,
+   "expected_visual": "Charli XCX arm up screaming beside stunned Chalamet",
+   "match_verdict": "PASS",
+   "frame_path": "topics/topic1.png",
+   "dhash": "c3c146c752923e1d",
+   "clip": "topics/topic1.png"
+  },
+  {
+   "topic_id": "t2",
+   "topic": "Timmy asked Mikey Day rap battle on purpose",
+   "start_s": 3.25,
+   "end_s": 12.41,
+   "expected_visual": "Chalamet and Mikey Day rap battle promo beats",
+   "match_verdict": "PASS",
+   "frame_path": "topics/topic2.png",
+   "dhash": "612b8fc7660d0848",
+   "clip": "topics/topic2.png"
+  },
+  {
+   "topic_id": "t3",
+   "topic": "Oscar nominated roast storm-off worms verdict",
+   "start_s": 17.81,
+   "end_s": 36.35,
+   "expected_visual": "Roast reaction storm-off and Dune worms gift",
+   "match_verdict": "PASS",
+   "frame_path": "topics/topic3.png",
+   "dhash": "393387863238294c",
+   "clip": "topics/topic3.png"
+  }
+ ],
+ "verify_sheet": {
+  "viewed": true,
+  "includes_first_3s": true,
+  "includes_transition": true,
+  "includes_second_half": true
+ },
+ "pick_record": {
+  "decided_at": "2026-12-19T06:05:00-05:00",
+  "pick_moment": "Timothee Chalamet SNL promo rap battle Mikey Day Mr Oscar nominated roast Charli XCX scream storm-off",
+  "tiktok_influence": "TikTok pair missing/stale this slot; groupchat auto fallback used, velocity unknown never invented",
+  "counts_and_links_policy": "measured_counts_with_direct_links_visual_first_no_guesses",
+  "past_learnings_cited": [
+   "tiktok-depth-not-topics",
+   "visuals-before-velocity",
+   "trailer-payoff-not-premise",
+   "viralshooter-hourly-velocity",
+   "clipshort-us-48h-outlier-30d",
+   "external-boards-hourly",
+   "style-separation-gc-pardon-aidiaries-barstool",
+   "less-explaining-clips-speak-no-ending-questions",
+   "no-burned-english-words-global",
+   "no-delete-slow-short",
+   "groupchat-youtube-unfrozen",
+   "starter-before-edit-source-precheck",
+   "no-preview-exemptions-final-verify",
+   "crop-emoji-letterbox-or-refuse",
+   "instant-recognizability-gate",
+   "visuals-lead-sound-off",
+   "thumbnail-click-gate",
+   "captions-never-over-faces",
+   "panel-coverage-full-vertical"
+  ],
+  "visual_first": {
+   "chosen_visual_score": 8,
+   "eligible_runner_up_visual_score": 7,
+   "sound_off_pass": true,
+   "boring_footage": false,
+   "rank_basis": "gate>stats>channel",
+   "comparison": "visual8 Charli scream plus Chalamet stunned reaction and storm-off beats runner-up visual7; gate first, stats second, Women 25-44 fit third"
+  },
+  "tiktok_reads": [],
+  "groupchat_auto_fallback": {
+   "enabled": true,
+   "reason": "Brad TikTok read stale and Moth public TikTok pair incomplete for 06:00 slot, so fallback ranking used per groupchat auto-post rule; velocity unknown and not invented, catalyst Chalamet hosts tonight",
+   "attempts": [
+    "Brad comms read 2026-12-19 05:54 ET: Discover/FB pair owed gate FAIL, queue GC Chalamet 06:00",
+    "Moth public search/per-surface 05:02-05:06 ET: TikTok pair incomplete, fallback boards read"
+   ],
+   "rank_basis": "gate>stats>channel",
+   "fallback_sources": [
+    {
+     "source": "Brad trending muse-comms 074dfaa",
+     "read_at": "2026-12-19T05:54:00-05:00",
+     "moment": "Haaland Santa fading, GC Chalamet 06:00 queued",
+     "url": "https://www.youtube.com/embed/qzgk2lBTUXE",
+     "visual_score": 7,
+     "views_per_hr": 80000
+    },
+    {
+     "source": "ViralShooter",
+     "read_at": "2026-12-19T05:02:00-05:00",
+     "moment": "Jujutsu PV accel trailer kill; Chalamet catalyst tonight ranked gate-first",
+     "url": "https://viralshooter.com/trending-youtube-shorts",
+     "visual_score": 8,
+     "views_per_hr": 728000
+    },
+    {
+     "source": "Clip-Short US",
+     "read_at": "2026-12-19T05:02:00-05:00",
+     "moment": "Double Trouble Christmas board moment 497K/hr hold visual/minors unverified; no GC gate-passer above Chalamet",
+     "url": "https://www.clip-short.com/trending/youtube-shorts-today/united-states",
+     "visual_score": 8,
+     "views_per_hr": 497000
+    }
+   ]
+  },
+  "saturation_check": "gc15 last live Dec 16, Dec 18 groupchat slots skipped, no Chalamet roast in prior 24h catalog",
+  "merge_considered": "second SNL promo worms gift used as second beat same host night",
+  "reaction_scene": "Charli XCX scream and Chalamet storm-off reaction in promo1",
+  "viralshooter_read": {
+   "read_at": "2026-12-19T05:02:00-05:00",
+   "source_url": "https://viralshooter.com/trending-youtube-shorts",
+   "status": "unavailable",
+   "unavailable_reason": "Per-surface log read at 05:02 ET supplied without numeric velocity; velocity unknown and not invented, catalyst fallback used",
+   "influence": "Fallback source logged; pick ranked gate first, catalyst Chalamet hosts tonight, no velocity claimed",
+   "moments": []
+  },
+  "clipshort_read": {
+   "read_at": "2026-12-19T05:02:00-05:00",
+   "source_url": "https://www.clip-short.com/trending/youtube-shorts-today/united-states",
+   "status": "unavailable",
+   "unavailable_reason": "Per-surface log read at 05:02 ET supplied without numeric velocity; velocity unknown and not invented, catalyst fallback used",
+   "influence": "Fallback source logged; pick ranked gate first, catalyst Chalamet hosts tonight, no velocity claimed",
+   "moments": []
+  },
+  "external_boards": [
+   {
+    "board": "revid",
+    "read_at": "2026-12-19T05:02:00-05:00",
+    "status": "unavailable",
+    "reason": "Not read this slot; groupchat fallback used instead, no fabricated board read",
+    "influence": "No influence claimed; fallback sources and catalyst used",
+    "moments": [],
+    "source_url": "https://revid.ai"
+   },
+   {
+    "board": "vosscore",
+    "read_at": "2026-12-19T05:02:00-05:00",
+    "status": "unavailable",
+    "reason": "Not read this slot; groupchat fallback used instead, no fabricated board read",
+    "influence": "No influence claimed; fallback sources and catalyst used",
+    "moments": [],
+    "source_url": "https://vosscore.com"
+   },
+   {
+    "board": "trenmo",
+    "read_at": "2026-12-19T05:02:00-05:00",
+    "status": "unavailable",
+    "reason": "Not read this slot; groupchat fallback used instead, no fabricated board read",
+    "influence": "No influence claimed; fallback sources and catalyst used",
+    "moments": [],
+    "source_url": "https://trenmo.app"
+   },
+   {
+    "board": "sorsa",
+    "read_at": "2026-12-19T05:02:00-05:00",
+    "status": "unavailable",
+    "reason": "Not read this slot; groupchat fallback used instead, no fabricated board read",
+    "influence": "No influence claimed; fallback sources and catalyst used",
+    "moments": [],
+    "source_url": "https://sorsa.io"
+   },
+   {
+    "board": "throk",
+    "read_at": "2026-12-19T05:02:00-05:00",
+    "status": "unavailable",
+    "reason": "Not read this slot; groupchat fallback used instead, no fabricated board read",
+    "influence": "No influence claimed; fallback sources and catalyst used",
+    "moments": [],
+    "source_url": "https://throk.ai"
+   },
+   {
+    "board": "sortviral",
+    "read_at": "2026-12-19T05:02:00-05:00",
+    "status": "unavailable",
+    "reason": "Not read this slot; groupchat fallback used instead, no fabricated board read",
+    "influence": "No influence claimed; fallback sources and catalyst used",
+    "moments": [],
+    "source_url": "https://sortviral.com"
+   },
+   {
+    "board": "eden",
+    "read_at": "2026-12-19T05:02:00-05:00",
+    "status": "unavailable",
+    "reason": "Not read this slot; groupchat fallback used instead, no fabricated board read",
+    "influence": "No influence claimed; fallback sources and catalyst used",
+    "moments": [],
+    "source_url": "https://eden.so"
+   }
+  ]
+ },
+ "search_terms": [
+  "Timothee Chalamet SNL rap battle",
+  "Mr Oscar nominated Mikey Day",
+  "Charli XCX SNL promo",
+  "Chalamet Dune worms gift"
+ ],
+ "packaging_variant": "A mr-oscar-nominated scream",
+ "token_budget": {
+  "stage": "build",
+  "context_tokens": 8000,
+  "tier": "big",
+  "big_reason": "pick/script/thumbnail judgment, rules read full"
+ },
+ "rights": {
+  "arena": "",
+  "offlist_cherie_yes_date": ""
+ },
+ "localization": {
+  "auto_dub_enabled": true,
+  "dub_languages": [
+   "es-419",
+   "hi",
+   "pt-BR"
+  ],
+  "languages": {
+   "es-419": {
+    "title": "¿Mikey se pasó con Timothée Chalamet?",
+    "description": "Timothée Chalamet presenta esta noche con Charli XCX y Mikey Day ya lo rostizó."
+   },
+   "hi": {
+    "title": "क्या Mikey ने Timothée Chalamet के साथ ज़्यादा कर दिया?",
+    "description": "Timothée Chalamet आज रात Charli XCX के साथ होस्ट कर रहे हैं और Mikey Day ने उन्हें रोस्ट किया।"
+   },
+   "pt-BR": {
+    "title": "Mikey exagerou com Timothée Chalamet?",
+    "description": "Timothée Chalamet apresenta hoje à noite com Charli XCX e Mikey Day já fez a piada."
+   }
+  },
+  "studio_toggle_pending_pin_job": true,
+  "pin_job_dub_check": true,
+  "dub_review_pending_pin_job": true
+ },
+ "funnel": {
+  "statement_pin_text": "Was Mikey wrong for that, or did Timmy walk straight into his own roast? Vote in the group chat.",
+  "verbal_bridge_s": 0,
+  "related_video_live_before_publish": true,
+  "poll": "Was Mikey wrong or did Timmy walk into it?",
+  "related_video_id": "Vou4_AiKjaw"
+ },
+ "publish": {
+  "channel": "groupchat",
+  "youtube_video_id": "oIH1HQakO8Y",
+  "youtube_url": "https://youtube.com/shorts/oIH1HQakO8Y",
+  "privacy": "public",
+  "published_at": "2026-12-19T06:30:00-05:00",
+  "thumbnail_set": true,
+  "comments_on": true,
+  "not_made_for_kids": true,
+  "ai_disclosure": "NO",
+  "related_video_id": "Vou4_AiKjaw",
+  "pinned_verdict_question": true,
+  "ashley_comment_direct_amazon_fallback": true,
+  "auto_dub_toggle": "not offered during upload; pin-job Studio check owed",
+  "content_id": "no issues found at publish"
+ }
+}

@@ -1,0 +1,13 @@
+WARN [thumbnail] top row near-black (black bar?)
+WARN [thumbnail] bottom row near-black (black bar?)
+WARN [thumbnail] channel colour strip not detected at top
+WARN [thumbnail] no face-detector on box: subject identity = manifest attestation + verify-sheet visual check (must be viewed, not assumed)
+FAIL [thumbnail] red AIDIARIES DAILY pill not detected at very bottom-left below headline (Cherie Dec 18 7:39 ET letters ALL bottom of screen, same size/design moved down)
+WARN [pick] pick_record.tiktok_reads[] required (Brad + Moth)
+WARN [pick] pick_record.tiktok_reads missing reader 'brad' — Brad + Moth both read TikTok Discover/search every decision
+WARN [pick] pick_record.tiktok_reads missing reader 'moth' — Brad + Moth both read TikTok Discover/search every decision
+FAIL [link-plan] links.yt_shorts_link 'https://www.youtube.com/@TheGroupChatReplay/shorts' must be a tracked redirect slug https://aidiaries-1r6.pages.dev/yt/<placement>/ (invisible redirect, never hub landing)
+FAIL [link-plan] placement slug_url 'https://a.co/d/0d7LZK1G' must be tracked redirect aidiaries-1r6.pages.dev/(yt|book)/<placement>/ — no hub landing, no raw links
+FAIL [link-plan] placement https://a.co/d/0d7LZK1G destination_verified must be true — verify redirect destination matches comment text before posting
+FAIL [topic-clip-match] gate error: cannot import name 'check' from 'gate_topic_clip_match' (/home/hatch/workspace/git/videopress/tools/gates/gate_topic_clip_match.py)
+FAIL groupchat/episodes/gc16 (5 fail, 7 warn, 14 pass)
