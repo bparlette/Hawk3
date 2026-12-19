@@ -1,0 +1,1 @@
+Cross-post FB+TikTok at YouTube publish times 8AM ET Dec20 broom MZmVjIfkujM, Dec21 potion TKidz_SaUZQ, Dec22 chess 3sY-YM6OLLY. AI label YES generated clay scene. Titles/pins in episode.json each folder. Watermark PixVerse.ai is in source (free plan) - note, do not crop. ACK live URLs muse-comms.
