@@ -1,0 +1,1 @@
+Short commentary windows: Tonight Show Momoa handbell p7QBRM55GkA (1920x1080, crop 900px = 46.9% width pull-back rule); SNL Dick in a Box Rt0spqQtMKg (854x480, crop 400px = 46.8%). NBC Content ID claim/block risk HIGH; AiDiaries original -JeYAhg9cRQ Content ID no issues Dec 18. Recheck after publish. AI disclosure NO (real footage + TTS).

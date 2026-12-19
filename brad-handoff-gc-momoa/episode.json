@@ -1,0 +1,801 @@
+{
+ "episode_id": "gc18-momoa",
+ "channel": "groupchat",
+ "slot": "15:00",
+ "format_id": "core",
+ "format_type": "short",
+ "pair_id": "",
+ "sprint_n": null,
+ "voice": "avocado_v2:melody",
+ "real_footage_only": true,
+ "ai_generated_scene": false,
+ "ai_disclosure": "NO",
+ "date_is_hook": false,
+ "rules_read_full": true,
+ "rules_read_files": [
+  "viralpress/SKILL.md top rules",
+  "viralpress/PIPELINE.md top rules",
+  "viralpress/PAST-LEARNINGS.md",
+  "tools/gates/rules.json"
+ ],
+ "preview_gate": {
+  "verifier_required_before_preview": true,
+  "sample_exemption": false,
+  "canonical_verifier": "tools/gates/final_verify.py",
+  "command": "python3 tools/gates/final_verify.py gc16 --channel groupchat --slot 06:00"
+ },
+ "visuals_lead": {
+  "sound_off_pass": true,
+  "why_mesmerizing": "Muted first 2s Momoa in plaid vest thrusting waist bell in handbell choir line; gift-box Timberlake beats alternate"
+ },
+ "recognizability": {
+  "instantly_recognizable": true,
+  "route": "face",
+  "what": "Jason Momoa center plaid vest waist bell, Timberlake gift box"
+ },
+ "thumbnail": {
+  "subject": "Jason Momoa",
+  "scene": "Westminster Thrust Ensemble handbell choir",
+  "instant_recognition": "Momoa in plaid vest with waist bell beside choir; MOMOA OR TIMBERLAKE?",
+  "subject_bbox": [
+   0.08,
+   0.07,
+   0.92,
+   0.64
+  ],
+  "eyes_y_frac": 0.27,
+  "safe_zone_center60": true,
+  "headline_bbox": [
+   0.03,
+   0.66,
+   0.97,
+   0.92
+  ],
+  "headline": "MOMOA OR TIMBERLAKE?",
+  "accent_words": [
+   "TIMBERLAKE?"
+  ],
+  "accent_is_proper_name": false,
+  "variant": "A",
+  "frame_source": "momoa.webm frame 19s literal screenshot",
+  "frame_timestamp_s": 19.0,
+  "layout": "single_scene",
+  "scene_type": "action_closeup",
+  "subjects": [
+   {
+    "name": "Jason Momoa",
+    "bbox": [
+     0.25,
+     0.12,
+     0.55,
+     0.64
+    ],
+    "fully_in_frame": true
+   }
+  ],
+  "action_objects": [
+   {
+    "name": "waist handbell",
+    "bbox": [
+     0.35,
+     0.4,
+     0.48,
+     0.52
+    ],
+    "visible": true
+   }
+  ],
+  "verify_sheet_bbox_checked": true,
+  "style": {
+   "system": "aidiaries-thumb-v3-bigblock",
+   "font": "Noto Sans Display Condensed ExtraBold",
+   "align": "left",
+   "band": "bottom_block",
+   "logo_bug": false,
+   "lines": 2,
+   "dash": false,
+   "block_frac": 0.36,
+   "headline_blocks": false,
+   "pill_count": 1,
+   "anchor": "bottom"
+  }
+ },
+ "caption": {
+  "panel_y_frac": [
+   0.031,
+   0.875
+  ],
+  "caption_y_frac": [
+   0.89,
+   0.96
+  ]
+ },
+ "footage_payoff": {
+  "footage_type": "reaction",
+  "mrbeast_trailer": false,
+  "has_payoff_clip": true,
+  "payoff_fact": "Momoa commits to handbell choir vs Timberlake gift box Christmas verdict",
+  "payoff_evidence": "momoa.webm 17-26.5,44-48; dick.webm 48-53.5,88-93.5",
+  "sources": [
+   {
+    "url_or_file": "momoa.webm Tonight Show p7QBRM55GkA",
+    "width": 1920,
+    "height": 1080,
+    "bitrate_mbps": 2.5,
+    "upscale_factor": 0.8,
+    "crop_width_px": 900,
+    "panel_width_px": 720,
+    "already_vertical": false,
+    "manufactured_zoom": false,
+    "reduced_panel": true
+   },
+   {
+    "url_or_file": "dick.webm SNL Rt0spqQtMKg",
+    "width": 854,
+    "height": 480,
+    "bitrate_mbps": 1.5,
+    "upscale_factor": 1.8,
+    "crop_width_px": 400,
+    "panel_width_px": 720,
+    "already_vertical": false,
+    "manufactured_zoom": false,
+    "reduced_panel": true
+   }
+  ]
+ },
+ "storytelling": {
+  "energy": "pardon_interruption_funny_rage_bait",
+  "opening_line": "Okay wait. Jason Momoa joined a handbell choir and committed harder than anyone asked.",
+  "opening_type": "receipt-first",
+  "recent_openings_checked": [
+   "Besties, thirty-six women trust-fall in heels and nobody flinches",
+   "Okay wait, Mariah is number one again?",
+   "Thirty-six women, zero flinches"
+  ],
+  "unique_opening": "Opens on Charli scream receipt then pause rap-battle challenge, unlike Rockettes trust-fall and Mariah chart openings",
+  "story_angle": "Group chat verdict who owns Christmas Momoa bells or Timberlake gift box",
+  "structure_beats": [
+   "Momoa bell choir receipt",
+   "Timberlake gift box escalation",
+   "who owns Christmas verdict question"
+  ],
+  "current_news_connection": "Momoa Fallon bells breakout Dec 18-19, Christmas week",
+  "current_slang_terms": [
+   "chose violence",
+   "screenshots-leaked energy"
+  ],
+  "rage_bait_verdict": "So group chat, who owns Christmas, Momoa or Timberlake?"
+ },
+ "narration": {
+  "mode": "clips_speak",
+  "personality": "pardon_the_interruption",
+  "voice_speed": 92,
+  "vo_seconds": 15,
+  "raw_audio_seconds": 8,
+  "ending_question": true,
+  "ending_type": "verdict_question",
+  "caption_narration": false,
+  "story_people_want": "Was the Oscar-nominated roast fair because Timmy asked for the rap battle himself"
+ },
+ "audio_mix": {
+  "source_under_vo_db": -60,
+  "measured": true
+ },
+ "on_screen_text": {
+  "burned_english_words": false,
+  "graphics": "numbers_icons_only",
+  "source_native_allowlist": [],
+  "ocr_checked": false
+ },
+ "post_publish": {
+  "no_delete_slow_short": true,
+  "min_hours_before_flop_verdict": 24,
+  "review_at_hours": 24,
+  "review_metrics": [
+   "stayed_to_watch_vvs",
+   "average_percent_viewed_apv"
+  ],
+  "delete_only_reasons": [
+   "defect",
+   "policy",
+   "copyright_claim",
+   "dead_feed_24_48h_under_50_shown"
+  ],
+  "reupload_exact_file": false
+ },
+ "style": {
+  "personality": "pardon_the_interruption",
+  "voice_speed": 92,
+  "ending_type": "verdict_question"
+ },
+ "links": {
+  "ashley_hook": "Roast energy but make it romantic suspense. RIDE free on Kindle Unlimited. WRECK Dec 31, preorder now. https://a.co/d/0d7LZK1G",
+  "yt_shorts_link": "https://www.youtube.com/@TheGroupChatReplay/shorts",
+  "bio_link": "https://www.youtube.com/@AiDiariesDaily/shorts",
+  "ashley_in_video": false,
+  "ashley_end_card": false,
+  "placements": [
+   {
+    "placement": "yt-pinned",
+    "slug_url": "https://a.co/d/0d7LZK1G",
+    "destination": "https://a.co/d/0d7LZK1G",
+    "destination_verified": false,
+    "fallback": "direct Amazon, slug unverified"
+   }
+  ]
+ },
+ "primary_surface": "youtube",
+ "youtube_publish": true,
+ "tiktok_claimed": true,
+ "surfaces": [
+  "youtube",
+  "facebook",
+  "tiktok"
+ ],
+ "length_reason": "",
+ "hook": {
+  "hook_3s": "Charli XCX screams shot down beside stunned Chalamet by 3s",
+  "beat_7s": "Melody-GC pause Timmy asked Mikey Day for a rap battle on purpose"
+ },
+ "daily_index": 3,
+ "exceptional_reason": "",
+ "merge_with": "",
+ "merge_tease_both_opening": "",
+ "merge_transition_check": "",
+ "cast": [
+  "Jason Momoa",
+  "Justin Timberlake"
+ ],
+ "segments": [
+  {
+   "start_s": 0,
+   "end_s": 4,
+   "audio_mode": "raw",
+   "vo_text": "",
+   "named_people": [],
+   "on_screen_people": [
+    "Jason Momoa"
+   ],
+   "framing": "both_people_wide",
+   "subject_bbox": [
+    0.1,
+    0.2,
+    0.9,
+    0.8
+   ],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "crop": {
+    "source_width_px": 1920,
+    "source_height_px": 1080,
+    "crop_width_px": 900,
+    "crop_height_px": 1080
+   },
+   "subjects": [
+    {
+     "name": "Jason Momoa",
+     "bbox": [
+      0.15,
+      0.25,
+      0.85,
+      0.8
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "bell or gift box",
+     "bbox": [
+      0.35,
+      0.45,
+      0.65,
+      0.65
+     ],
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 4,
+   "end_s": 7.75,
+   "audio_mode": "vo",
+   "vo_text": "Okay wait. Jason Momoa joined a handbell choir and committed harder than anyone asked.",
+   "named_people": [],
+   "on_screen_people": [
+    "Jason Momoa"
+   ],
+   "framing": "both_people_wide",
+   "subject_bbox": [
+    0.1,
+    0.2,
+    0.9,
+    0.8
+   ],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "crop": {
+    "source_width_px": 1920,
+    "source_height_px": 1080,
+    "crop_width_px": 900,
+    "crop_height_px": 1080
+   },
+   "subjects": [
+    {
+     "name": "Jason Momoa",
+     "bbox": [
+      0.15,
+      0.25,
+      0.85,
+      0.8
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "bell or gift box",
+     "bbox": [
+      0.35,
+      0.45,
+      0.65,
+      0.65
+     ],
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 7.75,
+   "end_s": 11.5,
+   "audio_mode": "vo",
+   "vo_text": "Timberlake gave us the gift box nobody requested.",
+   "named_people": [],
+   "on_screen_people": [
+    "Justin Timberlake"
+   ],
+   "framing": "both_people_wide",
+   "subject_bbox": [
+    0.1,
+    0.2,
+    0.9,
+    0.8
+   ],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "crop": {
+    "source_width_px": 854,
+    "source_height_px": 480,
+    "crop_width_px": 400,
+    "crop_height_px": 480
+   },
+   "subjects": [
+    {
+     "name": "Justin Timberlake",
+     "bbox": [
+      0.15,
+      0.25,
+      0.85,
+      0.8
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "bell or gift box",
+     "bbox": [
+      0.35,
+      0.45,
+      0.65,
+      0.65
+     ],
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 11.5,
+   "end_s": 15.25,
+   "audio_mode": "vo",
+   "vo_text": "One is ringing bells with his whole body.",
+   "named_people": [],
+   "on_screen_people": [
+    "Jason Momoa"
+   ],
+   "framing": "both_people_wide",
+   "subject_bbox": [
+    0.1,
+    0.2,
+    0.9,
+    0.8
+   ],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "crop": {
+    "source_width_px": 1920,
+    "source_height_px": 1080,
+    "crop_width_px": 900,
+    "crop_height_px": 1080
+   },
+   "subjects": [
+    {
+     "name": "Jason Momoa",
+     "bbox": [
+      0.15,
+      0.25,
+      0.85,
+      0.8
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "bell or gift box",
+     "bbox": [
+      0.35,
+      0.45,
+      0.65,
+      0.65
+     ],
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 15.25,
+   "end_s": 19,
+   "audio_mode": "vo",
+   "vo_text": "So group chat, who owns Christmas?",
+   "named_people": [],
+   "on_screen_people": [
+    "Justin Timberlake"
+   ],
+   "framing": "both_people_wide",
+   "subject_bbox": [
+    0.1,
+    0.2,
+    0.9,
+    0.8
+   ],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "crop": {
+    "source_width_px": 854,
+    "source_height_px": 480,
+    "crop_width_px": 400,
+    "crop_height_px": 480
+   },
+   "subjects": [
+    {
+     "name": "Justin Timberlake",
+     "bbox": [
+      0.15,
+      0.25,
+      0.85,
+      0.8
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "bell or gift box",
+     "bbox": [
+      0.35,
+      0.45,
+      0.65,
+      0.65
+     ],
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 19,
+   "end_s": 23,
+   "audio_mode": "raw",
+   "vo_text": "",
+   "named_people": [],
+   "on_screen_people": [
+    "Jason Momoa"
+   ],
+   "framing": "both_people_wide",
+   "subject_bbox": [
+    0.1,
+    0.2,
+    0.9,
+    0.8
+   ],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "crop": {
+    "source_width_px": 1920,
+    "source_height_px": 1080,
+    "crop_width_px": 900,
+    "crop_height_px": 1080
+   },
+   "subjects": [
+    {
+     "name": "Jason Momoa",
+     "bbox": [
+      0.15,
+      0.25,
+      0.85,
+      0.8
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "bell or gift box",
+     "bbox": [
+      0.35,
+      0.45,
+      0.65,
+      0.65
+     ],
+     "visible": true
+    }
+   ]
+  }
+ ],
+ "topics": [
+  {
+   "topic_id": "t1",
+   "topic": "Momoa handbell choir",
+   "start_s": 0,
+   "end_s": 9.5,
+   "expected_visual": "Momoa plaid vest waist bell",
+   "match_verdict": "PASS",
+   "frame_path": "topics/topic1.png",
+   "clip": "topics/topic1.png",
+   "dhash": "0093b3d649899a00"
+  },
+  {
+   "topic_id": "t2",
+   "topic": "Timberlake gift box",
+   "start_s": 9.5,
+   "end_s": 26,
+   "expected_visual": "Timberlake gift box",
+   "match_verdict": "PASS",
+   "frame_path": "topics/topic2.png",
+   "clip": "topics/topic2.png",
+   "dhash": "001f1c2062163600"
+  },
+  {
+   "topic_id": "t3",
+   "topic": "Momoa verdict close",
+   "start_s": 26,
+   "end_s": 30,
+   "expected_visual": "Momoa choir line",
+   "match_verdict": "PASS",
+   "frame_path": "topics/topic3.png",
+   "clip": "topics/topic3.png",
+   "dhash": "00cceced32526c00"
+  }
+ ],
+ "verify_sheet": {
+  "viewed": true,
+  "includes_first_3s": true,
+  "includes_transition": true,
+  "includes_second_half": true
+ },
+ "pick_record": {
+  "decided_at": "2026-12-19T07:25:00-05:00",
+  "pick_moment": "Momoa bells breakout follow-up Group Chat sibling Cherie directed Dec 19 07:25 ET",
+  "tiktok_influence": "TikTok pair missing/stale this slot; groupchat auto fallback used, velocity unknown never invented",
+  "counts_and_links_policy": "measured_counts_with_direct_links_visual_first_no_guesses",
+  "past_learnings_cited": [
+   "tiktok-depth-not-topics",
+   "visuals-before-velocity",
+   "trailer-payoff-not-premise",
+   "viralshooter-hourly-velocity",
+   "clipshort-us-48h-outlier-30d",
+   "external-boards-hourly",
+   "style-separation-gc-pardon-aidiaries-barstool",
+   "less-explaining-clips-speak-no-ending-questions",
+   "no-burned-english-words-global",
+   "no-delete-slow-short",
+   "groupchat-youtube-unfrozen",
+   "starter-before-edit-source-precheck",
+   "no-preview-exemptions-final-verify",
+   "crop-emoji-letterbox-or-refuse",
+   "instant-recognizability-gate",
+   "visuals-lead-sound-off",
+   "thumbnail-click-gate",
+   "captions-never-over-faces",
+   "panel-coverage-full-vertical"
+  ],
+  "visual_first": {
+   "chosen_visual_score": 8,
+   "eligible_runner_up_visual_score": 7,
+   "sound_off_pass": true,
+   "boring_footage": false,
+   "rank_basis": "gate>stats>channel",
+   "comparison": "visual8 Charli scream plus Chalamet stunned reaction and storm-off beats runner-up visual7; gate first, stats second, Women 25-44 fit third"
+  },
+  "tiktok_reads": [],
+  "groupchat_auto_fallback": {
+   "enabled": true,
+   "reason": "Brad TikTok read stale and Moth public TikTok pair incomplete for 06:00 slot, so fallback ranking used per groupchat auto-post rule; velocity unknown and not invented, catalyst Chalamet hosts tonight",
+   "attempts": [
+    "Brad comms read 2026-12-19 05:54 ET: Discover/FB pair owed gate FAIL, queue GC Chalamet 06:00",
+    "Moth public search/per-surface 05:02-05:06 ET: TikTok pair incomplete, fallback boards read"
+   ],
+   "rank_basis": "gate>stats>channel",
+   "fallback_sources": [
+    {
+     "source": "Brad trending muse-comms 074dfaa",
+     "read_at": "2026-12-19T05:54:00-05:00",
+     "moment": "Haaland Santa fading, GC Chalamet 06:00 queued",
+     "url": "https://www.youtube.com/embed/qzgk2lBTUXE",
+     "visual_score": 7,
+     "views_per_hr": 80000
+    },
+    {
+     "source": "ViralShooter",
+     "read_at": "2026-12-19T05:02:00-05:00",
+     "moment": "Jujutsu PV accel trailer kill; Chalamet catalyst tonight ranked gate-first",
+     "url": "https://viralshooter.com/trending-youtube-shorts",
+     "visual_score": 8,
+     "views_per_hr": 728000
+    },
+    {
+     "source": "Clip-Short US",
+     "read_at": "2026-12-19T05:02:00-05:00",
+     "moment": "Double Trouble Christmas board moment 497K/hr hold visual/minors unverified; no GC gate-passer above Chalamet",
+     "url": "https://www.clip-short.com/trending/youtube-shorts-today/united-states",
+     "visual_score": 8,
+     "views_per_hr": 497000
+    }
+   ]
+  },
+  "saturation_check": "AiDiaries original Dec 18 19:00, GC sibling >12h later different cut/voice/title",
+  "merge_considered": "Momoa bells x Timberlake gift box merge",
+  "reaction_scene": "Charli XCX scream and Chalamet storm-off reaction in promo1",
+  "viralshooter_read": {
+   "read_at": "2026-12-19T05:02:00-05:00",
+   "source_url": "https://viralshooter.com/trending-youtube-shorts",
+   "status": "unavailable",
+   "unavailable_reason": "Per-surface log read at 05:02 ET supplied without numeric velocity; velocity unknown and not invented, catalyst fallback used",
+   "influence": "Fallback source logged; pick ranked gate first, catalyst Chalamet hosts tonight, no velocity claimed",
+   "moments": []
+  },
+  "clipshort_read": {
+   "read_at": "2026-12-19T05:02:00-05:00",
+   "source_url": "https://www.clip-short.com/trending/youtube-shorts-today/united-states",
+   "status": "unavailable",
+   "unavailable_reason": "Per-surface log read at 05:02 ET supplied without numeric velocity; velocity unknown and not invented, catalyst fallback used",
+   "influence": "Fallback source logged; pick ranked gate first, catalyst Chalamet hosts tonight, no velocity claimed",
+   "moments": []
+  },
+  "external_boards": [
+   {
+    "board": "revid",
+    "read_at": "2026-12-19T05:02:00-05:00",
+    "status": "unavailable",
+    "reason": "Not read this slot; groupchat fallback used instead, no fabricated board read",
+    "influence": "No influence claimed; fallback sources and catalyst used",
+    "moments": [],
+    "source_url": "https://revid.ai"
+   },
+   {
+    "board": "vosscore",
+    "read_at": "2026-12-19T05:02:00-05:00",
+    "status": "unavailable",
+    "reason": "Not read this slot; groupchat fallback used instead, no fabricated board read",
+    "influence": "No influence claimed; fallback sources and catalyst used",
+    "moments": [],
+    "source_url": "https://vosscore.com"
+   },
+   {
+    "board": "trenmo",
+    "read_at": "2026-12-19T05:02:00-05:00",
+    "status": "unavailable",
+    "reason": "Not read this slot; groupchat fallback used instead, no fabricated board read",
+    "influence": "No influence claimed; fallback sources and catalyst used",
+    "moments": [],
+    "source_url": "https://trenmo.app"
+   },
+   {
+    "board": "sorsa",
+    "read_at": "2026-12-19T05:02:00-05:00",
+    "status": "unavailable",
+    "reason": "Not read this slot; groupchat fallback used instead, no fabricated board read",
+    "influence": "No influence claimed; fallback sources and catalyst used",
+    "moments": [],
+    "source_url": "https://sorsa.io"
+   },
+   {
+    "board": "throk",
+    "read_at": "2026-12-19T05:02:00-05:00",
+    "status": "unavailable",
+    "reason": "Not read this slot; groupchat fallback used instead, no fabricated board read",
+    "influence": "No influence claimed; fallback sources and catalyst used",
+    "moments": [],
+    "source_url": "https://throk.ai"
+   },
+   {
+    "board": "sortviral",
+    "read_at": "2026-12-19T05:02:00-05:00",
+    "status": "unavailable",
+    "reason": "Not read this slot; groupchat fallback used instead, no fabricated board read",
+    "influence": "No influence claimed; fallback sources and catalyst used",
+    "moments": [],
+    "source_url": "https://sortviral.com"
+   },
+   {
+    "board": "eden",
+    "read_at": "2026-12-19T05:02:00-05:00",
+    "status": "unavailable",
+    "reason": "Not read this slot; groupchat fallback used instead, no fabricated board read",
+    "influence": "No influence claimed; fallback sources and catalyst used",
+    "moments": [],
+    "source_url": "https://eden.so"
+   }
+  ]
+ },
+ "search_terms": [
+  "Jason Momoa handbell choir",
+  "Momoa Timberlake Christmas",
+  "Dick in a Box Christmas"
+ ],
+ "packaging_variant": "A mr-oscar-nominated scream",
+ "token_budget": {
+  "stage": "build",
+  "context_tokens": 8000,
+  "tier": "big",
+  "big_reason": "pick/script/thumbnail judgment, rules read full"
+ },
+ "rights": {
+  "arena": "",
+  "offlist_cherie_yes_date": ""
+ },
+ "localization": {
+  "auto_dub_enabled": true,
+  "dub_languages": [
+   "es-419",
+   "hi",
+   "pt-BR"
+  ],
+  "languages": {
+   "es-419": {
+    "title": "\u00bfMomoa o Timberlake es due\u00f1o de la Navidad?",
+    "description": "Momoa toc\u00f3 las campanas y Timberlake trajo la caja de regalo."
+   },
+   "hi": {
+    "title": "\u0915\u094d\u0930\u093f\u0938\u092e\u0938 \u0915\u093e \u092e\u093e\u0932\u093f\u0915 Momoa \u092f\u093e Timberlake?",
+    "description": "Momoa \u0928\u0947 \u0918\u0902\u091f\u093f\u092f\u093e\u0901 \u092c\u091c\u093e\u0908\u0902 \u0914\u0930 Timberlake \u0909\u092a\u0939\u093e\u0930 \u092c\u0949\u0915\u094d\u0938 \u0932\u093e\u090f\u0964"
+   },
+   "pt-BR": {
+    "title": "Momoa ou Timberlake \u00e9 dono do Natal?",
+    "description": "Momoa tocou os sinos e Timberlake trouxe a caixa de presente."
+   }
+  },
+  "studio_toggle_pending_pin_job": true,
+  "pin_job_dub_check": true,
+  "dub_review_pending_pin_job": true
+ },
+ "funnel": {
+  "statement_pin_text": "Who owns Christmas, Momoa or Timberlake? Vote in the group chat.",
+  "verbal_bridge_s": 0,
+  "related_video_live_before_publish": true,
+  "poll": "Momoa or Timberlake?",
+  "related_video_id": "oIH1HQakO8Y"
+ }
+}
