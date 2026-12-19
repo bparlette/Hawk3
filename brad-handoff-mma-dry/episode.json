@@ -108,5 +108,48 @@
     "personality": "barstool_buddy",
     "voice_speed": 98,
     "ending_type": "statement"
-  }
+  },
+  "rules_read_full": true,
+  "rules_read_files": [
+    "viralpress/SKILL.md top rules",
+    "viralpress/PIPELINE.md top rules",
+    "viralpress/PAST-LEARNINGS.md",
+    "tools/gates/rules.json"
+  ],
+  "visuals_lead": {
+    "sound_off_pass": true,
+    "why_mesmerizing": "Muted first 2s is the round-one knockout hook raw, then flaming-gloves walkout; dry statement ending, raw audio breathes between VO lines"
+  },
+  "sources": [
+    {
+      "moment": "Erkebulan Toktar flaming-gloves walkout + round-one KO of Magomed Zainalov, IBA Nomad 17",
+      "origin_url": "https://x.com/happypunch/status/2133773475449798723",
+      "origin_note": "Happy Punch X clip, Cherie-ordered dry-vs-normal bake-off Dec 19 2026 (~3.7M views observed ~13:15 ET); v2 dry built from local copy src/fb-afro.mp4 720x1280 47.6s",
+      "windows_s": [
+        [
+          27.6,
+          29.6
+        ],
+        [
+          2.0,
+          7.0
+        ],
+        [
+          11.0,
+          15.0
+        ],
+        [
+          24.0,
+          30.0
+        ],
+        [
+          40.0,
+          44.0
+        ]
+      ],
+      "crop": "540x720 from 720x1280, scale 1080x1440 pad 1080x1920"
+    }
+  ],
+  "rights_log": "rights-log.md in this folder",
+  "attestation_note": "Attestation + rights-log landed by Moth comms pass 2026-12-19 ~16:40 ET from build records (v2/build_v2.py, bake-off dir) after Brad 16:36 FLAG-HOLD; original build omitted both."
 }
