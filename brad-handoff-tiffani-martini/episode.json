@@ -1,0 +1,205 @@
+{
+  "ai_disclosure": "NO",
+  "ai_generated_scene": false,
+  "brand": "aidiaries_barstool_buddy_dry_humor",
+  "caption": {
+    "burned_english": false,
+    "caption_y_frac": [
+      0.89,
+      0.96
+    ],
+    "panel_y_frac": [
+      0.0,
+      1.0
+    ]
+  },
+  "channel": "aidiaries",
+  "date_is_hook": false,
+  "episode_id": "dry-humor-tiffani-martini-2026-12-19",
+  "footage_payoff": {
+    "footage_type": "creator_original",
+    "has_payoff_clip": true,
+    "mrbeast_trailer": false,
+    "payoff_evidence": "Her own TikTok 7718579737609768223 (4.1M views) + follow-up 7720316391408143646 (531K), windows in rights-log.md",
+    "payoff_fact": "She licks the spill, then next day chooses a mug",
+    "sources": [
+      {
+        "already_vertical": true,
+        "bands_cropped_out": true,
+        "bitrate_mbps": 1.19,
+        "height": 1280,
+        "manufactured_zoom": false,
+        "reduced_panel": false,
+        "url_or_file": "https://www.tiktok.com/@tiffanithiessen/video/7718579737609768223",
+        "width": 720
+      },
+      {
+        "already_vertical": true,
+        "bands_cropped_out": true,
+        "bitrate_mbps": 1.17,
+        "height": 1280,
+        "manufactured_zoom": false,
+        "reduced_panel": false,
+        "url_or_file": "https://www.tiktok.com/@tiffanithiessen/video/7720316391408143646",
+        "width": 720
+      }
+    ]
+  },
+  "format_id": "core",
+  "hook": {
+    "beat_7s": "Flashback garnish then slow-motion spill by 7s",
+    "hook_3s": "Peak lick first 3.6s at 0.70x, voice delayed 1.4s so the lick breathes",
+    "peak_moment": "Tiffani Thiessen licking spilled martini off counter, tongue out frame 1",
+    "after_hook_structure": "flashback_to_story_beginning",
+    "after_hook_note": "Peak lick 0-3.57s, then flashback garnish/spill/lick replay/cheers/mug coda"
+  },
+  "pin_statement": "No martini was wasted. The counter was garnish.",
+  "primary_surface": "youtube_shorts",
+  "publish": {
+    "category_id": "24",
+    "channel": "aidiaries",
+    "description": "Tiffani Thiessen spilled her blood orange martini and chose quality control over a towel. Every drop accounted for. The counter was garnish. Related: https://youtube.com/shorts/CYSiyPkW8gU #TiffaniThiessen #martini #fail #dryhumor #shorts\nBook hook: https://a.co/d/0d7LZK1G",
+    "first_comment": "No martini was wasted. The counter was garnish.\nBook hook: https://a.co/d/0d7LZK1G",
+    "language": "en",
+    "media_path": "/home/hatch/workspace/ai-diary/dry-humor-tiffani-2026-12-19/master.mp4",
+    "privacy": "private",
+    "publish_at": "2026-12-19T20:00:00Z",
+    "tags": [
+      "Tiffani Thiessen",
+      "martini",
+      "martini spill",
+      "fail",
+      "dry humor",
+      "funny",
+      "shorts"
+    ],
+    "thumbnail": "/home/hatch/workspace/ai-diary/dry-humor-tiffani-2026-12-19/thumbnail.png",
+    "title": "Tiffani Thiessen licked the martini off the counter \ud83c\udf78",
+    "youtube_video_id": "8__Sjd4DuXA",
+    "youtube_url": "https://youtube.com/shorts/8__Sjd4DuXA"
+  },
+  "real_footage_only": true,
+  "rules_read_full": true,
+  "search_terms": [
+    "Tiffani Thiessen",
+    "Tiffani Thiessen martini",
+    "martini spill",
+    "licked counter",
+    "dry humor",
+    "fail"
+  ],
+  "slot": "15:00",
+  "thumbnail": {
+    "accent_is_proper_name": false,
+    "accent_words": [
+      "LICKED"
+    ],
+    "action_objects": [
+      {
+        "bbox": [
+          0.05,
+          0.45,
+          0.3,
+          0.68
+        ],
+        "name": "martini glass and spill",
+        "visible": true
+      }
+    ],
+    "eyes_y_frac": 0.62,
+    "frame_source": "src/tiktok-clean.mp4 literal frame, full-bleed 1080x1920",
+    "frame_timestamp_s": 9.8,
+    "headline": "SHE LICKED THE COUNTER",
+    "headline_bbox": [
+      0.06,
+      0.76,
+      0.96,
+      0.93
+    ],
+    "instant_recognition": "Tiffani Thiessen face, martini glass and tongue on counter instantly readable",
+    "layout": "single_scene",
+    "renderer": "tools/make_thumb_original.py --base thumb-base.png --lines 'SHE LICKED|THE COUNTER' --accent LICKED --kicker '' --out thumbnail.png",
+    "safe_zone_center60": true,
+    "scene": "Licking spilled martini off counter, glass in hand",
+    "scene_type": "action_closeup",
+    "style": {
+      "align": "left",
+      "anchor": "bottom",
+      "headline_blocks": false,
+      "kicker": "",
+      "pill_count": 1,
+      "system": "aidiaries-thumb-original"
+    },
+    "subject": "Tiffani Thiessen",
+    "subject_bbox": [
+      0.05,
+      0.42,
+      1.0,
+      0.72
+    ],
+    "subjects": [
+      {
+        "bbox": [
+          0.05,
+          0.42,
+          1.0,
+          0.72
+        ],
+        "fully_in_frame": true,
+        "name": "Tiffani Thiessen"
+      }
+    ],
+    "variant": "A",
+    "verify_sheet_bbox_checked": true
+  },
+  "visuals_lead": {
+    "sound_off_pass": true,
+    "why_mesmerizing": "Frame 1 is Tiffani Thiessen licking a spilled martini off her counter, tongue out, glass in hand; spill replays in slow motion; muted readable instantly"
+  },
+  "voice": "avocado_v2:melody",
+  "segments": [
+    {
+      "start_s": 0,
+      "end_s": 3.57,
+      "is_peak_moment": true,
+      "entertainment_score": 10,
+      "label": "peak lick 8.8-11.3 @0.70x"
+    },
+    {
+      "start_s": 3.57,
+      "end_s": 9.57,
+      "entertainment_score": 6,
+      "label": "flashback garnish 0.2-3.8 @0.60x"
+    },
+    {
+      "start_s": 9.57,
+      "end_s": 17.57,
+      "entertainment_score": 9,
+      "label": "spill slow-mo 3.8-7.8 @0.50x"
+    },
+    {
+      "start_s": 17.57,
+      "end_s": 23.72,
+      "entertainment_score": 9,
+      "label": "lick wide 7.8-11.8 @0.65x"
+    },
+    {
+      "start_s": 23.72,
+      "end_s": 29.94,
+      "entertainment_score": 8,
+      "label": "spill detail replay 5.0-7.8 @0.45x"
+    },
+    {
+      "start_s": 29.94,
+      "end_s": 34.12,
+      "entertainment_score": 7,
+      "label": "knowing look/cheers 11.8-14.1 @0.55x"
+    },
+    {
+      "start_s": 34.12,
+      "end_s": 38.75,
+      "entertainment_score": 7,
+      "label": "mug coda follow-up 5.5-9.2 @0.80x"
+    }
+  ]
+}

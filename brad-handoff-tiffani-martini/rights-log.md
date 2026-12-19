@@ -1,0 +1,9 @@
+# Rights log — Tiffani Thiessen martini (dry humor)
+- Assigned source: https://www.youtube.com/shorts/pnF7U0yVp1g (IBT FameFeed, 14s, 4,894 views at check). Downloaded 1080x1920 Premium format for inspection ONLY — REJECTED for edit: burned IBT English headline box + watermark on every frame (violates no-burned-English).
+- Topic-first best-clip search: found her own original TikTok https://www.tiktok.com/@tiffanithiessen/video/7718579737609768223 "Nothing wasted Nothing gained" (4.1M views, 324.4K likes at check; IG reported 9.7M). Clean, no burned captions. Highest clean format available: 720x1280 h264 1.19 Mbps (TikTok ceiling; the 1080 IBT file is an upscale of the same moment with text burned in).
+- Follow-up coda clip, also hers: https://www.tiktok.com/@tiffanithiessen/video/7720316391408143646 "Not going to spill this one" (531K views), 720x1280.
+- Segment rule: every source span used is <=5s (2.3–4.0s each; see PACKAGING.md). Transformative commentary narration throughout; slow-motion replays.
+- Background set dressing contains a "SMITH" sign and follow-up has "LA LA LA" bunting — physical set text, not burned captions; flagged for OCR-gate awareness.
+- MUSIC RISK: original audio is Dolly Parton "Holly Jolly Christmas" (follow-up: Christmas music too). Raw audio kept low (16%) under Melody for breathing, but Content ID claim is LIKELY if published as-is. Safer publish variant: mute raw / replace with licensed bed. Preview only — not published.
+- AI disclosure: NO (real footage + TTS narration only).
+- v2 PUBLISH BUILD (Dec 19 ~12:55 ET): raw music REMOVED entirely (Dolly Parton Content ID risk) — Melody voice only, delayed 1.4s so peak lick breathes visually first. Full-bleed 1080x1920 (720x1280 clean original upscaled; panel/black-bar v1 rejected for full-screen rule). AI disclosure NO.
