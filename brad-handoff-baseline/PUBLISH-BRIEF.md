@@ -1,0 +1,4 @@
+# Publish brief — Baseline (dry humor)
+YouTube SCHEDULED Sat Dec 19, 2026 3:00 PM ET https://youtube.com/shorts/RkdyEXkSjuo "She renamed Vaseline 😭" @AiDiariesDaily, not made for kids, Going Viral playlist, thumbnail set. AI disclosure NO (real footage + TTS only) — AI label OFF on Facebook/TikTok.
+Brad: cross-post Facebook + TikTok @aidiariesdaily AFTER 3:00 PM ET Dec 19, duplicate-check first, cover thumbnail.png. Statement comment exact: "The rebrand was accidental. The promotion was immediate." Ashley hook comments/descriptions/captions only, direct Amazon fallback https://a.co/d/0d7LZK1G, never in video. Instagram/Threads frozen. Anonymous always. DONE URLs back in muse-comms lanes/brad/.
+Owed on YouTube (Moth browser/Studio): pin statement comment (API comment post 403'd at upload), ES/HI/PT localization + auto-dub ON + dub review, related-video funnel check, Content ID check at publish.
