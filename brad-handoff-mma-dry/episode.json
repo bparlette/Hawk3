@@ -1,0 +1,111 @@
+{
+  "episode_id": "mma-fire-hands-dry-v2-breathe",
+  "channel": "aidiaries",
+  "ai_generated_scene": false,
+  "ai_disclosure": "NO",
+  "pin_statement": "The warm-up worked.",
+  "publish": {
+    "channel": "aidiaries",
+    "title": "He set his hands on fire \ud83d\udd25",
+    "description": "Erkebulan Toktar walked out with his gloves on fire, then knocked out Magomed Zainalov in round one at IBA Nomad 17. The warm-up worked. #MMA #knockout #Toktar #shorts\nBook hook: https://a.co/d/0d7LZK1G",
+    "tags": [
+      "MMA",
+      "knockout",
+      "Toktar",
+      "hands on fire",
+      "IBA Nomad",
+      "shorts"
+    ],
+    "media_path": "/home/hatch/workspace/ai-diary/mma-fire-hands-bakeoff-2026-12-19/v2/master-dry.mp4",
+    "thumbnail": "/home/hatch/workspace/ai-diary/mma-fire-hands-bakeoff-2026-12-19/v2/thumbnail-dry-mid-flip.png",
+    "category_id": "17",
+    "language": "en",
+    "privacy": "private",
+    "publish_at": "2026-12-20T16:00:00Z",
+    "first_comment": "The warm-up worked. Book hook: https://a.co/d/0d7LZK1G",
+    "youtube_video_id": "Qb3FKkq097U",
+    "youtube_url": "https://youtube.com/shorts/Qb3FKkq097U",
+    "thumbnail_choice": "knockout flip (Cherie Dec 19)"
+  },
+  "segments": [
+    {
+      "start_s": 0,
+      "end_s": 2.2,
+      "audio_mode": "raw"
+    },
+    {
+      "start_s": 2.2,
+      "end_s": 3.82,
+      "audio_mode": "vo"
+    },
+    {
+      "start_s": 3.82,
+      "end_s": 4.3,
+      "audio_mode": "raw"
+    },
+    {
+      "start_s": 4.3,
+      "end_s": 6.13,
+      "audio_mode": "vo"
+    },
+    {
+      "start_s": 6.13,
+      "end_s": 7.0,
+      "audio_mode": "raw"
+    },
+    {
+      "start_s": 7.0,
+      "end_s": 9.33,
+      "audio_mode": "vo"
+    },
+    {
+      "start_s": 9.33,
+      "end_s": 11.2,
+      "audio_mode": "raw"
+    },
+    {
+      "start_s": 11.2,
+      "end_s": 14.29,
+      "audio_mode": "vo"
+    },
+    {
+      "start_s": 14.29,
+      "end_s": 16.2,
+      "audio_mode": "raw"
+    },
+    {
+      "start_s": 16.2,
+      "end_s": 17.68,
+      "audio_mode": "vo"
+    },
+    {
+      "start_s": 17.68,
+      "end_s": 18.0,
+      "audio_mode": "raw"
+    },
+    {
+      "start_s": 18.0,
+      "end_s": 19.34,
+      "audio_mode": "vo"
+    },
+    {
+      "start_s": 19.34,
+      "end_s": 21.0,
+      "audio_mode": "raw"
+    }
+  ],
+  "narration": {
+    "voice": "avocado_v2:melody",
+    "voice_speed": 98,
+    "personality": "dry_humor",
+    "ending_type": "statement",
+    "word_count": 38,
+    "vo_seconds": 11.69,
+    "raw_audio_seconds": 9.31
+  },
+  "style": {
+    "personality": "barstool_buddy",
+    "voice_speed": 98,
+    "ending_type": "statement"
+  }
+}
