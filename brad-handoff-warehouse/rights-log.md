@@ -1,0 +1,1 @@
+Source: YouTube ZXvWARWM-OE "Reach racking collapse", short clip (17.8-37.4s window) with original Melody commentary, original audio muted. No visible death/gore/injury. AI disclosure NO (real footage + TTS only, no generated AI scene). Content ID check at publish (Moth, Dec 19 11:10 ET carrier).
