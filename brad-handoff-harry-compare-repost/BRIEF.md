@@ -1,5 +1,7 @@
-# Harry Potter compare repost — Brad handoff
-YouTube scheduled Sat Dec 19, 2026 10:30 PM ET: https://youtube.com/shorts/nZ6C35tNU3E
+# Harry compare repost v2 — Brad handoff
+YouTube: https://youtube.com/shorts/0mUR46x4QgY scheduled Sat Dec 19, 2026 10:30 PM ET @AiDiariesDaily. Cross-post Facebook/TikTok ONLY after YouTube publish.
+Old nZ6C35tNU3E deleted, eJPFjskJjH8 stays private. Do not use old master/pin.
 Title: New Harry vs Original Harry. Snape Stole It Again.
-Old copy https://youtube.com/shorts/eJPFjskJjH8 privated Dec 18 (13 views), do not use.
-Cross-post Facebook + TikTok only after YouTube publish. Distinct captions per platform. Ashley hook comments/captions only, tracked slug verified instant-redirect or direct Amazon fallback. AI disclosure NO. Pin: Original owns my childhood. New cast owns Christmas. I'm watching both and judging loudly.
+Pin/caption statement: Original owns my childhood. New cast owns Christmas.
+Distinct FB/TikTok captions. Ashley hook comments/captions only, tracked slug verified or direct Amazon fallback. AI disclosure NO.
+Master 720x1280 31.1s 8.1MB, moderate zoom-out, narration cut with raw-audio breathe gaps.

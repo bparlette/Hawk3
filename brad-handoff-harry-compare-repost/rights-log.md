@@ -1,5 +1,5 @@
-# Rights — HP compare SAMPLE only, not published/scheduled
-- New cast: official HBO final trailer (YouTube 5wUzpKCAD6k) local trailer1440/trailer1080 from harry-potter-cast-2026-12-17, windows: feast 124.9, Harry train 8.6, Snape 35.4, flying 143.4, hug 120.5, Hagrid 25.6, potions 37.2, Ron 111.0 — each subclip <=4s, trailer audio ducked, 2s raw hook shared with original feast.
-- Original cast: official Harry Potter channel Philosopher's Stone trailer (YouTube l91Km49W9qI, downloaded 2026-12-18 via yt-dlp android_vr), windows: feast 30, Harry flying 119, Snape 65, Fluffy 107, Hermione 101, Hagrid 11, Snape/Quirrell 95, trio 59 — each <=4s.
-- Zero Getty/wire/press stills. No burned English added (source HBO Max bug only). No permission; Content ID claim/revenue/block risk if posted. Melody avocado_v2:melody speed 98 Barstool. AI disclosure NO.
-FINAL windows (37.59s): new feast125.5/Harry8.6/Snape35.5/Ron-cheer143.4/feast123.5/Ron111/hug120.5/Hermione115.2; original feast31.5/Harry70/Snape67.2/Harry-broom50.5/Hermione110.5/Ron62/Quirrell99/Ron-corridor34.5. Verify sheet viewed: all faces full, no empty beats, no burned English added.
+# Rights — HP compare repost v2
+- New cast: official HBO final trailer (YouTube 5wUzpKCAD6k), windows 8.6/25.0/35.5/143.6/108.7/120.5/115.2, each <=2.9s, audio ducked under VO, full-volume in breathe gaps.
+- Original cast: official Philosopher's Stone trailer (YouTube l91Km49W9qI), windows 70.0/67.7/31.5/51.8/62.0/35.8, each <=2.9s.
+- No burned English added (source HBO Max bug only). No permission; Content ID risk. Melody speed 98 Barstool, statement ending. AI disclosure NO.
+- Cherie fixes Dec 18: start directly new Harry voice+clip, moderate zoom-out, narration cut 7->5 lines with raw-audio breathe gaps, removed cowards/judging lines.
