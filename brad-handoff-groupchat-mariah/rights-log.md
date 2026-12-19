@@ -1,2 +1,2 @@
-# Rights log v6 sample only
-Official video https://www.youtube.com/watch?v=aAkMkVFwAoo windows <=4.5s each, transformative commentary, permission not obtained, Content ID risk. Song hook iTunes preview twice, claim risk, preflight only after Cherie approves sample.
+# Rights log — Group Chat Mariah final (Cherie-directed Dec 19 11AM ET slot)
+Official video https://www.youtube.com/watch?v=aAkMkVFwAoo windows <=4.5s each, transformative commentary, permission not obtained, Content ID risk. Song hook iTunes preview twice, claim risk, Cherie directed Dec 18 evening: use AiDiaries Mariah video for Group Chat Dec 19 11AM ET; GC version final for cross-post after YouTube publish.
