@@ -1,0 +1,84 @@
+WARN [title] date in title but manifest date_is_hook not set (evergreen rule)
+WARN [title] thumbnail subject 'Polly and Vivienne' not named in title
+WARN [thumbnail] top row near-black (black bar?)
+WARN [thumbnail] bottom row near-black (black bar?)
+WARN [thumbnail] channel colour strip not detected at top
+FAIL [thumbnail] action_objects[] empty for action_closeup — list ball/feet/payoff object bboxes, fully visible
+WARN [thumbnail] no face-detector on box: subject identity = manifest attestation + verify-sheet visual check (must be viewed, not assumed)
+FAIL [thumbnail] white headline letters too small (frac 0.029) — words must be huge and fill bottom block
+FAIL [thumbnail] red logo pill not detected bottom-left in block
+FAIL [script] VO density 2.6 w/s — long story, not highlights
+FAIL [narration_breathing] narration.vo_seconds=20.3s disagrees with segment timeline 15.9s — measure, don't attest
+FAIL [dashboard_retention] segments[0] must be face_close/action_closeup with named people on screen in first 2s (peak face, not wide/setup) [dashboard-retention-formula Dec 19 2026]
+FAIL [dashboard_retention] script has 9 sentences, dashboard formula is 4-5 lines — cut explanation, let raw video breathe [dashboard-retention-formula Dec 19 2026]
+FAIL [dashboard_retention] dashboard.narration_lines=5 disagrees with script sentence count 9 — measure, don't attest [dashboard-retention-formula Dec 19 2026]
+FAIL [dashboard_retention] quotable_final_line not found in script — final line must actually be spoken [dashboard-retention-formula Dec 19 2026]
+FAIL [youtube_features] manifest.youtube_features{} required — Research watched/outlier, Ask Studio draft, Insights 2h/24h, cluster wiring, weak-no-rescue, Hype corrected [youtube-features-full-advantage]
+WARN [pick] pick_record.tiktok_reads[] required (Brad + Moth)
+WARN [pick] pick_record.tiktok_reads missing reader 'brad' — Brad + Moth both read TikTok Discover/search every decision
+WARN [pick] pick_record.tiktok_reads missing reader 'moth' — Brad + Moth both read TikTok Discover/search every decision
+FAIL [pick] pick_record.viralshooter_read{} required: ViralShooter hourly last-12h Shorts views/hr read <=70m, filtered pass/kill (viralshooter.com/trending-youtube-shorts; Cherie Dec 16 2026)
+FAIL [pick] pick_record.clipshort_read{} required: Clip-Short US last-48h Shorts read <=70m, filtered pass/kill, outlier_ratio_30d primary (clip-short.com/trending/youtube-shorts-today/united-states)
+FAIL [pick] pick_record.external_boards[] required: Revid/Vosscore/Trenmo/Sorsa/Throk/SortViral/Eden hourly reads <=70m, pass/kill filtered (Cherie Dec 16 2026); free-limit/unavailable needs explicit reason
+FAIL [pick] pick_record.external_boards missing board 'revid' — all seven hourly
+FAIL [pick] pick_record.external_boards missing board 'vosscore' — all seven hourly
+FAIL [pick] pick_record.external_boards missing board 'trenmo' — all seven hourly
+FAIL [pick] pick_record.external_boards missing board 'sorsa' — all seven hourly
+FAIL [pick] pick_record.external_boards missing board 'throk' — all seven hourly
+FAIL [pick] pick_record.external_boards missing board 'sortviral' — all seven hourly
+FAIL [pick] pick_record.external_boards missing board 'eden' — all seven hourly
+FAIL [visuals] pick_record.visual_first{} required: chosen_visual_score 0-10, eligible_runner_up_visual_score, sound_off_pass, boring_footage, rank_basis, comparison — boring gate-fails; stats lead among passers, channel filter second
+FAIL [rules] manifest.rules_read_full must be true — top-rules banner + PIPELINE top rules + PAST-LEARNINGS + rules.json read IN FULL every pick/production; diffs only comms/stats/logs
+FAIL [payoff] footage_payoff.sources[0] upscale 1.25x > 1.15x cap — way too zoomed in (ep87 was 1.30-1.94x); use a wider crop/smaller panel or kill
+FAIL [payoff] footage_payoff.sources[0] panel 1080px from 864px crop = 1.25x upscale > 1.15x cap
+FAIL [voice-video] segments[0] 0-3.4s: event_match must be true (VO event = on-screen event)
+FAIL [framing] segments[0] 0-3.4s: framing must be one of ('person_close', 'both_people_wide', 'action_close', 'face_close') — zoom in on the person or out to both people, never zoomed on nothing
+FAIL [framing] segments[0] 0-3.4s: subject_count>=1 required (zoomed-on-nothing)
+FAIL [framing] segments[0] 0-3.4s: subject_bbox None too small/invalid — subject must fill frame, not empty space (ep82 second-half class)
+FAIL [voice-video] segments[1] 3.4-9.3s: event_match must be true (VO event = on-screen event)
+FAIL [framing] segments[1] 3.4-9.3s: framing must be one of ('person_close', 'both_people_wide', 'action_close', 'face_close') — zoom in on the person or out to both people, never zoomed on nothing
+FAIL [framing] segments[1] 3.4-9.3s: subject_count>=1 required (zoomed-on-nothing)
+FAIL [framing] segments[1] 3.4-9.3s: subject_bbox None too small/invalid — subject must fill frame, not empty space (ep82 second-half class)
+FAIL [voice-video] segments[2] 9.3-13.94s: event_match must be true (VO event = on-screen event)
+FAIL [framing] segments[2] 9.3-13.94s: framing must be one of ('person_close', 'both_people_wide', 'action_close', 'face_close') — zoom in on the person or out to both people, never zoomed on nothing
+FAIL [framing] segments[2] 9.3-13.94s: subject_count>=1 required (zoomed-on-nothing)
+FAIL [framing] segments[2] 9.3-13.94s: subject_bbox None too small/invalid — subject must fill frame, not empty space (ep82 second-half class)
+FAIL [voice-video] segments[3] 13.94-19.04s: event_match must be true (VO event = on-screen event)
+FAIL [framing] segments[3] 13.94-19.04s: framing must be one of ('person_close', 'both_people_wide', 'action_close', 'face_close') — zoom in on the person or out to both people, never zoomed on nothing
+FAIL [framing] segments[3] 13.94-19.04s: subject_count>=1 required (zoomed-on-nothing)
+FAIL [framing] segments[3] 13.94-19.04s: subject_bbox None too small/invalid — subject must fill frame, not empty space (ep82 second-half class)
+FAIL [voice-video] segments[4] 19.04-23.68s: event_match must be true (VO event = on-screen event)
+FAIL [framing] segments[4] 19.04-23.68s: framing must be one of ('person_close', 'both_people_wide', 'action_close', 'face_close') — zoom in on the person or out to both people, never zoomed on nothing
+FAIL [framing] segments[4] 19.04-23.68s: subject_count>=1 required (zoomed-on-nothing)
+FAIL [framing] segments[4] 19.04-23.68s: subject_bbox None too small/invalid — subject must fill frame, not empty space (ep82 second-half class)
+FAIL [voice-video] segments[5] 23.68-28.58s: event_match must be true (VO event = on-screen event)
+FAIL [framing] segments[5] 23.68-28.58s: framing must be one of ('person_close', 'both_people_wide', 'action_close', 'face_close') — zoom in on the person or out to both people, never zoomed on nothing
+FAIL [framing] segments[5] 23.68-28.58s: subject_count>=1 required (zoomed-on-nothing)
+FAIL [framing] segments[5] 23.68-28.58s: subject_bbox None too small/invalid — subject must fill frame, not empty space (ep82 second-half class)
+FAIL [video-framing] segments[0] 0-3.4s: top banner height 0.18 (pixel-measured) — banner eats the action
+FAIL [video-framing] segments[1] 3.4-9.3s: top banner height 0.18 (pixel-measured) — banner eats the action
+FAIL [video-framing] segments[2] 9.3-13.94s: top banner height 0.18 (pixel-measured) — banner eats the action
+FAIL [video-framing] segments[3] 13.94-19.04s: bottom banner/letterbox height 0.25 > 0.24 of canvas (pixel-measured sampled frame) — banner eats the action
+FAIL [video-framing] segments[3] 13.94-19.04s: top banner height 0.18 (pixel-measured) — banner eats the action
+FAIL [video-framing] segments[4] 19.04-23.68s: top banner height 0.18 (pixel-measured) — banner eats the action
+FAIL [video-framing] segments[5] 23.68-28.58s: top banner height 0.18 (pixel-measured) — banner eats the action
+FAIL [style-separation] groupchat script does not end on a verdict question — pardon-the-interruption Group Chat ends verdict-question, not Barstool statement
+FAIL [link-plan] links.yt_shorts_link 'https://www.youtube.com/@TheGroupChatReplay/shorts' must be a tracked redirect slug https://aidiaries-1r6.pages.dev/yt/<placement>/ (invisible redirect, never hub landing)
+FAIL [link-plan] placement slug_url 'https://a.co/d/0d7LZK1G' must be tracked redirect aidiaries-1r6.pages.dev/(yt|book)/<placement>/ — no hub landing, no raw links
+FAIL [link-plan] placement https://a.co/d/0d7LZK1G destination_verified must be true — verify redirect destination matches comment text before posting
+FAIL [link-plan] packaging link https://a.co/d/0d7LZK1G is raw untracked outbound — every outbound link tracked via redirect slug per placement
+WARN [funnel-wiring] funnel{} missing — Group Chat related-long rule is WARN-only until Cherie decides (GC has no longs; inherits doc still points at a GC Short) [shorts-related-video-longform]
+FAIL [topic_clip_match] topics[0] (FILL beat 1 — opening receipt/conflict hook (<=3s)) missing required fields: ['frame_path', 'dhash']
+FAIL [topic_clip_match] topics[0] (FILL beat 1 — opening receipt/conflict hook (<=3s)) verdict=PENDING (mismatch)
+FAIL [topic_clip_match] topics[0] uses generic filler clip ''
+FAIL [topic_clip_match] topics[1] (FILL beat 2 — escalation / backstage context fact (~7s)) missing required fields: ['frame_path', 'dhash']
+FAIL [topic_clip_match] topics[1] (FILL beat 2 — escalation / backstage context fact (~7s)) verdict=PENDING (mismatch)
+FAIL [topic_clip_match] topics[1] uses generic filler clip ''
+FAIL [topic_clip_match] topics[2] (FILL beat 3 — payoff + final verdict) missing required fields: ['frame_path', 'dhash']
+FAIL [topic_clip_match] topics[2] (FILL beat 3 — payoff + final verdict) verdict=PENDING (mismatch)
+FAIL [topic_clip_match] topics[2] uses generic filler clip ''
+FAIL [localization_dub] localization block missing in manifest despite localization requirement | Rule: ALL AiDiaries + Group Chat Shorts: auto-dubbing ON (Studio toggle), ES/HI/PT localized titles+descriptions+dub languages, pin job verifies Studio toggle after publish, manual dub review. No opt-in, no skip. (Cherie Dec 18 2026 23:24-23:25 ET: Make sure it is dubbed on for all shorts from here on out (GLITCH gap))
+FAIL [emoji_letterbox] dirty top/bottom bands still in frame: emoji_band=True (top=False, bottom=True), letterbox_top=0.147, letterbox_bottom=0.148 | Rule: Zero leftover top/bottom emoji bands or widescreen letterbox bars in frame — zoom/crop them out completely or REFUSE source. (Cherie Dec 18 2026 9:24 AM ET Lock-in defect)
+FAIL [burned_words] FAIL-CLOSED: tesseract OCR unavailable (tesseract binary missing) — burned-words gate never fails open | Rule: NO burned English anywhere (Cherie Dec 18 2026)
+FAIL [thumbnail_text_blocking_main_content] scene_bleed=0.095 behind headline text from y=0.453 — scene continues under the words; subject_bbox bbox bottom 0.60 extends into headline text top y=0.453; subject 'Polly' bbox bottom 0.55 extends into headline text top y=0.453; subject 'Vivienne' bbox bottom 0.55 extends into headline text top y=0.453 — crop the top off and move visuals up (clay precedent up 20%) until main content ends above the text; never ship text over the visuals | Rule: Thumbnail main content (every named subject, action object, main_content_bbox) must end ABOVE the measured headline text top; text may never block the visuals — crop the top off / move visuals up (clay precedent: up 20%) until the scene clears the words. Scene pixels bleeding behind the text band also FAIL. (Cherie Dec 18 2026 8:38 PM ET clay thumbnail defect (Platform/Fluffy/Troll text blocking visuals))
+FAIL . (73 fail, 10 warn, 21 pass)

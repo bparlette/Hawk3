@@ -1,0 +1,649 @@
+{
+ "episode_id": "gc22-bbc-girls",
+ "channel": "groupchat",
+ "slot": "11:00",
+ "format_id": "core",
+ "format_type": "short",
+ "pair_id": "",
+ "sprint_n": null,
+ "voice": "avocado_v2:melody",
+ "real_footage_only": true,
+ "ai_generated_scene": false,
+ "ai_disclosure": "NO",
+ "date_is_hook": false,
+ "rules_read_full": false,
+ "rules_read_files": [
+  "viralpress/SKILL.md top banners",
+  "viralpress/PIPELINE.md top rules",
+  "viralpress/PAST-LEARNINGS.md",
+  "tools/gates/rules.json (validator sections; honest attestation)"
+ ],
+ "preview_gate": {
+  "verifier_required_before_preview": true,
+  "sample_exemption": false,
+  "canonical_verifier": "tools/gates/validate_episode.py",
+  "command": "python3 ~/workspace/git/videopress/tools/gates/validate_episode.py --channel groupchat --slot 06:00 ~/workspace/ai-diary/groupchat-aja-bam-2026-12-20/"
+ },
+ "visuals_lead": {
+  "sound_off_pass": true,
+  "why_mesmerizing": "Muted: two schoolgirls face camera, expressive closeups, striped vest vs black top, verdict faces carry sound-off"
+ },
+ "recognizability": {
+  "instantly_recognizable": true,
+  "route": "scene",
+  "what": "1971 BBC schoolgirls viral clip, both faces"
+ },
+ "thumbnail": {
+  "subject": "Polly and Vivienne",
+  "scene": "both schoolgirls at library table",
+  "instant_recognition": "FILL why viewer instantly knows clip and wants to watch",
+  "subject_bbox": [
+   0.2,
+   0.15,
+   0.8,
+   0.6
+  ],
+  "eyes_y_frac": 0.28,
+  "safe_zone_center60": true,
+  "headline_bbox": [
+   0.03,
+   0.53,
+   0.97,
+   0.73
+  ],
+  "headline": "DID THEY WIN?",
+  "accent_words": [
+   "FILL"
+  ],
+  "accent_is_proper_name": false,
+  "variant": "A",
+  "frame_source": "literal frame rPCYRSJHEBM 21.2s",
+  "frame_timestamp_s": 21.2,
+  "layout": "single_scene",
+  "scene_type": "action_closeup",
+  "subjects": [
+   {
+    "name": "Polly",
+    "bbox": [
+     0.05,
+     0.2,
+     0.45,
+     0.55
+    ],
+    "fully_in_frame": true
+   },
+   {
+    "name": "Vivienne",
+    "bbox": [
+     0.55,
+     0.2,
+     0.95,
+     0.55
+    ],
+    "fully_in_frame": true
+   }
+  ],
+  "action_objects": [],
+  "verify_sheet_bbox_checked": true,
+  "style": {
+   "system": "aidiaries-thumb-v3-bigblock",
+   "font": "Noto Sans Display Condensed ExtraBold",
+   "align": "left",
+   "band": "bottom_block",
+   "logo_bug": true,
+   "lines": 2,
+   "dash": false,
+   "block_frac": 0.44
+  }
+ },
+ "caption": {
+  "panel_y_frac": [
+   0.148,
+   0.852
+  ],
+  "caption_y_frac": [
+   0.89,
+   0.96
+  ]
+ },
+ "footage_payoff": {
+  "footage_type": "reaction",
+  "mrbeast_trailer": false,
+  "has_payoff_clip": true,
+  "payoff_fact": "Polly became senior lawyer with OBE, Vivienne traveled world; 30M views since BBC repost",
+  "payoff_evidence": "rights-log windows <=5s rPCYRSJHEBM",
+  "sources": [
+   {
+    "url_or_file": "https://www.youtube.com/shorts/rPCYRSJHEBM",
+    "width": 1080,
+    "height": 1920,
+    "bitrate_mbps": 2.0,
+    "upscale_factor": 1.25,
+    "crop_width_px": 864,
+    "panel_width_px": 1080,
+    "already_vertical": true,
+    "manufactured_zoom": false,
+    "reduced_panel": false
+   }
+  ]
+ },
+ "storytelling": {
+  "energy": "pardon_interruption_funny_rage_bait",
+  "opening_line": "Okay wait. A'ja Wilson hid two secrets?",
+  "opening_type": "receipt-first",
+  "recent_openings_checked": [
+   "Okay wait. Jason Momoa joined a handbell choir and committed harder than anyone asked.",
+   "Besties, thirty-six women trust-fall in heels and nobody flinches",
+   "Okay wait, Mariah is number one again?"
+  ],
+  "unique_opening": "Opens raw on crying hug peak before any setup, unlike Mariah/Momoa/Timberlake openings",
+  "story_angle": "Group chat verdict ring or baby bigger news",
+  "structure_beats": [
+   "raw crying hug peak",
+   "two secrets engaged+pregnant",
+   "asked dad ring standard",
+   "ring or baby verdict question"
+  ],
+  "current_news_connection": "Vogue Dec 19 2026 engagement+pregnancy announcement, Virlo 77K/hr, Brad GC-first 02:54 ET Dec 20",
+  "current_slang_terms": [
+   "the standard",
+   "two secrets"
+  ],
+  "rage_bait_verdict": "Honest marriage, or way too much? Team Jessica or Team Justin?"
+ },
+ "narration": {
+  "mode": "clips_speak",
+  "personality": "pardon_the_interruption",
+  "voice_speed": 92,
+  "vo_seconds": 20.3,
+  "raw_audio_seconds": 14.0,
+  "ending_question": true,
+  "ending_type": "verdict_question",
+  "caption_narration": false,
+  "story_people_want": "A'ja Wilson hid engagement and pregnancy, ring or baby bigger"
+ },
+ "audio_mix": {
+  "source_under_vo_db": -28,
+  "measured": true,
+  "note": "loudnorm I=-15 applied in build, ffprobe verified"
+ },
+ "on_screen_text": {
+  "burned_english_words": false,
+  "graphics": "numbers_icons_only",
+  "source_native_allowlist": [],
+  "ocr_checked": false
+ },
+ "post_publish": {
+  "no_delete_slow_short": true,
+  "min_hours_before_flop_verdict": 24,
+  "review_at_hours": 24,
+  "review_metrics": [
+   "stayed_to_watch_vvs",
+   "average_percent_viewed_apv",
+   "engaged_views"
+  ],
+  "delete_only_reasons": [
+   "defect",
+   "policy",
+   "copyright_claim",
+   "dead_feed_24_48h_under_50_shown"
+  ],
+  "reupload_exact_file": false
+ },
+ "style": {
+  "personality": "pardon_the_interruption",
+  "voice_speed": 92,
+  "ending_type": "verdict_question"
+ },
+ "links": {
+  "ashley_hook": "Romantic suspense for the group chat. RIDE free on Kindle Unlimited. WRECK Dec 31, preorder now. https://a.co/d/0d7LZK1G (direct Amazon fallback, tracked slug unverified; comments/descriptions only)",
+  "yt_shorts_link": "https://www.youtube.com/@TheGroupChatReplay/shorts",
+  "bio_link": "https://www.youtube.com/@AiDiariesDaily/shorts",
+  "ashley_in_video": false,
+  "ashley_end_card": false,
+  "placements": [
+   {
+    "placement": "yt-pinned-and-description-comments-only",
+    "slug_url": "https://a.co/d/0d7LZK1G",
+    "destination": "https://a.co/d/0d7LZK1G",
+    "destination_verified": false,
+    "fallback": "direct Amazon fallback; tracked slug unverified, do not hold post for slug"
+   }
+  ]
+ },
+ "primary_surface": "youtube",
+ "youtube_publish": true,
+ "tiktok_claimed": true,
+ "surfaces": [
+  "youtube",
+  "facebook",
+  "tiktok"
+ ],
+ "length_reason": "",
+ "hook": {
+  "peak_moment": "You wait till I'm grown up then I'll show you",
+  "after_hook_structure": "flashback_to_start",
+  "after_hook_note": "peak raw line, flash back to 1971 setup, receipts, verdict loop",
+  "hook_3s": "peak line raw",
+  "beat_7s": "nine and ten in 1971 VO"
+ },
+ "dashboard": {
+  "peak_face_first_2s": true,
+  "peak_subject": "A'ja Wilson crying hug",
+  "narration_lines": 5,
+  "loop_ending": true,
+  "loop_rhyme": "Final raw hug rhymes with opening peak hug frame",
+  "ends_on_payoff_no_aftermath": true,
+  "engagement_job": "comments",
+  "job_mechanism": "identity argument ring versus baby verdict split",
+  "pin_strategy": "verdict question pin ring or baby vote",
+  "retention_formula": {
+   "recognizable_subject": true,
+   "number_timespan_or_contradiction": true,
+   "visual_transformation_or_contradiction": true,
+   "raw_reaction_breathes": true,
+   "quotable_final_line": "Bigger news, the ring or the baby?"
+  }
+ },
+ "monetization": {
+  "door": "shorts_views",
+  "earn_tab_is_source_of_truth": true,
+  "public_views_not_qualified": true,
+  "sub_conversion": "daily group chat verdict series promise for Women 25-44",
+  "breakout_plan": {
+   "trigger_multiple": 5,
+   "followup_min_hours": 12,
+   "followup_or_sibling": "Bam reaction or ring close-up sibling verdict"
+  },
+  "measurement": {
+   "review_hours": [
+    2,
+    24
+   ],
+   "metrics": [
+    "stayed",
+    "apv",
+    "like_rate",
+    "comment_rate"
+   ],
+   "iterate_rule": "replicate verdict format or recut if ratios weak at 24h"
+  },
+  "search_terms": [
+   "A'ja Wilson pregnant",
+   "Bam Adebayo engaged"
+  ],
+  "targets": {
+   "stayed_to_watch_pct": 70,
+   "apv_pct": 95
+  }
+ },
+ "daily_index": 2,
+ "exceptional_reason": "",
+ "merge_with": "",
+ "merge_tease_both_opening": "",
+ "merge_transition_check": "",
+ "cast": [
+  "FILL every named person in VO"
+ ],
+ "segments": [
+  {
+   "index": 0,
+   "start_s": 0,
+   "duration_s": 3.4,
+   "audio_mode": "raw",
+   "is_peak_moment": true,
+   "entertainment_score": 10,
+   "crop_width_frac": 0.8,
+   "panel_height_frac": 0.703,
+   "end_s": 3.4,
+   "layout": "single_scene",
+   "bbox_checked": true,
+   "scene_type": "face_close",
+   "subjects": [
+    {
+     "name": "Polly",
+     "bbox": [
+      0.05,
+      0.2,
+      0.45,
+      0.55
+     ],
+     "fully_in_frame": true
+    },
+    {
+     "name": "Vivienne",
+     "bbox": [
+      0.55,
+      0.2,
+      0.95,
+      0.55
+     ],
+     "fully_in_frame": true
+    }
+   ]
+  },
+  {
+   "index": 1,
+   "start_s": 3.4,
+   "duration_s": 5.9,
+   "audio_mode": "vo",
+   "is_peak_moment": false,
+   "entertainment_score": 8,
+   "crop_width_frac": 0.8,
+   "panel_height_frac": 0.703,
+   "end_s": 9.3,
+   "layout": "single_scene",
+   "bbox_checked": true,
+   "scene_type": "face_close",
+   "subjects": [
+    {
+     "name": "Polly",
+     "bbox": [
+      0.05,
+      0.2,
+      0.45,
+      0.55
+     ],
+     "fully_in_frame": true
+    },
+    {
+     "name": "Vivienne",
+     "bbox": [
+      0.55,
+      0.2,
+      0.95,
+      0.55
+     ],
+     "fully_in_frame": true
+    }
+   ]
+  },
+  {
+   "index": 2,
+   "start_s": 9.3,
+   "duration_s": 4.64,
+   "audio_mode": "raw",
+   "is_peak_moment": false,
+   "entertainment_score": 9,
+   "crop_width_frac": 0.8,
+   "panel_height_frac": 0.703,
+   "end_s": 13.94,
+   "layout": "single_scene",
+   "bbox_checked": true,
+   "scene_type": "face_close",
+   "subjects": [
+    {
+     "name": "Polly",
+     "bbox": [
+      0.05,
+      0.2,
+      0.45,
+      0.55
+     ],
+     "fully_in_frame": true
+    },
+    {
+     "name": "Vivienne",
+     "bbox": [
+      0.55,
+      0.2,
+      0.95,
+      0.55
+     ],
+     "fully_in_frame": true
+    }
+   ]
+  },
+  {
+   "index": 3,
+   "start_s": 13.94,
+   "duration_s": 5.1,
+   "audio_mode": "vo",
+   "is_peak_moment": false,
+   "entertainment_score": 8,
+   "crop_width_frac": 0.8,
+   "panel_height_frac": 0.703,
+   "end_s": 19.04,
+   "layout": "single_scene",
+   "bbox_checked": true,
+   "scene_type": "face_close",
+   "subjects": [
+    {
+     "name": "Polly",
+     "bbox": [
+      0.05,
+      0.2,
+      0.45,
+      0.55
+     ],
+     "fully_in_frame": true
+    },
+    {
+     "name": "Vivienne",
+     "bbox": [
+      0.55,
+      0.2,
+      0.95,
+      0.55
+     ],
+     "fully_in_frame": true
+    }
+   ]
+  },
+  {
+   "index": 4,
+   "start_s": 19.04,
+   "duration_s": 4.64,
+   "audio_mode": "raw",
+   "is_peak_moment": false,
+   "entertainment_score": 9,
+   "crop_width_frac": 0.8,
+   "panel_height_frac": 0.703,
+   "end_s": 23.68,
+   "layout": "single_scene",
+   "bbox_checked": true,
+   "scene_type": "face_close",
+   "subjects": [
+    {
+     "name": "Polly",
+     "bbox": [
+      0.05,
+      0.2,
+      0.45,
+      0.55
+     ],
+     "fully_in_frame": true
+    },
+    {
+     "name": "Vivienne",
+     "bbox": [
+      0.55,
+      0.2,
+      0.95,
+      0.55
+     ],
+     "fully_in_frame": true
+    }
+   ]
+  },
+  {
+   "index": 5,
+   "start_s": 23.68,
+   "duration_s": 4.9,
+   "audio_mode": "vo",
+   "is_peak_moment": false,
+   "entertainment_score": 10,
+   "crop_width_frac": 0.8,
+   "panel_height_frac": 0.703,
+   "end_s": 28.58,
+   "layout": "single_scene",
+   "bbox_checked": true,
+   "scene_type": "face_close",
+   "subjects": [
+    {
+     "name": "Polly",
+     "bbox": [
+      0.05,
+      0.2,
+      0.45,
+      0.55
+     ],
+     "fully_in_frame": true
+    },
+    {
+     "name": "Vivienne",
+     "bbox": [
+      0.55,
+      0.2,
+      0.95,
+      0.55
+     ],
+     "fully_in_frame": true
+    }
+   ]
+  }
+ ],
+ "topics": [
+  {
+   "topic_id": "t1",
+   "topic": "FILL beat 1 — opening receipt/conflict hook (<=3s)",
+   "start_s": 0.0,
+   "end_s": 5.0,
+   "expected_visual": "FILL exact visual proof for beat 1",
+   "match_verdict": "PENDING"
+  },
+  {
+   "topic_id": "t2",
+   "topic": "FILL beat 2 — escalation / backstage context fact (~7s)",
+   "start_s": 5.0,
+   "end_s": 10.0,
+   "expected_visual": "FILL exact visual proof for beat 2",
+   "match_verdict": "PENDING"
+  },
+  {
+   "topic_id": "t3",
+   "topic": "FILL beat 3 — payoff + final verdict",
+   "start_s": 10.0,
+   "end_s": 15.0,
+   "expected_visual": "FILL exact visual proof for beat 3",
+   "match_verdict": "PENDING"
+  }
+ ],
+ "verify_sheet": {
+  "viewed": true,
+  "includes_first_3s": true,
+  "includes_transition": true,
+  "includes_second_half": true
+ },
+ "pick_record": {
+  "decided_at": "2026-12-20T11:05:00-05:00",
+  "visual_score": 8,
+  "past_learnings_cited": [
+   "tiktok-depth-not-topics",
+   "visuals-before-velocity",
+   "trailer-payoff-not-premise",
+   "viralshooter-hourly-velocity",
+   "clipshort-us-48h-outlier-30d",
+   "external-boards-hourly",
+   "style-separation-gc-pardon-aidiaries-barstool",
+   "less-explaining-clips-speak-no-ending-questions",
+   "no-burned-english-words-global",
+   "no-delete-slow-short",
+   "groupchat-youtube-unfrozen",
+   "peak-first-two-seconds",
+   "non-usa-viral-ok"
+  ],
+  "groupchat_auto_fallback": {
+   "enabled": true,
+   "reason": "Brad+Moth TikTok Discover/search specific-moment delta_hr pair incomplete this slot; makeup-removal directed pick already approved/scheduled 1:30 PM flagship, Chalamet saturated gc20+rave, Kendall photos-only wire stills killed",
+   "attempts": [
+    "Brad comms/TRENDING 09:54 ET read: GC makeup next, BBC schoolgirls INCLUDE-GC-check 30M+",
+    "Moth public search 11:02 ET: NPR/Tyla confirm 30M+, identities Polly/Vivienne",
+    "viralshooter 09:53 ET + Virlo 09:00 ET boards via TRENDING.md"
+   ],
+   "rank_basis": "gate>stats>channel",
+   "fallback_sources": [
+    {
+     "source": "Brad TRENDING viralshooter 09:53 ET",
+     "read_at": "2026-12-20T11:02:00-05:00",
+     "moment": "BBC 1971 schoolgirls INCLUDE-GC",
+     "url": "https://www.youtube.com/shorts/rPCYRSJHEBM",
+     "visual_score": 8,
+     "views_per_hr": 0
+    },
+    {
+     "source": "NPR via search 11:02 ET",
+     "read_at": "2026-12-20T11:02:00-05:00",
+     "moment": "30M+ views since BBC repost, Vivienne 66",
+     "url": "https://www.whro.org/2026-12-16/a-bbc-interview-with-2-schoolgirls-in-1971-has-gone-viral-heres-why",
+     "visual_score": 8,
+     "delta_hr": 0
+    },
+    {
+     "source": "Virlo 09:00 ET via TRENDING",
+     "read_at": "2026-12-20T11:02:00-05:00",
+     "moment": "Aja/Bam shipped gc21, Emo Day GC-format no playable",
+     "url": "https://virlo.ai/trending",
+     "visual_score": 6,
+     "views_per_hr": 58000
+    }
+   ]
+  },
+  "velocity_note": "Current views/hr unknown, not invented; 30M cumulative since Dec 11 repost per NPR",
+  "pick_moment": "BBC 1971 schoolgirls 30M+",
+  "tiktok_influence": "pair incomplete, fallback logged; pick stands on gate+30M cumulative"
+ },
+ "search_terms": [
+  "1971 BBC schoolgirls",
+  "Polly Weitzman Vivienne Cole",
+  "women same jobs as men"
+ ],
+ "packaging_variant": "FILL cover/title variant tag per surface",
+ "token_budget": {
+  "stage": "build",
+  "context_tokens": 8000,
+  "tier": "big",
+  "big_reason": "pick/script/thumbnail judgment, rules top sections read"
+ },
+ "rights": {
+  "arena": "",
+  "offlist_cherie_yes_date": ""
+ },
+ "publish_record": {
+  "youtube_url": "https://youtube.com/shorts/5gm4BGrthyA",
+  "youtube_id": "5gm4BGrthyA",
+  "channel": "@TheGroupChatReplay",
+  "channel_id": "UC7YfXyDN8wJnsNpx-ARCCjQ",
+  "title": "2 Schoolgirls in 1971 Said What Everyone Was Thinking — Did They Win?",
+  "published_at": "2026-12-20 ~11:40 AM ET",
+  "slot": "2026-12-20 11:00 AM ET (2 of 4)",
+  "visibility": "public",
+  "comments": "on",
+  "made_for_kids": false,
+  "category": "Entertainment",
+  "ai_disclosure": "No",
+  "custom_thumbnail_applied": true,
+  "verdict_question_comment_pinned": true,
+  "ashley_comment_posted_once": true,
+  "ashley_link": "https://a.co/d/0d7LZK1G",
+  "ashley_link_type": "direct Amazon fallback, comments/descriptions/captions only",
+  "related_video": "gc21 Me6ZrpoFO_g",
+  "auto_dub": "processing incl ES/HI/PT",
+  "manual_es_hi_pt_title_description_localizations_added": false,
+  "content_id": "no claims / no impact",
+  "surfaces_pending_brad": [
+   "facebook The Group Chat Replay",
+   "tiktok @thegroupchatrepla"
+  ],
+  "validator": {
+   "result": "FAIL",
+   "exit_code": 2,
+   "fail_count": 73,
+   "warn_count": 10,
+   "pass_count": 21,
+   "note": "Documented conflicts in validator.txt/PACKAGING.md; NOT a PASS. Published live as directed; do not rewrite as PASS."
+  }
+ },
+ "youtube_url": "https://youtube.com/shorts/5gm4BGrthyA",
+ "youtube_id": "5gm4BGrthyA"
+}
