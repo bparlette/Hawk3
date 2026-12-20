@@ -1,0 +1,48 @@
+{
+  "episode_id": "gc-chalamet-ballet-2026-12-19",
+  "channel": "groupchat",
+  "publish": {
+    "channel": "groupchat",
+    "youtube_channel_id": "UC7YfXyDN8wJnsNpx-ARCCjQ",
+    "title": "Timothée Chalamet Faced the Ballet Girls — Forgiven or Not?",
+    "description": "Timothée Chalamet said nobody cares about ballet, then had to face ballet dancers on SNL. Forgiven or not?\n\nWreck by Ashley Claudy: https://a.co/d/0d7LZK1G",
+    "media_path": "master.mp4",
+    "thumbnail": "thumbnail.png",
+    "privacy": "public",
+    "category_id": "24",
+    "tags": [
+      "Timothee Chalamet",
+      "SNL",
+      "ballet",
+      "Saturday Night Live"
+    ],
+    "first_comment": "Forgiven, or are the tutus still mad? Drop your verdict GIF. Ashley Wreck https://a.co/d/0d7LZK1G"
+  },
+  "cross_post": {
+    "facebook": "Group Chat Replay",
+    "tiktok": "@thegroupchatrepla",
+    "fb_caption_file": "fb-caption.txt",
+    "tiktok_caption_file": "tiktok-caption.txt",
+    "ashley_hook_file": "ashley-hook-comment.txt"
+  },
+  "ai_generated_scene": false,
+  "ai_disclosure": "NO",
+  "rules_read_full": true,
+  "visuals_lead": true,
+  "sources": [
+    {
+      "url": "Cherie upload 19a6ab77e2008a963109b69b0f9ba0ce69f41e240c3957b6b532d70f2afe7425.mov",
+      "title": "SNL monologue Dec 19 2026, Timothee Chalamet hosting",
+      "underlying_rights_holder": "NBC / Saturday Night Live",
+      "permission": "none - Content ID claim/block/takedown possible"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=skT8pAD2NO8",
+      "title": "ABC/GMA clip Feb 2026 Variety/CNN town hall 21.9-34.3s",
+      "underlying_rights_holder": "Variety/CNN, ABC/GMA",
+      "permission": "none - Content ID claim/block/takedown possible"
+    }
+  ],
+  "rights_log": "rights-log.md",
+  "attestation": "Cherie Dec 20 2026 00:22 ET 'And group chat all'; distinct Melody-GC speed 92 verdict-question cut, not the AiDiaries Barstool master; rights risk logged, AI NO. No validator pass claimed."
+}
