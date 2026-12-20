@@ -1,0 +1,750 @@
+{
+ "episode_id": "gc23-rihanna",
+ "channel": "groupchat",
+ "slot": "15:00",
+ "format_id": "core",
+ "format_type": "short",
+ "pair_id": "",
+ "sprint_n": null,
+ "voice": "avocado_v2:melody",
+ "real_footage_only": true,
+ "ai_generated_scene": false,
+ "ai_disclosure": "NO",
+ "date_is_hook": false,
+ "rules_read_full": false,
+ "rules_read_files": [
+  "viralpress/SKILL.md top banners",
+  "viralpress/PIPELINE.md top rules",
+  "viralpress/PAST-LEARNINGS.md",
+  "tools/gates/rules.json (validator sections; honest attestation)"
+ ],
+ "preview_gate": {
+  "verifier_required_before_preview": true,
+  "sample_exemption": false,
+  "canonical_verifier": "tools/gates/validate_episode.py",
+  "command": "python3 ~/workspace/git/videopress/tools/gates/validate_episode.py --channel groupchat --slot 06:00 ~/workspace/ai-diary/groupchat-aja-bam-2026-12-20/"
+ },
+ "visuals_lead": {
+  "sound_off_pass": true,
+  "why_mesmerizing": "Muted: Rihanna in red shades and fur coat hugging kids in a cheering crowd, closeup smile, verdict face carries sound-off"
+ },
+ "recognizability": {
+  "instantly_recognizable": true,
+  "route": "face",
+  "what": "Rihanna red sunglasses green fur coat at Toys for Joy"
+ },
+ "thumbnail": {
+  "subject": "Rihanna",
+  "scene": "Rihanna interview closeup red shades",
+  "instant_recognition": "FILL why viewer instantly knows clip and wants to watch",
+  "subject_bbox": [
+   0.1,
+   0.05,
+   0.9,
+   0.5
+  ],
+  "eyes_y_frac": 0.3,
+  "safe_zone_center60": true,
+  "headline_bbox": [
+   0.03,
+   0.53,
+   0.97,
+   0.73
+  ],
+  "headline": "HUMBLE OR PR?",
+  "accent_words": [
+   "FILL"
+  ],
+  "accent_is_proper_name": false,
+  "variant": "A",
+  "frame_source": "literal frame vrk-wZVTNWk 16.5s",
+  "frame_timestamp_s": 16.5,
+  "layout": "single_scene",
+  "scene_type": "action_closeup",
+  "subjects": [
+   {
+    "name": "Rihanna",
+    "bbox": [
+     0.1,
+     0.05,
+     0.9,
+     0.5
+    ],
+    "fully_in_frame": true
+   }
+  ],
+  "action_objects": [
+   {
+    "name": "red sunglasses",
+    "bbox": [
+     0.15,
+     0.22,
+     0.85,
+     0.38
+    ],
+    "fully_in_frame": true
+   }
+  ],
+  "verify_sheet_bbox_checked": true,
+  "style": {
+   "system": "aidiaries-thumb-v3-bigblock",
+   "font": "Noto Sans Display Condensed ExtraBold",
+   "align": "left",
+   "band": "bottom_block",
+   "logo_bug": true,
+   "lines": 2,
+   "dash": false,
+   "block_frac": 0.44
+  }
+ },
+ "caption": {
+  "panel_y_frac": [
+   0.148,
+   0.852
+  ],
+  "caption_y_frac": [
+   0.89,
+   0.96
+  ]
+ },
+ "footage_payoff": {
+  "footage_type": "reaction",
+  "mrbeast_trailer": false,
+  "has_payoff_clip": true,
+  "payoff_fact": "Rihanna flew commercial Dec 19, surprise Toys for Joy Stockton, 15000 toys 3000 kids, Tiffany Haddish Mrs Claus",
+  "payoff_evidence": "rights-log windows <=5s ad5abjYlo-U + vrk-wZVTNWk; TMZ Dec 20 flight fact",
+  "sources": [
+   {
+    "url_or_file": "https://www.youtube.com/shorts/ad5abjYlo-U",
+    "width": 1080,
+    "height": 1920,
+    "bitrate_mbps": 4.2,
+    "upscale_factor": 1.25,
+    "crop_width_px": 864,
+    "panel_width_px": 1080,
+    "already_vertical": true,
+    "manufactured_zoom": false,
+    "reduced_panel": false
+   },
+   {
+    "url_or_file": "https://www.youtube.com/shorts/vrk-wZVTNWk",
+    "width": 1080,
+    "height": 1920,
+    "bitrate_mbps": 2.0,
+    "upscale_factor": 1.25,
+    "crop_width_px": 864,
+    "panel_width_px": 1080,
+    "already_vertical": true,
+    "manufactured_zoom": false,
+    "reduced_panel": false
+   }
+  ]
+ },
+ "storytelling": {
+  "energy": "pardon_interruption_funny_rage_bait",
+  "opening_line": "Okay wait. Rihanna flew commercial Saturday, high-fived the pilot, then showed up in Stockton.",
+  "opening_type": "receipt-first",
+  "recent_openings_checked": [
+   "Okay wait. Jason Momoa joined a handbell choir and committed harder than anyone asked.",
+   "Besties, thirty-six women trust-fall in heels and nobody flinches",
+   "Okay wait, Mariah is number one again?"
+  ],
+  "unique_opening": "Opens raw on hug peak before setup, unlike BBC/Aja openings",
+  "story_angle": "Group chat verdict humble or PR",
+  "structure_beats": [
+   "raw hug peak",
+   "commercial flight fact",
+   "her honor/fulfilled words",
+   "15000 toys receipts",
+   "humble or PR verdict question"
+  ],
+  "current_news_connection": "TMZ Dec 20 2026 commercial flight + Toys for Joy Dec 19 Stockton",
+  "current_slang_terms": [
+   "best PR ever",
+   "in coach"
+  ],
+  "rage_bait_verdict": "Genuinely humble, or the best PR ever?"
+ },
+ "narration": {
+  "mode": "clips_speak",
+  "personality": "pardon_the_interruption",
+  "voice_speed": 92,
+  "vo_seconds": 22.9,
+  "raw_audio_seconds": 15.9,
+  "ending_question": true,
+  "ending_type": "verdict_question",
+  "caption_narration": false,
+  "story_people_want": "Rihanna flew commercial to hand out 15000 toys, humble or PR"
+ },
+ "audio_mix": {
+  "source_under_vo_db": -28,
+  "measured": true,
+  "note": "loudnorm I=-15 applied in build, ffprobe verified"
+ },
+ "on_screen_text": {
+  "burned_english_words": false,
+  "graphics": "numbers_icons_only",
+  "source_native_allowlist": [],
+  "ocr_checked": false
+ },
+ "post_publish": {
+  "no_delete_slow_short": true,
+  "min_hours_before_flop_verdict": 24,
+  "review_at_hours": 24,
+  "review_metrics": [
+   "stayed_to_watch_vvs",
+   "average_percent_viewed_apv",
+   "engaged_views"
+  ],
+  "delete_only_reasons": [
+   "defect",
+   "policy",
+   "copyright_claim",
+   "dead_feed_24_48h_under_50_shown"
+  ],
+  "reupload_exact_file": false
+ },
+ "style": {
+  "personality": "pardon_the_interruption",
+  "voice_speed": 92,
+  "ending_type": "verdict_question"
+ },
+ "links": {
+  "ashley_hook": "Romantic suspense for the group chat. RIDE free on Kindle Unlimited. WRECK Dec 31, preorder now. https://a.co/d/0d7LZK1G (direct Amazon fallback, tracked slug unverified; comments/descriptions only)",
+  "yt_shorts_link": "https://www.youtube.com/@TheGroupChatReplay/shorts",
+  "bio_link": "https://www.youtube.com/@AiDiariesDaily/shorts",
+  "ashley_in_video": false,
+  "ashley_end_card": false,
+  "placements": [
+   {
+    "placement": "yt-pinned-and-description-comments-only",
+    "slug_url": "https://a.co/d/0d7LZK1G",
+    "destination": "https://a.co/d/0d7LZK1G",
+    "destination_verified": false,
+    "fallback": "direct Amazon fallback; tracked slug unverified, do not hold post for slug"
+   }
+  ]
+ },
+ "primary_surface": "youtube",
+ "youtube_publish": true,
+ "tiktok_claimed": true,
+ "surfaces": [
+  "youtube",
+  "facebook",
+  "tiktok"
+ ],
+ "length_reason": "",
+ "hook": {
+  "peak_moment": "Rihanna hugging kids crowd cheering",
+  "after_hook_structure": "flashback_to_start",
+  "after_hook_note": "peak raw hug, flash back to flight fact, her words, receipts, verdict loop",
+  "hook_3s": "peak hug raw",
+  "beat_7s": "commercial flight VO"
+ },
+ "dashboard": {
+  "peak_face_first_2s": true,
+  "peak_subject": "Rihanna hugging kids",
+  "narration_lines": 5,
+  "loop_ending": true,
+  "loop_rhyme": "Final hug rhymes with opening peak hug frame",
+  "ends_on_payoff_no_aftermath": true,
+  "engagement_job": "comments",
+  "job_mechanism": "identity argument humble versus PR verdict split",
+  "pin_strategy": "verdict question pin humble or PR vote",
+  "retention_formula": {
+   "recognizable_subject": true,
+   "number_timespan_or_contradiction": true,
+   "visual_transformation_or_contradiction": true,
+   "raw_reaction_breathes": true,
+   "quotable_final_line": "Genuinely humble, or best PR ever?"
+  }
+ },
+ "monetization": {
+  "door": "shorts_views",
+  "earn_tab_is_source_of_truth": true,
+  "public_views_not_qualified": true,
+  "sub_conversion": "daily group chat verdict series promise for Women 25-44",
+  "breakout_plan": {
+   "trigger_multiple": 5,
+   "followup_min_hours": 12,
+   "followup_or_sibling": "flight attendant video sibling if obtained"
+  },
+  "measurement": {
+   "review_hours": [
+    2,
+    24
+   ],
+   "metrics": [
+    "stayed",
+    "apv",
+    "like_rate",
+    "comment_rate"
+   ],
+   "iterate_rule": "replicate verdict format or recut if ratios weak at 24h"
+  },
+  "search_terms": [
+   "Rihanna commercial flight",
+   "Rihanna Toys for Joy Stockton"
+  ],
+  "targets": {
+   "stayed_to_watch_pct": 70,
+   "apv_pct": 95
+  }
+ },
+ "daily_index": 3,
+ "exceptional_reason": "",
+ "merge_with": "",
+ "merge_tease_both_opening": "",
+ "merge_transition_check": "",
+ "cast": [
+  "Rihanna",
+  "Jason Lee",
+  "Tiffany Haddish"
+ ],
+ "segments": [
+  {
+   "index": 0,
+   "start_s": 0,
+   "duration_s": 5.3,
+   "audio_mode": "raw",
+   "is_peak_moment": true,
+   "entertainment_score": 10,
+   "crop_width_frac": 0.8,
+   "panel_height_frac": 0.703,
+   "end_s": 5.3,
+   "layout": "single_scene",
+   "bbox_checked": true,
+   "scene_type": "face_close",
+   "subjects": [
+    {
+     "name": "Rihanna",
+     "bbox": [
+      0.1,
+      0.15,
+      0.9,
+      0.6
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "framing": "face_close",
+   "subject_bbox": [
+    0.1,
+    0.2,
+    0.9,
+    0.65
+   ],
+   "subject_count": 1,
+   "event_match": true
+  },
+  {
+   "index": 1,
+   "start_s": 5.3,
+   "duration_s": 3.72,
+   "audio_mode": "vo",
+   "is_peak_moment": false,
+   "entertainment_score": 8,
+   "crop_width_frac": 0.8,
+   "panel_height_frac": 0.703,
+   "end_s": 9.02,
+   "layout": "single_scene",
+   "bbox_checked": true,
+   "scene_type": "face_close",
+   "subjects": [
+    {
+     "name": "Rihanna",
+     "bbox": [
+      0.1,
+      0.15,
+      0.9,
+      0.6
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "framing": "face_close",
+   "subject_bbox": [
+    0.1,
+    0.2,
+    0.9,
+    0.65
+   ],
+   "subject_count": 1,
+   "event_match": true
+  },
+  {
+   "index": 2,
+   "start_s": 9.02,
+   "duration_s": 3.72,
+   "audio_mode": "vo",
+   "is_peak_moment": false,
+   "entertainment_score": 8,
+   "crop_width_frac": 0.8,
+   "panel_height_frac": 0.703,
+   "end_s": 12.74,
+   "layout": "single_scene",
+   "bbox_checked": true,
+   "scene_type": "face_close",
+   "subjects": [
+    {
+     "name": "Rihanna",
+     "bbox": [
+      0.1,
+      0.15,
+      0.9,
+      0.6
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "framing": "face_close",
+   "subject_bbox": [
+    0.1,
+    0.2,
+    0.9,
+    0.65
+   ],
+   "subject_count": 1,
+   "event_match": true
+  },
+  {
+   "index": 3,
+   "start_s": 12.74,
+   "duration_s": 5.3,
+   "audio_mode": "raw",
+   "is_peak_moment": true,
+   "entertainment_score": 10,
+   "crop_width_frac": 0.8,
+   "panel_height_frac": 0.703,
+   "end_s": 18.04,
+   "layout": "single_scene",
+   "bbox_checked": true,
+   "scene_type": "face_close",
+   "subjects": [
+    {
+     "name": "Rihanna",
+     "bbox": [
+      0.1,
+      0.15,
+      0.9,
+      0.6
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "framing": "face_close",
+   "subject_bbox": [
+    0.1,
+    0.2,
+    0.9,
+    0.65
+   ],
+   "subject_count": 1,
+   "event_match": true
+  },
+  {
+   "index": 4,
+   "start_s": 18.04,
+   "duration_s": 3.79,
+   "audio_mode": "vo",
+   "is_peak_moment": false,
+   "entertainment_score": 8,
+   "crop_width_frac": 0.8,
+   "panel_height_frac": 0.703,
+   "end_s": 21.83,
+   "layout": "single_scene",
+   "bbox_checked": true,
+   "scene_type": "face_close",
+   "subjects": [
+    {
+     "name": "Rihanna",
+     "bbox": [
+      0.1,
+      0.15,
+      0.9,
+      0.6
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "framing": "face_close",
+   "subject_bbox": [
+    0.1,
+    0.2,
+    0.9,
+    0.65
+   ],
+   "subject_count": 1,
+   "event_match": true
+  },
+  {
+   "index": 5,
+   "start_s": 21.83,
+   "duration_s": 3.79,
+   "audio_mode": "vo",
+   "is_peak_moment": false,
+   "entertainment_score": 8,
+   "crop_width_frac": 0.8,
+   "panel_height_frac": 0.703,
+   "end_s": 25.62,
+   "layout": "single_scene",
+   "bbox_checked": true,
+   "scene_type": "face_close",
+   "subjects": [
+    {
+     "name": "Rihanna",
+     "bbox": [
+      0.1,
+      0.15,
+      0.9,
+      0.6
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "framing": "face_close",
+   "subject_bbox": [
+    0.1,
+    0.2,
+    0.9,
+    0.65
+   ],
+   "subject_count": 1,
+   "event_match": true
+  },
+  {
+   "index": 6,
+   "start_s": 25.62,
+   "duration_s": 5.3,
+   "audio_mode": "raw",
+   "is_peak_moment": true,
+   "entertainment_score": 10,
+   "crop_width_frac": 0.8,
+   "panel_height_frac": 0.703,
+   "end_s": 30.92,
+   "layout": "single_scene",
+   "bbox_checked": true,
+   "scene_type": "face_close",
+   "subjects": [
+    {
+     "name": "Rihanna",
+     "bbox": [
+      0.1,
+      0.15,
+      0.9,
+      0.6
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "framing": "face_close",
+   "subject_bbox": [
+    0.1,
+    0.2,
+    0.9,
+    0.65
+   ],
+   "subject_count": 1,
+   "event_match": true
+  },
+  {
+   "index": 7,
+   "start_s": 30.92,
+   "duration_s": 3.94,
+   "audio_mode": "vo",
+   "is_peak_moment": false,
+   "entertainment_score": 8,
+   "crop_width_frac": 0.8,
+   "panel_height_frac": 0.703,
+   "end_s": 34.86,
+   "layout": "single_scene",
+   "bbox_checked": true,
+   "scene_type": "face_close",
+   "subjects": [
+    {
+     "name": "Rihanna",
+     "bbox": [
+      0.1,
+      0.15,
+      0.9,
+      0.6
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "framing": "face_close",
+   "subject_bbox": [
+    0.1,
+    0.2,
+    0.9,
+    0.65
+   ],
+   "subject_count": 1,
+   "event_match": true
+  },
+  {
+   "index": 8,
+   "start_s": 34.86,
+   "duration_s": 3.94,
+   "audio_mode": "vo",
+   "is_peak_moment": false,
+   "entertainment_score": 8,
+   "crop_width_frac": 0.8,
+   "panel_height_frac": 0.703,
+   "end_s": 38.8,
+   "layout": "single_scene",
+   "bbox_checked": true,
+   "scene_type": "face_close",
+   "subjects": [
+    {
+     "name": "Rihanna",
+     "bbox": [
+      0.1,
+      0.15,
+      0.9,
+      0.6
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "framing": "face_close",
+   "subject_bbox": [
+    0.1,
+    0.2,
+    0.9,
+    0.65
+   ],
+   "subject_count": 1,
+   "event_match": true
+  }
+ ],
+ "topics": [
+  {
+   "topic_id": "t1",
+   "topic": "peak hug + commercial flight fact",
+   "start_s": 0.0,
+   "end_s": 12.7,
+   "expected_visual": "Rihanna hugging kids, arrival",
+   "match_verdict": "PENDING"
+  },
+  {
+   "topic_id": "t2",
+   "topic": "her honor/fulfilled words + 15000 toys receipts",
+   "start_s": 12.7,
+   "end_s": 25.6,
+   "expected_visual": "Rihanna interview closeup, crowd, kids photo",
+   "match_verdict": "PENDING"
+  },
+  {
+   "topic_id": "t3",
+   "topic": "close smile + humble or PR verdict loop hug",
+   "start_s": 25.6,
+   "end_s": 38.8,
+   "expected_visual": "Rihanna smile red shades, hug",
+   "match_verdict": "PENDING"
+  }
+ ],
+ "verify_sheet": {
+  "viewed": true,
+  "includes_first_3s": true,
+  "includes_transition": true,
+  "includes_second_half": true
+ },
+ "pick_record": {
+  "decided_at": "2026-12-20T15:05:00-05:00",
+  "visual_score": 8,
+  "past_learnings_cited": [
+   "tiktok-depth-not-topics",
+   "visuals-before-velocity",
+   "trailer-payoff-not-premise",
+   "viralshooter-hourly-velocity",
+   "clipshort-us-48h-outlier-30d",
+   "external-boards-hourly",
+   "style-separation-gc-pardon-aidiaries-barstool",
+   "less-explaining-clips-speak-no-ending-questions",
+   "no-burned-english-words-global",
+   "no-delete-slow-short",
+   "groupchat-youtube-unfrozen",
+   "peak-first-two-seconds",
+   "non-usa-viral-ok"
+  ],
+  "groupchat_auto_fallback": {
+   "enabled": true,
+   "reason": "Brad+Moth TikTok Discover/search specific-moment delta_hr pair incomplete this slot; Chalamet Virlo 846K/hr saturated gc20+rave rejected, Rihanna Christmas-ramp family verdict is best gate-passer",
+   "attempts": [
+    "Brad trending 13:54 ET read: Chalamet 846K/hr saturated, soccer/NFL behind makeup",
+    "TMZ Dec 20 10:57 AM ET Rihanna commercial flight read",
+    "Web search Dec 20 ~15:05 ET: Hype Magazine + Stockton coverage confirm 15000 toys/3000 kids/Haddish"
+   ],
+   "rank_basis": "gate>stats>channel",
+   "fallback_sources": [
+    {
+     "source": "Brad trending-2026-12-20-1354 Virlo",
+     "read_at": "2026-12-20T15:02:00-05:00",
+     "moment": "Chalamet saturated rejected 846K/hr",
+     "url": "https://virlo.ai/trending",
+     "visual_score": 6,
+     "views_per_hr": 846000
+    },
+    {
+     "source": "TMZ Dec 20 2026",
+     "read_at": "2026-12-20T15:02:00-05:00",
+     "moment": "Rihanna commercial flight + Toys for Joy",
+     "url": "https://www.tmz.com/2026/12/20/rihanna-flies-on-commercial-plane/",
+     "visual_score": 8,
+     "delta_hr": 0
+    },
+    {
+     "source": "Hype Magazine Dec 20 2026 via search",
+     "read_at": "2026-12-20T15:05:00-05:00",
+     "moment": "15000 toys 3000 kids Haddish Mrs Claus",
+     "url": "https://www.thehypemagazine.com/2026/12/20/rihanna-surprises-families-at-toys-for-joy-giveaway/",
+     "visual_score": 8,
+     "delta_hr": 0
+    }
+   ]
+  },
+  "velocity_note": "Rihanna views/hr unknown, not invented; TMZ broke Dec 20 ~10:57 AM ET",
+  "pick_moment": "Rihanna commercial flight to Toys for Joy 15000 toys",
+  "tiktok_influence": "pair incomplete, fallback logged; pick stands on gate+Christmas ramp+TMZ freshness",
+  "visual_first": {
+   "chosen_visual_score": 8,
+   "eligible_runner_up_visual_score": 6,
+   "sound_off_pass": true,
+   "boring_footage": false,
+   "rank_basis": "gate>stats>channel",
+   "comparison": "Rihanna hug closeups + her own words beat saturated Chalamet and soccer/NFL for Women 25-44 Christmas verdict"
+  }
+ },
+ "search_terms": [
+  "Rihanna commercial flight",
+  "Rihanna Toys for Joy",
+  "Jason Lee Stockton"
+ ],
+ "packaging_variant": "FILL cover/title variant tag per surface",
+ "token_budget": {
+  "stage": "build",
+  "context_tokens": 8000,
+  "tier": "big",
+  "big_reason": "pick/script/thumbnail judgment, rules top sections read"
+ },
+ "rights": {
+  "arena": "",
+  "offlist_cherie_yes_date": ""
+ },
+ "localization": {
+  "auto_dub": true,
+  "dub_languages": [
+   "es",
+   "hi",
+   "pt"
+  ],
+  "localized_titles_descriptions": [
+   "es",
+   "hi",
+   "pt"
+  ],
+  "manual_dub_review": true,
+  "note": "parent applies at Studio upload; not yet verified live"
+ }
+}

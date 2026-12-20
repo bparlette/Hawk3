@@ -1,0 +1,127 @@
+FINAL VERIFY: FAIL (.) — 53 fail(s), 7 warn(s)
+  PREVIEW & PUBLISH BLOCKED — NO EXEMPTIONS (PASS required before ANY preview, sample, bake-off, or 'just showing Cherie' is shown. Zero exemptions.)
+
+=== FAILS (Preview, Sample & Publish BLOCKED) ===
+  [FAIL] thumbnail: action_object 'red sunglasses' visible must be true
+         Rule: Literal screenshot from finished video, single scene, big-block colored words bottom-anchored ending by y=0.80 (center-60% safe zone). (THUMBNAILS-AND-FRAMING.md)
+  [FAIL] thumbnail: white headline letters too small (frac 0.038) — words must be huge and fill bottom block
+         Rule: Literal screenshot from finished video, single scene, big-block colored words bottom-anchored ending by y=0.80 (center-60% safe zone). (THUMBNAILS-AND-FRAMING.md)
+  [FAIL] thumbnail: red logo pill not detected bottom-left in block
+         Rule: Literal screenshot from finished video, single scene, big-block colored words bottom-anchored ending by y=0.80 (center-60% safe zone). (THUMBNAILS-AND-FRAMING.md)
+  [FAIL] youtube_features: manifest.youtube_features{} required — Research watched/outlier, Ask Studio draft, Insights 2h/24h, cluster wiring, weak-no-rescue, Hype corrected [youtube-features-full-advantage]
+         Rule: Research first (watched-by-my-viewers + outlier score; articles never Research), Ask Studio draft check BEFORE scheduling, Insights judged 2h+24h on stayed/APV/engaged/unique/traffic/co-view never public views alone, best videos cluster-wired (related+GIF pin+ES/HI/PT+auto-dub), weak videos NOT rescued by features, Hype corrected YPP long-form <=7d only (Shorts/pre-YPP ineligible, no ask), GIF pin, co-views public-only, Promotions free-only. (Cherie Dec 19 2026 Creator Roundup dashboards hard rules)
+  [FAIL] pick: pick_record.viralshooter_read{} required: ViralShooter hourly last-12h Shorts views/hr read <=70m, filtered pass/kill (viralshooter.com/trending-youtube-shorts; Cherie Dec 16 2026)
+         Rule: pick_record required: Brad+Moth TikTok Discover/Search numeric delta_hr <=70m, ViralShooter, Clip-Short, 7 external boards, mandatory past learnings, 5th-video links. (tiktok-depth-not-topics / Hard Rule #3)
+  [FAIL] pick: pick_record.clipshort_read{} required: Clip-Short US last-48h Shorts read <=70m, filtered pass/kill, outlier_ratio_30d primary (clip-short.com/trending/youtube-shorts-today/united-states)
+         Rule: pick_record required: Brad+Moth TikTok Discover/Search numeric delta_hr <=70m, ViralShooter, Clip-Short, 7 external boards, mandatory past learnings, 5th-video links. (tiktok-depth-not-topics / Hard Rule #3)
+  [FAIL] pick: pick_record.external_boards[] required: Revid/Vosscore/Trenmo/Sorsa/Throk/SortViral/Eden hourly reads <=70m, pass/kill filtered (Cherie Dec 16 2026); free-limit/unavailable needs explicit reason
+         Rule: pick_record required: Brad+Moth TikTok Discover/Search numeric delta_hr <=70m, ViralShooter, Clip-Short, 7 external boards, mandatory past learnings, 5th-video links. (tiktok-depth-not-topics / Hard Rule #3)
+  [FAIL] pick: pick_record.external_boards missing board 'revid' — all seven hourly
+         Rule: pick_record required: Brad+Moth TikTok Discover/Search numeric delta_hr <=70m, ViralShooter, Clip-Short, 7 external boards, mandatory past learnings, 5th-video links. (tiktok-depth-not-topics / Hard Rule #3)
+  [FAIL] pick: pick_record.external_boards missing board 'vosscore' — all seven hourly
+         Rule: pick_record required: Brad+Moth TikTok Discover/Search numeric delta_hr <=70m, ViralShooter, Clip-Short, 7 external boards, mandatory past learnings, 5th-video links. (tiktok-depth-not-topics / Hard Rule #3)
+  [FAIL] pick: pick_record.external_boards missing board 'trenmo' — all seven hourly
+         Rule: pick_record required: Brad+Moth TikTok Discover/Search numeric delta_hr <=70m, ViralShooter, Clip-Short, 7 external boards, mandatory past learnings, 5th-video links. (tiktok-depth-not-topics / Hard Rule #3)
+  [FAIL] pick: pick_record.external_boards missing board 'sorsa' — all seven hourly
+         Rule: pick_record required: Brad+Moth TikTok Discover/Search numeric delta_hr <=70m, ViralShooter, Clip-Short, 7 external boards, mandatory past learnings, 5th-video links. (tiktok-depth-not-topics / Hard Rule #3)
+  [FAIL] pick: pick_record.external_boards missing board 'throk' — all seven hourly
+         Rule: pick_record required: Brad+Moth TikTok Discover/Search numeric delta_hr <=70m, ViralShooter, Clip-Short, 7 external boards, mandatory past learnings, 5th-video links. (tiktok-depth-not-topics / Hard Rule #3)
+  [FAIL] pick: pick_record.external_boards missing board 'sortviral' — all seven hourly
+         Rule: pick_record required: Brad+Moth TikTok Discover/Search numeric delta_hr <=70m, ViralShooter, Clip-Short, 7 external boards, mandatory past learnings, 5th-video links. (tiktok-depth-not-topics / Hard Rule #3)
+  [FAIL] pick: pick_record.external_boards missing board 'eden' — all seven hourly
+         Rule: pick_record required: Brad+Moth TikTok Discover/Search numeric delta_hr <=70m, ViralShooter, Clip-Short, 7 external boards, mandatory past learnings, 5th-video links. (tiktok-depth-not-topics / Hard Rule #3)
+  [FAIL] rules: manifest.rules_read_full must be true — top-rules banner + PIPELINE top rules + PAST-LEARNINGS + rules.json read IN FULL every pick/production; diffs only comms/stats/logs
+         Rule: rules (rules.json)
+  [FAIL] payoff: footage_payoff.sources[0] upscale 1.25x > 1.15x cap — way too zoomed in (ep87 was 1.30-1.94x); use a wider crop/smaller panel or kill
+         Rule: payoff (rules.json)
+  [FAIL] payoff: footage_payoff.sources[0] panel 1080px from 864px crop = 1.25x upscale > 1.15x cap
+         Rule: payoff (rules.json)
+  [FAIL] payoff: footage_payoff.sources[1] upscale 1.25x > 1.15x cap — way too zoomed in (ep87 was 1.30-1.94x); use a wider crop/smaller panel or kill
+         Rule: payoff (rules.json)
+  [FAIL] payoff: footage_payoff.sources[1] panel 1080px from 864px crop = 1.25x upscale > 1.15x cap
+         Rule: payoff (rules.json)
+  [FAIL] video-framing: segments[0] 0-5.3s: top banner height 0.18 (pixel-measured) — banner eats the action
+         Rule: Every video segment held to thumbnail standard: single scene, large centered subjects with context, no split-screen seams. (THUMBNAILS-AND-FRAMING.md / Dec 17 2026)
+  [FAIL] video-framing: segments[0] 0-5.3s: subject 'Rihanna' bbox top 0.15 under measured top banner 0.18
+         Rule: Every video segment held to thumbnail standard: single scene, large centered subjects with context, no split-screen seams. (THUMBNAILS-AND-FRAMING.md / Dec 17 2026)
+  [FAIL] video-framing: segments[1] 5.3-9.02s: top banner height 0.18 (pixel-measured) — banner eats the action
+         Rule: Every video segment held to thumbnail standard: single scene, large centered subjects with context, no split-screen seams. (THUMBNAILS-AND-FRAMING.md / Dec 17 2026)
+  [FAIL] video-framing: segments[1] 5.3-9.02s: subject 'Rihanna' bbox top 0.15 under measured top banner 0.18
+         Rule: Every video segment held to thumbnail standard: single scene, large centered subjects with context, no split-screen seams. (THUMBNAILS-AND-FRAMING.md / Dec 17 2026)
+  [FAIL] video-framing: segments[2] 9.02-12.74s: top banner height 0.18 (pixel-measured) — banner eats the action
+         Rule: Every video segment held to thumbnail standard: single scene, large centered subjects with context, no split-screen seams. (THUMBNAILS-AND-FRAMING.md / Dec 17 2026)
+  [FAIL] video-framing: segments[2] 9.02-12.74s: subject 'Rihanna' bbox top 0.15 under measured top banner 0.18
+         Rule: Every video segment held to thumbnail standard: single scene, large centered subjects with context, no split-screen seams. (THUMBNAILS-AND-FRAMING.md / Dec 17 2026)
+  [FAIL] video-framing: segments[3] 12.74-18.04s: top banner height 0.18 (pixel-measured) — banner eats the action
+         Rule: Every video segment held to thumbnail standard: single scene, large centered subjects with context, no split-screen seams. (THUMBNAILS-AND-FRAMING.md / Dec 17 2026)
+  [FAIL] video-framing: segments[3] 12.74-18.04s: subject 'Rihanna' bbox top 0.15 under measured top banner 0.18
+         Rule: Every video segment held to thumbnail standard: single scene, large centered subjects with context, no split-screen seams. (THUMBNAILS-AND-FRAMING.md / Dec 17 2026)
+  [FAIL] video-framing: segments[4] 18.04-21.83s: top banner height 0.18 (pixel-measured) — banner eats the action
+         Rule: Every video segment held to thumbnail standard: single scene, large centered subjects with context, no split-screen seams. (THUMBNAILS-AND-FRAMING.md / Dec 17 2026)
+  [FAIL] video-framing: segments[4] 18.04-21.83s: subject 'Rihanna' bbox top 0.15 under measured top banner 0.18
+         Rule: Every video segment held to thumbnail standard: single scene, large centered subjects with context, no split-screen seams. (THUMBNAILS-AND-FRAMING.md / Dec 17 2026)
+  [FAIL] video-framing: segments[5] 21.83-25.62s: top banner height 0.18 (pixel-measured) — banner eats the action
+         Rule: Every video segment held to thumbnail standard: single scene, large centered subjects with context, no split-screen seams. (THUMBNAILS-AND-FRAMING.md / Dec 17 2026)
+  [FAIL] video-framing: segments[5] 21.83-25.62s: subject 'Rihanna' bbox top 0.15 under measured top banner 0.18
+         Rule: Every video segment held to thumbnail standard: single scene, large centered subjects with context, no split-screen seams. (THUMBNAILS-AND-FRAMING.md / Dec 17 2026)
+  [FAIL] video-framing: segments[6] 25.62-30.92s: top banner height 0.18 (pixel-measured) — banner eats the action
+         Rule: Every video segment held to thumbnail standard: single scene, large centered subjects with context, no split-screen seams. (THUMBNAILS-AND-FRAMING.md / Dec 17 2026)
+  [FAIL] video-framing: segments[6] 25.62-30.92s: subject 'Rihanna' bbox top 0.15 under measured top banner 0.18
+         Rule: Every video segment held to thumbnail standard: single scene, large centered subjects with context, no split-screen seams. (THUMBNAILS-AND-FRAMING.md / Dec 17 2026)
+  [FAIL] video-framing: segments[7] 30.92-34.86s: top banner height 0.18 (pixel-measured) — banner eats the action
+         Rule: Every video segment held to thumbnail standard: single scene, large centered subjects with context, no split-screen seams. (THUMBNAILS-AND-FRAMING.md / Dec 17 2026)
+  [FAIL] video-framing: segments[7] 30.92-34.86s: subject 'Rihanna' bbox top 0.15 under measured top banner 0.18
+         Rule: Every video segment held to thumbnail standard: single scene, large centered subjects with context, no split-screen seams. (THUMBNAILS-AND-FRAMING.md / Dec 17 2026)
+  [FAIL] video-framing: segments[8] 34.86-38.8s: top banner height 0.18 (pixel-measured) — banner eats the action
+         Rule: Every video segment held to thumbnail standard: single scene, large centered subjects with context, no split-screen seams. (THUMBNAILS-AND-FRAMING.md / Dec 17 2026)
+  [FAIL] video-framing: segments[8] 34.86-38.8s: subject 'Rihanna' bbox top 0.15 under measured top banner 0.18
+         Rule: Every video segment held to thumbnail standard: single scene, large centered subjects with context, no split-screen seams. (THUMBNAILS-AND-FRAMING.md / Dec 17 2026)
+  [FAIL] link-plan: links.yt_shorts_link 'https://www.youtube.com/@TheGroupChatReplay/shorts' must be a tracked redirect slug https://aidiaries-1r6.pages.dev/yt/<placement>/ (invisible redirect, never hub landing)
+         Rule: link-plan (rules.json)
+  [FAIL] link-plan: placement slug_url 'https://a.co/d/0d7LZK1G' must be tracked redirect aidiaries-1r6.pages.dev/(yt|book)/<placement>/ — no hub landing, no raw links
+         Rule: link-plan (rules.json)
+  [FAIL] link-plan: placement https://a.co/d/0d7LZK1G destination_verified must be true — verify redirect destination matches comment text before posting
+         Rule: link-plan (rules.json)
+  [FAIL] link-plan: packaging link https://a.co/d/0d7LZK1G is raw untracked outbound — every outbound link tracked via redirect slug per placement
+         Rule: link-plan (rules.json)
+  [FAIL] topic_clip_match: topics[0] (peak hug + commercial flight fact) missing required fields: ['frame_path', 'dhash']
+         Rule: Every narrated topic matched by extracted frame + non-repeated perceptual dHash across topics; future builds remake until right. (Cherie Dec 18 8:20 AM ET (Task 4))
+  [FAIL] topic_clip_match: topics[0] (peak hug + commercial flight fact) verdict=PENDING (mismatch)
+         Rule: Every narrated topic matched by extracted frame + non-repeated perceptual dHash across topics; future builds remake until right. (Cherie Dec 18 8:20 AM ET (Task 4))
+  [FAIL] topic_clip_match: topics[0] uses generic filler clip ''
+         Rule: Every narrated topic matched by extracted frame + non-repeated perceptual dHash across topics; future builds remake until right. (Cherie Dec 18 8:20 AM ET (Task 4))
+  [FAIL] topic_clip_match: topics[1] (her honor/fulfilled words + 15000 toys receipts) missing required fields: ['frame_path', 'dhash']
+         Rule: Every narrated topic matched by extracted frame + non-repeated perceptual dHash across topics; future builds remake until right. (Cherie Dec 18 8:20 AM ET (Task 4))
+  [FAIL] topic_clip_match: topics[1] (her honor/fulfilled words + 15000 toys receipts) verdict=PENDING (mismatch)
+         Rule: Every narrated topic matched by extracted frame + non-repeated perceptual dHash across topics; future builds remake until right. (Cherie Dec 18 8:20 AM ET (Task 4))
+  [FAIL] topic_clip_match: topics[1] uses generic filler clip ''
+         Rule: Every narrated topic matched by extracted frame + non-repeated perceptual dHash across topics; future builds remake until right. (Cherie Dec 18 8:20 AM ET (Task 4))
+  [FAIL] topic_clip_match: topics[2] (close smile + humble or PR verdict loop hug) missing required fields: ['frame_path', 'dhash']
+         Rule: Every narrated topic matched by extracted frame + non-repeated perceptual dHash across topics; future builds remake until right. (Cherie Dec 18 8:20 AM ET (Task 4))
+  [FAIL] topic_clip_match: topics[2] (close smile + humble or PR verdict loop hug) verdict=PENDING (mismatch)
+         Rule: Every narrated topic matched by extracted frame + non-repeated perceptual dHash across topics; future builds remake until right. (Cherie Dec 18 8:20 AM ET (Task 4))
+  [FAIL] topic_clip_match: topics[2] uses generic filler clip ''
+         Rule: Every narrated topic matched by extracted frame + non-repeated perceptual dHash across topics; future builds remake until right. (Cherie Dec 18 8:20 AM ET (Task 4))
+  [FAIL] localization_dub: missing localized title/description for: ['es/es-419', 'hi', 'pt/pt-BR/pt-br'] | Rule: ALL AiDiaries + Group Chat Shorts: auto-dubbing ON (Studio toggle), ES/HI/PT localized titles+descriptions+dub languages, pin job verifies Studio toggle after publish, manual dub review. No opt-in, no skip. (Cherie Dec 18 2026 23:24-23:25 ET: Make sure it is dubbed on for all shorts from here on out (GLITCH gap))
+         Rule: ALL AiDiaries + Group Chat Shorts: auto-dubbing ON (Studio toggle), ES/HI/PT localized titles+descriptions+dub languages, pin job verifies Studio toggle after publish, manual dub review. No opt-in, no skip. (Cherie Dec 18 2026 23:24-23:25 ET: Make sure it is dubbed on for all shorts from here on out (GLITCH gap))
+  [FAIL] emoji_letterbox: dirty top/bottom bands still in frame: emoji_band=True (top=True, bottom=True), letterbox_top=0.147, letterbox_bottom=0.148 | Rule: Zero leftover top/bottom emoji bands or widescreen letterbox bars in frame — zoom/crop them out completely or REFUSE source. (Cherie Dec 18 2026 9:24 AM ET Lock-in defect)
+         Rule: Zero leftover top/bottom emoji bands or widescreen letterbox bars in frame — zoom/crop them out completely or REFUSE source. (Cherie Dec 18 2026 9:24 AM ET Lock-in defect)
+  [FAIL] burned_words: FAIL-CLOSED: tesseract OCR unavailable (tesseract binary missing) — burned-words gate never fails open | Rule: NO burned English anywhere (Cherie Dec 18 2026)
+         Rule: NO burned English anywhere (Shorts AND Longs); numbers/icons only; live Tesseract OCR fails-closed if unavailable. (Cherie Dec 18 12:29 AM ET (rules 2026-12-18.2))
+
+=== WARNS ===
+  [WARN] thumbnail: bottom row near-black (black bar?)
+  [WARN] thumbnail: channel colour strip not detected at top
+  [WARN] thumbnail: no face-detector on box: subject identity = manifest attestation + verify-sheet visual check (must be viewed, not assumed)
+  [WARN] pick: pick_record.tiktok_reads[] required (Brad + Moth)
+  [WARN] pick: pick_record.tiktok_reads missing reader 'brad' — Brad + Moth both read TikTok Discover/search every decision
+  [WARN] pick: pick_record.tiktok_reads missing reader 'moth' — Brad + Moth both read TikTok Discover/search every decision
+  [WARN] funnel-wiring: funnel{} missing — Group Chat related-long rule is WARN-only until Cherie decides (GC has no longs; inherits doc still points at a GC Short) [shorts-related-video-longform]
+
+=== SCORES (Advisory ONLY — publish_authority=False) ===
+  size_quality: 80/100 | Rule: 1080p minimum Longs, >=720px Shorts, <10 MB Phase0 Short handoff, >=1.5 Mbps full-panel bitrate.
+  zoom_context: 75/100 | Rule: Subject bbox & sharpness measured from frames; panel >=70% height, no over-zoom or edge-slicing.
+  pace: 100/100 | Rule: Measured scene cuts/min and static-run ceiling via ffmpeg frame diffs; beat escalation <=7s / >=4-7s pace.
+  original_audio_share: 100/100 | Rule: Measured Melody VO vs original clip audio share (>=30% original raw audio target) + LUFS loudness.
+  entertainment_energy: 85/100 | Rule: Live-streamer Barstool reaction energy, non-stills motion, raw audio hook, payoff fact.
+  viral_potential: 86/100 | Rule: Composite retention & viral potential calibrated on winners vs flops (ret7 AUC 0.965, ret15 AUC 0.938). Advisory ONLY.
