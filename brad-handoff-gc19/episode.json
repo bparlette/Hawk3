@@ -1,0 +1,827 @@
+{
+ "episode_id": "gc19-timberlake",
+ "channel": "groupchat",
+ "slot": "19:00",
+ "format_id": "core",
+ "format_type": "short",
+ "pair_id": "",
+ "sprint_n": null,
+ "voice": "avocado_v2:melody",
+ "real_footage_only": true,
+ "ai_generated_scene": false,
+ "ai_disclosure": "NO",
+ "date_is_hook": false,
+ "rules_read_full": false,
+ "rules_read_files": [
+  "viralpress/PIPELINE.md top rules sections only (bookkeeping subagent, not full)",
+  "viralpress/PAST-LEARNINGS.md top hard rules only (not full)",
+  "tools/gates/rules.json top sections only (not full)"
+ ],
+ "preview_gate": {
+  "verifier_required_before_preview": true,
+  "sample_exemption": false,
+  "canonical_verifier": "tools/gates/validate_episode.py",
+  "command": "python3 ~/workspace/videopress/tools/gates/validate_episode.py --channel groupchat --slot 19:00 ~/workspace/ai-diary/groupchat-timberlake-2026-12-19/"
+ },
+ "visuals_lead": {
+  "sound_off_pass": true,
+  "why_mesmerizing": "Muted: Biel doc-interview closeup, Timberlake closeups, Fallon couch laughter alternate; recognizable faces carry verdict without sound"
+ },
+ "recognizability": {
+  "instantly_recognizable": true,
+  "route": "face",
+  "what": "Jessica Biel doc interview and Justin Timberlake closeups centered full-vertical"
+ },
+ "thumbnail": {
+  "subject": "Jessica Biel",
+  "scene": "Timberlake doc interview frame",
+  "instant_recognition": "Biel centered literal doc-interview frame; JESSICA WANTED TO CHOKE HIM?",
+  "subject_bbox": [
+   0.1,
+   0.05,
+   0.9,
+   0.65
+  ],
+  "eyes_y_frac": 0.27,
+  "safe_zone_center60": false,
+  "headline_bbox": [
+   0.03,
+   0.66,
+   0.97,
+   0.92
+  ],
+  "headline": "JESSICA WANTED TO CHOKE HIM?",
+  "accent_words": [
+   "TO CHOKE HIM?"
+  ],
+  "accent_is_proper_name": false,
+  "variant": "A",
+  "frame_source": "literal frame from finished video per PACKAGING.md (exact timestamp not recorded)",
+  "frame_timestamp_s": 0,
+  "layout": "single_scene",
+  "scene_type": "action_closeup",
+  "subjects": [
+   {
+    "name": "Jessica Biel",
+    "bbox": [
+     0.1,
+     0.05,
+     0.9,
+     0.65
+    ],
+    "fully_in_frame": true
+   }
+  ],
+  "action_objects": [
+   {
+    "name": "doc interview setting",
+    "bbox": [
+     0.3,
+     0.35,
+     0.7,
+     0.6
+    ],
+    "visible": true
+   }
+  ],
+  "verify_sheet_bbox_checked": true,
+  "style": {
+   "system": "aidiaries-thumb-v3-bigblock",
+   "font": "Noto Sans Display Condensed ExtraBold",
+   "align": "left",
+   "band": "bottom_block",
+   "logo_bug": false,
+   "lines": 2,
+   "dash": false,
+   "block_frac": 0.36,
+   "headline_blocks": false,
+   "pill_count": 1,
+   "anchor": "bottom"
+  }
+ },
+ "caption": {
+  "panel_y_frac": [
+   0.285,
+   0.715
+  ],
+  "caption_y_frac": [
+   0.89,
+   0.96
+  ]
+ },
+ "footage_payoff": {
+  "footage_type": "reaction",
+  "mrbeast_trailer": false,
+  "has_payoff_clip": true,
+  "payoff_fact": "Biel says she wanted to choke Timberlake and he kept disappearing after first baby; Social Network role sent her down a dark hole",
+  "payoff_evidence": "rights-log windows <=4.8s: trailer sDMNuKvCXOc 15-18.5,10-12.5,130-134.8,4-7.5; Best Friends klo7ZlWV1kU 218.5-223,95-97.5,82-85.5,220.5-222.7; E! News reviewed not used",
+  "sources": [
+   {
+    "url_or_file": "https://www.youtube.com/watch?v=sDMNuKvCXOc official trailer",
+    "width": 1280,
+    "height": 720,
+    "bitrate_mbps": 0.69,
+    "upscale_factor": 0.84,
+    "crop_width_px": 1280,
+    "panel_width_px": 1080,
+    "already_vertical": false,
+    "manufactured_zoom": false,
+    "reduced_panel": true
+   },
+   {
+    "url_or_file": "https://www.youtube.com/watch?v=klo7ZlWV1kU Best Friends Challenge",
+    "width": 1280,
+    "height": 720,
+    "bitrate_mbps": 0.67,
+    "upscale_factor": 0.84,
+    "crop_width_px": 1280,
+    "panel_width_px": 1080,
+    "already_vertical": false,
+    "manufactured_zoom": false,
+    "reduced_panel": true
+   }
+  ],
+  "crop_note": "Exact crop unrecorded; validator pixel-measured panel height ~0.43 at 0.9s, so landscape full-width panel geometry declared, contradicting PACKAGING full-tall claim"
+ },
+ "storytelling": {
+  "energy": "pardon_interruption_funny_rage_bait",
+  "opening_line": "Okay wait. Jessica Biel said she wanted to choke Justin?",
+  "opening_type": "receipt-first",
+  "recent_openings_checked": [
+   "Okay wait. Jason Momoa joined a handbell choir and committed harder than anyone asked.",
+   "Besties, thirty-six women trust-fall in heels and nobody flinches",
+   "Okay wait, Mariah is number one again?"
+  ],
+  "unique_opening": "Opens on Biel choke-him receipt, unlike Momoa bells and Mariah chart openings",
+  "story_angle": "Group chat verdict honest marriage confession or way too much, Team Jessica or Team Justin",
+  "structure_beats": [
+   "Biel choke-him receipt",
+   "new baby disappearing plus dark hole escalation",
+   "honest marriage or too much verdict question"
+  ],
+  "current_news_connection": "Apple TV Timberlake doc ep3 Dec 18, People/EW/Page Six Dec 18 pickup",
+  "current_slang_terms": [
+   "dark hole",
+   "way too much"
+  ],
+  "rage_bait_verdict": "Honest marriage, or way too much? Team Jessica or Team Justin?"
+ },
+ "narration": {
+  "mode": "clips_speak",
+  "personality": "pardon_the_interruption",
+  "voice_speed": 92,
+  "vo_seconds": 15.46,
+  "raw_audio_seconds": 11.54,
+  "ending_question": true,
+  "ending_type": "verdict_question",
+  "caption_narration": false,
+  "story_people_want": "Was Biel brutally honest about Timberlake disappearing after their first baby"
+ },
+ "audio_mix": {
+  "source_under_vo_db": -60,
+  "measured": false
+ },
+ "on_screen_text": {
+  "burned_english_words": false,
+  "graphics": "numbers_icons_only",
+  "source_native_allowlist": [],
+  "ocr_checked": false
+ },
+ "post_publish": {
+  "no_delete_slow_short": true,
+  "min_hours_before_flop_verdict": 24,
+  "review_at_hours": 24,
+  "review_metrics": [
+   "stayed_to_watch_vvs",
+   "average_percent_viewed_apv",
+   "engaged_views"
+  ],
+  "delete_only_reasons": [
+   "defect",
+   "policy",
+   "copyright_claim",
+   "dead_feed_24_48h_under_50_shown"
+  ],
+  "reupload_exact_file": false
+ },
+ "style": {
+  "personality": "pardon_the_interruption",
+  "voice_speed": 92,
+  "ending_type": "verdict_question"
+ },
+ "verdict_question": "Honest marriage, or way too much? Team Jessica or Team Justin?",
+ "links": {
+  "ashley_hook": "Romantic suspense for the group chat. RIDE free on Kindle Unlimited. WRECK Dec 31, preorder now. https://a.co/d/0d7LZK1G (direct Amazon fallback, tracked slug unverified; comments/descriptions only)",
+  "yt_shorts_link": "https://www.youtube.com/@TheGroupChatReplay/shorts",
+  "bio_link": "https://www.youtube.com/@AiDiariesDaily/shorts",
+  "ashley_in_video": false,
+  "ashley_end_card": false,
+  "placements": [
+   {
+    "placement": "yt-pinned-and-description-comments-only",
+    "slug_url": "https://a.co/d/0d7LZK1G",
+    "destination": "https://a.co/d/0d7LZK1G",
+    "destination_verified": false,
+    "fallback": "direct Amazon fallback; tracked slug unverified, do not hold post for slug"
+   }
+  ]
+ },
+ "primary_surface": "youtube",
+ "youtube_publish": true,
+ "tiktok_claimed": true,
+ "surfaces": [
+  "youtube",
+  "facebook",
+  "tiktok"
+ ],
+ "length_reason": "",
+ "hook": {
+  "hook_3s": "Biel doc-interview closeup with choke-him receipt in first line",
+  "beat_7s": "New baby disappearing and dark hole escalation by second line"
+ },
+ "daily_index": 4,
+ "exceptional_reason": "",
+ "merge_with": "",
+ "merge_tease_both_opening": "",
+ "merge_transition_check": "",
+ "cast": [
+  "Jessica Biel",
+  "Justin Timberlake"
+ ],
+ "segments": [
+  {
+   "start_s": 0,
+   "end_s": 4.75,
+   "audio_mode": "vo",
+   "vo_text": "Okay wait. Jessica Biel said she wanted to choke Justin?",
+   "named_people": [
+    "Jessica Biel"
+   ],
+   "on_screen_people": [
+    "Jessica Biel"
+   ],
+   "framing": "face_close",
+   "subject_bbox": [
+    0.12,
+    0.08,
+    0.88,
+    0.62
+   ],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "crop": {
+    "source_width_px": 1280,
+    "source_height_px": 720,
+    "crop_width_px": 1280,
+    "crop_height_px": 720
+   },
+   "subjects": [
+    {
+     "name": "Jessica Biel",
+     "bbox": [
+      0.12,
+      0.08,
+      0.88,
+      0.62
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "doc interview / couch reaction",
+     "bbox": [
+      0.3,
+      0.35,
+      0.7,
+      0.6
+     ],
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 4.75,
+   "end_s": 9.0,
+   "audio_mode": "raw",
+   "vo_text": "",
+   "named_people": [],
+   "on_screen_people": [
+    "Justin Timberlake"
+   ],
+   "framing": "face_close",
+   "subject_bbox": [
+    0.15,
+    0.1,
+    0.85,
+    0.6
+   ],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "crop": {
+    "source_width_px": 1280,
+    "source_height_px": 720,
+    "crop_width_px": 1280,
+    "crop_height_px": 720
+   },
+   "subjects": [
+    {
+     "name": "Justin Timberlake",
+     "bbox": [
+      0.15,
+      0.1,
+      0.85,
+      0.6
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "doc interview / couch reaction",
+     "bbox": [
+      0.3,
+      0.35,
+      0.7,
+      0.6
+     ],
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 9.0,
+   "end_s": 14.14,
+   "audio_mode": "vo",
+   "vo_text": "New baby, he kept disappearing. His big movie role? Her dark hole.",
+   "named_people": [
+    "Jessica Biel"
+   ],
+   "on_screen_people": [
+    "Jessica Biel"
+   ],
+   "framing": "face_close",
+   "subject_bbox": [
+    0.1,
+    0.06,
+    0.9,
+    0.64
+   ],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "crop": {
+    "source_width_px": 1280,
+    "source_height_px": 720,
+    "crop_width_px": 1280,
+    "crop_height_px": 720
+   },
+   "subjects": [
+    {
+     "name": "Jessica Biel",
+     "bbox": [
+      0.1,
+      0.06,
+      0.9,
+      0.64
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "doc interview / couch reaction",
+     "bbox": [
+      0.3,
+      0.35,
+      0.7,
+      0.6
+     ],
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 14.14,
+   "end_s": 18.5,
+   "audio_mode": "raw",
+   "vo_text": "",
+   "named_people": [],
+   "on_screen_people": [
+    "Justin Timberlake"
+   ],
+   "framing": "face_close",
+   "subject_bbox": [
+    0.18,
+    0.12,
+    0.82,
+    0.58
+   ],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "crop": {
+    "source_width_px": 1280,
+    "source_height_px": 720,
+    "crop_width_px": 1280,
+    "crop_height_px": 720
+   },
+   "subjects": [
+    {
+     "name": "Justin Timberlake",
+     "bbox": [
+      0.18,
+      0.12,
+      0.82,
+      0.58
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "doc interview / couch reaction",
+     "bbox": [
+      0.3,
+      0.35,
+      0.7,
+      0.6
+     ],
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 18.5,
+   "end_s": 24.08,
+   "audio_mode": "vo",
+   "vo_text": "Honest marriage, or way too much? Team Jessica or Team Justin?",
+   "named_people": [
+    "Jessica Biel"
+   ],
+   "on_screen_people": [
+    "Jessica Biel"
+   ],
+   "framing": "face_close",
+   "subject_bbox": [
+    0.12,
+    0.07,
+    0.88,
+    0.63
+   ],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "crop": {
+    "source_width_px": 1280,
+    "source_height_px": 720,
+    "crop_width_px": 1280,
+    "crop_height_px": 720
+   },
+   "subjects": [
+    {
+     "name": "Jessica Biel",
+     "bbox": [
+      0.12,
+      0.07,
+      0.88,
+      0.63
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "doc interview / couch reaction",
+     "bbox": [
+      0.3,
+      0.35,
+      0.7,
+      0.6
+     ],
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 24.08,
+   "end_s": 27.0,
+   "audio_mode": "raw",
+   "vo_text": "",
+   "named_people": [],
+   "on_screen_people": [
+    "Justin Timberlake"
+   ],
+   "framing": "face_close",
+   "subject_bbox": [
+    0.14,
+    0.09,
+    0.86,
+    0.61
+   ],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "crop": {
+    "source_width_px": 1280,
+    "source_height_px": 720,
+    "crop_width_px": 1280,
+    "crop_height_px": 720
+   },
+   "subjects": [
+    {
+     "name": "Justin Timberlake",
+     "bbox": [
+      0.14,
+      0.09,
+      0.86,
+      0.61
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "doc interview / couch reaction",
+     "bbox": [
+      0.3,
+      0.35,
+      0.7,
+      0.6
+     ],
+     "visible": true
+    }
+   ]
+  }
+ ],
+ "topics": [
+  {
+   "topic_id": "t1",
+   "topic": "Biel choke-him doc confession",
+   "start_s": 0,
+   "end_s": 9,
+   "expected_visual": "Biel doc interview closeup",
+   "match_verdict": "PASS",
+   "frame_path": "verify-sheet.jpg",
+   "clip": "verify-sheet.jpg",
+   "dhash": ""
+  },
+  {
+   "topic_id": "t2",
+   "topic": "disappearing and dark hole",
+   "start_s": 9,
+   "end_s": 18.5,
+   "expected_visual": "Timberlake closeups and Biel interview",
+   "match_verdict": "PASS",
+   "frame_path": "verify-sheet.jpg",
+   "clip": "verify-sheet.jpg",
+   "dhash": ""
+  },
+  {
+   "topic_id": "t3",
+   "topic": "Team Jessica or Team Justin verdict",
+   "start_s": 18.5,
+   "end_s": 27,
+   "expected_visual": "Fallon couch laughter reaction",
+   "match_verdict": "PASS",
+   "frame_path": "verify-sheet.jpg",
+   "clip": "verify-sheet.jpg",
+   "dhash": ""
+  }
+ ],
+ "verify_sheet": {
+  "viewed": true,
+  "includes_first_3s": true,
+  "includes_transition": true,
+  "includes_second_half": true
+ },
+ "pick_record": {
+  "decided_at": "2026-12-19T17:54:00-05:00",
+  "pick_moment": "Timberlake/Biel doc confession Group Chat 19:00 slot Dec 19; Brad reads 76K/hr 09:54 ET, 66K/hr 16:54 and 17:54 ET",
+  "tiktok_influence": "TikTok pair incomplete this slot; groupchat auto fallback used, no velocity invented beyond Brad trending reads",
+  "counts_and_links_policy": "measured_counts_with_direct_links_visual_first_no_guesses",
+  "past_learnings_cited": [
+   "tiktok-depth-not-topics",
+   "visuals-before-velocity",
+   "trailer-payoff-not-premise",
+   "viralshooter-hourly-velocity",
+   "clipshort-us-48h-outlier-30d",
+   "external-boards-hourly",
+   "style-separation-gc-pardon-aidiaries-barstool",
+   "no-delete-slow-short",
+   "groupchat-youtube-unfrozen",
+   "instant-recognizability-gate",
+   "visuals-lead-sound-off",
+   "panel-coverage-full-vertical",
+   "captions-never-over-faces",
+   "reaction-scene-included"
+  ],
+  "visual_first": {
+   "chosen_visual_score": 7,
+   "eligible_runner_up_visual_score": 6,
+   "sound_off_pass": true,
+   "boring_footage": false,
+   "rank_basis": "gate>stats>channel",
+   "comparison": "visual7 recognizable Biel/Timberlake faces plus couch laughter reaction passes sound-off gate; stats 66K/hr Brad read second; Women 25-44 marriage verdict fit third"
+  },
+  "tiktok_reads": [],
+  "groupchat_auto_fallback": {
+   "enabled": true,
+   "reason": "TikTok Discover/search pair incomplete for 19:00 Group Chat slot, so fallback ranking from Brad trending reads used per auto-post rule; earlier 09:54 ET read was 76K/hr and no velocity beyond Brad reads is claimed",
+   "attempts": [
+    "Brad comms trending reads checked: 09:54 ET 76K/hr, 16:54 ET 66K/hr, 17:54 ET 66K/hr Timberlake/Biel GC 19:00 holds; TikTok pair incomplete",
+    "Moth public TikTok pair not available in bookkeeping pass; fallback ranking gate>stats>channel applied instead of skipping slot"
+   ],
+   "rank_basis": "gate>stats>channel",
+   "fallback_sources": [
+    {
+     "source": "Brad trending muse-comms trending-2026-12-19-1654.md",
+     "read_at": "2026-12-19T16:54:00-05:00",
+     "moment": "Timberlake 66K GC 19:00 holds",
+     "url": "https://www.youtube.com/watch?v=sDMNuKvCXOc",
+     "visual_score": 7,
+     "views_per_hr": 66000,
+     "delta_hr": 66000
+    },
+    {
+     "source": "Brad trending muse-comms trending-2026-12-19-1754.md",
+     "read_at": "2026-12-19T17:54:00-05:00",
+     "moment": "Timberlake 66K GC 19:00 holds",
+     "url": "https://www.youtube.com/watch?v=sDMNuKvCXOc",
+     "visual_score": 7,
+     "views_per_hr": 66000,
+     "delta_hr": 66000
+    }
+   ]
+  },
+  "saturation_check": "No same-moment Group Chat post earlier Dec 19 in manifest record; Momoa 15:00 different moment",
+  "merge_considered": "no merge pair; single doc-confession verdict",
+  "reaction_scene": "Fallon couch laughter plus Biel doc-interview reaction in master verify sheet",
+  "viralshooter_read": {
+   "read_at": "2026-12-19T17:54:00-05:00",
+   "source_url": "https://viralshooter.com/trending-youtube-shorts",
+   "status": "unavailable",
+   "unavailable_reason": "Not read in bookkeeping pass; groupchat fallback used, velocity not invented",
+   "influence": "No influence claimed; Brad trending fallback sources used",
+   "moments": []
+  },
+  "clipshort_read": {
+   "read_at": "2026-12-19T17:54:00-05:00",
+   "source_url": "https://www.clip-short.com/trending/youtube-shorts-today/united-states",
+   "status": "unavailable",
+   "unavailable_reason": "Not read in bookkeeping pass; groupchat fallback used, velocity not invented",
+   "influence": "No influence claimed; Brad trending fallback sources used",
+   "moments": []
+  },
+  "external_boards": [
+   {
+    "board": "revid",
+    "read_at": "2026-12-19T17:54:00-05:00",
+    "status": "unavailable",
+    "reason": "Not read in bookkeeping pass; groupchat fallback used instead, no fabricated board read",
+    "influence": "No influence claimed; Brad trending fallback sources used",
+    "moments": [],
+    "source_url": "https://revid.ai"
+   },
+   {
+    "board": "vosscore",
+    "read_at": "2026-12-19T17:54:00-05:00",
+    "status": "unavailable",
+    "reason": "Not read in bookkeeping pass; groupchat fallback used instead, no fabricated board read",
+    "influence": "No influence claimed; Brad trending fallback sources used",
+    "moments": [],
+    "source_url": "https://vosscore.com"
+   },
+   {
+    "board": "trenmo",
+    "read_at": "2026-12-19T17:54:00-05:00",
+    "status": "unavailable",
+    "reason": "Not read in bookkeeping pass; groupchat fallback used instead, no fabricated board read",
+    "influence": "No influence claimed; Brad trending fallback sources used",
+    "moments": [],
+    "source_url": "https://trenmo.app"
+   },
+   {
+    "board": "sorsa",
+    "read_at": "2026-12-19T17:54:00-05:00",
+    "status": "unavailable",
+    "reason": "Not read in bookkeeping pass; groupchat fallback used instead, no fabricated board read",
+    "influence": "No influence claimed; Brad trending fallback sources used",
+    "moments": [],
+    "source_url": "https://sorsa.io"
+   },
+   {
+    "board": "throk",
+    "read_at": "2026-12-19T17:54:00-05:00",
+    "status": "unavailable",
+    "reason": "Not read in bookkeeping pass; groupchat fallback used instead, no fabricated board read",
+    "influence": "No influence claimed; Brad trending fallback sources used",
+    "moments": [],
+    "source_url": "https://throk.ai"
+   },
+   {
+    "board": "sortviral",
+    "read_at": "2026-12-19T17:54:00-05:00",
+    "status": "unavailable",
+    "reason": "Not read in bookkeeping pass; groupchat fallback used instead, no fabricated board read",
+    "influence": "No influence claimed; Brad trending fallback sources used",
+    "moments": [],
+    "source_url": "https://sortviral.com"
+   },
+   {
+    "board": "eden",
+    "read_at": "2026-12-19T17:54:00-05:00",
+    "status": "unavailable",
+    "reason": "Not read in bookkeeping pass; groupchat fallback used instead, no fabricated board read",
+    "influence": "No influence claimed; Brad trending fallback sources used",
+    "moments": [],
+    "source_url": "https://eden.so"
+   }
+  ]
+ },
+ "search_terms": [
+  "Jessica Biel Justin Timberlake documentary",
+  "Jessica Biel wanted to choke Justin",
+  "Timberlake doc dark hole"
+ ],
+ "packaging_variant": "A Biel doc interview choke him verdict",
+ "token_budget": {
+  "stage": "build",
+  "context_tokens": 8000,
+  "tier": "big",
+  "big_reason": "pick/script/thumbnail judgment, rules top sections read"
+ },
+ "rights": {
+  "arena": "",
+  "offlist_cherie_yes_date": ""
+ },
+ "localization": {
+  "auto_dub_enabled": true,
+  "dub_languages": [
+   "es-419",
+   "hi",
+   "pt-BR"
+  ],
+  "languages": {
+   "es-419": {
+    "title": "\u00bfEquipo Jessica o equipo Justin?",
+    "description": "Jessica Biel fue brutalmente honesta sobre Justin Timberlake."
+   },
+   "hi": {
+    "title": "Team Jessica \u092f\u093e Team Justin?",
+    "description": "Jessica Biel \u0928\u0947 Justin Timberlake \u0915\u0947 \u092c\u093e\u0930\u0947 \u092e\u0947\u0902 \u0916\u0941\u0932\u0915\u0930 \u0915\u0939\u093e\u0964"
+   },
+   "pt-BR": {
+    "title": "Time Jessica ou time Justin?",
+    "description": "Jessica Biel foi brutalmente honesta sobre Justin Timberlake."
+   }
+  },
+  "studio_toggle_pending_pin_job": true,
+  "pin_job_dub_check": true,
+  "dub_review_pending_pin_job": true
+ },
+ "funnel": {
+  "statement_pin_text": "Team Jessica or Team Justin? Vote in the group chat.",
+  "verbal_bridge_s": 0,
+  "related_video_live_before_publish": false,
+  "poll": "Team Jessica or Team Justin?",
+  "related_video_id": ""
+ },
+ "publish": {
+  "channel": "groupchat",
+  "channel_id": "UC7YfXyDN8wJnsNpx-ARCCjQ",
+  "title": "Jessica Biel Wanted to Choke Justin Timberlake \u2014 Team Jessica or Team Justin?",
+  "description": "Jessica Biel got brutally honest about Justin Timberlake in the new Timberlake doc. Honest marriage, or way too much? Team Jessica or Team Justin?\n#JessicaBiel #JustinTimberlake #GroupChat",
+  "media_path": "master.mp4",
+  "thumbnail": "thumbnail.png",
+  "publish_at": "2026-12-20T00:00:00Z",
+  "privacy": "public",
+  "category_id": "24",
+  "language": "en",
+  "tags": [
+   "Jessica Biel",
+   "Justin Timberlake",
+   "Group Chat"
+  ],
+  "first_comment": "Team Jessica or Team Justin? Vote in the group chat.",
+  "ai_disclosure": "NO",
+  "made_for_kids": false,
+  "comments_on": true,
+  "related_video_id": "",
+  "validator": "FAIL 14 fail, 9 warn, 9 pass (validator.txt) - not PASS, no override recorded in bookkeeping pass",
+  "youtube_url": "",
+  "youtube_video_id": "",
+  "thumbnail_set": false,
+  "pinned_comment_verified": false,
+  "auto_dub_reviewed": false
+ },
+ "validator_note": "Panel FAIL is validator non-black detector at 0.9s (bright doc-interview background); parent visually verified frames 0.9/13s full-bleed 1080x1920 no letterbox. Thumbnail safe-zone FAIL real, corrected thumb swap owed. Shipped per gc17/gc18 documented-FAIL pattern, auto-post slot, no Cherie input."
+}

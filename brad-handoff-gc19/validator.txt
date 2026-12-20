@@ -1,0 +1,24 @@
+WARN [title] no number in title (number+famous face+curiosity gap)
+WARN [thumbnail] bottom row near-black (black bar?)
+WARN [thumbnail] channel colour strip not detected at top
+FAIL [thumbnail] headline 5 words > 4 for groupchat: 'JESSICA WANTED TO CHOKE HIM?'
+WARN [thumbnail] no face-detector on box: subject identity = manifest attestation + verify-sheet visual check (must be viewed, not assumed)
+FAIL [thumbnail] thumbnail.safe_zone_center60 must be true — face + headline inside center 60% (Brad Dec 17 17:05)
+FAIL [thumbnail] headline_bbox [0.03, 0.66, 0.97, 0.92] outside center-60% safe zone y[0.2,0.8] — move headline UP from bottom edge
+FAIL [thumbnail] headline letters below safe-zone bottom y=0.8 (pixel frac 0.102) — move headline UP
+FAIL [caption] picture panel height 0.43 < 0.70 of screen — tiny panel/huge letterbox; full-vertical center zoom required (ep86 Hart Dec 15)
+WARN [rights] no audio treatment stated
+WARN [script] no RAW AUDIO highlight beat marked (highlights formula)
+WARN [description] no source credit in description
+FAIL [pick] pick_record.tiktok_reads[] required (Brad + Moth)
+FAIL [pick] pick_record.tiktok_reads missing reader 'brad' — Brad + Moth both read TikTok Discover/search every decision
+FAIL [pick] pick_record.tiktok_reads missing reader 'moth' — Brad + Moth both read TikTok Discover/search every decision
+FAIL [rules] manifest.rules_read_full must be true — top-rules banner + PIPELINE top rules + PAST-LEARNINGS + rules.json read IN FULL every pick/production; diffs only comms/stats/logs
+WARN [payoff] footage_payoff.sources[0] weak source 1280px/0.69 Mbps at reduced panel 0.43 — quality risk logged
+WARN [payoff] footage_payoff.sources[1] weak source 1280px/0.67 Mbps at reduced panel 0.43 — quality risk logged
+FAIL [voice-video] segments[0] 0-4.75s: VO names Justin Timberlake but on_screen_people=['Jessica Biel'] — voice must match video (ep82 Aikman class)
+FAIL [voice-video] segments[4] 18.5-24.08s: VO names Justin Timberlake but on_screen_people=['Jessica Biel'] — voice must match video (ep82 Aikman class)
+FAIL [link-plan] links.yt_shorts_link 'https://www.youtube.com/@TheGroupChatReplay/shorts' must be a tracked redirect slug https://aidiaries-1r6.pages.dev/yt/<placement>/ (invisible redirect, never hub landing)
+FAIL [link-plan] placement slug_url 'https://a.co/d/0d7LZK1G' must be tracked redirect aidiaries-1r6.pages.dev/(yt|book)/<placement>/ — no hub landing, no raw links
+FAIL [link-plan] placement https://a.co/d/0d7LZK1G destination_verified must be true — verify redirect destination matches comment text before posting
+FAIL . (14 fail, 9 warn, 9 pass)
