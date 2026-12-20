@@ -1,0 +1,68 @@
+{
+  "episode_id": "blanket-cats-viral-v2-2026-12-19",
+  "channel": "aidiaries",
+  "slot": "06:00",
+  "format": "short",
+  "format_id": "core",
+  "ai_generated_scene": true,
+  "ai_disclosure": "YES",
+  "real_footage_only": false,
+  "visuals_lead": {
+    "sound_off_pass": true,
+    "why_mesmerizing": "Six blanket peels curiosity reveal cats then ceiling climb loop"
+  },
+  "thumbnail": {
+    "subject": "Cats on ceiling column",
+    "scene": "Blanket reveal cats ceiling",
+    "instant_recognition": "Cats climbed to ceiling",
+    "headline": "CATS ON THE CEILING",
+    "variant": "A",
+    "frame_source": "thumbnail-original.png",
+    "layout": "single_scene"
+  },
+  "on_screen_text": {
+    "burned_english_words": false,
+    "graphics": "numbers_icons_only",
+    "ocr_checked": true
+  },
+  "post_publish": {
+    "no_delete_slow_short": true,
+    "min_hours_before_flop_verdict": 24
+  },
+  "style": {
+    "personality": "barstool_buddy",
+    "voice_speed": 98,
+    "ending_type": "statement"
+  },
+  "narration": {
+    "personality": "barstool_buddy",
+    "voice_speed": 98,
+    "ending_type": "statement",
+    "ending_question": false
+  },
+  "recognizability": {
+    "instantly_recognizable": true,
+    "route": "action"
+  },
+  "publish": {
+    "channel": "aidiaries",
+    "title": "What's Under the Blanket? The Cats Climbed to the Ceiling",
+    "description": "Six blankets. Three cats. One climbed all the way to the ceiling just to sit down. #cats #shorts #viral\n\nMore viral moments: https://youtube.com/shorts/0YXXT9_utGk",
+    "media_path": "blanket-cats-viral-v2-master.mp4",
+    "thumbnail": "thumbnail-original.png",
+    "category_id": "15",
+    "language": "en",
+    "privacy": "private",
+    "publish_at": "2026-12-19T11:00:00Z",
+    "tags": [
+      "cats",
+      "blanket",
+      "ceiling",
+      "viral",
+      "shorts"
+    ],
+    "cherie_approved_post": "2026-12-18 11:28 ET Schedule tomorrow (blanket cats v2)",
+    "youtube_video_id": "dcDlu_5EwKA",
+    "youtube_url": "https://youtube.com/shorts/dcDlu_5EwKA"
+  }
+}
