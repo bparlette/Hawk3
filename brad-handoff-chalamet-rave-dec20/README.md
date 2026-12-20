@@ -1,10 +1,11 @@
-# Brad handoff — Chalamet rave, post everywhere now (Dec 20, 2026)
+# Brad handoff — Chalamet rave v5 NO CHAIR, post 6 PM, delete old (Dec 20, 2026)
 
-Cherie Dec 20, 2026 10:34 AM ET: "Post everywhere now" (replying to Chalamet rave thumbnail).
-Moth posts YouTube; Brad cross-posts Facebook + TikTok NOW, duplicate-check first.
+Cherie Dec 20, 2026 11:23 AM ET: post no-chair v5 at 6:00 PM ET, delete old everywhere.
+Brad: DELETE any old Facebook/TikTok Chalamet rave posts, do NOT post old master-rave.mp4. Post master-rave-v5.mp4 Facebook + TikTok at 6:00 PM ET Dec 20, 2026, duplicate-check first. Moth handles YouTube delete/replace 6 PM.
 
 ## Package
-- `master-rave.mp4` — 14.58s, 720x1280, 3.0MB (<10MB, no compress needed). Visual-only rave treatment (magenta/cyan/purple club lights, safe 2Hz pulse, vignette, face readable); audio copied exactly unchanged, no sound change.
+- `master-rave-v5.mp4` — USE THIS. 9.15s, no-chair cut starting at Chalamet transition, stronger shake/zoom pulse/light sweeps/loop, face readable. Audio starts mid-song after the "sipping" line (that line was in the cut chair portion).
+- `master-rave.mp4` — OLD 14.58s version, DO NOT POST, delete if posted.
 - `thumbnail-rave.png` — 1080x1920, Chalamet pink-hair front-facing club-light frame, headline CHALAMET / CLUB MODE bottom, text clear of face.
 
 ## Title (all surfaces)
