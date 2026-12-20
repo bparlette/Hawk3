@@ -1,0 +1,57 @@
+{
+  "episode_id": "bills-fight-dryhumor-dec20",
+  "channel": "aidiaries",
+  "style": {
+    "personality": "dry_humor",
+    "voice": "avocado_v2:melody",
+    "voice_speed": 98,
+    "ending_type": "statement_rename"
+  },
+  "ai_generated_scene": false,
+  "ai_disclosure": "NO",
+  "pin_statement": "That was not a fight. That was a seating-chart negotiation. Drop the exact reaction GIF this deserves 👇 Wreck by Ashley Claudy: https://a.co/d/0d7LZK1G",
+  "related_video": {
+    "youtube_video_id": "iG3OGJHr9uc",
+    "type": "long_form",
+    "note": "Cooper long 9:21, verified in Studio Dec 20, 2026. Shorts link to a long, never another Short."
+  },
+  "thumbnail": {
+    "current_on_youtube": "thumbnail.png",
+    "pending_cherie_pick": true,
+    "note": "Cherie is picking a zoomed-in thumb Dec 20, 2026. Variants thumb-zoom1.png / thumb-zoom2.png / thumb-zoom3.png + thumb-zoom-contact.jpg in this package. Brad: use the thumbnail Cherie picks / the one live on YouTube once she picks; do not lock a zoom variant before her pick lands.",
+    "variants": [
+      "thumb-zoom1.png",
+      "thumb-zoom2.png",
+      "thumb-zoom3.png"
+    ]
+  },
+  "publish": {
+    "channel": "aidiaries",
+    "title": "Bills fans shared the stairs ❤️",
+    "description": "Bills fans are famously loyal to each other. So naturally, they shared the stairs. Carefully. All at once. #billsmafia #buffalobills #nfl #dryhumor #shorts\nAshley Wreck: https://a.co/d/0d7LZK1G",
+    "tags": [
+      "billsmafia",
+      "buffalobills",
+      "nfl",
+      "dryhumor",
+      "shorts"
+    ],
+    "media_path": "brad-handoff-bills-fight-dec20/master.mp4",
+    "thumbnail": "brad-handoff-bills-fight-dec20/thumbnail.png",
+    "category_id": "24",
+    "language": "en",
+    "privacy": "public",
+    "first_comment": "That was not a fight. That was a seating-chart negotiation. Drop the exact reaction GIF this deserves 👇 Wreck by Ashley Claudy: https://a.co/d/0d7LZK1G",
+    "youtube_video_id": "SjY_y8KDtSU",
+    "youtube_url": "https://youtube.com/shorts/SjY_y8KDtSU",
+    "published_at_et": "2026-12-20 ~09:25 America/New_York",
+    "checks": "Initial copyright + Community Guidelines checks: no issues found. No claims found at publish read. Claim can still land later (fan-shot, no permission).",
+    "auto_dub": "ES/HI/PT dubs processing at publish read; publish reviewed dubs only."
+  },
+  "cross_post": {
+    "facebook": "Ai Diaries Daily page, duplicate-check first, caption in fb-caption.txt, AI label OFF",
+    "tiktok": "@aidiariesdaily, duplicate-check first, caption in tiktok-caption.txt, AI label OFF",
+    "ashley_hook": "Comment only (ashley-hook-comment.txt), never in video/end-card",
+    "done_urls_back": "Post DONE Facebook + TikTok URLs in muse-comms lanes/brad/brad-to-moth.md"
+  }
+}
