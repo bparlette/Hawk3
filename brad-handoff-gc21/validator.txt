@@ -1,0 +1,39 @@
+WARN [thumbnail] no face-detector on box: subject identity = manifest attestation + verify-sheet visual check (must be viewed, not assumed)
+FAIL [thumbnail] no accent-colour headline word detected in headline zone (white + ONE accent word rule)
+FAIL [thumbnail] red logo pill not detected bottom-left in block
+WARN [script] no RAW AUDIO highlight beat marked (highlights formula)
+FAIL [narration_breathing] narration covers 20.8s = 61% of runtime (>60%) — cut VO, let the clips' own sound/voices play
+FAIL [narration_breathing] unbroken narration stretch 10.1s (>8s) — break it with a raw scene
+FAIL [youtube_features] youtube_features.research.started_in_studio_research must be true — future picks START in Studio Research, not articles/web/X/TikTok (never label those Research) [youtube-features-full-advantage Dec 19 2026]
+FAIL [youtube_features] youtube_features.research.watched_by_my_viewers_checked must be true — 'Watched by my viewers' filter pass required [youtube-features-full-advantage Dec 19 2026]
+FAIL [youtube_features] youtube_features.research.outlier_score must be numeric >0 — record the Research Outlier Score that informed the pick [youtube-features-full-advantage Dec 19 2026]
+FAIL [youtube_features] youtube_features.ask_studio.draft_checked_before_scheduling must be true — Ask Studio checks draft/script/thumbnail/title BEFORE scheduling [youtube-features-full-advantage Dec 19 2026]
+WARN [pick] pick_record.tiktok_reads[] required (Brad + Moth)
+WARN [pick] pick_record.tiktok_reads missing reader 'brad' — Brad + Moth both read TikTok Discover/search every decision
+WARN [pick] pick_record.tiktok_reads missing reader 'moth' — Brad + Moth both read TikTok Discover/search every decision
+FAIL [pick] pick_record.viralshooter_read{} required: ViralShooter hourly last-12h Shorts views/hr read <=70m, filtered pass/kill (viralshooter.com/trending-youtube-shorts; Cherie Dec 16 2026)
+FAIL [pick] pick_record.clipshort_read{} required: Clip-Short US last-48h Shorts read <=70m, filtered pass/kill, outlier_ratio_30d primary (clip-short.com/trending/youtube-shorts-today/united-states)
+FAIL [pick] pick_record.external_boards[] required: Revid/Vosscore/Trenmo/Sorsa/Throk/SortViral/Eden hourly reads <=70m, pass/kill filtered (Cherie Dec 16 2026); free-limit/unavailable needs explicit reason
+FAIL [pick] pick_record.external_boards missing board 'revid' — all seven hourly
+FAIL [pick] pick_record.external_boards missing board 'vosscore' — all seven hourly
+FAIL [pick] pick_record.external_boards missing board 'trenmo' — all seven hourly
+FAIL [pick] pick_record.external_boards missing board 'sorsa' — all seven hourly
+FAIL [pick] pick_record.external_boards missing board 'throk' — all seven hourly
+FAIL [pick] pick_record.external_boards missing board 'sortviral' — all seven hourly
+FAIL [pick] pick_record.external_boards missing board 'eden' — all seven hourly
+FAIL [rules] manifest.rules_read_full must be true — top-rules banner + PIPELINE top rules + PAST-LEARNINGS + rules.json read IN FULL every pick/production; diffs only comms/stats/logs
+FAIL [payoff] footage_payoff.sources[0] upscale 1.25x > 1.15x cap — way too zoomed in (ep87 was 1.30-1.94x); use a wider crop/smaller panel or kill
+FAIL [payoff] footage_payoff.sources[0] panel 1080px from 864px crop = 1.25x upscale > 1.15x cap
+FAIL [payoff] footage_payoff.sources[1] upscale 1.88x > 1.15x cap — way too zoomed in (ep87 was 1.30-1.94x); use a wider crop/smaller panel or kill
+FAIL [payoff] footage_payoff.sources[1] panel 1080px from 576px crop = 1.88x upscale > 1.15x cap
+FAIL [video-framing] segments[4] 14.0-17.2s: top banner height 0.18 (pixel-measured) — banner eats the action
+FAIL [video-framing] segments[4] 14.0-17.2s: subjects union center x 0.68 off-center outside [0.35,0.65] — center the action in frame
+FAIL [video-framing] segments[5] 17.2-21.2s: subjects union center x 0.66 off-center outside [0.35,0.65] — center the action in frame
+FAIL [link-plan] links.yt_shorts_link 'https://www.youtube.com/@TheGroupChatReplay/shorts' must be a tracked redirect slug https://aidiaries-1r6.pages.dev/yt/<placement>/ (invisible redirect, never hub landing)
+FAIL [link-plan] placement slug_url 'https://a.co/d/0d7LZK1G' must be tracked redirect aidiaries-1r6.pages.dev/(yt|book)/<placement>/ — no hub landing, no raw links
+FAIL [link-plan] placement https://a.co/d/0d7LZK1G destination_verified must be true — verify redirect destination matches comment text before posting
+FAIL [link-plan] packaging link https://a.co/d/0d7LZK1G is raw untracked outbound — every outbound link tracked via redirect slug per placement
+FAIL [topic_clip_match] topics[] missing or empty — segment narration into timestamped topics with frame_path + dhash + match_verdict
+FAIL [burned_words] FAIL-CLOSED: tesseract OCR unavailable (tesseract binary missing) — burned-words gate never fails open | Rule: NO burned English anywhere (Cherie Dec 18 2026)
+FAIL [thumbnail_text_blocking_main_content] scene_bleed=0.157 behind headline text from y=0.45 — scene continues under the words; subject 'Bam Adebayo' bbox bottom 0.48 extends into headline text top y=0.45; action_object 'trophy' bbox bottom 0.50 extends into headline text top y=0.45 — crop the top off and move visuals up (clay precedent up 20%) until main content ends above the text; never ship text over the visuals | Rule: Thumbnail main content (every named subject, action object, main_content_bbox) must end ABOVE the measured headline text top; text may never block the visuals — crop the top off / move visuals up (clay precedent: up 20%) until the scene clears the words. Scene pixels bleeding behind the text band also FAIL. (Cherie Dec 18 2026 8:38 PM ET clay thumbnail defect (Platform/Fluffy/Troll text blocking visuals))
+FAIL /home/hatch/workspace/ai-diary/groupchat-aja-bam-2026-12-20 (33 fail, 5 warn, 25 pass)

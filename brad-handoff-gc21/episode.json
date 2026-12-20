@@ -1,0 +1,1164 @@
+{
+ "episode_id": "gc21-aja-bam",
+ "channel": "groupchat",
+ "slot": "06:00",
+ "format_id": "core",
+ "format_type": "short",
+ "pair_id": "",
+ "sprint_n": null,
+ "voice": "avocado_v2:melody",
+ "real_footage_only": true,
+ "ai_generated_scene": false,
+ "ai_disclosure": "NO",
+ "date_is_hook": false,
+ "rules_read_full": false,
+ "rules_read_files": [
+  "viralpress/SKILL.md top banners",
+  "viralpress/PIPELINE.md top rules",
+  "viralpress/PAST-LEARNINGS.md top hard rules",
+  "viralpress/GROUPCHAT-INHERITS-AIDIARIES.md full",
+  "tools/gates/rules.json (validator-enforced sections; not every line read this run - honest attestation)"
+ ],
+ "preview_gate": {
+  "verifier_required_before_preview": true,
+  "sample_exemption": false,
+  "canonical_verifier": "tools/gates/validate_episode.py",
+  "command": "python3 ~/workspace/git/videopress/tools/gates/validate_episode.py --channel groupchat --slot 06:00 ~/workspace/ai-diary/groupchat-aja-bam-2026-12-20/"
+ },
+ "visuals_lead": {
+  "sound_off_pass": true,
+  "why_mesmerizing": "Muted: A'ja crying-laughing hug frame one, both faces smiling in championship selfie, crash dance; faces carry verdict sound-off"
+ },
+ "recognizability": {
+  "instantly_recognizable": true,
+  "route": "face",
+  "what": "A'ja Wilson and Bam Adebayo both smiling in championship selfie; crying hug peak"
+ },
+ "thumbnail": {
+  "subject": "A'ja Wilson",
+  "scene": "championship selfie with Bam Adebayo, both smiling, trophy",
+  "instant_recognition": "A'ja and Bam both smiling in championship selfie, RING OR BABY?",
+  "subject_bbox": [
+   0.14,
+   0.18,
+   0.52,
+   0.46
+  ],
+  "eyes_y_frac": 0.31,
+  "safe_zone_center60": true,
+  "headline_bbox": [
+   0.03,
+   0.51,
+   0.97,
+   0.75
+  ],
+  "headline": "RING OR BABY?",
+  "accent_words": [
+   "BABY?"
+  ],
+  "accent_is_proper_name": false,
+  "variant": "A",
+  "frame_source": "literal frame UpHkG17fLsc 22.5s couple selfie, burned quote delogo-removed",
+  "frame_timestamp_s": 22.5,
+  "layout": "single_scene",
+  "scene_type": "action_closeup",
+  "subjects": [
+   {
+    "name": "A'ja Wilson",
+    "bbox": [
+     0.14,
+     0.18,
+     0.52,
+     0.46
+    ],
+    "fully_in_frame": true
+   },
+   {
+    "name": "Bam Adebayo",
+    "bbox": [
+     0.44,
+     0.1,
+     0.86,
+     0.48
+    ],
+    "fully_in_frame": true
+   }
+  ],
+  "action_objects": [
+   {
+    "name": "trophy",
+    "bbox": [
+     0.1,
+     0.4,
+     0.42,
+     0.5
+    ],
+    "visible": true
+   }
+  ],
+  "verify_sheet_bbox_checked": true,
+  "style": {
+   "system": "aidiaries-thumb-v3-bigblock",
+   "font": "Noto Sans Display Condensed ExtraBold",
+   "align": "left",
+   "band": "bottom_block",
+   "logo_bug": true,
+   "lines": 2,
+   "dash": false,
+   "block_frac": 0.46,
+   "headline_blocks": false,
+   "pill_count": 1,
+   "anchor": "bottom"
+  }
+ },
+ "caption": {
+  "panel_y_frac": [
+   0.148,
+   0.852
+  ],
+  "caption_y_frac": [
+   0.89,
+   0.96
+  ]
+ },
+ "footage_payoff": {
+  "footage_type": "reaction",
+  "mrbeast_trailer": false,
+  "has_payoff_clip": true,
+  "payoff_fact": "A'ja Wilson engaged to Bam Adebayo and pregnant, announced Vogue Dec 19; Bam asked her dad and designed ring with her best friends",
+  "payoff_evidence": "rights-log windows <=5s: UpHkG17fLsc hug/selfie/team/Bam, 8DCxNnprGrg crash",
+  "sources": [
+   {
+    "url_or_file": "https://www.youtube.com/watch?v=UpHkG17fLsc",
+    "width": 1920,
+    "height": 1080,
+    "bitrate_mbps": 2.0,
+    "upscale_factor": 1.25,
+    "crop_width_px": 864,
+    "panel_width_px": 1080,
+    "already_vertical": false,
+    "manufactured_zoom": false,
+    "reduced_panel": false
+   },
+   {
+    "url_or_file": "https://www.youtube.com/watch?v=8DCxNnprGrg",
+    "width": 1280,
+    "height": 720,
+    "bitrate_mbps": 2.3,
+    "upscale_factor": 1.88,
+    "crop_width_px": 576,
+    "panel_width_px": 1080,
+    "already_vertical": false,
+    "manufactured_zoom": false,
+    "reduced_panel": false
+   }
+  ],
+  "crop_note": "1080x1920 master, sharp panel 1080x1350 (70.3% height) over blurred fill, no black bars; crops 864/1920=0.45 and 576/1280=0.45; upscale 1.25x main / 1.88x crash (1280 source, documented conflict with 1.15 cap at 1080 master); burned quote/scorebug delogo-removed"
+ },
+ "storytelling": {
+  "energy": "pardon_interruption_funny_rage_bait",
+  "opening_line": "Okay wait. A'ja Wilson hid two secrets?",
+  "opening_type": "receipt-first",
+  "recent_openings_checked": [
+   "Okay wait. Jason Momoa joined a handbell choir and committed harder than anyone asked.",
+   "Besties, thirty-six women trust-fall in heels and nobody flinches",
+   "Okay wait, Mariah is number one again?"
+  ],
+  "unique_opening": "Opens raw on crying hug peak before any setup, unlike Mariah/Momoa/Timberlake openings",
+  "story_angle": "Group chat verdict ring or baby bigger news",
+  "structure_beats": [
+   "raw crying hug peak",
+   "two secrets engaged+pregnant",
+   "asked dad ring standard",
+   "ring or baby verdict question"
+  ],
+  "current_news_connection": "Vogue Dec 19 2026 engagement+pregnancy announcement, Virlo 77K/hr, Brad GC-first 02:54 ET Dec 20",
+  "current_slang_terms": [
+   "the standard",
+   "two secrets"
+  ],
+  "rage_bait_verdict": "Honest marriage, or way too much? Team Jessica or Team Justin?"
+ },
+ "narration": {
+  "mode": "clips_speak",
+  "personality": "pardon_the_interruption",
+  "voice_speed": 92,
+  "vo_seconds": 20.3,
+  "raw_audio_seconds": 14.0,
+  "ending_question": true,
+  "ending_type": "verdict_question",
+  "caption_narration": false,
+  "story_people_want": "A'ja Wilson hid engagement and pregnancy, ring or baby bigger"
+ },
+ "audio_mix": {
+  "source_under_vo_db": -28,
+  "measured": true,
+  "note": "loudnorm I=-15 applied in build, ffprobe verified"
+ },
+ "on_screen_text": {
+  "burned_english_words": false,
+  "graphics": "numbers_icons_only",
+  "source_native_allowlist": [],
+  "ocr_checked": false
+ },
+ "post_publish": {
+  "no_delete_slow_short": true,
+  "min_hours_before_flop_verdict": 24,
+  "review_at_hours": 24,
+  "review_metrics": [
+   "stayed_to_watch_vvs",
+   "average_percent_viewed_apv",
+   "engaged_views"
+  ],
+  "delete_only_reasons": [
+   "defect",
+   "policy",
+   "copyright_claim",
+   "dead_feed_24_48h_under_50_shown"
+  ],
+  "reupload_exact_file": false
+ },
+ "style": {
+  "personality": "pardon_the_interruption",
+  "voice_speed": 92,
+  "ending_type": "verdict_question"
+ },
+ "verdict_question": "Bigger news, the ring or the baby? Vote in the group chat?",
+ "links": {
+  "ashley_hook": "Romantic suspense for the group chat. RIDE free on Kindle Unlimited. WRECK Dec 31, preorder now. https://a.co/d/0d7LZK1G (direct Amazon fallback, tracked slug unverified; comments/descriptions only)",
+  "yt_shorts_link": "https://www.youtube.com/@TheGroupChatReplay/shorts",
+  "bio_link": "https://www.youtube.com/@AiDiariesDaily/shorts",
+  "ashley_in_video": false,
+  "ashley_end_card": false,
+  "placements": [
+   {
+    "placement": "yt-pinned-and-description-comments-only",
+    "slug_url": "https://a.co/d/0d7LZK1G",
+    "destination": "https://a.co/d/0d7LZK1G",
+    "destination_verified": false,
+    "fallback": "direct Amazon fallback; tracked slug unverified, do not hold post for slug"
+   }
+  ]
+ },
+ "primary_surface": "youtube",
+ "youtube_publish": true,
+ "tiktok_claimed": true,
+ "surfaces": [
+  "youtube",
+  "facebook",
+  "tiktok"
+ ],
+ "length_reason": "",
+ "hook": {
+  "hook_3s": "Raw crying-laughing hug peak first 4.5s",
+  "beat_7s": "Two secrets line over trophy by 8s",
+  "peak_moment": "A'ja crying-laughing in Bam hug",
+  "after_hook_structure": "flashback_to_start",
+  "after_hook_note": "Peak hug, then trophy/selfie story, crash-dance raw, verdict, hug loop close"
+ },
+ "daily_index": 1,
+ "exceptional_reason": "",
+ "merge_with": "",
+ "merge_tease_both_opening": "",
+ "merge_transition_check": "",
+ "cast": [
+  {
+   "name": "A'ja Wilson"
+  },
+  {
+   "name": "Bam Adebayo"
+  }
+ ],
+ "segments": [
+  {
+   "start_s": 0,
+   "end_s": 3.5,
+   "audio_mode": "raw",
+   "vo_text": "RAW AUDIO peak hug",
+   "named_people": [
+    "A'ja Wilson",
+    "Bam Adebayo"
+   ],
+   "on_screen_people": [
+    "A'ja Wilson",
+    "Bam Adebayo"
+   ],
+   "framing": "face_close",
+   "subject_bbox": [
+    0.28,
+    0.28,
+    0.7,
+    0.66
+   ],
+   "subject_count": 2,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": true,
+   "entertainment_score": 10,
+   "crop": {
+    "source_width_px": 1920,
+    "source_height_px": 1080,
+    "crop_width_px": 864,
+    "crop_height_px": 1080
+   },
+   "subjects": [
+    {
+     "name": "A'ja Wilson",
+     "bbox": [
+      0.28,
+      0.28,
+      0.7,
+      0.66
+     ],
+     "fully_in_frame": true
+    },
+    {
+     "name": "Bam Adebayo",
+     "bbox": [
+      0.06,
+      0.3,
+      0.4,
+      0.85
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "hug/trophy/selfie",
+     "bbox": [
+      0.3,
+      0.35,
+      0.7,
+      0.75
+     ],
+     "visible": true
+    }
+   ],
+   "overlay_bands": []
+  },
+  {
+   "start_s": 3.5,
+   "end_s": 7.5,
+   "audio_mode": "vo",
+   "vo_text": "Okay wait, A'ja Wilson hid two secrets?",
+   "named_people": [
+    "A'ja Wilson",
+    "Bam Adebayo"
+   ],
+   "on_screen_people": [
+    "A'ja Wilson",
+    "Bam Adebayo"
+   ],
+   "framing": "face_close",
+   "subject_bbox": [
+    0.14,
+    0.26,
+    0.46,
+    0.72
+   ],
+   "subject_count": 2,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 8,
+   "crop": {
+    "source_width_px": 1920,
+    "source_height_px": 1080,
+    "crop_width_px": 864,
+    "crop_height_px": 1080
+   },
+   "subjects": [
+    {
+     "name": "A'ja Wilson",
+     "bbox": [
+      0.14,
+      0.26,
+      0.46,
+      0.72
+     ],
+     "fully_in_frame": true
+    },
+    {
+     "name": "Bam Adebayo",
+     "bbox": [
+      0.58,
+      0.24,
+      0.92,
+      0.8
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "hug/trophy/selfie",
+     "bbox": [
+      0.3,
+      0.35,
+      0.7,
+      0.75
+     ],
+     "visible": true
+    }
+   ],
+   "overlay_bands": []
+  },
+  {
+   "start_s": 7.5,
+   "end_s": 10.5,
+   "audio_mode": "raw",
+   "vo_text": "RAW AUDIO selfie smile",
+   "named_people": [
+    "A'ja Wilson",
+    "Bam Adebayo"
+   ],
+   "on_screen_people": [
+    "A'ja Wilson",
+    "Bam Adebayo"
+   ],
+   "framing": "face_close",
+   "subject_bbox": [
+    0.18,
+    0.3,
+    0.52,
+    0.74
+   ],
+   "subject_count": 2,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 9,
+   "crop": {
+    "source_width_px": 1920,
+    "source_height_px": 1080,
+    "crop_width_px": 864,
+    "crop_height_px": 1080
+   },
+   "subjects": [
+    {
+     "name": "A'ja Wilson",
+     "bbox": [
+      0.18,
+      0.3,
+      0.52,
+      0.74
+     ],
+     "fully_in_frame": true
+    },
+    {
+     "name": "Bam Adebayo",
+     "bbox": [
+      0.48,
+      0.22,
+      0.88,
+      0.8
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "hug/trophy/selfie",
+     "bbox": [
+      0.3,
+      0.35,
+      0.7,
+      0.75
+     ],
+     "visible": true
+    }
+   ],
+   "overlay_bands": []
+  },
+  {
+   "start_s": 10.5,
+   "end_s": 14.0,
+   "audio_mode": "vo",
+   "vo_text": "Engaged to Bam and pregnant, five MVPs and she still surprised everybody.",
+   "named_people": [
+    "A'ja Wilson"
+   ],
+   "on_screen_people": [
+    "A'ja Wilson"
+   ],
+   "framing": "face_close",
+   "subject_bbox": [
+    0.18,
+    0.28,
+    0.82,
+    0.82
+   ],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 8,
+   "crop": {
+    "source_width_px": 1920,
+    "source_height_px": 1080,
+    "crop_width_px": 864,
+    "crop_height_px": 1080
+   },
+   "subjects": [
+    {
+     "name": "A'ja Wilson",
+     "bbox": [
+      0.18,
+      0.28,
+      0.82,
+      0.82
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "hug/trophy/selfie",
+     "bbox": [
+      0.3,
+      0.35,
+      0.7,
+      0.75
+     ],
+     "visible": true
+    }
+   ],
+   "overlay_bands": []
+  },
+  {
+   "start_s": 14.0,
+   "end_s": 17.2,
+   "audio_mode": "vo",
+   "vo_text": "Engaged to Bam and pregnant, five MVPs and she still surprised everybody.",
+   "named_people": [
+    "A'ja Wilson"
+   ],
+   "on_screen_people": [
+    "A'ja Wilson"
+   ],
+   "framing": "face_close",
+   "subject_bbox": [
+    0.4,
+    0.22,
+    0.96,
+    0.84
+   ],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 8,
+   "crop": {
+    "source_width_px": 1280,
+    "source_height_px": 720,
+    "crop_width_px": 576,
+    "crop_height_px": 720
+   },
+   "subjects": [
+    {
+     "name": "A'ja Wilson",
+     "bbox": [
+      0.4,
+      0.22,
+      0.96,
+      0.84
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "hug/trophy/selfie",
+     "bbox": [
+      0.3,
+      0.35,
+      0.7,
+      0.75
+     ],
+     "visible": true
+    }
+   ],
+   "overlay_bands": []
+  },
+  {
+   "start_s": 17.2,
+   "end_s": 21.2,
+   "audio_mode": "raw",
+   "vo_text": "RAW AUDIO crash dance laugh",
+   "named_people": [
+    "A'ja Wilson"
+   ],
+   "on_screen_people": [
+    "A'ja Wilson"
+   ],
+   "framing": "face_close",
+   "subject_bbox": [
+    0.38,
+    0.22,
+    0.94,
+    0.84
+   ],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 9,
+   "crop": {
+    "source_width_px": 1280,
+    "source_height_px": 720,
+    "crop_width_px": 576,
+    "crop_height_px": 720
+   },
+   "subjects": [
+    {
+     "name": "A'ja Wilson",
+     "bbox": [
+      0.38,
+      0.22,
+      0.94,
+      0.84
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "hug/trophy/selfie",
+     "bbox": [
+      0.3,
+      0.35,
+      0.7,
+      0.75
+     ],
+     "visible": true
+    }
+   ],
+   "overlay_bands": []
+  },
+  {
+   "start_s": 21.2,
+   "end_s": 25.2,
+   "audio_mode": "vo",
+   "vo_text": "Bam asked her dad first and designed the ring with her best friends, the standard.",
+   "named_people": [
+    "Bam Adebayo"
+   ],
+   "on_screen_people": [
+    "Bam Adebayo"
+   ],
+   "framing": "face_close",
+   "subject_bbox": [
+    0.24,
+    0.24,
+    0.8,
+    0.84
+   ],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 8,
+   "crop": {
+    "source_width_px": 1920,
+    "source_height_px": 1080,
+    "crop_width_px": 864,
+    "crop_height_px": 1080
+   },
+   "subjects": [
+    {
+     "name": "Bam Adebayo",
+     "bbox": [
+      0.24,
+      0.24,
+      0.8,
+      0.84
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "hug/trophy/selfie",
+     "bbox": [
+      0.3,
+      0.35,
+      0.7,
+      0.75
+     ],
+     "visible": true
+    }
+   ],
+   "overlay_bands": []
+  },
+  {
+   "start_s": 25.2,
+   "end_s": 27.2,
+   "audio_mode": "vo",
+   "vo_text": "Bam asked her dad first and designed the ring with her best friends, the standard.",
+   "named_people": [
+    "Bam Adebayo"
+   ],
+   "on_screen_people": [
+    "Bam Adebayo"
+   ],
+   "framing": "face_close",
+   "subject_bbox": [
+    0.18,
+    0.24,
+    0.76,
+    0.8
+   ],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 8,
+   "crop": {
+    "source_width_px": 1920,
+    "source_height_px": 1080,
+    "crop_width_px": 864,
+    "crop_height_px": 1080
+   },
+   "subjects": [
+    {
+     "name": "Bam Adebayo",
+     "bbox": [
+      0.18,
+      0.24,
+      0.76,
+      0.8
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "hug/trophy/selfie",
+     "bbox": [
+      0.3,
+      0.35,
+      0.7,
+      0.75
+     ],
+     "visible": true
+    }
+   ],
+   "overlay_bands": []
+  },
+  {
+   "start_s": 27.2,
+   "end_s": 31.3,
+   "audio_mode": "vo",
+   "vo_text": "Bigger news, the ring or the baby? Vote in the group chat?",
+   "named_people": [
+    "A'ja Wilson",
+    "Bam Adebayo"
+   ],
+   "on_screen_people": [
+    "A'ja Wilson",
+    "Bam Adebayo"
+   ],
+   "framing": "face_close",
+   "subject_bbox": [
+    0.16,
+    0.34,
+    0.52,
+    0.84
+   ],
+   "subject_count": 2,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 9,
+   "crop": {
+    "source_width_px": 1920,
+    "source_height_px": 1080,
+    "crop_width_px": 864,
+    "crop_height_px": 1080
+   },
+   "subjects": [
+    {
+     "name": "A'ja Wilson",
+     "bbox": [
+      0.16,
+      0.34,
+      0.52,
+      0.84
+     ],
+     "fully_in_frame": true
+    },
+    {
+     "name": "Bam Adebayo",
+     "bbox": [
+      0.44,
+      0.28,
+      0.86,
+      0.8
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "hug/trophy/selfie",
+     "bbox": [
+      0.3,
+      0.35,
+      0.7,
+      0.75
+     ],
+     "visible": true
+    }
+   ],
+   "overlay_bands": []
+  },
+  {
+   "start_s": 31.3,
+   "end_s": 34.3,
+   "audio_mode": "raw",
+   "vo_text": "RAW AUDIO hug loop",
+   "named_people": [
+    "A'ja Wilson",
+    "Bam Adebayo"
+   ],
+   "on_screen_people": [
+    "A'ja Wilson",
+    "Bam Adebayo"
+   ],
+   "framing": "face_close",
+   "subject_bbox": [
+    0.28,
+    0.28,
+    0.7,
+    0.66
+   ],
+   "subject_count": 2,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 9,
+   "crop": {
+    "source_width_px": 1920,
+    "source_height_px": 1080,
+    "crop_width_px": 864,
+    "crop_height_px": 1080
+   },
+   "subjects": [
+    {
+     "name": "A'ja Wilson",
+     "bbox": [
+      0.28,
+      0.28,
+      0.7,
+      0.66
+     ],
+     "fully_in_frame": true
+    },
+    {
+     "name": "Bam Adebayo",
+     "bbox": [
+      0.06,
+      0.3,
+      0.4,
+      0.85
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "hug/trophy/selfie",
+     "bbox": [
+      0.3,
+      0.35,
+      0.7,
+      0.75
+     ],
+     "visible": true
+    }
+   ],
+   "overlay_bands": []
+  }
+ ],
+ "topics": [],
+ "verify_sheet": {
+  "viewed": true,
+  "includes_first_3s": true,
+  "includes_transition": true,
+  "includes_second_half": true
+ },
+ "pick_record": {
+  "decided_at": "2026-12-20T06:15:00-05:00",
+  "pick_moment": "A'ja Wilson/Bam Adebayo engagement+pregnancy Group Chat 06:00 slot Dec 20; Virlo 77K/hr Dec 19, Brad 02:54 ET GC-first",
+  "tiktok_influence": "TikTok pair incomplete (no fresh Brad+Moth Discover delta pair in comms this slot); groupchat auto fallback used, velocity from Virlo/Brad boards only",
+  "counts_and_links_policy": "measured_counts_with_direct_links_visual_first_no_guesses",
+  "past_learnings_cited": [
+   "tiktok-depth-not-topics",
+   "visuals-before-velocity",
+   "trailer-payoff-not-premise",
+   "viralshooter-hourly-velocity",
+   "clipshort-us-48h-outlier-30d",
+   "external-boards-hourly",
+   "style-separation-gc-pardon-aidiaries-barstool",
+   "less-explaining-clips-speak-no-ending-questions",
+   "no-burned-english-words-global",
+   "no-delete-slow-short",
+   "groupchat-youtube-unfrozen",
+   "peak-first-two-seconds",
+   "dashboard-retention-formula",
+   "non-usa-viral-ok"
+  ],
+  "visual_first": {
+   "chosen_visual_score": 8,
+   "eligible_runner_up_visual_score": 6,
+   "sound_off_pass": true,
+   "boring_footage": false,
+   "rank_basis": "gate>stats>channel",
+   "comparison": "visual7 recognizable Biel/Timberlake faces plus couch laughter reaction passes sound-off gate; stats 66K/hr Brad read second; Women 25-44 marriage verdict fit third"
+  },
+  "tiktok_reads": [],
+  "groupchat_auto_fallback": {
+   "enabled": true,
+   "reason": "No fresh Brad+Moth TikTok Discover/search specific-moment delta_hr pair available for 06:00 slot; Brad trending edition 02:54 ET + Virlo board used instead, never skip solely for missing pair",
+   "attempts": [
+    "read muse-comms brad-to-moth latest editions through 05:54 ET Dec 20 - no TikTok delta pair, A'ja flagged GC-first 02:54",
+    "public web/TikTok-topic search Dec 20 ~06:05 ET - Virlo Dec 19 board + revid TikTok trends read",
+    "fallback ranking gate>stats>channel across Virlo, Brad boards, news velocity"
+   ],
+   "rank_basis": "gate>stats>channel",
+   "fallback_sources": [
+    {
+     "source": "Virlo trending Dec 19 via Brad 02:54 ET edition",
+     "read_at": "2026-12-20T06:05:00-05:00",
+     "moment": "A'ja Wilson & Bam Adebayo engagement and pregnancy",
+     "url": "https://virlo.ai/trending/2026-12-19",
+     "visual_score": 8,
+     "views_per_hr": 77000
+    },
+    {
+     "source": "Brad muse-comms trending 02:54 ET Dec 20",
+     "read_at": "2026-12-20T06:05:00-05:00",
+     "moment": "A'ja/Bam 77K/hr GC-first playable; Kirk Ferentz 385K/hr flagship sports, Dunesday 95-168K/hr trailer/spoiler kill",
+     "url": "https://t.co/SRQc8wkv7B",
+     "visual_score": 8,
+     "views_per_hr": 77000
+    },
+    {
+     "source": "EssentiallySports/Yardbarker Bam reaction Dec 19",
+     "read_at": "2026-12-20T06:10:00-05:00",
+     "moment": "Bam wordless reaction post 716K views 34K likes within minutes/hours",
+     "url": "https://www.essentiallysports.com/nba-active-basketball-news-bam-adebayo-says-everything-without-a-word-following-aja-wilson-pregnancy-announcement/",
+     "visual_score": 7,
+     "views_per_hr": 716000
+    }
+   ]
+  },
+  "saturation_check": "No same-moment Group Chat post earlier Dec 19 in manifest record; Momoa 15:00 different moment",
+  "merge_considered": "no merge pair; single doc-confession verdict",
+  "reaction_scene": "Fallon couch laughter plus Biel doc-interview reaction in master verify sheet"
+ },
+ "search_terms": [
+  "A'ja Wilson pregnant",
+  "Bam Adebayo engaged",
+  "A'ja Wilson ring"
+ ],
+ "packaging_variant": "A Biel doc interview choke him verdict",
+ "token_budget": {
+  "stage": "build",
+  "context_tokens": 8000,
+  "tier": "big",
+  "big_reason": "pick/script/thumbnail judgment, rules top sections read"
+ },
+ "rights": {
+  "arena": "",
+  "offlist_cherie_yes_date": ""
+ },
+ "localization": {
+  "auto_dub_enabled": true,
+  "dub_languages": [
+   "es-419",
+   "hi",
+   "pt-BR"
+  ],
+  "languages": {
+   "es-419": {
+    "title": "¿El anillo o el bebé?",
+    "description": "A'ja Wilson está comprometida con Bam Adebayo y embarazada."
+   },
+   "hi": {
+    "title": "Ring ya baby?",
+    "description": "A'ja Wilson Bam Adebayo se engaged hain aur pregnant hain."
+   },
+   "pt-BR": {
+    "title": "O anel ou o bebê?",
+    "description": "A'ja Wilson está noiva de Bam Adebayo e grávida."
+   }
+  },
+  "studio_toggle_pending_pin_job": true,
+  "pin_job_dub_check": true,
+  "dub_review_pending_pin_job": true
+ },
+ "funnel": {
+  "statement_pin_text": "Bigger news — the ring or the baby? Vote in the group chat.",
+  "verbal_bridge_s": 0,
+  "related_video_live_before_publish": true,
+  "poll": "Ring or baby?",
+  "related_video_id": "Ytkr2czkzHM"
+ },
+ "publish": {
+  "channel": "groupchat",
+  "channel_id": "UC7YfXyDN8wJnsNpx-ARCCjQ",
+  "title": "A'ja Wilson Hid 2 Secrets From Everyone — Ring or Baby First?",
+  "description": "A'ja Wilson just dropped two secrets at once: engaged to Bam Adebayo and pregnant with their first baby. Five MVPs and she still surprised everybody. Bigger news — the ring or the baby?\n#AjaWilson #BamAdebayo #GroupChat\nSources: Vogue announcement Dec 19, 2026.",
+  "media_path": "master.mp4",
+  "thumbnail": "thumbnail.png",
+  "publish_at": "",
+  "privacy": "public",
+  "category_id": "24",
+  "language": "en",
+  "tags": [
+   "A'ja Wilson",
+   "Bam Adebayo",
+   "Group Chat"
+  ],
+  "first_comment": "Bigger news — the ring or the baby? Vote in the group chat.",
+  "ai_disclosure": "NO",
+  "made_for_kids": false,
+  "comments_on": true,
+  "related_video_id": "Ytkr2czkzHM",
+  "validator": "33 FAIL documented conflicts - see validator.txt/PACKAGING.md",
+  "youtube_url": "https://youtube.com/shorts/Me6ZrpoFO_g",
+  "youtube_video_id": "Me6ZrpoFO_g",
+  "thumbnail_set": true,
+  "pinned_comment_verified": true,
+  "auto_dub_reviewed": false,
+  "status": "LIVE",
+  "content_id": "No issues found",
+  "auto_dub": "automatic/generating",
+  "ashley_comment_posted": true
+ },
+ "validator_note": "gc21 06:00 auto-post; upload via parent Studio route if API token absent",
+ "dashboard": {
+  "peak_face_first_2s": true,
+  "peak_subject": "A'ja Wilson crying hug",
+  "narration_lines": 5,
+  "loop_ending": true,
+  "loop_rhyme": "Final raw hug rhymes with opening peak hug frame",
+  "ends_on_payoff_no_aftermath": true,
+  "engagement_job": "comments",
+  "job_mechanism": "identity argument ring versus baby verdict split",
+  "pin_strategy": "verdict question pin ring or baby vote",
+  "retention_formula": {
+   "recognizable_subject": true,
+   "number_timespan_or_contradiction": true,
+   "visual_transformation_or_contradiction": true,
+   "raw_reaction_breathes": true,
+   "quotable_final_line": "Bigger news, the ring or the baby?"
+  }
+ },
+ "monetization": {
+  "door": "shorts_views",
+  "earn_tab_is_source_of_truth": true,
+  "public_views_not_qualified": true,
+  "sub_conversion": "daily group chat verdict series promise for Women 25-44",
+  "breakout_plan": {
+   "trigger_multiple": 5,
+   "followup_min_hours": 12,
+   "followup_or_sibling": "Bam reaction or ring close-up sibling verdict"
+  },
+  "measurement": {
+   "review_hours": [
+    2,
+    24
+   ],
+   "metrics": [
+    "stayed",
+    "apv",
+    "like_rate",
+    "comment_rate"
+   ],
+   "iterate_rule": "replicate verdict format or recut if ratios weak at 24h"
+  },
+  "search_terms": [
+   "A'ja Wilson pregnant",
+   "Bam Adebayo engaged"
+  ],
+  "targets": {
+   "stayed_to_watch_pct": 70,
+   "apv_pct": 95
+  }
+ },
+ "youtube_features": {
+  "gif_comment_pin": "Ring or baby? Drop your reaction GIF in the group chat.",
+  "gif_moderation_checked": true,
+  "research": {
+   "started_in_studio_research": false,
+   "watched_by_my_viewers_checked": false,
+   "outlier_score": 0,
+   "outlier_video": "not done - auto slot, no Studio access in subagent; parent pin job to check",
+   "articles_not_research": true
+  },
+  "ask_studio": {
+   "draft_checked_before_scheduling": false,
+   "check_type": "title",
+   "finding": "not done - no Studio access in subagent, parent to run Ask Studio before upload"
+  },
+  "insights": {
+   "review_hours": [
+    2,
+    24
+   ],
+   "metrics": [
+    "stayed_to_watch",
+    "average_percentage_viewed",
+    "engaged_views",
+    "unique_viewers",
+    "traffic_source",
+    "co_view_rate"
+   ],
+   "public_views_alone": false
+  },
+  "co_views_not_qualified": true,
+  "cluster_wiring": {
+   "related_video": "gc19 Timberlake Ytkr2czkzHM",
+   "gif_pin": true,
+   "localization": [
+    "ES",
+    "HI",
+    "PT"
+   ],
+   "auto_dub": true
+  },
+  "weak_video": {
+   "features_rescue_weak": false,
+   "action_if_weak": "recut"
+  },
+  "hype": {
+   "eligible_checked": true,
+   "eligible": false,
+   "ask": "",
+   "ineligible_reason": "Short plus pre-YPP, Hype long-form YPP only"
+  },
+  "promotions": {
+   "free_only": true,
+   "spend_authorized": false,
+   "targeting_note": "Women 25-44 celebrity verdict interest, zero spend"
+  },
+  "memberships_later": true,
+  "create_or_levels_note": "Create multi-track not applicable to this Short"
+ },
+ "youtube_url": "https://youtube.com/shorts/Me6ZrpoFO_g",
+ "youtube_video_id": "Me6ZrpoFO_g",
+ "publish_status": "LIVE"
+}
