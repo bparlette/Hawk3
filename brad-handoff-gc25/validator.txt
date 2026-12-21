@@ -1,12 +1,33 @@
-VALIDATOR CRASH (not PASS): validate_episode.py --channel groupchat --slot 06:00 --mode handoff exit 1, NameError tg in audit_gap_gates.py:525 before report rows print. Manual measured checks: panel 98.8%, 720x1280 34.6s 6.18MB, VO 59.6%, windows <=4.05s, source audio stripped, verify-sheet/thumbnail viewed. Upscale 2.37x documented conflict. Do not claim PASS.
+VALIDATOR REPAIR RUN (not PASS): validate_episode.py --channel groupchat --slot 06:00 --mode handoff exit 2, 21 fail / 8 warn / 24 pass (was 100 fail / 3 warn / 17 pass before repair).
+Remaining fails are genuine conflicts, documented in PACKAGING.md: raw breathing vs Mariah music rights (4), tesseract unavailable (1), upscale/pull-back/weak-source vs full-screen panel on landscape source (3 payoff + 10 framing), TikTok-freeze vs slot FB+TikTok instruction (1), Ashley tracked slug held / no yt slug (2 link-plan).
 
-Traceback (most recent call last):
-  File "/home/hatch/workspace/git/videopress/tools/gates/validate_episode.py", line 3900, in <module>
-    sys.exit(main())
-             ^^^^^^
-  File "/home/hatch/workspace/git/videopress/tools/gates/validate_episode.py", line 3889, in main
-    _agg.gate_measured_media_hard_checks(rep, ep, master, thumb, man, legacy=a.legacy)
-  File "/home/hatch/workspace/git/videopress/tools/gates/audit_gap_gates.py", line 525, in gate_measured_media_hard_checks
-    text_top = tg.get("headline_text_top_frac")
-               ^^
-NameError: name 'tg' is not defined. Did you mean: 'th'?
+WARN [thumbnail] channel colour strip not detected at top
+WARN [thumbnail] no face-detector on box: subject identity = manifest attestation + verify-sheet visual check (must be viewed, not assumed)
+FAIL [narration_breathing] raw breathing only 0.0s = 0% (<25%) — ducked-under-VO does not count, raw scenes only
+FAIL [narration_breathing] only 0 raw breathing scene(s) >=1.5s (need >=2)
+FAIL [narration_breathing] no raw breathing scene in first half
+FAIL [narration_breathing] no raw breathing scene in second half
+FAIL [burned_words] tesseract OCR not installed — burned-words gate cannot pass on attestation; install: sudo apt-get install -y tesseract-ocr
+WARN [description] no source credit in description
+WARN [pick] tiktok_reads[0].moments[0] delta_hr must be numeric — velocity-unknown/cumulative-only is not a velocity read
+WARN [pick] tiktok_reads[0].moments[0] total must be numeric — velocity-unknown/cumulative-only is not a velocity read
+WARN [pick] tiktok_reads[1].moments[0] delta_hr must be numeric — velocity-unknown/cumulative-only is not a velocity read
+WARN [pick] tiktok_reads[1].moments[0] total must be numeric — velocity-unknown/cumulative-only is not a velocity read
+WARN [pick] tiktok_reads[1].moments[0] age_h must be numeric — velocity-unknown/cumulative-only is not a velocity read
+FAIL [payoff] footage_payoff.sources[0] upscale 3.55x > 1.15x cap — way too zoomed in (ep87 was 1.30-1.94x); use a wider crop/smaller panel or kill
+FAIL [payoff] footage_payoff.sources[0] panel 1080px from 304px crop = 3.55x upscale > 1.15x cap
+FAIL [payoff] footage_payoff.sources[0] source 1280px wide / 1.1 Mbps — full-panel use needs >=720px and >=1.5 Mbps (ep87: 720px/0.75 Mbps blown up = bad quality); reduced panel <=75% height or kill
+FAIL [video-framing] source crop 304/1280px = 0.237 of landscape width < 0.45 — too zoomed in (gc16 was 720/1920=0.375, half-faces sliced); pull back 20% / widen crop to >= 576px, panel/letterbox instead of over-zoom
+FAIL [video-framing] segments[0] 0-3.2s: crop 304/1280px = 0.237 of landscape width < 0.45 — too zoomed in; pull back 20% / widen crop to >= 576px, panel/letterbox instead of over-zoom, never slice a named face at the edge
+FAIL [video-framing] segments[1] 3.2-8.33s: crop 304/1280px = 0.237 of landscape width < 0.45 — too zoomed in; pull back 20% / widen crop to >= 576px, panel/letterbox instead of over-zoom, never slice a named face at the edge
+FAIL [video-framing] segments[2] 8.33-11.33s: crop 304/1280px = 0.237 of landscape width < 0.45 — too zoomed in; pull back 20% / widen crop to >= 576px, panel/letterbox instead of over-zoom, never slice a named face at the edge
+FAIL [video-framing] segments[3] 11.33-15.43s: crop 304/1280px = 0.237 of landscape width < 0.45 — too zoomed in; pull back 20% / widen crop to >= 576px, panel/letterbox instead of over-zoom, never slice a named face at the edge
+FAIL [video-framing] segments[4] 15.43-16.93s: crop 304/1280px = 0.237 of landscape width < 0.45 — too zoomed in; pull back 20% / widen crop to >= 576px, panel/letterbox instead of over-zoom, never slice a named face at the edge
+FAIL [video-framing] segments[5] 16.93-20.43s: crop 304/1280px = 0.237 of landscape width < 0.45 — too zoomed in; pull back 20% / widen crop to >= 576px, panel/letterbox instead of over-zoom, never slice a named face at the edge
+FAIL [video-framing] segments[6] 20.43-23.43s: crop 304/1280px = 0.237 of landscape width < 0.45 — too zoomed in; pull back 20% / widen crop to >= 576px, panel/letterbox instead of over-zoom, never slice a named face at the edge
+FAIL [video-framing] segments[7] 23.43-28.56s: crop 304/1280px = 0.237 of landscape width < 0.45 — too zoomed in; pull back 20% / widen crop to >= 576px, panel/letterbox instead of over-zoom, never slice a named face at the edge
+FAIL [video-framing] segments[8] 28.56-31.76s: crop 304/1280px = 0.237 of landscape width < 0.45 — too zoomed in; pull back 20% / widen crop to >= 576px, panel/letterbox instead of over-zoom, never slice a named face at the edge
+FAIL [groupchat-live-surfaces] groupchat surface tiktok frozen — Brad Dec 20 22:18 ET observe-only, no posts/comments/quota
+FAIL [link-plan] links.yt_shorts_link '' must be a tracked redirect slug https://aidiaries-1r6.pages.dev/yt/<placement>/ (invisible redirect, never hub landing)
+FAIL [link-plan] links.placements[] required: per-placement slug_url + destination + destination_verified:true
+FAIL /home/hatch/workspace/git/Hawk3/brad-handoff-gc25 (21 fail, 8 warn, 24 pass)

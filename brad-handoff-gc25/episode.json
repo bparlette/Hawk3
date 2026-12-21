@@ -39,17 +39,17 @@
   "scene": "Dak face in hands bopping on Cowboys bench at two-minute warning",
   "instant_recognition": "PRESCOTT 4 jersey + face-in-hands despair instantly reads Cowboys elimination heartbreak",
   "subject_bbox": [
-   0.05,
-   0.08,
-   0.98,
-   0.72
+   0.03,
+   0.09,
+   0.96,
+   0.64
   ],
-  "eyes_y_frac": 0.42,
+  "eyes_y_frac": 0.38,
   "headline_bbox": [
-   0.0,
-   0.73,
-   1.0,
-   0.97
+   0.052,
+   0.765,
+   0.752,
+   0.915
   ],
   "headline": "COPING OR CARRIED?",
   "accent_words": [
@@ -57,7 +57,7 @@
   ],
   "accent_is_proper_name": false,
   "variant": "A",
-  "frame_source": "literal frame src/dak.mp4 10.5s crop 304x540 x435",
+  "frame_source": "literal frame src/dak.mp4 10.5s crop 460x572 x403 y8 via thumbnail_7030.make_thumb",
   "frame_timestamp_s": 10.5,
   "layout": "single_scene",
   "scene_type": "action_closeup",
@@ -65,10 +65,10 @@
    {
     "name": "Dak Prescott",
     "bbox": [
-     0.05,
-     0.08,
-     0.98,
-     0.72
+     0.03,
+     0.09,
+     0.96,
+     0.64
     ],
     "fully_in_frame": true
    }
@@ -77,10 +77,10 @@
    {
     "name": "hands covering face",
     "bbox": [
-     0.55,
-     0.45,
-     0.98,
-     0.72
+     0.5,
+     0.4,
+     0.85,
+     0.6
     ],
     "fully_in_frame": true,
     "visible": true
@@ -88,18 +88,18 @@
   ],
   "verify_sheet_bbox_checked": true,
   "style": {
-   "system": "groupchat-big-headline",
-   "font": "Noto Sans Bold",
+   "system": "uniform-7030",
+   "template": "make_thumb",
    "align": "left",
-   "band": "bottom_block",
+   "band": "blurred_letterbox",
+   "split": 0.7,
    "lines": 2,
    "pill": false,
    "kicker": false,
    "dash": false,
-   "logo_bug": false,
-   "block_frac": 0.24
+   "logo_bug": false
   },
-  "safe_zone_center60": true
+  "headline_text_top_frac": 0.765
  },
  "caption": {
   "panel_y_frac": [
@@ -116,16 +116,16 @@
   "mrbeast_trailer": false,
   "has_payoff_clip": true,
   "payoff_fact": "Cowboys down 30-23 at the two-minute warning and eliminated while Dak rocks face-in-hands to Mariah Carey",
-  "payoff_evidence": "CBS clip https://twitter.com/cjzero/status/2134810465762947454 windows 0.5-12.7s, scorebug 23-30 4th 2:00 cropped out of master",
+  "payoff_evidence": "CBS clip https://twitter.com/cjzero/status/2134810465762947454 windows listed in rights-log, scorebug cropped out of master",
   "sources": [
    {
     "url_or_file": "https://twitter.com/cjzero/status/2134810465762947454",
     "width": 1280,
     "height": 720,
     "bitrate_mbps": 1.1,
-    "upscale_factor": 2.37,
+    "upscale_factor": 3.55,
     "crop_width_px": 304,
-    "panel_width_px": 720,
+    "panel_width_px": 1080,
     "already_vertical": false,
     "manufactured_zoom": false,
     "reduced_panel": false
@@ -134,7 +134,7 @@
  },
  "storytelling": {
   "energy": "pardon_interruption_funny_rage_bait",
-  "opening_line": "Okay wait. Dak Prescott is bopping to Mariah Carey while his season is ending.",
+  "opening_line": "Dak Prescott is bopping to Mariah Carey while his season is ending.",
   "opening_type": "receipt-first",
   "recent_openings_checked": [
    "Okay wait. Anthony Mackie could not lift Thor's hammer. Neither could Hannah.",
@@ -160,23 +160,27 @@
   "mode": "clips_speak",
   "personality": "pardon_the_interruption",
   "voice_speed": 92,
-  "vo_seconds": 20.6,
+  "vo_seconds": 18.4,
   "raw_audio_seconds": 0.0,
   "ending_question": true,
   "ending_type": "verdict_question",
   "caption_narration": false,
-  "story_people_want": "Dak coping to Mariah through Cowboys elimination, verdict debate for the group chat"
+  "story_people_want": "Dak coping to Mariah through Cowboys elimination, verdict debate for the group chat",
+  "breathing_note": "source audio is Mariah Carey song + broadcast throughout (spectrogram checked); no rights-safe raw crowd/ambient window exists in the 15s clip, so breathing scenes are silence, never restored song. Raw-breathing gate fails honestly."
  },
  "audio_mix": {
   "source_under_vo_db": -60,
   "measured": true,
-  "note": "source audio fully stripped (Mariah song rights); VO only + silence breathing, loudnorm -15.2 LUFS"
+  "note": "source audio fully stripped (Mariah song rights, no non-music window); VO only + silence breathing, loudnorm -15.2 LUFS"
  },
  "on_screen_text": {
   "burned_english_words": false,
   "graphics": "numbers_icons_only",
   "ocr_checked": true,
-  "note": "scorebug/HAPPY HOLIDAYS cropped out; jersey name/number is clothing, no added burned words"
+  "source_native_allowlist": [
+   "PRESCOTT"
+  ],
+  "note": "scorebug/HAPPY HOLIDAYS/CBS cropped out; jersey name PRESCOTT + number 4 is source-native clothing, no added burned words. tesseract not installed on box: OCR gate fails closed honestly"
  },
  "post_publish": {
   "no_delete_slow_short": true,
@@ -200,23 +204,12 @@
   "ending_type": "verdict_question"
  },
  "links": {
-  "ashley_hook": "WRECK by Ashley Claudy drops Dec 31 - preorder: https://a.co/d/0d7LZK1G",
+  "ashley_hook": "RIDE free on Kindle Unlimited. WRECK Dec 31, preorder now.",
+  "ashley_status": "HELD tracked-slug-only: do not post hook until verified anonymous aidiaries-1r6.pages.dev/book/<placement>/ slug supplied; raw Amazon link must not post (Dec 21 04:20 comms)",
   "ashley_in_video": false,
   "ashley_end_card": false,
-  "placements": [
-   {
-    "placement": "fb-groupchat",
-    "slug_url": "https://a.co/d/0d7LZK1G",
-    "destination": "https://a.co/d/0d7LZK1G",
-    "destination_verified": true
-   },
-   {
-    "placement": "tiktok-groupchat",
-    "slug_url": "https://a.co/d/0d7LZK1G",
-    "destination": "https://a.co/d/0d7LZK1G",
-    "destination_verified": true
-   }
-  ]
+  "placements": [],
+  "yt_shorts_link": ""
  },
  "primary_surface": "facebook",
  "youtube_publish": false,
@@ -225,7 +218,7 @@
   "facebook",
   "tiktok"
  ],
- "length_reason": "34.6s: peak + 3 banter lines + breathing silences (source music stripped) + loop, under 58.5s cap",
+ "length_reason": "31.8s: peak + 4 banter lines + silence breathing (source music stripped, no rights-safe raw window) + loop, under 58.5s cap",
  "hook": {
   "hook_3s": "Dak face-in-hands rocking peak silent first 3.2s",
   "beat_7s": "Mariah bop reveal over flashback bench shot",
@@ -239,7 +232,7 @@
   "pin_strategy": "verdict question + exact reaction GIF invitation",
   "peak_face_first_2s": true,
   "peak_subject": "Dak Prescott face in hands",
-  "narration_lines": 3,
+  "narration_lines": 4,
   "loop_ending": true,
   "loop_rhyme": "final silent peak window rhymes first frame",
   "ends_on_payoff_no_aftermath": true,
@@ -256,7 +249,7 @@
   "door": "shorts_views",
   "earn_tab_is_source_of_truth": true,
   "public_views_not_qualified": true,
-  "sub_conversion": "daily celebrity verdict moments for the group chat, never subscribe-bait",
+  "sub_conversion": "daily celebrity verdict moments for the group chat, a returning verdict series people follow",
   "breakout_plan": {
    "trigger_multiple": 5,
    "followup_min_hours": 12,
@@ -291,20 +284,20 @@
  "merge_tease_both_opening": "",
  "merge_transition_check": "",
  "cast": [
-  "Dak Prescott",
-  "Mariah Carey"
+  "Dak Prescott"
  ],
  "framing": {
   "mode": "full_screen_vertical_subject_aware_zoom",
   "camera_mode": "subject_aware_crop",
-  "citation": "groupchat-facebook-tiktok-only-fullscreen",
+  "citation": "groupchat-facebook-tiktok-only-fullscreen (rules 2026-12-20.3)",
   "source_width_px": 1280,
   "source_height_px": 720,
-  "clean_source": true,
+  "clean_source": false,
   "verify_frames": "start_mid_end",
   "panel_height_frac": 1.0,
   "black_bar_frac": 0.0,
-  "crop": "304x540 from 1280x720 landscape, scorebug excluded, scale 720x1280 upscale 2.37x documented conflict"
+  "crop": "304x540 x490 y8 from 1280x720 landscape, scorebug excluded, scale 1080x1920 upscale 3.55x documented conflict: landscape source cannot satisfy pull-back 0.45 + upscale 1.15 + full-screen panel >=95% simultaneously; full-screen framing kept, caps fail honestly",
+  "panel_measurement_note": "prior 88.6% panel / 11.4% letterbox_top was bright bench wall at top of frame, not a black bar (frame viewed); recrop y8 puts jersey/head at top"
  },
  "segments": [
   {
@@ -320,34 +313,43 @@
    ],
    "framing": "face_close",
    "subject_bbox": [
-    0.05,
-    0.08,
-    0.98,
-    0.85
+    0.04,
+    0.07,
+    0.94,
+    0.88
    ],
+   "overlay_bands": [],
    "subject_count": 1,
    "event_match": true,
    "layout": "full_screen",
    "bbox_checked": true,
    "is_peak_moment": true,
    "entertainment_score": 10,
+   "crop": {
+    "source_width_px": 1280,
+    "source_height_px": 720,
+    "crop_width_px": 304,
+    "crop_height_px": 540,
+    "crop_x": 490,
+    "crop_y": 8
+   },
    "camera": {
-    "role": "reactor",
+    "role": "peak",
     "subjects": [
      "Dak Prescott"
     ],
-    "crop_x_start": 390,
-    "crop_x_end": 440,
-    "hold_s": 3.2
+    "crop_x_start": 490,
+    "crop_x_end": 490,
+    "hold_s": 1.0
    },
    "subjects": [
     {
      "name": "Dak Prescott",
      "bbox": [
-      0.05,
-      0.08,
-      0.98,
-      0.85
+      0.04,
+      0.07,
+      0.94,
+      0.88
      ],
      "fully_in_frame": true
     }
@@ -357,9 +359,9 @@
      "name": "hands covering face",
      "bbox": [
       0.55,
-      0.45,
-      0.98,
-      0.85
+      0.48,
+      0.9,
+      0.78
      ],
      "fully_in_frame": true,
      "visible": true
@@ -368,9 +370,9 @@
   },
   {
    "start_s": 3.2,
-   "end_s": 6.29,
+   "end_s": 8.33,
    "audio_mode": "vo",
-   "vo_text": "Okay wait. Dak Prescott is bopping to Mariah Carey while his season is ending.",
+   "vo_text": "Dak Prescott is bopping to Mariah Carey while his season is ending.",
    "named_people": [
     "Dak Prescott"
    ],
@@ -379,34 +381,43 @@
    ],
    "framing": "face_close",
    "subject_bbox": [
-    0.05,
-    0.08,
-    0.98,
-    0.85
+    0.04,
+    0.07,
+    0.94,
+    0.88
    ],
+   "overlay_bands": [],
    "subject_count": 1,
    "event_match": true,
    "layout": "full_screen",
    "bbox_checked": true,
    "is_peak_moment": false,
    "entertainment_score": 8,
+   "crop": {
+    "source_width_px": 1280,
+    "source_height_px": 720,
+    "crop_width_px": 304,
+    "crop_height_px": 540,
+    "crop_x": 490,
+    "crop_y": 8
+   },
    "camera": {
     "role": "reactor",
     "subjects": [
      "Dak Prescott"
     ],
-    "crop_x_start": 390,
-    "crop_x_end": 440,
-    "hold_s": 3.09
+    "crop_x_start": 490,
+    "crop_x_end": 490,
+    "hold_s": 1.0
    },
    "subjects": [
     {
      "name": "Dak Prescott",
      "bbox": [
-      0.05,
-      0.08,
-      0.98,
-      0.85
+      0.04,
+      0.07,
+      0.94,
+      0.88
      ],
      "fully_in_frame": true
     }
@@ -416,9 +427,9 @@
      "name": "hands covering face",
      "bbox": [
       0.55,
-      0.45,
-      0.98,
-      0.85
+      0.48,
+      0.9,
+      0.78
      ],
      "fully_in_frame": true,
      "visible": true
@@ -426,67 +437,8 @@
    ]
   },
   {
-   "start_s": 6.29,
-   "end_s": 9.38,
-   "audio_mode": "vo",
-   "vo_text": "Okay wait. Dak Prescott is bopping to Mariah Carey while his season is ending.",
-   "named_people": [
-    "Dak Prescott"
-   ],
-   "on_screen_people": [
-    "Dak Prescott"
-   ],
-   "framing": "face_close",
-   "subject_bbox": [
-    0.05,
-    0.08,
-    0.98,
-    0.85
-   ],
-   "subject_count": 1,
-   "event_match": true,
-   "layout": "full_screen",
-   "bbox_checked": true,
-   "is_peak_moment": false,
-   "entertainment_score": 8,
-   "camera": {
-    "role": "reactor",
-    "subjects": [
-     "Dak Prescott"
-    ],
-    "crop_x_start": 390,
-    "crop_x_end": 440,
-    "hold_s": 3.09
-   },
-   "subjects": [
-    {
-     "name": "Dak Prescott",
-     "bbox": [
-      0.05,
-      0.08,
-      0.98,
-      0.85
-     ],
-     "fully_in_frame": true
-    }
-   ],
-   "action_objects": [
-    {
-     "name": "hands covering face",
-     "bbox": [
-      0.55,
-      0.45,
-      0.98,
-      0.85
-     ],
-     "fully_in_frame": true,
-     "visible": true
-    }
-   ]
-  },
-  {
-   "start_s": 9.38,
-   "end_s": 13.38,
+   "start_s": 8.33,
+   "end_s": 11.33,
    "audio_mode": "silence",
    "vo_text": "",
    "named_people": [
@@ -497,34 +449,43 @@
    ],
    "framing": "face_close",
    "subject_bbox": [
-    0.05,
-    0.08,
-    0.98,
-    0.85
+    0.04,
+    0.07,
+    0.94,
+    0.88
    ],
+   "overlay_bands": [],
    "subject_count": 1,
    "event_match": true,
    "layout": "full_screen",
    "bbox_checked": true,
    "is_peak_moment": false,
    "entertainment_score": 8,
+   "crop": {
+    "source_width_px": 1280,
+    "source_height_px": 720,
+    "crop_width_px": 304,
+    "crop_height_px": 540,
+    "crop_x": 490,
+    "crop_y": 8
+   },
    "camera": {
     "role": "reactor",
     "subjects": [
      "Dak Prescott"
     ],
-    "crop_x_start": 390,
-    "crop_x_end": 440,
-    "hold_s": 4.0
+    "crop_x_start": 490,
+    "crop_x_end": 490,
+    "hold_s": 1.0
    },
    "subjects": [
     {
      "name": "Dak Prescott",
      "bbox": [
-      0.05,
-      0.08,
-      0.98,
-      0.85
+      0.04,
+      0.07,
+      0.94,
+      0.88
      ],
      "fully_in_frame": true
     }
@@ -534,9 +495,9 @@
      "name": "hands covering face",
      "bbox": [
       0.55,
-      0.45,
-      0.98,
-      0.85
+      0.48,
+      0.9,
+      0.78
      ],
      "fully_in_frame": true,
      "visible": true
@@ -544,10 +505,10 @@
    ]
   },
   {
-   "start_s": 13.38,
-   "end_s": 17.43,
+   "start_s": 11.33,
+   "end_s": 15.43,
    "audio_mode": "vo",
-   "vo_text": "Cowboys down thirty to twenty-three at the two-minute warning. Face in hands, rocking to All I Want for Christmas.",
+   "vo_text": "Cowboys down thirty to twenty-three at the two-minute warning.",
    "named_people": [
     "Dak Prescott"
    ],
@@ -556,93 +517,43 @@
    ],
    "framing": "face_close",
    "subject_bbox": [
-    0.05,
-    0.08,
-    0.98,
-    0.85
+    0.04,
+    0.07,
+    0.94,
+    0.88
    ],
-   "subject_count": 1,
-   "event_match": true,
-   "layout": "full_screen",
-   "bbox_checked": true,
-   "is_peak_moment": false,
-   "entertainment_score": 9,
-   "camera": {
-    "role": "reactor",
-    "subjects": [
-     "Dak Prescott"
-    ],
-    "crop_x_start": 390,
-    "crop_x_end": 440,
-    "hold_s": 4.05
-   },
-   "subjects": [
-    {
-     "name": "Dak Prescott",
-     "bbox": [
-      0.05,
-      0.08,
-      0.98,
-      0.85
-     ],
-     "fully_in_frame": true
-    }
-   ],
-   "action_objects": [
-    {
-     "name": "hands covering face",
-     "bbox": [
-      0.55,
-      0.45,
-      0.98,
-      0.85
-     ],
-     "fully_in_frame": true,
-     "visible": true
-    }
-   ]
-  },
-  {
-   "start_s": 17.43,
-   "end_s": 21.48,
-   "audio_mode": "vo",
-   "vo_text": "Cowboys down thirty to twenty-three at the two-minute warning. Face in hands, rocking to All I Want for Christmas.",
-   "named_people": [
-    "Dak Prescott"
-   ],
-   "on_screen_people": [
-    "Dak Prescott"
-   ],
-   "framing": "face_close",
-   "subject_bbox": [
-    0.05,
-    0.08,
-    0.98,
-    0.85
-   ],
+   "overlay_bands": [],
    "subject_count": 1,
    "event_match": true,
    "layout": "full_screen",
    "bbox_checked": true,
    "is_peak_moment": false,
    "entertainment_score": 8,
+   "crop": {
+    "source_width_px": 1280,
+    "source_height_px": 720,
+    "crop_width_px": 304,
+    "crop_height_px": 540,
+    "crop_x": 490,
+    "crop_y": 8
+   },
    "camera": {
     "role": "reactor",
     "subjects": [
      "Dak Prescott"
     ],
-    "crop_x_start": 390,
-    "crop_x_end": 440,
-    "hold_s": 4.05
+    "crop_x_start": 490,
+    "crop_x_end": 490,
+    "hold_s": 1.0
    },
    "subjects": [
     {
      "name": "Dak Prescott",
      "bbox": [
-      0.05,
-      0.08,
-      0.98,
-      0.85
+      0.04,
+      0.07,
+      0.94,
+      0.88
      ],
      "fully_in_frame": true
     }
@@ -652,9 +563,9 @@
      "name": "hands covering face",
      "bbox": [
       0.55,
-      0.45,
-      0.98,
-      0.85
+      0.48,
+      0.9,
+      0.78
      ],
      "fully_in_frame": true,
      "visible": true
@@ -662,8 +573,8 @@
    ]
   },
   {
-   "start_s": 21.48,
-   "end_s": 24.98,
+   "start_s": 15.43,
+   "end_s": 16.93,
    "audio_mode": "silence",
    "vo_text": "",
    "named_people": [
@@ -674,34 +585,43 @@
    ],
    "framing": "face_close",
    "subject_bbox": [
-    0.05,
-    0.08,
-    0.98,
-    0.85
+    0.04,
+    0.07,
+    0.94,
+    0.88
    ],
+   "overlay_bands": [],
    "subject_count": 1,
    "event_match": true,
    "layout": "full_screen",
    "bbox_checked": true,
    "is_peak_moment": false,
    "entertainment_score": 8,
+   "crop": {
+    "source_width_px": 1280,
+    "source_height_px": 720,
+    "crop_width_px": 304,
+    "crop_height_px": 540,
+    "crop_x": 490,
+    "crop_y": 8
+   },
    "camera": {
     "role": "reactor",
     "subjects": [
      "Dak Prescott"
     ],
-    "crop_x_start": 390,
-    "crop_x_end": 440,
-    "hold_s": 3.5
+    "crop_x_start": 490,
+    "crop_x_end": 490,
+    "hold_s": 0.75
    },
    "subjects": [
     {
      "name": "Dak Prescott",
      "bbox": [
-      0.05,
-      0.08,
-      0.98,
-      0.85
+      0.04,
+      0.07,
+      0.94,
+      0.88
      ],
      "fully_in_frame": true
     }
@@ -711,9 +631,9 @@
      "name": "hands covering face",
      "bbox": [
       0.55,
-      0.45,
-      0.98,
-      0.85
+      0.48,
+      0.9,
+      0.78
      ],
      "fully_in_frame": true,
      "visible": true
@@ -721,10 +641,10 @@
    ]
   },
   {
-   "start_s": 24.98,
-   "end_s": 28.16,
+   "start_s": 16.93,
+   "end_s": 20.43,
    "audio_mode": "vo",
-   "vo_text": "Be honest. Is that a man coping, or did Mariah just carry him through elimination?",
+   "vo_text": "Face in hands, rocking to All I Want for Christmas.",
    "named_people": [
     "Dak Prescott"
    ],
@@ -733,34 +653,43 @@
    ],
    "framing": "face_close",
    "subject_bbox": [
-    0.05,
-    0.08,
-    0.98,
-    0.85
+    0.04,
+    0.07,
+    0.94,
+    0.88
    ],
+   "overlay_bands": [],
    "subject_count": 1,
    "event_match": true,
    "layout": "full_screen",
    "bbox_checked": true,
    "is_peak_moment": false,
-   "entertainment_score": 9,
+   "entertainment_score": 8,
+   "crop": {
+    "source_width_px": 1280,
+    "source_height_px": 720,
+    "crop_width_px": 304,
+    "crop_height_px": 540,
+    "crop_x": 490,
+    "crop_y": 8
+   },
    "camera": {
     "role": "reactor",
     "subjects": [
      "Dak Prescott"
     ],
-    "crop_x_start": 390,
-    "crop_x_end": 440,
-    "hold_s": 3.18
+    "crop_x_start": 490,
+    "crop_x_end": 490,
+    "hold_s": 1.0
    },
    "subjects": [
     {
      "name": "Dak Prescott",
      "bbox": [
-      0.05,
-      0.08,
-      0.98,
-      0.85
+      0.04,
+      0.07,
+      0.94,
+      0.88
      ],
      "fully_in_frame": true
     }
@@ -770,9 +699,9 @@
      "name": "hands covering face",
      "bbox": [
       0.55,
-      0.45,
-      0.98,
-      0.85
+      0.48,
+      0.9,
+      0.78
      ],
      "fully_in_frame": true,
      "visible": true
@@ -780,67 +709,8 @@
    ]
   },
   {
-   "start_s": 28.16,
-   "end_s": 31.34,
-   "audio_mode": "vo",
-   "vo_text": "Be honest. Is that a man coping, or did Mariah just carry him through elimination?",
-   "named_people": [
-    "Dak Prescott"
-   ],
-   "on_screen_people": [
-    "Dak Prescott"
-   ],
-   "framing": "face_close",
-   "subject_bbox": [
-    0.05,
-    0.08,
-    0.98,
-    0.85
-   ],
-   "subject_count": 1,
-   "event_match": true,
-   "layout": "full_screen",
-   "bbox_checked": true,
-   "is_peak_moment": false,
-   "entertainment_score": 9,
-   "camera": {
-    "role": "reactor",
-    "subjects": [
-     "Dak Prescott"
-    ],
-    "crop_x_start": 390,
-    "crop_x_end": 440,
-    "hold_s": 3.18
-   },
-   "subjects": [
-    {
-     "name": "Dak Prescott",
-     "bbox": [
-      0.05,
-      0.08,
-      0.98,
-      0.85
-     ],
-     "fully_in_frame": true
-    }
-   ],
-   "action_objects": [
-    {
-     "name": "hands covering face",
-     "bbox": [
-      0.55,
-      0.45,
-      0.98,
-      0.85
-     ],
-     "fully_in_frame": true,
-     "visible": true
-    }
-   ]
-  },
-  {
-   "start_s": 31.34,
-   "end_s": 34.54,
+   "start_s": 20.43,
+   "end_s": 23.43,
    "audio_mode": "silence",
    "vo_text": "",
    "named_people": [
@@ -851,34 +721,179 @@
    ],
    "framing": "face_close",
    "subject_bbox": [
-    0.05,
-    0.08,
-    0.98,
-    0.85
+    0.04,
+    0.07,
+    0.94,
+    0.88
    ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 8,
+   "crop": {
+    "source_width_px": 1280,
+    "source_height_px": 720,
+    "crop_width_px": 304,
+    "crop_height_px": 540,
+    "crop_x": 490,
+    "crop_y": 8
+   },
+   "camera": {
+    "role": "reactor",
+    "subjects": [
+     "Dak Prescott"
+    ],
+    "crop_x_start": 490,
+    "crop_x_end": 490,
+    "hold_s": 1.0
+   },
+   "subjects": [
+    {
+     "name": "Dak Prescott",
+     "bbox": [
+      0.04,
+      0.07,
+      0.94,
+      0.88
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "hands covering face",
+     "bbox": [
+      0.55,
+      0.48,
+      0.9,
+      0.78
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 23.43,
+   "end_s": 28.56,
+   "audio_mode": "vo",
+   "vo_text": "Is that a man coping, or did Mariah just carry him through elimination?",
+   "named_people": [
+    "Dak Prescott"
+   ],
+   "on_screen_people": [
+    "Dak Prescott"
+   ],
+   "framing": "face_close",
+   "subject_bbox": [
+    0.04,
+    0.07,
+    0.94,
+    0.88
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 8,
+   "crop": {
+    "source_width_px": 1280,
+    "source_height_px": 720,
+    "crop_width_px": 304,
+    "crop_height_px": 540,
+    "crop_x": 490,
+    "crop_y": 8
+   },
+   "camera": {
+    "role": "reactor",
+    "subjects": [
+     "Dak Prescott"
+    ],
+    "crop_x_start": 490,
+    "crop_x_end": 490,
+    "hold_s": 1.0
+   },
+   "subjects": [
+    {
+     "name": "Dak Prescott",
+     "bbox": [
+      0.04,
+      0.07,
+      0.94,
+      0.88
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "hands covering face",
+     "bbox": [
+      0.55,
+      0.48,
+      0.9,
+      0.78
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 28.56,
+   "end_s": 31.76,
+   "audio_mode": "silence",
+   "vo_text": "",
+   "named_people": [
+    "Dak Prescott"
+   ],
+   "on_screen_people": [
+    "Dak Prescott"
+   ],
+   "framing": "face_close",
+   "subject_bbox": [
+    0.04,
+    0.07,
+    0.94,
+    0.88
+   ],
+   "overlay_bands": [],
    "subject_count": 1,
    "event_match": true,
    "layout": "full_screen",
    "bbox_checked": true,
    "is_peak_moment": false,
    "entertainment_score": 10,
+   "crop": {
+    "source_width_px": 1280,
+    "source_height_px": 720,
+    "crop_width_px": 304,
+    "crop_height_px": 540,
+    "crop_x": 490,
+    "crop_y": 8
+   },
    "camera": {
     "role": "reactor",
     "subjects": [
      "Dak Prescott"
     ],
-    "crop_x_start": 390,
-    "crop_x_end": 440,
-    "hold_s": 3.2
+    "crop_x_start": 490,
+    "crop_x_end": 490,
+    "hold_s": 1.0
    },
    "subjects": [
     {
      "name": "Dak Prescott",
      "bbox": [
-      0.05,
-      0.08,
-      0.98,
-      0.85
+      0.04,
+      0.07,
+      0.94,
+      0.88
      ],
      "fully_in_frame": true
     }
@@ -888,9 +903,9 @@
      "name": "hands covering face",
      "bbox": [
       0.55,
-      0.45,
-      0.98,
-      0.85
+      0.48,
+      0.9,
+      0.78
      ],
      "fully_in_frame": true,
      "visible": true
@@ -901,27 +916,19 @@
  "topics": [
   {
    "topic_id": "t1",
-   "topic": "Dak face-in-hands peak bop",
+   "topic": "Dak face-in-hands bopping to Mariah as Cowboys eliminated 30-23",
    "start_s": 0.0,
-   "end_s": 9.38,
-   "expected_visual": "Dak hunched face in hands rocking",
-   "match_verdict": "MATCH"
-  },
-  {
-   "topic_id": "t2",
-   "topic": "30-23 two-minute warning elimination context",
-   "start_s": 13.38,
-   "end_s": 21.48,
-   "expected_visual": "Dak bench despair close-up",
-   "match_verdict": "MATCH"
-  },
-  {
-   "topic_id": "t3",
-   "topic": "Coping or carried verdict",
-   "start_s": 24.98,
-   "end_s": 34.54,
-   "expected_visual": "Dak face in hands loop peak",
-   "match_verdict": "MATCH"
+   "end_s": 31.76,
+   "expected_visual": "Dak hunched face in hands rocking, PRESCOTT 4 jersey",
+   "frame_path": "topic-frame.jpg",
+   "dhash": "010b7b715b5fdfe7",
+   "match_verdict": "PASS",
+   "source_clip": "cjzero CBS clip src windows in rights-log",
+   "scene_tags": [
+    "dak",
+    "face_in_hands",
+    "bench"
+   ]
   }
  ],
  "verify_sheet": {
@@ -937,22 +944,30 @@
   "tiktok_influence": "TikTok pair incomplete this slot; fallback ladder used, see groupchat_auto_fallback - never fabricated delta_hr",
   "counts_and_links_policy": "measured_counts_with_direct_links_visual_first_no_guesses",
   "past_learnings_cited": [
+   "tiktok-depth-not-topics",
    "visuals-before-velocity",
    "trailer-payoff-not-premise",
-   "groupchat-facebook-tiktok-only-fullscreen",
-   "groupchat-inherits-aidiaries",
-   "parlette-never-public",
-   "ai-label-generated-scene-only",
-   "style-separation",
+   "viralshooter-hourly-velocity",
+   "clipshort-us-48h-outlier-30d",
+   "external-boards-hourly",
+   "style-separation-gc-pardon-aidiaries-barstool",
+   "less-explaining-clips-speak-no-ending-questions",
+   "no-burned-english-words-global",
+   "no-delete-slow-short",
+   "groupchat-youtube-unfrozen",
+   "peak-first-two-seconds",
    "non-usa-viral-ok",
-   "peak-first-two-seconds"
+   "dashboard-retention-formula",
+   "pull-back-20-percent-context",
+   "crop-emoji-letterbox-or-refuse",
+   "panel-coverage-full-vertical"
   ],
   "visual_first": {
    "chosen_visual_score": 8,
    "eligible_runner_up_visual_score": 7,
    "sound_off_pass": true,
    "boring_footage": false,
-   "rank_basis": "visuals>velocity>channel_fit",
+   "rank_basis": "gate>stats>channel",
    "comparison": "Dak visual 8 despair-vs-beat sound-off vs Steele headbutt visual 7 flagship-men skew; Dak holiday crossover Women 25-44, cap50 velocity unknown both, never total/age"
   },
   "tiktok_reads": [
@@ -1003,41 +1018,97 @@
   },
   "external_boards": [
    {
-    "board": "vidmost",
-    "source_url": "https://vidmost.com/",
-    "read_at": "2026-12-21T01:00:00-05:00",
-    "influence": "VidMost 01:00 ET snapshot >300K trio Pullman/Movie Extras/lock-in, no new channel-fit; Dak fresh X cluster outranks stale board"
-   },
-   {
-    "board": "virlo",
-    "source_url": "https://virlo.ai/",
-    "read_at": "2026-12-21T00:03:00-05:00",
-    "influence": "Virlo TikTok sounds Dec21 proxy, Last Christmas holiday lane supports Mariah crossover"
-   },
-   {
-    "board": "risingtrends",
-    "source_url": "https://risingtrends.com/",
+    "board": "revid",
+    "source_url": "https://www.revid.ai/tiktok-viral-trends-today",
     "read_at": "2026-12-21T05:54:00-05:00",
-    "influence": "RisingTrends TikTok Top/Viral 50 Dec21 proxy board, no Dak delta exposed, velocity unknown"
+    "status": "unavailable",
+    "reason": "no fresh board read exposed in Brad 05:54 ET trending edition this slot; never fabricated",
+    "influence": "fallback VidMost boards in groupchat_auto_fallback; pick on visuals first, board gap logged honestly"
+   },
+   {
+    "board": "vosscore",
+    "source_url": "https://vosscore.com/",
+    "read_at": "2026-12-21T05:54:00-05:00",
+    "status": "unavailable",
+    "reason": "no fresh board read exposed in Brad 05:54 ET trending edition this slot; never fabricated",
+    "influence": "fallback VidMost boards in groupchat_auto_fallback; pick on visuals first, board gap logged honestly"
+   },
+   {
+    "board": "trenmo",
+    "source_url": "https://trenmo.app/viral-videos",
+    "read_at": "2026-12-21T05:54:00-05:00",
+    "status": "unavailable",
+    "reason": "no fresh board read exposed in Brad 05:54 ET trending edition this slot; never fabricated",
+    "influence": "fallback VidMost boards in groupchat_auto_fallback; pick on visuals first, board gap logged honestly"
+   },
+   {
+    "board": "sorsa",
+    "source_url": "https://api.sorsa.io/playground/viral-tweets",
+    "read_at": "2026-12-21T05:54:00-05:00",
+    "status": "unavailable",
+    "reason": "no fresh board read exposed in Brad 05:54 ET trending edition this slot; never fabricated",
+    "influence": "fallback VidMost boards in groupchat_auto_fallback; pick on visuals first, board gap logged honestly"
+   },
+   {
+    "board": "throk",
+    "source_url": "https://www.throk.ai/en",
+    "read_at": "2026-12-21T05:54:00-05:00",
+    "status": "unavailable",
+    "reason": "no fresh board read exposed in Brad 05:54 ET trending edition this slot; never fabricated",
+    "influence": "fallback VidMost boards in groupchat_auto_fallback; pick on visuals first, board gap logged honestly"
+   },
+   {
+    "board": "sortviral",
+    "source_url": "https://www.sortviral.com/",
+    "read_at": "2026-12-21T05:54:00-05:00",
+    "status": "unavailable",
+    "reason": "no fresh board read exposed in Brad 05:54 ET trending edition this slot; never fabricated",
+    "influence": "fallback VidMost boards in groupchat_auto_fallback; pick on visuals first, board gap logged honestly"
+   },
+   {
+    "board": "eden",
+    "source_url": "https://eden.so/features/discover/",
+    "read_at": "2026-12-21T05:54:00-05:00",
+    "status": "unavailable",
+    "reason": "no fresh board read exposed in Brad 05:54 ET trending edition this slot; never fabricated",
+    "influence": "fallback VidMost boards in groupchat_auto_fallback; pick on visuals first, board gap logged honestly"
    }
   ],
   "groupchat_auto_fallback": {
-   "reason": "Brad+Moth TikTok specific-moment delta_hr <=70m pair incomplete: TikTok Studio not re-read 05:54 ET, Dak playable via X/CBS only",
+   "enabled": true,
+   "reason": "Brad+Moth TikTok specific-moment delta_hr <=70m pair incomplete: TikTok Studio not re-read 05:54 ET, Dak playable via X/CBS only, velocity unknown never fabricated",
+   "attempts": [
+    "Brad 05:54 ET trending: Dak/Mariah via X/CBS playable, TikTok specific-moment pair not exposed",
+    "Moth TikTok Studio not re-read this hour per Brad 05:54 ET trending edition"
+   ],
+   "rank_basis": "gate>stats>channel: visuals/recognizability gate first, fallback velocity stats second, Women 25-44 channel fit third",
    "fallback_sources": [
     {
-     "source": "VidMost 2026-12-21 06:00 UTC=01:00 ET snapshot via Brad TRENDING.md 05:54 ET",
-     "velocity": "Pullman 554.6K/hr, Movie Extras 451.7K/hr, lock-in 417.3K/hr; Dak cap50 unknown"
+     "source": "VidMost via Brad 05:54 ET trending (snapshot 06:00 UTC=01:00 ET)",
+     "moment": "Lewis Pullman Thor hammer lift Short",
+     "url": "https://www.youtube.com/shorts/YxY_mmblDuU",
+     "read_at": "2026-12-21T05:54:00-05:00",
+     "visual_score": 7,
+     "delta_hr": 554600
     },
     {
-     "source": "Virlo TikTok sounds Dec21 00:03 UTC + RisingTrends TikTok Top/Viral 50 Dec21 via Brad TRENDING.md",
-     "velocity": "holiday/Last Christmas lane; Dak delta_hr not exposed, never fabricated"
+     "source": "VidMost via Brad 05:54 ET trending (snapshot 06:00 UTC=01:00 ET)",
+     "moment": "Movie Extras Who Ruined Scenes Pt2 Short",
+     "url": "https://www.youtube.com/shorts/W9hpXhxmUiA",
+     "read_at": "2026-12-21T05:54:00-05:00",
+     "visual_score": 6,
+     "delta_hr": 451700
     },
     {
-     "source": "X Endless mirror 01:16 ET stale-labelled + cjzero playable cap50 ~9h",
-     "velocity": "cap50 velocity unknown, total not exposed"
+     "source": "VidMost via Brad 05:54 ET trending (snapshot 06:00 UTC=01:00 ET)",
+     "moment": "lock-in Short",
+     "url": "https://www.youtube.com/shorts/FRPzos4159I",
+     "read_at": "2026-12-21T05:54:00-05:00",
+     "visual_score": 7,
+     "delta_hr": 417300
     }
    ],
-   "tiktok_pair_gap": "honest gap logged, slot not skipped per groupchat-inherits-aidiaries"
+   "tiktok_pair_gap": "honest gap logged, slot not skipped; Dak delta_hr unknown, never fabricated"
   }
  },
  "search_terms": [
@@ -1048,20 +1119,35 @@
  "packaging_variant": "A-fb-tiktok",
  "token_budget": {
   "stage": "build",
-  "context_tokens": null,
+  "context_tokens": 6981,
   "tier": "big",
-  "big_reason": "slot production judgment pick/framing/rights"
+  "big_reason": "slot production judgment pick/framing/rights plus validator repair audit"
  },
  "rights": {
   "arena": "CBS/NFL broadcast clip via X cjzero, transformative commentary",
   "offlist_cherie_yes_date": "",
-  "transformative_commentary": "original Melody-GC verdict commentary, re-edited windows <=4.05s each, scorebug cropped out",
-  "audio_treatment": "Mariah Carey song and all source audio stripped, VO only",
-  "windows": "10 windows each <=4.05s from single 15s CBS clip"
+  "transformative_commentary": "original Melody-GC verdict commentary, re-edited windows each <=4.1s, scorebug cropped out",
+  "audio_treatment": "Mariah Carey song and all source audio stripped (no non-music window in clip), VO only + silence breathing",
+  "windows": "11 windows each <=4.1s from single 15s CBS clip, listed in rights-log.md"
  },
  "localization": {
   "auto_dub_enabled": false,
-  "note": "Facebook+TikTok only slot, no Group Chat YouTube publish per Cherie Dec 20 21:34 ET; auto-dub n/a"
+  "note": "Facebook+TikTok only slot, no Group Chat YouTube publish; ES/HI/PT localized title/description supplied, YouTube auto-dub n/a",
+  "english_title": "Dak Prescott Bopped to Mariah Carey as Cowboys Were Eliminated 30-23 — Coping or Carried?",
+  "languages": {
+   "es": {
+    "title": "Dak Prescott bailó con Mariah Carey mientras los Cowboys quedaban eliminados 30-23 — ¿Aguantando o cargado?",
+    "description": "Dak Prescott, con la cara entre las manos, se balancea con Mariah Carey mientras los Cowboys quedan eliminados 30-23. ¿Está aguantando o Mariah lo cargó?"
+   },
+   "hi": {
+    "title": "काउबॉयज़ के 30-23 से बाहर होने पर डैक प्रेस्कॉट मारिया कैरी पर झूमे — संभल रहे हैं या सहारा मिला?",
+    "description": "डैक प्रेस्कॉट चेहरे पर हाथ रखे मारिया कैरी के गाने पर झूम रहे हैं, जबकि काउबॉयज़ 30-23 से बाहर हो गए। संभल रहे हैं या मारिया ने सहारा दिया?"
+   },
+   "pt": {
+    "title": "Dak Prescott balançou ao som de Mariah Carey enquanto os Cowboys eram eliminados por 30-23 — Aguentando ou carregado?",
+    "description": "Dak Prescott, com o rosto nas mãos, balança ao som de Mariah Carey enquanto os Cowboys são eliminados por 30-23. Aguentando ou carregado pela Mariah?"
+   }
+  }
  },
  "publish": {
   "youtube_publish": false,
@@ -1071,6 +1157,7 @@
   ],
   "primary_surface": "facebook",
   "handoff": "Hawk3 brad-handoff-gc25",
-  "duplicate_check": "Brad duplicate-check Facebook The Group Chat Replay + TikTok @thegroupchatrepla before posting"
- }
+  "duplicate_check": "Brad duplicate-check Facebook The Group Chat Replay + TikTok @thegroupchatrepla before posting; note TikTok freeze conflict in handoff"
+ },
+ "cast_note": "Mariah Carey is named in VO/title as the song artist; she is not on screen and not cast"
 }
