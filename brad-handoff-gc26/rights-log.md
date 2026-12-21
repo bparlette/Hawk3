@@ -1,0 +1,6 @@
+# Rights log gc26 groom aisle
+- Source A: TikTok @karlaemmaricci https://www.tiktok.com/@karlaemmaricci/video/7718895081494826253 (720x1280, 0.82 Mbps, 29s, 6.3M views at read Dec 21 2026 ~11:10 ET). Windows used, each <=5.42s, transformative Melody-GC verdict commentary, re-edited order: 14.0-18.0, 18.0-23.42, 23.42-26.42, 12.0-16.87, 25.0-28.66, 14.5-18.0. Burned POV caption in source opening excluded (only >=12s clean frames used).
+- Source B: YouTube Short https://www.youtube.com/shorts/HPJASbc5kgM (720x1280, 1.58 Mbps, 14.4s). Windows: 10.87-14.37, 9.3-14.33 (Pomeranian flower girls). Small source-native "@kamil" watermark bottom-left remains; declared in manifest allowlist.
+- Audio: source crowd/music audio kept full only on raw breathing beats (<=4s each), ducked to 8% under VO. Music is a Like a Prayer club remix at the venue; short windows, transformative commentary. If Facebook/TikTok mutes for music, Brad reports DONE with mute note, do not re-upload identical file.
+- Facts: Sun Dec 21 2026 (6.2M views in one week, nearly $1M / £783k, dogs Gigi and Kiwi in miniature Rolls-Royce), guest Substack Dec 18 (Nobu Los Cabos, ten years together, Pomeranians), source caption "no rehearsal; just vibes".
+- AI disclosure NO: real clips + TTS narration only, no generated AI video scene.

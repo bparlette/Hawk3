@@ -1,0 +1,16 @@
+WARN [thumbnail] channel colour strip not detected at top
+WARN [thumbnail] no face-detector on box: subject identity = manifest attestation + verify-sheet visual check (must be viewed, not assumed)
+WARN [rights] ranges over 5s present [5.420000000000002] — confirm they are timeline, not source windows
+WARN [script] no RAW AUDIO highlight beat marked (highlights formula)
+FAIL [burned_words] tesseract OCR not installed — burned-words gate cannot pass on attestation; install: sudo apt-get install -y tesseract-ocr
+FAIL [payoff] footage_payoff.sources[0] upscale 1.50x > 1.15x cap — way too zoomed in (ep87 was 1.30-1.94x); use a wider crop/smaller panel or kill
+FAIL [payoff] footage_payoff.sources[0] panel 1080px from 720px crop = 1.50x upscale > 1.15x cap
+FAIL [payoff] footage_payoff.sources[0] source 720px wide / 0.82 Mbps — full-panel use needs >=720px and >=1.5 Mbps (ep87: 720px/0.75 Mbps blown up = bad quality); reduced panel <=75% height or kill
+FAIL [payoff] footage_payoff.sources[1] upscale 1.50x > 1.15x cap — way too zoomed in (ep87 was 1.30-1.94x); use a wider crop/smaller panel or kill
+FAIL [payoff] footage_payoff.sources[1] panel 1080px from 720px crop = 1.50x upscale > 1.15x cap
+FAIL [groupchat-live-surfaces] groupchat surface tiktok frozen — Brad Dec 20 22:18 ET observe-only, no posts/comments/quota
+FAIL [link-plan] links.yt_shorts_link '' must be a tracked redirect slug https://aidiaries-1r6.pages.dev/yt/<placement>/ (invisible redirect, never hub landing)
+FAIL [link-plan] links.placements[] required: per-placement slug_url + destination + destination_verified:true
+FAIL [panel_span] measured active_panel_y_frac=0.692 (<0.95) or black_bars=0.000 (>0.05), panel_over_blur=True, blur_margins=(None,None) | Rule: Full-screen Short panel must cover >=95% of frame height with black bars <=5% total (AiDiaries AND Group Chat), without panel-over-blur framing. 70-75% panel-over-black REFUSED. (Cherie Dec 20 2026 21:34 ET full-screen fix, both Shorts channels)
+FAIL [manifest_vs_rendered_truth] CHEAT_ATTESTATION_PANEL_COVERAGE: manifest claims panel_y_frac=1.0 but pixel measurement=0.692 | Rule: Builder manifest attestations are NOT proof: rendered pixels, OCR, motion, audio RMS, thumbnail safe-zone, and topic dHashes are verified directly. (Cherie Dec 18 2026 8:34 AM ET audit-gap mandate)
+FAIL . (11 fail, 4 warn, 23 pass)

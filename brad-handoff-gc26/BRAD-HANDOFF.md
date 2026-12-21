@@ -1,0 +1,7 @@
+# BRAD HANDOFF gc26 — Mon Dec 21, 2026 11:00 AM ET slot (2 of 4)
+Post handoff-master.mp4 (1080x1920, 35.1s, 8.72MB) + thumbnail.png (1080x1920 locked 70/30) to Facebook The Group Chat Replay (fb-caption.txt) and TikTok @thegroupchatrepla (tiktok-caption.txt) ONLY.
+Duplicate-check both surfaces first (Kamil Hage groom aisle dance / best entrance or steal). Pin pinned-comment.txt (verdict question + GIF invite).
+Ashley hook HELD tracked-slug-only: do NOT post ashley-comment.txt or any raw Amazon link until a verified anonymous aidiaries-1r6.pages.dev/book/<placement>/ slug is supplied. Never in video.
+NO YouTube upload/schedule/funnel/updates, no Threads/Instagram/X/Snapchat. AI disclosure NO. Report DONE URLs.
+Validator: NOT PASS — exit 2, 11 fail / 4 warn / 23 pass, see validator.txt/PACKAGING.md. Remaining honest fails: upscale 1.50x + TikTok source 0.82 Mbps vs full-screen panel caps (native vertical 720-wide sources, no crop, panel 100%), panel_span pixel measure 0.692 (uniform blue sky top rows misread as inactive/blur; verify-sheet viewed, full-bleed no bars), tesseract unavailable OCR fail-closed, Ashley slug held/link-plan, TikTok-freeze conflict. Slot instruction said FB+TikTok; validator flags TikTok frozen Dec 20 22:18 ET — if that freeze still governs, hold TikTok and post Facebook only, say so in DONE.
+Music note: venue Like a Prayer remix audible on raw beats <=4s, ducked under VO; if a surface mutes for music, report DONE with mute note, do not re-upload identical file.

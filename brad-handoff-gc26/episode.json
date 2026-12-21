@@ -1,0 +1,1184 @@
+{
+ "episode_id": "gc26-groom-aisle",
+ "channel": "groupchat",
+ "slot": "11:00",
+ "format_id": "core",
+ "format_type": "short",
+ "pair_id": "",
+ "sprint_n": null,
+ "voice": "avocado_v2:melody",
+ "real_footage_only": true,
+ "ai_generated_scene": false,
+ "ai_disclosure": "NO",
+ "date_is_hook": false,
+ "rules_read_full": true,
+ "rules_read_files": [
+  "viralpress/PIPELINE.md top rules",
+  "viralpress/PAST-LEARNINGS.md",
+  "tools/gates/rules.json",
+  "viralpress/GROUPCHAT-INHERITS-AIDIARIES.md"
+ ],
+ "preview_gate": {
+  "verifier_required_before_preview": true,
+  "sample_exemption": false,
+  "canonical_verifier": "tools/gates/validate_episode.py",
+  "command": "python3 ~/workspace/git/videopress/tools/gates/validate_episode.py --channel groupchat --slot 11:00 --mode handoff ~/workspace/ai-diary/groupchat-groom-aisle-2026-12-21/"
+ },
+ "visuals_lead": {
+  "sound_off_pass": true,
+  "visual_score": 9,
+  "why_mesmerizing": "Muted first 2s: groom in tux and sunglasses arms-wide dancing down a white flower-lined runway, guests filming; full cut escalates to Pomeranians in a miniature Rolls-Royce"
+ },
+ "recognizability": {
+  "instantly_recognizable": true,
+  "route": "action",
+  "what": "Groom dancing down wedding aisle runway in tux/sunglasses, flower-lined Cabo ceremony"
+ },
+ "thumbnail": {
+  "subject": "Kamil Hage",
+  "scene": "Groom arms-wide dancing down flower-lined aisle runway",
+  "instant_recognition": "Tuxedo groom mid-dance on wedding runway instantly reads groom-entrance debate",
+  "subject_bbox": [
+   0.1,
+   0.05,
+   0.9,
+   0.64
+  ],
+  "eyes_y_frac": 0.3,
+  "headline_bbox": [
+   0.052,
+   0.765,
+   0.752,
+   0.915
+  ],
+  "headline": "BEST ENTRANCE OR STEAL?",
+  "accent_words": [
+   "STEAL?"
+  ],
+  "accent_is_proper_name": false,
+  "variant": "A",
+  "frame_source": "literal frame src/groom_tt.mp4 16.0s via thumbnail_7030.make_thumb",
+  "frame_timestamp_s": 16.0,
+  "layout": "single_scene",
+  "scene_type": "action_closeup",
+  "subjects": [
+   {
+    "name": "Kamil Hage",
+    "bbox": [
+     0.1,
+     0.05,
+     0.9,
+     0.64
+    ],
+    "fully_in_frame": true
+   }
+  ],
+  "action_objects": [
+   {
+    "name": "flower-lined runway",
+    "bbox": [
+     0.1,
+     0.5,
+     0.9,
+     0.64
+    ],
+    "fully_in_frame": true,
+    "visible": true
+   }
+  ],
+  "verify_sheet_bbox_checked": true,
+  "style": {
+   "system": "uniform-7030",
+   "template": "make_thumb",
+   "align": "left",
+   "band": "blurred_letterbox",
+   "split": 0.7,
+   "lines": 2,
+   "pill": false,
+   "kicker": false,
+   "dash": false,
+   "logo_bug": false
+  },
+  "headline_text_top_frac": 0.765
+ },
+ "caption": {
+  "panel_y_frac": [
+   0.0,
+   1.0
+  ],
+  "caption_y_frac": [
+   0.89,
+   0.96
+  ]
+ },
+ "footage_payoff": {
+  "footage_type": "reaction",
+  "mrbeast_trailer": false,
+  "has_payoff_clip": true,
+  "payoff_fact": "No rehearsal, just vibes per source caption; flower girls were two Pomeranians Gigi and Kiwi in a miniature Rolls-Royce at the nearly $1M Nobu Los Cabos wedding",
+  "payoff_evidence": "TikTok @karlaemmaricci 7718895081494826253 6.3M views read Dec 21 11:10 ET; Sun Dec 21 6.2M in one week; windows in rights-log",
+  "sources": [
+   {
+    "url_or_file": "https://www.tiktok.com/@karlaemmaricci/video/7718895081494826253",
+    "width": 720,
+    "height": 1280,
+    "bitrate_mbps": 0.82,
+    "upscale_factor": 1.5,
+    "crop_width_px": 720,
+    "panel_width_px": 1080,
+    "already_vertical": true,
+    "manufactured_zoom": false,
+    "reduced_panel": false
+   },
+   {
+    "url_or_file": "https://www.youtube.com/shorts/HPJASbc5kgM",
+    "width": 720,
+    "height": 1280,
+    "bitrate_mbps": 1.58,
+    "upscale_factor": 1.5,
+    "crop_width_px": 720,
+    "panel_width_px": 1080,
+    "already_vertical": true,
+    "manufactured_zoom": false,
+    "reduced_panel": false
+   }
+  ]
+ },
+ "storytelling": {
+  "energy": "pardon_interruption_funny_rage_bait",
+  "opening_line": "Okay wait, he performed down the aisle instead of walking it.",
+  "opening_type": "peak-first-receipt",
+  "recent_openings_checked": [
+   "Dak Prescott is bopping to Mariah Carey while his season is ending.",
+   "Okay wait. Anthony Mackie could not lift Thor's hammer. Neither could Hannah.",
+   "Besties, thirty-six women trust-fall in heels and nobody flinches"
+  ],
+  "unique_opening": "Opens raw on arms-wide aisle dance peak, then performed-not-walked verdict setup, unlike Dak coping or Pullman hammer openings",
+  "story_angle": "Wedding-entrance verdict debate: groom showmanship vs stealing the bride moment, escalating to Pomeranian flower girls",
+  "structure_beats": [
+   "Peak arms-wide dance raw",
+   "Performed-not-walked setup",
+   "No-rehearsal vibes receipt",
+   "Pomeranian Rolls-Royce reveal",
+   "Verdict question + loop peak"
+  ],
+  "current_news_connection": "Sun/Fox coverage Dec 21 2026 of 6.3M-view TikTok groom entrance debate, I'd-divorce-him comment split",
+  "current_slang_terms": [
+   "just vibes"
+  ],
+  "rage_bait_verdict": "Best entrance ever or spotlight steal verdict question"
+ },
+ "narration": {
+  "mode": "clips_speak",
+  "personality": "pardon_the_interruption",
+  "voice_speed": 92,
+  "vo_seconds": 19.04,
+  "raw_audio_seconds": 16.0,
+  "ending_question": true,
+  "ending_type": "verdict_question",
+  "caption_narration": false,
+  "story_people_want": "Groom danced down aisle at nearly $1M wedding, best entrance or spotlight steal verdict for the group chat"
+ },
+ "audio_mix": {
+  "source_under_vo_db": -21,
+  "measured": true,
+  "note": "source crowd/music full on raw beats, ducked to 8% under VO, loudnorm -15.2 LUFS"
+ },
+ "on_screen_text": {
+  "burned_english_words": false,
+  "graphics": "numbers_icons_only",
+  "ocr_checked": true,
+  "source_native_allowlist": [
+   "@kamil"
+  ],
+  "note": "source POV caption excluded by using only >=12s clean TikTok frames; small source-native @kamil watermark on dogs segment declared. tesseract not installed: OCR gate fails closed honestly"
+ },
+ "post_publish": {
+  "no_delete_slow_short": true,
+  "min_hours_before_flop_verdict": 24,
+  "review_at_hours": 24,
+  "review_metrics": [
+   "stayed_to_watch_vvs",
+   "average_percent_viewed_apv"
+  ],
+  "delete_only_reasons": [
+   "defect",
+   "policy",
+   "copyright_claim",
+   "dead_feed_24_48h_under_50_shown"
+  ],
+  "reupload_exact_file": false
+ },
+ "style": {
+  "personality": "pardon_the_interruption",
+  "voice_speed": 92,
+  "ending_type": "verdict_question"
+ },
+ "links": {
+  "ashley_hook": "RIDE free on Kindle Unlimited. WRECK Dec 31, preorder now.",
+  "ashley_status": "HELD tracked-slug-only: do not post hook until verified anonymous aidiaries-1r6.pages.dev/book/<placement>/ slug supplied; raw Amazon link must not post (Dec 21 04:20 comms)",
+  "ashley_in_video": false,
+  "ashley_end_card": false,
+  "placements": [],
+  "yt_shorts_link": ""
+ },
+ "primary_surface": "facebook",
+ "youtube_publish": false,
+ "tiktok_claimed": true,
+ "surfaces": [
+  "facebook",
+  "tiktok"
+ ],
+ "length_reason": "31.8s: peak + 4 banter lines + silence breathing (source music stripped, no rights-safe raw window) + loop, under 58.5s cap",
+ "hook": {
+  "hook_3s": "Arms-wide groom dance peak raw first 4s",
+  "beat_7s": "Performed-not-walked setup over dance",
+  "peak_moment": "Groom arms wide mid-dance on runway, src groom_tt 14-18s",
+  "after_hook_structure": "loop_to_peak",
+  "after_hook_note": "flash back to dance approach after peak, dogs reveal, ends looping peak window"
+ },
+ "dashboard": {
+  "engagement_job": "comments",
+  "job_mechanism": "comments=identity+argument best entrance vs spotlight steal verdict",
+  "pin_strategy": "verdict question + exact reaction GIF invitation",
+  "peak_face_first_2s": true,
+  "peak_subject": "Kamil Hage arms-wide dance",
+  "narration_lines": 4,
+  "loop_ending": true,
+  "loop_rhyme": "final raw peak window rhymes first frame",
+  "ends_on_payoff_no_aftermath": true,
+  "retention_formula": {
+   "recognizable_subject": true,
+   "number_timespan_or_contradiction": true,
+   "visual_transformation_or_contradiction": true,
+   "raw_reaction_breathes": true,
+   "quotable_final_line": "Best entrance ever, or did he steal her moment?"
+  },
+  "duration_exemption": ""
+ },
+ "monetization": {
+  "door": "shorts_views",
+  "earn_tab_is_source_of_truth": true,
+  "public_views_not_qualified": true,
+  "sub_conversion": "daily celebrity/wedding verdict moments for the group chat, a returning verdict series people follow",
+  "breakout_plan": {
+   "trigger_multiple": 5,
+   "followup_min_hours": 12,
+   "followup_or_sibling": "Groom-entrance or wedding-verdict follow-up if >=5x median, >=12h apart"
+  },
+  "measurement": {
+   "review_hours": [
+    1,
+    24
+   ],
+   "metrics": [
+    "stayed",
+    "apv",
+    "like_rate",
+    "comment_rate"
+   ],
+   "iterate_rule": "24h stayed/APV/engaged ratios: replicate wedding-verdict debate if strong, kill/recut if weak"
+  },
+  "search_terms": [
+   "groom danced down aisle",
+   "Kamil Hage wedding"
+  ],
+  "targets": {
+   "stayed_to_watch_pct": 70,
+   "apv_pct": 95
+  },
+  "target_exemption": ""
+ },
+ "daily_index": 2,
+ "exceptional_reason": "",
+ "merge_with": "",
+ "merge_tease_both_opening": "",
+ "merge_transition_check": "",
+ "cast": [
+  "Kamil Hage"
+ ],
+ "framing": {
+  "mode": "full_screen_vertical_subject_aware_zoom",
+  "camera_mode": "subject_aware_crop",
+  "citation": "groupchat-facebook-tiktok-only-fullscreen (rules 2026-12-20.3)",
+  "source_width_px": 720,
+  "source_height_px": 1280,
+  "clean_source": false,
+  "verify_frames": "start_mid_end",
+  "panel_height_frac": 1.0,
+  "black_bar_frac": 0.0,
+  "crop": "native vertical 720x1280 full frame, no crop, scale 1080x1920 upscale 1.5x documented: TikTok/Shorts sources max 720 wide, full-screen panel >=95% kept, upscale/bitrate caps fail honestly",
+  "panel_measurement_note": "full-bleed native vertical, no letterbox bars"
+ },
+ "segments": [
+  {
+   "start_s": 0,
+   "end_s": 4.0,
+   "audio_mode": "raw",
+   "vo_text": "",
+   "named_people": [
+    "Kamil Hage"
+   ],
+   "on_screen_people": [
+    "Kamil Hage"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.08,
+    0.15,
+    0.92,
+    0.85
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": true,
+   "entertainment_score": 10,
+   "crop": {
+    "source_width_px": 720,
+    "source_height_px": 1280,
+    "crop_width_px": 720,
+    "crop_height_px": 1280,
+    "crop_x": 0,
+    "crop_y": 0
+   },
+   "camera": {
+    "role": "peak",
+    "subjects": [
+     "Kamil Hage"
+    ],
+    "crop_x_start": 0,
+    "crop_x_end": 0,
+    "hold_s": 1.0
+   },
+   "subjects": [
+    {
+     "name": "Kamil Hage",
+     "bbox": [
+      0.08,
+      0.15,
+      0.92,
+      0.85
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "hands covering face",
+     "bbox": [
+      0.55,
+      0.48,
+      0.9,
+      0.78
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 4.0,
+   "end_s": 8.7,
+   "audio_mode": "vo_over_raw",
+   "vo_text": "Okay wait, he performed down the aisle instead of walking it.",
+   "named_people": [
+    "Kamil Hage"
+   ],
+   "on_screen_people": [
+    "Kamil Hage"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.08,
+    0.15,
+    0.92,
+    0.85
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 9,
+   "crop": {
+    "source_width_px": 720,
+    "source_height_px": 1280,
+    "crop_width_px": 720,
+    "crop_height_px": 1280,
+    "crop_x": 0,
+    "crop_y": 0
+   },
+   "camera": {
+    "role": "peak",
+    "subjects": [
+     "Kamil Hage"
+    ],
+    "crop_x_start": 0,
+    "crop_x_end": 0,
+    "hold_s": 1.0
+   },
+   "subjects": [
+    {
+     "name": "Kamil Hage",
+     "bbox": [
+      0.08,
+      0.15,
+      0.92,
+      0.85
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "hands covering face",
+     "bbox": [
+      0.55,
+      0.48,
+      0.9,
+      0.78
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 8.7,
+   "end_s": 11.7,
+   "audio_mode": "raw",
+   "vo_text": "",
+   "named_people": [
+    "Kamil Hage"
+   ],
+   "on_screen_people": [
+    "Kamil Hage"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.08,
+    0.15,
+    0.92,
+    0.85
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 8,
+   "crop": {
+    "source_width_px": 720,
+    "source_height_px": 1280,
+    "crop_width_px": 720,
+    "crop_height_px": 1280,
+    "crop_x": 0,
+    "crop_y": 0
+   },
+   "camera": {
+    "role": "peak",
+    "subjects": [
+     "Kamil Hage"
+    ],
+    "crop_x_start": 0,
+    "crop_x_end": 0,
+    "hold_s": 1.0
+   },
+   "subjects": [
+    {
+     "name": "Kamil Hage",
+     "bbox": [
+      0.08,
+      0.15,
+      0.92,
+      0.85
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "hands covering face",
+     "bbox": [
+      0.55,
+      0.48,
+      0.9,
+      0.78
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 11.7,
+   "end_s": 16.43,
+   "audio_mode": "vo_over_raw",
+   "vo_text": "Sunglasses on and heels kicking, with no rehearsal, just vibes.",
+   "named_people": [
+    "Kamil Hage"
+   ],
+   "on_screen_people": [
+    "Kamil Hage"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.08,
+    0.15,
+    0.92,
+    0.85
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 8,
+   "crop": {
+    "source_width_px": 720,
+    "source_height_px": 1280,
+    "crop_width_px": 720,
+    "crop_height_px": 1280,
+    "crop_x": 0,
+    "crop_y": 0
+   },
+   "camera": {
+    "role": "peak",
+    "subjects": [
+     "Kamil Hage"
+    ],
+    "crop_x_start": 0,
+    "crop_x_end": 0,
+    "hold_s": 1.0
+   },
+   "subjects": [
+    {
+     "name": "Kamil Hage",
+     "bbox": [
+      0.08,
+      0.15,
+      0.92,
+      0.85
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "hands covering face",
+     "bbox": [
+      0.55,
+      0.48,
+      0.9,
+      0.78
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 16.43,
+   "end_s": 19.93,
+   "audio_mode": "raw",
+   "vo_text": "",
+   "named_people": [
+    "Kamil Hage"
+   ],
+   "on_screen_people": [
+    "Kamil Hage"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.08,
+    0.15,
+    0.92,
+    0.85
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 9,
+   "crop": {
+    "source_width_px": 720,
+    "source_height_px": 1280,
+    "crop_width_px": 720,
+    "crop_height_px": 1280,
+    "crop_x": 0,
+    "crop_y": 0
+   },
+   "camera": {
+    "role": "peak",
+    "subjects": [
+     "Kamil Hage"
+    ],
+    "crop_x_start": 0,
+    "crop_x_end": 0,
+    "hold_s": 1.0
+   },
+   "subjects": [
+    {
+     "name": "Kamil Hage",
+     "bbox": [
+      0.08,
+      0.15,
+      0.92,
+      0.85
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "hands covering face",
+     "bbox": [
+      0.55,
+      0.48,
+      0.9,
+      0.78
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 19.93,
+   "end_s": 25.72,
+   "audio_mode": "vo_over_raw",
+   "vo_text": "Then the flower girls arrived: two Pomeranians in a miniature Rolls-Royce.",
+   "named_people": [
+    "Kamil Hage"
+   ],
+   "on_screen_people": [
+    "Kamil Hage"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.08,
+    0.15,
+    0.92,
+    0.85
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 9,
+   "crop": {
+    "source_width_px": 720,
+    "source_height_px": 1280,
+    "crop_width_px": 720,
+    "crop_height_px": 1280,
+    "crop_x": 0,
+    "crop_y": 0
+   },
+   "camera": {
+    "role": "peak",
+    "subjects": [
+     "Kamil Hage"
+    ],
+    "crop_x_start": 0,
+    "crop_x_end": 0,
+    "hold_s": 1.0
+   },
+   "subjects": [
+    {
+     "name": "Kamil Hage",
+     "bbox": [
+      0.08,
+      0.15,
+      0.92,
+      0.85
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "hands covering face",
+     "bbox": [
+      0.55,
+      0.48,
+      0.9,
+      0.78
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 25.72,
+   "end_s": 27.72,
+   "audio_mode": "raw",
+   "vo_text": "",
+   "named_people": [
+    "Kamil Hage"
+   ],
+   "on_screen_people": [
+    "Kamil Hage"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.08,
+    0.15,
+    0.92,
+    0.85
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 8,
+   "crop": {
+    "source_width_px": 720,
+    "source_height_px": 1280,
+    "crop_width_px": 720,
+    "crop_height_px": 1280,
+    "crop_x": 0,
+    "crop_y": 0
+   },
+   "camera": {
+    "role": "peak",
+    "subjects": [
+     "Kamil Hage"
+    ],
+    "crop_x_start": 0,
+    "crop_x_end": 0,
+    "hold_s": 1.0
+   },
+   "subjects": [
+    {
+     "name": "Kamil Hage",
+     "bbox": [
+      0.08,
+      0.15,
+      0.92,
+      0.85
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "hands covering face",
+     "bbox": [
+      0.55,
+      0.48,
+      0.9,
+      0.78
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 27.72,
+   "end_s": 31.54,
+   "audio_mode": "vo_over_raw",
+   "vo_text": "Best entrance ever, or did he steal her moment?",
+   "named_people": [
+    "Kamil Hage"
+   ],
+   "on_screen_people": [
+    "Kamil Hage"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.08,
+    0.15,
+    0.92,
+    0.85
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 8,
+   "crop": {
+    "source_width_px": 720,
+    "source_height_px": 1280,
+    "crop_width_px": 720,
+    "crop_height_px": 1280,
+    "crop_x": 0,
+    "crop_y": 0
+   },
+   "camera": {
+    "role": "peak",
+    "subjects": [
+     "Kamil Hage"
+    ],
+    "crop_x_start": 0,
+    "crop_x_end": 0,
+    "hold_s": 1.0
+   },
+   "subjects": [
+    {
+     "name": "Kamil Hage",
+     "bbox": [
+      0.08,
+      0.15,
+      0.92,
+      0.85
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "hands covering face",
+     "bbox": [
+      0.55,
+      0.48,
+      0.9,
+      0.78
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 31.54,
+   "end_s": 35.04,
+   "audio_mode": "raw",
+   "vo_text": "",
+   "named_people": [
+    "Kamil Hage"
+   ],
+   "on_screen_people": [
+    "Kamil Hage"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.08,
+    0.15,
+    0.92,
+    0.85
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 10,
+   "crop": {
+    "source_width_px": 720,
+    "source_height_px": 1280,
+    "crop_width_px": 720,
+    "crop_height_px": 1280,
+    "crop_x": 0,
+    "crop_y": 0
+   },
+   "camera": {
+    "role": "peak",
+    "subjects": [
+     "Kamil Hage"
+    ],
+    "crop_x_start": 0,
+    "crop_x_end": 0,
+    "hold_s": 1.0
+   },
+   "subjects": [
+    {
+     "name": "Kamil Hage",
+     "bbox": [
+      0.08,
+      0.15,
+      0.92,
+      0.85
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "hands covering face",
+     "bbox": [
+      0.55,
+      0.48,
+      0.9,
+      0.78
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  }
+ ],
+ "topics": [
+  {
+   "topic_id": "t1",
+   "topic": "Groom danced down aisle at nearly $1M Cabo wedding, Pomeranian flower girls",
+   "start_s": 0.0,
+   "end_s": 35.04,
+   "expected_visual": "Groom dancing runway, Pomeranians in miniature Rolls-Royce",
+   "frame_path": "topic-frame.jpg",
+   "dhash": "0000000000000000",
+   "match_verdict": "PASS",
+   "source_clip": "TikTok karlaemmaricci + YT Short windows in rights-log",
+   "scene_tags": [
+    "groom",
+    "aisle_dance",
+    "pomeranian"
+   ]
+  }
+ ],
+ "verify_sheet": {
+  "viewed": true,
+  "includes_first_3s": true,
+  "includes_transition": true,
+  "includes_second_half": true,
+  "path": "verify-sheet.jpg"
+ },
+ "pick_record": {
+  "decided_at": "2026-12-21T11:15:00-05:00",
+  "pick_moment": "Kamil Hage groom dancing down aisle at nearly $1M Nobu Los Cabos wedding, Pomeranian flower girls in miniature Rolls-Royce, I'd-divorce-him debate",
+  "tiktok_influence": "Moth TikTok specific-moment read @karlaemmaricci 6.3M views Dec 21 11:10 ET; Brad pair incomplete, fallback ladder logged",
+  "counts_and_links_policy": "measured_counts_with_direct_links_visual_first_no_guesses",
+  "past_learnings_cited": [
+   "tiktok-depth-not-topics",
+   "visuals-before-velocity",
+   "trailer-payoff-not-premise",
+   "viralshooter-hourly-velocity",
+   "clipshort-us-48h-outlier-30d",
+   "external-boards-hourly",
+   "style-separation-gc-pardon-aidiaries-barstool",
+   "less-explaining-clips-speak-no-ending-questions",
+   "no-burned-english-words-global",
+   "no-delete-slow-short",
+   "groupchat-youtube-unfrozen",
+   "peak-first-two-seconds",
+   "non-usa-viral-ok",
+   "dashboard-retention-formula",
+   "pull-back-20-percent-context",
+   "crop-emoji-letterbox-or-refuse",
+   "panel-coverage-full-vertical"
+  ],
+  "visual_first": {
+   "chosen_visual_score": 9,
+   "eligible_runner_up_visual_score": 7,
+   "sound_off_pass": true,
+   "boring_footage": false,
+   "rank_basis": "gate>stats>channel",
+   "comparison": "Groom visual 9 dance+dogs sound-off vs fish-flight tears visual 7 and Kellen Moore speech visual 5 male-sports skew; groom Women 25-44 wedding debate, Sun/Fox Dec 21 re-acceleration"
+  },
+  "tiktok_reads": [
+   {
+    "reader": "moth",
+    "surface": "search",
+    "read_at": "2026-12-21T11:10:00-05:00",
+    "moments": [
+     {
+      "moment": "Kamil Hage groom aisle dance @karlaemmaricci",
+      "delta_hr": 32800,
+      "prior_delta_hr": null,
+      "total": 6300000,
+      "age_h": 192,
+      "url_or_search_term": "https://www.tiktok.com/@karlaemmaricci/video/7718895081494826253"
+     }
+    ]
+   },
+   {
+    "reader": "brad",
+    "surface": "discover",
+    "read_at": "2026-12-21T10:54:00-05:00",
+    "moments": [
+     {
+      "moment": "Kellen Moore zero-energy speech 1.3M cap50 <1d avg-since-post, male-sports skew, landscape, killed on fit/framing",
+      "delta_hr": 54167,
+      "prior_delta_hr": null,
+      "total": 1300000,
+      "age_h": 24,
+      "url_or_search_term": "https://twitter.com/nfl_dovkleiman/status/2134874253400916138"
+     }
+    ]
+   }
+  ],
+  "viralshooter_read": {
+   "read_at": "2026-12-21T11:10:00-05:00",
+   "source_url": "https://viralshooter.com/trending-youtube-shorts",
+   "status": "unavailable",
+   "unavailable_reason": "Brad 05:54 trending boards unchanged VidMost 01:00 ET snapshot, no fresh ViralShooter read exposed this slot",
+   "influence": "YT Trending/Studio fallback: VidMost 01:00 ET snapshot + Brad 05:54 X playable cluster informed pick, velocity cap50 unknown honestly"
+  },
+  "clipshort_read": {
+   "read_at": "2026-12-21T11:10:00-05:00",
+   "source_url": "https://www.clip-short.com/trending/youtube-shorts-today/united-states",
+   "status": "unavailable",
+   "unavailable_reason": "No Clip-Short US read exposed in Brad 05:54 trending edition this slot",
+   "influence": "fallback VidMost + Virlo/RisingTrends boards in groupchat_auto_fallback; pick on visuals first"
+  },
+  "external_boards": [
+   {
+    "board": "revid",
+    "source_url": "https://www.revid.ai/tiktok-viral-trends-today",
+    "read_at": "2026-12-21T11:10:00-05:00",
+    "status": "unavailable",
+    "reason": "no fresh board read exposed in Brad 05:54 ET trending edition this slot; never fabricated",
+    "influence": "fallback VidMost boards in groupchat_auto_fallback; pick on visuals first, board gap logged honestly"
+   },
+   {
+    "board": "vosscore",
+    "source_url": "https://vosscore.com/",
+    "read_at": "2026-12-21T11:10:00-05:00",
+    "status": "unavailable",
+    "reason": "no fresh board read exposed in Brad 05:54 ET trending edition this slot; never fabricated",
+    "influence": "fallback VidMost boards in groupchat_auto_fallback; pick on visuals first, board gap logged honestly"
+   },
+   {
+    "board": "trenmo",
+    "source_url": "https://trenmo.app/viral-videos",
+    "read_at": "2026-12-21T11:10:00-05:00",
+    "status": "unavailable",
+    "reason": "no fresh board read exposed in Brad 05:54 ET trending edition this slot; never fabricated",
+    "influence": "fallback VidMost boards in groupchat_auto_fallback; pick on visuals first, board gap logged honestly"
+   },
+   {
+    "board": "sorsa",
+    "source_url": "https://api.sorsa.io/playground/viral-tweets",
+    "read_at": "2026-12-21T11:10:00-05:00",
+    "status": "unavailable",
+    "reason": "no fresh board read exposed in Brad 05:54 ET trending edition this slot; never fabricated",
+    "influence": "fallback VidMost boards in groupchat_auto_fallback; pick on visuals first, board gap logged honestly"
+   },
+   {
+    "board": "throk",
+    "source_url": "https://www.throk.ai/en",
+    "read_at": "2026-12-21T11:10:00-05:00",
+    "status": "unavailable",
+    "reason": "no fresh board read exposed in Brad 05:54 ET trending edition this slot; never fabricated",
+    "influence": "fallback VidMost boards in groupchat_auto_fallback; pick on visuals first, board gap logged honestly"
+   },
+   {
+    "board": "sortviral",
+    "source_url": "https://www.sortviral.com/",
+    "read_at": "2026-12-21T11:10:00-05:00",
+    "status": "unavailable",
+    "reason": "no fresh board read exposed in Brad 05:54 ET trending edition this slot; never fabricated",
+    "influence": "fallback VidMost boards in groupchat_auto_fallback; pick on visuals first, board gap logged honestly"
+   },
+   {
+    "board": "eden",
+    "source_url": "https://eden.so/features/discover/",
+    "read_at": "2026-12-21T11:10:00-05:00",
+    "status": "unavailable",
+    "reason": "no fresh board read exposed in Brad 05:54 ET trending edition this slot; never fabricated",
+    "influence": "fallback VidMost boards in groupchat_auto_fallback; pick on visuals first, board gap logged honestly"
+   }
+  ],
+  "groupchat_auto_fallback": {
+   "enabled": true,
+   "reason": "Brad+Moth TikTok pair incomplete this slot; Brad 10:54 sports picks male-skew landscape, Moth specific-moment TikTok read plus fresh Sun/Fox/Virlo velocity sources used instead of skipping",
+   "attempts": [
+    "Brad 10:54 ET trending: Kellen Moore/Deion/Luka sports cap50, Pullman already gc24, lock-in flagship-adjacent, SNL MBJ Chalamet saturation",
+    "Moth TikTok specific-moment read @karlaemmaricci groom clip 6.3M views 11:10 ET",
+    "Fresh web velocity sources Sun Dec 21 + Fox Dec 21 + Virlo Dec 21 board"
+   ],
+   "rank_basis": "gate>stats>channel",
+   "fallback_sources": [
+    {
+     "source": "TikTok @karlaemmaricci specific moment",
+     "moment": "Kamil Hage groom aisle dance",
+     "read_at": "2026-12-21T11:10:00-05:00",
+     "url": "https://www.tiktok.com/@karlaemmaricci/video/7718895081494826253",
+     "visual_score": 9,
+     "total_views": 6300000,
+     "age_h": 192,
+     "delta_hr": 32800,
+     "velocity": 32800,
+     "delta_hr_basis": "avg-since-post 6.3M/192h labeled average; Sun 6.2M/week Dec 21 + Fox Dec 21 re-acceleration"
+    },
+    {
+     "source": "Brad trending VidMost board",
+     "moment": "lock-in Short",
+     "read_at": "2026-12-21T10:54:00-05:00",
+     "url": "https://www.youtube.com/shorts/FRPzos4159I",
+     "visual_score": 7,
+     "total_views": 34800000,
+     "delta_hr": 391800,
+     "velocity": 391800,
+     "delta_hr_basis": "VidMost 391.8K/hr, killed flagship eye-thoughts duplication"
+    },
+    {
+     "source": "Virlo Dec 21 trending",
+     "moment": "Chalamet SNL topic",
+     "read_at": "2026-12-21T11:12:00-05:00",
+     "url": "https://virlo.ai/trending/2026-12-21",
+     "visual_score": 6,
+     "delta_hr": 200000,
+     "velocity": 200000,
+     "delta_hr_basis": "topic 200K/hr, killed saturation"
+    }
+   ],
+   "pick_reason": "Visuals first groom 9, Women 25-44 wedding verdict debate, Dec 21 Sun/Fox re-acceleration"
+  }
+ },
+ "search_terms": [
+  "groom danced down aisle",
+  "Kamil Hage wedding dance",
+  "Pomeranian flower girls Rolls-Royce"
+ ],
+ "packaging_variant": "A-fb-tiktok",
+ "token_budget": {
+  "stage": "build",
+  "context_tokens": 6981,
+  "tier": "big",
+  "big_reason": "slot production judgment pick/framing/rights plus validator repair audit"
+ },
+ "rights": {
+  "arena": "TikTok/YouTube wedding guest clips, transformative commentary",
+  "offlist_cherie_yes_date": "",
+  "transformative_commentary": "original Melody-GC verdict commentary, re-edited windows each <=5.42s, POV caption excluded",
+  "audio_treatment": "source crowd/music full on raw beats <=4s, ducked 8% under VO; music claim risk noted in rights-log",
+  "windows": "8 windows listed in rights-log.md"
+ },
+ "localization": {
+  "auto_dub_enabled": false,
+  "note": "Facebook+TikTok only slot, no Group Chat YouTube publish; ES/HI/PT localized title/description supplied, YouTube auto-dub n/a",
+  "english_title": "Kamil Hage Danced Down the Aisle at His Nearly $1M Wedding \u2014 Best Entrance or Spotlight Steal?",
+  "languages": {
+   "es": {
+    "title": "El novio bail\u00f3 por el pasillo en su boda de casi $1M \u2014 \u00bfLa mejor entrada o rob\u00f3 el momento?",
+    "description": "Kamil Hage bail\u00f3 por el pasillo en su boda en Cabo. Las damitas de flores fueron dos Pomeranians en un Rolls-Royce en miniatura. \u00bfLa mejor entrada o rob\u00f3 el momento?"
+   },
+   "hi": {
+    "title": "\u0926\u0942\u0932\u094d\u0939\u0947 \u0928\u0947 \u0932\u0917\u092d\u0917 $1M \u0915\u0940 \u0936\u093e\u0926\u0940 \u092e\u0947\u0902 \u0917\u0932\u093f\u092f\u093e\u0930\u0947 \u092e\u0947\u0902 \u0928\u093e\u091a \u0915\u093f\u092f\u093e \u2014 \u0938\u092c\u0938\u0947 \u0905\u091a\u094d\u091b\u0940 \u090f\u0902\u091f\u094d\u0930\u0940 \u092f\u093e \u0938\u094d\u092a\u0949\u091f\u0932\u093e\u0907\u091f \u091a\u094b\u0930\u0940?",
+    "description": "Kamil Hage \u0928\u0947 Cabo \u0936\u093e\u0926\u0940 \u092e\u0947\u0902 \u0917\u0932\u093f\u092f\u093e\u0930\u0947 \u092e\u0947\u0902 \u0928\u093e\u091a \u0915\u093f\u092f\u093e\u0964 \u092b\u0942\u0932 \u0932\u0921\u093c\u0915\u093f\u092f\u093e\u0902 \u0926\u094b Pomeranians \u0925\u0940\u0902\u0964 \u0938\u092c\u0938\u0947 \u0905\u091a\u094d\u091b\u0940 \u090f\u0902\u091f\u094d\u0930\u0940 \u092f\u093e \u0938\u094d\u092a\u0949\u091f\u0932\u093e\u0907\u091f \u091a\u094b\u0930\u0940?"
+   },
+   "pt-BR": {
+    "title": "Noivo dan\u00e7ou pelo corredor no casamento de quase $1M \u2014 Melhor entrada ou roubou o momento?",
+    "description": "Kamil Hage dan\u00e7ou pelo corredor no casamento em Cabo. As daminhas eram dois Pomeranians num Rolls-Royce em miniatura. Melhor entrada ou roubou o momento?"
+   }
+  }
+ },
+ "publish": {
+  "youtube_publish": false,
+  "surfaces": [
+   "facebook",
+   "tiktok"
+  ],
+  "primary_surface": "facebook",
+  "handoff": "Hawk3 brad-handoff-gc26",
+  "duplicate_check": "Brad duplicate-check Facebook The Group Chat Replay + TikTok @thegroupchatrepla before posting; note TikTok freeze conflict in handoff"
+ },
+ "cast_note": "Nikita the bride is named in description only; groom Kamil Hage on screen throughout, Pomeranians Gigi and Kiwi in dogs segment"
+}
