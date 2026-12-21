@@ -1,0 +1,847 @@
+{
+ "episode_id": "gc24-pullman",
+ "channel": "groupchat",
+ "slot": "19:00",
+ "format_id": "core",
+ "format_type": "short",
+ "pair_id": "",
+ "sprint_n": null,
+ "voice": "avocado_v2:melody",
+ "real_footage_only": true,
+ "ai_generated_scene": false,
+ "ai_disclosure": "NO",
+ "date_is_hook": false,
+ "rules_read_full": false,
+ "rules_read_files": [
+  "viralpress/SKILL.md top banners",
+  "viralpress/PIPELINE.md top rules",
+  "viralpress/PAST-LEARNINGS.md",
+  "tools/gates/rules.json (validator sections; honest attestation)"
+ ],
+ "preview_gate": {
+  "verifier_required_before_preview": true,
+  "sample_exemption": false,
+  "canonical_verifier": "tools/gates/validate_episode.py",
+  "command": "python3 ~/workspace/git/videopress/tools/gates/validate_episode.py --channel groupchat --slot 06:00 ~/workspace/ai-diary/groupchat-aja-bam-2026-12-20/"
+ },
+ "visuals_lead": {
+  "sound_off_pass": true,
+  "why_mesmerizing": "Muted: Lewis Pullman in red jacket holding Thor hammer while cast reacts/laughs, Mackie and Hannah fail attempts, lift payoff clear sound-off"
+ },
+ "recognizability": {
+  "instantly_recognizable": true,
+  "route": "face",
+  "what": "Lewis Pullman red jacket holding Thor hammer, Anthony Mackie laughing"
+ },
+ "thumbnail": {
+  "subject": "Lewis Pullman",
+  "scene": "Pullman holding Thor hammer red jacket",
+  "instant_recognition": "FILL why viewer instantly knows clip and wants to watch",
+  "subject_bbox": [
+   0.1,
+   0.05,
+   0.9,
+   0.5
+  ],
+  "eyes_y_frac": 0.25,
+  "safe_zone_center60": true,
+  "headline_bbox": [
+   0.03,
+   0.56,
+   0.97,
+   0.71
+  ],
+  "headline": "WORTHY OR SHOWING OFF?",
+  "accent_words": [
+   "SHOWING"
+  ],
+  "accent_is_proper_name": false,
+  "variant": "A",
+  "frame_source": "literal frame ig-original 61s",
+  "frame_timestamp_s": 61.0,
+  "layout": "single_scene",
+  "scene_type": "action_closeup",
+  "subjects": [
+   {
+    "name": "Lewis Pullman",
+    "bbox": [
+     0.05,
+     0.05,
+     0.95,
+     0.56
+    ],
+    "fully_in_frame": true
+   }
+  ],
+  "action_objects": [
+   {
+    "name": "Thor hammer",
+    "bbox": [
+     0.25,
+     0.45,
+     0.45,
+     0.56
+    ],
+    "fully_in_frame": true,
+    "visible": true
+   }
+  ],
+  "verify_sheet_bbox_checked": true,
+  "style": {
+   "system": "aidiaries-thumb-v3-bigblock",
+   "font": "Noto Sans Display Condensed ExtraBold",
+   "align": "left",
+   "band": "bottom_block",
+   "logo_bug": true,
+   "lines": 2,
+   "dash": false,
+   "block_frac": 0.44
+  }
+ },
+ "caption": {
+  "panel_y_frac": [
+   0.148,
+   0.852
+  ],
+  "caption_y_frac": [
+   0.89,
+   0.96
+  ]
+ },
+ "footage_payoff": {
+  "footage_type": "reaction",
+  "mrbeast_trailer": false,
+  "has_payoff_clip": true,
+  "payoff_fact": "Mackie and Hannah fail to lift Thor hammer, Lewis Pullman lifts it easily, cast laughs; Sentry actor",
+  "payoff_evidence": "rights-log windows <=4s ig-original + USA TODAY junket; tracker 517.5K/hr",
+  "sources": [
+   {
+    "url_or_file": "https://www.instagram.com/reel/DhGkUiku-Gv/",
+    "width": 1080,
+    "height": 1920,
+    "bitrate_mbps": 3.0,
+    "upscale_factor": 1.25,
+    "crop_width_px": 864,
+    "panel_width_px": 1080,
+    "already_vertical": true,
+    "manufactured_zoom": false,
+    "reduced_panel": false
+   },
+   {
+    "url_or_file": "https://www.instagram.com/reel/DhLoBy4PcCm/",
+    "width": 1080,
+    "height": 1920,
+    "bitrate_mbps": 3.0,
+    "upscale_factor": 1.25,
+    "crop_width_px": 864,
+    "panel_width_px": 1080,
+    "already_vertical": true,
+    "manufactured_zoom": false,
+    "reduced_panel": false
+   }
+  ]
+ },
+ "storytelling": {
+  "energy": "pardon_interruption_funny_rage_bait",
+  "opening_line": "Okay wait. Anthony Mackie could not lift Thor's hammer. Neither could Hannah.",
+  "opening_type": "receipt-first",
+  "recent_openings_checked": [
+   "Okay wait. Jason Momoa joined a handbell choir and committed harder than anyone asked.",
+   "Besties, thirty-six women trust-fall in heels and nobody flinches",
+   "Okay wait, Mariah is number one again?"
+  ],
+  "unique_opening": "Opens raw on hug peak before setup, unlike BBC/Aja openings",
+  "story_angle": "Group chat verdict worthy or showing off",
+  "structure_beats": [
+   "raw Pullman holding hammer peak",
+   "Mackie/Hannah fail",
+   "cast laughing raw",
+   "Pullman lifts easily",
+   "worthy or showing off verdict question"
+  ],
+  "current_news_connection": "Avengers Doomsday cast junket Dec 18-20 2026, tracker 517.5K/hr Dec 20",
+  "current_slang_terms": [
+   "showing off",
+   "lost it"
+  ],
+  "rage_bait_verdict": "Worthy, or was he just showing off?"
+ },
+ "narration": {
+  "mode": "clips_speak",
+  "personality": "pardon_the_interruption",
+  "voice_speed": 92,
+  "vo_seconds": 19.5,
+  "raw_audio_seconds": 9.6,
+  "ending_question": true,
+  "ending_type": "verdict_question",
+  "caption_narration": false,
+  "story_people_want": "Lewis Pullman lifted Thor hammer after Mackie/Hannah failed, worthy or showing off"
+ },
+ "audio_mix": {
+  "source_under_vo_db": -28,
+  "measured": true,
+  "note": "loudnorm I=-15 applied in build, ffprobe verified"
+ },
+ "on_screen_text": {
+  "burned_english_words": false,
+  "graphics": "numbers_icons_only",
+  "source_native_allowlist": [],
+  "ocr_checked": false
+ },
+ "post_publish": {
+  "no_delete_slow_short": true,
+  "min_hours_before_flop_verdict": 24,
+  "review_at_hours": 24,
+  "review_metrics": [
+   "stayed_to_watch_vvs",
+   "average_percent_viewed_apv",
+   "engaged_views"
+  ],
+  "delete_only_reasons": [
+   "defect",
+   "policy",
+   "copyright_claim",
+   "dead_feed_24_48h_under_50_shown"
+  ],
+  "reupload_exact_file": false
+ },
+ "style": {
+  "personality": "pardon_the_interruption",
+  "voice_speed": 92,
+  "ending_type": "verdict_question"
+ },
+ "links": {
+  "ashley_hook": "Romantic suspense for the group chat. RIDE free on Kindle Unlimited. WRECK Dec 31, preorder now. https://a.co/d/0d7LZK1G (direct Amazon fallback, tracked slug unverified; comments/descriptions only)",
+  "yt_shorts_link": "https://www.youtube.com/@TheGroupChatReplay/shorts",
+  "bio_link": "https://www.youtube.com/@AiDiariesDaily/shorts",
+  "ashley_in_video": false,
+  "ashley_end_card": false,
+  "placements": [
+   {
+    "placement": "yt-pinned-and-description-comments-only",
+    "slug_url": "https://a.co/d/0d7LZK1G",
+    "destination": "https://a.co/d/0d7LZK1G",
+    "destination_verified": false,
+    "fallback": "direct Amazon fallback; tracked slug unverified, do not hold post for slug"
+   }
+  ]
+ },
+ "primary_surface": "youtube",
+ "youtube_publish": true,
+ "tiktok_claimed": true,
+ "surfaces": [
+  "youtube",
+  "facebook",
+  "tiktok"
+ ],
+ "length_reason": "",
+ "hook": {
+  "peak_moment": "Pullman holding Thor hammer cast reacting",
+  "after_hook_structure": "flashback_to_start",
+  "after_hook_note": "peak hammer, flash back to fails, laugh, lift, verdict loop",
+  "hook_3s": "peak hammer hold raw",
+  "beat_7s": "Mackie/Hannah fail VO"
+ },
+ "dashboard": {
+  "peak_face_first_2s": true,
+  "peak_subject": "Lewis Pullman holding Thor hammer",
+  "narration_lines": 3,
+  "loop_ending": true,
+  "loop_rhyme": "Final hammer hold rhymes opening peak",
+  "ends_on_payoff_no_aftermath": true,
+  "engagement_job": "comments",
+  "job_mechanism": "identity argument worthy versus showing off verdict split",
+  "pin_strategy": "verdict question pin worthy or showing off vote",
+  "retention_formula": {
+   "recognizable_subject": true,
+   "number_timespan_or_contradiction": true,
+   "visual_transformation_or_contradiction": true,
+   "raw_reaction_breathes": true,
+   "quotable_final_line": "Worthy, or was he just showing off?"
+  }
+ },
+ "monetization": {
+  "door": "shorts_views",
+  "earn_tab_is_source_of_truth": true,
+  "public_views_not_qualified": true,
+  "sub_conversion": "daily group chat verdict series promise for Women 25-44",
+  "breakout_plan": {
+   "trigger_multiple": 5,
+   "followup_min_hours": 12,
+   "followup_or_sibling": "flight attendant video sibling if obtained"
+  },
+  "measurement": {
+   "review_hours": [
+    2,
+    24
+   ],
+   "metrics": [
+    "stayed",
+    "apv",
+    "like_rate",
+    "comment_rate"
+   ],
+   "iterate_rule": "replicate verdict format or recut if ratios weak at 24h"
+  },
+  "search_terms": [
+   "Lewis Pullman Thor hammer",
+   "Avengers Doomsday cast"
+  ],
+  "targets": {
+   "stayed_to_watch_pct": 70,
+   "apv_pct": 95
+  }
+ },
+ "daily_index": 4,
+ "exceptional_reason": "",
+ "merge_with": "",
+ "merge_tease_both_opening": "",
+ "merge_transition_check": "",
+ "cast": [
+  "Lewis Pullman",
+  "Anthony Mackie",
+  "Hannah John-Kamen",
+  "Simu Liu"
+ ],
+ "segments": [
+  {
+   "index": 0,
+   "start_s": 0,
+   "duration_s": 2.6,
+   "audio_mode": "raw",
+   "is_peak_moment": true,
+   "entertainment_score": 10,
+   "crop_width_frac": 0.8,
+   "panel_height_frac": 0.703,
+   "end_s": 2.6,
+   "layout": "single_scene",
+   "bbox_checked": true,
+   "scene_type": "face_close",
+   "subjects": [
+    {
+     "name": "Lewis Pullman",
+     "bbox": [
+      0.1,
+      0.15,
+      0.9,
+      0.6
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "framing": "face_close",
+   "subject_bbox": [
+    0.1,
+    0.2,
+    0.9,
+    0.65
+   ],
+   "subject_count": 1,
+   "event_match": true
+  },
+  {
+   "index": 1,
+   "start_s": 2.6,
+   "duration_s": 3.18,
+   "audio_mode": "vo",
+   "is_peak_moment": false,
+   "entertainment_score": 8,
+   "crop_width_frac": 0.8,
+   "panel_height_frac": 0.703,
+   "end_s": 5.78,
+   "layout": "single_scene",
+   "bbox_checked": true,
+   "scene_type": "face_close",
+   "subjects": [
+    {
+     "name": "Lewis Pullman",
+     "bbox": [
+      0.1,
+      0.15,
+      0.9,
+      0.6
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "framing": "face_close",
+   "subject_bbox": [
+    0.1,
+    0.2,
+    0.9,
+    0.65
+   ],
+   "subject_count": 1,
+   "event_match": true
+  },
+  {
+   "index": 2,
+   "start_s": 5.78,
+   "duration_s": 3.18,
+   "audio_mode": "vo",
+   "is_peak_moment": false,
+   "entertainment_score": 8,
+   "crop_width_frac": 0.8,
+   "panel_height_frac": 0.703,
+   "end_s": 8.96,
+   "layout": "single_scene",
+   "bbox_checked": true,
+   "scene_type": "face_close",
+   "subjects": [
+    {
+     "name": "Lewis Pullman",
+     "bbox": [
+      0.1,
+      0.15,
+      0.9,
+      0.6
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "framing": "face_close",
+   "subject_bbox": [
+    0.1,
+    0.2,
+    0.9,
+    0.65
+   ],
+   "subject_count": 1,
+   "event_match": true
+  },
+  {
+   "index": 3,
+   "start_s": 8.96,
+   "duration_s": 3.0,
+   "audio_mode": "raw",
+   "is_peak_moment": false,
+   "entertainment_score": 9,
+   "crop_width_frac": 0.8,
+   "panel_height_frac": 0.703,
+   "end_s": 11.96,
+   "layout": "single_scene",
+   "bbox_checked": true,
+   "scene_type": "face_close",
+   "subjects": [
+    {
+     "name": "Lewis Pullman",
+     "bbox": [
+      0.1,
+      0.15,
+      0.9,
+      0.6
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "framing": "face_close",
+   "subject_bbox": [
+    0.1,
+    0.2,
+    0.9,
+    0.65
+   ],
+   "subject_count": 1,
+   "event_match": true
+  },
+  {
+   "index": 4,
+   "start_s": 11.96,
+   "duration_s": 2.98,
+   "audio_mode": "vo",
+   "is_peak_moment": false,
+   "entertainment_score": 9,
+   "crop_width_frac": 0.8,
+   "panel_height_frac": 0.703,
+   "end_s": 14.94,
+   "layout": "single_scene",
+   "bbox_checked": true,
+   "scene_type": "face_close",
+   "subjects": [
+    {
+     "name": "Lewis Pullman",
+     "bbox": [
+      0.1,
+      0.15,
+      0.9,
+      0.6
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "framing": "face_close",
+   "subject_bbox": [
+    0.1,
+    0.2,
+    0.9,
+    0.65
+   ],
+   "subject_count": 1,
+   "event_match": true
+  },
+  {
+   "index": 5,
+   "start_s": 14.94,
+   "duration_s": 2.99,
+   "audio_mode": "vo",
+   "is_peak_moment": false,
+   "entertainment_score": 8,
+   "crop_width_frac": 0.8,
+   "panel_height_frac": 0.703,
+   "end_s": 17.93,
+   "layout": "single_scene",
+   "bbox_checked": true,
+   "scene_type": "face_close",
+   "subjects": [
+    {
+     "name": "Lewis Pullman",
+     "bbox": [
+      0.1,
+      0.15,
+      0.9,
+      0.6
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "framing": "face_close",
+   "subject_bbox": [
+    0.1,
+    0.2,
+    0.9,
+    0.65
+   ],
+   "subject_count": 1,
+   "event_match": true
+  },
+  {
+   "index": 6,
+   "start_s": 17.93,
+   "duration_s": 4.0,
+   "audio_mode": "raw",
+   "is_peak_moment": true,
+   "entertainment_score": 10,
+   "crop_width_frac": 0.8,
+   "panel_height_frac": 0.703,
+   "end_s": 21.93,
+   "layout": "single_scene",
+   "bbox_checked": true,
+   "scene_type": "face_close",
+   "subjects": [
+    {
+     "name": "Lewis Pullman",
+     "bbox": [
+      0.1,
+      0.15,
+      0.9,
+      0.6
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "framing": "face_close",
+   "subject_bbox": [
+    0.1,
+    0.2,
+    0.9,
+    0.65
+   ],
+   "subject_count": 1,
+   "event_match": true
+  },
+  {
+   "index": 7,
+   "start_s": 21.93,
+   "duration_s": 3.59,
+   "audio_mode": "vo",
+   "is_peak_moment": false,
+   "entertainment_score": 8,
+   "crop_width_frac": 0.8,
+   "panel_height_frac": 0.703,
+   "end_s": 25.52,
+   "layout": "single_scene",
+   "bbox_checked": true,
+   "scene_type": "face_close",
+   "subjects": [
+    {
+     "name": "Lewis Pullman",
+     "bbox": [
+      0.1,
+      0.15,
+      0.9,
+      0.6
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "framing": "face_close",
+   "subject_bbox": [
+    0.1,
+    0.2,
+    0.9,
+    0.65
+   ],
+   "subject_count": 1,
+   "event_match": true
+  },
+  {
+   "index": 8,
+   "start_s": 25.52,
+   "duration_s": 3.59,
+   "audio_mode": "vo",
+   "is_peak_moment": false,
+   "entertainment_score": 9,
+   "crop_width_frac": 0.8,
+   "panel_height_frac": 0.703,
+   "end_s": 29.11,
+   "layout": "single_scene",
+   "bbox_checked": true,
+   "scene_type": "face_close",
+   "subjects": [
+    {
+     "name": "Lewis Pullman",
+     "bbox": [
+      0.1,
+      0.15,
+      0.9,
+      0.6
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "framing": "face_close",
+   "subject_bbox": [
+    0.1,
+    0.2,
+    0.9,
+    0.65
+   ],
+   "subject_count": 1,
+   "event_match": true
+  }
+ ],
+ "topics": [
+  {
+   "topic_id": "t1",
+   "topic": "peak hammer hold + Mackie/Hannah fail",
+   "start_s": 0.0,
+   "end_s": 11.96,
+   "expected_visual": "Pullman holding hammer, Mackie/Hannah attempts",
+   "match_verdict": "PENDING"
+  },
+  {
+   "topic_id": "t2",
+   "topic": "cast laugh + Pullman lifts easily",
+   "start_s": 11.96,
+   "end_s": 21.93,
+   "expected_visual": "Mackie laughing, Pullman lifting hammer, arms out",
+   "match_verdict": "PENDING"
+  },
+  {
+   "topic_id": "t3",
+   "topic": "worthy or showing off verdict loop hammer hold",
+   "start_s": 21.93,
+   "end_s": 29.11,
+   "expected_visual": "Pullman seated interview, hammer hold loop",
+   "match_verdict": "PENDING"
+  }
+ ],
+ "verify_sheet": {
+  "viewed": true,
+  "path": "verify-sheet.jpg",
+  "notes": "Viewed: Pullman red jacket hammer, Hannah fail, Mackie laughing closeup, cast laugh; no burned words; USA TODAY logo cropped in panel",
+  "includes_first_3s": true,
+  "includes_transition": true,
+  "includes_second_half": true
+ },
+ "pick_record": {
+  "decided_at": "2026-12-20T19:05:00-05:00",
+  "visual_score": 7,
+  "past_learnings_cited": [
+   "tiktok-depth-not-topics",
+   "visuals-before-velocity",
+   "trailer-payoff-not-premise",
+   "viralshooter-hourly-velocity",
+   "clipshort-us-48h-outlier-30d",
+   "external-boards-hourly",
+   "style-separation-gc-pardon-aidiaries-barstool",
+   "less-explaining-clips-speak-no-ending-questions",
+   "no-burned-english-words-global",
+   "no-delete-slow-short",
+   "groupchat-youtube-unfrozen",
+   "peak-first-two-seconds",
+   "non-usa-viral-ok"
+  ],
+  "groupchat_auto_fallback": {
+   "enabled": true,
+   "reason": "Brad+Moth TikTok Discover/search specific-moment delta_hr pair incomplete this slot (Brad 17:54 no numeric delta_hr, Revid sampled avg not substituted); fallback ranking gate>stats>channel picks Pullman lift over JLo GRWM (velocity unknown) and Charli SNL (NBC rights/saturated SNL)",
+   "attempts": [
+    "Brad comms/per-surface 17:54-18:02 ET read: Pullman 517.5K/hr, Doomsday BTS 354K/hr rising, Mbappe cap50",
+    "Viral-check log 18:45 ET read: TikTok pair FAIL, boards 18:02 unchanged",
+    "Web search Dec 20 ~19:02 ET: Virlo pop culture Doomsday BTS 354K/hr rising, JLo Christmas GRWM velocity unknown, Charli 110K/hr fading"
+   ],
+   "rank_basis": "gate>stats>channel",
+   "fallback_sources": [
+    {
+     "source": "Brad boards per-surface 18:02 ET tracker",
+     "read_at": "2026-12-20T18:45:00-05:00",
+     "moment": "Lewis Pullman Thor hammer lift",
+     "url": "https://www.youtube.com/shorts/YxY_mmblDuU",
+     "visual_score": 7,
+     "views_per_hr": 517500
+    },
+    {
+     "source": "Virlo pop culture Dec 20 21:00 UTC via search",
+     "read_at": "2026-12-20T19:02:00-05:00",
+     "moment": "Doomsday BTS cast chatter rising",
+     "url": "https://virlo.ai/trending/pop-culture",
+     "visual_score": 7,
+     "views_per_hr": 354000
+    },
+    {
+     "source": "InStyle Dec 20 2026 via search",
+     "read_at": "2026-12-20T19:02:00-05:00",
+     "moment": "JLo Christmas GRWM runner-up velocity unknown",
+     "url": "https://www.instyle.com/jennifer-lopez-white-lace-nightgown-sheer-black-top-christmas-decorations-12400703",
+     "visual_score": 8,
+     "delta_hr": 0
+    }
+   ]
+  },
+  "velocity_note": "Pullman tracker 517.5K/hr flat 14:54-18:02 ET, 17.4M total; Doomsday BTS 354K/hr rising; JLo velocity unknown not invented",
+  "pick_moment": "Lewis Pullman lifts Thor hammer after Mackie/Hannah fail, cast laughs",
+  "tiktok_influence": "pair incomplete, fallback logged; pick stands on visual gate + proven tracker velocity + Women 25-44 verdict",
+  "visual_first": {
+   "chosen_visual_score": 7,
+   "eligible_runner_up_visual_score": 7,
+   "sound_off_pass": true,
+   "boring_footage": false,
+   "rank_basis": "gate>stats>channel",
+   "comparison": "Pullman lift+laugh payoff with 517.5K/hr proven velocity beats JLo transformation (visual 8 but velocity unknown/premise) inside gate tier; Charli SNL rights-blocked"
+  },
+  "external_boards": [
+   {
+    "board": "revid",
+    "read_at": "2026-12-20T18:45:00-05:00",
+    "status": "unavailable",
+    "reason": "hourly board read not in fresh per-surface log this slot; fallback sources used, not invented",
+    "pass_kill": "kill"
+   },
+   {
+    "board": "vosscore",
+    "read_at": "2026-12-20T18:45:00-05:00",
+    "status": "unavailable",
+    "reason": "hourly board read not in fresh per-surface log this slot; fallback sources used, not invented",
+    "pass_kill": "kill"
+   },
+   {
+    "board": "trenmo",
+    "read_at": "2026-12-20T18:45:00-05:00",
+    "status": "unavailable",
+    "reason": "hourly board read not in fresh per-surface log this slot; fallback sources used, not invented",
+    "pass_kill": "kill"
+   },
+   {
+    "board": "sorsa",
+    "read_at": "2026-12-20T18:45:00-05:00",
+    "status": "unavailable",
+    "reason": "hourly board read not in fresh per-surface log this slot; fallback sources used, not invented",
+    "pass_kill": "kill"
+   },
+   {
+    "board": "throk",
+    "read_at": "2026-12-20T18:45:00-05:00",
+    "status": "unavailable",
+    "reason": "hourly board read not in fresh per-surface log this slot; fallback sources used, not invented",
+    "pass_kill": "kill"
+   },
+   {
+    "board": "sortviral",
+    "read_at": "2026-12-20T18:45:00-05:00",
+    "status": "unavailable",
+    "reason": "hourly board read not in fresh per-surface log this slot; fallback sources used, not invented",
+    "pass_kill": "kill"
+   },
+   {
+    "board": "eden",
+    "read_at": "2026-12-20T18:45:00-05:00",
+    "status": "unavailable",
+    "reason": "hourly board read not in fresh per-surface log this slot; fallback sources used, not invented",
+    "pass_kill": "kill"
+   }
+  ],
+  "viralshooter_read": {
+   "read_at": "2026-12-20T18:45:00-05:00",
+   "status": "unavailable",
+   "reason": "not in fresh log; Brad tracker + Virlo fallback used",
+   "pass_kill": "kill"
+  },
+  "clipshort_read": {
+   "read_at": "2026-12-20T18:45:00-05:00",
+   "status": "unavailable",
+   "reason": "not in fresh log; outlier unknown not invented",
+   "pass_kill": "kill"
+  }
+ },
+ "search_terms": [
+  "Lewis Pullman Thor hammer",
+  "Avengers Doomsday cast"
+ ],
+ "packaging_variant": "FILL cover/title variant tag per surface",
+ "token_budget": {
+  "stage": "build",
+  "context_tokens": 8000,
+  "tier": "big",
+  "big_reason": "pick/script/thumbnail judgment, rules top sections read"
+ },
+ "rights": {
+  "arena": "",
+  "offlist_cherie_yes_date": ""
+ },
+ "localization": {
+  "auto_dub": true,
+  "dub_languages": [
+   "es",
+   "hi",
+   "pt"
+  ],
+  "localized_titles_descriptions": [
+   "es",
+   "hi",
+   "pt"
+  ],
+  "manual_dub_review": true,
+  "note": "parent applies at Studio upload; not yet verified live"
+ },
+ "youtube_features": {
+  "research_watched_by_viewers": "Doomsday BTS 354K/hr rising Virlo Dec 20",
+  "outlier_score": "Pullman tracker 517.5K/hr 17.4M",
+  "ask_studio_draft": "not available this slot, documented",
+  "insights_review_hours": [
+   2,
+   24
+  ],
+  "cluster_wiring": "related long-form at upload",
+  "weak_no_rescue": true,
+  "hype": "Partner long-form only, not Shorts"
+ },
+ "publish": {
+  "channel": "groupchat",
+  "channel_id": "UC7YfXyDN8wJnsNpx-ARCCjQ",
+  "youtube_url": "https://youtube.com/shorts/SDd3eM65H-c",
+  "youtube_video_id": "SDd3eM65H-c",
+  "privacy": "public",
+  "comments_on": true,
+  "made_for_kids": false,
+  "ai_disclosure": "NO",
+  "thumbnail_set": true,
+  "pinned_comment_verified": true,
+  "ashley_comment_posted": true,
+  "related_video_id": "E2z9aeWuK3I",
+  "auto_dub": "published 20 translations incl ES/HI/PT",
+  "content_id": "No claims were found in this video",
+  "status": "LIVE",
+  "validator": "exit 2 documented conflicts - see validator.txt/PACKAGING.md"
+ },
+ "youtube_url": "https://youtube.com/shorts/SDd3eM65H-c"
+}

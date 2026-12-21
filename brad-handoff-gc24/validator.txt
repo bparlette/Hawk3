@@ -1,0 +1,103 @@
+WARN [title] no number in title (number+famous face+curiosity gap)
+WARN [thumbnail] bottom row near-black (black bar?)
+WARN [thumbnail] no face-detector on box: subject identity = manifest attestation + verify-sheet visual check (must be viewed, not assumed)
+FAIL [thumbnail] red logo pill not detected bottom-left in block
+WARN [rights] no transformative-commentary note
+WARN [rights] no audio treatment stated
+FAIL [narration_breathing] narration covers 19.5s = 67% of runtime (>60%) — cut VO, let the clips' own sound/voices play
+FAIL [dashboard_retention] dashboard.narration_lines must be 4-5 quick banter lines (got 3) — too much talking kills retention [dashboard-retention-formula Dec 19 2026]
+FAIL [dashboard_retention] script has 7 sentences, dashboard formula is 4-5 lines — cut explanation, let raw video breathe [dashboard-retention-formula Dec 19 2026]
+FAIL [dashboard_retention] dashboard.narration_lines=3 disagrees with script sentence count 7 — measure, don't attest [dashboard-retention-formula Dec 19 2026]
+FAIL [youtube_features] youtube_features.gif_comment_pin >=15: pin invites GIF reaction matching engagement job, statement AiDiaries / verdict GroupChat [youtube-features-full-advantage Dec 19 2026]
+FAIL [youtube_features] youtube_features.gif_moderation_checked must be true — GIF comments moderated like comments, heart/reply rhythm [youtube-features-full-advantage Dec 19 2026]
+FAIL [youtube_features] youtube_features.research.started_in_studio_research must be true — future picks START in Studio Research, not articles/web/X/TikTok (never label those Research) [youtube-features-full-advantage Dec 19 2026]
+FAIL [youtube_features] youtube_features.research.watched_by_my_viewers_checked must be true — 'Watched by my viewers' filter pass required [youtube-features-full-advantage Dec 19 2026]
+FAIL [youtube_features] youtube_features.research.outlier_score must be numeric >0 — record the Research Outlier Score that informed the pick [youtube-features-full-advantage Dec 19 2026]
+FAIL [youtube_features] youtube_features.research.outlier_video >=10: name/link the Research outlier video informing pick/packaging [youtube-features-full-advantage Dec 19 2026]
+FAIL [youtube_features] youtube_features.research.articles_not_research must be true — articles/search are research aids, never Studio Research evidence [youtube-features-full-advantage Dec 19 2026]
+FAIL [youtube_features] youtube_features.ask_studio.draft_checked_before_scheduling must be true — Ask Studio checks draft/script/thumbnail/title BEFORE scheduling [youtube-features-full-advantage Dec 19 2026]
+FAIL [youtube_features] youtube_features.ask_studio.check_type must be draft|script|thumbnail|title|thumbnail+title|draft+thumbnail [youtube-features-full-advantage Dec 19 2026]
+FAIL [youtube_features] youtube_features.ask_studio.finding >=15: what Ask Studio flagged and what changed (Cherie pick still wins) [youtube-features-full-advantage Dec 19 2026]
+FAIL [youtube_features] youtube_features.insights.review_hours must include 2 and 24 — judged at 2h (test-bucket pass/flatten) AND 24h (replicate/kill) [youtube-features-full-advantage Dec 19 2026]
+FAIL [youtube_features] youtube_features.insights.metrics missing ['stayed_to_watch', 'average_percentage_viewed', 'engaged_views', 'unique_viewers', 'traffic_source', 'co_view_rate'] — stayed/APV/engaged/unique/traffic/co-view required [youtube-features-full-advantage Dec 19 2026]
+FAIL [youtube_features] youtube_features.insights.public_views_alone must be false — never judge on public views alone (co-views inflate public, not qualified/Earn) [youtube-features-full-advantage Dec 19 2026]
+FAIL [youtube_features] youtube_features.co_views_not_qualified must be true — TV co-views public count only, Earn/qualified unchanged [youtube-features-full-advantage Dec 19 2026]
+FAIL [youtube_features] youtube_features.cluster_wiring.related_video >=10: best videos wired into clusters — related video named [youtube-features-full-advantage Dec 19 2026]
+FAIL [youtube_features] youtube_features.cluster_wiring.gif_pin must be true — cluster pin invites GIF reaction [youtube-features-full-advantage Dec 19 2026]
+FAIL [youtube_features] youtube_features.cluster_wiring.localization must include ES,HI,PT [youtube-features-full-advantage Dec 19 2026]
+FAIL [youtube_features] youtube_features.cluster_wiring.auto_dub must be true — auto-dub ON in cluster wiring [youtube-features-full-advantage Dec 19 2026]
+FAIL [youtube_features] youtube_features.weak_video.features_rescue_weak must be false — weak videos are NOT rescued by features; kill/recut/re-source [youtube-features-full-advantage Dec 19 2026]
+FAIL [youtube_features] youtube_features.weak_video.action_if_weak must be kill|recut|re-source — features never save a weak cut [youtube-features-full-advantage Dec 19 2026]
+FAIL [youtube_features] youtube_features.hype.eligible_checked must be true — check Hype eligibility honestly (YPP 500-500k subs, public long-form <=7d, Shorts ineligible) [youtube-features-full-advantage Dec 19 2026]
+FAIL [youtube_features] youtube_features.hype.eligible must be true or false explicitly [youtube-features-full-advantage Dec 19 2026]
+FAIL [youtube_features] youtube_features.promotions free_only=true spend_authorized=false — Promotions paid, Cherie free-only, no spend without explicit decision [youtube-features-full-advantage Dec 19 2026]
+FAIL [youtube_features] youtube_features.promotions.targeting_note >=10: interest audience noted for if-ever, zero spend now [youtube-features-full-advantage Dec 19 2026]
+FAIL [youtube_features] youtube_features.memberships_later must be true — membership pricing only after YPP [youtube-features-full-advantage Dec 19 2026]
+FAIL [youtube_features] youtube_features.create_or_levels_note >=10: Create multi-track/teleprompter or Live Levels applicability (Levels eligible live only) [youtube-features-full-advantage Dec 19 2026]
+WARN [pick] pick_record.tiktok_reads[] required (Brad + Moth)
+WARN [pick] pick_record.tiktok_reads missing reader 'brad' — Brad + Moth both read TikTok Discover/search every decision
+WARN [pick] pick_record.tiktok_reads missing reader 'moth' — Brad + Moth both read TikTok Discover/search every decision
+FAIL [pick] viralshooter_read.source_url must be https://viralshooter.com/trending-youtube-shorts (evidence route)
+FAIL [pick] viralshooter_read.influence required: how the filtered ViralShooter velocity read affected this pick
+FAIL [pick] viralshooter_read status unavailable needs unavailable_reason >=30 chars + YT Trending/Studio fallback in influence
+FAIL [pick] clipshort_read.source_url must be https://www.clip-short.com/trending/youtube-shorts-today/united-states (evidence route)
+FAIL [pick] clipshort_read.influence required: how US-48h outlier read affected pick
+FAIL [pick] clipshort_read status unavailable needs unavailable_reason >=30 chars + fallback named in influence
+FAIL [pick] external_boards[0] (revid) source_url must contain revid.ai (evidence route)
+FAIL [pick] external_boards[0] (revid) influence required: how this board read affected pick
+FAIL [pick] external_boards[1] (vosscore) source_url must contain vosscore.com (evidence route)
+FAIL [pick] external_boards[1] (vosscore) influence required: how this board read affected pick
+FAIL [pick] external_boards[2] (trenmo) source_url must contain trenmo.app (evidence route)
+FAIL [pick] external_boards[2] (trenmo) influence required: how this board read affected pick
+FAIL [pick] external_boards[3] (sorsa) source_url must contain sorsa.io (evidence route)
+FAIL [pick] external_boards[3] (sorsa) influence required: how this board read affected pick
+FAIL [pick] external_boards[4] (throk) source_url must contain throk.ai (evidence route)
+FAIL [pick] external_boards[4] (throk) influence required: how this board read affected pick
+FAIL [pick] external_boards[5] (sortviral) source_url must contain sortviral.com (evidence route)
+FAIL [pick] external_boards[5] (sortviral) influence required: how this board read affected pick
+FAIL [pick] external_boards[6] (eden) source_url must contain eden.so (evidence route)
+FAIL [pick] external_boards[6] (eden) influence required: how this board read affected pick
+FAIL [rules] manifest.rules_read_full must be true — top-rules banner + PIPELINE top rules + PAST-LEARNINGS + rules.json read IN FULL every pick/production; diffs only comms/stats/logs
+FAIL [payoff] footage_payoff.sources[0] upscale 1.25x > 1.15x cap — way too zoomed in (ep87 was 1.30-1.94x); use a wider crop/smaller panel or kill
+FAIL [payoff] footage_payoff.sources[0] panel 1080px from 864px crop = 1.25x upscale > 1.15x cap
+FAIL [payoff] footage_payoff.sources[1] upscale 1.25x > 1.15x cap — way too zoomed in (ep87 was 1.30-1.94x); use a wider crop/smaller panel or kill
+FAIL [payoff] footage_payoff.sources[1] panel 1080px from 864px crop = 1.25x upscale > 1.15x cap
+FAIL [video-framing] segments[0] 0-2.6s: top banner height 0.18 (pixel-measured) — banner eats the action
+FAIL [video-framing] segments[0] 0-2.6s: subject 'Lewis Pullman' bbox top 0.15 under measured top banner 0.18
+FAIL [video-framing] segments[1] 2.6-5.78s: bottom banner/letterbox height 0.50 > 0.24 of canvas (pixel-measured sampled frame) — banner eats the action
+FAIL [video-framing] segments[1] 2.6-5.78s: top banner height 0.18 (pixel-measured) — banner eats the action
+FAIL [video-framing] segments[1] 2.6-5.78s: subject 'Lewis Pullman' bbox bottom 0.60 under measured banner top 0.50 — banner covering subject/action
+FAIL [video-framing] segments[1] 2.6-5.78s: subject 'Lewis Pullman' bbox top 0.15 under measured top banner 0.18
+FAIL [video-framing] segments[2] 5.78-8.96s: top banner height 0.18 (pixel-measured) — banner eats the action
+FAIL [video-framing] segments[2] 5.78-8.96s: subject 'Lewis Pullman' bbox top 0.15 under measured top banner 0.18
+FAIL [video-framing] segments[3] 8.96-11.96s: top banner height 0.18 (pixel-measured) — banner eats the action
+FAIL [video-framing] segments[3] 8.96-11.96s: subject 'Lewis Pullman' bbox top 0.15 under measured top banner 0.18
+FAIL [video-framing] segments[4] 11.96-14.94s: top banner height 0.18 (pixel-measured) — banner eats the action
+FAIL [video-framing] segments[4] 11.96-14.94s: subject 'Lewis Pullman' bbox top 0.15 under measured top banner 0.18
+FAIL [video-framing] segments[5] 14.94-17.93s: top banner height 0.18 (pixel-measured) — banner eats the action
+FAIL [video-framing] segments[5] 14.94-17.93s: subject 'Lewis Pullman' bbox top 0.15 under measured top banner 0.18
+FAIL [video-framing] segments[6] 17.93-21.93s: top banner height 0.18 (pixel-measured) — banner eats the action
+FAIL [video-framing] segments[6] 17.93-21.93s: subject 'Lewis Pullman' bbox top 0.15 under measured top banner 0.18
+FAIL [video-framing] segments[7] 21.93-25.52s: top banner height 0.18 (pixel-measured) — banner eats the action
+FAIL [video-framing] segments[7] 21.93-25.52s: subject 'Lewis Pullman' bbox top 0.15 under measured top banner 0.18
+FAIL [video-framing] segments[8] 25.52-29.11s: top banner height 0.18 (pixel-measured) — banner eats the action
+FAIL [video-framing] segments[8] 25.52-29.11s: subject 'Lewis Pullman' bbox top 0.15 under measured top banner 0.18
+FAIL [link-plan] links.yt_shorts_link 'https://www.youtube.com/@TheGroupChatReplay/shorts' must be a tracked redirect slug https://aidiaries-1r6.pages.dev/yt/<placement>/ (invisible redirect, never hub landing)
+FAIL [link-plan] placement slug_url 'https://a.co/d/0d7LZK1G' must be tracked redirect aidiaries-1r6.pages.dev/(yt|book)/<placement>/ — no hub landing, no raw links
+FAIL [link-plan] placement https://a.co/d/0d7LZK1G destination_verified must be true — verify redirect destination matches comment text before posting
+FAIL [link-plan] packaging link https://a.co/d/0d7LZK1G is raw untracked outbound — every outbound link tracked via redirect slug per placement
+WARN [funnel-wiring] funnel{} missing — Group Chat related-long rule is WARN-only until Cherie decides (GC has no longs; inherits doc still points at a GC Short) [shorts-related-video-longform]
+FAIL [topic_clip_match] topics[0] (peak hammer hold + Mackie/Hannah fail) missing required fields: ['frame_path', 'dhash']
+FAIL [topic_clip_match] topics[0] (peak hammer hold + Mackie/Hannah fail) verdict=PENDING (mismatch)
+FAIL [topic_clip_match] topics[0] uses generic filler clip ''
+FAIL [topic_clip_match] topics[1] (cast laugh + Pullman lifts easily) missing required fields: ['frame_path', 'dhash']
+FAIL [topic_clip_match] topics[1] (cast laugh + Pullman lifts easily) verdict=PENDING (mismatch)
+FAIL [topic_clip_match] topics[1] uses generic filler clip ''
+FAIL [topic_clip_match] topics[2] (worthy or showing off verdict loop hammer hold) missing required fields: ['frame_path', 'dhash']
+FAIL [topic_clip_match] topics[2] (worthy or showing off verdict loop hammer hold) verdict=PENDING (mismatch)
+FAIL [topic_clip_match] topics[2] uses generic filler clip ''
+FAIL [localization_dub] missing localized title/description for: ['es/es-419', 'hi', 'pt/pt-BR/pt-br'] | Rule: ALL AiDiaries + Group Chat Shorts: auto-dubbing ON (Studio toggle), ES/HI/PT localized titles+descriptions+dub languages, pin job verifies Studio toggle after publish, manual dub review. No opt-in, no skip. (Cherie Dec 18 2026 23:24-23:25 ET: Make sure it is dubbed on for all shorts from here on out (GLITCH gap))
+FAIL [emoji_letterbox] dirty top/bottom bands still in frame: emoji_band=True (top=False, bottom=True), letterbox_top=0.147, letterbox_bottom=0.148 | Rule: Zero leftover top/bottom emoji bands or widescreen letterbox bars in frame — zoom/crop them out completely or REFUSE source. (Cherie Dec 18 2026 9:24 AM ET Lock-in defect)
+FAIL [burned_words] FAIL-CLOSED: tesseract OCR unavailable (tesseract binary missing) — burned-words gate never fails open | Rule: NO burned English anywhere (Cherie Dec 18 2026)
+FAIL [thumbnail_text_blocking_main_content] subject 'Lewis Pullman' bbox bottom 0.56 extends into headline text top y=0.512; action_object 'Thor hammer' bbox bottom 0.56 extends into headline text top y=0.512 — crop the top off and move visuals up (clay precedent up 20%) until main content ends above the text; never ship text over the visuals | Rule: Thumbnail main content (every named subject, action object, main_content_bbox) must end ABOVE the measured headline text top; text may never block the visuals — crop the top off / move visuals up (clay precedent: up 20%) until the scene clears the words. Scene pixels bleeding behind the text band also FAIL. (Cherie Dec 18 2026 8:38 PM ET clay thumbnail defect (Platform/Fluffy/Troll text blocking visuals))
+FAIL . (93 fail, 9 warn, 21 pass)
