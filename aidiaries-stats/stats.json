@@ -1,106 +1,106 @@
 {
  "accounts": [
   {
-   "as_of": "2026-12-21T03:36:00-05:00",
+   "as_of": "2026-12-21T05:52:00-05:00",
    "badge": "YT",
    "followers": 661,
    "followers_label": "subscribers",
    "handle": "@AiDiariesDaily",
    "likes": null,
-   "missing": "Earn data as of Dec 16: 644K qualified Shorts views/90d (Studio-rounded), 23 qualified watch hours; About total held 1,392,684 stale (not re-read); Arsenal blocked/absent held 1,471; Chalamet SNL/Jimmy/Lampoon titles absent in search held leave-as-is",
-   "note": "661 subs flat Studio 03:31-03:36 Dec 21; Analytics 127,933/48h, last 60m 827; Earn Dec 16 data 644K qualified Shorts/90d + 23 qualified watch hrs; BREAKOUT Hart Jonas YT 6,003 (5.6x median ~1,067, <24h) follow-up+siblings queued; ektelligence YT 19,894/FB 36,152 flat stall, fanny YT 14,538/FB 7,597, Pullman 3,286, Staley 3,693, Bills 2,527/TT 0 >12h block, eye tracker 1,300, makeup 1,644, Chungus 726, Allen 2,346, Harry clay loop NEW public ~3AM YT 3, Harry long 508, Snape long 3,561, Hart/Rock long 2,031, Dune 72, Doom 255, Bedtime 71; scheduled Dec 21 Rock Eyes 6AM/Her Eyes 11AM/Doom+Grinch 2PM/Clark 7PM/Messi 9PM + Grinch/Hart/Spider-Man longs, Dec 22 clay Day2 6AM",
+   "missing": "Earn data as of Dec 16: 644K qualified Shorts views/90d (Studio-rounded, no exact exposed), 23 qualified watch hours; About total held 1,392,684 stale (not re-read); Studio newest-30 title/view rows conflict with 03:36 exact for fanny/Allen/Chungus/Flagg/Chalamet duplicates - prior exact held for conflicting rows, verify next run; Arsenal blocked/absent held 1,471",
+   "note": "661 subs flat Studio 05:31-05:52 Dec 21; 158 total (65 Videos+93 Shorts); Analytics 128,377/48h, last 60m 1,708 (05:36); Earn Dec 16 data 644K qualified Shorts/90d + 23 qualified watch hrs; no NEW public since 03:36, clay loop 4; unambiguous exact: eye 2,034, ektelligence 20,190, Yak 29,859, Bills 2,844, makeup 1,687, Harry long 529, Snape long 3,659, Hart/Rock long 2,115, Dune 73, Doom 255, Bedtime 73, Recap 25; CONFLICT rows held: fanny browser 7,918 vs held 14,538, Allen 15 vs 2,346, Chungus 8,512 vs 726, Flagg 2,103 vs 2, Chalamet Wonka 10,231/Tutus 16,442 vs held 20/18 - duplicate/retitle/row-mapping unverified, do not queue breakout until verified; scheduled Dec 21 Hart-movie long 12PM/Grinch 1PM/Spider-Man 5PM + Dec 23-28 repost queue",
    "platform": "YouTube",
-   "source_type": "studio_exact signed-in Studio 03:31-03:36 ET Dec 21 (@AiDiariesDaily verified, default profile; assigned moth-aidiaries-youtube profile does not exist - logged, read-only)",
+   "source_type": "studio_exact signed-in Studio 05:31-05:52 ET Dec 21 (@AiDiariesDaily verified, default profile; assigned moth-aidiaries-youtube profile does not exist - logged, read-only)",
    "total_views": 1392684,
    "url": "https://www.youtube.com/@AiDiariesDaily",
-   "videos": 131
+   "videos": 158
   },
   {
-   "as_of": "2026-12-21T03:35:00-05:00",
+   "as_of": "2026-12-21T05:45:00-05:00",
    "badge": "TT",
    "followers": 51,
    "followers_label": "followers",
    "handle": "@aidiariesdaily",
    "likes": 1954,
-   "missing": "TikTok publishes no channel total: total_views null, grid sum in note; displayed counts rounded; grid site-error 01:42, owner 01:17 grid used",
-   "note": "51 followers flat, 1,954 likes public header 03:35 (grid site-error); owner 03:18 pinned Ed 212.4K displayed, ektelligence TT 386, Bills TT 0 >12h block standing, warehouse TT 0 C2 standing, fanny TT 6 flat; GC TikTok frozen 22x0+2 C2 standing; 61s/Shop trigger 8,000 far below",
+   "missing": "TikTok publishes no channel total: total_views null, grid sum in note; displayed counts rounded; no clay-loop tile",
+   "note": "51 followers flat, 1,954 likes; pinned Ed 212.8K displayed (+0.4K vs 03:35), eye 16, Lampoon 6, Chalamet Wonka 40, Flagg 66, makeup 1, Chungus 45, Allen 32, Bills 0 >12h block standing, fanny 6, cats 1, Tutus 988, ektelligence 386, Jimmy 115, Yak 226, gentle-tap 0 >12h, clay Platform 18; no new tile since 03:35; GC TikTok frozen 22x0+2 standing; 61s/Shop trigger 8,000 far below",
    "platform": "TikTok",
-   "source_type": "owner-insights 2026-12-21-0315-ET.json tiktok public_browser 03:16-03:19 + public header 03:35 (@aidiariesdaily; grid site-error; assigned moth-aidiaries-social profile does not exist)",
+   "source_type": "public TikTok grid signed-out 05:41-05:45 ET Dec 21 (@aidiariesdaily, 25 tiles, displayed rounded) + owner-insights 2026-12-21-0515-ET.json 05:17-05:19; assigned moth-aidiaries-social profile does not exist",
    "total_views": null,
    "url": "https://www.tiktok.com/@aidiariesdaily",
    "videos": 59
   },
   {
-   "as_of": "2026-12-21T03:15:00-05:00",
+   "as_of": "2026-12-21T05:15:00-05:00",
    "badge": "FB",
-   "followers": 194,
+   "followers": 195,
    "followers_label": "followers",
    "handle": "Ai Diaries Daily",
    "likes": null,
-   "missing": "FB account total not in owner file (mapped sum in note); ep74 exact unavailable excluded; Bills/Recap/Staley/Arsenal FB cross-post absent in 01:13 pull",
-   "note": "Owner 03:15 fresh: FB followers AiDiariesDaily 194 / Group Chat 184 (+2) / Golden Hour 8 (+1); mapped FB total 364,252 all brands (+373/2h); ektelligence FB 36,152 FLAT stall 2nd cycle, fanny FB 7,597 (+61), gc21 FB 1,244 (+69 top mover), gc12 FB 10,805, gc06 FB 75,743; Bills FB absent",
+   "missing": "FB account total not in owner file (mapped sum in note); ep74 exact unavailable excluded; Bills/Recap/Staley/Arsenal FB cross-post absent",
+   "note": "Owner 05:15 fresh: FB followers AiDiariesDaily 195 (+1) / Group Chat 185 (+1) / Golden Hour 8; mapped FB total 364,488 all brands (+236/2h, 0 new rows); ektelligence FB 36,152 FLAT stall 3rd cycle, fanny FB 7,641 (+44), gc21 FB 1,334 (+90 top mover), gc12 FB 10,831, gc06 FB 75,765, eye FB 21, Chungus FB 420",
    "platform": "Facebook",
-   "source_type": "owner-insights 2026-12-21-0315-ET.json",
+   "source_type": "owner-insights 2026-12-21-0515-ET.json (Brad owner read 05:14 ET)",
    "total_views": null,
    "url": "https://facebook.com/profile.php?id=61597546041812",
    "videos": null
   },
   {
-   "as_of": "2026-12-21T03:15:00-05:00",
+   "as_of": "2026-12-21T05:15:00-05:00",
    "badge": "IG",
    "followers": 8,
    "followers_label": "followers",
    "handle": "@ai.diaries.daily",
    "likes": null,
    "missing": "IG total not in owner file (mapped sum in note); GC IG phone-walled",
-   "note": "FROZEN observe-only; owner 03:15 IG total 5,065 (+1), Threads 170 flat",
+   "note": "Owner 05:15: Instagram mapped total 5,067 views, followers 8; frozen, no new posts",
    "platform": "Instagram",
-   "source_type": "owner-insights 2026-12-21-0315-ET.json (frozen observe-only)",
+   "source_type": "owner-insights 2026-12-21-0515-ET.json (Brad owner read ~05:15 ET; frozen surface, catalog only)",
    "total_views": null,
    "url": "https://www.instagram.com/ai.diaries.daily",
    "videos": 36
   },
   {
-   "as_of": "2026-12-21T03:15:00-05:00",
+   "as_of": "2026-12-21T05:15:00-05:00",
    "badge": "TH",
    "followers": 0,
    "followers_label": "followers",
    "handle": "@ai.diaries.daily",
    "likes": null,
    "missing": "Threads total not in owner file (mapped sum in note); GC/GH Threads owner views unavailable",
-   "note": "FROZEN observe-only; owner 03:15 IG total 5,065 (+1), Threads 170 flat",
+   "note": "Owner 05:15: Threads mapped total 170 views, followers 0; frozen, no new posts",
    "platform": "Threads",
-   "source_type": "owner-insights 2026-12-21-0315-ET.json (frozen observe-only)",
+   "source_type": "owner-insights 2026-12-21-0515-ET.json (Brad owner read ~05:15 ET; frozen surface, catalog only)",
    "total_views": null,
    "url": "https://www.threads.net/@ai.diaries.daily",
    "videos": 56
   },
   {
-   "as_of": "2026-12-21T03:15:00-05:00",
+   "as_of": "2026-12-21T05:52:00-05:00",
    "badge": "GC",
    "followers": 8,
    "followers_label": "subscribers",
    "handle": "@TheGroupChatReplay",
    "likes": null,
    "missing": "Group Chat YouTube ended Dec 20; former channel now Loop Soup @LoopSoupAI in Studio switcher, @TheGroupChatReplay absent - verify intent, nothing changed; GC live Facebook only",
-   "note": "FLAGGED standing: @TheGroupChatReplay not in Studio switcher (Loop Soup 8 subs there); Group Chat live Facebook only (184 followers +2, gc21 FB 1,244, gc12 FB 10,805, gc06 FB 75,743), GC TikTok frozen 22x0+2 C2 standing",
+   "note": "Loop Soup @LoopSoupAI 8 subs, 33 Shorts, no new public since Dec 19 (Momoa 1,077, rap 1,584, Tiffani 29,001); Group Chat live Facebook only per Dec 20 (FB 185 followers, gc21 FB 1,334, gc12 10,831, gc06 75,765); GC TikTok frozen 22x0+2",
    "platform": "Group Chat",
-   "source_type": "Studio switcher check 03:31-03:36 ET Dec 21 (GC absent, held) + owner-insights 2026-12-21-0315-ET.json (FB/TikTok)",
+   "source_type": "signed-in Studio 05:31-05:52 ET Dec 21 (switcher shows Loop Soup @LoopSoupAI, formerly @TheGroupChatReplay; default profile) + owner-insights 05:15 FB",
    "total_views": null,
    "url": "https://www.youtube.com/@TheGroupChatReplay",
    "videos": 20
   },
   {
-   "as_of": "2026-12-21T03:34:00-05:00",
+   "as_of": "2026-12-21T05:52:00-05:00",
    "badge": "GH",
    "followers": 8,
    "followers_label": "subscribers",
    "handle": "@GoldenHourRewindDaily",
    "likes": null,
    "missing": "Legacy About total excluded, total_views null; Golden Hour killed everywhere Dec 17, catalog stays up",
-   "note": "KILLED Dec 17, catalog only; 8 subs flat Studio exact 03:34; Meryl Public 1,263, Ted Public 1,562, Dick Public 1,129, Travolta Public 538, rest Private; FB 8 followers",
+   "note": "8 subs flat, 16 Shorts, killed Dec 17 catalog only, no new items; newest public Meryl 1,263/Ted 1,562/Dick 1,129/Travolta 538; total_views null (legacy About residue, never summed)",
    "platform": "Golden Hour",
-   "source_type": "studio_exact signed-in Studio 03:34 ET Dec 21 (@GoldenHourRewindDaily verified, default profile; killed, observe-only)",
+   "source_type": "signed-in Studio 05:31-05:52 ET Dec 21 (@GoldenHourRewindDaily verified, default profile; killed/catalog only)",
    "total_views": null,
    "url": "https://www.youtube.com/@GoldenHourRewindDaily",
    "videos": 16
@@ -137,16 +137,16 @@
   }
  ],
  "data_quality": {
-  "audited_at": "2026-12-21T01:50:00-05:00",
+  "audited_at": "2026-12-21T05:55:00-05:00",
   "gaps_open": [
-   "Studio fresh 01:31-01:43 ET Dec 21 via default profile - assigned moth-aidiaries-youtube/moth-aidiaries-social profiles do not exist, only default; @AiDiariesDaily/@GoldenHourRewindDaily/Loop Soup verified, read-only, left on AiDiariesDaily; subs 661 flat; Analytics 128,098/48h last60m 2,425",
-   "NEAR-BREAKOUT: hart-jonas-dec20 YouTube 5,321 exact 01:42 (~6.5h old) = 4.99x code YT median 1,066.5, 12 views short of 5x; no queue yet, fires on crossing next run if within 24h",
-   "FLAGGED standing: Arsenal Dec 20 blocked due to claims absent Content (YT 1,471 held); @TheGroupChatReplay absent from switcher, Loop Soup @LoopSoupAI 8 subs - verify intent; Bills TT 0 >12h distribution-block + FB absent; Flagg PRIVATE 2, Chalamet Club PRIVATE 20, GH newest 4 of 5 PRIVATE - leave manual state as-is; makeup TT 1 flat; warehouse TT 0 C2; GC TikTok 22x0+2 C2 frozen",
-   "Owner-insights 01:15 ET fresh, merged; FB/IG/Threads owner-only via Brad file; ektelligence FB 36,152 flat stall after +8,410; TikTok grid site-error 01:42, owner 01:17 grid used; Pages dashboard snapshot lags source until redeploy route wired",
-   "Earn data as of Dec 15: 112K qualified Shorts views/90d, 21 qualified watch hours/365d; About total 1,392,684 stale; Chalamet flagship/Jimmy Carr/National Lampoon titles absent in Studio search (held prior exact, leave as-is)"
+   "Studio fresh 05:31-05:52 ET Dec 21 via default profile - assigned moth-aidiaries-youtube/moth-aidiaries-social profiles do not exist, only default; @AiDiariesDaily/Loop Soup @LoopSoupAI/@GoldenHourRewindDaily verified, read-only, restored to AiDiariesDaily; subs 661 flat; Analytics 128,377/48h last60m 1,708",
+   "CONFLICT FLAGGED: Studio newest-30 rows conflict with 03:36 exact for fanny (7,918 vs held 14,538), Allen (15 vs 2,346), Chungus (8,512 vs 726), Flagg (2,103 vs 2), Chalamet Wonka/Tutus (10,231/16,442 vs held 20/18) - duplicate/retitle/row-mapping unverified; prior exact held, no breakout queued on unverified rows, verify by URL next run",
+   "Standing: Arsenal blocked/absent held 1,471; Bills TT 0 >12h + FB absent; makeup TT 1, cats TT 1, gentle-tap TT 0 >12h; warehouse TT 0 C2; GC TikTok 22x0+2 C2 frozen; ektelligence FB 36,152 flat stall 3rd cycle",
+   "Owner-insights 05:15 ET fresh, merged; FB/IG/Threads owner-only via Brad file; TikTok public grid signed-out 25 tiles; Pages dashboard snapshot lags source until redeploy route wired",
+   "Earn data as of Dec 16: 644K qualified Shorts views/90d (rounded), 23 qualified watch hours; About total 1,392,684 stale held"
   ]
  },
- "generated_at": "2026-12-21T03:45:00-05:00",
+ "generated_at": "2026-12-21T05:55:00-05:00",
  "link_clicks": {
   "baseline": "154 hits/60 slugs 2026-12-17 15:25 ET (owner)",
   "generated_at": "2026-12-17T15:44:16-05:00",
@@ -706,7 +706,7 @@
   "catalog_tail_24h": {
    "known_views_delta": null,
    "label": "Catalog tail 24h (>7d episodes)",
-   "note": "collecting - snapshot history <7d for true >7d tail; compounding movers ektelligence YT 19,894/FB 36,152 flat, fanny YT 14,538/FB 7,597, Hart Jonas YT 6,003 breakout, Ed TikTok pinned 212.4K displayed, gc12 FB 10,805, gc06 FB 75,743, ep86 YT 1,138,381 held",
+   "note": "collecting - snapshot history <7d for true >7d tail; compounding movers ektelligence YT 20,190/FB 36,152 flat, fanny FB 7,641, Ed TikTok pinned 212.8K displayed, gc12 FB 10,831, gc06 FB 75,765",
    "tail_share_pct": null,
    "top_tail_gainers": []
   },
@@ -718,8 +718,8 @@
      "share_pct": null,
      "title": "NEW ektelligence-crosspost (published Video published at Saturday, December 19, 2026 at 9:50\u202fPM (Public); caption-verified vs ~/workspace/posting/ektelligence-crosspost/fb.txt; permalink https://facebook.com/reel/1006526635487393/; caption: He Maintained Eye Contact at Chest Height)",
      "url": "https://www.facebook.com/122104002267584868",
-     "views_delta": 32348,
-     "views_from": 3804,
+     "views_delta": 28027,
+     "views_from": 8125,
      "views_total": 36152
     },
     {
@@ -728,9 +728,9 @@
      "share_pct": null,
      "title": "Ed O'Neill pinned",
      "url": "https://www.tiktok.com/@aidiariesdaily/video/7718024659857362190",
-     "views_delta": 11900,
-     "views_from": 200500,
-     "views_total": 212400
+     "views_delta": 11700,
+     "views_from": 201000,
+     "views_total": 212700
     },
     {
      "episode": "ep86",
@@ -748,53 +748,57 @@
      "share_pct": null,
      "title": "Dwayne Johnson Unveiled a Wax Kevin Hart Who Won?",
      "url": "https://www.facebook.com/122102343933581852",
-     "views_delta": 1219,
-     "views_from": 9586,
-     "views_total": 10805
+     "views_delta": 1146,
+     "views_from": 9685,
+     "views_total": 10831
     }
    ],
-   "drivers_note": "Top movers vs 2026-12-20-0315-ET.json (24.0h, matched rows)",
+   "drivers_note": "Top movers vs 2026-12-20-0515-ET.json (24.0h, matched rows)",
    "known_views_delta": null,
    "label": "Last 24h",
-   "note": "Owner delta vs 2026-12-20-0115 (23.96h matched): ektelligence FB +35,005, Ed TT +12,300 displayed, gc12 FB +1,277, gc06 FB +672; FB matched+new excl TikTok scope-labeled in owner file; YT ektelligence 19,067/fanny 14,194/Yak 29,526/Hart Jonas 5,321 exact; Analytics 128,098/48h"
+   "note": "Owner 24h matched+new excl TikTok 40,599 (matched 30,666 + new rows 9,933), TikTok matched +12,123 displayed + new 213; YT exact not in owner delta rows, scope-labeled"
   },
   "last_2h": {
    "drivers": [],
-   "drivers_note": "None viral: no video gained >=500 views vs 2026-12-21-0115-ET.json",
-   "known_views_delta": null,
+   "drivers_note": "None viral: no video gained >=500 views vs 2026-12-21-0315-ET.json",
+   "known_views_delta": 551,
    "label": "Last 2h",
-   "note": "Owner+Studio scope-labeled ~2h: YT Hart Jonas 5,321->6,003 BREAKOUT 5.6x median, ektelligence YT +827, Pullman +726, fanny YT +344/FB +61, Staley +254, eye +93, clay loop NEW 3; FB mapped +373 (ektelligence flat stall); TikTok pinned Ed 212.1K->212.4K displayed; Analytics 127,933/48h last60m 827; subs 661 flat; Earn Dec 16: 644K qualified Shorts/90d, 23 watch hrs"
+   "note": "Owner 03:15->05:15: FB mapped +236, TikTok pinned Ed +300 displayed, IG +2, Threads flat; Studio unambiguous tracked eye +734/ektelligence +296/Bills +317/Yak +333 since 03:36 (not in owner grand scope)"
   },
   "last_week": {
+   "drivers": [],
+   "drivers_note": "collecting since Dec 12",
    "known_views_delta": null,
    "label": "Last week",
-   "note": "Owner 168h card vs Dec 14 03:15 (164.42h, not a full 168h week): FB+IG+Threads matched+new excl TikTok scope-labeled in owner file; not labeled a full week - not fabricated"
+   "note": "collecting since Dec 12 - no full 168h matched baseline in owner delta cards yet"
   },
   "total": {
-   "known_views_delta": 1886021,
+   "drivers": [],
+   "drivers_note": "Owner grand total all surfaces scope-labeled 05:15 ET (YT Studio exact 03:36 held in scope)",
+   "known_views_delta": 1886572,
    "label": "Total",
-   "note": "Scope-labeled grand 1,886,021 owner 03:15 (YT exact rows 01:42 scope 1,301,593 + FB mapped 364,252 excl ep74 + TikTok displayed 214,941 + IG 5,065 + Threads 170); Studio 03:36 tracked gains since not in grand scope; never sum GH legacy About or TikTok null total"
+   "note": "Grand 1,886,572 = YT exact rows 1,301,593 (03:36) + FB mapped 364,488 + TikTok public 215,254 displayed + IG 5,067 + Threads 170; excl ep74 FB exact-null, GC TikTok, WoopSocial"
   }
  },
  "videos": [
   {
    "episode": "harry-clay-loop-dec21",
-   "note": "Public Dec 21 ~3:00 AM ET, Studio exact 3 views 03:36 ET, first 35 min; AI-generated scene",
+   "note": "Public Dec 21 ~3:00 AM ET, Studio exact 4 views 05:52 ET; no TikTok tile; AI-generated scene",
    "title": "Harry Potter clay loop that never ends",
    "url": "https://www.youtube.com/@AiDiariesDaily/shorts",
    "views": {
-    "YouTube": 3
+    "YouTube": 4
    }
   },
   {
    "episode": "eye-tracking-18s-dec20",
-   "note": "PUBLIC Dec 20 10:30 PM ET; YT 1,207 exact Studio 01:42 Dec 21 (80.0% avg viewed, 9 likes), FB 8/TT 15 owner 01:15, no verdict <24h",
+   "note": "PUBLIC Dec 20 10:30 PM ET; YT 2,034 exact Studio 05:52 Dec 21, FB 21/TT 16 owner/public 05:15-05:45, no verdict <24h",
    "title": "Eyes Up. Think Baseball.",
    "url": "https://www.youtube.com/shorts/hpnK20Cjhn8",
    "views": {
-    "Facebook": 8,
-    "TikTok": 15,
-    "YouTube": 1300
+    "Facebook": 21,
+    "TikTok": 16,
+    "YouTube": 2034
    }
   },
   {
@@ -833,7 +837,7 @@
    "title": "Dune Every Version Is a Different Movie",
    "url": null,
    "views": {
-    "YouTube": 72
+    "YouTube": 73
    }
   },
   {
@@ -875,7 +879,7 @@
    "views": {
     "Facebook": 232,
     "TikTok": 1,
-    "YouTube": 1644
+    "YouTube": 1687
    }
   },
   {
@@ -884,7 +888,7 @@
    "title": "Jim Nantz Said Big Chungus",
    "url": "https://youtube.com/shorts/i9CrAIEbLuI",
    "views": {
-    "Facebook": 405,
+    "Facebook": 420,
     "TikTok": 42,
     "YouTube": 726
    }
@@ -947,7 +951,7 @@
    "url": "https://youtube.com/shorts/SjY_y8KDtSU",
    "views": {
     "TikTok": 0,
-    "YouTube": 2527
+    "YouTube": 2844
    }
   },
   {
@@ -956,7 +960,7 @@
    "title": "Mini Rock Broke the Channel - Weekly Recap Dec 14-20",
    "url": "https://youtube.com/watch?v=oHLUAzjcOVQ",
    "views": {
-    "YouTube": 15
+    "YouTube": 25
    }
   },
   {
@@ -965,7 +969,7 @@
    "title": "A'ja Wilson Just Won Everything",
    "url": "https://youtube.com/shorts/Me6ZrpoFO_g",
    "views": {
-    "Facebook": 1175,
+    "Facebook": 1334,
     "TikTok": 0,
     "YouTube": 4
    }
@@ -976,7 +980,7 @@
    "title": "Rock put Kevin in the fanny pack",
    "url": "https://youtube.com/shorts/_zBprqzIFSw",
    "views": {
-    "Facebook": 7597,
+    "Facebook": 7641,
     "TikTok": 6,
     "YouTube": 14538
    }
@@ -1009,7 +1013,7 @@
    "title": "HBO's Harry Potter: 12 Things That Change Everything",
    "url": "https://www.youtube.com/watch?v=aAlH3N6as9Y",
    "views": {
-    "YouTube": 485
+    "YouTube": 529
    }
   },
   {
@@ -1031,7 +1035,7 @@
    "views": {
     "Facebook": 36152,
     "TikTok": 385,
-    "YouTube": 19894
+    "YouTube": 20190
    }
   },
   {
@@ -1075,7 +1079,7 @@
    "views": {
     "Facebook": 248,
     "TikTok": 212,
-    "YouTube": 29526
+    "YouTube": 29859
    }
   },
   {
