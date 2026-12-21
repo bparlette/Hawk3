@@ -1,52 +1,52 @@
 {
  "accounts": [
   {
-   "as_of": "2026-12-21T09:40:00-05:00",
+   "as_of": "2026-12-21T11:43:00-05:00",
    "badge": "YT",
-   "followers": 663,
+   "followers": 665,
    "followers_label": "subscribers",
    "handle": "@AiDiariesDaily",
    "likes": null,
-   "missing": "Earn data as of Dec 16: 644K qualified Shorts views/90d (Studio-rounded, no exact exposed), 23 qualified watch hours; About total held 1,392,684 stale (not re-read); Elon Short fDAqdICvDFk public 3 views 09:34 GONE by 09:40 (Shorts 93->92) leave-as-is flagged; eye Content 1,712/Bills 2,665 below held 2,034/2,844 held higher; Arsenal blocked/absent held 1,471",
-   "note": "663 subs Studio 09:40 Dec 21 (662 at 09:31, +2/2h); Analytics 132,927-132,929/48h, last 60m 2,341; Earn Dec 16 data 644K qualified Shorts/90d + 23 qualified watch hrs; exact 09:40: Rock Eyes 1,131, Pullman 4,967, Hart Jonas 7,242, Flagg 699, makeup 1,832, Chungus 793, Allen 2,633, Staley 3,974, fanny 15,151, Harry vs 3,624, ektelligence 21,152, eye Content 1,712 (held 2,034), Bills Content 2,665 (held 2,844), Chalamet Club Private 20, Jimmy Private 149; longs 09:42 Dune 81, Doom 257, Recap 31, Harry 587, Snape 3,797, Hart/Rock 2,301, Bedtime horror 75; ANOMALY Elon fDAqdICvDFk 3 views 09:34 vanished by 09:40, second disappearance in 2 runs; scheduled Dec 21 12PM Hart movie long/1PM Grinch long/2PM Doom-Peter Short/4PM Max Grinch/5PM Spider-Man long/7PM Clark/9PM Messi-Ronaldo, Dec 22 6AM Momma Like/8AM clay Day3/9AM Conan/11PM Ana",
+   "missing": "Earn data as of Dec 16: 644K qualified Shorts views/90d (Studio-rounded), 23 qualified watch hours; About total held 1,392,684 stale (not re-read); Elon + clay-loop Shorts still absent leave-as-is; eye Content 1,819/Bills 2,730 below held 2,034/2,844 held higher; Arsenal blocked held 1,471",
+   "note": "665 subs Studio 11:31+11:43 Dec 21 (+2/2h, 335 to 1,000); Shorts 100/Videos 71 incl scheduled/private/draft; Analytics 137,633-137,652/48h last60m 3,334; Earn Dec 16 644K qualified/23h; exact 11:34-11:43 Pullman 5,483 BREAKOUT, Hart Jonas 7,601, ektelligence 21,452, fanny 15,303, Rock Eyes 1,199, NEW Chalamet Raps 401, Dunesday Short 232, Dunesday long 4; longs Snape 3,865/Hart-Rock 2,446/Harry 616/Doom 254/Dune 82/Recap 34/Bedtime 75; scheduled Dec 21 12PM Hart movie long/1PM Grinch long/2PM Macaulay/4PM Max Grinch/5PM Spider-Man long/6PM Doom-Peter/7PM Clark/9PM Messi-Ronaldo, Dec 22 6AM Her Eyes/9AM Conan; concurrent other-lane uploading in Studio during read",
    "platform": "YouTube",
-   "source_type": "studio_exact signed-in Studio 09:31-09:42 ET Dec 21 (@AiDiariesDaily verified, default profile; assigned moth-aidiaries-youtube profile does not exist - logged, read-only)",
+   "source_type": "studio_exact signed-in Studio 11:31-11:43 ET Dec 21 (@AiDiariesDaily verified, default profile; assigned moth-aidiaries-youtube profile does not exist - logged, read-only)",
    "total_views": 1392684,
    "url": "https://www.youtube.com/@AiDiariesDaily",
-   "videos": 157
+   "videos": 171
   },
   {
-   "as_of": "2026-12-21T09:41:00-05:00",
+   "as_of": "2026-12-21T11:33:00-05:00",
    "badge": "TT",
    "followers": 51,
    "followers_label": "followers",
    "handle": "@aidiariesdaily",
-   "likes": 1958,
-   "missing": "TikTok publishes no channel total: total_views null, grid sum in note; displayed counts rounded; grid unreachable 09:41 (site error), owner grid 09:17-09:19 used",
-   "note": "51 followers flat, 1,958 likes (09:41 header, 1,957 owner 09:18); owner grid 09:18: pinned Ed 214.3K displayed (+1,100), Elon 25 NEW, Rock Eyes 0, Harry clay 0, eye 16, Lampoon 6, rave 42, Flagg 66, makeup 1, Chungus 47, Bills 0 >12h block standing, fanny 6, ektelligence 386, ballet 993; GC TikTok frozen 22x0+2 standing; 61s/Shop trigger 8,000 far below",
+   "likes": 1966,
+   "missing": "TikTok publishes no channel total: total_views null, grid sum in note; displayed counts rounded",
+   "note": "51 followers flat (<<8,000, no 61s/Shop trigger), 1,966 likes; grid loaded 11:33, Ed pinned 215.7K displayed, Elon 42, Rock Eyes 1, clay 0, makeup 1, Bills 0 >12h standing",
    "platform": "TikTok",
-   "source_type": "owner-insights 2026-12-21-0915-ET.json TikTok public grid 09:17-09:19 ET + header 09:41 ET (grid error, header only); assigned moth-aidiaries-social profile does not exist",
+   "source_type": "owner-insights 2026-12-21-1115-ET.json TikTok public 11:16-11:19 ET + public header/grid 11:33 ET (51 followers, 1,966 likes, Ed pinned 215.7K displayed); assigned moth-aidiaries-social profile does not exist",
    "total_views": null,
    "url": "https://www.tiktok.com/@aidiariesdaily",
    "videos": 59
   },
   {
-   "as_of": "2026-12-21T09:14:00-05:00",
+   "as_of": "2026-12-21T11:14:00-05:00",
    "badge": "FB",
    "followers": 195,
    "followers_label": "followers",
    "handle": "Ai Diaries Daily",
    "likes": null,
-   "missing": "FB account total not in owner file (mapped sum in note); ep74 exact unavailable (112K displayed) excluded; Bills/Recap/Staley/Arsenal FB cross-post absent",
+   "missing": "FB account total not in owner file (mapped sum 386,610 excl ep74 exact-null in note)",
    "note": "Owner 09:15 fresh: FB followers AiDiariesDaily 195 / Group Chat 190 (+2) / Golden Hour 8; mapped FB total 385,486 all brands (+837/2h incl 3 new rows); ektelligence FB 55,458 FLAT after +19,306 break, gc21 FB 2,031 (+368) BREAKOUT 7.8x GC median, gc25 FB 256 (+28), NEW Elon FB 37 / Rock Eyes FB 31 / Harry clay FB 146, gc12 FB 10,899, gc06 FB 75,887",
    "platform": "Facebook",
-   "source_type": "owner-insights 2026-12-21-0915-ET.json (owner read 09:14 ET)",
+   "source_type": "owner-insights 2026-12-21-1115-ET.json (owner read 11:14 ET; followers AiDiaries 195/Group Chat 190/Golden Hour 8)",
    "total_views": null,
    "url": "https://facebook.com/profile.php?id=61597546041812",
    "videos": null
   },
   {
-   "as_of": "2026-12-21T09:16:00-05:00",
+   "as_of": "2026-12-21T11:16:00-05:00",
    "badge": "IG",
    "followers": 8,
    "followers_label": "followers",
@@ -55,13 +55,13 @@
    "missing": "IG total not in owner file (mapped sum in note); GC IG phone-walled",
    "note": "Owner 09:15: Instagram mapped total 5,069 views flat, followers 8; frozen, no new posts",
    "platform": "Instagram",
-   "source_type": "owner-insights 2026-12-21-0915-ET.json (owner read ~09:16 ET; frozen surface, catalog only)",
+   "source_type": "owner-insights 2026-12-21-1115-ET.json (frozen surface, catalog only; mapped 5,069 flat)",
    "total_views": null,
    "url": "https://www.instagram.com/ai.diaries.daily",
    "videos": 36
   },
   {
-   "as_of": "2026-12-21T09:16:00-05:00",
+   "as_of": "2026-12-21T11:16:00-05:00",
    "badge": "TH",
    "followers": 0,
    "followers_label": "followers",
@@ -70,13 +70,13 @@
    "missing": "Threads total not in owner file (mapped sum in note); GC/GH Threads owner views unavailable",
    "note": "Owner 09:15: Threads mapped total 170 views flat, followers 0; frozen, no new posts",
    "platform": "Threads",
-   "source_type": "owner-insights 2026-12-21-0915-ET.json (owner read ~09:16 ET; frozen surface, catalog only)",
+   "source_type": "owner-insights 2026-12-21-1115-ET.json (frozen surface, catalog only; mapped 170 flat)",
    "total_views": null,
    "url": "https://www.threads.net/@ai.diaries.daily",
    "videos": 56
   },
   {
-   "as_of": "2026-12-21T09:42:00-05:00",
+   "as_of": "2026-12-21T11:39:00-05:00",
    "badge": "GC",
    "followers": 8,
    "followers_label": "subscribers",
@@ -85,13 +85,13 @@
    "missing": "Group Chat YouTube ended Dec 20; former channel now Loop Soup @LoopSoupAI in Studio switcher, @TheGroupChatReplay absent - verify intent, nothing changed; GC live Facebook only",
    "note": "Loop Soup @LoopSoupAI 8 subs, newest public Cats Dec 21 0 views, Momoa 1,077, Rap Battle 1,585; Group Chat live Facebook only per Dec 20 (FB 190 followers, gc21 FB 2,031 BREAKOUT queued, gc25 FB 256); @TheGroupChatReplay absent from Studio switcher",
    "platform": "Group Chat",
-   "source_type": "signed-in Studio 09:31-09:42 ET Dec 21 (Loop Soup @LoopSoupAI, formerly @TheGroupChatReplay; default profile) + owner-insights 09:15 FB",
+   "source_type": "signed-in Studio 11:38-11:39 ET Dec 21 (Loop Soup @LoopSoupAI 8 subs, Cats Public 0, Rap Battle 1,588, Momoa 1,077; default profile) + owner-insights 11:15 FB (GC FB followers 190, gc21 FB 2,362 breakout queued, gc25 FB 305)",
    "total_views": null,
    "url": "https://www.youtube.com/@TheGroupChatReplay",
    "videos": 20
   },
   {
-   "as_of": "2026-12-21T09:42:00-05:00",
+   "as_of": "2026-12-21T11:40:00-05:00",
    "badge": "GH",
    "followers": 8,
    "followers_label": "subscribers",
@@ -100,7 +100,7 @@
    "missing": "Legacy About total excluded, total_views null; Golden Hour killed everywhere Dec 17, catalog stays up",
    "note": "8 subs flat, killed Dec 17 catalog only; total_views null (legacy About residue excluded)",
    "platform": "Golden Hour",
-   "source_type": "signed-in Studio 09:31-09:42 ET Dec 21 (@GoldenHourRewindDaily verified, default profile; killed/catalog only)",
+   "source_type": "signed-in Studio 11:39-11:40 ET Dec 21 (@GoldenHourRewindDaily 8 subs, catalog only, newest Dec 16; default profile; killed)",
    "total_views": null,
    "url": "https://www.youtube.com/@GoldenHourRewindDaily",
    "videos": 16
@@ -137,18 +137,18 @@
   }
  ],
  "data_quality": {
-  "audited_at": "2026-12-21T09:45:00-05:00",
+  "audited_at": "2026-12-21T11:45:00-05:00",
   "gaps_open": [
-   "Studio fresh 09:31-09:42 ET Dec 21 via default profile - assigned moth-aidiaries-youtube/moth-aidiaries-social profiles do not exist, only default; @AiDiariesDaily verified read-only switched back; subs 662->663 during read; Analytics 132,927-132,929/48h last60m 2,341",
-   "ANOMALY second disappearance in 2 runs: Elon Short fDAqdICvDFk public 3 views 09:34 GONE by 09:40 (Shorts 93->92), after clay loop vanished 07:38 - manual/other-lane change, leave-as-is, flagged to Cherie",
-   "Eye Content 1,712 / Bills Content 2,665 below held 2,034/2,844 - higher prior held, conflict persists, verify next run",
-   "BREAKOUT gc21 FB 2,031 = 7.8x GC FB median 260.5 queued Dec 21 09:45 (GC follow-up + AiDiaries sibling, Golden Hour skipped killed)",
-   "Standing: Arsenal blocked/absent held 1,471; Bills TT 0 >12h + FB absent; makeup TT 1, cats TT 1, gentle-tap TT 0 >12h; warehouse TT 0 C2; GC TikTok 22x0+2 C2 frozen; ektelligence FB flat 55,458 after +19,306 break",
-   "Owner-insights 09:15 ET fresh, merged; FB/IG/Threads owner-only via owner file; TikTok owner grid 09:17-09:19 + header 09:41 (grid site-error); Pages dashboard snapshot lags source until redeploy route wired",
+   "Studio fresh 11:31-11:43 ET Dec 21 via default profile - assigned moth-aidiaries-youtube/moth-aidiaries-social profiles do not exist, only default; @AiDiariesDaily verified read-only switched back, subs 665; Analytics 137,652/48h last60m 3,334; concurrent other-lane uploading/scheduling in Studio during read",
+   "BREAKOUT NEW Pullman YT 5,483 = 5.3x code YT median ~1,041 within 24h, queued Dec 21 11:45 (AiDiaries follow-up + Group Chat sibling, Golden Hour skipped killed); gc21 FB 2,362 breakout continuing, queued 09:45",
+   "Elon + clay-loop YT Shorts still absent 11:34-11:35 - manual/other-lane change, leave-as-is, flagged Dec 21 09:45",
+   "Eye Content 1,819 / Bills Content 2,730 below held 2,034/2,844 (realtime 2,027/2,874) - higher prior held, conflict persists",
+   "Standing: Arsenal blocked held 1,471; Bills TT 0 >12h + FB absent; makeup TT 1, clay TT 0, warehouse TT 0; GC TikTok 22x0+2 frozen; ektelligence FB flat 55,458 second cycle",
+   "Owner-insights 11:15 ET fresh, merged; FB/IG/Threads owner-only via owner file; TikTok owner public 11:16-11:19 + header/grid 11:33; Pages dashboard snapshot lags source until redeploy route wired",
    "Earn data as of Dec 16: 644K qualified Shorts views/90d (rounded), 23 qualified watch hours; About total 1,392,684 stale held"
   ]
  },
- "generated_at": "2026-12-21T09:45:00-05:00",
+ "generated_at": "2026-12-21T11:45:00-05:00",
  "link_clicks": {
   "baseline": "154 hits/60 slugs 2026-12-17 15:25 ET (owner)",
   "generated_at": "2026-12-17T15:44:16-05:00",
@@ -706,35 +706,35 @@
  "stale_note": "Owner file 09:15 ET Dec 21 fresh; Studio fresh 09:31-09:42 ET Dec 21. X/Snapchat FROZEN Dec 13; IG/Threads posting frozen Dec 17 (observe-only); Golden Hour killed Dec 17; Group Chat live Facebook only, former YouTube channel now Loop Soup @LoopSoupAI. Served Pages dashboard lags source until redeploy route wired; source generated_at is truth.",
  "summaries": {
   "catalog_tail_24h": {
-   "known_views_delta": 2316,
    "label": "Catalog tail 24h (>7d episodes)",
-   "note": "Code tail_math first-seen-age proxy (true >7d tail firms up as snapshots accumulate); gain_24h_total_known 229,386, over-7d proxy 2,316, tail share 1.0% proxy",
-   "tail_share_pct": 1.0,
+   "known_views_delta": 292,
+   "tail_share_pct": 0.0,
+   "note": "Code tail_math first-seen-age proxy (true >7d tail firms up as snapshots accumulate); gain_24h_total_known 1,352,332 scope-inflated by catalog first-seen rows, over-7d proxy 292, tail share 0.0% proxy",
    "top_tail_gainers": [
     {
      "episode": "ep74",
      "platform": "YouTube",
-     "views_delta": 1181
-    },
-    {
-     "episode": "ep64",
-     "platform": "YouTube",
-     "views_delta": 440
-    },
-    {
-     "episode": "ep76",
-     "platform": "YouTube",
-     "views_delta": 259
-    },
-    {
-     "episode": "ep72",
-     "platform": "YouTube",
-     "views_delta": 156
+     "views_delta": 105
     },
     {
      "episode": "gc02",
      "platform": "Facebook",
-     "views_delta": 78
+     "views_delta": 72
+    },
+    {
+     "episode": "gh05",
+     "platform": "YouTube",
+     "views_delta": 17
+    },
+    {
+     "episode": "gh04",
+     "platform": "Facebook",
+     "views_delta": 17
+    },
+    {
+     "episode": "ep53",
+     "platform": "Facebook",
+     "views_delta": 15
     }
    ]
   },
@@ -744,10 +744,10 @@
      "episode": "ektelligence-crosspost",
      "platform": "Facebook AiDiariesDaily",
      "share_pct": null,
-     "title": "NEW ektelligence-crosspost (published Video published at Saturday, December 19, 2026 at 9:50\u202fPM (Public); caption-verified vs ~/workspace/posting/ektelligence-crosspost/fb.txt; permalink https://facebook.com/reel/1006526635487393/; caption: He Maintained Eye Contact at Chest Height)",
+     "title": "NEW ektelligence-crosspost (published Video published at Saturday, December 19, 2026 at 9:50 PM (Public); caption-verified vs ~/workspace/posting/ektelligence-crosspost/fb.txt; permalink https://facebook.com/reel/1006526635487393/; caption: He Maintained Eye Contact at Chest Height)",
      "url": "https://www.facebook.com/122104002267584868",
-     "views_delta": 44159,
-     "views_from": 11299,
+     "views_delta": 42472,
+     "views_from": 12986,
      "views_total": 55458
     },
     {
@@ -756,19 +756,9 @@
      "share_pct": null,
      "title": "Ed O'Neill pinned",
      "url": "https://www.tiktok.com/@aidiariesdaily/video/7718024659857362190",
-     "views_delta": 11600,
-     "views_from": 202700,
-     "views_total": 214300
-    },
-    {
-     "episode": "fanny-pack-remake-dec20",
-     "platform": "Facebook AiDiariesDaily",
-     "share_pct": null,
-     "title": "NEW fanny-pack-remake-dec20 (published Video published at Sunday, December 20, 2026 at 6:36\u202fAM (Public); caption-verified vs ~/workspace/posting/fanny-pack-remake-dec20/fb.txt; permalink https://facebook.com/reel/1729451192139991/; caption: Rock put Kevin in the fanny pack \ud83d\ude02\nRock dressed wax Kevin Hart in his 1996 turtleneck, chain, jeans and fanny pack. Kevin copied the fit in 2019. Rock returned it in wax. Thirty years later, the pack )",
-     "url": "https://www.facebook.com/122104380117584868",
-     "views_delta": 5483,
-     "views_from": 2266,
-     "views_total": 7749
+     "views_delta": 10900,
+     "views_from": 204600,
+     "views_total": 215500
     },
     {
      "episode": "ep86",
@@ -781,80 +771,126 @@
      "views_total": 1138381
     },
     {
+     "episode": "fanny-pack-remake-dec20",
+     "platform": "Facebook AiDiariesDaily",
+     "share_pct": null,
+     "title": "NEW fanny-pack-remake-dec20 (published Video published at Sunday, December 20, 2026 at 6:36 AM (Public); caption-verified vs ~/workspace/posting/fanny-pack-remake-dec20/fb.txt; permalink https://facebook.com/reel/1729451192139991/; caption: Rock put Kevin in the fanny pack 😂\nRock dressed wax Kevin Hart in his 1996 turtleneck, chain, jeans and fanny pack. Kevin copied the fit in 2019. Rock returned it in wax. Thirty years later, the pack )",
+     "url": "https://www.facebook.com/122104380117584868",
+     "views_delta": 3530,
+     "views_from": 4219,
+     "views_total": 7749
+    },
+    {
      "episode": "gc21-aja-bam-crosspost",
      "platform": "Facebook The Group Chat Replay",
      "share_pct": null,
      "title": "gc21 A'ja Wilson/Bam Group Chat",
      "url": "https://www.facebook.com/122106524055581852",
-     "views_delta": 1956,
-     "views_from": 75,
-     "views_total": 2031
+     "views_delta": 2170,
+     "views_from": 192,
+     "views_total": 2362
     }
    ],
-   "drivers_note": "Top movers vs 2026-12-20-0915-ET.json (24.0h, matched rows)",
+   "drivers_note": "Top movers vs 2026-12-20-1115-ET.json (24.0h, matched rows)",
    "known_views_delta": null,
    "label": "Last 24h",
-   "note": "Owner 24h matched+new excl TikTok 55,633 (matched 54,035 + new 1,598), TikTok matched +11,953 displayed + new 236; YT exact not in owner delta rows, scope-labeled"
+   "note": "Owner 24h matched+new excl TikTok 52,813 (matched 50,587 + new 2,226), TikTok matched +11,203 displayed + new 260; YT exact not in owner delta rows, scope-labeled"
   },
   "last_2h": {
    "drivers": [
     {
      "episode": "ep53",
      "platform": "TikTok @aidiariesdaily",
-     "share_pct": 65.7,
+     "share_pct": 50.9,
      "title": "Ed O'Neill pinned",
      "url": "https://www.tiktok.com/@aidiariesdaily/video/7718024659857362190",
-     "views_delta": 1100,
-     "views_from": 213200,
-     "views_total": 214300
+     "views_delta": 1200,
+     "views_from": 214300,
+     "views_total": 215500
     }
    ],
-   "drivers_note": "Top movers vs 2026-12-21-0715-ET.json (1.9h, matched rows)",
-   "known_views_delta": 1675,
+   "drivers_note": "Top movers vs 2026-12-21-0915-ET.json (2.0h, matched rows)",
+   "known_views_delta": 2359,
    "label": "Last 2h",
-   "note": "Owner grand 1,907,250->1,908,925 (+1,675 scope-labeled; FB mapped +837 incl 3 new rows Elon 37/Rock Eyes 31/clay 146, TikTok displayed +838 scope-shift, IG/Threads flat, ektelligence FB flat 55,458; YT Studio exact 07:38->09:40 tracked +~3,400 incl ektelligence +657/Pullman +574/Flagg +697/Hart Jonas +303/Rock Eyes +292, not in owner grand scope)"
+   "note": "Owner grand 1,908,925->1,911,284 (+2,359 scope-labeled; FB mapped +1,124 no new rows, TikTok displayed pinned-driven, IG/Threads flat, ektelligence FB flat 55,458; YT Studio exact 09:40->11:37 tracked +~3,100 incl Pullman +516/Hart Jonas +359/ektelligence +300/Flagg +255/fanny +152/new Chalamet Raps 401+Dunesday 232+4, not in owner grand scope)"
   },
   "last_week": {
    "drivers": [],
-   "drivers_note": "Owner 168h card vs 2026-12-14-0915-ET.json (168.12h)",
+   "drivers_note": "Owner 168h card vs 2026-12-14-1115-ET.json (168.11h)",
    "known_views_delta": null,
    "label": "Last week",
-   "note": "Owner week matched+new excl TikTok 334,147 (matched 48,792 + new rows 285,355, mostly catalog added since Dec 14, not pure growth); TikTok excluded (no public-browser baseline)"
+   "note": "Owner week matched+new excl TikTok 334,374 (matched 48,444 + new rows 285,930, mostly catalog added since Dec 14, not pure growth); TikTok excluded (no public-browser baseline)"
   },
   "total": {
    "drivers": [],
-   "drivers_note": "Owner grand total all surfaces scope-labeled 09:15 ET (YT Studio exact 07:38 held in scope; 09:40 exact in video rows)",
-   "known_views_delta": 1908925,
+   "drivers_note": "Owner grand total all surfaces scope-labeled 11:15 ET (YT Studio exact 09:40 scope; 11:37 exact in video rows)",
+   "known_views_delta": 1911284,
    "label": "Total",
-   "note": "Grand 1,908,925 = YT exact rows 1,301,593 (07:38 scope) + FB mapped 385,486 + TikTok public 216,607 displayed + IG 5,069 + Threads 170; excl ep74 FB exact-null, GC TikTok, WoopSocial"
+   "note": "Grand 1,911,284 = YT exact rows 1,301,593 (09:40 scope) + FB mapped 386,610 + TikTok public 217,842 displayed + IG 5,069 + Threads 170; excl ep74 FB exact-null, GC TikTok, WoopSocial"
   }
  },
  "videos": [
   {
+   "episode": "dunesday-long-dec21",
+   "note": "NEW long PUBLIC Dec 21 ~10:45 ET, YT 4 exact Studio 11:43; FB/TT owner-pending",
+   "title": "Dunesday Results: Doom Ate the Worm (long)",
+   "url": null,
+   "views": {
+    "YouTube": 4
+   }
+  },
+  {
+   "episode": "chalamet-raps-dec21",
+   "note": "NEW Short PUBLIC Dec 21, YT 401 exact Studio 11:43 (374 at 11:34); FB/TT owner-pending",
+   "title": "Chalamet Raps Zendaya Dances",
+   "url": null,
+   "views": {
+    "YouTube": 401
+   }
+  },
+  {
+   "episode": "dunesday-short-dec21",
+   "note": "NEW Short PUBLIC Dec 21, YT 232 exact Studio 11:43 (203 at 11:34); distinct from Dec 18 dunesday row; FB/TT owner-pending",
+   "title": "Dunesday: Disney/Sandworm (Dec 21 Short)",
+   "url": null,
+   "views": {
+    "YouTube": 232
+   }
+  },
+  {
+   "episode": "hart-rock-long",
+   "note": "Long PUBLIC Dec 18, YT 2,446 exact Studio 11:37 (2,301 at 09:42); row added Dec 21 11:45 run",
+   "title": "Hart/Rock long-form",
+   "url": "https://youtu.be/6awmQSajj44",
+   "views": {
+    "YouTube": 2446
+   }
+  },
+  {
    "episode": "elon-chalamet-dec21",
-   "note": "NEW Public Dec 21, YT 3 views 09:34 ET then GONE from Shorts list by 09:40 (Shorts 93->92) - second disappearance in 2 runs (clay loop 07:38), manual/other-lane change, leave-as-is, flagged; FB 37 / TT 25 owner 09:15",
+   "note": "YT STILL ABSENT Studio 11:34 Dec 21 (title filter Elon = scheduled Elon Eye only; was public 3 views 09:34, gone by 09:40) leave-as-is flagged; FB 210 / TT 42 owner+browser 11:14-11:33",
    "title": "Elon Says He Looks Like a Girl",
    "url": "https://www.youtube.com/shorts/fDAqdICvDFk",
    "views": {
-    "Facebook": 37,
-    "TikTok": 25,
+    "Facebook": 210,
+    "TikTok": 42,
     "YouTube": 3
    }
   },
   {
    "episode": "rock-eyes-dec21",
-   "note": "Public Dec 21 ~6AM ET, Studio exact 1,131 at 09:40 (839 at 07:38); FB 31 / TT 0 owner 09:15",
+   "note": "Public Dec 21 ~6AM ET, YT 1,199 exact Studio 11:37; FB 293 / TT 1 owner 11:14-11:33",
    "title": "Rock Eyes Dropped Brain Betrayed Him",
    "url": "https://www.youtube.com/shorts/FZTBMrs9uak",
    "views": {
-    "Facebook": 31,
-    "TikTok": 0,
-    "YouTube": 1131
+    "Facebook": 293,
+    "TikTok": 1,
+    "YouTube": 1199
    }
   },
   {
    "episode": "gc25-dak-mariah",
-   "note": "Group Chat Facebook-only Dec 21 06:36 ET, FB 256 owner 09:15 (228 at 07:15); GC TikTok frozen, no YouTube (Loop Soup)",
+   "note": "Group Chat Facebook-only, FB 305 owner 11:14 (256 at 09:15); GC TikTok frozen, no YouTube (Loop Soup)",
    "title": "Dak/Mariah (Group Chat)",
    "url": "https://www.facebook.com/122107169949581852",
    "views": {
@@ -863,7 +899,7 @@
   },
   {
    "episode": "harry-clay-loop-dec21",
-   "note": "YT clay loop Public 5 views 07:32 vanished by 07:38 Dec 21 (leave-as-is, flagged); FB clay montage 146 / TT 0 owner 09:15",
+   "note": "YT clay loop STILL ABSENT Studio 11:35 Dec 21 (vanished 07:38, leave-as-is); FB 210 / TT 0 owner 11:14-11:33",
    "title": "Harry Potter clay loop that never ends",
    "url": "https://www.youtube.com/@AiDiariesDaily/shorts",
    "views": {
@@ -874,11 +910,11 @@
   },
   {
    "episode": "eye-tracking-18s-dec20",
-   "note": "PUBLIC Dec 20 10:30 PM ET; YT held 2,034 exact 05:52 Dec 21 (Content list 1,563 at 07:38, lower - held higher, verify next run), FB 28/TT 16 owner 07:15-07:22",
+   "note": "PUBLIC Dec 20 10:30 PM; YT Content 1,819 exact 11:37 below held 2,034 (realtime 48h 2,027) held higher, conflict persists; FB 42/TT 16",
    "title": "Eyes Up. Think Baseball.",
    "url": "https://www.youtube.com/shorts/hpnK20Cjhn8",
    "views": {
-    "Facebook": 31,
+    "Facebook": 42,
     "TikTok": 16,
     "YouTube": 2034
    }
@@ -889,28 +925,28 @@
    "title": "Clark Said Hooter / National Lampoon",
    "url": null,
    "views": {
-    "Facebook": 21,
+    "Facebook": 28,
     "TikTok": 6
    }
   },
   {
    "episode": "pullman-dec20",
-   "note": "PUBLIC Dec 20 9 PM; YT 2,560 exact Studio 01:42 Dec 21, FB 9/TT 0 owner; Loop Soup copy Private 20",
+   "note": "BREAKOUT NEW Dec 21 11:45: YT 5,483 exact Studio 11:34 (posted Dec 20 9PM, within 24h) = 5.3x code YT median ~1,041; follow-up + Group Chat sibling queued, Golden Hour skipped killed; FB/TT owner rows pending check",
    "title": "Pullman Lifted Thor's Hammer",
    "url": null,
    "views": {
     "Facebook": 9,
     "TikTok": 0,
-    "YouTube": 4967
+    "YouTube": 5483
    }
   },
   {
    "episode": "hart-jonas-dec20",
-   "note": "NEAR-BREAKOUT Dec 21 01:42: YT 5,321 exact ~6.5h old = 4.99x code YT median 1,066.5 (5x = 5,333, 12 views short); watch next run, queue fires on crossing",
+   "note": "Breakout already queued Dec 21 03:45; YT 7,601 exact Studio 11:37",
    "title": "Hart Picked Nick Jonas",
    "url": null,
    "views": {
-    "YouTube": 7242
+    "YouTube": 7601
    }
   },
   {
@@ -919,7 +955,7 @@
    "title": "Dune Every Version Is a Different Movie",
    "url": null,
    "views": {
-    "YouTube": 81
+    "YouTube": 82
    }
   },
   {
@@ -928,18 +964,18 @@
    "title": "Doom Every Version Is a Different Genre",
    "url": null,
    "views": {
-    "YouTube": 257
+    "YouTube": 254
    }
   },
   {
    "episode": "chalamet-club-dec20",
-   "note": "YT PRIVATE 20 exact Studio 01:42 leave-as-is, FB 8/TT 39 owner 01:15",
+   "note": "YT PRIVATE 6 exact Studio 11:35 (drop from 20) leave-as-is; FB/TT owner+browser",
    "title": "Chalamet Went Full Club Mode",
    "url": null,
    "views": {
     "Facebook": 19,
-    "TikTok": 42,
-    "YouTube": 20
+    "TikTok": 46,
+    "YouTube": 6
    }
   },
   {
@@ -948,9 +984,9 @@
    "title": "48 Points Before He Turns 20",
    "url": null,
    "views": {
-    "Facebook": 20,
-    "TikTok": 66,
-    "YouTube": 699
+    "Facebook": 24,
+    "TikTok": 67,
+    "YouTube": 954
    }
   },
   {
@@ -961,7 +997,7 @@
    "views": {
     "Facebook": 239,
     "TikTok": 1,
-    "YouTube": 1832
+    "YouTube": 1898
    }
   },
   {
@@ -970,9 +1006,9 @@
    "title": "Jim Nantz Said Big Chungus",
    "url": "https://youtube.com/shorts/i9CrAIEbLuI",
    "views": {
-    "Facebook": 559,
-    "TikTok": 47,
-    "YouTube": 793
+    "Facebook": 570,
+    "TikTok": 50,
+    "YouTube": 803
    }
   },
   {
@@ -988,7 +1024,7 @@
   },
   {
    "episode": "arsenal-united-christmas-dec20",
-   "note": "BLOCKED due to claims (notification Dec 20 23:01), absent Studio Content/search 01:42, YT 1,471 held; FB/TT absent - flagged, leave as-is",
+   "note": "YT Private/blocked due to claims (Content shows 5) held 1,471 blocked standing; FB/TT absent",
    "title": "First Arsenal Goal. United Bottom At Christmas.",
    "url": null,
    "views": {
@@ -1003,13 +1039,13 @@
    "views": {
     "Facebook": 6,
     "TikTok": 33,
-    "YouTube": 2633
+    "YouTube": 2811
    }
   },
   {
    "episode": "gc22-schoolgirls-1971",
    "note": "GC YT Private 10 Studio 22:04, FB 129/TT 0 owner 21:15",
-   "title": "2 Schoolgirls in 1971 Said What Everyone Was Thinking \u2014 Did They Win?",
+   "title": "2 Schoolgirls in 1971 Said What Everyone Was Thinking — Did They Win?",
    "url": "https://youtube.com/shorts/5gm4BGrthyA",
    "views": {
     "Facebook": 155,
@@ -1023,12 +1059,12 @@
    "title": "Heartbroken. Tears. His Father's Arms.",
    "url": null,
    "views": {
-    "YouTube": 3974
+    "YouTube": 4141
    }
   },
   {
    "episode": "bills-fans-stairs-dec20",
-   "note": "YT held 2,844 exact 05:52 Dec 21 (Content list 2,598 at 07:38, lower - held higher); TT 0 >12h distribution-block standing, FB absent",
+   "note": "YT Content 2,730 exact 11:35 below held 2,844 (realtime 2,874) held higher; TT 0 >12h distribution-block standing, FB absent",
    "title": "Bills fans shared the stairs",
    "url": "https://youtube.com/shorts/SjY_y8KDtSU",
    "views": {
@@ -1042,29 +1078,29 @@
    "title": "Mini Rock Broke the Channel - Weekly Recap Dec 14-20",
    "url": "https://youtube.com/watch?v=oHLUAzjcOVQ",
    "views": {
-    "YouTube": 31
+    "YouTube": 34
    }
   },
   {
    "episode": "gc21-aja-wilson",
-   "note": "BREAKOUT queued Dec 21 09:45: FB 2,031 owner 09:15 (+368/2h) = 7.8x GC FB median 260.5; YT 4 / TT 0 frozen; GC follow-up + AiDiaries sibling queued, Golden Hour skipped (killed)",
+   "note": "BREAKOUT queued Dec 21 09:45; FB 2,362 owner 11:14 (+331/2h, 8.4x GC FB median 280) still climbing https://www.facebook.com/122106524055581852",
    "title": "A'ja Wilson Just Won Everything",
    "url": "https://youtube.com/shorts/Me6ZrpoFO_g",
    "views": {
-    "Facebook": 2031,
+    "Facebook": 2362,
     "TikTok": 0,
     "YouTube": 4
    }
   },
   {
    "episode": "fanny-pack-hart",
-   "note": "YT 14,194 exact Studio 01:42, FB 7,536 (+168 top FB mover) owner 01:15, TT 6 flat; breakout already queued",
+   "note": "YT 15,303 exact Studio 11:35; FB 7,749 flat owner 11:14; TT 6",
    "title": "Rock put Kevin in the fanny pack",
    "url": "https://youtube.com/shorts/_zBprqzIFSw",
    "views": {
     "Facebook": 7749,
     "TikTok": 6,
-    "YouTube": 15151
+    "YouTube": 15303
    }
   },
   {
@@ -1074,7 +1110,7 @@
    "url": "https://youtube.com/shorts/S5UvGch3t8E",
    "views": {
     "Facebook": 43,
-    "TikTok": 983,
+    "TikTok": 1003,
     "YouTube": 18
    }
   },
@@ -1095,7 +1131,7 @@
    "title": "HBO's Harry Potter: 12 Things That Change Everything",
    "url": "https://www.youtube.com/watch?v=aAlH3N6as9Y",
    "views": {
-    "YouTube": 587
+    "YouTube": 616
    }
   },
   {
@@ -1105,19 +1141,19 @@
    "url": "https://youtube.com/shorts/0mUR46x4QgY",
    "views": {
     "Facebook": 16,
-    "TikTok": 22,
-    "YouTube": 3624
+    "TikTok": 23,
+    "YouTube": 3657
    }
   },
   {
    "episode": "ektelligence-eye-contact",
-   "note": "YT 19,067 exact list 01:42 (realtime 19,875/634 last 60m), FB 36,152 FLAT owner 01:15 after +8,410 stall, TT 385; breakout already queued",
+   "note": "YT 21,452 exact Studio 11:35; FB 55,458 FLAT second straight owner cycle; TT 386",
    "title": "He Maintained Eye Contact at Chest Height",
    "url": "https://youtube.com/shorts/mQf95-T3TiY",
    "views": {
     "Facebook": 55458,
     "TikTok": 386,
-    "YouTube": 21152
+    "YouTube": 21452
    }
   },
   {
@@ -1161,7 +1197,7 @@
    "views": {
     "Facebook": 248,
     "TikTok": 212,
-    "YouTube": 29859
+    "YouTube": 29994
    }
   },
   {
@@ -1172,7 +1208,7 @@
    "views": {
     "Facebook": 14,
     "TikTok": 0,
-    "YouTube": 1075
+    "YouTube": 1077
    }
   },
   {
@@ -1182,7 +1218,7 @@
    "url": "https://www.facebook.com/122103610227584868",
    "views": {
     "Facebook": 241,
-    "TikTok": 235
+    "TikTok": 236
    }
   },
   {
@@ -1308,7 +1344,7 @@
    "views": {
     "Facebook": 1,
     "TikTok": 268,
-    "YouTube": 3797
+    "YouTube": 3865
    }
   },
   {
@@ -1514,7 +1550,7 @@
    "title": "36 Rockettes Fall Like Dominoes. Precision or Trust?",
    "url": "https://youtube.com/shorts/42hk7GM0WEA",
    "views": {
-    "Facebook": 294,
+    "Facebook": 297,
     "Instagram": 202,
     "Threads": 0,
     "TikTok": 812,
@@ -1580,7 +1616,7 @@
    "title": "2 Yards, 1 Rule: Cooper Kupp TD Wednesday Spotlight",
    "url": "https://www.youtube.com/watch?v=iG3OGJHr9uc",
    "views": {
-    "Facebook": 296,
+    "Facebook": 299,
     "TikTok": 60,
     "YouTube": 270
    }
@@ -1646,7 +1682,7 @@
    "title": "Dwayne Johnson Unveiled a Wax Kevin Hart Who Won?",
    "url": "https://youtube.com/shorts/UveeQLRdGnE",
    "views": {
-    "Facebook": 10899,
+    "Facebook": 10931,
     "YouTube": 26
    }
   },
@@ -1679,7 +1715,7 @@
    "title": "Kevin Hart Dressed as 8-Year-Old The Rock",
    "url": "https://youtube.com/shorts/0YXXT9_utGk",
    "views": {
-    "Facebook": 10288,
+    "Facebook": 10316,
     "Instagram": 160,
     "Threads": 0,
     "TikTok": 2,
@@ -1734,7 +1770,7 @@
    "title": "Gene Wilder, 52 Years Later: It's Pronounced Fronkensteen",
    "url": "https://youtube.com/shorts/HvrQLxpi3lo",
    "views": {
-    "Facebook": 457,
+    "Facebook": 458,
     "YouTube": 16
    }
   },
@@ -1787,7 +1823,7 @@
    "title": "DK Turned 29, Fought Hunter. Hunter Called Him Sensitive.",
    "url": "https://youtube.com/shorts/vgBWumlQbjM",
    "views": {
-    "Facebook": 6986,
+    "Facebook": 6992,
     "Instagram": 148,
     "Threads": 2,
     "TikTok": 34,
@@ -1813,7 +1849,7 @@
    "title": "Florence Pugh Named Channing Tatum. Teasing or Love?",
    "url": "https://youtube.com/shorts/mIQkEmQMbFU",
    "views": {
-    "Facebook": 558,
+    "Facebook": 559,
     "YouTube": 89
    }
   },
@@ -1846,7 +1882,7 @@
    "title": "Mick Jagger Judged Joseph. Stricter Than De Niro?",
    "url": "https://youtube.com/shorts/w6hjiPU5vbo",
    "views": {
-    "Facebook": 95669,
+    "Facebook": 95677,
     "YouTube": 26
    }
   },
@@ -1856,7 +1892,7 @@
    "title": "Ted Danson Back Behind the Cheers Bar, 33 Years Later",
    "url": "https://youtube.com/shorts/zioW-1MfUN0",
    "views": {
-    "Facebook": 293,
+    "Facebook": 297,
     "YouTube": 1560
    }
   },
@@ -1889,7 +1925,7 @@
    "title": "Tiffani Thiessen Spilled 1 Martini. Nothing Wasted or Remake It?",
    "url": "https://youtube.com/shorts/c4wiew0TF-Q",
    "views": {
-    "Facebook": 75887,
+    "Facebook": 75952,
     "YouTube": 28011
    }
   },
@@ -1899,7 +1935,7 @@
    "title": "Cooper Kupp's 5th TD Was Ruled Short. Then Replay Fixed It.",
    "url": "https://youtube.com/shorts/iq47JD7Bp_A",
    "views": {
-    "Facebook": 433,
+    "Facebook": 436,
     "Instagram": 139,
     "Threads": 3,
     "TikTok": 423,
@@ -1931,7 +1967,7 @@
    "title": "LeBron Hit 1 Hole-In-One. Then He Renamed Himself.",
    "url": "https://youtube.com/shorts/n1dfJnw_1VE",
    "views": {
-    "Facebook": 352,
+    "Facebook": 353,
     "Instagram": 163,
     "Threads": 1,
     "TikTok": 182,
@@ -1967,7 +2003,7 @@
    "title": "Ed O'Neill's Daughter Trapped Him. Would Your Dad Fall for It?",
    "url": "https://youtube.com/shorts/NiQlw0EUoaM",
    "views": {
-    "Facebook": 762,
+    "Facebook": 763,
     "YouTube": 106
    }
   },
@@ -1987,7 +2023,7 @@
    "title": "Mick Jagger at 83, December 12, 2026: Opposite De Niro on SNL",
    "url": "https://youtube.com/shorts/td1kEhn9e7c",
    "views": {
-    "Facebook": 583,
+    "Facebook": 589,
     "YouTube": 41
    }
   },
@@ -1997,7 +2033,7 @@
    "title": "Hundreds Lined Up for Punch, the Baby Monkey",
    "url": "https://youtube.com/shorts/G7p9jgrLU-M",
    "views": {
-    "Facebook": 514,
+    "Facebook": 516,
     "YouTube": 0
    }
   },
@@ -2017,7 +2053,7 @@
    "title": "Mick Jagger, 83, Played Mary's Mom. In-Law Verdict?",
    "url": "https://youtube.com/shorts/D133oBFaBuk",
    "views": {
-    "Facebook": 44402,
+    "Facebook": 44410,
     "YouTube": 11
    }
   },
@@ -2086,7 +2122,7 @@
    "title": "ep72 Rogan/UFC",
    "url": "https://www.youtube.com/shorts/H6J2TulMDaQ",
    "views": {
-    "Facebook": 3573,
+    "Facebook": 3575,
     "Instagram": 0,
     "Threads": 4,
     "TikTok": 739,
@@ -2110,7 +2146,7 @@
    "title": "ep71 RDJ/Kai",
    "url": null,
    "views": {
-    "Facebook": 258,
+    "Facebook": 263,
     "Instagram": 0,
     "Threads": 76,
     "TikTok": 1021,
@@ -2153,7 +2189,7 @@
    }
   },
   {
-   "episode": "\u2014",
+   "episode": "—",
    "note": "Rounded YT count; FB absent from owner list | 5:32 AM Dec 14 read updated.",
    "title": "Joshua",
    "url": null,
@@ -2164,7 +2200,7 @@
    }
   },
   {
-   "episode": "\u2014",
+   "episode": "—",
    "note": "Rounded YT count | 5:32 AM Dec 14 read updated.",
    "title": "Wilder",
    "url": null,
@@ -2177,7 +2213,7 @@
    }
   },
   {
-   "episode": "\u2014",
+   "episode": "—",
    "note": "Not on TikTok yet; Threads views not public | 5:32 AM Dec 14 read updated.",
    "title": "Drake",
    "url": null,
@@ -2201,7 +2237,7 @@
    }
   },
   {
-   "episode": "\u2014",
+   "episode": "—",
    "note": "Rounded YT count; Threads views not public | 5:32 AM Dec 14 read updated.",
    "title": "Lady Gaga",
    "url": null,
@@ -2213,7 +2249,7 @@
    }
   },
   {
-   "episode": "\u2014",
+   "episode": "—",
    "note": "Rounded YT count; Threads views not public | 5:32 AM Dec 14 read updated.",
    "title": "Don McLean",
    "url": null,
@@ -2225,7 +2261,7 @@
    }
   },
   {
-   "episode": "\u2014",
+   "episode": "—",
    "note": "Rounded YT count | 5:32 AM Dec 14 read updated.",
    "title": "Nvidia",
    "url": null,
@@ -2238,7 +2274,7 @@
    }
   },
   {
-   "episode": "\u2014",
+   "episode": "—",
    "note": "Rounded YT count | 5:32 AM Dec 14 read updated.",
    "title": "Rick Moranis",
    "url": null,
@@ -2251,7 +2287,7 @@
    }
   },
   {
-   "episode": "\u2014",
+   "episode": "—",
    "note": "Rounded YT count | 5:32 AM Dec 14 read updated.",
    "title": "Speed robot",
    "url": null,
@@ -2264,7 +2300,7 @@
    }
   },
   {
-   "episode": "\u2014",
+   "episode": "—",
    "note": "Dec 9 TikTok batch frozen (known anomaly, unchanged)",
    "title": "Mbappe",
    "url": null,
@@ -2274,7 +2310,7 @@
    }
   },
   {
-   "episode": "\u2014",
+   "episode": "—",
    "note": "Dec 9 TikTok batch frozen (known anomaly, unchanged)",
    "title": "Top 5",
    "url": null,
@@ -2285,7 +2321,7 @@
    }
   },
   {
-   "episode": "\u2014",
+   "episode": "—",
    "note": "Dec 9 TikTok batch frozen (known anomaly); FB ep56 owner 41,680",
    "title": "9th Ejection",
    "url": null,
@@ -2296,7 +2332,7 @@
    }
   },
   {
-   "episode": "\u2014",
+   "episode": "—",
    "note": "Dec 9 TikTok batch frozen (known anomaly, unchanged)",
    "title": "RDJ/Simu",
    "url": null,
@@ -2307,7 +2343,7 @@
    }
   },
   {
-   "episode": "\u2014",
+   "episode": "—",
    "note": "Dec 9 TikTok batch frozen (known anomaly, unchanged)",
    "title": "Haliburton",
    "url": null,
@@ -2322,14 +2358,14 @@
    "title": "Ed O'Neill",
    "url": null,
    "views": {
-    "Facebook": 41800,
+    "Facebook": 41801,
     "Instagram": 326,
     "TikTok": 145900,
     "YouTube": 13000
    }
   },
   {
-   "episode": "\u2014",
+   "episode": "—",
    "note": "Dec 9 TikTok batch frozen (known anomaly, unchanged)",
    "title": "Cowboys",
    "url": null,
@@ -2339,7 +2375,7 @@
    }
   },
   {
-   "episode": "\u2014",
+   "episode": "—",
    "note": "Dec 9 TikTok batch frozen (known anomaly, unchanged)",
    "title": "Joe Burrow",
    "url": null,
