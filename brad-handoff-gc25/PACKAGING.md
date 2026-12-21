@@ -1,0 +1,11 @@
+# gc25 Dak/Mariah — Mon Dec 21, 2026 6:00 AM ET slot (1 of 4)
+Pick: Dak Prescott face-in-hands bopping to Mariah Carey as Cowboys eliminated (Rams 30-23, CBS two-minute warning), https://twitter.com/cjzero/status/2134810465762947454 cap50 ~9h velocity unknown. Visual_score 8 sound-off (despair vs beat) before velocity (visuals-before-velocity); Women 25-44 holiday crossover. Fallback sources in episode.json pick_record.groupchat_auto_fallback (VidMost 01:00 ET snapshot, Virlo/RisingTrends Dec21, X mirror); TikTok pair gap honest, delta_hr never fabricated.
+Style: pardon_the_interruption, Melody-GC avocado_v2:melody speed 92, verdict-QUESTION title/ending/pin, never Barstool (style-separation, groupchat-inherits-aidiaries).
+Title: Dak Prescott Bopped to Mariah Carey as Cowboys Were Eliminated 30-23 — Coping or Carried?
+Pin: Coping, or did Mariah just carry him through elimination? Vote in the group chat — and drop the exact reaction GIF for that face-in-hands bop.
+Master: handoff-master.mp4 720x1280 34.6s 6.18MB <10MB; full-screen panel 98.8% pixel-measured (black top ~15px source edge, bottom 0), never 70-75% panel (groupchat-facebook-tiktok-only-fullscreen); crop 304x540 upscale 2.37x documented conflict, scorebug cropped out, no burned English added, no split-screen; peak first 3.2s silent then flashback (peak-first-two-seconds), VO 20.6s/59.6%, breathing silences, loop peak ending. Verify-sheet + thumbnail viewed at phone size: face/hands unblocked.
+Thumbnail: thumbnail.png literal src frame 10.5s, COPING OR / CARRIED?, no kicker/playlist/VIRAL MOMENT, headline bottom block below face/hands.
+Audio/rights: Mariah song + all source audio stripped; CBS/NFL windows <=4.05s, rights-log.md. AI disclosure NO.
+Ashley: captions/comment only, direct Amazon https://a.co/d/0d7LZK1G (slug unverified, post not held), never video. No surname/username public.
+Surfaces: Facebook The Group Chat Replay + TikTok @thegroupchatrepla ONLY via Brad; youtube_publish:false, tiktok_claimed:true, primary_surface facebook. NO YouTube/Threads/Instagram/X/Snapchat.
+Validator: exit 1 CRASH NameError tg audit_gap_gates.py:525 (validator bug, no report rows) — NOT a PASS, see validator.txt. Manual framing/panel/rights checks documented there.

@@ -1,0 +1,12 @@
+VALIDATOR CRASH (not PASS): validate_episode.py --channel groupchat --slot 06:00 --mode handoff exit 1, NameError tg in audit_gap_gates.py:525 before report rows print. Manual measured checks: panel 98.8%, 720x1280 34.6s 6.18MB, VO 59.6%, windows <=4.05s, source audio stripped, verify-sheet/thumbnail viewed. Upscale 2.37x documented conflict. Do not claim PASS.
+
+Traceback (most recent call last):
+  File "/home/hatch/workspace/git/videopress/tools/gates/validate_episode.py", line 3900, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/hatch/workspace/git/videopress/tools/gates/validate_episode.py", line 3889, in main
+    _agg.gate_measured_media_hard_checks(rep, ep, master, thumb, man, legacy=a.legacy)
+  File "/home/hatch/workspace/git/videopress/tools/gates/audit_gap_gates.py", line 525, in gate_measured_media_hard_checks
+    text_top = tg.get("headline_text_top_frac")
+               ^^
+NameError: name 'tg' is not defined. Did you mean: 'th'?
