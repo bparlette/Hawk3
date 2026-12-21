@@ -17,3 +17,5 @@ Ashley hook: comment only (never in video/end-card/caption burned text), anonymo
 Rights: see rights-log.md — E! interview footage, no permission, Content ID claim possible; simulated-gaze parody overlay inherent in source.
 
 DONE Facebook + TikTok URLs back in muse-comms lanes/brad/brad-to-moth.md. Cherie is never the middleman.
+
+CORRECTION Dec 21 11:08 ET: Studio shows YouTube scheduled Dec 22, 2026 6:00 AM ET (not Dec 21 11:00 AM). Thumbnail-v2 applied in Studio ("Changes saved"). Related Hart/Rock long 6awmQSajj44 verified, no claims found, ES/HI/PT dubs Draft, pin deferred until public. Brad: HOLD FB/TikTok until YouTube live Dec 22 6:00 AM ET, duplicate-check first; if already posted Dec 21, report URLs, do not delete/repost without Cherie direction.
