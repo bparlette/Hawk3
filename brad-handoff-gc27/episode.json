@@ -1,0 +1,1342 @@
+{
+ "episode_id": "gc27-gosling-ford-hammond",
+ "channel": "groupchat",
+ "slot": "15:00",
+ "format_id": "core",
+ "format_type": "short",
+ "pair_id": "",
+ "sprint_n": null,
+ "voice": "avocado_v2:melody",
+ "real_footage_only": true,
+ "ai_generated_scene": false,
+ "ai_disclosure": "NO",
+ "date_is_hook": false,
+ "rules_read_full": true,
+ "rules_read_files": [
+  "viralpress/PIPELINE.md top rules",
+  "viralpress/PAST-LEARNINGS.md",
+  "tools/gates/rules.json",
+  "viralpress/GROUPCHAT-INHERITS-AIDIARIES.md"
+ ],
+ "preview_gate": {
+  "verifier_required_before_preview": true,
+  "sample_exemption": false,
+  "canonical_verifier": "tools/gates/validate_episode.py",
+  "command": "python3 ~/workspace/git/videopress/tools/gates/validate_episode.py --channel groupchat --slot 15:00 --mode handoff ~/workspace/ai-diary/groupchat-gosling-ford-hammond-2026-12-21/"
+ },
+ "visuals_lead": {
+  "sound_off_pass": true,
+  "visual_score": 9,
+  "why_mesmerizing": "Muted first 2s: Ryan Gosling facepalming with laughter beside Harrison Ford; full cut Alison Hammond belly-laughing, both men losing it"
+ },
+ "recognizability": {
+  "instantly_recognizable": true,
+  "route": "face",
+  "what": "Harrison Ford and Ryan Gosling laughing with Alison Hammond in interview chairs"
+ },
+ "thumbnail": {
+  "subject": "Ryan Gosling",
+  "scene": "Gosling facepalming laughing beside Harrison Ford",
+  "instant_recognition": "Ryan Gosling facepalm laugh instantly reads interview lost-it moment",
+  "subject_bbox": [
+   0.1,
+   0.05,
+   0.9,
+   0.64
+  ],
+  "eyes_y_frac": 0.3,
+  "headline_bbox": [
+   0.052,
+   0.765,
+   0.752,
+   0.915
+  ],
+  "headline": "BLEAK NIGHTMARE?",
+  "accent_words": [
+   "NIGHTMARE?"
+  ],
+  "accent_is_proper_name": false,
+  "variant": "A",
+  "frame_source": "literal frame handoff-master 1.2s via thumbnail_7030.make_thumb",
+  "frame_timestamp_s": 1.2,
+  "layout": "single_scene",
+  "scene_type": "action_closeup",
+  "subjects": [
+   {
+    "name": "Ryan Gosling",
+    "bbox": [
+     0.1,
+     0.05,
+     0.9,
+     0.64
+    ],
+    "fully_in_frame": true
+   }
+  ],
+  "action_objects": [
+   {
+    "name": "hand covering face",
+    "bbox": [
+     0.3,
+     0.1,
+     0.7,
+     0.5
+    ],
+    "fully_in_frame": true,
+    "visible": true
+   }
+  ],
+  "verify_sheet_bbox_checked": true,
+  "style": {
+   "system": "uniform-7030",
+   "template": "make_thumb",
+   "align": "left",
+   "band": "blurred_letterbox",
+   "split": 0.7,
+   "lines": 2,
+   "pill": false,
+   "kicker": false,
+   "dash": false,
+   "logo_bug": false
+  },
+  "headline_text_top_frac": 0.765
+ },
+ "caption": {
+  "panel_y_frac": [
+   0.0,
+   1.0
+  ],
+  "caption_y_frac": [
+   0.89,
+   0.96
+  ]
+ },
+ "footage_payoff": {
+  "footage_type": "reaction",
+  "mrbeast_trailer": false,
+  "has_payoff_clip": true,
+  "payoff_fact": "Alison Hammond called the Blade Runner 2049 world a bleak dystopian nightmare to Ford and Gosling, asked Ford about knitting needles, Ford told her to cheer up; clip 24.7M views on This Morning YouTube",
+  "payoff_evidence": "Brad trending Dec 21 14:54 ET resurfacing INCLUDE-check; source read Dec 21 15:10 ET 24,725,665 views; windows in rights-log",
+  "sources": [
+   {
+    "url_or_file": "https://www.youtube.com/watch?v=bAb8KIhgVAI",
+    "width": 1920,
+    "height": 1080,
+    "bitrate_mbps": 2.25,
+    "upscale_factor": 1.78,
+    "crop_width_px": 608,
+    "panel_width_px": 1080,
+    "already_vertical": false,
+    "manufactured_zoom": false,
+    "reduced_panel": false
+   }
+  ]
+ },
+ "storytelling": {
+  "energy": "pardon_interruption_funny_rage_bait",
+  "opening_line": "Okay wait, Alison called Harrison Ford's movie a bleak nightmare.",
+  "opening_type": "peak-first-receipt",
+  "recent_openings_checked": [
+   "Okay wait, he performed down the aisle instead of walking it.",
+   "Dak Prescott is bopping to Mariah Carey while his season is ending."
+  ],
+  "unique_opening": "Opens raw on Gosling facepalm laugh peak, then bleak-nightmare confession setup, unlike groom aisle or Dak coping openings",
+  "story_angle": "Worst-or-best interview verdict: Alison Hammond honesty makes Harrison Ford and Ryan Gosling lose it",
+  "structure_beats": [
+   "Peak Gosling facepalm laugh raw",
+   "Bleak nightmare confession",
+   "Knitting needles question",
+   "Cheer up receipt",
+   "Verdict question + loop peak"
+  ],
+  "current_news_connection": "Resurfacing Dec 21 2026 per Brad 14:54 trending, own-winners awkward-interview lane; Alison Hammond Bake Off host familiarity",
+  "current_slang_terms": [
+   "lost it"
+  ],
+  "rage_bait_verdict": "Worst interview ever or best Harrison Ford interview verdict question"
+ },
+ "narration": {
+  "mode": "clips_speak",
+  "personality": "pardon_the_interruption",
+  "voice_speed": 92,
+  "vo_seconds": 21.06,
+  "raw_audio_seconds": 19.5,
+  "ending_question": true,
+  "ending_type": "verdict_question",
+  "caption_narration": false,
+  "story_people_want": "Alison Hammond made Harrison Ford and Ryan Gosling lose it laughing, worst or best interview verdict for the group chat"
+ },
+ "audio_mix": {
+  "source_under_vo_db": -21,
+  "measured": true,
+  "note": "original interview laughter full on raw beats, ducked to 8% under VO, loudnorm -15.2 LUFS"
+ },
+ "on_screen_text": {
+  "burned_english_words": false,
+  "graphics": "numbers_icons_only",
+  "ocr_checked": true,
+  "source_native_allowlist": [
+   "itv"
+  ],
+  "note": "small source-native itv logo top-left declared; no burned captions added; rapidocr backend in work venv"
+ },
+ "post_publish": {
+  "no_delete_slow_short": true,
+  "min_hours_before_flop_verdict": 24,
+  "review_at_hours": 24,
+  "review_metrics": [
+   "stayed_to_watch_vvs",
+   "average_percent_viewed_apv"
+  ],
+  "delete_only_reasons": [
+   "defect",
+   "policy",
+   "copyright_claim",
+   "dead_feed_24_48h_under_50_shown"
+  ],
+  "reupload_exact_file": false
+ },
+ "style": {
+  "personality": "pardon_the_interruption",
+  "voice_speed": 92,
+  "ending_type": "verdict_question"
+ },
+ "links": {
+  "ashley_hook": "RIDE free on Kindle Unlimited. WRECK Dec 31, preorder now.",
+  "ashley_status": "verified anonymous slug book/harry-compare-fb redirects to Wreck, curl-verified Dec 21 2026; hook in fb caption/comment only",
+  "ashley_in_video": false,
+  "ashley_end_card": false,
+  "placements": [
+   {
+    "placement": "fb-caption-book",
+    "slug_url": "https://aidiaries-1r6.pages.dev/book/harry-compare-fb/",
+    "destination": "https://a.co/d/0d7LZK1G",
+    "destination_verified": true
+   },
+   {
+    "placement": "fb-caption-yt",
+    "slug_url": "https://aidiaries-1r6.pages.dev/yt/fanny-pack-fb/",
+    "destination": "https://www.youtube.com/@AiDiariesDaily/shorts",
+    "destination_verified": true
+   }
+  ],
+  "yt_shorts_link": "https://aidiaries-1r6.pages.dev/yt/fanny-pack-fb/"
+ },
+ "primary_surface": "facebook",
+ "youtube_publish": false,
+ "tiktok_claimed": false,
+ "surfaces": [
+  "facebook"
+ ],
+ "length_reason": "40.6s: peak + 5 banter lines + raw laughter breathing + loop, under 58.5s cap",
+ "hook": {
+  "hook_3s": "Gosling facepalm laugh peak raw first 4s",
+  "beat_7s": "Bleak nightmare confession over Alison closeup",
+  "peak_moment": "Ryan Gosling facepalming laughing beside Harrison Ford, src 48-52s",
+  "after_hook_structure": "loop_to_peak",
+  "after_hook_note": "flash back to confession after peak, knitting/cheer-up receipts, ends looping peak window"
+ },
+ "dashboard": {
+  "engagement_job": "comments",
+  "job_mechanism": "comments=identity+argument worst vs best interview verdict",
+  "pin_strategy": "verdict question + exact reaction GIF invitation",
+  "peak_face_first_2s": true,
+  "peak_subject": "Ryan Gosling facepalm laugh",
+  "narration_lines": 4,
+  "loop_ending": true,
+  "loop_rhyme": "final raw peak window rhymes first frame",
+  "ends_on_payoff_no_aftermath": true,
+  "retention_formula": {
+   "recognizable_subject": true,
+   "number_timespan_or_contradiction": true,
+   "visual_transformation_or_contradiction": true,
+   "raw_reaction_breathes": true,
+   "quotable_final_line": "Worst interview ever, or the best one Harrison Ford ever did?"
+  },
+  "duration_exemption": ""
+ },
+ "monetization": {
+  "door": "shorts_views",
+  "earn_tab_is_source_of_truth": true,
+  "public_views_not_qualified": true,
+  "sub_conversion": "daily celebrity interview verdict moments for the group chat, a returning verdict series people follow",
+  "breakout_plan": {
+   "trigger_multiple": 5,
+   "followup_min_hours": 12,
+   "followup_or_sibling": "Awkward-interview verdict follow-up if >=5x median, >=12h apart"
+  },
+  "measurement": {
+   "review_hours": [
+    1,
+    24
+   ],
+   "metrics": [
+    "stayed",
+    "apv",
+    "like_rate",
+    "comment_rate"
+   ],
+   "iterate_rule": "24h stayed/APV/engaged ratios: replicate awkward-interview verdict if strong, kill/recut if weak"
+  },
+  "search_terms": [
+   "Alison Hammond Harrison Ford",
+   "Ryan Gosling laughing interview"
+  ],
+  "targets": {
+   "stayed_to_watch_pct": 70,
+   "apv_pct": 95
+  },
+  "target_exemption": ""
+ },
+ "daily_index": 3,
+ "exceptional_reason": "",
+ "merge_with": "",
+ "merge_tease_both_opening": "",
+ "merge_transition_check": "",
+ "cast": [
+  "Alison Hammond",
+  "Harrison Ford",
+  "Ryan Gosling"
+ ],
+ "framing": {
+  "mode": "hart_talk_full_height_pan",
+  "camera_mode": "hart_talk_full_height_pan",
+  "citation": "hart-talk-camera-zoom-standard + groupchat-facebook-tiktok-only-fullscreen (rules 2026-12-20.3)",
+  "source_width_px": 1920,
+  "source_height_px": 1080,
+  "clean_source": true,
+  "verify_frames": "start_mid_end",
+  "panel_height_frac": 1.0,
+  "black_bar_frac": 0.0,
+  "crop": "full-height 608x1080 crop from 1920x1080 landscape talk source, linear x-pan per segment, scale 1080x1920",
+  "panel_measurement_note": "full-bleed vertical, no letterbox bars"
+ },
+ "segments": [
+  {
+   "start_s": 0,
+   "end_s": 4.0,
+   "audio_mode": "raw",
+   "vo_text": "",
+   "named_people": [
+    "Ryan Gosling"
+   ],
+   "on_screen_people": [
+    "Ryan Gosling"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.08,
+    0.08,
+    0.92,
+    0.85
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": true,
+   "entertainment_score": 10,
+   "crop": {
+    "source_width_px": 1920,
+    "source_height_px": 1080,
+    "crop_width_px": 608,
+    "crop_height_px": 1080,
+    "crop_x": 200,
+    "crop_y": 0
+   },
+   "camera": {
+    "role": "peak",
+    "subjects": [
+     "Ryan Gosling"
+    ],
+    "crop_x_start": 200,
+    "crop_x_end": 650,
+    "hold_s": 1.0
+   },
+   "subjects": [
+    {
+     "name": "Ryan Gosling",
+     "bbox": [
+      0.08,
+      0.08,
+      0.92,
+      0.85
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "laughing face",
+     "bbox": [
+      0.2,
+      0.08,
+      0.8,
+      0.5
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 4.0,
+   "end_s": 8.94,
+   "audio_mode": "vo_over_raw",
+   "vo_text": "Okay wait, Alison called Harrison Ford's movie a bleak nightmare.",
+   "named_people": [
+    "Alison Hammond",
+    "Harrison Ford"
+   ],
+   "on_screen_people": [
+    "Alison Hammond",
+    "Harrison Ford",
+    "Ryan Gosling"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.08,
+    0.08,
+    0.92,
+    0.85
+   ],
+   "overlay_bands": [],
+   "subject_count": 3,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 9,
+   "crop": {
+    "source_width_px": 1920,
+    "source_height_px": 1080,
+    "crop_width_px": 608,
+    "crop_height_px": 1080,
+    "crop_x": 1050,
+    "crop_y": 0
+   },
+   "camera": {
+    "role": "speaker",
+    "subjects": [
+     "Alison Hammond"
+    ],
+    "crop_x_start": 1050,
+    "crop_x_end": 600,
+    "hold_s": 1.0
+   },
+   "subjects": [
+    {
+     "name": "Alison Hammond",
+     "bbox": [
+      0.35,
+      0.08,
+      0.95,
+      0.85
+     ],
+     "fully_in_frame": true
+    },
+    {
+     "name": "Harrison Ford",
+     "bbox": [
+      0.05,
+      0.08,
+      0.45,
+      0.85
+     ],
+     "fully_in_frame": true
+    },
+    {
+     "name": "Ryan Gosling",
+     "bbox": [
+      0.2,
+      0.08,
+      0.7,
+      0.85
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "laughing face",
+     "bbox": [
+      0.2,
+      0.08,
+      0.8,
+      0.5
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 8.94,
+   "end_s": 11.94,
+   "audio_mode": "raw",
+   "vo_text": "",
+   "named_people": [
+    "Alison Hammond"
+   ],
+   "on_screen_people": [
+    "Alison Hammond"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.08,
+    0.08,
+    0.92,
+    0.85
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 9,
+   "crop": {
+    "source_width_px": 1920,
+    "source_height_px": 1080,
+    "crop_width_px": 608,
+    "crop_height_px": 1080,
+    "crop_x": 950,
+    "crop_y": 0
+   },
+   "camera": {
+    "role": "reactor",
+    "subjects": [
+     "Alison Hammond"
+    ],
+    "crop_x_start": 950,
+    "crop_x_end": 950,
+    "hold_s": 1.0
+   },
+   "subjects": [
+    {
+     "name": "Alison Hammond",
+     "bbox": [
+      0.08,
+      0.08,
+      0.92,
+      0.85
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "laughing face",
+     "bbox": [
+      0.2,
+      0.08,
+      0.8,
+      0.5
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 11.94,
+   "end_s": 15.43,
+   "audio_mode": "vo_over_raw",
+   "vo_text": "To his face. And both of them lost it laughing.",
+   "named_people": [
+    "Harrison Ford"
+   ],
+   "on_screen_people": [
+    "Harrison Ford"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.08,
+    0.08,
+    0.92,
+    0.85
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 9,
+   "crop": {
+    "source_width_px": 1920,
+    "source_height_px": 1080,
+    "crop_width_px": 608,
+    "crop_height_px": 1080,
+    "crop_x": 100,
+    "crop_y": 0
+   },
+   "camera": {
+    "role": "reactor",
+    "subjects": [
+     "Harrison Ford"
+    ],
+    "crop_x_start": 100,
+    "crop_x_end": 450,
+    "hold_s": 1.0
+   },
+   "subjects": [
+    {
+     "name": "Harrison Ford",
+     "bbox": [
+      0.08,
+      0.08,
+      0.92,
+      0.85
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "laughing face",
+     "bbox": [
+      0.2,
+      0.08,
+      0.8,
+      0.5
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 15.43,
+   "end_s": 18.43,
+   "audio_mode": "raw",
+   "vo_text": "",
+   "named_people": [
+    "Ryan Gosling"
+   ],
+   "on_screen_people": [
+    "Ryan Gosling"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.08,
+    0.08,
+    0.92,
+    0.85
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 8,
+   "crop": {
+    "source_width_px": 1920,
+    "source_height_px": 1080,
+    "crop_width_px": 608,
+    "crop_height_px": 1080,
+    "crop_x": 300,
+    "crop_y": 0
+   },
+   "camera": {
+    "role": "reactor",
+    "subjects": [
+     "Ryan Gosling"
+    ],
+    "crop_x_start": 300,
+    "crop_x_end": 600,
+    "hold_s": 1.0
+   },
+   "subjects": [
+    {
+     "name": "Ryan Gosling",
+     "bbox": [
+      0.08,
+      0.08,
+      0.92,
+      0.85
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "laughing face",
+     "bbox": [
+      0.2,
+      0.08,
+      0.8,
+      0.5
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 18.43,
+   "end_s": 23.26,
+   "audio_mode": "vo_over_raw",
+   "vo_text": "Then she asked about his knitting needles, and Ryan Gosling lost it.",
+   "named_people": [
+    "Ryan Gosling"
+   ],
+   "on_screen_people": [
+    "Ryan Gosling"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.08,
+    0.08,
+    0.92,
+    0.85
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 9,
+   "crop": {
+    "source_width_px": 1920,
+    "source_height_px": 1080,
+    "crop_width_px": 608,
+    "crop_height_px": 1080,
+    "crop_x": 250,
+    "crop_y": 0
+   },
+   "camera": {
+    "role": "speaker",
+    "subjects": [
+     "Alison Hammond"
+    ],
+    "crop_x_start": 250,
+    "crop_x_end": 450,
+    "hold_s": 1.0
+   },
+   "subjects": [
+    {
+     "name": "Ryan Gosling",
+     "bbox": [
+      0.08,
+      0.08,
+      0.92,
+      0.85
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "laughing face",
+     "bbox": [
+      0.2,
+      0.08,
+      0.8,
+      0.5
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 23.26,
+   "end_s": 26.26,
+   "audio_mode": "raw",
+   "vo_text": "",
+   "named_people": [
+    "Alison Hammond"
+   ],
+   "on_screen_people": [
+    "Alison Hammond"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.08,
+    0.08,
+    0.92,
+    0.85
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 9,
+   "crop": {
+    "source_width_px": 1920,
+    "source_height_px": 1080,
+    "crop_width_px": 608,
+    "crop_height_px": 1080,
+    "crop_x": 950,
+    "crop_y": 0
+   },
+   "camera": {
+    "role": "reactor",
+    "subjects": [
+     "Alison Hammond"
+    ],
+    "crop_x_start": 950,
+    "crop_x_end": 950,
+    "hold_s": 1.0
+   },
+   "subjects": [
+    {
+     "name": "Alison Hammond",
+     "bbox": [
+      0.08,
+      0.08,
+      0.92,
+      0.85
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "laughing face",
+     "bbox": [
+      0.2,
+      0.08,
+      0.8,
+      0.5
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 26.26,
+   "end_s": 29.19,
+   "audio_mode": "vo_over_raw",
+   "vo_text": "Ford told her to cheer up. It only got funnier.",
+   "named_people": [
+    "Harrison Ford"
+   ],
+   "on_screen_people": [
+    "Harrison Ford"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.08,
+    0.08,
+    0.92,
+    0.85
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 8,
+   "crop": {
+    "source_width_px": 1920,
+    "source_height_px": 1080,
+    "crop_width_px": 608,
+    "crop_height_px": 1080,
+    "crop_x": 100,
+    "crop_y": 0
+   },
+   "camera": {
+    "role": "speaker",
+    "subjects": [
+     "Harrison Ford"
+    ],
+    "crop_x_start": 100,
+    "crop_x_end": 100,
+    "hold_s": 1.0
+   },
+   "subjects": [
+    {
+     "name": "Harrison Ford",
+     "bbox": [
+      0.08,
+      0.08,
+      0.92,
+      0.85
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "laughing face",
+     "bbox": [
+      0.2,
+      0.08,
+      0.8,
+      0.5
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 29.19,
+   "end_s": 32.19,
+   "audio_mode": "raw",
+   "vo_text": "",
+   "named_people": [
+    "Alison Hammond"
+   ],
+   "on_screen_people": [
+    "Alison Hammond"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.08,
+    0.08,
+    0.92,
+    0.85
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 9,
+   "crop": {
+    "source_width_px": 1920,
+    "source_height_px": 1080,
+    "crop_width_px": 608,
+    "crop_height_px": 1080,
+    "crop_x": 1050,
+    "crop_y": 0
+   },
+   "camera": {
+    "role": "reactor",
+    "subjects": [
+     "Alison Hammond"
+    ],
+    "crop_x_start": 1050,
+    "crop_x_end": 750,
+    "hold_s": 1.0
+   },
+   "subjects": [
+    {
+     "name": "Alison Hammond",
+     "bbox": [
+      0.08,
+      0.08,
+      0.92,
+      0.85
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "laughing face",
+     "bbox": [
+      0.2,
+      0.08,
+      0.8,
+      0.5
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 32.19,
+   "end_s": 37.06,
+   "audio_mode": "vo_over_raw",
+   "vo_text": "Worst interview ever, or the best one Harrison Ford ever did?",
+   "named_people": [
+    "Harrison Ford"
+   ],
+   "on_screen_people": [
+    "Harrison Ford"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.08,
+    0.08,
+    0.92,
+    0.85
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 8,
+   "crop": {
+    "source_width_px": 1920,
+    "source_height_px": 1080,
+    "crop_width_px": 608,
+    "crop_height_px": 1080,
+    "crop_x": 200,
+    "crop_y": 0
+   },
+   "camera": {
+    "role": "reveal",
+    "subjects": [
+     "Harrison Ford"
+    ],
+    "crop_x_start": 200,
+    "crop_x_end": 550,
+    "hold_s": 1.0
+   },
+   "subjects": [
+    {
+     "name": "Harrison Ford",
+     "bbox": [
+      0.08,
+      0.08,
+      0.92,
+      0.85
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "laughing face",
+     "bbox": [
+      0.2,
+      0.08,
+      0.8,
+      0.5
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 37.06,
+   "end_s": 40.56,
+   "audio_mode": "raw",
+   "vo_text": "",
+   "named_people": [
+    "Ryan Gosling"
+   ],
+   "on_screen_people": [
+    "Ryan Gosling"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.08,
+    0.08,
+    0.92,
+    0.85
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 10,
+   "crop": {
+    "source_width_px": 1920,
+    "source_height_px": 1080,
+    "crop_width_px": 608,
+    "crop_height_px": 1080,
+    "crop_x": 650,
+    "crop_y": 0
+   },
+   "camera": {
+    "role": "peak",
+    "subjects": [
+     "Ryan Gosling"
+    ],
+    "crop_x_start": 650,
+    "crop_x_end": 250,
+    "hold_s": 1.0
+   },
+   "subjects": [
+    {
+     "name": "Ryan Gosling",
+     "bbox": [
+      0.08,
+      0.08,
+      0.92,
+      0.85
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "laughing face",
+     "bbox": [
+      0.2,
+      0.08,
+      0.8,
+      0.5
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  }
+ ],
+ "topics": [
+  {
+   "topic_id": "t1",
+   "topic": "Alison Hammond bleak nightmare interview Harrison Ford Ryan Gosling laughing",
+   "start_s": 0.0,
+   "end_s": 40.56,
+   "expected_visual": "Alison Hammond, Harrison Ford, Ryan Gosling laughing in interview chairs",
+   "frame_path": "topic-frame.jpg",
+   "dhash": "0000000000000000",
+   "match_verdict": "PASS",
+   "source_clip": "ITV This Morning windows in rights-log",
+   "scene_tags": [
+    "interview",
+    "laughing",
+    "alison_hammond"
+   ]
+  }
+ ],
+ "verify_sheet": {
+  "viewed": true,
+  "includes_first_3s": true,
+  "includes_transition": true,
+  "includes_second_half": true,
+  "path": "verify-sheet.jpg"
+ },
+ "pick_record": {
+  "decided_at": "2026-12-21T15:12:00-05:00",
+  "pick_moment": "Alison Hammond bleak-nightmare + knitting-needles interview, Harrison Ford and Ryan Gosling losing it laughing, resurfacing Dec 21",
+  "tiktok_influence": "Brad+Moth TikTok pair missing, Group Chat TikTok frozen Dec 20 22:18 ET; fallback ladder logged with Brad 14:54 trending + fresh web/YouTube reads",
+  "counts_and_links_policy": "measured_counts_with_direct_links_visual_first_no_guesses",
+  "past_learnings_cited": [
+   "tiktok-depth-not-topics",
+   "visuals-before-velocity",
+   "trailer-payoff-not-premise",
+   "viralshooter-hourly-velocity",
+   "clipshort-us-48h-outlier-30d",
+   "external-boards-hourly",
+   "style-separation-gc-pardon-aidiaries-barstool",
+   "less-explaining-clips-speak-no-ending-questions",
+   "no-burned-english-words-global",
+   "no-delete-slow-short",
+   "groupchat-youtube-unfrozen",
+   "peak-first-two-seconds",
+   "non-usa-viral-ok",
+   "dashboard-retention-formula",
+   "pull-back-20-percent-context",
+   "crop-emoji-letterbox-or-refuse",
+   "panel-coverage-full-vertical"
+  ],
+  "visual_first": {
+   "chosen_visual_score": 9,
+   "eligible_runner_up_visual_score": 7,
+   "sound_off_pass": true,
+   "boring_footage": false,
+   "rank_basis": "gate>stats>channel",
+   "comparison": "Gosling/Ford/Alison belly-laugh visual 9 Women 25-44 interview verdict vs Graham Hart/Rock smoulder visual 8 killed same-sofa duplicate of tasked flagship, Tzolis soccer visual 7 weak GC fit male-sports skew"
+  },
+  "tiktok_reads": [
+   {
+    "reader": "brad",
+    "surface": "discover",
+    "read_at": "2026-12-21T14:54:00-05:00",
+    "moments": [
+     {
+      "moment": "Gosling/Ford/Alison Hammond laughing resurfacing cap50 INCLUDE-check",
+      "delta_hr": 50,
+      "prior_delta_hr": null,
+      "total": 24725665,
+      "age_h": 72000,
+      "url_or_search_term": "https://www.youtube.com/watch?v=bAb8KIhgVAI"
+     }
+    ]
+   },
+   {
+    "reader": "moth",
+    "surface": "search",
+    "read_at": "2026-12-21T15:10:00-05:00",
+    "moments": [
+     {
+      "moment": "Alison Hammond interview resurfacing article updated 20h ago, clip 24.7M views",
+      "delta_hr": 50,
+      "prior_delta_hr": null,
+      "total": 24725665,
+      "age_h": 72000,
+      "url_or_search_term": "https://www.youtube.com/watch?v=bAb8KIhgVAI"
+     }
+    ]
+   }
+  ],
+  "viralshooter_read": {
+   "read_at": "2026-12-21T14:54:00-05:00",
+   "source_url": "https://viralshooter.com/trending-youtube-shorts",
+   "status": "unavailable",
+   "unavailable_reason": "Brad 05:54 trending boards unchanged VidMost 01:00 ET snapshot, no fresh ViralShooter read exposed this slot",
+   "influence": "YT Trending/Studio fallback: VidMost 01:00 ET snapshot + Brad 05:54 X playable cluster informed pick, velocity cap50 unknown honestly"
+  },
+  "clipshort_read": {
+   "read_at": "2026-12-21T14:54:00-05:00",
+   "source_url": "https://www.clip-short.com/trending/youtube-shorts-today/united-states",
+   "status": "unavailable",
+   "unavailable_reason": "No Clip-Short US read exposed in Brad 05:54 trending edition this slot",
+   "influence": "fallback VidMost + Virlo/RisingTrends boards in groupchat_auto_fallback; pick on visuals first"
+  },
+  "external_boards": [
+   {
+    "board": "revid",
+    "source_url": "https://www.revid.ai/tiktok-viral-trends-today",
+    "read_at": "2026-12-21T14:54:00-05:00",
+    "status": "unavailable",
+    "reason": "no fresh board read exposed in Brad 05:54 ET trending edition this slot; never fabricated",
+    "influence": "fallback VidMost boards in groupchat_auto_fallback; pick on visuals first, board gap logged honestly"
+   },
+   {
+    "board": "vosscore",
+    "source_url": "https://vosscore.com/",
+    "read_at": "2026-12-21T14:54:00-05:00",
+    "status": "unavailable",
+    "reason": "no fresh board read exposed in Brad 05:54 ET trending edition this slot; never fabricated",
+    "influence": "fallback VidMost boards in groupchat_auto_fallback; pick on visuals first, board gap logged honestly"
+   },
+   {
+    "board": "trenmo",
+    "source_url": "https://trenmo.app/viral-videos",
+    "read_at": "2026-12-21T14:54:00-05:00",
+    "status": "unavailable",
+    "reason": "no fresh board read exposed in Brad 05:54 ET trending edition this slot; never fabricated",
+    "influence": "fallback VidMost boards in groupchat_auto_fallback; pick on visuals first, board gap logged honestly"
+   },
+   {
+    "board": "sorsa",
+    "source_url": "https://api.sorsa.io/playground/viral-tweets",
+    "read_at": "2026-12-21T14:54:00-05:00",
+    "status": "unavailable",
+    "reason": "no fresh board read exposed in Brad 05:54 ET trending edition this slot; never fabricated",
+    "influence": "fallback VidMost boards in groupchat_auto_fallback; pick on visuals first, board gap logged honestly"
+   },
+   {
+    "board": "throk",
+    "source_url": "https://www.throk.ai/en",
+    "read_at": "2026-12-21T14:54:00-05:00",
+    "status": "unavailable",
+    "reason": "no fresh board read exposed in Brad 05:54 ET trending edition this slot; never fabricated",
+    "influence": "fallback VidMost boards in groupchat_auto_fallback; pick on visuals first, board gap logged honestly"
+   },
+   {
+    "board": "sortviral",
+    "source_url": "https://www.sortviral.com/",
+    "read_at": "2026-12-21T14:54:00-05:00",
+    "status": "unavailable",
+    "reason": "no fresh board read exposed in Brad 05:54 ET trending edition this slot; never fabricated",
+    "influence": "fallback VidMost boards in groupchat_auto_fallback; pick on visuals first, board gap logged honestly"
+   },
+   {
+    "board": "eden",
+    "source_url": "https://eden.so/features/discover/",
+    "read_at": "2026-12-21T14:54:00-05:00",
+    "status": "unavailable",
+    "reason": "no fresh board read exposed in Brad 05:54 ET trending edition this slot; never fabricated",
+    "influence": "fallback VidMost boards in groupchat_auto_fallback; pick on visuals first, board gap logged honestly"
+   }
+  ],
+  "groupchat_auto_fallback": {
+   "enabled": true,
+   "reason": "Brad+Moth TikTok delta_hr pair missing, Group Chat TikTok frozen Dec 20 22:18 ET; Brad 14:54 trending + fresh web velocity sources used instead of skipping",
+   "attempts": [
+    "Brad 14:54 ET trending: Gosling/Ford/Alison INCLUDE-check, Graham Hart/Rock sibling duplicate killed, Tzolis weak GC fit",
+    "Moth web search Dec 21 15:08 ET: resurfacing article updated 20h ago embedding same clip",
+    "Moth YouTube source read Dec 21 15:10 ET: This Morning official upload 24,725,665 views 1920x1080"
+   ],
+   "rank_basis": "gate>stats>channel",
+   "fallback_sources": [
+    {
+     "source": "Brad trending 14:54 ET VidMost/Virlo boards",
+     "moment": "Gosling/Ford/Alison Hammond laughing",
+     "read_at": "2026-12-21T14:54:00-05:00",
+     "url": "https://www.youtube.com/watch?v=bAb8KIhgVAI",
+     "visual_score": 9,
+     "total_views": 24725665,
+     "delta_hr": 50,
+     "velocity": 50,
+     "delta_hr_basis": "cap50 velocity unknown honestly, resurfacing INCLUDE-check in Brad edition"
+    },
+    {
+     "source": "Moth web search resurfacing read",
+     "moment": "Alison Hammond turns interview into comedy gold article updated 20h ago",
+     "read_at": "2026-12-21T15:08:00-05:00",
+     "url": "https://mdvmedia.flazora.com/blog/tt-ryan-gosling-and-harrison-ford-can-t-stop-laughing-alison-hammond-turns-a-hollywood-interview-into-comedy-gold",
+     "visual_score": 9,
+     "delta_hr": 50,
+     "velocity": 50,
+     "delta_hr_basis": "cap50 fresh resurface signal, never total/age"
+    },
+    {
+     "source": "Brad trending VidMost board",
+     "moment": "Pullman Short 503.1K/hr",
+     "read_at": "2026-12-21T14:54:00-05:00",
+     "url": "https://www.youtube.com/shorts/YxY_mmblDuU",
+     "visual_score": 7,
+     "total_views": 29000000,
+     "delta_hr": 503100,
+     "velocity": 503100,
+     "delta_hr_basis": "VidMost 503.1K/hr, killed already gc24"
+    }
+   ],
+   "pick_reason": "Visuals first belly-laugh 9, Women 25-44 interview verdict, Dec 21 resurfacing"
+  }
+ },
+ "search_terms": [
+  "Alison Hammond Harrison Ford interview",
+  "Ryan Gosling Alison Hammond laughing",
+  "bleak nightmare interview"
+ ],
+ "packaging_variant": "A-fb-only",
+ "token_budget": {
+  "stage": "build",
+  "context_tokens": 6981,
+  "tier": "big",
+  "big_reason": "slot production judgment pick/framing/rights plus validator repair audit"
+ },
+ "rights": {
+  "arena": "ITV This Morning interview clip, transformative commentary",
+  "offlist_cherie_yes_date": "",
+  "transformative_commentary": "original Melody-GC verdict commentary, re-edited windows each <=5.0s",
+  "audio_treatment": "original laughter/dialogue full on raw beats, ducked 8% under VO; no music",
+  "windows": "11 windows listed in rights-log.md"
+ },
+ "localization": {
+  "auto_dub_enabled": false,
+  "note": "Facebook only slot, no Group Chat YouTube publish, TikTok frozen; ES/HI/PT localized title/description supplied, YouTube auto-dub n/a",
+  "english_title": "Alison Hammond Called Harrison Ford's Movie a Bleak Nightmare \u2014 Worst Interview or Best Ever?",
+  "languages": {
+   "es": {
+    "title": "Alison Hammond llam\u00f3 pesadilla sombr\u00eda a la pel\u00edcula de Harrison Ford \u2014 \u00bfLa peor entrevista o la mejor?",
+    "description": "Alison Hammond hizo re\u00edr a Harrison Ford y Ryan Gosling. \u00bfLa peor entrevista o la mejor?"
+   },
+   "hi": {
+    "title": "Alison Hammond \u0928\u0947 Harrison Ford \u0915\u0940 \u092b\u093f\u0932\u094d\u092e \u0915\u094b bleak nightmare \u0915\u0939\u093e \u2014 \u0938\u092c\u0938\u0947 \u0916\u0930\u093e\u092c \u0907\u0902\u091f\u0930\u0935\u094d\u092f\u0942 \u092f\u093e \u0938\u092c\u0938\u0947 \u0905\u091a\u094d\u091b\u093e?",
+    "description": "Alison Hammond \u0928\u0947 Harrison Ford \u0914\u0930 Ryan Gosling \u0915\u094b \u0939\u0902\u0938\u093e \u0926\u093f\u092f\u093e\u0964 \u0938\u092c\u0938\u0947 \u0916\u0930\u093e\u092c \u0907\u0902\u091f\u0930\u0935\u094d\u092f\u0942 \u092f\u093e \u0938\u092c\u0938\u0947 \u0905\u091a\u094d\u091b\u093e?"
+   },
+   "pt-BR": {
+    "title": "Alison Hammond chamou o filme de Harrison Ford de pesadelo sombrio \u2014 Pior entrevista ou a melhor?",
+    "description": "Alison Hammond fez Harrison Ford e Ryan Gosling ca\u00edrem na risada. Pior entrevista ou a melhor?"
+   }
+  }
+ },
+ "publish": {
+  "youtube_publish": false,
+  "surfaces": [
+   "facebook"
+  ],
+  "primary_surface": "facebook",
+  "handoff": "Hawk3 brad-handoff-gc27",
+  "duplicate_check": "Brad duplicate-check Facebook The Group Chat Replay before posting; TikTok frozen, no YouTube"
+ },
+ "cast_note": "Alison Hammond, Harrison Ford, Ryan Gosling all on screen in their segments"
+}

@@ -1,0 +1,4 @@
+# Rights log — gc27 Alison Hammond / Harrison Ford / Ryan Gosling
+Source: ITV This Morning official YouTube upload "Ryan Gosling and Harrison Ford Lose It at Hilarious Interview!" https://www.youtube.com/watch?v=bAb8KIhgVAI (1920x1080, 2.25 Mbps, 24.7M views read Dec 21, 2026). Transformative original Melody-GC verdict commentary; re-edited windows, each <=5.0s:
+48.0-52.0, 33.0-37.94, 36.0-39.0, 39.5-42.99, 120.0-123.0, 114.0-118.83, 122.0-125.0, 38.0-40.93, 132.0-135.0, 224.0-228.87, 48.5-52.0.
+Audio: original interview laughter/dialogue full on raw beats, ducked to 8% under VO. No music. Small source-native "itv" logo top-left declared in on_screen_text allowlist. AI disclosure NO — no generated AI scene; TTS/editing only. Claim outcome: unknown until posted; report any claim/mute in DONE.
