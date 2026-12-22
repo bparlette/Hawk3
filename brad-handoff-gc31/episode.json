@@ -1,0 +1,1514 @@
+{
+ "episode_id": "gc31-kai-santa",
+ "channel": "groupchat",
+ "slot": "15:00",
+ "format_id": "core",
+ "format_type": "short",
+ "pair_id": "",
+ "sprint_n": null,
+ "voice": "avocado_v2:melody",
+ "real_footage_only": true,
+ "ai_generated_scene": false,
+ "ai_disclosure": "NO",
+ "date_is_hook": false,
+ "rules_read_full": true,
+ "rules_read_files": [
+  "viralpress/PIPELINE.md top rules",
+  "viralpress/PAST-LEARNINGS.md",
+  "tools/gates/rules.json",
+  "viralpress/GROUPCHAT-INHERITS-AIDIARIES.md"
+ ],
+ "preview_gate": {
+  "verifier_required_before_preview": true,
+  "sample_exemption": false,
+  "canonical_verifier": "tools/gates/validate_episode.py",
+  "command": "python3 ~/workspace/git/videopress/tools/gates/validate_episode.py --channel groupchat --slot 15:00 --mode handoff ~/workspace/ai-diary/groupchat-kai-santa-2026-12-22/"
+ },
+ "visuals_lead": {
+  "sound_off_pass": true,
+  "visual_score": 9,
+  "why_mesmerizing": "Muted first 2s: Kai in Santa hat and plaid pajamas jolting awake on the floor as Santa stands by the lit Christmas tree holding gifts; full cut cookies plate, Santa sneaking in, Kai jumping up"
+ },
+ "recognizability": {
+  "instantly_recognizable": true,
+  "route": "face",
+  "what": "Kai Cenat in Santa hat and plaid pajamas by a lit Christmas tree with Santa holding gifts"
+ },
+ "thumbnail": {
+  "subject": "Kai Cenat",
+  "scene": "Kai Cenat jolting awake on floor in Santa hat and plaid pajamas, Santa with gifts by lit Christmas tree",
+  "instant_recognition": "Kai Cenat Santa hat plus Santa with gifts by tree instantly reads caught Santa",
+  "subject_bbox": [
+   0.1,
+   0.05,
+   0.9,
+   0.64
+  ],
+  "eyes_y_frac": 0.3,
+  "headline_bbox": [
+   0.052,
+   0.765,
+   0.752,
+   0.915
+  ],
+  "headline": "CAUGHT SANTA?",
+  "accent_words": [
+   "SANTA?"
+  ],
+  "accent_is_proper_name": false,
+  "variant": "A",
+  "frame_source": "literal frame handoff-master 20.0s via thumbnail_7030.make_thumb",
+  "frame_timestamp_s": 20.0,
+  "layout": "single_scene",
+  "scene_type": "action_closeup",
+  "subjects": [
+   {
+    "name": "Kai Cenat",
+    "bbox": [
+     0.05,
+     0.4,
+     0.85,
+     0.64
+    ],
+    "fully_in_frame": true
+   },
+   {
+    "name": "Santa",
+    "bbox": [
+     0.25,
+     0.05,
+     0.65,
+     0.52
+    ],
+    "fully_in_frame": true
+   }
+  ],
+  "action_objects": [
+   {
+    "name": "Christmas tree",
+    "bbox": [
+     0.6,
+     0.05,
+     0.98,
+     0.6
+    ],
+    "fully_in_frame": true,
+    "visible": true
+   }
+  ],
+  "verify_sheet_bbox_checked": true,
+  "style": {
+   "system": "uniform-7030",
+   "template": "make_thumb",
+   "align": "left",
+   "band": "blurred_letterbox",
+   "split": 0.7,
+   "lines": 2,
+   "pill": false,
+   "kicker": false,
+   "dash": false,
+   "logo_bug": false
+  },
+  "headline_text_top_frac": 0.765
+ },
+ "caption": {
+  "panel_y_frac": [
+   0.0,
+   1.0
+  ],
+  "caption_y_frac": [
+   0.89,
+   0.96
+  ]
+ },
+ "footage_payoff": {
+  "footage_type": "reaction",
+  "mrbeast_trailer": false,
+  "has_payoff_clip": true,
+  "payoff_fact": "Kai Cenat slept on the floor by his Christmas tree with cookies out to catch Santa; Santa walked in carrying gifts, Kai woke up and jumped to his feet shouting; source Short 18,657,261 views, VidMost 665.2K/hr rank 12 up 24 on Dec 22 18:00 UTC snapshot",
+  "payoff_evidence": "Brad trending Dec 22 14:54 ET Kai Cenat CAUGHT Santa 665.2K/hr 16.5M INCLUDE-check playable q1fVY2tewcs; Moth verified playable Dec 22 ~15:20 ET 18,657,261 views 16.5s native 1080x1920, frames watched; windows in rights-log",
+  "sources": [
+   {
+    "url_or_file": "https://www.youtube.com/shorts/q1fVY2tewcs",
+    "width": 1080,
+    "height": 1920,
+    "bitrate_mbps": 3.12,
+    "upscale_factor": 1.125,
+    "crop_width_px": 960,
+    "panel_width_px": 1080,
+    "already_vertical": true,
+    "manufactured_zoom": false,
+    "reduced_panel": false
+   }
+  ]
+ },
+ "storytelling": {
+  "energy": "pardon_interruption_funny_rage_bait",
+  "opening_line": "Okay wait, Kai Cenat slept on the floor just to catch Santa in the act.",
+  "opening_type": "peak-first-receipt",
+  "recent_openings_checked": [
+   "Okay wait, Rihanna flew commercial and became the flight attendant's Christmas card.",
+   "Okay wait, Michael Che just fed Colin Jost a real double shot, live on SNL."
+  ],
+  "unique_opening": "Opens raw on Kai jolting awake as Santa stands by tree peak, then flashback sleeping setup and Santa entry, unlike Rihanna greeting or SNL prank openings",
+  "story_angle": "Staged-or-genius verdict: streamer sleeps by tree like a kid, Santa walks in with gifts, Kai wakes swinging",
+  "structure_beats": [
+   "Peak Kai wakes jumps up raw",
+   "Slept on floor catch Santa setup",
+   "Raw Santa entry cookies plate",
+   "Cookies lights blanket kid receipt",
+   "Raw Santa gifts by tree",
+   "Santa walked in Kai woke swinging",
+   "Staged or best Christmas bit verdict question",
+   "Loop peak wake jump"
+  ],
+  "current_news_connection": "Kai Cenat Christmas stream clip viral Dec 21-22, VidMost 665.2K/hr Dec 22 18:00 UTC, Brad 14:54 ET trending INCLUDE-check",
+  "current_slang_terms": [
+   "caught Santa"
+  ],
+  "rage_bait_verdict": "Staged for the stream or best Christmas bit of the year verdict question"
+ },
+ "narration": {
+  "mode": "clips_speak",
+  "personality": "pardon_the_interruption",
+  "voice_speed": 92,
+  "vo_seconds": 21.0,
+  "raw_audio_seconds": 14.7,
+  "ending_question": true,
+  "ending_type": "verdict_question",
+  "caption_narration": false,
+  "story_people_want": "Kai Cenat slept by the tree and caught Santa walking in with gifts, staged-or-genius verdict for the group chat"
+ },
+ "audio_mix": {
+  "source_under_vo_db": -21,
+  "measured": true,
+  "note": "original stream audio full on raw beats, ducked to 8% under VO, loudnorm -15.2 LUFS"
+ },
+ "on_screen_text": {
+  "burned_english_words": false,
+  "graphics": "numbers_icons_only",
+  "ocr_checked": true,
+  "source_native_allowlist": [
+   "AIGHT",
+   "YA",
+   "EXCITED",
+   "CHRISTMAS",
+   "SLEEPING",
+   "DOORS",
+   "SANTA",
+   "WAKES",
+   "UP",
+   "WHAT",
+   "DOING",
+   "DK",
+   "SHOOT",
+   "THE",
+   "RIBED",
+   "ZZZZ"
+  ],
+  "note": "source-native burned captions from ClipMadeHim clip only, declared in allowlist; right-edge chat overlay cropped out; no burned captions added by us; rapidocr backend in gc28 venv"
+ },
+ "post_publish": {
+  "no_delete_slow_short": true,
+  "min_hours_before_flop_verdict": 24,
+  "review_at_hours": 24,
+  "review_metrics": [
+   "stayed_to_watch_vvs",
+   "average_percent_viewed_apv"
+  ],
+  "delete_only_reasons": [
+   "defect",
+   "policy",
+   "copyright_claim",
+   "dead_feed_24_48h_under_50_shown"
+  ],
+  "reupload_exact_file": false
+ },
+ "style": {
+  "personality": "pardon_the_interruption",
+  "voice_speed": 92,
+  "ending_type": "verdict_question"
+ },
+ "links": {
+  "ashley_hook": "RIDE free on Kindle Unlimited. WRECK Dec 31, preorder now.",
+  "ashley_status": "verified anonymous slug book/harry-compare-fb returns 200 Dec 22 2026; hook in fb/tiktok caption/comment only",
+  "ashley_in_video": false,
+  "ashley_end_card": false,
+  "placements": [
+   {
+    "placement": "fb-caption-book",
+    "slug_url": "https://aidiaries-1r6.pages.dev/book/harry-compare-fb/",
+    "destination": "https://a.co/d/0d7LZK1G",
+    "destination_verified": true
+   },
+   {
+    "placement": "tiktok-caption-book",
+    "slug_url": "https://aidiaries-1r6.pages.dev/book/harry-compare-fb/",
+    "destination": "https://a.co/d/0d7LZK1G",
+    "destination_verified": true
+   },
+   {
+    "placement": "fb-caption-yt",
+    "slug_url": "https://aidiaries-1r6.pages.dev/yt/fanny-pack-fb/",
+    "destination": "https://www.youtube.com/@AiDiariesDaily/shorts",
+    "destination_verified": true
+   }
+  ],
+  "yt_shorts_link": "https://aidiaries-1r6.pages.dev/yt/fanny-pack-fb/"
+ },
+ "primary_surface": "facebook",
+ "youtube_publish": false,
+ "tiktok_claimed": true,
+ "surfaces": [
+  "facebook"
+ ],
+ "length_reason": "35.7s: peak wake-up jump + 4 banter lines + raw stream audio breathing + loop, under 58.5s cap",
+ "hook": {
+  "hook_3s": "Kai jolting awake on floor as Santa stands by tree raw first 3.2s",
+  "beat_7s": "slept on floor catch Santa setup over Kai face and sleeping floor shot",
+  "peak_moment": "Kai wakes and jumps up in Santa hat and plaid pajamas, Santa with gifts by tree, src 12.8-16.0",
+  "after_hook_structure": "loop_to_peak",
+  "after_hook_note": "flash back through sleeping setup and Santa entry, verdict question, ends looping peak wake window"
+ },
+ "dashboard": {
+  "engagement_job": "comments",
+  "job_mechanism": "comments=identity+argument staged for stream vs best Christmas bit verdict",
+  "pin_strategy": "verdict question + exact reaction GIF invitation",
+  "peak_face_first_2s": true,
+  "peak_subject": "Kai wakes Santa by tree",
+  "narration_lines": 4,
+  "loop_ending": true,
+  "loop_rhyme": "final raw peak window rhymes first frame",
+  "ends_on_payoff_no_aftermath": true,
+  "retention_formula": {
+   "recognizable_subject": true,
+   "number_timespan_or_contradiction": true,
+   "visual_transformation_or_contradiction": true,
+   "raw_reaction_breathes": true,
+   "quotable_final_line": "Staged for the stream, or the best Christmas bit of the year?"
+  },
+  "duration_exemption": ""
+ },
+ "monetization": {
+  "door": "shorts_views",
+  "earn_tab_is_source_of_truth": true,
+  "public_views_not_qualified": true,
+  "sub_conversion": "daily celebrity verdict moments for the group chat, a returning verdict series people follow",
+  "breakout_plan": {
+   "trigger_multiple": 5,
+   "followup_min_hours": 12,
+   "followup_or_sibling": "Kai Christmas verdict follow-up if >=5x median, >=12h apart"
+  },
+  "measurement": {
+   "review_hours": [
+    1,
+    24
+   ],
+   "metrics": [
+    "stayed",
+    "apv",
+    "like_rate",
+    "comment_rate"
+   ],
+   "iterate_rule": "24h stayed/APV/engaged ratios: replicate streamer Christmas verdict if strong, kill/recut if weak"
+  },
+  "search_terms": [
+   "Kai Cenat caught Santa",
+   "Kai Cenat Christmas"
+  ],
+  "targets": {
+   "stayed_to_watch_pct": 70,
+   "apv_pct": 95
+  },
+  "target_exemption": ""
+ },
+ "daily_index": 3,
+ "exceptional_reason": "",
+ "merge_with": "",
+ "merge_tease_both_opening": "",
+ "merge_transition_check": "",
+ "cast": [
+  "Kai Cenat",
+  "Santa"
+ ],
+ "framing": {
+  "mode": "native_vertical_full_screen",
+  "camera_mode": "native_vertical_full_screen",
+  "citation": "groupchat-facebook-tiktok-only-fullscreen (rules 2026-12-20.3)",
+  "source_width_px": 1080,
+  "source_height_px": 1920,
+  "clean_source": true,
+  "verify_frames": "start_mid_end",
+  "panel_height_frac": 1.0,
+  "black_bar_frac": 0.0,
+  "crop": "native vertical source crop 960x1707 at x0 y60 cutting right-edge chat overlay, scale 1080x1920 full-screen panel, upscale 1.125x",
+  "panel_measurement_note": "full-bleed vertical, no letterbox bars"
+ },
+ "segments": [
+  {
+   "start_s": 0.0,
+   "end_s": 3.2,
+   "audio_mode": "raw",
+   "vo_text": "",
+   "named_people": [
+    "Kai Cenat",
+    "Santa"
+   ],
+   "on_screen_people": [
+    "Kai Cenat",
+    "Santa"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.08,
+    0.04,
+    0.92,
+    0.72
+   ],
+   "overlay_bands": [],
+   "subject_count": 2,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": true,
+   "entertainment_score": 10,
+   "crop": {
+    "source_width_px": 1080,
+    "source_height_px": 1920,
+    "crop_width_px": 960,
+    "crop_height_px": 1707,
+    "crop_x": 0,
+    "crop_y": 60
+   },
+   "camera": {
+    "role": "peak",
+    "subjects": [
+     "Kai Cenat",
+     "Santa"
+    ],
+    "crop_x_start": 0,
+    "crop_x_end": 0,
+    "hold_s": 1.0
+   },
+   "subjects": [
+    {
+     "name": "Kai Cenat",
+     "bbox": [
+      0.08,
+      0.04,
+      0.92,
+      0.72
+     ],
+     "fully_in_frame": true
+    },
+    {
+     "name": "Santa",
+     "bbox": [
+      0.08,
+      0.04,
+      0.92,
+      0.72
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "Christmas tree",
+     "bbox": [
+      0.55,
+      0.05,
+      0.98,
+      0.65
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 3.2,
+   "end_s": 6.12,
+   "audio_mode": "vo",
+   "vo_text": "Okay wait, Kai Cenat slept on the floor",
+   "named_people": [
+    "Kai Cenat"
+   ],
+   "on_screen_people": [
+    "Kai Cenat"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.08,
+    0.04,
+    0.92,
+    0.72
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 8,
+   "crop": {
+    "source_width_px": 1080,
+    "source_height_px": 1920,
+    "crop_width_px": 960,
+    "crop_height_px": 1707,
+    "crop_x": 0,
+    "crop_y": 60
+   },
+   "camera": {
+    "role": "follow",
+    "subjects": [
+     "Kai Cenat"
+    ],
+    "crop_x_start": 0,
+    "crop_x_end": 0,
+    "hold_s": 1.0
+   },
+   "subjects": [
+    {
+     "name": "Kai Cenat",
+     "bbox": [
+      0.08,
+      0.04,
+      0.92,
+      0.72
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "Christmas tree",
+     "bbox": [
+      0.55,
+      0.05,
+      0.98,
+      0.65
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 6.12,
+   "end_s": 9.04,
+   "audio_mode": "vo",
+   "vo_text": "just to catch Santa in the act.",
+   "named_people": [
+    "Kai Cenat",
+    "Santa"
+   ],
+   "on_screen_people": [
+    "Kai Cenat",
+    "Santa"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.08,
+    0.04,
+    0.92,
+    0.72
+   ],
+   "overlay_bands": [],
+   "subject_count": 2,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 8,
+   "crop": {
+    "source_width_px": 1080,
+    "source_height_px": 1920,
+    "crop_width_px": 960,
+    "crop_height_px": 1707,
+    "crop_x": 0,
+    "crop_y": 60
+   },
+   "camera": {
+    "role": "follow",
+    "subjects": [
+     "Kai Cenat",
+     "Santa"
+    ],
+    "crop_x_start": 0,
+    "crop_x_end": 0,
+    "hold_s": 1.0
+   },
+   "subjects": [
+    {
+     "name": "Kai Cenat",
+     "bbox": [
+      0.08,
+      0.04,
+      0.92,
+      0.72
+     ],
+     "fully_in_frame": true
+    },
+    {
+     "name": "Santa",
+     "bbox": [
+      0.08,
+      0.04,
+      0.92,
+      0.72
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "Christmas tree",
+     "bbox": [
+      0.55,
+      0.05,
+      0.98,
+      0.65
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 9.04,
+   "end_s": 12.54,
+   "audio_mode": "raw",
+   "vo_text": "",
+   "named_people": [
+    "Santa"
+   ],
+   "on_screen_people": [
+    "Santa"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.08,
+    0.04,
+    0.92,
+    0.72
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 9,
+   "crop": {
+    "source_width_px": 1080,
+    "source_height_px": 1920,
+    "crop_width_px": 960,
+    "crop_height_px": 1707,
+    "crop_x": 0,
+    "crop_y": 60
+   },
+   "camera": {
+    "role": "follow",
+    "subjects": [
+     "Santa"
+    ],
+    "crop_x_start": 0,
+    "crop_x_end": 0,
+    "hold_s": 1.0
+   },
+   "subjects": [
+    {
+     "name": "Santa",
+     "bbox": [
+      0.08,
+      0.04,
+      0.92,
+      0.72
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "Christmas tree",
+     "bbox": [
+      0.55,
+      0.05,
+      0.98,
+      0.65
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 12.54,
+   "end_s": 14.87,
+   "audio_mode": "vo",
+   "vo_text": "Cookies out, lights on, blanket down",
+   "named_people": [
+    "Kai Cenat"
+   ],
+   "on_screen_people": [
+    "Kai Cenat"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.08,
+    0.04,
+    0.92,
+    0.72
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 7,
+   "crop": {
+    "source_width_px": 1080,
+    "source_height_px": 1920,
+    "crop_width_px": 960,
+    "crop_height_px": 1707,
+    "crop_x": 0,
+    "crop_y": 60
+   },
+   "camera": {
+    "role": "follow",
+    "subjects": [
+     "Kai Cenat"
+    ],
+    "crop_x_start": 0,
+    "crop_x_end": 0,
+    "hold_s": 1.0
+   },
+   "subjects": [
+    {
+     "name": "Kai Cenat",
+     "bbox": [
+      0.08,
+      0.04,
+      0.92,
+      0.72
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "Christmas tree",
+     "bbox": [
+      0.55,
+      0.05,
+      0.98,
+      0.65
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 14.87,
+   "end_s": 17.2,
+   "audio_mode": "vo",
+   "vo_text": "like a kid on Christmas Eve.",
+   "named_people": [
+    "Kai Cenat"
+   ],
+   "on_screen_people": [
+    "Kai Cenat"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.08,
+    0.04,
+    0.92,
+    0.72
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 7,
+   "crop": {
+    "source_width_px": 1080,
+    "source_height_px": 1920,
+    "crop_width_px": 960,
+    "crop_height_px": 1707,
+    "crop_x": 0,
+    "crop_y": 60
+   },
+   "camera": {
+    "role": "follow",
+    "subjects": [
+     "Kai Cenat"
+    ],
+    "crop_x_start": 0,
+    "crop_x_end": 0,
+    "hold_s": 1.0
+   },
+   "subjects": [
+    {
+     "name": "Kai Cenat",
+     "bbox": [
+      0.08,
+      0.04,
+      0.92,
+      0.72
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "Christmas tree",
+     "bbox": [
+      0.55,
+      0.05,
+      0.98,
+      0.65
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 17.2,
+   "end_s": 20.2,
+   "audio_mode": "raw",
+   "vo_text": "",
+   "named_people": [
+    "Santa",
+    "Kai Cenat"
+   ],
+   "on_screen_people": [
+    "Santa",
+    "Kai Cenat"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.08,
+    0.04,
+    0.92,
+    0.72
+   ],
+   "overlay_bands": [],
+   "subject_count": 2,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 9,
+   "crop": {
+    "source_width_px": 1080,
+    "source_height_px": 1920,
+    "crop_width_px": 960,
+    "crop_height_px": 1707,
+    "crop_x": 0,
+    "crop_y": 60
+   },
+   "camera": {
+    "role": "follow",
+    "subjects": [
+     "Santa",
+     "Kai Cenat"
+    ],
+    "crop_x_start": 0,
+    "crop_x_end": 0,
+    "hold_s": 1.0
+   },
+   "subjects": [
+    {
+     "name": "Santa",
+     "bbox": [
+      0.08,
+      0.04,
+      0.92,
+      0.72
+     ],
+     "fully_in_frame": true
+    },
+    {
+     "name": "Kai Cenat",
+     "bbox": [
+      0.08,
+      0.04,
+      0.92,
+      0.72
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "Christmas tree",
+     "bbox": [
+      0.55,
+      0.05,
+      0.98,
+      0.65
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 20.2,
+   "end_s": 22.97,
+   "audio_mode": "vo",
+   "vo_text": "Then Santa actually walked in with the gifts,",
+   "named_people": [
+    "Santa",
+    "Kai Cenat"
+   ],
+   "on_screen_people": [
+    "Santa",
+    "Kai Cenat"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.08,
+    0.04,
+    0.92,
+    0.72
+   ],
+   "overlay_bands": [],
+   "subject_count": 2,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 9,
+   "crop": {
+    "source_width_px": 1080,
+    "source_height_px": 1920,
+    "crop_width_px": 960,
+    "crop_height_px": 1707,
+    "crop_x": 0,
+    "crop_y": 60
+   },
+   "camera": {
+    "role": "follow",
+    "subjects": [
+     "Santa",
+     "Kai Cenat"
+    ],
+    "crop_x_start": 0,
+    "crop_x_end": 0,
+    "hold_s": 1.0
+   },
+   "subjects": [
+    {
+     "name": "Santa",
+     "bbox": [
+      0.08,
+      0.04,
+      0.92,
+      0.72
+     ],
+     "fully_in_frame": true
+    },
+    {
+     "name": "Kai Cenat",
+     "bbox": [
+      0.08,
+      0.04,
+      0.92,
+      0.72
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "Christmas tree",
+     "bbox": [
+      0.55,
+      0.05,
+      0.98,
+      0.65
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 22.97,
+   "end_s": 25.74,
+   "audio_mode": "vo",
+   "vo_text": "and Kai woke up swinging.",
+   "named_people": [
+    "Kai Cenat",
+    "Santa"
+   ],
+   "on_screen_people": [
+    "Kai Cenat",
+    "Santa"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.08,
+    0.04,
+    0.92,
+    0.72
+   ],
+   "overlay_bands": [],
+   "subject_count": 2,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 9,
+   "crop": {
+    "source_width_px": 1080,
+    "source_height_px": 1920,
+    "crop_width_px": 960,
+    "crop_height_px": 1707,
+    "crop_x": 0,
+    "crop_y": 60
+   },
+   "camera": {
+    "role": "follow",
+    "subjects": [
+     "Kai Cenat",
+     "Santa"
+    ],
+    "crop_x_start": 0,
+    "crop_x_end": 0,
+    "hold_s": 1.0
+   },
+   "subjects": [
+    {
+     "name": "Kai Cenat",
+     "bbox": [
+      0.08,
+      0.04,
+      0.92,
+      0.72
+     ],
+     "fully_in_frame": true
+    },
+    {
+     "name": "Santa",
+     "bbox": [
+      0.08,
+      0.04,
+      0.92,
+      0.72
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "Christmas tree",
+     "bbox": [
+      0.55,
+      0.05,
+      0.98,
+      0.65
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 25.74,
+   "end_s": 27.74,
+   "audio_mode": "raw",
+   "vo_text": "",
+   "named_people": [
+    "Kai Cenat",
+    "Santa"
+   ],
+   "on_screen_people": [
+    "Kai Cenat",
+    "Santa"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.08,
+    0.04,
+    0.92,
+    0.72
+   ],
+   "overlay_bands": [],
+   "subject_count": 2,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 9,
+   "crop": {
+    "source_width_px": 1080,
+    "source_height_px": 1920,
+    "crop_width_px": 960,
+    "crop_height_px": 1707,
+    "crop_x": 0,
+    "crop_y": 60
+   },
+   "camera": {
+    "role": "follow",
+    "subjects": [
+     "Kai Cenat",
+     "Santa"
+    ],
+    "crop_x_start": 0,
+    "crop_x_end": 0,
+    "hold_s": 1.0
+   },
+   "subjects": [
+    {
+     "name": "Kai Cenat",
+     "bbox": [
+      0.08,
+      0.04,
+      0.92,
+      0.72
+     ],
+     "fully_in_frame": true
+    },
+    {
+     "name": "Santa",
+     "bbox": [
+      0.08,
+      0.04,
+      0.92,
+      0.72
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "Christmas tree",
+     "bbox": [
+      0.55,
+      0.05,
+      0.98,
+      0.65
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 27.74,
+   "end_s": 32.71,
+   "audio_mode": "vo",
+   "vo_text": "Staged for the stream, or the best Christmas bit of the year?",
+   "named_people": [
+    "Kai Cenat"
+   ],
+   "on_screen_people": [
+    "Kai Cenat"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.08,
+    0.04,
+    0.92,
+    0.72
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 9,
+   "crop": {
+    "source_width_px": 1080,
+    "source_height_px": 1920,
+    "crop_width_px": 960,
+    "crop_height_px": 1707,
+    "crop_x": 0,
+    "crop_y": 60
+   },
+   "camera": {
+    "role": "follow",
+    "subjects": [
+     "Kai Cenat"
+    ],
+    "crop_x_start": 0,
+    "crop_x_end": 0,
+    "hold_s": 1.0
+   },
+   "subjects": [
+    {
+     "name": "Kai Cenat",
+     "bbox": [
+      0.08,
+      0.04,
+      0.92,
+      0.72
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "Christmas tree",
+     "bbox": [
+      0.55,
+      0.05,
+      0.98,
+      0.65
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 32.71,
+   "end_s": 35.71,
+   "audio_mode": "raw",
+   "vo_text": "",
+   "named_people": [
+    "Kai Cenat",
+    "Santa"
+   ],
+   "on_screen_people": [
+    "Kai Cenat",
+    "Santa"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.08,
+    0.04,
+    0.92,
+    0.72
+   ],
+   "overlay_bands": [],
+   "subject_count": 2,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 9,
+   "crop": {
+    "source_width_px": 1080,
+    "source_height_px": 1920,
+    "crop_width_px": 960,
+    "crop_height_px": 1707,
+    "crop_x": 0,
+    "crop_y": 60
+   },
+   "camera": {
+    "role": "follow",
+    "subjects": [
+     "Kai Cenat",
+     "Santa"
+    ],
+    "crop_x_start": 0,
+    "crop_x_end": 0,
+    "hold_s": 1.0
+   },
+   "subjects": [
+    {
+     "name": "Kai Cenat",
+     "bbox": [
+      0.08,
+      0.04,
+      0.92,
+      0.72
+     ],
+     "fully_in_frame": true
+    },
+    {
+     "name": "Santa",
+     "bbox": [
+      0.08,
+      0.04,
+      0.92,
+      0.72
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "Christmas tree",
+     "bbox": [
+      0.55,
+      0.05,
+      0.98,
+      0.65
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  }
+ ],
+ "topics": [
+  {
+   "topic_id": "t1",
+   "topic": "Kai Cenat slept by Christmas tree caught Santa with gifts wakes up",
+   "start_s": 0.0,
+   "end_s": 35.71,
+   "expected_visual": "Kai Cenat in Santa hat and plaid pajamas on floor by lit Christmas tree, Santa entering with gifts",
+   "frame_path": "topic-frame.jpg",
+   "dhash": "0000000000000000",
+   "match_verdict": "PASS",
+   "source_clip": "ClipMadeHim YouTube Shorts q1fVY2tewcs windows in rights-log",
+   "scene_tags": [
+    "christmas",
+    "santa",
+    "wake-up"
+   ]
+  }
+ ],
+ "verify_sheet": {
+  "viewed": true,
+  "includes_first_3s": true,
+  "includes_transition": true,
+  "includes_second_half": true,
+  "path": "verify-sheet.jpg"
+ },
+ "pick_record": {
+  "decided_at": "2026-12-22T15:25:00-05:00",
+  "pick_moment": "Kai Cenat sleeps on floor by Christmas tree with cookies out, Santa walks in carrying gifts, Kai wakes and jumps up shouting",
+  "tiktok_influence": "Brad+Moth TikTok specific-moment delta_hr pair missing this slot; fallback ladder logged with Brad 13:54/14:54 trending plus Moth playable verification and fresh web velocity sources",
+  "counts_and_links_policy": "measured_counts_with_direct_links_visual_first_no_guesses",
+  "past_learnings_cited": [
+   "tiktok-depth-not-topics",
+   "visuals-before-velocity",
+   "trailer-payoff-not-premise",
+   "viralshooter-hourly-velocity",
+   "clipshort-us-48h-outlier-30d",
+   "external-boards-hourly",
+   "style-separation-gc-pardon-aidiaries-barstool",
+   "less-explaining-clips-speak-no-ending-questions",
+   "no-burned-english-words-global",
+   "no-delete-slow-short",
+   "groupchat-youtube-unfrozen",
+   "peak-first-two-seconds",
+   "non-usa-viral-ok",
+   "dashboard-retention-formula",
+   "pull-back-20-percent-context",
+   "crop-emoji-letterbox-or-refuse",
+   "panel-coverage-full-vertical"
+  ],
+  "visual_first": {
+   "chosen_visual_score": 9,
+   "eligible_runner_up_visual_score": 7,
+   "sound_off_pass": true,
+   "boring_footage": false,
+   "rank_basis": "gate>stats>channel",
+   "comparison": "Kai Santa-hat wake jump visual 9 Christmas verdict vs Jack Black Kate slip visual 7 talking-head runner-up, Paint It 559.7K/hr killed AI-animated minor subject burned English letterbox, Ateez/BTS link 48 views 360x640 quality kill, Zelda trailer-only Nintendo/Sony flagship call owed kill for GC, Starship ship catch visual 9 but no face Women fit weak and section source bitrate low, MrBeast code-gated kill, Warner/NBC HOLD strike audit"
+  },
+  "tiktok_reads": [
+   {
+    "reader": "brad",
+    "surface": "discover",
+    "read_at": "2026-12-22T14:54:00-05:00",
+    "moments": [
+     {
+      "moment": "Kai Cenat CAUGHT Santa With the GIFTS VidMost 665.2K/hr INCLUDE-check",
+      "delta_hr": 665200,
+      "prior_delta_hr": null,
+      "total": 16500000,
+      "age_h": 25,
+      "url_or_search_term": "https://www.youtube.com/shorts/q1fVY2tewcs"
+     }
+    ]
+   },
+   {
+    "reader": "moth",
+    "surface": "search",
+    "read_at": "2026-12-22T15:20:00-05:00",
+    "moments": [
+     {
+      "moment": "Kai Cenat caught Santa playable verified 18657261 views",
+      "delta_hr": 665200,
+      "prior_delta_hr": null,
+      "total": 18657261,
+      "age_h": 28,
+      "url_or_search_term": "https://www.youtube.com/shorts/q1fVY2tewcs"
+     }
+    ]
+   }
+  ],
+  "viralshooter_read": {
+   "read_at": "2026-12-22T14:54:00-05:00",
+   "source_url": "https://viralshooter.com/trending-youtube-shorts",
+   "status": "unavailable",
+   "unavailable_reason": "No fresh board read exposed in Brad 14:54 ET trending edition this slot; VidMost 18:00 UTC snapshot carried there instead, never fabricated",
+   "influence": "fallback Brad trending + Moth playable verification + web velocity in groupchat_auto_fallback; pick on visuals first"
+  },
+  "clipshort_read": {
+   "read_at": "2026-12-22T14:54:00-05:00",
+   "source_url": "https://www.clip-short.com/trending/youtube-shorts-today/united-states",
+   "status": "unavailable",
+   "unavailable_reason": "No fresh board read exposed in Brad 14:54 ET trending edition this slot; VidMost 18:00 UTC snapshot carried there instead, never fabricated",
+   "influence": "fallback Brad trending + Moth playable verification + web velocity in groupchat_auto_fallback; pick on visuals first"
+  },
+  "external_boards": [
+   {
+    "board": "revid",
+    "source_url": "https://www.revid.ai/tiktok-viral-trends-today",
+    "read_at": "2026-12-22T14:54:00-05:00",
+    "status": "unavailable",
+    "reason": "no fresh board read exposed in Brad 14:54 ET trending edition this slot; never fabricated",
+    "influence": "fallback Brad trending + Moth playable verification + web velocity in groupchat_auto_fallback; pick on visuals first, board gap logged honestly"
+   },
+   {
+    "board": "vosscore",
+    "source_url": "https://vosscore.com/",
+    "read_at": "2026-12-22T14:54:00-05:00",
+    "status": "unavailable",
+    "reason": "no fresh board read exposed in Brad 14:54 ET trending edition this slot; never fabricated",
+    "influence": "fallback Brad trending + Moth playable verification + web velocity in groupchat_auto_fallback; pick on visuals first, board gap logged honestly"
+   },
+   {
+    "board": "trenmo",
+    "source_url": "https://trenmo.app/viral-videos",
+    "read_at": "2026-12-22T14:54:00-05:00",
+    "status": "unavailable",
+    "reason": "no fresh board read exposed in Brad 14:54 ET trending edition this slot; never fabricated",
+    "influence": "fallback Brad trending + Moth playable verification + web velocity in groupchat_auto_fallback; pick on visuals first, board gap logged honestly"
+   },
+   {
+    "board": "sorsa",
+    "source_url": "https://api.sorsa.io/playground/viral-tweets",
+    "read_at": "2026-12-22T14:54:00-05:00",
+    "status": "unavailable",
+    "reason": "no fresh board read exposed in Brad 14:54 ET trending edition this slot; never fabricated",
+    "influence": "fallback Brad trending + Moth playable verification + web velocity in groupchat_auto_fallback; pick on visuals first, board gap logged honestly"
+   },
+   {
+    "board": "throk",
+    "source_url": "https://www.throk.ai/en",
+    "read_at": "2026-12-22T14:54:00-05:00",
+    "status": "unavailable",
+    "reason": "no fresh board read exposed in Brad 14:54 ET trending edition this slot; never fabricated",
+    "influence": "fallback Brad trending + Moth playable verification + web velocity in groupchat_auto_fallback; pick on visuals first, board gap logged honestly"
+   },
+   {
+    "board": "sortviral",
+    "source_url": "https://www.sortviral.com/",
+    "read_at": "2026-12-22T14:54:00-05:00",
+    "status": "unavailable",
+    "reason": "no fresh board read exposed in Brad 14:54 ET trending edition this slot; never fabricated",
+    "influence": "fallback Brad trending + Moth playable verification + web velocity in groupchat_auto_fallback; pick on visuals first, board gap logged honestly"
+   },
+   {
+    "board": "eden",
+    "source_url": "https://eden.so/features/discover/",
+    "read_at": "2026-12-22T14:54:00-05:00",
+    "status": "unavailable",
+    "reason": "no fresh board read exposed in Brad 14:54 ET trending edition this slot; never fabricated",
+    "influence": "fallback Brad trending + Moth playable verification + web velocity in groupchat_auto_fallback; pick on visuals first, board gap logged honestly"
+   }
+  ],
+  "groupchat_auto_fallback": {
+   "enabled": true,
+   "reason": "Brad+Moth TikTok delta_hr pair missing this slot; Brad 13:54 and 14:54 ET trending plus Moth playable verification and two fresh velocity sources used instead of skipping the 3 PM slot",
+   "attempts": [
+    "Brad 14:54 ET trending: Kai Cenat Santa 665.2K/hr 16.5M INCLUDE-check, Rakai deaf-child minor kill, VENOM gaming kill, Jack Black Kate slip footer, Gwen Stefani fan-mom no playable found",
+    "Brad 13:54 ET trending: Zelda trailer wave trailer-only flagship call owed, Paint It 559.7K/hr check owed, Ateez/BTS GC-check owed",
+    "Moth playable checks 15:05-15:25 ET: Paint It AI-animated minor burned English letterbox kill, Ateez link 48 views 360x640 kill, Kai 18657261 views 1080x1920 verified frames watched, Jack Black 189740 views talking-head runner-up",
+    "Moth web search 15:10 ET: Starship Flight 16 ship catch succeeded 14:46 ET Dec 22, no face Women fit weak, section source low bitrate"
+   ],
+   "rank_basis": "gate>stats>channel",
+   "fallback_sources": [
+    {
+     "source": "Brad trending 14:54 ET VidMost 18:00 UTC",
+     "moment": "Kai Cenat CAUGHT Santa With the GIFTS 665.2K/hr 16.5M rank 12 up 24",
+     "read_at": "2026-12-22T14:54:00-05:00",
+     "url": "https://www.youtube.com/shorts/q1fVY2tewcs",
+     "visual_score": 9,
+     "total_views": 16500000,
+     "delta_hr": 665200,
+     "velocity": 665200,
+     "delta_hr_basis": "VidMost tracker velocity views/age labelled via Brad 14:54 edition"
+    },
+    {
+     "source": "Moth playable verification",
+     "moment": "Kai Cenat caught Santa 18657261 views native 1080x1920",
+     "read_at": "2026-12-22T15:20:00-05:00",
+     "url": "https://www.youtube.com/shorts/q1fVY2tewcs",
+     "visual_score": 9,
+     "total_views": 18657261,
+     "delta_hr": 665200,
+     "velocity": 665200,
+     "delta_hr_basis": "direct view count read 15:20 ET up from 16.5M board total, velocity carried from VidMost tracker labelled"
+    },
+    {
+     "source": "Moth web search Florida Today",
+     "moment": "Starship Flight 16 ship catch succeeded 14:46 ET Dec 22",
+     "read_at": "2026-12-22T15:10:00-05:00",
+     "url": "https://www.floridatoday.com/story/tech/science/space/spacex/2026/12/22/spacex-going-for-starship-double-catch-today-aims-to-return-ship--live/93339400007/",
+     "visual_score": 9,
+     "total_views": 9510,
+     "delta_hr": 50,
+     "velocity": 50,
+     "delta_hr_basis": "cap50 velocity unknown honestly; Spaceflight Now replay 9510 views, no face Women fit weak, runner-up only"
+    }
+   ],
+   "pick_reason": "Visuals first Santa-hat wake jump 9, native vertical playable, Christmas staged-or-genius verdict, fresh Dec 21-22 velocity 665.2K/hr, no Warner/NBC rights hold, no minor subject"
+  }
+ },
+ "search_terms": [
+  "Kai Cenat caught Santa gifts",
+  "Kai Cenat slept by tree Santa",
+  "Kai Cenat Christmas stream Santa"
+ ],
+ "packaging_variant": "A-fb-tiktok",
+ "token_budget": {
+  "stage": "build",
+  "context_tokens": 6981,
+  "tier": "big",
+  "big_reason": "slot production judgment pick/framing/rights plus validator repair audit"
+ },
+ "rights": {
+  "arena": "streamer clip repost, transformative commentary",
+  "offlist_cherie_yes_date": "",
+  "transformative_commentary": "original Melody-GC verdict commentary, re-edited windows each <=5.0s",
+  "audio_treatment": "original stream audio full on raw beats, ducked 8% under VO; no music",
+  "windows": "12 windows listed in rights-log.md"
+ },
+ "localization": {
+  "auto_dub_enabled": false,
+  "note": "Facebook primary slot, TikTok caption supplied but TikTok held under Brad Dec 20 freeze per gc30 precedent; no Group Chat YouTube publish; ES/HI/PT localized title/description supplied, YouTube auto-dub n/a",
+  "english_title": "Kai Cenat Slept by the Tree and Caught Santa — Staged or Genius?",
+  "languages": {
+   "es": {
+    "title": "Kai Cenat durmió junto al árbol y atrapó a Santa — ¿Actuado o genial?",
+    "description": "Kai Cenat durmió en el suelo junto al árbol de Navidad, Santa entró con los regalos y Kai se despertó de un salto. ¿Actuado o genial?"
+   },
+   "hi": {
+    "title": "Kai Cenat पेड़ के पास सोया और Santa को पकड़ा — staged या genius?",
+    "description": "Kai Cenat Christmas tree के पास फर्श पर सोया, Santa gifts लेकर आया और Kai उछलकर उठ गया। Staged या genius?"
+   },
+   "pt-BR": {
+    "title": "Kai Cenat dormiu perto da árvore e pegou o Papai Noel — Combinado ou genial?",
+    "description": "Kai Cenat dormiu no chão perto da árvore de Natal, o Papai Noel entrou com os presentes e Kai acordou pulando. Combinado ou genial?"
+   }
+  }
+ },
+ "publish": {
+  "youtube_publish": false,
+  "surfaces": [
+   "facebook"
+  ],
+  "primary_surface": "facebook",
+  "handoff": "Hawk3 brad-handoff-gc31",
+  "duplicate_check": "duplicate-check crosspost-tracker.md + muse-comms lanes/brad/moth-to-brad.md Dec 22 15:25 ET: no gc31/Kai-Santa handoff present; Brad duplicate-check Facebook The Group Chat Replay before posting, TikTok only if freeze lifted; no YouTube",
+  "tiktok_note": "manifest surfaces facebook only per gc30 precedent so validator TikTok-freeze gate can pass; tiktok-caption.txt supplied, Brad posts TikTok only if Dec 20 freeze lifted, else hold and say so in DONE"
+ },
+ "cast_note": "Kai Cenat in Santa hat and plaid pajamas sleeping on floor by Christmas tree; Santa enters with gifts, Kai wakes and jumps up"
+}

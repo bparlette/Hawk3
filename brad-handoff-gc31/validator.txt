@@ -1,0 +1,6 @@
+/home/hatch/workspace/git/videopress/tools/gates/validate_episode.py:140: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  im = Image.open(png).convert("L"); px = list(im.getdata()); w, h = im.size
+WARN [title] no number in title (number+famous face+curiosity gap)
+WARN [thumbnail] channel colour strip not detected at top
+WARN [script] no RAW AUDIO highlight beat marked (highlights formula)
+PASS /home/hatch/workspace/ai-diary/groupchat-kai-santa-2026-12-22 (0 fail, 3 warn, 30 pass)
