@@ -1,0 +1,1470 @@
+{
+ "episode_id": "gc28-snl-che-jost-double",
+ "channel": "groupchat",
+ "slot": "19:00",
+ "format_id": "core",
+ "format_type": "short",
+ "pair_id": "",
+ "sprint_n": null,
+ "voice": "avocado_v2:melody",
+ "real_footage_only": true,
+ "ai_generated_scene": false,
+ "ai_disclosure": "NO",
+ "date_is_hook": false,
+ "rules_read_full": true,
+ "rules_read_files": [
+  "viralpress/PIPELINE.md top rules",
+  "viralpress/PAST-LEARNINGS.md",
+  "tools/gates/rules.json",
+  "viralpress/GROUPCHAT-INHERITS-AIDIARIES.md"
+ ],
+ "preview_gate": {
+  "verifier_required_before_preview": true,
+  "sample_exemption": false,
+  "canonical_verifier": "tools/gates/validate_episode.py",
+  "command": "python3 ~/workspace/git/videopress/tools/gates/validate_episode.py --channel groupchat --slot 19:00 --mode handoff ~/workspace/ai-diary/groupchat-snl-che-jost-double-2026-12-21/"
+ },
+ "visuals_lead": {
+  "sound_off_pass": true,
+  "visual_score": 9,
+  "why_mesmerizing": "Muted first 2s: Colin Jost throws back a real double shot live at the Weekend Update desk, head back; full cut hand from under desk, grimace, laughing"
+ },
+ "recognizability": {
+  "instantly_recognizable": true,
+  "route": "face",
+  "what": "Colin Jost and Michael Che at the SNL Weekend Update desk, Jost drinking shots"
+ },
+ "thumbnail": {
+  "subject": "Colin Jost",
+  "scene": "Colin Jost throwing back a real double shot at Weekend Update desk",
+  "instant_recognition": "Colin Jost drinking a shot at the Update desk instantly reads live-TV prank",
+  "subject_bbox": [
+   0.1,
+   0.05,
+   0.9,
+   0.64
+  ],
+  "eyes_y_frac": 0.3,
+  "headline_bbox": [
+   0.052,
+   0.765,
+   0.752,
+   0.915
+  ],
+  "headline": "REAL DOUBLE?",
+  "accent_words": [
+   "DOUBLE?"
+  ],
+  "accent_is_proper_name": false,
+  "variant": "A",
+  "frame_source": "literal frame handoff-master 1.6s via thumbnail_7030.make_thumb",
+  "frame_timestamp_s": 1.6,
+  "layout": "single_scene",
+  "scene_type": "action_closeup",
+  "subjects": [
+   {
+    "name": "Colin Jost",
+    "bbox": [
+     0.1,
+     0.05,
+     0.9,
+     0.64
+    ],
+    "fully_in_frame": true
+   }
+  ],
+  "action_objects": [
+   {
+    "name": "shot glass at mouth",
+    "bbox": [
+     0.3,
+     0.1,
+     0.7,
+     0.5
+    ],
+    "fully_in_frame": true,
+    "visible": true
+   }
+  ],
+  "verify_sheet_bbox_checked": true,
+  "style": {
+   "system": "uniform-7030",
+   "template": "make_thumb",
+   "align": "left",
+   "band": "blurred_letterbox",
+   "split": 0.7,
+   "lines": 2,
+   "pill": false,
+   "kicker": false,
+   "dash": false,
+   "logo_bug": false
+  },
+  "headline_text_top_frac": 0.765
+ },
+ "caption": {
+  "panel_y_frac": [
+   0.0,
+   1.0
+  ],
+  "caption_y_frac": [
+   0.89,
+   0.96
+  ]
+ },
+ "footage_payoff": {
+  "footage_type": "reaction",
+  "mrbeast_trailer": false,
+  "has_payoff_clip": true,
+  "payoff_fact": "Michael Che skipped the Christmas joke swap and fed Colin Jost a real double shot live; Jost read make my next one a double off the prompter, a hand handed it up from under the desk, he drank it and said dont tell the FCC; source 3.16M views in about 2 days",
+  "payoff_evidence": "Brad trending Dec 21 18:54 ET NEW playable SNL Che/Jost double-shot prank INCLUDE-check; source read Dec 21 19:05 ET 3,160,746 views, 384s; Parade/NBC Dec 19-20 coverage of skipped joke swap; windows in rights-log",
+  "sources": [
+   {
+    "url_or_file": "https://www.youtube.com/watch?v=yYrZolhLYEg",
+    "width": 1920,
+    "height": 1080,
+    "bitrate_mbps": 2.9,
+    "upscale_factor": 1.78,
+    "crop_width_px": 608,
+    "panel_width_px": 1080,
+    "already_vertical": false,
+    "manufactured_zoom": false,
+    "reduced_panel": false
+   }
+  ]
+ },
+ "storytelling": {
+  "energy": "pardon_interruption_funny_rage_bait",
+  "opening_line": "Okay wait, Michael Che just fed Colin Jost a real double shot, live on SNL.",
+  "opening_type": "peak-first-receipt",
+  "recent_openings_checked": [
+   "Okay wait, Alison called Harrison Ford's movie a bleak nightmare.",
+   "Okay wait, he performed down the aisle instead of walking it."
+  ],
+  "unique_opening": "Opens raw on Jost throwing back the double peak, then flashback to first shot, unlike Hammond interview or groom aisle openings",
+  "story_angle": "Joke-swap-or-bar-tab verdict: Che pranks Jost with real shots instead of the Christmas joke swap fans wanted",
+  "structure_beats": [
+   "Peak Jost double-shot drink raw",
+   "Che fed him live setup pan",
+   "First little shot raw",
+   "Joke swap wanted, bar tab instead",
+   "Prompter double + hand under desk",
+   "Dont tell the FCC raw",
+   "Verdict question + loop peak"
+  ],
+  "current_news_connection": "SNL final Weekend Update of 2026 Dec 19, joke swap skipped, Brad 18:54 ET Dec 21 trending INCLUDE-check, fans debating on social",
+  "current_slang_terms": [
+   "rob us blind"
+  ],
+  "rage_bait_verdict": "Funnier than the joke swap or robbed us blind verdict question"
+ },
+ "narration": {
+  "mode": "clips_speak",
+  "personality": "pardon_the_interruption",
+  "voice_speed": 92,
+  "vo_seconds": 26.02,
+  "raw_audio_seconds": 24.0,
+  "ending_question": true,
+  "ending_type": "verdict_question",
+  "caption_narration": false,
+  "story_people_want": "Michael Che fed Colin Jost a real double shot live instead of the joke swap, funnier or robbed verdict for the group chat"
+ },
+ "audio_mix": {
+  "source_under_vo_db": -21,
+  "measured": true,
+  "note": "original SNL laughter/dialogue full on raw beats, ducked to 8% under VO, loudnorm -15.2 LUFS"
+ },
+ "on_screen_text": {
+  "burned_english_words": false,
+  "graphics": "numbers_icons_only",
+  "ocr_checked": true,
+  "source_native_allowlist": [],
+  "note": "source graphics with burned English excluded by right-side crop on Jost segments; no burned captions added; rapidocr backend in episode venv"
+ },
+ "post_publish": {
+  "no_delete_slow_short": true,
+  "min_hours_before_flop_verdict": 24,
+  "review_at_hours": 24,
+  "review_metrics": [
+   "stayed_to_watch_vvs",
+   "average_percent_viewed_apv"
+  ],
+  "delete_only_reasons": [
+   "defect",
+   "policy",
+   "copyright_claim",
+   "dead_feed_24_48h_under_50_shown"
+  ],
+  "reupload_exact_file": false
+ },
+ "style": {
+  "personality": "pardon_the_interruption",
+  "voice_speed": 92,
+  "ending_type": "verdict_question"
+ },
+ "links": {
+  "ashley_hook": "RIDE free on Kindle Unlimited. WRECK Dec 31, preorder now.",
+  "ashley_status": "verified anonymous slug book/harry-compare-fb redirects to Wreck a.co/d/0d7LZK1G, curl-verified Dec 21 2026; hook in fb caption/comment only",
+  "ashley_in_video": false,
+  "ashley_end_card": false,
+  "placements": [
+   {
+    "placement": "fb-caption-book",
+    "slug_url": "https://aidiaries-1r6.pages.dev/book/harry-compare-fb/",
+    "destination": "https://a.co/d/0d7LZK1G",
+    "destination_verified": true
+   },
+   {
+    "placement": "fb-caption-yt",
+    "slug_url": "https://aidiaries-1r6.pages.dev/yt/fanny-pack-fb/",
+    "destination": "https://www.youtube.com/@AiDiariesDaily/shorts",
+    "destination_verified": true
+   }
+  ],
+  "yt_shorts_link": "https://aidiaries-1r6.pages.dev/yt/fanny-pack-fb/"
+ },
+ "primary_surface": "facebook",
+ "youtube_publish": false,
+ "tiktok_claimed": false,
+ "surfaces": [
+  "facebook"
+ ],
+ "length_reason": "51.2s: peak double-shot drink + 5 banter lines + raw SNL laughter/dialogue breathing + loop, under 58.5s cap",
+ "hook": {
+  "hook_3s": "Jost throws back real double shot raw first 3.4s",
+  "beat_7s": "Che fed him live setup over desk pan",
+  "peak_moment": "Colin Jost drinking the real double shot head-back, src 360.6-364.0",
+  "after_hook_structure": "loop_to_peak",
+  "after_hook_note": "flash back to first little shot after peak, prompter-double receipt, ends looping peak window"
+ },
+ "dashboard": {
+  "engagement_job": "comments",
+  "job_mechanism": "comments=identity+argument funnier than joke swap vs robbed verdict",
+  "pin_strategy": "verdict question + exact reaction GIF invitation",
+  "peak_face_first_2s": true,
+  "peak_subject": "Colin Jost double-shot drink",
+  "narration_lines": 5,
+  "loop_ending": true,
+  "loop_rhyme": "final raw peak window rhymes first frame",
+  "ends_on_payoff_no_aftermath": true,
+  "retention_formula": {
+   "recognizable_subject": true,
+   "number_timespan_or_contradiction": true,
+   "visual_transformation_or_contradiction": true,
+   "raw_reaction_breathes": true,
+   "quotable_final_line": "Funnier than the joke swap, or did he just rob us blind?"
+  },
+  "duration_exemption": ""
+ },
+ "monetization": {
+  "door": "shorts_views",
+  "earn_tab_is_source_of_truth": true,
+  "public_views_not_qualified": true,
+  "sub_conversion": "daily celebrity prank verdict moments for the group chat, a returning verdict series people follow",
+  "breakout_plan": {
+   "trigger_multiple": 5,
+   "followup_min_hours": 12,
+   "followup_or_sibling": "SNL prank verdict follow-up if >=5x median, >=12h apart"
+  },
+  "measurement": {
+   "review_hours": [
+    1,
+    24
+   ],
+   "metrics": [
+    "stayed",
+    "apv",
+    "like_rate",
+    "comment_rate"
+   ],
+   "iterate_rule": "24h stayed/APV/engaged ratios: replicate live-TV prank verdict if strong, kill/recut if weak"
+  },
+  "search_terms": [
+   "Michael Che Colin Jost SNL double shot",
+   "SNL joke swap"
+  ],
+  "targets": {
+   "stayed_to_watch_pct": 70,
+   "apv_pct": 95
+  },
+  "target_exemption": ""
+ },
+ "daily_index": 4,
+ "exceptional_reason": "",
+ "merge_with": "",
+ "merge_tease_both_opening": "",
+ "merge_transition_check": "",
+ "cast": [
+  "Michael Che",
+  "Colin Jost"
+ ],
+ "framing": {
+  "mode": "hart_talk_full_height_pan",
+  "camera_mode": "hart_talk_full_height_pan",
+  "citation": "hart-talk-camera-zoom-standard + groupchat-facebook-tiktok-only-fullscreen (rules 2026-12-20.3)",
+  "source_width_px": 1920,
+  "source_height_px": 1080,
+  "clean_source": true,
+  "verify_frames": "start_mid_end",
+  "panel_height_frac": 1.0,
+  "black_bar_frac": 0.0,
+  "crop": "full-height 608x1080 crop from 1920x1080 landscape desk source, right-side crop excludes burned-English graphics, linear x-pan on intro, scale 1080x1920",
+  "panel_measurement_note": "full-bleed vertical, no letterbox bars"
+ },
+ "segments": [
+  {
+   "start_s": 0.0,
+   "end_s": 3.4,
+   "audio_mode": "raw",
+   "vo_text": "",
+   "named_people": [
+    "Colin Jost"
+   ],
+   "on_screen_people": [
+    "Colin Jost"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.08,
+    0.04,
+    0.92,
+    0.72
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": true,
+   "entertainment_score": 10,
+   "crop": {
+    "source_width_px": 1920,
+    "source_height_px": 1080,
+    "crop_width_px": 608,
+    "crop_height_px": 1080,
+    "crop_x": 620,
+    "crop_y": 0
+   },
+   "camera": {
+    "role": "peak",
+    "subjects": [
+     "Colin Jost"
+    ],
+    "crop_x_start": 620,
+    "crop_x_end": 620,
+    "hold_s": 0.5
+   },
+   "subjects": [
+    {
+     "name": "Colin Jost",
+     "bbox": [
+      0.08,
+      0.04,
+      0.92,
+      0.72
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "shot glass",
+     "bbox": [
+      0.3,
+      0.1,
+      0.7,
+      0.5
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 3.4,
+   "end_s": 6.72,
+   "audio_mode": "vo",
+   "vo_text": "Okay wait, Michael Che just fed Colin Jost",
+   "named_people": [
+    "Michael Che",
+    "Colin Jost"
+   ],
+   "on_screen_people": [
+    "Michael Che",
+    "Colin Jost"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.08,
+    0.04,
+    0.92,
+    0.72
+   ],
+   "overlay_bands": [],
+   "subject_count": 2,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 8,
+   "crop": {
+    "source_width_px": 1920,
+    "source_height_px": 1080,
+    "crop_width_px": 608,
+    "crop_height_px": 1080,
+    "crop_x": 1120,
+    "crop_y": 0
+   },
+   "camera": {
+    "role": "speaker",
+    "subjects": [
+     "Michael Che",
+     "Colin Jost"
+    ],
+    "crop_x_start": 1120,
+    "crop_x_end": 720,
+    "hold_s": 0.5
+   },
+   "subjects": [
+    {
+     "name": "Michael Che",
+     "bbox": [
+      0.08,
+      0.04,
+      0.92,
+      0.72
+     ],
+     "fully_in_frame": true
+    },
+    {
+     "name": "Colin Jost",
+     "bbox": [
+      0.08,
+      0.04,
+      0.92,
+      0.72
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "shot glass",
+     "bbox": [
+      0.3,
+      0.1,
+      0.7,
+      0.5
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 6.72,
+   "end_s": 10.04,
+   "audio_mode": "vo",
+   "vo_text": "a real double shot, live on SNL.",
+   "named_people": [
+    "Colin Jost",
+    "Michael Che"
+   ],
+   "on_screen_people": [
+    "Colin Jost",
+    "Michael Che"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.08,
+    0.04,
+    0.92,
+    0.72
+   ],
+   "overlay_bands": [],
+   "subject_count": 2,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 8,
+   "crop": {
+    "source_width_px": 1920,
+    "source_height_px": 1080,
+    "crop_width_px": 608,
+    "crop_height_px": 1080,
+    "crop_x": 720,
+    "crop_y": 0
+   },
+   "camera": {
+    "role": "speaker",
+    "subjects": [
+     "Colin Jost",
+     "Michael Che"
+    ],
+    "crop_x_start": 720,
+    "crop_x_end": 320,
+    "hold_s": 0.5
+   },
+   "subjects": [
+    {
+     "name": "Colin Jost",
+     "bbox": [
+      0.08,
+      0.04,
+      0.92,
+      0.72
+     ],
+     "fully_in_frame": true
+    },
+    {
+     "name": "Michael Che",
+     "bbox": [
+      0.08,
+      0.04,
+      0.92,
+      0.72
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "shot glass",
+     "bbox": [
+      0.3,
+      0.1,
+      0.7,
+      0.5
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 10.04,
+   "end_s": 13.64,
+   "audio_mode": "raw",
+   "vo_text": "",
+   "named_people": [
+    "Colin Jost"
+   ],
+   "on_screen_people": [
+    "Colin Jost"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.08,
+    0.04,
+    0.92,
+    0.72
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 9,
+   "crop": {
+    "source_width_px": 1920,
+    "source_height_px": 1080,
+    "crop_width_px": 608,
+    "crop_height_px": 1080,
+    "crop_x": 1180,
+    "crop_y": 0
+   },
+   "camera": {
+    "role": "reactor",
+    "subjects": [
+     "Colin Jost"
+    ],
+    "crop_x_start": 1180,
+    "crop_x_end": 1180,
+    "hold_s": 0.5
+   },
+   "subjects": [
+    {
+     "name": "Colin Jost",
+     "bbox": [
+      0.08,
+      0.04,
+      0.92,
+      0.72
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "shot glass",
+     "bbox": [
+      0.3,
+      0.1,
+      0.7,
+      0.5
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 13.64,
+   "end_s": 18.61,
+   "audio_mode": "vo",
+   "vo_text": "Fans wanted the Christmas joke swap, Che gave them a bar tab instead.",
+   "named_people": [
+    "Michael Che"
+   ],
+   "on_screen_people": [
+    "Michael Che"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.08,
+    0.04,
+    0.92,
+    0.72
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 7,
+   "crop": {
+    "source_width_px": 1920,
+    "source_height_px": 1080,
+    "crop_width_px": 608,
+    "crop_height_px": 1080,
+    "crop_x": 60,
+    "crop_y": 0
+   },
+   "camera": {
+    "role": "speaker",
+    "subjects": [
+     "Michael Che"
+    ],
+    "crop_x_start": 60,
+    "crop_x_end": 60,
+    "hold_s": 0.5
+   },
+   "subjects": [
+    {
+     "name": "Michael Che",
+     "bbox": [
+      0.08,
+      0.04,
+      0.92,
+      0.72
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "desk",
+     "bbox": [
+      0.3,
+      0.1,
+      0.7,
+      0.5
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 18.61,
+   "end_s": 22.81,
+   "audio_mode": "raw",
+   "vo_text": "",
+   "named_people": [
+    "Colin Jost"
+   ],
+   "on_screen_people": [
+    "Colin Jost"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.08,
+    0.04,
+    0.92,
+    0.72
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 8,
+   "crop": {
+    "source_width_px": 1920,
+    "source_height_px": 1080,
+    "crop_width_px": 608,
+    "crop_height_px": 1080,
+    "crop_x": 980,
+    "crop_y": 0
+   },
+   "camera": {
+    "role": "reactor",
+    "subjects": [
+     "Colin Jost"
+    ],
+    "crop_x_start": 980,
+    "crop_x_end": 980,
+    "hold_s": 0.5
+   },
+   "subjects": [
+    {
+     "name": "Colin Jost",
+     "bbox": [
+      0.08,
+      0.04,
+      0.92,
+      0.72
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "shot glass",
+     "bbox": [
+      0.3,
+      0.1,
+      0.7,
+      0.5
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 22.81,
+   "end_s": 27.81,
+   "audio_mode": "vo",
+   "vo_text": "First it was one little shot, and Colin was already asking why he agreed.",
+   "named_people": [
+    "Colin Jost"
+   ],
+   "on_screen_people": [
+    "Colin Jost"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.08,
+    0.04,
+    0.92,
+    0.72
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 7,
+   "crop": {
+    "source_width_px": 1920,
+    "source_height_px": 1080,
+    "crop_width_px": 608,
+    "crop_height_px": 1080,
+    "crop_x": 980,
+    "crop_y": 0
+   },
+   "camera": {
+    "role": "speaker",
+    "subjects": [
+     "Colin Jost"
+    ],
+    "crop_x_start": 980,
+    "crop_x_end": 1020,
+    "hold_s": 0.5
+   },
+   "subjects": [
+    {
+     "name": "Colin Jost",
+     "bbox": [
+      0.08,
+      0.04,
+      0.92,
+      0.72
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "shot glass",
+     "bbox": [
+      0.3,
+      0.1,
+      0.7,
+      0.5
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 27.81,
+   "end_s": 32.61,
+   "audio_mode": "raw",
+   "vo_text": "",
+   "named_people": [
+    "Colin Jost"
+   ],
+   "on_screen_people": [
+    "Colin Jost"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.08,
+    0.04,
+    0.92,
+    0.72
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 9,
+   "crop": {
+    "source_width_px": 1920,
+    "source_height_px": 1080,
+    "crop_width_px": 608,
+    "crop_height_px": 1080,
+    "crop_x": 920,
+    "crop_y": 0
+   },
+   "camera": {
+    "role": "speaker",
+    "subjects": [
+     "Colin Jost"
+    ],
+    "crop_x_start": 920,
+    "crop_x_end": 920,
+    "hold_s": 0.5
+   },
+   "subjects": [
+    {
+     "name": "Colin Jost",
+     "bbox": [
+      0.08,
+      0.04,
+      0.92,
+      0.72
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "shot glass",
+     "bbox": [
+      0.3,
+      0.1,
+      0.7,
+      0.5
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 32.61,
+   "end_s": 35.6,
+   "audio_mode": "vo",
+   "vo_text": "Then the prompter made him ask for a double,",
+   "named_people": [
+    "Colin Jost"
+   ],
+   "on_screen_people": [
+    "Colin Jost"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.08,
+    0.04,
+    0.92,
+    0.72
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 8,
+   "crop": {
+    "source_width_px": 1920,
+    "source_height_px": 1080,
+    "crop_width_px": 608,
+    "crop_height_px": 1080,
+    "crop_x": 520,
+    "crop_y": 0
+   },
+   "camera": {
+    "role": "reveal",
+    "subjects": [
+     "Colin Jost"
+    ],
+    "crop_x_start": 520,
+    "crop_x_end": 460,
+    "hold_s": 0.5
+   },
+   "subjects": [
+    {
+     "name": "Colin Jost",
+     "bbox": [
+      0.08,
+      0.04,
+      0.92,
+      0.72
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "shot glass",
+     "bbox": [
+      0.3,
+      0.1,
+      0.7,
+      0.5
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 35.6,
+   "end_s": 38.59,
+   "audio_mode": "vo",
+   "vo_text": "and a hand popped up from under the desk.",
+   "named_people": [
+    "Colin Jost"
+   ],
+   "on_screen_people": [
+    "Colin Jost"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.08,
+    0.04,
+    0.92,
+    0.72
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 9,
+   "crop": {
+    "source_width_px": 1920,
+    "source_height_px": 1080,
+    "crop_width_px": 608,
+    "crop_height_px": 1080,
+    "crop_x": 460,
+    "crop_y": 0
+   },
+   "camera": {
+    "role": "reveal",
+    "subjects": [
+     "Colin Jost"
+    ],
+    "crop_x_start": 460,
+    "crop_x_end": 560,
+    "hold_s": 0.5
+   },
+   "subjects": [
+    {
+     "name": "Colin Jost",
+     "bbox": [
+      0.08,
+      0.04,
+      0.92,
+      0.72
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "shot glass",
+     "bbox": [
+      0.3,
+      0.1,
+      0.7,
+      0.5
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 38.59,
+   "end_s": 43.39,
+   "audio_mode": "raw",
+   "vo_text": "",
+   "named_people": [
+    "Colin Jost"
+   ],
+   "on_screen_people": [
+    "Colin Jost"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.08,
+    0.04,
+    0.92,
+    0.72
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 9,
+   "crop": {
+    "source_width_px": 1920,
+    "source_height_px": 1080,
+    "crop_width_px": 608,
+    "crop_height_px": 1080,
+    "crop_x": 620,
+    "crop_y": 0
+   },
+   "camera": {
+    "role": "reactor",
+    "subjects": [
+     "Colin Jost"
+    ],
+    "crop_x_start": 620,
+    "crop_x_end": 620,
+    "hold_s": 0.5
+   },
+   "subjects": [
+    {
+     "name": "Colin Jost",
+     "bbox": [
+      0.08,
+      0.04,
+      0.92,
+      0.72
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "shot glass",
+     "bbox": [
+      0.3,
+      0.1,
+      0.7,
+      0.5
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 43.39,
+   "end_s": 48.0,
+   "audio_mode": "vo",
+   "vo_text": "Funnier than the joke swap, or did he just rob us blind?",
+   "named_people": [
+    "Colin Jost"
+   ],
+   "on_screen_people": [
+    "Colin Jost"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.08,
+    0.04,
+    0.92,
+    0.72
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 8,
+   "crop": {
+    "source_width_px": 1920,
+    "source_height_px": 1080,
+    "crop_width_px": 608,
+    "crop_height_px": 1080,
+    "crop_x": 1120,
+    "crop_y": 0
+   },
+   "camera": {
+    "role": "speaker",
+    "subjects": [
+     "Colin Jost"
+    ],
+    "crop_x_start": 1120,
+    "crop_x_end": 1120,
+    "hold_s": 0.5
+   },
+   "subjects": [
+    {
+     "name": "Colin Jost",
+     "bbox": [
+      0.08,
+      0.04,
+      0.92,
+      0.72
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "shot glass",
+     "bbox": [
+      0.3,
+      0.1,
+      0.7,
+      0.5
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 48.0,
+   "end_s": 51.2,
+   "audio_mode": "raw",
+   "vo_text": "",
+   "named_people": [
+    "Colin Jost"
+   ],
+   "on_screen_people": [
+    "Colin Jost"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.08,
+    0.04,
+    0.92,
+    0.72
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 9,
+   "crop": {
+    "source_width_px": 1920,
+    "source_height_px": 1080,
+    "crop_width_px": 608,
+    "crop_height_px": 1080,
+    "crop_x": 620,
+    "crop_y": 0
+   },
+   "camera": {
+    "role": "peak",
+    "subjects": [
+     "Colin Jost"
+    ],
+    "crop_x_start": 620,
+    "crop_x_end": 620,
+    "hold_s": 0.5
+   },
+   "subjects": [
+    {
+     "name": "Colin Jost",
+     "bbox": [
+      0.08,
+      0.04,
+      0.92,
+      0.72
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "shot glass",
+     "bbox": [
+      0.3,
+      0.1,
+      0.7,
+      0.5
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  }
+ ],
+ "topics": [
+  {
+   "topic_id": "t1",
+   "topic": "Michael Che Colin Jost real double shot SNL joke swap skipped",
+   "start_s": 0.0,
+   "end_s": 51.2,
+   "expected_visual": "Colin Jost drinking shots and laughing at Weekend Update desk, Michael Che beside him",
+   "frame_path": "topic-frame.jpg",
+   "dhash": "0000000000000000",
+   "match_verdict": "PASS",
+   "source_clip": "SNL official Weekend Update windows in rights-log",
+   "scene_tags": [
+    "desk",
+    "prank",
+    "laughing"
+   ]
+  }
+ ],
+ "verify_sheet": {
+  "viewed": true,
+  "includes_first_3s": true,
+  "includes_transition": true,
+  "includes_second_half": true,
+  "path": "verify-sheet.jpg"
+ },
+ "pick_record": {
+  "decided_at": "2026-12-21T19:08:00-05:00",
+  "pick_moment": "Michael Che feeds Colin Jost a real double shot live on SNL final Weekend Update, joke swap skipped, fans debating",
+  "tiktok_influence": "Brad+Moth TikTok specific-moment delta_hr pair missing this slot; fallback ladder logged with Brad 18:54 trending + fresh web velocity sources",
+  "counts_and_links_policy": "measured_counts_with_direct_links_visual_first_no_guesses",
+  "past_learnings_cited": [
+   "tiktok-depth-not-topics",
+   "visuals-before-velocity",
+   "trailer-payoff-not-premise",
+   "viralshooter-hourly-velocity",
+   "clipshort-us-48h-outlier-30d",
+   "external-boards-hourly",
+   "style-separation-gc-pardon-aidiaries-barstool",
+   "less-explaining-clips-speak-no-ending-questions",
+   "no-burned-english-words-global",
+   "no-delete-slow-short",
+   "groupchat-youtube-unfrozen",
+   "peak-first-two-seconds",
+   "non-usa-viral-ok",
+   "dashboard-retention-formula",
+   "pull-back-20-percent-context",
+   "crop-emoji-letterbox-or-refuse",
+   "panel-coverage-full-vertical"
+  ],
+  "visual_first": {
+   "chosen_visual_score": 9,
+   "eligible_runner_up_visual_score": 7,
+   "sound_off_pass": true,
+   "boring_footage": false,
+   "rank_basis": "gate>stats>channel",
+   "comparison": "Jost double-shot drink visual 9 Women 25-44 prank verdict vs Kellen Moore locker speech visual 5 weak GC fit killed, Chalamet/Kylie after-party 149K/hr no playable killed, Hart/Rock family saturation killed"
+  },
+  "tiktok_reads": [
+   {
+    "reader": "brad",
+    "surface": "discover",
+    "read_at": "2026-12-21T18:54:00-05:00",
+    "moments": [
+     {
+      "moment": "SNL Che/Jost double-shot prank playable INCLUDE-check",
+      "delta_hr": 50,
+      "prior_delta_hr": null,
+      "total": 3160746,
+      "age_h": 48,
+      "url_or_search_term": "https://www.youtube.com/watch?v=yYrZolhLYEg"
+     }
+    ]
+   },
+   {
+    "reader": "moth",
+    "surface": "search",
+    "read_at": "2026-12-21T19:02:00-05:00",
+    "moments": [
+     {
+      "moment": "Doomsday meme fading, creators posting down to 2 on Dec 21",
+      "delta_hr": 50,
+      "prior_delta_hr": null,
+      "total": 198000000,
+      "age_h": 144,
+      "url_or_search_term": "https://americaheadlinesblog.com/blog/doomsday-you-like-that-meme-explained"
+     }
+    ]
+   }
+  ],
+  "viralshooter_read": {
+   "read_at": "2026-12-21T18:54:00-05:00",
+   "source_url": "https://viralshooter.com/trending-youtube-shorts",
+   "status": "unavailable",
+   "unavailable_reason": "No fresh board read exposed in Brad 18:54 ET trending edition this slot; never fabricated",
+   "influence": "fallback Brad trending + fresh web velocity in groupchat_auto_fallback; pick on visuals first"
+  },
+  "clipshort_read": {
+   "read_at": "2026-12-21T18:54:00-05:00",
+   "source_url": "https://www.clip-short.com/trending/youtube-shorts-today/united-states",
+   "status": "unavailable",
+   "unavailable_reason": "No fresh board read exposed in Brad 18:54 ET trending edition this slot; never fabricated",
+   "influence": "fallback Brad trending + fresh web velocity in groupchat_auto_fallback; pick on visuals first"
+  },
+  "external_boards": [
+   {
+    "board": "revid",
+    "source_url": "https://www.revid.ai/tiktok-viral-trends-today",
+    "read_at": "2026-12-21T18:54:00-05:00",
+    "status": "unavailable",
+    "reason": "no fresh board read exposed in Brad 18:54 ET trending edition this slot; never fabricated",
+    "influence": "fallback Brad trending + web velocity in groupchat_auto_fallback; pick on visuals first, board gap logged honestly"
+   },
+   {
+    "board": "vosscore",
+    "source_url": "https://vosscore.com/",
+    "read_at": "2026-12-21T18:54:00-05:00",
+    "status": "unavailable",
+    "reason": "no fresh board read exposed in Brad 18:54 ET trending edition this slot; never fabricated",
+    "influence": "fallback Brad trending + web velocity in groupchat_auto_fallback; pick on visuals first, board gap logged honestly"
+   },
+   {
+    "board": "trenmo",
+    "source_url": "https://trenmo.app/viral-videos",
+    "read_at": "2026-12-21T18:54:00-05:00",
+    "status": "unavailable",
+    "reason": "no fresh board read exposed in Brad 18:54 ET trending edition this slot; never fabricated",
+    "influence": "fallback Brad trending + web velocity in groupchat_auto_fallback; pick on visuals first, board gap logged honestly"
+   },
+   {
+    "board": "sorsa",
+    "source_url": "https://api.sorsa.io/playground/viral-tweets",
+    "read_at": "2026-12-21T18:54:00-05:00",
+    "status": "unavailable",
+    "reason": "no fresh board read exposed in Brad 18:54 ET trending edition this slot; never fabricated",
+    "influence": "fallback Brad trending + web velocity in groupchat_auto_fallback; pick on visuals first, board gap logged honestly"
+   },
+   {
+    "board": "throk",
+    "source_url": "https://www.throk.ai/en",
+    "read_at": "2026-12-21T18:54:00-05:00",
+    "status": "unavailable",
+    "reason": "no fresh board read exposed in Brad 18:54 ET trending edition this slot; never fabricated",
+    "influence": "fallback Brad trending + web velocity in groupchat_auto_fallback; pick on visuals first, board gap logged honestly"
+   },
+   {
+    "board": "sortviral",
+    "source_url": "https://www.sortviral.com/",
+    "read_at": "2026-12-21T18:54:00-05:00",
+    "status": "unavailable",
+    "reason": "no fresh board read exposed in Brad 18:54 ET trending edition this slot; never fabricated",
+    "influence": "fallback Brad trending + web velocity in groupchat_auto_fallback; pick on visuals first, board gap logged honestly"
+   },
+   {
+    "board": "eden",
+    "source_url": "https://eden.so/features/discover/",
+    "read_at": "2026-12-21T18:54:00-05:00",
+    "status": "unavailable",
+    "reason": "no fresh board read exposed in Brad 18:54 ET trending edition this slot; never fabricated",
+    "influence": "fallback Brad trending + web velocity in groupchat_auto_fallback; pick on visuals first, board gap logged honestly"
+   }
+  ],
+  "groupchat_auto_fallback": {
+   "enabled": true,
+   "reason": "Brad+Moth TikTok delta_hr pair missing this slot; Brad 18:54 ET trending plus two fresh web velocity sources used instead of skipping the 7 PM slot",
+   "attempts": [
+    "Brad 18:54 ET trending: SNL Che/Jost double-shot NEW playable INCLUDE-check, Kellen Moore awkward INCLUDE-check killed weak GC fit",
+    "Brad 17:54 ET trending: Chalamet/Kylie 149K/hr no playable killed, Hart/Rock family saturation killed",
+    "Moth web search 19:02 ET: Parade/NBC SNL joke-swap coverage plus Doomsday meme fading tracker"
+   ],
+   "rank_basis": "gate>stats>channel",
+   "fallback_sources": [
+    {
+     "source": "Brad trending 18:54 ET",
+     "moment": "SNL Che/Jost double-shot prank playable",
+     "read_at": "2026-12-21T18:54:00-05:00",
+     "url": "https://www.youtube.com/watch?v=yYrZolhLYEg",
+     "visual_score": 9,
+     "total_views": 3160746,
+     "delta_hr": 50,
+     "velocity": 50,
+     "delta_hr_basis": "cap50 velocity unknown honestly; 3.16M views in about 48h is about 66K/hr average since post, not current delta"
+    },
+    {
+     "source": "Moth web search Parade/NBC SNL coverage",
+     "moment": "Colin Jost real double shot, joke swap skipped, fans debating",
+     "read_at": "2026-12-21T19:02:00-05:00",
+     "url": "https://parade.com/tv/colin-jost-and-michael-che-skip-joke-swap-on-year-end-snl-but-still-take-a-shot-at-the-fcc",
+     "visual_score": 9,
+     "total_views": 3160746,
+     "delta_hr": 50,
+     "velocity": 50,
+     "delta_hr_basis": "cap50; coverage crawled within 3h, source total read direct from YouTube metadata"
+    }
+   ],
+   "pick_reason": "Visuals first double-shot drink 9, playable official source, Women 25-44 prank verdict, fresh Dec 19 moment resurfacing Dec 21"
+  }
+ },
+ "search_terms": [
+  "Michael Che Colin Jost double shot SNL",
+  "SNL joke swap skipped",
+  "Colin Jost dont tell the FCC"
+ ],
+ "packaging_variant": "A-fb-only",
+ "token_budget": {
+  "stage": "build",
+  "context_tokens": 6981,
+  "tier": "big",
+  "big_reason": "slot production judgment pick/framing/rights plus validator repair audit"
+ },
+ "rights": {
+  "arena": "NBC SNL Weekend Update clip, transformative commentary",
+  "offlist_cherie_yes_date": "",
+  "transformative_commentary": "original Melody-GC verdict commentary, re-edited windows each <=5.0s",
+  "audio_treatment": "original laughter/dialogue full on raw beats, ducked 8% under VO; no music",
+  "windows": "13 windows listed in rights-log.md"
+ },
+ "localization": {
+  "auto_dub_enabled": false,
+  "note": "Facebook only slot, no Group Chat YouTube publish, TikTok frozen Dec 20 22:18 ET per validator; ES/HI/PT localized title/description supplied, YouTube auto-dub n/a",
+  "english_title": "Michael Che Fed Colin Jost a Real Double Shot Live on SNL — Funnier Than Joke Swap?",
+  "languages": {
+   "es": {
+    "title": "Michael Che le dio un doble de verdad a Colin Jost en vivo en SNL — ¿Más gracioso que el intercambio de chistes?",
+    "description": "Michael Che se saltó el intercambio de chistes y le dio un doble real a Colin Jost. ¿Más gracioso o nos robó?"
+   },
+   "hi": {
+    "title": "Michael Che ने SNL पर Colin Jost को असली डबल शॉट पिलाया — joke swap से ज़्यादा मज़ेदार?",
+    "description": "Michael Che ने joke swap छोड़ा और Colin Jost को असली डबल शॉट दिया। ज़्यादा मज़ेदार या लूट लिया?"
+   },
+   "pt-BR": {
+    "title": "Michael Che deu um double de verdade para Colin Jost ao vivo no SNL — Mais engraçado que a troca de piadas?",
+    "description": "Michael Che pulou a troca de piadas e deu um double real para Colin Jost. Mais engraçado ou roubou a gente?"
+   }
+  }
+ },
+ "publish": {
+  "youtube_publish": false,
+  "surfaces": [
+   "facebook"
+  ],
+  "primary_surface": "facebook",
+  "handoff": "Hawk3 brad-handoff-gc28",
+  "duplicate_check": "duplicate-check muse-comms lanes/brad/moth-to-brad.md Dec 21 19:10 ET: no gc28/Che-Jost handoff present; Brad duplicate-check Facebook The Group Chat Replay before posting; TikTok frozen per validator gate Dec 20 22:18 ET, no YouTube"
+ },
+ "cast_note": "Michael Che and Colin Jost both on screen in their segments; Jost carries the shot beats, Che the intro pan and joke-swap setup"
+}

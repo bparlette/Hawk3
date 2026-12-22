@@ -1,0 +1,7 @@
+/home/hatch/workspace/git/videopress/tools/gates/validate_episode.py:140: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  im = Image.open(png).convert("L"); px = list(im.getdata()); w, h = im.size
+WARN [title] no number in title (number+famous face+curiosity gap)
+WARN [script] no RAW AUDIO highlight beat marked (highlights formula)
+WARN [payoff] footage_payoff.sources[0] upscale 1.78x > 1.15x exempt — valid Hart talk full-height pan plan (hart-talk-camera-zoom-standard, Cherie Dec 20)
+WARN [payoff] footage_payoff.sources[0] panel 1080px from 608px crop = 1.78x upscale exempt — valid Hart talk plan (hart-talk-camera-zoom-standard)
+PASS /home/hatch/workspace/ai-diary/groupchat-snl-che-jost-double-2026-12-21 (0 fail, 4 warn, 45 pass)
