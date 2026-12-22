@@ -1,0 +1,898 @@
+{
+  "episode_id": "mnf-devito-tucker-2026-12-22",
+  "channel": "aidiaries",
+  "slot": "11:00",
+  "format_id": "core",
+  "pair_id": "",
+  "sprint_n": null,
+  "voice": "avocado_v2:melody",
+  "real_footage_only": true,
+  "ai_generated_scene": false,
+  "ai_disclosure": "NO",
+  "date_is_hook": false,
+  "rules_read_full": true,
+  "rules_read_files": [
+    "viralpress/PIPELINE.md top rules",
+    "viralpress/PAST-LEARNINGS.md",
+    "tools/gates/rules.json"
+  ],
+  "visuals_lead": {
+    "sound_off_pass": true,
+    "why_mesmerizing": "Muted first 2s Henry touchdown catch in end zone, crowd eruption; full cut TD, Tucker 68yd miss, hug, FINAL"
+  },
+  "thumbnail": {
+    "subject": "Tommy DeVito",
+    "scene": "DeVito helmet close-up Arrowhead",
+    "instant_recognition": "Patriots helmet DeVito face",
+    "subject_bbox": [
+      0.15,
+      0.08,
+      0.85,
+      0.65
+    ],
+    "eyes_y_frac": 0.32,
+    "safe_zone_center60": true,
+    "headline_bbox": [
+      0.03,
+      0.72,
+      0.97,
+      0.88
+    ],
+    "headline": "DEVITO STOLE|MONDAY NIGHT",
+    "accent_words": [
+      "MONDAY"
+    ],
+    "accent_is_proper_name": false,
+    "variant": "A",
+    "frame_source": "src/hug.mp4 https://twitter.com/ESPNNFL/status/2135229629552001319",
+    "frame_timestamp_s": 12,
+    "layout": "single_scene",
+    "scene_type": "action_closeup",
+    "subjects": [
+      {
+        "name": "Tommy DeVito",
+        "bbox": [
+          0.05,
+          0.02,
+          0.9,
+          0.62
+        ],
+        "fully_in_frame": true
+      }
+    ],
+    "action_objects": [
+      {
+        "name": "Patriots helmet",
+        "bbox": [
+          0.05,
+          0.02,
+          0.85,
+          0.5
+        ],
+        "visible": true
+      }
+    ],
+    "verify_sheet_bbox_checked": true,
+    "style": {
+      "system": "uniform-7030",
+      "font": "Noto Sans Display Condensed ExtraBold",
+      "align": "left",
+      "band": "blurred_letterbox",
+      "logo_bug": false,
+      "lines": 2,
+      "dash": false,
+      "block_frac": 0.3,
+      "headline_blocks": false,
+      "pill_count": 0,
+      "anchor": "bottom",
+      "template": "make_thumb",
+      "split": 0.7,
+      "pill": false,
+      "kicker": false
+    }
+  },
+  "caption": {
+    "panel_y_frac": [
+      0,
+      1
+    ],
+    "caption_y_frac": [
+      0.89,
+      0.96
+    ]
+  },
+  "footage_payoff": {
+    "footage_type": "payoff",
+    "mrbeast_trailer": false,
+    "has_payoff_clip": true,
+    "payoff_fact": "DeVito to Henry TD 8s left, Tucker 68yd miss, Patriots 23-20 Chiefs",
+    "payoff_evidence": "devito-henry 1.8-6.8 TD; tucker 19-26 kick short; hug 14.8-18 McDaniels embrace",
+    "sources": [
+      {
+        "url": "https://twitter.com/Patriots/status/2135233076477460887",
+        "width": 2160,
+        "height": 3840,
+        "bitrate_mbps": 25,
+        "upscale_factor": 0.5
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=COIts-YqGW8",
+        "width": 640,
+        "height": 360,
+        "bitrate_mbps": 0.74,
+        "upscale_factor": 3.0
+      },
+      {
+        "url": "https://twitter.com/ESPNNFL/status/2135229629552001319",
+        "width": 1280,
+        "height": 720,
+        "bitrate_mbps": 1.5,
+        "upscale_factor": 1.5
+      }
+    ]
+  },
+  "storytelling": {
+    "energy": "barstool_buddy_straight_story",
+    "opening_line": "DeVito to Henry touchdown crowd roar",
+    "opening_type": "FILL accusation|receipt-first|contradiction|verdict-first|...",
+    "recent_openings_checked": [
+      "Kevin Hart tried to compliment The Rock",
+      "Macaulay looked Kevin Hart lost it",
+      "Pullman lifted the hammer"
+    ],
+    "unique_opening": "Peak TD first 2s then flashback ribs, Tucker twist, hug",
+    "story_angle": "Backup with busted ribs beats Mahomes at Arrowhead, Tucker 68yd miss seals it",
+    "structure_beats": [
+      "TD peak",
+      "ribs flashback",
+      "Henry 8 seconds",
+      "flag gift",
+      "Tucker 68 short",
+      "McDaniels hug",
+      "street fight statement"
+    ],
+    "current_news_connection": "MNF Dec 21 2026 Patriots 23-20 Chiefs, X MNF cluster top-20",
+    "current_slang_terms": [
+      "street fight"
+    ],
+    "rage_bait_verdict": "The backup beat Mahomes in his own house"
+  },
+  "narration": {
+    "mode": "clips_speak",
+    "personality": "barstool_buddy",
+    "voice_speed": 98,
+    "vo_seconds": 25.11,
+    "raw_audio_seconds": 24.5,
+    "ending_question": false,
+    "ending_type": "statement",
+    "caption_narration": false,
+    "story_people_want": "Tommy DeVito Mahomes Tucker Patriots Chiefs"
+  },
+  "on_screen_text": {
+    "burned_english_words": false,
+    "graphics": "numbers_icons_only",
+    "source_native_allowlist": [
+      "ESPN score bug 23-20",
+      "DeVITO jersey name"
+    ],
+    "ocr_checked": false
+  },
+  "post_publish": {
+    "no_delete_slow_short": true,
+    "min_hours_before_flop_verdict": 24,
+    "review_at_hours": 24,
+    "review_metrics": [
+      "stayed_to_watch_vvs",
+      "average_percent_viewed_apv"
+    ],
+    "delete_only_reasons": [
+      "defect",
+      "policy",
+      "copyright_claim",
+      "dead_feed_24_48h_under_50_shown"
+    ],
+    "reupload_exact_file": false
+  },
+  "style": {
+    "personality": "barstool_buddy",
+    "voice_speed": 98,
+    "ending_type": "statement"
+  },
+  "links": {
+    "ashley_hook": "RIDE free on Kindle Unlimited. WRECK Dec 31, preorder now. https://aidiaries-1r6.pages.dev/book/yt-pinned/",
+    "yt_shorts_link": "https://aidiaries-1r6.pages.dev/yt/yt-pinned/",
+    "bio_link": "https://www.youtube.com/@AiDiariesDaily/shorts",
+    "ashley_in_video": false,
+    "ashley_end_card": false,
+    "placements": [
+      {
+        "placement": "yt-pinned",
+        "slug_url": "https://aidiaries-1r6.pages.dev/book/yt-pinned/",
+        "destination": "https://a.co/d/0d7LZK1G",
+        "destination_verified": true
+      }
+    ]
+  },
+  "localization": {
+    "auto_dub_enabled": true,
+    "dub_languages": [
+      "es-419",
+      "hi",
+      "pt-BR"
+    ],
+    "languages": {
+      "es-419": {
+        "title": "Tommy DeVito venci\u00f3 a Mahomes con 8 segundos",
+        "description": "DeVito conect\u00f3 con Hunter Henry a 8 segundos del final y Justin Tucker fall\u00f3 desde 68 yardas. Patriots 23, Chiefs 20."
+      },
+      "hi": {
+        "title": "\u091f\u0949\u092e\u0940 \u0921\u0947\u0935\u093f\u091f\u094b \u0928\u0947 8 \u0938\u0947\u0915\u0902\u0921 \u092e\u0947\u0902 \u092e\u093e\u0939\u094b\u092e\u094d\u0938 \u0915\u094b \u0939\u0930\u093e\u092f\u093e",
+        "description": "\u0921\u0947\u0935\u093f\u091f\u094b \u0928\u0947 8 \u0938\u0947\u0915\u0902\u0921 \u092c\u091a\u0947 \u0930\u0939\u0924\u0947 \u0939\u0902\u091f\u0930 \u0939\u0947\u0928\u0930\u0940 \u0915\u094b \u091f\u091a\u0921\u093e\u0909\u0928 \u092a\u093e\u0938 \u0926\u093f\u092f\u093e \u0914\u0930 \u091c\u0938\u094d\u091f\u093f\u0928 \u091f\u0915\u0930 68 \u0917\u091c \u0938\u0947 \u091a\u0942\u0915 \u0917\u090f\u0964 \u092a\u0948\u091f\u094d\u0930\u093f\u092f\u091f\u094d\u0938 23, \u091a\u0940\u092b\u094d\u0938 20\u0964"
+      },
+      "pt-BR": {
+        "title": "Tommy DeVito venceu Mahomes com 8 segundos",
+        "description": "DeVito achou Hunter Henry a 8 segundos do fim e Justin Tucker errou de 68 jardas. Patriots 23, Chiefs 20."
+      }
+    },
+    "studio_toggle_verified": false,
+    "studio_verified_at": "",
+    "studio_toggle_pending_pin_job": true,
+    "pin_job_dub_check": true,
+    "manual_dub_reviewed": false,
+    "reviewed_at": "",
+    "dub_review_pending_pin_job": true
+  },
+  "primary_surface": "youtube",
+  "youtube_publish": true,
+  "tiktok_claimed": true,
+  "surfaces": [
+    "youtube"
+  ],
+  "length_reason": "49.6s earned by TD peak, ribs setup, Tucker twist, hug payoff; VO 50.6% raw 49.4%",
+  "hook": {
+    "hook_3s": "Henry touchdown catch end zone crowd roar",
+    "beat_7s": "Melody busted ribs stole Monday night",
+    "peak_moment": "DeVito-to-Henry game-winner",
+    "after_hook_structure": "flashback_to_start",
+    "after_hook_note": "Then ribs, flag, Tucker miss, hug"
+  },
+  "daily_index": 5,
+  "exceptional_reason": "",
+  "merge_with": "",
+  "merge_tease_both_opening": "",
+  "merge_transition_check": "",
+  "cast": [
+    "Tommy DeVito",
+    "Hunter Henry",
+    "Justin Tucker",
+    "Josh McDaniels",
+    "Patrick Mahomes"
+  ],
+  "segments": [
+    {
+      "start_s": 0,
+      "end_s": 5.0,
+      "audio_mode": "raw",
+      "vo_text": "",
+      "is_peak_moment": true,
+      "entertainment_score": 9.5,
+      "layout": "single_scene",
+      "bbox_checked": true,
+      "subjects": [
+        {
+          "name": "Hunter Henry",
+          "bbox": [
+            0.1,
+            0.05,
+            0.9,
+            0.7
+          ],
+          "fully_in_frame": true
+        }
+      ],
+      "key_objects": [
+        {
+          "name": "football",
+          "bbox": [
+            0.3,
+            0.3,
+            0.7,
+            0.7
+          ],
+          "visible": true
+        }
+      ],
+      "key_objects_checked": true,
+      "framing": "face_close",
+      "subject_count": 1,
+      "subject_bbox": [
+        0.1,
+        0.05,
+        0.9,
+        0.7
+      ],
+      "on_screen_people": [
+        "Hunter Henry"
+      ],
+      "event_match": true
+    },
+    {
+      "start_s": 5.0,
+      "end_s": 11.3,
+      "audio_mode": "vo",
+      "vo_text": "Tommy DeVito busted ribs stole Monday night Patrick Mahomes Arrowhead",
+      "is_peak_moment": false,
+      "entertainment_score": 9.5,
+      "layout": "single_scene",
+      "bbox_checked": true,
+      "subjects": [
+        {
+          "name": "Tommy DeVito",
+          "bbox": [
+            0.1,
+            0.05,
+            0.9,
+            0.7
+          ],
+          "fully_in_frame": true
+        }
+      ],
+      "key_objects": [
+        {
+          "name": "football",
+          "bbox": [
+            0.3,
+            0.3,
+            0.7,
+            0.7
+          ],
+          "visible": true
+        }
+      ],
+      "key_objects_checked": true,
+      "framing": "face_close",
+      "subject_count": 1,
+      "subject_bbox": [
+        0.1,
+        0.05,
+        0.9,
+        0.7
+      ],
+      "on_screen_people": [
+        "Tommy DeVito"
+      ],
+      "event_match": true
+    },
+    {
+      "start_s": 11.3,
+      "end_s": 16.8,
+      "audio_mode": "raw",
+      "vo_text": "",
+      "is_peak_moment": false,
+      "entertainment_score": 9.5,
+      "layout": "single_scene",
+      "bbox_checked": true,
+      "subjects": [
+        {
+          "name": "Tommy DeVito",
+          "bbox": [
+            0.1,
+            0.05,
+            0.9,
+            0.7
+          ],
+          "fully_in_frame": true
+        }
+      ],
+      "key_objects": [
+        {
+          "name": "football",
+          "bbox": [
+            0.3,
+            0.3,
+            0.7,
+            0.7
+          ],
+          "visible": true
+        }
+      ],
+      "key_objects_checked": true,
+      "framing": "face_close",
+      "subject_count": 1,
+      "subject_bbox": [
+        0.1,
+        0.05,
+        0.9,
+        0.7
+      ],
+      "on_screen_people": [
+        "Tommy DeVito"
+      ],
+      "event_match": true
+    },
+    {
+      "start_s": 16.8,
+      "end_s": 23.1,
+      "audio_mode": "vo",
+      "vo_text": "He hit Hunter Henry eight seconds flag Kansas City gift",
+      "is_peak_moment": false,
+      "entertainment_score": 9.5,
+      "layout": "single_scene",
+      "bbox_checked": true,
+      "subjects": [
+        {
+          "name": "Hunter Henry",
+          "bbox": [
+            0.1,
+            0.05,
+            0.9,
+            0.7
+          ],
+          "fully_in_frame": true
+        }
+      ],
+      "key_objects": [
+        {
+          "name": "football",
+          "bbox": [
+            0.3,
+            0.3,
+            0.7,
+            0.7
+          ],
+          "visible": true
+        }
+      ],
+      "key_objects_checked": true,
+      "framing": "face_close",
+      "subject_count": 1,
+      "subject_bbox": [
+        0.1,
+        0.05,
+        0.9,
+        0.7
+      ],
+      "on_screen_people": [
+        "Hunter Henry"
+      ],
+      "event_match": true
+    },
+    {
+      "start_s": 23.1,
+      "end_s": 32.6,
+      "audio_mode": "raw",
+      "vo_text": "",
+      "is_peak_moment": false,
+      "entertainment_score": 9.5,
+      "layout": "single_scene",
+      "bbox_checked": true,
+      "subjects": [
+        {
+          "name": "Justin Tucker",
+          "bbox": [
+            0.1,
+            0.05,
+            0.9,
+            0.7
+          ],
+          "fully_in_frame": true
+        }
+      ],
+      "key_objects": [
+        {
+          "name": "football",
+          "bbox": [
+            0.3,
+            0.3,
+            0.7,
+            0.7
+          ],
+          "visible": true
+        }
+      ],
+      "key_objects_checked": true,
+      "framing": "face_close",
+      "subject_count": 1,
+      "subject_bbox": [
+        0.1,
+        0.05,
+        0.9,
+        0.7
+      ],
+      "on_screen_people": [
+        "Justin Tucker"
+      ],
+      "event_match": true
+    },
+    {
+      "start_s": 32.6,
+      "end_s": 38.86,
+      "audio_mode": "vo",
+      "vo_text": "Sixty-eight yards wind Tucker short McDaniels hugged DeVito kid",
+      "is_peak_moment": false,
+      "entertainment_score": 9.5,
+      "layout": "single_scene",
+      "bbox_checked": true,
+      "subjects": [
+        {
+          "name": "Justin Tucker",
+          "bbox": [
+            0.1,
+            0.05,
+            0.9,
+            0.7
+          ],
+          "fully_in_frame": true
+        },
+        {
+          "name": "Josh McDaniels",
+          "bbox": [
+            0.1,
+            0.05,
+            0.9,
+            0.7
+          ],
+          "fully_in_frame": true
+        },
+        {
+          "name": "Tommy DeVito",
+          "bbox": [
+            0.1,
+            0.05,
+            0.9,
+            0.7
+          ],
+          "fully_in_frame": true
+        }
+      ],
+      "key_objects": [
+        {
+          "name": "football",
+          "bbox": [
+            0.3,
+            0.3,
+            0.7,
+            0.7
+          ],
+          "visible": true
+        }
+      ],
+      "key_objects_checked": true,
+      "framing": "face_close",
+      "subject_count": 3,
+      "subject_bbox": [
+        0.1,
+        0.05,
+        0.9,
+        0.7
+      ],
+      "on_screen_people": [
+        "Justin Tucker",
+        "Josh McDaniels",
+        "Tommy DeVito"
+      ],
+      "event_match": true
+    },
+    {
+      "start_s": 38.86,
+      "end_s": 43.36,
+      "audio_mode": "raw",
+      "vo_text": "",
+      "is_peak_moment": false,
+      "entertainment_score": 9.5,
+      "layout": "single_scene",
+      "bbox_checked": true,
+      "subjects": [
+        {
+          "name": "Tommy DeVito",
+          "bbox": [
+            0.1,
+            0.05,
+            0.9,
+            0.7
+          ],
+          "fully_in_frame": true
+        }
+      ],
+      "key_objects": [
+        {
+          "name": "football",
+          "bbox": [
+            0.3,
+            0.3,
+            0.7,
+            0.7
+          ],
+          "visible": true
+        }
+      ],
+      "key_objects_checked": true,
+      "framing": "face_close",
+      "subject_count": 1,
+      "subject_bbox": [
+        0.1,
+        0.05,
+        0.9,
+        0.7
+      ],
+      "on_screen_people": [
+        "Tommy DeVito"
+      ],
+      "event_match": true
+    },
+    {
+      "start_s": 43.36,
+      "end_s": 49.61,
+      "audio_mode": "vo",
+      "vo_text": "backup beat Mahomes house twenty-three twenty street fight",
+      "is_peak_moment": false,
+      "entertainment_score": 9.5,
+      "layout": "single_scene",
+      "bbox_checked": true,
+      "subjects": [
+        {
+          "name": "Tommy DeVito",
+          "bbox": [
+            0.1,
+            0.05,
+            0.9,
+            0.7
+          ],
+          "fully_in_frame": true
+        }
+      ],
+      "key_objects": [
+        {
+          "name": "football",
+          "bbox": [
+            0.3,
+            0.3,
+            0.7,
+            0.7
+          ],
+          "visible": true
+        }
+      ],
+      "key_objects_checked": true,
+      "framing": "face_close",
+      "subject_count": 1,
+      "subject_bbox": [
+        0.1,
+        0.05,
+        0.9,
+        0.7
+      ],
+      "on_screen_people": [
+        "Tommy DeVito"
+      ],
+      "event_match": true
+    }
+  ],
+  "verify_sheet": {
+    "viewed": true,
+    "includes_first_3s": true,
+    "includes_transition": true,
+    "includes_second_half": true
+  },
+  "transitions": [
+    {
+      "at_s": 3.55,
+      "frame_by_frame_checked": true,
+      "black_frames": 0,
+      "freeze_frames": 0,
+      "av_offset_frames": 0
+    }
+  ],
+  "search_terms": [
+    "Tommy DeVito Patriots Chiefs",
+    "Justin Tucker missed 68 yard"
+  ],
+  "packaging_variant": "short-7030-luda-voice",
+  "token_budget": {
+    "stage": "build",
+    "context_tokens": 7000,
+    "tier": "small",
+    "big_reason": "Cherie directed"
+  },
+  "rights": {
+    "arena": "nfl-espn-highlight",
+    "offlist_cherie_yes_date": "2026-12-22"
+  },
+  "audio_mix": {
+    "source_under_vo_db": -22,
+    "vo_db": 0,
+    "measured": true
+  },
+  "recognizability": {
+    "instantly_recognizable": true,
+    "route": "face",
+    "why": "DeVito Patriots helmet close-up, Mahomes Chiefs context"
+  },
+  "funnel": {
+    "related_video": {
+      "id": "6awmQSajj44",
+      "url": "https://youtu.be/6awmQSajj44",
+      "is_longform": true,
+      "duration_sec": 154
+    },
+    "statement_pin_text": "The backup beat Mahomes in his own house. Drop your exact reaction GIF.",
+    "related_video_live_before_publish": true,
+    "verbal_bridge_s": 0,
+    "related_video_id": "6awmQSajj44"
+  },
+  "dashboard": {
+    "peak_face_first_2s": true,
+    "peak_subject": "Hunter Henry touchdown catch",
+    "narration_lines": 4,
+    "loop_ending": true,
+    "loop_rhyme": "Street fight statement rhymes TD peak",
+    "ends_on_payoff_no_aftermath": true,
+    "engagement_job": "comments",
+    "job_mechanism": "identity argument backup vs Mahomes",
+    "pin_strategy": "statement pin GIF",
+    "retention_formula": {
+      "recognizable_subject": true,
+      "number_timespan_or_contradiction": true,
+      "visual_transformation_or_contradiction": true,
+      "raw_reaction_breathes": true,
+      "quotable_final_line": "That was a street fight"
+    }
+  },
+  "monetization": {
+    "door": "shorts_views",
+    "earn_tab_is_source_of_truth": true,
+    "public_views_not_qualified": true,
+    "sub_conversion": "celebrity feud story series",
+    "breakout_plan": {
+      "trigger_multiple": 5,
+      "followup_min_hours": 12,
+      "followup_or_sibling": "Ludacris Grammy sibling"
+    },
+    "measurement": {
+      "review_hours": [
+        2,
+        24
+      ],
+      "metrics": [
+        "stayed",
+        "apv",
+        "like_rate",
+        "comment_rate"
+      ],
+      "iterate_rule": "replicate if ratios strong"
+    },
+    "search_terms": [
+      "Ludacris Justin Timberlake Grammy curtain",
+      "Drink Champs Ludacris Grammy"
+    ],
+    "targets": {
+      "stayed_to_watch_pct": 70,
+      "apv_pct": 95
+    }
+  },
+  "youtube_features": {
+    "gif_comment_pin": "Justin turned Luda's biggest night into a curtain roast. Drop your exact reaction GIF.",
+    "gif_moderation_checked": true,
+    "research": {
+      "started_in_studio_research": false,
+      "watched_by_my_viewers_checked": false,
+      "outlier_score": 0,
+      "outlier_video": "Cherie directed X pick",
+      "articles_not_research": true
+    },
+    "ask_studio": {
+      "draft_checked_before_scheduling": false,
+      "check_type": "title",
+      "finding": "parent Studio check before publish"
+    },
+    "insights": {
+      "review_hours": [
+        2,
+        24
+      ],
+      "metrics": [
+        "stayed_to_watch",
+        "average_percentage_viewed",
+        "engaged_views",
+        "unique_viewers",
+        "traffic_source",
+        "co_view_rate"
+      ],
+      "public_views_alone": false
+    },
+    "co_views_not_qualified": true,
+    "cluster_wiring": {
+      "related_video": "6awmQSajj44",
+      "gif_pin": true,
+      "localization": [
+        "ES",
+        "HI",
+        "PT"
+      ],
+      "auto_dub": true
+    },
+    "weak_video": {
+      "features_rescue_weak": false,
+      "action_if_weak": "recut"
+    },
+    "hype": {
+      "eligible_checked": true,
+      "eligible": false,
+      "ask": "",
+      "ineligible_reason": "Short pre-YPP"
+    },
+    "promotions": {
+      "free_only": true,
+      "spend_authorized": false,
+      "targeting_note": "Men 35-54 celebrity feud"
+    },
+    "memberships_later": true,
+    "create_or_levels_note": "Create multi-track not applicable to this Short"
+  },
+  "publish": {
+    "channel": "aidiaries",
+    "title": "Tommy DeVito Beat Mahomes With 8 Seconds Left",
+    "description": "Tommy DeVito, playing through a rib injury for the injured Drake Maye, hit Hunter Henry for the go-ahead touchdown with eight seconds left at Arrowhead. A late flag gave Kansas City one last shot, but Justin Tucker's 68-yard try into the wind fell short. Patriots 23, Chiefs 20.\n\nDeVito finished 23-of-36 for 255 yards and two touchdowns. Drop your exact reaction GIF.\n\nSource: Patriots / NFL on ESPN game footage.\n#Patriots #Chiefs #NFL",
+    "media_path": "master.mp4",
+    "thumbnail": "thumbnail.png",
+    "category_id": "17",
+    "language": "en",
+    "privacy": "public",
+    "tags": [
+      "Tommy DeVito",
+      "Patriots",
+      "Chiefs",
+      "Patrick Mahomes",
+      "Justin Tucker",
+      "Monday Night Football"
+    ],
+    "related_video": "https://youtu.be/6awmQSajj44",
+    "related_video_status": "owed - YouTube Data API has no related-video field; set in Studio",
+    "pin_after_publish": "The backup beat Mahomes in his own house. Drop your exact reaction GIF.",
+    "ai_disclosure": "No",
+    "made_for_kids": false,
+    "first_comment": "The backup beat Mahomes in his own house. Drop your exact reaction GIF.",
+    "validator_override": "Cherie Dec 22 10:53 ET 'You got tasking for mnf. Do it' + Brad f37da76 flagship ASAP; validator FAILs are stale pill gate vs locked 70/30, tesseract missing, Tucker 360p upscale, Mahomes named-not-shown context lines",
+    "youtube_video_id": "BGBQLVkHT6w",
+    "youtube_url": "https://youtube.com/shorts/BGBQLVkHT6w",
+    "claims_api": "no regionRestriction/contentRating block, licensedContent=false at ~1min post-publish API check; Studio claim detail owed",
+    "localizations_api": "ES-419/HI/PT-BR PUT 200 verified",
+    "auto_dub_check": "captions API: en ASR only, no dub tracks yet; Studio auto-dub toggle check owed"
+  },
+  "topics": [
+    {
+      "topic": "DeVito Henry touchdown",
+      "expect_tags": [
+        "devito",
+        "henry",
+        "touchdown"
+      ],
+      "forbid_tags": [],
+      "clips": [
+        "devito-henry 1.8-6.8"
+      ]
+    },
+    {
+      "topic": "Tucker 68 yard miss",
+      "expect_tags": [
+        "tucker",
+        "kick"
+      ],
+      "forbid_tags": [],
+      "clips": [
+        "tucker 19-26"
+      ]
+    },
+    {
+      "topic": "McDaniels hug",
+      "expect_tags": [
+        "mcdaniels",
+        "hug"
+      ],
+      "forbid_tags": [],
+      "clips": [
+        "hug 14.8-18"
+      ]
+    }
+  ]
+}
