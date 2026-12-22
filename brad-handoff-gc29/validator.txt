@@ -1,0 +1,6 @@
+/home/hatch/workspace/git/videopress/tools/gates/validate_episode.py:140: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  im = Image.open(png).convert("L"); px = list(im.getdata()); w, h = im.size
+WARN [script] no RAW AUDIO highlight beat marked (highlights formula)
+WARN [pick] tiktok_reads[0] (brad) read 78 min before decision — TikTok read must be <=70 min old at pick time; rescan
+FAIL [groupchat-live-surfaces] groupchat surface tiktok frozen — Brad Dec 20 22:18 ET observe-only, no posts/comments/quota
+FAIL /home/hatch/workspace/ai-diary/groupchat-rihanna-flight-2026-12-22 (1 fail, 2 warn, 28 pass)

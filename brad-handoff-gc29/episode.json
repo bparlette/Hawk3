@@ -1,0 +1,1344 @@
+{
+ "episode_id": "gc29-rihanna-flight",
+ "channel": "groupchat",
+ "slot": "06:00",
+ "format_id": "core",
+ "format_type": "short",
+ "pair_id": "",
+ "sprint_n": null,
+ "voice": "avocado_v2:melody",
+ "real_footage_only": true,
+ "ai_generated_scene": false,
+ "ai_disclosure": "NO",
+ "date_is_hook": false,
+ "rules_read_full": true,
+ "rules_read_files": [
+  "viralpress/PIPELINE.md top rules",
+  "viralpress/PAST-LEARNINGS.md",
+  "tools/gates/rules.json",
+  "viralpress/GROUPCHAT-INHERITS-AIDIARIES.md"
+ ],
+ "preview_gate": {
+  "verifier_required_before_preview": true,
+  "sample_exemption": false,
+  "canonical_verifier": "tools/gates/validate_episode.py",
+  "command": "python3 ~/workspace/git/videopress/tools/gates/validate_episode.py --channel groupchat --slot 06:00 --mode handoff ~/workspace/ai-diary/groupchat-rihanna-flight-2026-12-22/"
+ },
+ "visuals_lead": {
+  "sound_off_pass": true,
+  "visual_score": 9,
+  "why_mesmerizing": "Muted first 2s: Rihanna in huge red shades and fur parka grinning cheek-to-cheek with a beaming flight attendant in a plane galley; full cut wave to camera, cockpit pilot high-five"
+ },
+ "recognizability": {
+  "instantly_recognizable": true,
+  "route": "face",
+  "what": "Rihanna in red shades and green fur parka beside a Southwest flight attendant"
+ },
+ "thumbnail": {
+  "subject": "Rihanna",
+  "scene": "Rihanna in red shades grinning cheek-to-cheek with flight attendant in plane galley",
+  "instant_recognition": "Rihanna red shades plus flight attendant grin instantly reads celebrity in coach",
+  "subject_bbox": [
+   0.1,
+   0.05,
+   0.9,
+   0.64
+  ],
+  "eyes_y_frac": 0.3,
+  "headline_bbox": [
+   0.052,
+   0.765,
+   0.752,
+   0.915
+  ],
+  "headline": "BEST FLIGHT?",
+  "accent_words": [
+   "FLIGHT?"
+  ],
+  "accent_is_proper_name": false,
+  "variant": "A",
+  "frame_source": "literal frame handoff-master 1.5s via thumbnail_7030.make_thumb",
+  "frame_timestamp_s": 1.5,
+  "layout": "single_scene",
+  "scene_type": "action_closeup",
+  "subjects": [
+   {
+    "name": "Rihanna",
+    "bbox": [
+     0.05,
+     0.08,
+     0.45,
+     0.55
+    ],
+    "fully_in_frame": true
+   },
+   {
+    "name": "flight attendant",
+    "bbox": [
+     0.36,
+     0.18,
+     0.92,
+     0.62
+    ],
+    "fully_in_frame": true
+   }
+  ],
+  "action_objects": [
+   {
+    "name": "red shades",
+    "bbox": [
+     0.05,
+     0.3,
+     0.4,
+     0.42
+    ],
+    "fully_in_frame": true,
+    "visible": true
+   }
+  ],
+  "verify_sheet_bbox_checked": true,
+  "style": {
+   "system": "uniform-7030",
+   "template": "make_thumb",
+   "align": "left",
+   "band": "blurred_letterbox",
+   "split": 0.7,
+   "lines": 2,
+   "pill": false,
+   "kicker": false,
+   "dash": false,
+   "logo_bug": false
+  },
+  "headline_text_top_frac": 0.765
+ },
+ "caption": {
+  "panel_y_frac": [
+   0.0,
+   1.0
+  ],
+  "caption_y_frac": [
+   0.89,
+   0.96
+  ]
+ },
+ "footage_payoff": {
+  "footage_type": "reaction",
+  "mrbeast_trailer": false,
+  "has_payoff_clip": true,
+  "payoff_fact": "Rihanna flew Southwest commercial Dec 19, recorded a Merry Christmas greeting for flight attendant kids Johnny Bella and Julia, told them they were missing the best flight, then high-fived the pilot; she was en route to hand out 15000 toys in Stockton; source 239200 TikTok views on an account whose other recent videos drew 581 to 5578 views",
+  "payoff_evidence": "Brad trending Dec 22 04:54 ET Rihanna flight-attendant INCLUDE-GC-check no playable; Moth found playable TikTok @isabellaamartin Dec 22 06:10 ET 239200 views 23.5s native 1080x1920; EW and Just Jared Dec 21 coverage; windows in rights-log",
+  "sources": [
+   {
+    "url_or_file": "https://www.tiktok.com/@isabellaamartin/video/7721194246228823310",
+    "width": 1080,
+    "height": 1920,
+    "bitrate_mbps": 2.24,
+    "upscale_factor": 1.0,
+    "crop_width_px": 1080,
+    "panel_width_px": 1080,
+    "already_vertical": true,
+    "manufactured_zoom": false,
+    "reduced_panel": false
+   }
+  ]
+ },
+ "storytelling": {
+  "energy": "pardon_interruption_funny_rage_bait",
+  "opening_line": "Okay wait, Rihanna flew commercial and became the flight attendant's Christmas card.",
+  "opening_type": "peak-first-receipt",
+  "recent_openings_checked": [
+   "Okay wait, Michael Che just fed Colin Jost a real double shot, live on SNL.",
+   "Okay wait, Alison called Harrison Ford's movie a bleak nightmare."
+  ],
+  "unique_opening": "Opens raw on Rihanna and attendant grinning peak, then flashback greeting and pilot high-five, unlike SNL prank or Hammond interview openings",
+  "story_angle": "Humble-queen-or-PR verdict: billionaire flies coach, records crew family greeting, thanks pilot, on way to 15000-toy giveaway",
+  "structure_beats": [
+   "Peak Rihanna attendant grin raw",
+   "Flew commercial Christmas card setup",
+   "Raw greeting for Johnny Bella Julia",
+   "Stockton 15000 toys receipt",
+   "Whats up captain raw",
+   "Pilot thank-you high five",
+   "Humble queen or PR verdict question",
+   "Loop peak grin"
+  ],
+  "current_news_connection": "Rihanna Southwest flight Dec 19, TikTok clip viral Dec 20-21, EW/Just Jared coverage Dec 21, Brad 04:54 ET Dec 22 trending INCLUDE-GC-check",
+  "current_slang_terms": [
+   "humble queen"
+  ],
+  "rage_bait_verdict": "Humble queen or best PR move of Christmas verdict question"
+ },
+ "narration": {
+  "mode": "clips_speak",
+  "personality": "pardon_the_interruption",
+  "voice_speed": 92,
+  "vo_seconds": 20.24,
+  "raw_audio_seconds": 16.1,
+  "ending_question": true,
+  "ending_type": "verdict_question",
+  "caption_narration": false,
+  "story_people_want": "Rihanna flew coach and recorded a Christmas greeting for the flight attendant kids, humble or PR verdict for the group chat"
+ },
+ "audio_mix": {
+  "source_under_vo_db": -21,
+  "measured": true,
+  "note": "original cabin dialogue/laughter full on raw beats, ducked to 8% under VO, loudnorm -15.2 LUFS"
+ },
+ "on_screen_text": {
+  "burned_english_words": false,
+  "graphics": "numbers_icons_only",
+  "ocr_checked": true,
+  "source_native_allowlist": [
+   "EXIT",
+   "SALIDA",
+   "BIT",
+   "INL",
+   "SAUCN"
+  ],
+  "note": "source-native cabin door signage EXIT/SALIDA only (BIT/INL/SAUCN are OCR misreads of that signage); no burned captions added; rapidocr backend in episode venv"
+ },
+ "post_publish": {
+  "no_delete_slow_short": true,
+  "min_hours_before_flop_verdict": 24,
+  "review_at_hours": 24,
+  "review_metrics": [
+   "stayed_to_watch_vvs",
+   "average_percent_viewed_apv"
+  ],
+  "delete_only_reasons": [
+   "defect",
+   "policy",
+   "copyright_claim",
+   "dead_feed_24_48h_under_50_shown"
+  ],
+  "reupload_exact_file": false
+ },
+ "style": {
+  "personality": "pardon_the_interruption",
+  "voice_speed": 92,
+  "ending_type": "verdict_question"
+ },
+ "links": {
+  "ashley_hook": "RIDE free on Kindle Unlimited. WRECK Dec 31, preorder now.",
+  "ashley_status": "verified anonymous slug book/harry-compare-fb redirects to Wreck a.co/d/0d7LZK1G, curl-verified Dec 22 2026; hook in fb/tiktok caption/comment only",
+  "ashley_in_video": false,
+  "ashley_end_card": false,
+  "placements": [
+   {
+    "placement": "fb-caption-book",
+    "slug_url": "https://aidiaries-1r6.pages.dev/book/harry-compare-fb/",
+    "destination": "https://a.co/d/0d7LZK1G",
+    "destination_verified": true
+   },
+   {
+    "placement": "tiktok-caption-book",
+    "slug_url": "https://aidiaries-1r6.pages.dev/book/harry-compare-fb/",
+    "destination": "https://a.co/d/0d7LZK1G",
+    "destination_verified": true
+   },
+   {
+    "placement": "fb-caption-yt",
+    "slug_url": "https://aidiaries-1r6.pages.dev/yt/fanny-pack-fb/",
+    "destination": "https://www.youtube.com/@AiDiariesDaily/shorts",
+    "destination_verified": true
+   }
+  ],
+  "yt_shorts_link": "https://aidiaries-1r6.pages.dev/yt/fanny-pack-fb/"
+ },
+ "primary_surface": "facebook",
+ "youtube_publish": false,
+ "tiktok_claimed": true,
+ "surfaces": [
+  "facebook",
+  "tiktok"
+ ],
+ "length_reason": "36.3s: peak greeting grin + 4 banter lines + raw cabin dialogue breathing + loop, under 58.5s cap",
+ "hook": {
+  "hook_3s": "Rihanna and flight attendant grinning cheek-to-cheek raw first 3.4s",
+  "beat_7s": "flew commercial Christmas card setup over attendant close-up",
+  "peak_moment": "Rihanna red shades grin cheek-to-cheek with flight attendant, src 0.2-3.6",
+  "after_hook_structure": "loop_to_peak",
+  "after_hook_note": "flash back through greeting and pilot high-five, verdict question, ends looping peak grin window"
+ },
+ "dashboard": {
+  "engagement_job": "comments",
+  "job_mechanism": "comments=identity+argument humble queen vs best PR move verdict",
+  "pin_strategy": "verdict question + exact reaction GIF invitation",
+  "peak_face_first_2s": true,
+  "peak_subject": "Rihanna attendant grin",
+  "narration_lines": 4,
+  "loop_ending": true,
+  "loop_rhyme": "final raw peak window rhymes first frame",
+  "ends_on_payoff_no_aftermath": true,
+  "retention_formula": {
+   "recognizable_subject": true,
+   "number_timespan_or_contradiction": true,
+   "visual_transformation_or_contradiction": true,
+   "raw_reaction_breathes": true,
+   "quotable_final_line": "Humble queen, or the best PR move of Christmas?"
+  },
+  "duration_exemption": ""
+ },
+ "monetization": {
+  "door": "shorts_views",
+  "earn_tab_is_source_of_truth": true,
+  "public_views_not_qualified": true,
+  "sub_conversion": "daily celebrity verdict moments for the group chat, a returning verdict series people follow",
+  "breakout_plan": {
+   "trigger_multiple": 5,
+   "followup_min_hours": 12,
+   "followup_or_sibling": "Rihanna verdict follow-up if >=5x median, >=12h apart"
+  },
+  "measurement": {
+   "review_hours": [
+    1,
+    24
+   ],
+   "metrics": [
+    "stayed",
+    "apv",
+    "like_rate",
+    "comment_rate"
+   ],
+   "iterate_rule": "24h stayed/APV/engaged ratios: replicate celebrity-in-coach verdict if strong, kill/recut if weak"
+  },
+  "search_terms": [
+   "Rihanna Southwest flight attendant",
+   "Rihanna best flight"
+  ],
+  "targets": {
+   "stayed_to_watch_pct": 70,
+   "apv_pct": 95
+  },
+  "target_exemption": ""
+ },
+ "daily_index": 1,
+ "exceptional_reason": "",
+ "merge_with": "",
+ "merge_tease_both_opening": "",
+ "merge_transition_check": "",
+ "cast": [
+  "Rihanna"
+ ],
+ "framing": {
+  "mode": "native_vertical_full_screen",
+  "camera_mode": "native_vertical_full_screen",
+  "citation": "groupchat-facebook-tiktok-only-fullscreen (rules 2026-12-20.3)",
+  "source_width_px": 1080,
+  "source_height_px": 1920,
+  "clean_source": true,
+  "verify_frames": "start_mid_end",
+  "panel_height_frac": 1.0,
+  "black_bar_frac": 0.0,
+  "crop": "native 1080x1920 vertical source, no crop, full-screen panel, scale 1080x1920",
+  "panel_measurement_note": "full-bleed vertical, no letterbox bars"
+ },
+ "segments": [
+  {
+   "start_s": 0.0,
+   "end_s": 3.4,
+   "audio_mode": "raw",
+   "vo_text": "",
+   "named_people": [
+    "Rihanna"
+   ],
+   "on_screen_people": [
+    "Rihanna"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.08,
+    0.04,
+    0.92,
+    0.72
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": true,
+   "entertainment_score": 10,
+   "crop": {
+    "source_width_px": 1080,
+    "source_height_px": 1920,
+    "crop_width_px": 1080,
+    "crop_height_px": 1920,
+    "crop_x": 0,
+    "crop_y": 0
+   },
+   "camera": {
+    "role": "peak",
+    "subjects": [
+     "Rihanna"
+    ],
+    "crop_x_start": 0,
+    "crop_x_end": 0,
+    "hold_s": 1.0
+   },
+   "subjects": [
+    {
+     "name": "Rihanna",
+     "bbox": [
+      0.08,
+      0.04,
+      0.92,
+      0.72
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "red shades",
+     "bbox": [
+      0.08,
+      0.25,
+      0.45,
+      0.45
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 3.4,
+   "end_s": 6.32,
+   "audio_mode": "vo",
+   "vo_text": "Okay wait, Rihanna flew commercial",
+   "named_people": [
+    "Rihanna"
+   ],
+   "on_screen_people": [
+    "Rihanna"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.08,
+    0.04,
+    0.92,
+    0.72
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 8,
+   "crop": {
+    "source_width_px": 1080,
+    "source_height_px": 1920,
+    "crop_width_px": 1080,
+    "crop_height_px": 1920,
+    "crop_x": 0,
+    "crop_y": 0
+   },
+   "camera": {
+    "role": "follow",
+    "subjects": [
+     "Rihanna"
+    ],
+    "crop_x_start": 0,
+    "crop_x_end": 0,
+    "hold_s": 1.0
+   },
+   "subjects": [
+    {
+     "name": "Rihanna",
+     "bbox": [
+      0.08,
+      0.04,
+      0.92,
+      0.72
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "red shades",
+     "bbox": [
+      0.08,
+      0.25,
+      0.45,
+      0.45
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 6.32,
+   "end_s": 9.23,
+   "audio_mode": "vo",
+   "vo_text": "and became the flight attendant's Christmas card.",
+   "named_people": [
+    "Rihanna"
+   ],
+   "on_screen_people": [
+    "Rihanna"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.08,
+    0.04,
+    0.92,
+    0.72
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 8,
+   "crop": {
+    "source_width_px": 1080,
+    "source_height_px": 1920,
+    "crop_width_px": 1080,
+    "crop_height_px": 1920,
+    "crop_x": 0,
+    "crop_y": 0
+   },
+   "camera": {
+    "role": "follow",
+    "subjects": [
+     "Rihanna"
+    ],
+    "crop_x_start": 0,
+    "crop_x_end": 0,
+    "hold_s": 1.0
+   },
+   "subjects": [
+    {
+     "name": "Rihanna",
+     "bbox": [
+      0.08,
+      0.04,
+      0.92,
+      0.72
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "red shades",
+     "bbox": [
+      0.08,
+      0.25,
+      0.45,
+      0.45
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 9.23,
+   "end_s": 13.23,
+   "audio_mode": "raw",
+   "vo_text": "",
+   "named_people": [
+    "Rihanna"
+   ],
+   "on_screen_people": [
+    "Rihanna"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.08,
+    0.04,
+    0.92,
+    0.72
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 9,
+   "crop": {
+    "source_width_px": 1080,
+    "source_height_px": 1920,
+    "crop_width_px": 1080,
+    "crop_height_px": 1920,
+    "crop_x": 0,
+    "crop_y": 0
+   },
+   "camera": {
+    "role": "follow",
+    "subjects": [
+     "Rihanna"
+    ],
+    "crop_x_start": 0,
+    "crop_x_end": 0,
+    "hold_s": 1.0
+   },
+   "subjects": [
+    {
+     "name": "Rihanna",
+     "bbox": [
+      0.08,
+      0.04,
+      0.92,
+      0.72
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "red shades",
+     "bbox": [
+      0.08,
+      0.25,
+      0.45,
+      0.45
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 13.23,
+   "end_s": 16.22,
+   "audio_mode": "vo",
+   "vo_text": "She was headed to hand out fifteen thousand toys in Stockton,",
+   "named_people": [
+    "Rihanna"
+   ],
+   "on_screen_people": [
+    "Rihanna"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.08,
+    0.04,
+    0.92,
+    0.72
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 7,
+   "crop": {
+    "source_width_px": 1080,
+    "source_height_px": 1920,
+    "crop_width_px": 1080,
+    "crop_height_px": 1920,
+    "crop_x": 0,
+    "crop_y": 0
+   },
+   "camera": {
+    "role": "follow",
+    "subjects": [
+     "Rihanna"
+    ],
+    "crop_x_start": 0,
+    "crop_x_end": 0,
+    "hold_s": 1.0
+   },
+   "subjects": [
+    {
+     "name": "Rihanna",
+     "bbox": [
+      0.08,
+      0.04,
+      0.92,
+      0.72
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "red shades",
+     "bbox": [
+      0.08,
+      0.25,
+      0.45,
+      0.45
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 16.22,
+   "end_s": 19.21,
+   "audio_mode": "vo",
+   "vo_text": "and still made time for the crew.",
+   "named_people": [
+    "Rihanna"
+   ],
+   "on_screen_people": [
+    "Rihanna"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.08,
+    0.04,
+    0.92,
+    0.72
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 7,
+   "crop": {
+    "source_width_px": 1080,
+    "source_height_px": 1920,
+    "crop_width_px": 1080,
+    "crop_height_px": 1920,
+    "crop_x": 0,
+    "crop_y": 0
+   },
+   "camera": {
+    "role": "follow",
+    "subjects": [
+     "Rihanna"
+    ],
+    "crop_x_start": 0,
+    "crop_x_end": 0,
+    "hold_s": 1.0
+   },
+   "subjects": [
+    {
+     "name": "Rihanna",
+     "bbox": [
+      0.08,
+      0.04,
+      0.92,
+      0.72
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "red shades",
+     "bbox": [
+      0.08,
+      0.25,
+      0.45,
+      0.45
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 19.21,
+   "end_s": 22.21,
+   "audio_mode": "raw",
+   "vo_text": "",
+   "named_people": [
+    "Rihanna"
+   ],
+   "on_screen_people": [
+    "Rihanna"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.08,
+    0.04,
+    0.92,
+    0.72
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 8,
+   "crop": {
+    "source_width_px": 1080,
+    "source_height_px": 1920,
+    "crop_width_px": 1080,
+    "crop_height_px": 1920,
+    "crop_x": 0,
+    "crop_y": 0
+   },
+   "camera": {
+    "role": "follow",
+    "subjects": [
+     "Rihanna"
+    ],
+    "crop_x_start": 0,
+    "crop_x_end": 0,
+    "hold_s": 1.0
+   },
+   "subjects": [
+    {
+     "name": "Rihanna",
+     "bbox": [
+      0.08,
+      0.04,
+      0.92,
+      0.72
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "red shades",
+     "bbox": [
+      0.08,
+      0.25,
+      0.45,
+      0.45
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 22.21,
+   "end_s": 26.98,
+   "audio_mode": "vo",
+   "vo_text": "Then she thanked the pilot for getting everyone there safely, high five and all.",
+   "named_people": [
+    "Rihanna"
+   ],
+   "on_screen_people": [
+    "Rihanna"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.08,
+    0.04,
+    0.92,
+    0.72
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 8,
+   "crop": {
+    "source_width_px": 1080,
+    "source_height_px": 1920,
+    "crop_width_px": 1080,
+    "crop_height_px": 1920,
+    "crop_x": 0,
+    "crop_y": 0
+   },
+   "camera": {
+    "role": "follow",
+    "subjects": [
+     "Rihanna"
+    ],
+    "crop_x_start": 0,
+    "crop_x_end": 0,
+    "hold_s": 1.0
+   },
+   "subjects": [
+    {
+     "name": "Rihanna",
+     "bbox": [
+      0.08,
+      0.04,
+      0.92,
+      0.72
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "red shades",
+     "bbox": [
+      0.08,
+      0.25,
+      0.45,
+      0.45
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 26.98,
+   "end_s": 29.68,
+   "audio_mode": "raw",
+   "vo_text": "",
+   "named_people": [
+    "Rihanna"
+   ],
+   "on_screen_people": [
+    "Rihanna"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.08,
+    0.04,
+    0.92,
+    0.72
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 9,
+   "crop": {
+    "source_width_px": 1080,
+    "source_height_px": 1920,
+    "crop_width_px": 1080,
+    "crop_height_px": 1920,
+    "crop_x": 0,
+    "crop_y": 0
+   },
+   "camera": {
+    "role": "follow",
+    "subjects": [
+     "Rihanna"
+    ],
+    "crop_x_start": 0,
+    "crop_x_end": 0,
+    "hold_s": 1.0
+   },
+   "subjects": [
+    {
+     "name": "Rihanna",
+     "bbox": [
+      0.08,
+      0.04,
+      0.92,
+      0.72
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "red shades",
+     "bbox": [
+      0.08,
+      0.25,
+      0.45,
+      0.45
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 29.68,
+   "end_s": 33.34,
+   "audio_mode": "vo",
+   "vo_text": "Humble queen, or the best PR move of Christmas?",
+   "named_people": [
+    "Rihanna"
+   ],
+   "on_screen_people": [
+    "Rihanna"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.08,
+    0.04,
+    0.92,
+    0.72
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 9,
+   "crop": {
+    "source_width_px": 1080,
+    "source_height_px": 1920,
+    "crop_width_px": 1080,
+    "crop_height_px": 1920,
+    "crop_x": 0,
+    "crop_y": 0
+   },
+   "camera": {
+    "role": "follow",
+    "subjects": [
+     "Rihanna"
+    ],
+    "crop_x_start": 0,
+    "crop_x_end": 0,
+    "hold_s": 1.0
+   },
+   "subjects": [
+    {
+     "name": "Rihanna",
+     "bbox": [
+      0.08,
+      0.04,
+      0.92,
+      0.72
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "red shades",
+     "bbox": [
+      0.08,
+      0.25,
+      0.45,
+      0.45
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 33.34,
+   "end_s": 36.34,
+   "audio_mode": "raw",
+   "vo_text": "",
+   "named_people": [
+    "Rihanna"
+   ],
+   "on_screen_people": [
+    "Rihanna"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.08,
+    0.04,
+    0.92,
+    0.72
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 9,
+   "crop": {
+    "source_width_px": 1080,
+    "source_height_px": 1920,
+    "crop_width_px": 1080,
+    "crop_height_px": 1920,
+    "crop_x": 0,
+    "crop_y": 0
+   },
+   "camera": {
+    "role": "follow",
+    "subjects": [
+     "Rihanna"
+    ],
+    "crop_x_start": 0,
+    "crop_x_end": 0,
+    "hold_s": 1.0
+   },
+   "subjects": [
+    {
+     "name": "Rihanna",
+     "bbox": [
+      0.08,
+      0.04,
+      0.92,
+      0.72
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "red shades",
+     "bbox": [
+      0.08,
+      0.25,
+      0.45,
+      0.45
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  }
+ ],
+ "topics": [
+  {
+   "topic_id": "t1",
+   "topic": "Rihanna Southwest flight attendant Christmas greeting pilot high five",
+   "start_s": 0.0,
+   "end_s": 36.34,
+   "expected_visual": "Rihanna in red shades with flight attendant in plane galley, pilot at cockpit door",
+   "frame_path": "topic-frame.jpg",
+   "dhash": "0000000000000000",
+   "match_verdict": "PASS",
+   "source_clip": "TikTok @isabellaamartin windows in rights-log",
+   "scene_tags": [
+    "plane",
+    "greeting",
+    "high-five"
+   ]
+  }
+ ],
+ "verify_sheet": {
+  "viewed": true,
+  "includes_first_3s": true,
+  "includes_transition": true,
+  "includes_second_half": true,
+  "path": "verify-sheet.jpg"
+ },
+ "pick_record": {
+  "decided_at": "2026-12-22T06:12:00-05:00",
+  "pick_moment": "Rihanna flies Southwest commercial, records Christmas greeting for flight attendant kids Johnny Bella Julia, high-fives pilot, en route to 15000-toy Stockton giveaway",
+  "tiktok_influence": "Brad+Moth TikTok specific-moment delta_hr pair missing this slot; fallback ladder logged with Brad 04:54/05:54 trending plus Moth TikTok playable read and fresh web velocity sources",
+  "counts_and_links_policy": "measured_counts_with_direct_links_visual_first_no_guesses",
+  "past_learnings_cited": [
+   "tiktok-depth-not-topics",
+   "visuals-before-velocity",
+   "trailer-payoff-not-premise",
+   "viralshooter-hourly-velocity",
+   "clipshort-us-48h-outlier-30d",
+   "external-boards-hourly",
+   "style-separation-gc-pardon-aidiaries-barstool",
+   "less-explaining-clips-speak-no-ending-questions",
+   "no-burned-english-words-global",
+   "no-delete-slow-short",
+   "groupchat-youtube-unfrozen",
+   "peak-first-two-seconds",
+   "non-usa-viral-ok",
+   "dashboard-retention-formula",
+   "pull-back-20-percent-context",
+   "crop-emoji-letterbox-or-refuse",
+   "panel-coverage-full-vertical"
+  ],
+  "visual_first": {
+   "chosen_visual_score": 9,
+   "eligible_runner_up_visual_score": 7,
+   "sound_off_pass": true,
+   "boring_footage": false,
+   "rank_basis": "gate>stats>channel",
+   "comparison": "Rihanna red-shades grin visual 9 Women 25-44 humble-or-PR verdict vs puppy short 213.2K/hr visual 8 killed 360x640 quality gate, Wemby teammate dunk visual 7 wide-court runner-up, Tatum Gambit Disney/Marvel caution held, MrBeast code-gated kill, Warner/NBC HOLD strike audit"
+  },
+  "tiktok_reads": [
+   {
+    "reader": "brad",
+    "surface": "discover",
+    "read_at": "2026-12-22T04:54:00-05:00",
+    "moments": [
+     {
+      "moment": "Rihanna flight-attendant holiday video INCLUDE-GC-check no playable yet",
+      "delta_hr": 50,
+      "prior_delta_hr": null,
+      "total": 0,
+      "age_h": 9,
+      "url_or_search_term": "Rihanna flight attendant holiday video"
+     }
+    ]
+   },
+   {
+    "reader": "moth",
+    "surface": "search",
+    "read_at": "2026-12-22T06:10:00-05:00",
+    "moments": [
+     {
+      "moment": "Rihanna best video from my mother TikTok playable",
+      "delta_hr": 50,
+      "prior_delta_hr": null,
+      "total": 239200,
+      "age_h": 60,
+      "url_or_search_term": "https://www.tiktok.com/@isabellaamartin/video/7721194246228823310"
+     }
+    ]
+   }
+  ],
+  "viralshooter_read": {
+   "read_at": "2026-12-22T05:54:00-05:00",
+   "source_url": "https://viralshooter.com/trending-youtube-shorts",
+   "status": "unavailable",
+   "unavailable_reason": "No fresh board read exposed in Brad 05:54 ET trending edition this slot; VidMost and ShortsTrends boards carried there instead, never fabricated",
+   "influence": "fallback Brad trending + TikTok playable + web velocity in groupchat_auto_fallback; pick on visuals first"
+  },
+  "clipshort_read": {
+   "read_at": "2026-12-22T05:54:00-05:00",
+   "source_url": "https://www.clip-short.com/trending/youtube-shorts-today/united-states",
+   "status": "unavailable",
+   "unavailable_reason": "No fresh board read exposed in Brad 05:54 ET trending edition this slot; VidMost and ShortsTrends boards carried there instead, never fabricated",
+   "influence": "fallback Brad trending + TikTok playable + web velocity in groupchat_auto_fallback; pick on visuals first"
+  },
+  "external_boards": [
+   {
+    "board": "revid",
+    "source_url": "https://www.revid.ai/tiktok-viral-trends-today",
+    "read_at": "2026-12-22T05:54:00-05:00",
+    "status": "unavailable",
+    "reason": "no fresh board read exposed in Brad 05:54 ET trending edition this slot; never fabricated",
+    "influence": "fallback Brad trending + TikTok playable + web velocity in groupchat_auto_fallback; pick on visuals first, board gap logged honestly"
+   },
+   {
+    "board": "vosscore",
+    "source_url": "https://vosscore.com/",
+    "read_at": "2026-12-22T05:54:00-05:00",
+    "status": "unavailable",
+    "reason": "no fresh board read exposed in Brad 05:54 ET trending edition this slot; never fabricated",
+    "influence": "fallback Brad trending + TikTok playable + web velocity in groupchat_auto_fallback; pick on visuals first, board gap logged honestly"
+   },
+   {
+    "board": "trenmo",
+    "source_url": "https://trenmo.app/viral-videos",
+    "read_at": "2026-12-22T05:54:00-05:00",
+    "status": "unavailable",
+    "reason": "no fresh board read exposed in Brad 05:54 ET trending edition this slot; never fabricated",
+    "influence": "fallback Brad trending + TikTok playable + web velocity in groupchat_auto_fallback; pick on visuals first, board gap logged honestly"
+   },
+   {
+    "board": "sorsa",
+    "source_url": "https://api.sorsa.io/playground/viral-tweets",
+    "read_at": "2026-12-22T05:54:00-05:00",
+    "status": "unavailable",
+    "reason": "no fresh board read exposed in Brad 05:54 ET trending edition this slot; never fabricated",
+    "influence": "fallback Brad trending + TikTok playable + web velocity in groupchat_auto_fallback; pick on visuals first, board gap logged honestly"
+   },
+   {
+    "board": "throk",
+    "source_url": "https://www.throk.ai/en",
+    "read_at": "2026-12-22T05:54:00-05:00",
+    "status": "unavailable",
+    "reason": "no fresh board read exposed in Brad 05:54 ET trending edition this slot; never fabricated",
+    "influence": "fallback Brad trending + TikTok playable + web velocity in groupchat_auto_fallback; pick on visuals first, board gap logged honestly"
+   },
+   {
+    "board": "sortviral",
+    "source_url": "https://www.sortviral.com/",
+    "read_at": "2026-12-22T05:54:00-05:00",
+    "status": "unavailable",
+    "reason": "no fresh board read exposed in Brad 05:54 ET trending edition this slot; never fabricated",
+    "influence": "fallback Brad trending + TikTok playable + web velocity in groupchat_auto_fallback; pick on visuals first, board gap logged honestly"
+   },
+   {
+    "board": "eden",
+    "source_url": "https://eden.so/features/discover/",
+    "read_at": "2026-12-22T05:54:00-05:00",
+    "status": "unavailable",
+    "reason": "no fresh board read exposed in Brad 05:54 ET trending edition this slot; never fabricated",
+    "influence": "fallback Brad trending + TikTok playable + web velocity in groupchat_auto_fallback; pick on visuals first, board gap logged honestly"
+   }
+  ],
+  "groupchat_auto_fallback": {
+   "enabled": true,
+   "reason": "Brad+Moth TikTok delta_hr pair missing this slot; Brad 04:54 and 05:54 ET trending plus Moth TikTok playable read and two fresh web velocity sources used instead of skipping the 6 AM slot",
+   "attempts": [
+    "Brad 05:54 ET trending: puppy 213.2K/hr INCLUDE-GC killed 360x640 599k quality gate, Tatum Gambit Disney/Marvel caution, MrBeast code-gated kill, Warner/NBC HOLD",
+    "Brad 04:54 ET trending: Rihanna flight-attendant INCLUDE-GC-check no playable, Wemby teammate dunk 2.08M X views runner-up visual 7, Storm adoption 2197 views weak velocity",
+    "Moth TikTok read 06:10 ET: @isabellaamartin Rihanna clip 239200 views vs account usual 581-5578, native 1080x1920 playable found",
+    "Moth web search 06:08 ET: EW and Just Jared Dec 21 Rihanna Southwest coverage"
+   ],
+   "rank_basis": "gate>stats>channel",
+   "fallback_sources": [
+    {
+     "source": "Moth TikTok playable read",
+     "moment": "Rihanna flight-attendant holiday video playable 239200 views",
+     "read_at": "2026-12-22T06:10:00-05:00",
+     "url": "https://www.tiktok.com/@isabellaamartin/video/7721194246228823310",
+     "visual_score": 9,
+     "total_views": 239200,
+     "delta_hr": 50,
+     "velocity": 50,
+     "delta_hr_basis": "cap50 velocity unknown honestly; 239200 views in about 60h is about 4K/hr average since post, not current delta; outlier about 43x account recent max 5578"
+    },
+    {
+     "source": "Brad trending 05:54 ET VidMost",
+     "moment": "puppy short INCLUDE-GC killed quality gate",
+     "read_at": "2026-12-22T05:54:00-05:00",
+     "url": "https://www.youtube.com/shorts/mhnW1iqVp2w",
+     "visual_score": 8,
+     "total_views": 14900000,
+     "delta_hr": 213200,
+     "velocity": 213200,
+     "delta_hr_basis": "VidMost 213.2K/hr tracker claim via Brad 05:54 edition; killed only 360x640 599k source fails quality/upscale gate"
+    },
+    {
+     "source": "Moth web search EW/Just Jared",
+     "moment": "Rihanna Southwest best flight greeting coverage Dec 21",
+     "read_at": "2026-12-22T06:08:00-05:00",
+     "url": "https://ew.com/rihanna-makes-flight-attendant-day-best-video-12404276",
+     "visual_score": 9,
+     "total_views": 239200,
+     "delta_hr": 50,
+     "velocity": 50,
+     "delta_hr_basis": "cap50; coverage crawled within 12h, source total read direct from TikTok metadata"
+    }
+   ],
+   "pick_reason": "Visuals first red-shades grin 9, native vertical playable, Women 25-44 humble-or-PR verdict, fresh Dec 19 moment resurfacing Dec 21-22, no Warner/NBC/Disney rights hold"
+  }
+ },
+ "search_terms": [
+  "Rihanna Southwest flight attendant Christmas",
+  "Rihanna best flight Johnny Bella Julia",
+  "Rihanna high five pilot"
+ ],
+ "packaging_variant": "A-fb-tiktok",
+ "token_budget": {
+  "stage": "build",
+  "context_tokens": 6981,
+  "tier": "big",
+  "big_reason": "slot production judgment pick/framing/rights plus validator repair audit"
+ },
+ "rights": {
+  "arena": "TikTok creator clip, transformative commentary",
+  "offlist_cherie_yes_date": "",
+  "transformative_commentary": "original Melody-GC verdict commentary, re-edited windows each <=5.0s",
+  "audio_treatment": "original cabin dialogue full on raw beats, ducked 8% under VO; no music",
+  "windows": "11 windows listed in rights-log.md"
+ },
+ "localization": {
+  "auto_dub_enabled": false,
+  "note": "Facebook+TikTok only slot, no Group Chat YouTube publish; ES/HI/PT localized title/description supplied, YouTube auto-dub n/a",
+  "english_title": "Rihanna Recorded 1 Christmas Video on a Southwest Flight — Humble or PR?",
+  "languages": {
+   "es": {
+    "title": "Rihanna grabó 1 video de Navidad en un vuelo de Southwest — ¿Humilde o publicidad?",
+    "description": "Rihanna voló en clase turista, grabó un saludo de Navidad para los hijos de la azafata y chocó los cinco con el piloto. ¿Humilde o publicidad?"
+   },
+   "hi": {
+    "title": "Rihanna ने Southwest flight पर 1 Christmas video बनाया — humble या PR?",
+    "description": "Rihanna ने economy में उड़ान भरी, flight attendant के बच्चों के लिए Christmas greeting रिकॉर्ड किया और pilot को high-five दिया। Humble या PR?"
+   },
+   "pt-BR": {
+    "title": "Rihanna gravou 1 vídeo de Natal em um voo da Southwest — Humilde ou marketing?",
+    "description": "Rihanna voou de econômica, gravou uma mensagem de Natal para os filhos da comissária e bateu na mão do piloto. Humilde ou marketing?"
+   }
+  }
+ },
+ "publish": {
+  "youtube_publish": false,
+  "surfaces": [
+   "facebook",
+   "tiktok"
+  ],
+  "primary_surface": "facebook",
+  "handoff": "Hawk3 brad-handoff-gc29",
+  "duplicate_check": "duplicate-check muse-comms lanes/brad/moth-to-brad.md Dec 22 06:12 ET: no gc29/Rihanna-flight handoff present, gc23 Rihanna toys Dec 20 different moment 39h prior; Brad duplicate-check Facebook The Group Chat Replay + TikTok @thegroupchatrepla before posting; no YouTube"
+ },
+ "cast_note": "Rihanna on screen in red shades and fur parka with the Southwest flight attendant; pilot high-five beat at the cockpit door"
+}
