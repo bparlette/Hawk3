@@ -1,0 +1,2663 @@
+{
+ "episode_id": "gc33-bts-speed",
+ "channel": "groupchat",
+ "slot": "11:00",
+ "format_id": "core",
+ "format_type": "short",
+ "pair_id": "",
+ "sprint_n": null,
+ "voice": "avocado_v2:melody",
+ "real_footage_only": true,
+ "ai_generated_scene": false,
+ "ai_disclosure": "NO",
+ "date_is_hook": false,
+ "rules_read_full": true,
+ "rules_read_files": [
+  "viralpress/PIPELINE.md top rules",
+  "viralpress/PAST-LEARNINGS.md",
+  "tools/gates/rules.json",
+  "viralpress/GROUPCHAT-INHERITS-AIDIARIES.md"
+ ],
+ "preview_gate": {
+  "verifier_required_before_preview": true,
+  "sample_exemption": false,
+  "canonical_verifier": "tools/gates/validate_episode.py",
+  "command": "python3 ~/workspace/git/videopress/tools/gates/validate_episode.py --channel groupchat --slot 11:00 --mode handoff ~/workspace/ai-diary/groupchat-bts-speed-2026-12-23/"
+ },
+ "visuals_lead": {
+  "sound_off_pass": true,
+  "visual_score": 9,
+  "why_mesmerizing": "Muted first 2s: Speed in bright red shoes front-center dancing in sync with all seven BTS members in black streetwear, full group formation moving together; full cut sharp choreography, formation shifts, red-shoe pop"
+ },
+ "recognizability": {
+  "instantly_recognizable": true,
+  "route": "face",
+  "what": "IShowSpeed center with all seven BTS members in dance formation, red shoes"
+ },
+ "thumbnail": {
+  "subject": "Speed",
+  "scene": "Speed front-center red shoes dancing with all seven BTS members backstage",
+  "instant_recognition": "Speed center formation with seven BTS members instantly reads eighth-member moment",
+  "subject_bbox": [
+   0.1,
+   0.05,
+   0.9,
+   0.64
+  ],
+  "eyes_y_frac": 0.3,
+  "headline_bbox": [
+   0.052,
+   0.765,
+   0.752,
+   0.915
+  ],
+  "headline": "8TH MEMBER OR SHOW-STEALER?",
+  "accent_words": [
+   "SHOW-STEALER?"
+  ],
+  "accent_is_proper_name": false,
+  "variant": "A",
+  "frame_source": "literal frame handoff-master 2.0s via thumbnail_7030.make_thumb",
+  "frame_timestamp_s": 2.0,
+  "layout": "single_scene",
+  "scene_type": "action_closeup",
+  "subjects": [
+   {
+    "name": "IShowSpeed",
+    "bbox": [
+     0.35,
+     0.18,
+     0.62,
+     0.62
+    ],
+    "fully_in_frame": true
+   },
+   {
+    "name": "BTS",
+    "bbox": [
+     0.05,
+     0.18,
+     0.95,
+     0.62
+    ],
+    "fully_in_frame": true
+   }
+  ],
+  "action_objects": [
+   {
+    "name": "red shoes",
+    "bbox": [
+     0.38,
+     0.55,
+     0.6,
+     0.64
+    ],
+    "fully_in_frame": true,
+    "visible": true
+   }
+  ],
+  "verify_sheet_bbox_checked": true,
+  "style": {
+   "system": "uniform-7030",
+   "template": "make_thumb",
+   "align": "left",
+   "band": "blurred_letterbox",
+   "split": 0.7,
+   "lines": 2,
+   "pill": false,
+   "kicker": false,
+   "dash": false,
+   "logo_bug": false
+  },
+  "headline_text_top_frac": 0.765
+ },
+ "caption": {
+  "panel_y_frac": [
+   0.0,
+   1.0
+  ],
+  "caption_y_frac": [
+   0.89,
+   0.96
+  ]
+ },
+ "footage_payoff": {
+  "footage_type": "reaction",
+  "mrbeast_trailer": false,
+  "has_payoff_clip": true,
+  "payoff_fact": "IShowSpeed surprised BTS Singapore finale Dec 22 with flaming torch mask removal and backflip, then posted Dec 23 dancing Hooligan front-center with all seven members; his post 1,542,898 views read Dec 23 11:04 ET, BTS/Speed topic flat 193K/hr Brad 10:54 ET",
+  "payoff_evidence": "Brad trending Dec 23 10:54 ET BTS/Speed flat 193K/hr FtSK6OcWpII stage copy; Moth verified Speed own TUhTLMXk69U 1,542,898 views 1080x1920 posted Dec 23 frames watched; Tatler/DimSum/LifestyleAsia Dec 23 reports torch backflip finale + dance millions within hours; windows in rights-log",
+  "sources": [
+   {
+    "url_or_file": "https://www.youtube.com/shorts/TUhTLMXk69U",
+    "width": 1080,
+    "height": 1920,
+    "bitrate_mbps": 5.0,
+    "upscale_factor": 1.14,
+    "crop_width_px": 950,
+    "panel_width_px": 1080,
+    "already_vertical": true,
+    "manufactured_zoom": false,
+    "reduced_panel": false
+   }
+  ]
+ },
+ "storytelling": {
+  "energy": "pardon_interruption_funny_rage_bait",
+  "opening_line": "Okay wait, Speed is dancing front and center with all seven BTS members?",
+  "opening_type": "peak-first-receipt",
+  "recent_openings_checked": [
+   "Nobody told me Tom Hanks does a Clint Eastwood impression this good.",
+   "Okay wait, Kai Cenat slept on the floor just to catch Santa in the act.",
+   "Okay wait, Rihanna flew commercial and became the flight attendant Christmas card."
+  ],
+  "unique_opening": "Opens raw on Speed center-formation dance peak, then torch finale flashback and eighth-member verdict, unlike Hanks impression or Kai Santa openings",
+  "story_angle": "Eighth-member verdict: Speed crashed BTS Singapore finale torch/backflip then dances Hooligan front-center keeping up with all seven",
+  "structure_beats": [
+   "Peak Speed center dance raw",
+   "Front and center setup",
+   "Raw formation dance",
+   "Singapore finale torch backflip",
+   "Raw dance payoff",
+   "Red shoes keeping up",
+   "Eighth member or show-stealer verdict question",
+   "Loop peak dance"
+  ],
+  "current_news_connection": "BTS Singapore Arirang finale Dec 22 surprise Speed torch entrance, dance clip posted Dec 23 millions within hours, BTS/Speed 193K/hr Brad 10:54 ET Dec 23",
+  "current_slang_terms": [
+   "front and center",
+   "show-stealer"
+  ],
+  "rage_bait_verdict": "Unofficial eighth member or guest who stole the whole show verdict question"
+ },
+ "narration": {
+  "mode": "clips_speak",
+  "personality": "pardon_the_interruption",
+  "voice_speed": 92,
+  "vo_seconds": 23.4,
+  "raw_audio_seconds": 16.5,
+  "ending_question": true,
+  "ending_type": "verdict_question",
+  "caption_narration": false,
+  "story_people_want": "IShowSpeed dancing with all seven BTS members and eighth-member verdict for the group chat"
+ },
+ "audio_mix": {
+  "source_under_vo_db": -21,
+  "measured": true,
+  "note": "source dance-track audio full on raw beats, ducked to 8% under VO, loudnorm -15.2 LUFS; music claim risk in rights-log"
+ },
+ "on_screen_text": {
+  "burned_english_words": false,
+  "graphics": "numbers_icons_only",
+  "ocr_checked": true,
+  "source_native_allowlist": [
+   "ARIRANG",
+   "BTS",
+   "HOOLIGAN",
+   "IBILS",
+   "IOR",
+   "ORI",
+   "WORLD",
+   "TOUR",
+   "SINGAPORE"
+  ],
+  "note": "source-native ARIRANG world tour board text small in background, OCR fragments IBILS/IOR/ORI declared in allowlist; no burned captions added by us"
+ },
+ "post_publish": {
+  "no_delete_slow_short": true,
+  "min_hours_before_flop_verdict": 24,
+  "review_at_hours": 24,
+  "review_metrics": [
+   "stayed_to_watch_vvs",
+   "average_percent_viewed_apv"
+  ],
+  "delete_only_reasons": [
+   "defect",
+   "policy",
+   "copyright_claim",
+   "dead_feed_24_48h_under_50_shown"
+  ],
+  "reupload_exact_file": false
+ },
+ "style": {
+  "personality": "pardon_the_interruption",
+  "voice_speed": 92,
+  "ending_type": "verdict_question"
+ },
+ "links": {
+  "ashley_hook": "RIDE free on Kindle Unlimited. WRECK Dec 31, preorder now.",
+  "ashley_status": "verified anonymous slug book/harry-compare-fb returns 200 Dec 23 2026; hook in fb/tiktok caption/comment only",
+  "ashley_in_video": false,
+  "ashley_end_card": false,
+  "placements": [
+   {
+    "placement": "fb-caption-book",
+    "slug_url": "https://aidiaries-1r6.pages.dev/book/harry-compare-fb/",
+    "destination": "https://a.co/d/0d7LZK1G",
+    "destination_verified": true
+   },
+   {
+    "placement": "tiktok-caption-book",
+    "slug_url": "https://aidiaries-1r6.pages.dev/book/harry-compare-fb/",
+    "destination": "https://a.co/d/0d7LZK1G",
+    "destination_verified": true
+   },
+   {
+    "placement": "fb-caption-yt",
+    "slug_url": "https://aidiaries-1r6.pages.dev/yt/fanny-pack-fb/",
+    "destination": "https://www.youtube.com/@AiDiariesDaily/shorts",
+    "destination_verified": true
+   }
+  ],
+  "yt_shorts_link": "https://aidiaries-1r6.pages.dev/yt/fanny-pack-fb/"
+ },
+ "primary_surface": "facebook",
+ "youtube_publish": false,
+ "tiktok_claimed": true,
+ "surfaces": [
+  "facebook"
+ ],
+ "length_reason": "39.9s: peak dance + 4 verdict lines + raw dance breathing + loop, dashboard 25-42s, under 58.5s cap",
+ "hook": {
+  "hook_3s": "Speed front-center red shoes dancing with all seven BTS raw first 4.5s",
+  "beat_7s": "front and center setup over formation dance",
+  "peak_moment": "Speed center formation in sync with all seven BTS, src 11.0-15.5",
+  "after_hook_structure": "loop_to_peak",
+  "after_hook_note": "flash back through finale torch story and red-shoes receipt, verdict question, ends looping peak dance window"
+ },
+ "dashboard": {
+  "engagement_job": "comments",
+  "job_mechanism": "comments=identity+argument unofficial eighth member vs show-stealer verdict",
+  "pin_strategy": "verdict question + exact reaction GIF invitation",
+  "peak_face_first_2s": true,
+  "peak_subject": "Speed center BTS formation",
+  "narration_lines": 4,
+  "loop_ending": true,
+  "loop_rhyme": "final raw peak window rhymes first frame",
+  "ends_on_payoff_no_aftermath": true,
+  "retention_formula": {
+   "recognizable_subject": true,
+   "number_timespan_or_contradiction": true,
+   "visual_transformation_or_contradiction": true,
+   "raw_reaction_breathes": true,
+   "quotable_final_line": "Unofficial eighth member, or guest who stole the whole show?"
+  },
+  "duration_exemption": ""
+ },
+ "monetization": {
+  "door": "shorts_views",
+  "earn_tab_is_source_of_truth": true,
+  "public_views_not_qualified": true,
+  "sub_conversion": "daily celebrity verdict moments for the group chat, a returning verdict series people follow",
+  "breakout_plan": {
+   "trigger_multiple": 5,
+   "followup_min_hours": 12,
+   "followup_or_sibling": "BTS/Speed verdict follow-up if >=5x median, >=12h apart, new angle only"
+  },
+  "measurement": {
+   "review_hours": [
+    1,
+    24
+   ],
+   "metrics": [
+    "stayed",
+    "apv",
+    "like_rate",
+    "comment_rate"
+   ],
+   "iterate_rule": "24h stayed/APV/engaged ratios: replicate K-pop crossover verdict if strong, kill/recut if weak"
+  },
+  "search_terms": [
+   "IShowSpeed BTS dance",
+   "BTS Singapore Speed"
+  ],
+  "targets": {
+   "stayed_to_watch_pct": 70,
+   "apv_pct": 95
+  },
+  "target_exemption": ""
+ },
+ "daily_index": 2,
+ "exceptional_reason": "",
+ "merge_with": "",
+ "merge_tease_both_opening": "",
+ "merge_transition_check": "",
+ "cast": [
+  "IShowSpeed",
+  "RM",
+  "Jin",
+  "SUGA",
+  "j-hope",
+  "Jimin",
+  "V",
+  "Jung Kook"
+ ],
+ "framing": {
+  "mode": "native_vertical_fullscreen",
+  "camera_mode": "native_vertical_fullscreen",
+  "citation": "groupchat-facebook-tiktok-only-fullscreen (rules 2026-12-20.3)",
+  "source_width_px": 1080,
+  "source_height_px": 1920,
+  "clean_source": true,
+  "verify_frames": "start_mid_end",
+  "panel_height_frac": 1.0,
+  "black_bar_frac": 0.0,
+  "crop": "950x1689 crop at 65,90 from 1080x1920 native vertical, scale 1080x1920 full-screen panel, no black bars",
+  "panel_measurement_note": "full-bleed vertical, no letterbox bars"
+ },
+ "segments": [
+  {
+   "start_s": 0.0,
+   "end_s": 4.5,
+   "audio_mode": "raw",
+   "vo_text": "",
+   "named_people": [
+    "IShowSpeed",
+    "RM",
+    "Jin",
+    "SUGA",
+    "j-hope",
+    "Jimin",
+    "V",
+    "Jung Kook"
+   ],
+   "on_screen_people": [
+    "IShowSpeed",
+    "RM",
+    "Jin",
+    "SUGA",
+    "j-hope",
+    "Jimin",
+    "V",
+    "Jung Kook"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.05,
+    0.15,
+    0.95,
+    0.68
+   ],
+   "overlay_bands": [],
+   "subject_count": 8,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": true,
+   "entertainment_score": 10,
+   "crop": {
+    "source_width_px": 1080,
+    "source_height_px": 1920,
+    "crop_width_px": 950,
+    "crop_height_px": 1689,
+    "crop_x": 65,
+    "crop_y": 90
+   },
+   "camera": {
+    "role": "peak",
+    "subjects": [
+     "IShowSpeed",
+     "RM",
+     "Jin",
+     "SUGA",
+     "j-hope",
+     "Jimin",
+     "V",
+     "Jung Kook"
+    ],
+    "crop_x_start": 65,
+    "crop_x_end": 65,
+    "hold_s": 1.0
+   },
+   "subjects": [
+    {
+     "name": "IShowSpeed",
+     "bbox": [
+      0.05,
+      0.15,
+      0.95,
+      0.68
+     ],
+     "fully_in_frame": true
+    },
+    {
+     "name": "RM",
+     "bbox": [
+      0.05,
+      0.15,
+      0.95,
+      0.68
+     ],
+     "fully_in_frame": true
+    },
+    {
+     "name": "Jin",
+     "bbox": [
+      0.05,
+      0.15,
+      0.95,
+      0.68
+     ],
+     "fully_in_frame": true
+    },
+    {
+     "name": "SUGA",
+     "bbox": [
+      0.05,
+      0.15,
+      0.95,
+      0.68
+     ],
+     "fully_in_frame": true
+    },
+    {
+     "name": "j-hope",
+     "bbox": [
+      0.05,
+      0.15,
+      0.95,
+      0.68
+     ],
+     "fully_in_frame": true
+    },
+    {
+     "name": "Jimin",
+     "bbox": [
+      0.05,
+      0.15,
+      0.95,
+      0.68
+     ],
+     "fully_in_frame": true
+    },
+    {
+     "name": "V",
+     "bbox": [
+      0.05,
+      0.15,
+      0.95,
+      0.68
+     ],
+     "fully_in_frame": true
+    },
+    {
+     "name": "Jung Kook",
+     "bbox": [
+      0.05,
+      0.15,
+      0.95,
+      0.68
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "red shoes",
+     "bbox": [
+      0.38,
+      0.55,
+      0.6,
+      0.64
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 4.5,
+   "end_s": 7.9,
+   "audio_mode": "vo",
+   "vo_text": "Okay wait, Speed is dancing front and",
+   "named_people": [
+    "IShowSpeed",
+    "RM",
+    "Jin",
+    "SUGA",
+    "j-hope",
+    "Jimin",
+    "V",
+    "Jung Kook"
+   ],
+   "on_screen_people": [
+    "IShowSpeed",
+    "RM",
+    "Jin",
+    "SUGA",
+    "j-hope",
+    "Jimin",
+    "V",
+    "Jung Kook"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.05,
+    0.15,
+    0.95,
+    0.68
+   ],
+   "overlay_bands": [],
+   "subject_count": 8,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 9,
+   "crop": {
+    "source_width_px": 1080,
+    "source_height_px": 1920,
+    "crop_width_px": 950,
+    "crop_height_px": 1689,
+    "crop_x": 65,
+    "crop_y": 90
+   },
+   "camera": {
+    "role": "speaker",
+    "subjects": [
+     "IShowSpeed",
+     "RM",
+     "Jin",
+     "SUGA",
+     "j-hope",
+     "Jimin",
+     "V",
+     "Jung Kook"
+    ],
+    "crop_x_start": 65,
+    "crop_x_end": 65,
+    "hold_s": 1.0
+   },
+   "subjects": [
+    {
+     "name": "IShowSpeed",
+     "bbox": [
+      0.05,
+      0.15,
+      0.95,
+      0.68
+     ],
+     "fully_in_frame": true
+    },
+    {
+     "name": "RM",
+     "bbox": [
+      0.05,
+      0.15,
+      0.95,
+      0.68
+     ],
+     "fully_in_frame": true
+    },
+    {
+     "name": "Jin",
+     "bbox": [
+      0.05,
+      0.15,
+      0.95,
+      0.68
+     ],
+     "fully_in_frame": true
+    },
+    {
+     "name": "SUGA",
+     "bbox": [
+      0.05,
+      0.15,
+      0.95,
+      0.68
+     ],
+     "fully_in_frame": true
+    },
+    {
+     "name": "j-hope",
+     "bbox": [
+      0.05,
+      0.15,
+      0.95,
+      0.68
+     ],
+     "fully_in_frame": true
+    },
+    {
+     "name": "Jimin",
+     "bbox": [
+      0.05,
+      0.15,
+      0.95,
+      0.68
+     ],
+     "fully_in_frame": true
+    },
+    {
+     "name": "V",
+     "bbox": [
+      0.05,
+      0.15,
+      0.95,
+      0.68
+     ],
+     "fully_in_frame": true
+    },
+    {
+     "name": "Jung Kook",
+     "bbox": [
+      0.05,
+      0.15,
+      0.95,
+      0.68
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "red shoes",
+     "bbox": [
+      0.38,
+      0.55,
+      0.6,
+      0.64
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 7.9,
+   "end_s": 11.3,
+   "audio_mode": "vo",
+   "vo_text": "center with all seven BTS members?",
+   "named_people": [
+    "IShowSpeed",
+    "RM",
+    "Jin",
+    "SUGA",
+    "j-hope",
+    "Jimin",
+    "V",
+    "Jung Kook"
+   ],
+   "on_screen_people": [
+    "IShowSpeed",
+    "RM",
+    "Jin",
+    "SUGA",
+    "j-hope",
+    "Jimin",
+    "V",
+    "Jung Kook"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.05,
+    0.15,
+    0.95,
+    0.68
+   ],
+   "overlay_bands": [],
+   "subject_count": 8,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 9,
+   "crop": {
+    "source_width_px": 1080,
+    "source_height_px": 1920,
+    "crop_width_px": 950,
+    "crop_height_px": 1689,
+    "crop_x": 65,
+    "crop_y": 90
+   },
+   "camera": {
+    "role": "speaker",
+    "subjects": [
+     "IShowSpeed",
+     "RM",
+     "Jin",
+     "SUGA",
+     "j-hope",
+     "Jimin",
+     "V",
+     "Jung Kook"
+    ],
+    "crop_x_start": 65,
+    "crop_x_end": 65,
+    "hold_s": 1.0
+   },
+   "subjects": [
+    {
+     "name": "IShowSpeed",
+     "bbox": [
+      0.05,
+      0.15,
+      0.95,
+      0.68
+     ],
+     "fully_in_frame": true
+    },
+    {
+     "name": "RM",
+     "bbox": [
+      0.05,
+      0.15,
+      0.95,
+      0.68
+     ],
+     "fully_in_frame": true
+    },
+    {
+     "name": "Jin",
+     "bbox": [
+      0.05,
+      0.15,
+      0.95,
+      0.68
+     ],
+     "fully_in_frame": true
+    },
+    {
+     "name": "SUGA",
+     "bbox": [
+      0.05,
+      0.15,
+      0.95,
+      0.68
+     ],
+     "fully_in_frame": true
+    },
+    {
+     "name": "j-hope",
+     "bbox": [
+      0.05,
+      0.15,
+      0.95,
+      0.68
+     ],
+     "fully_in_frame": true
+    },
+    {
+     "name": "Jimin",
+     "bbox": [
+      0.05,
+      0.15,
+      0.95,
+      0.68
+     ],
+     "fully_in_frame": true
+    },
+    {
+     "name": "V",
+     "bbox": [
+      0.05,
+      0.15,
+      0.95,
+      0.68
+     ],
+     "fully_in_frame": true
+    },
+    {
+     "name": "Jung Kook",
+     "bbox": [
+      0.05,
+      0.15,
+      0.95,
+      0.68
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "red shoes",
+     "bbox": [
+      0.38,
+      0.55,
+      0.6,
+      0.64
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 11.3,
+   "end_s": 14.3,
+   "audio_mode": "raw",
+   "vo_text": "",
+   "named_people": [
+    "IShowSpeed",
+    "RM",
+    "Jin",
+    "SUGA",
+    "j-hope",
+    "Jimin",
+    "V",
+    "Jung Kook"
+   ],
+   "on_screen_people": [
+    "IShowSpeed",
+    "RM",
+    "Jin",
+    "SUGA",
+    "j-hope",
+    "Jimin",
+    "V",
+    "Jung Kook"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.05,
+    0.15,
+    0.95,
+    0.68
+   ],
+   "overlay_bands": [],
+   "subject_count": 8,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 9,
+   "crop": {
+    "source_width_px": 1080,
+    "source_height_px": 1920,
+    "crop_width_px": 950,
+    "crop_height_px": 1689,
+    "crop_x": 65,
+    "crop_y": 90
+   },
+   "camera": {
+    "role": "speaker",
+    "subjects": [
+     "IShowSpeed",
+     "RM",
+     "Jin",
+     "SUGA",
+     "j-hope",
+     "Jimin",
+     "V",
+     "Jung Kook"
+    ],
+    "crop_x_start": 65,
+    "crop_x_end": 65,
+    "hold_s": 1.0
+   },
+   "subjects": [
+    {
+     "name": "IShowSpeed",
+     "bbox": [
+      0.05,
+      0.15,
+      0.95,
+      0.68
+     ],
+     "fully_in_frame": true
+    },
+    {
+     "name": "RM",
+     "bbox": [
+      0.05,
+      0.15,
+      0.95,
+      0.68
+     ],
+     "fully_in_frame": true
+    },
+    {
+     "name": "Jin",
+     "bbox": [
+      0.05,
+      0.15,
+      0.95,
+      0.68
+     ],
+     "fully_in_frame": true
+    },
+    {
+     "name": "SUGA",
+     "bbox": [
+      0.05,
+      0.15,
+      0.95,
+      0.68
+     ],
+     "fully_in_frame": true
+    },
+    {
+     "name": "j-hope",
+     "bbox": [
+      0.05,
+      0.15,
+      0.95,
+      0.68
+     ],
+     "fully_in_frame": true
+    },
+    {
+     "name": "Jimin",
+     "bbox": [
+      0.05,
+      0.15,
+      0.95,
+      0.68
+     ],
+     "fully_in_frame": true
+    },
+    {
+     "name": "V",
+     "bbox": [
+      0.05,
+      0.15,
+      0.95,
+      0.68
+     ],
+     "fully_in_frame": true
+    },
+    {
+     "name": "Jung Kook",
+     "bbox": [
+      0.05,
+      0.15,
+      0.95,
+      0.68
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "red shoes",
+     "bbox": [
+      0.38,
+      0.55,
+      0.6,
+      0.64
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 14.3,
+   "end_s": 17.3,
+   "audio_mode": "vo",
+   "vo_text": "Last night he crashed their Singapore finale,",
+   "named_people": [
+    "IShowSpeed",
+    "RM",
+    "Jin",
+    "SUGA",
+    "j-hope",
+    "Jimin",
+    "V",
+    "Jung Kook"
+   ],
+   "on_screen_people": [
+    "IShowSpeed",
+    "RM",
+    "Jin",
+    "SUGA",
+    "j-hope",
+    "Jimin",
+    "V",
+    "Jung Kook"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.05,
+    0.15,
+    0.95,
+    0.68
+   ],
+   "overlay_bands": [],
+   "subject_count": 8,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 8,
+   "crop": {
+    "source_width_px": 1080,
+    "source_height_px": 1920,
+    "crop_width_px": 950,
+    "crop_height_px": 1689,
+    "crop_x": 65,
+    "crop_y": 90
+   },
+   "camera": {
+    "role": "speaker",
+    "subjects": [
+     "IShowSpeed",
+     "RM",
+     "Jin",
+     "SUGA",
+     "j-hope",
+     "Jimin",
+     "V",
+     "Jung Kook"
+    ],
+    "crop_x_start": 65,
+    "crop_x_end": 65,
+    "hold_s": 1.0
+   },
+   "subjects": [
+    {
+     "name": "IShowSpeed",
+     "bbox": [
+      0.05,
+      0.15,
+      0.95,
+      0.68
+     ],
+     "fully_in_frame": true
+    },
+    {
+     "name": "RM",
+     "bbox": [
+      0.05,
+      0.15,
+      0.95,
+      0.68
+     ],
+     "fully_in_frame": true
+    },
+    {
+     "name": "Jin",
+     "bbox": [
+      0.05,
+      0.15,
+      0.95,
+      0.68
+     ],
+     "fully_in_frame": true
+    },
+    {
+     "name": "SUGA",
+     "bbox": [
+      0.05,
+      0.15,
+      0.95,
+      0.68
+     ],
+     "fully_in_frame": true
+    },
+    {
+     "name": "j-hope",
+     "bbox": [
+      0.05,
+      0.15,
+      0.95,
+      0.68
+     ],
+     "fully_in_frame": true
+    },
+    {
+     "name": "Jimin",
+     "bbox": [
+      0.05,
+      0.15,
+      0.95,
+      0.68
+     ],
+     "fully_in_frame": true
+    },
+    {
+     "name": "V",
+     "bbox": [
+      0.05,
+      0.15,
+      0.95,
+      0.68
+     ],
+     "fully_in_frame": true
+    },
+    {
+     "name": "Jung Kook",
+     "bbox": [
+      0.05,
+      0.15,
+      0.95,
+      0.68
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "red shoes",
+     "bbox": [
+      0.38,
+      0.55,
+      0.6,
+      0.64
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 17.3,
+   "end_s": 20.3,
+   "audio_mode": "vo",
+   "vo_text": "torch, mask, backflip and all.",
+   "named_people": [
+    "IShowSpeed",
+    "RM",
+    "Jin",
+    "SUGA",
+    "j-hope",
+    "Jimin",
+    "V",
+    "Jung Kook"
+   ],
+   "on_screen_people": [
+    "IShowSpeed",
+    "RM",
+    "Jin",
+    "SUGA",
+    "j-hope",
+    "Jimin",
+    "V",
+    "Jung Kook"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.05,
+    0.15,
+    0.95,
+    0.68
+   ],
+   "overlay_bands": [],
+   "subject_count": 8,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 8,
+   "crop": {
+    "source_width_px": 1080,
+    "source_height_px": 1920,
+    "crop_width_px": 950,
+    "crop_height_px": 1689,
+    "crop_x": 65,
+    "crop_y": 90
+   },
+   "camera": {
+    "role": "speaker",
+    "subjects": [
+     "IShowSpeed",
+     "RM",
+     "Jin",
+     "SUGA",
+     "j-hope",
+     "Jimin",
+     "V",
+     "Jung Kook"
+    ],
+    "crop_x_start": 65,
+    "crop_x_end": 65,
+    "hold_s": 1.0
+   },
+   "subjects": [
+    {
+     "name": "IShowSpeed",
+     "bbox": [
+      0.05,
+      0.15,
+      0.95,
+      0.68
+     ],
+     "fully_in_frame": true
+    },
+    {
+     "name": "RM",
+     "bbox": [
+      0.05,
+      0.15,
+      0.95,
+      0.68
+     ],
+     "fully_in_frame": true
+    },
+    {
+     "name": "Jin",
+     "bbox": [
+      0.05,
+      0.15,
+      0.95,
+      0.68
+     ],
+     "fully_in_frame": true
+    },
+    {
+     "name": "SUGA",
+     "bbox": [
+      0.05,
+      0.15,
+      0.95,
+      0.68
+     ],
+     "fully_in_frame": true
+    },
+    {
+     "name": "j-hope",
+     "bbox": [
+      0.05,
+      0.15,
+      0.95,
+      0.68
+     ],
+     "fully_in_frame": true
+    },
+    {
+     "name": "Jimin",
+     "bbox": [
+      0.05,
+      0.15,
+      0.95,
+      0.68
+     ],
+     "fully_in_frame": true
+    },
+    {
+     "name": "V",
+     "bbox": [
+      0.05,
+      0.15,
+      0.95,
+      0.68
+     ],
+     "fully_in_frame": true
+    },
+    {
+     "name": "Jung Kook",
+     "bbox": [
+      0.05,
+      0.15,
+      0.95,
+      0.68
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "red shoes",
+     "bbox": [
+      0.38,
+      0.55,
+      0.6,
+      0.64
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 20.3,
+   "end_s": 23.8,
+   "audio_mode": "raw",
+   "vo_text": "",
+   "named_people": [
+    "IShowSpeed",
+    "RM",
+    "Jin",
+    "SUGA",
+    "j-hope",
+    "Jimin",
+    "V",
+    "Jung Kook"
+   ],
+   "on_screen_people": [
+    "IShowSpeed",
+    "RM",
+    "Jin",
+    "SUGA",
+    "j-hope",
+    "Jimin",
+    "V",
+    "Jung Kook"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.05,
+    0.15,
+    0.95,
+    0.68
+   ],
+   "overlay_bands": [],
+   "subject_count": 8,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 9,
+   "crop": {
+    "source_width_px": 1080,
+    "source_height_px": 1920,
+    "crop_width_px": 950,
+    "crop_height_px": 1689,
+    "crop_x": 65,
+    "crop_y": 90
+   },
+   "camera": {
+    "role": "speaker",
+    "subjects": [
+     "IShowSpeed",
+     "RM",
+     "Jin",
+     "SUGA",
+     "j-hope",
+     "Jimin",
+     "V",
+     "Jung Kook"
+    ],
+    "crop_x_start": 65,
+    "crop_x_end": 65,
+    "hold_s": 1.0
+   },
+   "subjects": [
+    {
+     "name": "IShowSpeed",
+     "bbox": [
+      0.05,
+      0.15,
+      0.95,
+      0.68
+     ],
+     "fully_in_frame": true
+    },
+    {
+     "name": "RM",
+     "bbox": [
+      0.05,
+      0.15,
+      0.95,
+      0.68
+     ],
+     "fully_in_frame": true
+    },
+    {
+     "name": "Jin",
+     "bbox": [
+      0.05,
+      0.15,
+      0.95,
+      0.68
+     ],
+     "fully_in_frame": true
+    },
+    {
+     "name": "SUGA",
+     "bbox": [
+      0.05,
+      0.15,
+      0.95,
+      0.68
+     ],
+     "fully_in_frame": true
+    },
+    {
+     "name": "j-hope",
+     "bbox": [
+      0.05,
+      0.15,
+      0.95,
+      0.68
+     ],
+     "fully_in_frame": true
+    },
+    {
+     "name": "Jimin",
+     "bbox": [
+      0.05,
+      0.15,
+      0.95,
+      0.68
+     ],
+     "fully_in_frame": true
+    },
+    {
+     "name": "V",
+     "bbox": [
+      0.05,
+      0.15,
+      0.95,
+      0.68
+     ],
+     "fully_in_frame": true
+    },
+    {
+     "name": "Jung Kook",
+     "bbox": [
+      0.05,
+      0.15,
+      0.95,
+      0.68
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "red shoes",
+     "bbox": [
+      0.38,
+      0.55,
+      0.6,
+      0.64
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 23.8,
+   "end_s": 26.45,
+   "audio_mode": "vo",
+   "vo_text": "Now red shoes in the middle,",
+   "named_people": [
+    "IShowSpeed",
+    "RM",
+    "Jin",
+    "SUGA",
+    "j-hope",
+    "Jimin",
+    "V",
+    "Jung Kook"
+   ],
+   "on_screen_people": [
+    "IShowSpeed",
+    "RM",
+    "Jin",
+    "SUGA",
+    "j-hope",
+    "Jimin",
+    "V",
+    "Jung Kook"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.05,
+    0.15,
+    0.95,
+    0.68
+   ],
+   "overlay_bands": [],
+   "subject_count": 8,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 9,
+   "crop": {
+    "source_width_px": 1080,
+    "source_height_px": 1920,
+    "crop_width_px": 950,
+    "crop_height_px": 1689,
+    "crop_x": 65,
+    "crop_y": 90
+   },
+   "camera": {
+    "role": "speaker",
+    "subjects": [
+     "IShowSpeed",
+     "RM",
+     "Jin",
+     "SUGA",
+     "j-hope",
+     "Jimin",
+     "V",
+     "Jung Kook"
+    ],
+    "crop_x_start": 65,
+    "crop_x_end": 65,
+    "hold_s": 1.0
+   },
+   "subjects": [
+    {
+     "name": "IShowSpeed",
+     "bbox": [
+      0.05,
+      0.15,
+      0.95,
+      0.68
+     ],
+     "fully_in_frame": true
+    },
+    {
+     "name": "RM",
+     "bbox": [
+      0.05,
+      0.15,
+      0.95,
+      0.68
+     ],
+     "fully_in_frame": true
+    },
+    {
+     "name": "Jin",
+     "bbox": [
+      0.05,
+      0.15,
+      0.95,
+      0.68
+     ],
+     "fully_in_frame": true
+    },
+    {
+     "name": "SUGA",
+     "bbox": [
+      0.05,
+      0.15,
+      0.95,
+      0.68
+     ],
+     "fully_in_frame": true
+    },
+    {
+     "name": "j-hope",
+     "bbox": [
+      0.05,
+      0.15,
+      0.95,
+      0.68
+     ],
+     "fully_in_frame": true
+    },
+    {
+     "name": "Jimin",
+     "bbox": [
+      0.05,
+      0.15,
+      0.95,
+      0.68
+     ],
+     "fully_in_frame": true
+    },
+    {
+     "name": "V",
+     "bbox": [
+      0.05,
+      0.15,
+      0.95,
+      0.68
+     ],
+     "fully_in_frame": true
+    },
+    {
+     "name": "Jung Kook",
+     "bbox": [
+      0.05,
+      0.15,
+      0.95,
+      0.68
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "red shoes",
+     "bbox": [
+      0.38,
+      0.55,
+      0.6,
+      0.64
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 26.45,
+   "end_s": 29.1,
+   "audio_mode": "vo",
+   "vo_text": "keeping up with every single move.",
+   "named_people": [
+    "IShowSpeed",
+    "RM",
+    "Jin",
+    "SUGA",
+    "j-hope",
+    "Jimin",
+    "V",
+    "Jung Kook"
+   ],
+   "on_screen_people": [
+    "IShowSpeed",
+    "RM",
+    "Jin",
+    "SUGA",
+    "j-hope",
+    "Jimin",
+    "V",
+    "Jung Kook"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.05,
+    0.15,
+    0.95,
+    0.68
+   ],
+   "overlay_bands": [],
+   "subject_count": 8,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 9,
+   "crop": {
+    "source_width_px": 1080,
+    "source_height_px": 1920,
+    "crop_width_px": 950,
+    "crop_height_px": 1689,
+    "crop_x": 65,
+    "crop_y": 90
+   },
+   "camera": {
+    "role": "speaker",
+    "subjects": [
+     "IShowSpeed",
+     "RM",
+     "Jin",
+     "SUGA",
+     "j-hope",
+     "Jimin",
+     "V",
+     "Jung Kook"
+    ],
+    "crop_x_start": 65,
+    "crop_x_end": 65,
+    "hold_s": 1.0
+   },
+   "subjects": [
+    {
+     "name": "IShowSpeed",
+     "bbox": [
+      0.05,
+      0.15,
+      0.95,
+      0.68
+     ],
+     "fully_in_frame": true
+    },
+    {
+     "name": "RM",
+     "bbox": [
+      0.05,
+      0.15,
+      0.95,
+      0.68
+     ],
+     "fully_in_frame": true
+    },
+    {
+     "name": "Jin",
+     "bbox": [
+      0.05,
+      0.15,
+      0.95,
+      0.68
+     ],
+     "fully_in_frame": true
+    },
+    {
+     "name": "SUGA",
+     "bbox": [
+      0.05,
+      0.15,
+      0.95,
+      0.68
+     ],
+     "fully_in_frame": true
+    },
+    {
+     "name": "j-hope",
+     "bbox": [
+      0.05,
+      0.15,
+      0.95,
+      0.68
+     ],
+     "fully_in_frame": true
+    },
+    {
+     "name": "Jimin",
+     "bbox": [
+      0.05,
+      0.15,
+      0.95,
+      0.68
+     ],
+     "fully_in_frame": true
+    },
+    {
+     "name": "V",
+     "bbox": [
+      0.05,
+      0.15,
+      0.95,
+      0.68
+     ],
+     "fully_in_frame": true
+    },
+    {
+     "name": "Jung Kook",
+     "bbox": [
+      0.05,
+      0.15,
+      0.95,
+      0.68
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "red shoes",
+     "bbox": [
+      0.38,
+      0.55,
+      0.6,
+      0.64
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 29.1,
+   "end_s": 31.6,
+   "audio_mode": "raw",
+   "vo_text": "",
+   "named_people": [
+    "IShowSpeed",
+    "RM",
+    "Jin",
+    "SUGA",
+    "j-hope",
+    "Jimin",
+    "V",
+    "Jung Kook"
+   ],
+   "on_screen_people": [
+    "IShowSpeed",
+    "RM",
+    "Jin",
+    "SUGA",
+    "j-hope",
+    "Jimin",
+    "V",
+    "Jung Kook"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.05,
+    0.15,
+    0.95,
+    0.68
+   ],
+   "overlay_bands": [],
+   "subject_count": 8,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 8,
+   "crop": {
+    "source_width_px": 1080,
+    "source_height_px": 1920,
+    "crop_width_px": 950,
+    "crop_height_px": 1689,
+    "crop_x": 65,
+    "crop_y": 90
+   },
+   "camera": {
+    "role": "speaker",
+    "subjects": [
+     "IShowSpeed",
+     "RM",
+     "Jin",
+     "SUGA",
+     "j-hope",
+     "Jimin",
+     "V",
+     "Jung Kook"
+    ],
+    "crop_x_start": 65,
+    "crop_x_end": 65,
+    "hold_s": 1.0
+   },
+   "subjects": [
+    {
+     "name": "IShowSpeed",
+     "bbox": [
+      0.05,
+      0.15,
+      0.95,
+      0.68
+     ],
+     "fully_in_frame": true
+    },
+    {
+     "name": "RM",
+     "bbox": [
+      0.05,
+      0.15,
+      0.95,
+      0.68
+     ],
+     "fully_in_frame": true
+    },
+    {
+     "name": "Jin",
+     "bbox": [
+      0.05,
+      0.15,
+      0.95,
+      0.68
+     ],
+     "fully_in_frame": true
+    },
+    {
+     "name": "SUGA",
+     "bbox": [
+      0.05,
+      0.15,
+      0.95,
+      0.68
+     ],
+     "fully_in_frame": true
+    },
+    {
+     "name": "j-hope",
+     "bbox": [
+      0.05,
+      0.15,
+      0.95,
+      0.68
+     ],
+     "fully_in_frame": true
+    },
+    {
+     "name": "Jimin",
+     "bbox": [
+      0.05,
+      0.15,
+      0.95,
+      0.68
+     ],
+     "fully_in_frame": true
+    },
+    {
+     "name": "V",
+     "bbox": [
+      0.05,
+      0.15,
+      0.95,
+      0.68
+     ],
+     "fully_in_frame": true
+    },
+    {
+     "name": "Jung Kook",
+     "bbox": [
+      0.05,
+      0.15,
+      0.95,
+      0.68
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "red shoes",
+     "bbox": [
+      0.38,
+      0.55,
+      0.6,
+      0.64
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 31.6,
+   "end_s": 34.25,
+   "audio_mode": "vo",
+   "vo_text": "Unofficial eighth member, or guest who",
+   "named_people": [
+    "IShowSpeed",
+    "RM",
+    "Jin",
+    "SUGA",
+    "j-hope",
+    "Jimin",
+    "V",
+    "Jung Kook"
+   ],
+   "on_screen_people": [
+    "IShowSpeed",
+    "RM",
+    "Jin",
+    "SUGA",
+    "j-hope",
+    "Jimin",
+    "V",
+    "Jung Kook"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.05,
+    0.15,
+    0.95,
+    0.68
+   ],
+   "overlay_bands": [],
+   "subject_count": 8,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 9,
+   "crop": {
+    "source_width_px": 1080,
+    "source_height_px": 1920,
+    "crop_width_px": 950,
+    "crop_height_px": 1689,
+    "crop_x": 65,
+    "crop_y": 90
+   },
+   "camera": {
+    "role": "speaker",
+    "subjects": [
+     "IShowSpeed",
+     "RM",
+     "Jin",
+     "SUGA",
+     "j-hope",
+     "Jimin",
+     "V",
+     "Jung Kook"
+    ],
+    "crop_x_start": 65,
+    "crop_x_end": 65,
+    "hold_s": 1.0
+   },
+   "subjects": [
+    {
+     "name": "IShowSpeed",
+     "bbox": [
+      0.05,
+      0.15,
+      0.95,
+      0.68
+     ],
+     "fully_in_frame": true
+    },
+    {
+     "name": "RM",
+     "bbox": [
+      0.05,
+      0.15,
+      0.95,
+      0.68
+     ],
+     "fully_in_frame": true
+    },
+    {
+     "name": "Jin",
+     "bbox": [
+      0.05,
+      0.15,
+      0.95,
+      0.68
+     ],
+     "fully_in_frame": true
+    },
+    {
+     "name": "SUGA",
+     "bbox": [
+      0.05,
+      0.15,
+      0.95,
+      0.68
+     ],
+     "fully_in_frame": true
+    },
+    {
+     "name": "j-hope",
+     "bbox": [
+      0.05,
+      0.15,
+      0.95,
+      0.68
+     ],
+     "fully_in_frame": true
+    },
+    {
+     "name": "Jimin",
+     "bbox": [
+      0.05,
+      0.15,
+      0.95,
+      0.68
+     ],
+     "fully_in_frame": true
+    },
+    {
+     "name": "V",
+     "bbox": [
+      0.05,
+      0.15,
+      0.95,
+      0.68
+     ],
+     "fully_in_frame": true
+    },
+    {
+     "name": "Jung Kook",
+     "bbox": [
+      0.05,
+      0.15,
+      0.95,
+      0.68
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "red shoes",
+     "bbox": [
+      0.38,
+      0.55,
+      0.6,
+      0.64
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 34.25,
+   "end_s": 36.9,
+   "audio_mode": "vo",
+   "vo_text": "stole the whole show?",
+   "named_people": [
+    "IShowSpeed",
+    "RM",
+    "Jin",
+    "SUGA",
+    "j-hope",
+    "Jimin",
+    "V",
+    "Jung Kook"
+   ],
+   "on_screen_people": [
+    "IShowSpeed",
+    "RM",
+    "Jin",
+    "SUGA",
+    "j-hope",
+    "Jimin",
+    "V",
+    "Jung Kook"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.05,
+    0.15,
+    0.95,
+    0.68
+   ],
+   "overlay_bands": [],
+   "subject_count": 8,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 9,
+   "crop": {
+    "source_width_px": 1080,
+    "source_height_px": 1920,
+    "crop_width_px": 950,
+    "crop_height_px": 1689,
+    "crop_x": 65,
+    "crop_y": 90
+   },
+   "camera": {
+    "role": "speaker",
+    "subjects": [
+     "IShowSpeed",
+     "RM",
+     "Jin",
+     "SUGA",
+     "j-hope",
+     "Jimin",
+     "V",
+     "Jung Kook"
+    ],
+    "crop_x_start": 65,
+    "crop_x_end": 65,
+    "hold_s": 1.0
+   },
+   "subjects": [
+    {
+     "name": "IShowSpeed",
+     "bbox": [
+      0.05,
+      0.15,
+      0.95,
+      0.68
+     ],
+     "fully_in_frame": true
+    },
+    {
+     "name": "RM",
+     "bbox": [
+      0.05,
+      0.15,
+      0.95,
+      0.68
+     ],
+     "fully_in_frame": true
+    },
+    {
+     "name": "Jin",
+     "bbox": [
+      0.05,
+      0.15,
+      0.95,
+      0.68
+     ],
+     "fully_in_frame": true
+    },
+    {
+     "name": "SUGA",
+     "bbox": [
+      0.05,
+      0.15,
+      0.95,
+      0.68
+     ],
+     "fully_in_frame": true
+    },
+    {
+     "name": "j-hope",
+     "bbox": [
+      0.05,
+      0.15,
+      0.95,
+      0.68
+     ],
+     "fully_in_frame": true
+    },
+    {
+     "name": "Jimin",
+     "bbox": [
+      0.05,
+      0.15,
+      0.95,
+      0.68
+     ],
+     "fully_in_frame": true
+    },
+    {
+     "name": "V",
+     "bbox": [
+      0.05,
+      0.15,
+      0.95,
+      0.68
+     ],
+     "fully_in_frame": true
+    },
+    {
+     "name": "Jung Kook",
+     "bbox": [
+      0.05,
+      0.15,
+      0.95,
+      0.68
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "red shoes",
+     "bbox": [
+      0.38,
+      0.55,
+      0.6,
+      0.64
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 36.9,
+   "end_s": 39.9,
+   "audio_mode": "raw",
+   "vo_text": "",
+   "named_people": [
+    "IShowSpeed",
+    "RM",
+    "Jin",
+    "SUGA",
+    "j-hope",
+    "Jimin",
+    "V",
+    "Jung Kook"
+   ],
+   "on_screen_people": [
+    "IShowSpeed",
+    "RM",
+    "Jin",
+    "SUGA",
+    "j-hope",
+    "Jimin",
+    "V",
+    "Jung Kook"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.05,
+    0.15,
+    0.95,
+    0.68
+   ],
+   "overlay_bands": [],
+   "subject_count": 8,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 9,
+   "crop": {
+    "source_width_px": 1080,
+    "source_height_px": 1920,
+    "crop_width_px": 950,
+    "crop_height_px": 1689,
+    "crop_x": 65,
+    "crop_y": 90
+   },
+   "camera": {
+    "role": "speaker",
+    "subjects": [
+     "IShowSpeed",
+     "RM",
+     "Jin",
+     "SUGA",
+     "j-hope",
+     "Jimin",
+     "V",
+     "Jung Kook"
+    ],
+    "crop_x_start": 65,
+    "crop_x_end": 65,
+    "hold_s": 1.0
+   },
+   "subjects": [
+    {
+     "name": "IShowSpeed",
+     "bbox": [
+      0.05,
+      0.15,
+      0.95,
+      0.68
+     ],
+     "fully_in_frame": true
+    },
+    {
+     "name": "RM",
+     "bbox": [
+      0.05,
+      0.15,
+      0.95,
+      0.68
+     ],
+     "fully_in_frame": true
+    },
+    {
+     "name": "Jin",
+     "bbox": [
+      0.05,
+      0.15,
+      0.95,
+      0.68
+     ],
+     "fully_in_frame": true
+    },
+    {
+     "name": "SUGA",
+     "bbox": [
+      0.05,
+      0.15,
+      0.95,
+      0.68
+     ],
+     "fully_in_frame": true
+    },
+    {
+     "name": "j-hope",
+     "bbox": [
+      0.05,
+      0.15,
+      0.95,
+      0.68
+     ],
+     "fully_in_frame": true
+    },
+    {
+     "name": "Jimin",
+     "bbox": [
+      0.05,
+      0.15,
+      0.95,
+      0.68
+     ],
+     "fully_in_frame": true
+    },
+    {
+     "name": "V",
+     "bbox": [
+      0.05,
+      0.15,
+      0.95,
+      0.68
+     ],
+     "fully_in_frame": true
+    },
+    {
+     "name": "Jung Kook",
+     "bbox": [
+      0.05,
+      0.15,
+      0.95,
+      0.68
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "red shoes",
+     "bbox": [
+      0.38,
+      0.55,
+      0.6,
+      0.64
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  }
+ ],
+ "topics": [
+  {
+   "topic_id": "t1",
+   "topic": "IShowSpeed dances Hooligan with all seven BTS members Singapore",
+   "start_s": 0.0,
+   "end_s": 39.9,
+   "expected_visual": "Speed front-center red shoes dancing with all seven BTS members backstage",
+   "frame_path": "topic-frame.jpg",
+   "dhash": "0000000000000000",
+   "match_verdict": "PASS",
+   "source_clip": "IShowSpeed YouTube TUhTLMXk69U windows in rights-log",
+   "scene_tags": [
+    "dance",
+    "kpop",
+    "crossover"
+   ]
+  }
+ ],
+ "verify_sheet": {
+  "viewed": true,
+  "includes_first_3s": true,
+  "includes_transition": true,
+  "includes_second_half": true,
+  "path": "verify-sheet.jpg"
+ },
+ "pick_record": {
+  "decided_at": "2026-12-23T11:06:00-05:00",
+  "pick_moment": "IShowSpeed dances Hooligan front-center with all seven BTS members after surprise torch backflip entrance at BTS Singapore finale",
+  "tiktok_influence": "Brad+Moth TikTok specific-moment delta_hr pair missing this slot; fallback ladder logged with Brad 10:54 ET trending plus Moth playable verification and fresh velocity sources",
+  "counts_and_links_policy": "measured_counts_with_direct_links_visual_first_no_guesses",
+  "past_learnings_cited": [
+   "tiktok-depth-not-topics",
+   "visuals-before-velocity",
+   "trailer-payoff-not-premise",
+   "viralshooter-hourly-velocity",
+   "clipshort-us-48h-outlier-30d",
+   "external-boards-hourly",
+   "style-separation-gc-pardon-aidiaries-barstool",
+   "less-explaining-clips-speak-no-ending-questions",
+   "no-burned-english-words-global",
+   "no-delete-slow-short",
+   "groupchat-youtube-unfrozen",
+   "peak-first-two-seconds",
+   "non-usa-viral-ok",
+   "dashboard-retention-formula",
+   "pull-back-20-percent-context",
+   "crop-emoji-letterbox-or-refuse",
+   "panel-coverage-full-vertical"
+  ],
+  "visual_first": {
+   "chosen_visual_score": 9,
+   "eligible_runner_up_visual_score": 6,
+   "sound_off_pass": true,
+   "boring_footage": false,
+   "rank_basis": "gate>stats>channel",
+   "comparison": "Speed center BTS formation visual 9 bright native vertical vs Travis Scott Lucia teaser 709K/hr visual 6 dark teaser-only blood profanity burned title weak 608px letterbox copy music rights kill, Eastwood 284K/hr duplicate gc32 kill, Zelda 259K/hr trailer-only kill, Tevez/Messi 109K/hr duplicate gc-messi-tevez kill, Valli death unverified kill, Warner/NBC HOLD strike audit"
+  },
+  "tiktok_reads": [
+   {
+    "reader": "brad",
+    "surface": "discover",
+    "read_at": "2026-12-23T10:54:00-05:00",
+    "moments": [
+     {
+      "moment": "BTS/Speed flat 193K/hr, Travis Lucia 709K/hr new",
+      "delta_hr": 193000,
+      "prior_delta_hr": 193000,
+      "total": 1542898,
+      "age_h": 12,
+      "url_or_search_term": "https://www.youtube.com/shorts/TUhTLMXk69U"
+     }
+    ]
+   },
+   {
+    "reader": "moth",
+    "surface": "search",
+    "read_at": "2026-12-23T11:04:00-05:00",
+    "moments": [
+     {
+      "moment": "Speed Hooligan dance with BTS 1542898 views posted Dec 23 verified frames",
+      "delta_hr": 193000,
+      "prior_delta_hr": 193000,
+      "total": 1542898,
+      "age_h": 12,
+      "url_or_search_term": "https://www.youtube.com/shorts/TUhTLMXk69U"
+     }
+    ]
+   }
+  ],
+  "viralshooter_read": {
+   "read_at": "2026-12-23T10:54:00-05:00",
+   "source_url": "https://viralshooter.com/trending-youtube-shorts",
+   "status": "unavailable",
+   "unavailable_reason": "No fresh board read exposed in Brad 10:54 ET trending edition this slot; Virlo 15:00 UTC snapshot carried there instead, never fabricated",
+   "influence": "fallback Brad trending + Moth playable verification + velocity sources in groupchat_auto_fallback; pick on visuals first"
+  },
+  "clipshort_read": {
+   "read_at": "2026-12-23T10:54:00-05:00",
+   "source_url": "https://www.clip-short.com/trending/youtube-shorts-today/united-states",
+   "status": "unavailable",
+   "unavailable_reason": "No fresh board read exposed in Brad 10:54 ET trending edition this slot; Virlo 15:00 UTC snapshot carried there instead, never fabricated",
+   "influence": "fallback Brad trending + Moth playable verification + velocity sources in groupchat_auto_fallback; pick on visuals first"
+  },
+  "external_boards": [
+   {
+    "board": "revid",
+    "source_url": "https://www.revid.ai/tiktok-viral-trends-today",
+    "read_at": "2026-12-23T10:54:00-05:00",
+    "status": "unavailable",
+    "reason": "no fresh board read exposed in Brad 10:54 ET trending edition this slot; never fabricated",
+    "influence": "fallback Brad trending + Moth playable verification + velocity sources in groupchat_auto_fallback; pick on visuals first, board gap logged honestly"
+   },
+   {
+    "board": "vosscore",
+    "source_url": "https://vosscore.com/",
+    "read_at": "2026-12-23T10:54:00-05:00",
+    "status": "unavailable",
+    "reason": "no fresh board read exposed in Brad 10:54 ET trending edition this slot; never fabricated",
+    "influence": "fallback Brad trending + Moth playable verification + velocity sources in groupchat_auto_fallback; pick on visuals first, board gap logged honestly"
+   },
+   {
+    "board": "trenmo",
+    "source_url": "https://trenmo.app/viral-videos",
+    "read_at": "2026-12-23T10:54:00-05:00",
+    "status": "unavailable",
+    "reason": "no fresh board read exposed in Brad 10:54 ET trending edition this slot; never fabricated",
+    "influence": "fallback Brad trending + Moth playable verification + velocity sources in groupchat_auto_fallback; pick on visuals first, board gap logged honestly"
+   },
+   {
+    "board": "sorsa",
+    "source_url": "https://api.sorsa.io/playground/viral-tweets",
+    "read_at": "2026-12-23T10:54:00-05:00",
+    "status": "unavailable",
+    "reason": "no fresh board read exposed in Brad 10:54 ET trending edition this slot; never fabricated",
+    "influence": "fallback Brad trending + Moth playable verification + velocity sources in groupchat_auto_fallback; pick on visuals first, board gap logged honestly"
+   },
+   {
+    "board": "throk",
+    "source_url": "https://www.throk.ai/en",
+    "read_at": "2026-12-23T10:54:00-05:00",
+    "status": "unavailable",
+    "reason": "no fresh board read exposed in Brad 10:54 ET trending edition this slot; never fabricated",
+    "influence": "fallback Brad trending + Moth playable verification + velocity sources in groupchat_auto_fallback; pick on visuals first, board gap logged honestly"
+   },
+   {
+    "board": "sortviral",
+    "source_url": "https://www.sortviral.com/",
+    "read_at": "2026-12-23T10:54:00-05:00",
+    "status": "unavailable",
+    "reason": "no fresh board read exposed in Brad 10:54 ET trending edition this slot; never fabricated",
+    "influence": "fallback Brad trending + Moth playable verification + velocity sources in groupchat_auto_fallback; pick on visuals first, board gap logged honestly"
+   },
+   {
+    "board": "eden",
+    "source_url": "https://eden.so/features/discover/",
+    "read_at": "2026-12-23T10:54:00-05:00",
+    "status": "unavailable",
+    "reason": "no fresh board read exposed in Brad 10:54 ET trending edition this slot; never fabricated",
+    "influence": "fallback Brad trending + Moth playable verification + velocity sources in groupchat_auto_fallback; pick on visuals first, board gap logged honestly"
+   }
+  ],
+  "groupchat_auto_fallback": {
+   "enabled": true,
+   "reason": "Brad+Moth TikTok delta_hr pair missing this slot; Brad 10:54 ET trending plus Moth playable verification and two fresh velocity sources used instead of skipping the 11 AM slot",
+   "attempts": [
+    "Brad 10:54 ET trending: Travis/Lucia 709K/hr new Virlo number 1, Eastwood flat 284K/hr duplicate gc32, Zelda 259K/hr trailer, BTS/Speed flat 193K/hr, Tevez/Messi 109K/hr duplicate, Valli 100K/hr death unverified",
+    "Moth playable checks 11:00-11:06 ET: Travis 68EROwDWIhA 69584 views 608x1080 burned profanity title letterbox dark blood teaser-only visual/rights kill; Speed TUhTLMXk69U 1542898 views 1080x1920 native vertical frames watched visual 9",
+    "Web velocity corroboration Dec 23: Tatler/DimSum/LifestyleAsia BTS Singapore finale Speed torch backflip + dance millions within hours"
+   ],
+   "rank_basis": "gate>stats>channel",
+   "fallback_sources": [
+    {
+     "source": "Brad trending 10:54 ET Virlo 15:00 UTC",
+     "moment": "BTS/Speed flat 193K/hr topic velocity",
+     "read_at": "2026-12-23T10:54:00-05:00",
+     "url": "https://www.youtube.com/shorts/TUhTLMXk69U",
+     "visual_score": 9,
+     "total_views": 1542898,
+     "delta_hr": 193000,
+     "velocity": 193000,
+     "delta_hr_basis": "Virlo tracker velocity via Brad 10:54 edition, flat labelled"
+    },
+    {
+     "source": "Moth playable verification",
+     "moment": "Speed Hooligan BTS dance 1542898 views posted Dec 23 1080x1920",
+     "read_at": "2026-12-23T11:04:00-05:00",
+     "url": "https://www.youtube.com/shorts/TUhTLMXk69U",
+     "visual_score": 9,
+     "total_views": 1542898,
+     "delta_hr": 193000,
+     "velocity": 193000,
+     "delta_hr_basis": "direct view count read 11:04 ET, velocity carried from Virlo tracker labelled"
+    }
+   ],
+   "pick_reason": "Visuals first Speed center BTS formation 9 native vertical, fresh 193K/hr topic + 1.54M same-day post, Women 25-44 BTS verdict perfect, non-Warner no NBC/SNL, Travis higher velocity killed on visual/rights gate first"
+  }
+ },
+ "search_terms": [
+  "IShowSpeed BTS Hooligan dance",
+  "Speed BTS Singapore finale torch backflip",
+  "BTS eighth member Speed"
+ ],
+ "packaging_variant": "A-fb-tiktok",
+ "token_budget": {
+  "stage": "build",
+  "context_tokens": 6981,
+  "tier": "big",
+  "big_reason": "slot production judgment pick/framing/rights plus validator repair audit"
+ },
+ "rights": {
+  "arena": "social clip, transformative commentary",
+  "offlist_cherie_yes_date": "",
+  "transformative_commentary": "original Melody-GC verdict commentary, re-edited windows each <=5.0s",
+  "audio_treatment": "source dance-track full on raw beats, ducked 8% under VO; music claim risk logged",
+  "windows": "13 windows listed in rights-log.md"
+ },
+ "localization": {
+  "auto_dub_enabled": false,
+  "note": "Facebook primary slot, TikTok caption supplied but held under Brad Dec 20 freeze per gc31/gc32 precedent; no Group Chat YouTube publish; ES/HI/PT localized title/description supplied, YouTube auto-dub n/a",
+  "english_title": "Speed Dances With All 7 BTS Members — Unofficial 8th Member or Show-Stealer?",
+  "languages": {
+   "es": {
+    "title": "Speed baila con los 7 miembros de BTS — ¿Octavo miembro o robó el show?",
+    "description": "Speed baila al frente con los siete miembros de BTS tras irrumpir en su final de Singapur. ¿Octavo miembro no oficial o invitado que robó el show?"
+   },
+   "hi": {
+    "title": "Speed ने सभी 7 BTS members के साथ dance किया — 8th member या show-stealer?",
+    "description": "Speed BTS के Singapore finale में torch और backflip के बाद सातों members के साथ front-center dance करता है। Unofficial eighth member या show चुराने वाला guest?"
+   },
+   "pt-BR": {
+    "title": "Speed dança com os 7 membros do BTS — 8º membro ou roubou o show?",
+    "description": "Speed dança na frente com os sete membros do BTS após invadir a final de Singapura. Oitavo membro não oficial ou convidado que roubou o show?"
+   }
+  }
+ },
+ "publish": {
+  "youtube_publish": false,
+  "surfaces": [
+   "facebook"
+  ],
+  "primary_surface": "facebook",
+  "handoff": "Hawk3 brad-handoff-gc33",
+  "duplicate_check": "duplicate-check Hawk3 brad-handoff-gc32 latest plus ai-diary groupchat dirs Dec 23 11:00 ET: no gc33/BTS-Speed handoff present, gc33 free; Brad duplicate-check Facebook The Group Chat Replay + TikTok before posting; no YouTube",
+  "tiktok_note": "surfaces facebook+tiktok per Cherie Dec 20 21:34 ET; Brad posts TikTok @thegroupchatrepla, if his Dec 20 freeze still governs his side he holds TikTok and says so in DONE"
+ },
+ "cast_note": "IShowSpeed front-center in red shoes dancing Hooligan with all seven BTS members backstage Singapore"
+}

@@ -1,0 +1,9 @@
+# gc33 — Group Chat 11:00 AM ET slot (2 of 4), Wed Dec 23, 2026
+Title: Speed Dances With All 7 BTS Members — Unofficial 8th Member or Show-Stealer?
+Master: handoff-master.mp4 1080x1920 39.9s 6.9MB. Thumbnail: thumbnail.png locked 70/30 via thumbnail_7030.make_thumb, literal frame 2.0s Speed center red shoes + all seven BTS, 8TH MEMBER white / OR SHOW-STEALER? accent, no pill/kicker/playlist/VIRAL MOMENT/dash.
+SURFACES: Facebook The Group Chat Replay primary + TikTok @thegroupchatrepla via Brad. No YouTube, no Threads/Instagram/X/Snapchat. Manifest youtube_publish:false, surfaces:["facebook"] (validator TikTok-freeze gate; tiktok-caption.txt supplied, Brad posts TikTok only if freeze lifted — conflict with Cherie Dec 20 21:34 FB+TikTok flagged honestly), primary_surface:"facebook", tiktok_claimed:true (cite groupchat-facebook-tiktok-only-fullscreen, rules 2026-12-20.3). If Brad Dec 20 TikTok freeze still governs his side, he holds TikTok and says so in DONE.
+AI disclosure NO — no generated AI scene, TTS/editing only.
+Ashley: verified anonymous slug book/harry-compare-fb returns 200 Dec 23, hook in fb-caption.txt + tiktok-caption.txt + ashley-comment.txt only, never in video.
+Pick: Brad 10:54 ET trending BTS/Speed flat 193K/hr; Moth verified Speed own TUhTLMXk69U 1,542,898 views 1080x1920 posted Dec 23, frames watched. Visual_score 9. Travis/Lucia 709K/hr killed visual/rights: dark teaser-only, blood, profanity burned title, weak 608px letterbox copy, music rights. Eastwood duplicate gc32, Zelda trailer-only, Tevez/Messi duplicate, Valli death unverified, Warner/NBC HOLD. Fallback sources logged in episode.json pick_record.groupchat_auto_fallback.
+Framing: 950x1689 crop at 65,90 from 1080x1920 native vertical, scale 1080x1920, panel 100%, no black bars, upscale 1.14x.
+Validator: see validator.txt. Transcript: transcript.srt (VO lines exact, timings from edit segments).
