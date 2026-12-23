@@ -1,0 +1,11 @@
+WARN [title] no number in title (number+famous face+curiosity gap)
+FAIL [thumbnail] subject 'King Charles III' bbox [0.03, 0.24, 0.5, 0.7] cropped/edge-touching — fully in frame required (x margin 0.02, top 0.01, bottom <=0.65); recenter so named subject/ball/feet are on screen
+FAIL [thumbnail] subjects union 0.47x0.46 too small — wide scene, crop tight on the action/fight
+WARN [thumbnail] no face-detector on box: subject identity = manifest attestation + verify-sheet visual check (must be viewed, not assumed)
+WARN [visuals] soft frames at frac [0.02, 0.5]
+WARN [script] no RAW AUDIO highlight beat marked (highlights formula)
+FAIL [burned_words] No OCR backend installed (neither tesseract nor rapidocr_onnxruntime) — burned-words gate cannot pass on attestation; run bash tools/autopilot/setup_vm.sh
+WARN [description] no source credit in description
+WARN [pick] tiktok_reads[0] (brad) read 103 min before decision — TikTok read must be <=70 min old at pick time; rescan
+FAIL [payoff] footage_payoff.sources[0] source 1080px wide / 0.73 Mbps — full-panel use needs >=720px and >=1.5 Mbps (ep87: 720px/0.75 Mbps blown up = bad quality); reduced panel <=75% height or kill
+FAIL /home/hatch/workspace/ai-diary/groupchat-king-charles-idris-2026-12-23 (4 fail, 6 warn, 27 pass)
