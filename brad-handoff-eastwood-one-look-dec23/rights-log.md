@@ -1,0 +1,5 @@
+# Rights log — flagship Eastwood One Look (AiDiariesDaily)
+Source: Hanks/Graham Norton talk-show clip, Brad playable d5ZyZWUa7J0; BBC America original https://www.youtube.com/watch?v=rBevKOiYDFc (1920x1080). Non-Warner only; no Warner film clips, no NBC/SNL. Distinct from gc32 (Group Chat verdict question, horses angle) and scheduled Hanks Is Not A Horse w3jtt8psMx8 (horses full cut): this angle is the look / never raises voice, statement ending, no verdict question.
+Transformative original Melody Barstool Buddy commentary; re-edited windows each <=5.0s:
+91.8-96.0, 19.5-22.5, 22.5-25.3, 32.5-36.0, 84.4-88.4, 88.4-91.6, 96.0-100.5, 106.2-109.4, 109.4-112.3, 112.2-117.0, 117.0-120.0, 120.0-122.6, 127.6-132.2.
+Crop full-height 608x1080 per-segment crop_x, scale 1080x1920, upscale 1.78x declared. Audio original full on raw impression/laugh, ducked 6% under Melody. No music added. No burned captions added. AI disclosure NO — TTS/editing only, no generated AI scene. Talk-show Content ID claim risk remains (BBC America/Graham Norton); report any claim/mute.

@@ -1,0 +1,14 @@
+WARN [title] no number in title (number+famous face+curiosity gap)
+WARN [title] thumbnail subject 'Tom Hanks' not named in title
+WARN [thumbnail] no face-detector on box: subject identity = manifest attestation + verify-sheet visual check (must be viewed, not assumed)
+FAIL [thumbnail] 70/30 pixel gate: red pill/logo bug detected — no pill (measured {'size': [1080, 1920], 'split': 0.7, 'split_score': 6.2, 'upper_grad': 6.16, 'lower_grad': 0.68, 'blur_ratio': 0.111, 'lower_mean': 30.9, 'lower_var': 529.3, 'lower_p90': 51.3, 'headline_bbox': [0.05555555555555555, 0.7520833333333333, 0.7074074074074074, 0.88125], 'pill_red_frac': 0.911, 'dash': False, 'ocr': None})
+WARN [script] no RAW AUDIO highlight beat marked (highlights formula)
+FAIL [burned_words] No OCR backend installed (neither tesseract nor rapidocr_onnxruntime) — burned-words gate cannot pass on attestation; run bash tools/autopilot/setup_vm.sh
+WARN [description] no source credit in description
+WARN [payoff] footage_payoff.sources[0] upscale 1.78x > 1.15x exempt — valid Hart talk full-height pan plan (hart-talk-camera-zoom-standard, Cherie Dec 20)
+WARN [payoff] footage_payoff.sources[0] panel 1080px from 608px crop = 1.78x upscale exempt — valid Hart talk plan (hart-talk-camera-zoom-standard)
+FAIL [video-framing] segments[5] 17.5-20.7s: top banner height 0.26 (pixel-measured) — banner eats the action
+FAIL [video-framing] segments[6] 20.7-25.2s: top banner height 0.17 (pixel-measured) — banner eats the action
+FAIL [video-framing] segments[10] 36.1-39.1s: top banner height 0.22 (pixel-measured) — banner eats the action
+FAIL [thumbnail_7030] red pill/logo bug detected — no pill | Rule: Shorts thumbnail = literal screenshot, ~70% sharp subject over ~30% mid-opaque blurred mirror, headline left white/yellow, no pill/kicker/playlist/VIRAL MOMENT/yellow line, no stretching, subject unblocked. (Cherie Dec 20-21 2026 thumbnail style re-lock)
+FAIL . (6 fail, 7 warn, 42 pass)
