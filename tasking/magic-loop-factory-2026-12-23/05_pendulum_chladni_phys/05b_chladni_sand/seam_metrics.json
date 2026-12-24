@@ -1,0 +1,22 @@
+{
+  "pre_seam_rmse_mean": 2.27,
+  "rmse_360_1": 4.164,
+  "post_seam_rmse_mean": 2.275,
+  "median_neighbor_rmse": 2.265,
+  "velocity_ratio": 1.838,
+  "luma_360": 15.34,
+  "luma_1": 15.53,
+  "luma_pop": 0.19,
+  "max_stall_frames": 0,
+  "min_step_rmse": 1.589,
+  "width": 1080,
+  "height": 1920,
+  "nb_frames": 360,
+  "duration_s": 6.0,
+  "r_fps": 60.0,
+  "effective_fps": 60.0,
+  "mean_volume_db": -21.7,
+  "max_volume_db": -1.7,
+  "metrics_note": "full-cycle metrics from decoded master.mp4 downscaled 270x480; encode streamed rawvideo (PNG intermediates exceeded disk quota)",
+  "pass": true
+}

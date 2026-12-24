@@ -8,9 +8,13 @@ Spec:
 - F0001: Bottom 3 rows already packed except 1 glowing vertical I-slot; 2 jelly pieces already mid-drop.
 - 90-95% Beat (F0170-F0194, 24f = 0.40s): Final glossy I-piece catches off-center on the chamfered
   lip of the last slot, jiggling elastically for 0.40s before squishing flush into perfection at F0210.
-- Seam: Flush-packed stack compresses downward by 1 pattern cycle while a luminous crystal-jelly
-  2-Pass 32-bit EXR Droste portal fuses across the cleared rows and camera locks seamlessly
-  into Frame 1 at virtual F0361 (PBR -> pure Emission 1.0 over F0330-F0360).
+- Seam: Flush-packed stack compresses downward by 1 pattern cycle while a full-frame 2-Pass
+  32-bit EXR Droste portal (inner face wider/taller than the visible frame at every frame it is
+  visible, centred on the well) dissolves in over F0214-F0300 and camera locks seamlessly
+  into Frame 1 at virtual F0361 (PBR -> pure Emission 1.0 over F0330-F0360). No inset tablet:
+  the portal border is outside the frame from its first visible frame (fix 2026-12-23, see
+  PORTAL_W note below; the old 1.98-wide tablet centred at z=1.66 floated as a smaller inset
+  well for ~110 frames while the slow-start dolly caught up).
 """
 
 import math
@@ -35,8 +39,13 @@ WELL_H = ROWS * CELL          # 4.96
 DEPTH = 0.58
 GAP = 0.026                   # crisp chamfer gap so individual jelly blocks & bevels sparkle
 
-# Droste crystal-jelly clear window dimensions (exact 9:16 inner flat face)
-PORTAL_W = 1.98
+# Droste clear window dimensions (exact 9:16 inner flat face).
+# FIX (inset-well defect): portal inner face must OVERFILL the frame at emergence, not grow
+# into it. Visible width at the portal plane (cam y~-10.46, portal front y=-0.55, 65mm lens,
+# 36mm sensor height, 9:16) is ~3.09 and visible height ~5.49. W_IN=3.27 / H_IN=5.81 clears
+# both with margin, and the portal is centred on the well/frame centre (z_portal=z_center),
+# so no portal border, rim, or surrounding real stack is ever visible as an inset.
+PORTAL_W = WELL_W + 0.24
 PORTAL_BEV = 0.035
 W_IN = PORTAL_W - 2.0 * PORTAL_BEV
 H_IN = W_IN * (16.0 / 9.0)
@@ -225,15 +234,16 @@ def create_droste_jelly_portal(exr_path: str | None, jelly_rim_mat, droste_mat):
     uv_layer = bm.loops.layers.uv.new("UVMap")
 
     for f in bm.faces:
-        if f.normal.y < -0.999:
-            f.material_index = 1
-            for loop in f.loops:
-                co = loop.vert.co
-                u = (co.x + W_IN * 0.5) / W_IN
-                v = (co.z + H_IN * 0.5) / H_IN
-                loop[uv_layer].uv = (u, v)
-        else:
-            f.material_index = 0
+        # ALL faces use the Droste material: during the dissolve the front face is partly
+        # transparent, so an opaque rim/back interior would show through as a dark brown
+        # slab (measured F0228 luma crash 111 -> 32 in the first proof). With Droste on
+        # every face the camera ray passes front+back transparent layers to the real stack.
+        f.material_index = 1
+        for loop in f.loops:
+            co = loop.vert.co
+            u = (co.x + W_IN * 0.5) / W_IN
+            v = (co.z + H_IN * 0.5) / H_IN
+            loop[uv_layer].uv = (u, v)
         f.smooth = True
 
     bm.to_mesh(mesh)
@@ -299,7 +309,27 @@ def build_and_animate(scene, exr_path: str | None):
     hb.enable_shadow_caustics(scene, lights=[studio["key"]], casters=casters, receivers=well_objs + ([studio["floor"]] if studio["floor"] else []))
 
     droste_mat, droste_mix = hb.make_droste_exr_mat(exr_path, name="TetrisDrosteEXR")
-    portal = create_droste_jelly_portal(exr_path, amber_mat, droste_mat)
+    # Brass rim (not refractive amber jelly): rim sits outside the frame, and a non-transmissive
+    # rim guarantees zero black refraction fringe if it ever grazes an edge.
+    portal = create_droste_jelly_portal(exr_path, brass_mat, droste_mat)
+    # Camera-only ray visibility: the full-frame portal must not shadow, reflect, or refract
+    # the real stack behind it while it dissolves in.
+    portal.visible_shadow = False
+    portal.visible_diffuse = False
+    portal.visible_glossy = False
+    portal.visible_transmission = False
+    portal.visible_volume_scatter = False
+    # Dissolve control: insert Transparent <-> Droste mix in front of the material output.
+    # fade_mix Fac 0 = fully transparent (real scene), 1 = full EXR portal image.
+    _nt = droste_mat.node_tree
+    _out = next(n for n in _nt.nodes if n.type == "OUTPUT_MATERIAL")
+    _src = _out.inputs["Surface"].links[0].from_socket
+    _transp = _nt.nodes.new("ShaderNodeBsdfTransparent")
+    fade_mix = _nt.nodes.new("ShaderNodeMixShader")
+    fade_mix.inputs["Fac"].default_value = 0.0
+    _nt.links.new(_transp.outputs["BSDF"], fade_mix.inputs[1])
+    _nt.links.new(_src, fade_mix.inputs[2])
+    _nt.links.new(fade_mix.outputs["Shader"], _out.inputs["Surface"])
 
     # Portrait camera framing the entire 9:16 machined slate well at 88% vertical height with clean margin
     cam_start = Vector((0.0, -10.85, z_center + 0.04))
@@ -308,7 +338,7 @@ def build_and_animate(scene, exr_path: str | None):
 
     # Portal final lock position centered at (0, -0.48, z_portal) — inset 0.4% inside W_IN so zero bevel leaks
     y_portal = -0.48
-    z_portal = 0.42 + 2.0 * CELL
+    z_portal = z_center  # centred on well/frame centre (was 0.42+2*CELL=1.66, low inset)
     cam_end = Vector((0.0, y_portal - 0.07 - D_LOCK * 0.995, z_portal))
 
     def drop_curve(f: float, f_start: float, f_land: float, z_from: float, z_to: float) -> tuple[float, float]:
@@ -335,7 +365,7 @@ def build_and_animate(scene, exr_path: str | None):
         comp_sq = 1.0 - 0.07 * math.sin(math.pi * hb.clamp((f - 210.0) / 22.0)) if 210 <= f <= 232 else 1.0
 
         for rt, wx, wz in static_roots:
-            rt.location = (wx, 0.0, wz - comp * 0.55)
+            rt.location = (wx, 0.0, wz - comp)
             inv_xy = 1.0 / math.sqrt(max(0.5, comp_sq))
             rt.scale = (inv_xy, inv_xy, comp_sq)
             rt.keyframe_insert(data_path="location", frame=f)
@@ -343,21 +373,21 @@ def build_and_animate(scene, exr_path: str | None):
 
         # Drop A: already mid-drop at F0001 (z = az + 1.45), lands at F0024!
         za, sqa = drop_curve(float(f), -14.0, 24.0, az + 2.35, az)
-        drop_a_rt.location = (ax, 0.0, za - comp * 0.55)
+        drop_a_rt.location = (ax, 0.0, za - comp)
         drop_a_rt.scale = (1.0 / math.sqrt(sqa), 1.0 / math.sqrt(sqa), sqa * comp_sq)
         drop_a_rt.keyframe_insert(data_path="location", frame=f)
         drop_a_rt.keyframe_insert(data_path="scale", frame=f)
 
         # Drop B: already mid-drop higher up at F0001, lands at F0068!
         zb, sqb = drop_curve(float(f), -6.0, 68.0, bz + 3.10, bz)
-        drop_b_rt.location = (bx, 0.0, zb - comp * 0.55)
+        drop_b_rt.location = (bx, 0.0, zb - comp)
         drop_b_rt.scale = (1.0 / math.sqrt(sqb), 1.0 / math.sqrt(sqb), sqb * comp_sq)
         drop_b_rt.keyframe_insert(data_path="location", frame=f)
         drop_b_rt.keyframe_insert(data_path="scale", frame=f)
 
         # Drop C: enters from top at F0054, lands at F0116!
         zc, sqc = drop_curve(float(f), 54.0, 116.0, cz_c + 3.80, cz_c)
-        drop_c_rt.location = (cx, 0.0, zc - comp * 0.55)
+        drop_c_rt.location = (cx, 0.0, zc - comp)
         drop_c_rt.scale = (1.0 / math.sqrt(sqc), 1.0 / math.sqrt(sqc), sqc * comp_sq)
         drop_c_rt.keyframe_insert(data_path="location", frame=f)
         drop_c_rt.keyframe_insert(data_path="scale", frame=f)
@@ -396,7 +426,7 @@ def build_and_animate(scene, exr_path: str | None):
             wob = math.exp(-dt * 9.0) * math.cos(dt * 32.0)
             xh = hx
             sqh = (1.0 - 0.21 * wob) * comp_sq
-            zh = hz - 0.05 * (1.0 - sqh) - comp * 0.55
+            zh = hz - 0.05 * (1.0 - sqh) - comp
             roty = 0.0
 
         hero_i_rt.location = (xh, 0.0, zh)
@@ -406,17 +436,21 @@ def build_and_animate(scene, exr_path: str | None):
         hero_i_rt.keyframe_insert(data_path="rotation_euler", frame=f)
         hero_i_rt.keyframe_insert(data_path="scale", frame=f)
 
-        # Droste Crystal-Jelly Portal emerges cleanly at F0214 as the 4-row combo clears!
+        # Droste portal: full-frame from its first visible frame, revealed by dissolve only.
+        # (Old code scaled a 1.98-wide tablet 0.20->1.0 at z=1.66 while the camera dolly
+        # lagged ~110 frames behind it -- that is the smaller inset well in F0228-F0341.)
         if f < 214:
             portal.location = (0.0, 2.5, z_portal)  # hidden behind back wall before row clear!
             portal.scale = (0.01, 0.01, 0.01)
+            fade_fac = 0.0
         else:
-            u_p = hb.smoother((f - 214.0) / 34.0)
-            portal.location = (0.0, 0.30 + (y_portal - 0.30) * u_p, z_portal)
-            sc_p = 0.20 + 0.80 * u_p
-            portal.scale = (sc_p, 1.0, sc_p)
+            portal.location = (0.0, y_portal, z_portal)
+            portal.scale = (1.0, 1.0, 1.0)
+            fade_fac = hb.smoother((f - 214.0) / 86.0)  # F0214..F0300 dissolve to Frame 1
         portal.keyframe_insert(data_path="location", frame=f)
         portal.keyframe_insert(data_path="scale", frame=f)
+        fade_mix.inputs["Fac"].default_value = fade_fac
+        fade_mix.inputs["Fac"].keyframe_insert(data_path="default_value", frame=f)
 
         # Crossfade portal front face PBR -> pure Emission(1.0) over F0330..F0360
         fac = hb.smooth((f - 330.0) / 30.0) if f >= 330 else 0.0
