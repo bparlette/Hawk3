@@ -27,7 +27,9 @@ render_3d_master() {
   (
     cd "$REPO_ROOT"
     git add "tasking/magic-loop-factory-2026-12-23/$dir"
-    git commit -m "magic-loop-factory: add 1080p60 160spp verified master for $dir" && git push origin main
+    git commit -m "magic-loop-factory: add 1080p60 160spp verified master for $dir" || true
+    git pull --rebase origin main || true
+    git push origin main || echo "[WARN] push failed for $dir; continuing to next render"
   )
 }
 
@@ -45,7 +47,9 @@ render_2d_master() {
   (
     cd "$REPO_ROOT"
     git add "tasking/magic-loop-factory-2026-12-23/$dir"
-    git commit -m "magic-loop-factory: add 1080p60 verified master for $dir" && git push origin main
+    git commit -m "magic-loop-factory: add 1080p60 verified master for $dir" || true
+    git pull --rebase origin main || true
+    git push origin main || echo "[WARN] push failed for $dir; continuing to next render"
   )
 }
 
