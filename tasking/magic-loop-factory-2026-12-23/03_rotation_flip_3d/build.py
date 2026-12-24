@@ -32,7 +32,7 @@ RING_H = 0.40
 RING_R_OUT = 0.74
 RING_R_IN = 0.24
 TUBE_R_OUT = 0.94
-TUBE_R_IN = 0.84
+TUBE_R_IN = 0.885
 TUBE_H = 4.18
 CAP_Z = 2.22
 
@@ -85,41 +85,28 @@ def make_sym_brass_mat(name="KnurledBrass"):
 
 
 def make_sym_glass_ring_mat(name: str, color_rgba, ior: float = 1.52):
-    mat = bpy.data.materials.new(name)
-    mat.use_nodes = True
-    nt = mat.node_tree
-    nt.nodes.clear()
-    out = nt.nodes.new("ShaderNodeOutputMaterial")
-    bsdf = nt.nodes.new("ShaderNodeBsdfPrincipled")
-    bsdf.inputs["Base Color"].default_value = color_rgba
-    bsdf.inputs["IOR"].default_value = float(ior)
-    if "Transmission Weight" in bsdf.inputs:
-        bsdf.inputs["Transmission Weight"].default_value = 0.90
-    if "Subsurface Weight" in bsdf.inputs:
-        bsdf.inputs["Subsurface Weight"].default_value = 0.10
-        if "Subsurface Scale" in bsdf.inputs:
-            bsdf.inputs["Subsurface Scale"].default_value = 0.08
-    if "Coat Weight" in bsdf.inputs:
-        bsdf.inputs["Coat Weight"].default_value = 0.95
-        bsdf.inputs["Coat Roughness"].default_value = 0.02
-    _attach_symmetric_micro_surface(nt, bsdf, scale=26.0, r_min=0.025, r_max=0.065, bump_dist=0.0012)
-    nt.links.new(bsdf.outputs["BSDF"], out.inputs["Surface"])
-    return mat
+    return hb.make_refractive_jelly_mat(name, color_rgba, ior=ior, sss=0.12)
 
 
 def make_sym_quartz_tube_mat():
+    """Ultra-clear optical laboratory quartz shader (Glass + glossy Fresnel rim, zero opaque diffuse!)."""
     mat = bpy.data.materials.new("CrystalQuartzTube")
     mat.use_nodes = True
     nt = mat.node_tree
     nt.nodes.clear()
     out = nt.nodes.new("ShaderNodeOutputMaterial")
-    bsdf = nt.nodes.new("ShaderNodeBsdfPrincipled")
-    bsdf.inputs["Base Color"].default_value = (0.96, 0.985, 1.0, 1.0)
-    bsdf.inputs["IOR"].default_value = 1.54
-    if "Transmission Weight" in bsdf.inputs:
-        bsdf.inputs["Transmission Weight"].default_value = 0.95
-    _attach_symmetric_micro_surface(nt, bsdf, scale=48.0, r_min=0.045, r_max=0.085, bump_dist=0.0008)
-    nt.links.new(bsdf.outputs["BSDF"], out.inputs["Surface"])
+    mix = nt.nodes.new("ShaderNodeMixShader")
+    lw = nt.nodes.new("ShaderNodeLayerWeight")
+    lw.inputs["Blend"].default_value = 0.14
+    trans = nt.nodes.new("ShaderNodeBsdfTransparent")
+    trans.inputs["Color"].default_value = (0.97, 0.99, 1.0, 1.0)
+    gloss = nt.nodes.new("ShaderNodeBsdfGlossy")
+    gloss.inputs["Color"].default_value = (0.95, 0.98, 1.0, 1.0)
+    gloss.inputs["Roughness"].default_value = 0.015
+    nt.links.new(lw.outputs["Facing"], mix.inputs["Fac"])
+    nt.links.new(trans.outputs["BSDF"], mix.inputs[1])
+    nt.links.new(gloss.outputs["BSDF"], mix.inputs[2])
+    nt.links.new(mix.outputs["Shader"], out.inputs["Surface"])
     return mat
 
 
@@ -165,32 +152,31 @@ def setup_180_symmetric_studio(scene):
         return ob
 
     # Symmetric 3000K warm key pair: (-X, -Y, +Z) and (+X, -Y, -Z)
-    k1 = add_light("WarmKeyA", (-4.6, -4.8, +3.4), 1250.0, (1.0, 0.81, 0.58), 3.6, 5.2)
-    k2 = add_light("WarmKeyB", (+4.6, -4.8, -3.4), 1250.0, (1.0, 0.81, 0.58), 3.6, 5.2)
-    # Symmetric 6000K cool steel-blue rim pair: (+X, +Y, +Z) and (-X, +Y, -Z)
-    r1 = add_light("CoolRimA", (+4.4, +3.6, +3.2), 1350.0, (0.64, 0.83, 1.0), 3.2, 5.8)
-    r2 = add_light("CoolRimB", (-4.4, +3.6, -3.2), 1350.0, (0.64, 0.83, 1.0), 3.2, 5.8)
-    # Centered subtle backlit glow strip behind quartz tube (+Y, X=0, Z=0 -> 180-deg symmetric!)
-    back = add_light("CenterBackGlow", (0.0, +4.2, 0.0), 820.0, (1.0, 0.92, 0.80), 2.2, 5.6)
-    return [k1, k2, r1, r2, back]
+    k1 = add_light("WarmKeyA", (-4.6, -4.8, +3.4), 1450.0, (1.0, 0.81, 0.58), 3.2, 5.2)
+    k2 = add_light("WarmKeyB", (+4.6, -4.8, -3.4), 1450.0, (1.0, 0.81, 0.58), 3.2, 5.2)
+    # Symmetric 6000K cool steel-blue rim pair off-axis behind cylinder so background stays dark obsidian!
+    r1 = add_light("CoolRimA", (+3.8, +3.4, +2.6), 1750.0, (0.64, 0.83, 1.0), 2.2, 5.6)
+    r2 = add_light("CoolRimB", (-3.8, +3.4, -2.6), 1750.0, (0.64, 0.83, 1.0), 2.2, 5.6)
+    # Symmetric warm side-back kickers (off camera sightline so they illuminate rings without whitewash!)
+    b1 = add_light("WarmBackRimA", (-3.4, +2.8, +2.4), 1350.0, (1.0, 0.78, 0.45), 1.8, 5.2)
+    b2 = add_light("WarmBackRimB", (+3.4, +2.8, -2.4), 1350.0, (1.0, 0.78, 0.45), 1.8, 5.2)
+    for lt in (k1, k2, r1, r2, b1, b2):
+        lt.visible_camera = False
+    return [k1, k2, r1, r2, b1, b2]
 
 
 def create_hollow_cylinder(name: str, r_out: float, r_in: float, height: float, segs: int = 64, bevel_w: float = 0.028):
-    """Creates a clean beveled hollow tube/ring centered at local (0,0,0)."""
-    bpy.ops.mesh.primitive_cylinder_add(vertices=segs, radius=r_out, depth=height, location=(0, 0, 0))
+    """Creates a 100% quad-clean beveled hollow tube/ring via open cylinder + Solidify (zero Boolean bugs!)."""
+    bpy.ops.mesh.primitive_cylinder_add(vertices=segs, radius=r_out, depth=height, end_fill_type="NOTHING", location=(0, 0, 0))
     outer = bpy.context.active_object
     outer.name = name
 
-    bpy.ops.mesh.primitive_cylinder_add(vertices=segs, radius=r_in, depth=height + 0.2, location=(0, 0, 0))
-    cutter = bpy.context.active_object
-
-    bool_mod = outer.modifiers.new("Bore", "BOOLEAN")
-    bool_mod.operation = "DIFFERENCE"
-    bool_mod.solver = "EXACT"
-    bool_mod.object = cutter
+    sol = outer.modifiers.new("Wall", "SOLIDIFY")
+    sol.thickness = r_out - r_in
+    sol.offset = -1.0  # inward from r_out to r_in
+    sol.use_even_offset = True
     bpy.context.view_layer.objects.active = outer
-    bpy.ops.object.modifier_apply(modifier="Bore")
-    bpy.data.objects.remove(cutter, do_unlink=True)
+    bpy.ops.object.modifier_apply(modifier="Wall")
 
     bev = outer.modifiers.new("Bevel", "BEVEL")
     bev.width = bevel_w
@@ -351,8 +337,8 @@ def build_and_animate(scene):
     lights = setup_180_symmetric_studio(scene)
     brass_mat = make_sym_brass_mat()
     quartz_mat = make_sym_quartz_tube_mat()
-    amber_glass = make_sym_glass_ring_mat("AmberRingGlass", (1.00, 0.58, 0.08, 1.0), ior=1.53)
-    ivory_glass = make_sym_glass_ring_mat("IvoryRingGlass", (0.96, 0.92, 0.82, 1.0), ior=1.51)
+    amber_glass = make_sym_glass_ring_mat("AmberRingGlass", (1.00, 0.50, 0.04, 1.0), ior=1.50)
+    ivory_glass = make_sym_glass_ring_mat("IvoryRingGlass", (0.98, 0.91, 0.74, 1.0), ior=1.48)
 
     rig = bpy.data.objects.new("CylinderAssembly", None)
     scene.collection.objects.link(rig)

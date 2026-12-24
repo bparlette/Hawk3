@@ -27,7 +27,7 @@ import harness_blender as hb
 
 N_BALLS = 15
 U_ALIGN = 0.90  # F0325 grand straight-line wave snap!
-THETA_MAX = math.radians(33.0)
+THETA_MAX = math.radians(23.5)
 
 
 def build_and_animate(scene):
@@ -94,8 +94,8 @@ def build_and_animate(scene):
         scene.collection.objects.link(piv)
         piv.location = (0.0, y_i, pivot_z)
 
-        #Machined brass collar on overhead crossbar
-        bpy.ops.mesh.primitive_cylinder_add(vertices=24, radius=0.045, depth=rail_x * 2.0, location=(0.0, y_i, pivot_z), rotation=(0.0, math.pi * 0.5, 0.0))
+        # Sleek dark anodized crossbar so overhead ceiling stays dark chiaroscuro
+        bpy.ops.mesh.primitive_cylinder_add(vertices=16, radius=0.016, depth=rail_x * 2.0, location=(0.0, y_i, pivot_z), rotation=(0.0, math.pi * 0.5, 0.0))
         bar = bpy.context.active_object
         bar.data.materials.append(brass_frame_mat)
 
@@ -130,16 +130,16 @@ def build_and_animate(scene):
 
         pendulums.append((piv, 6 + i))
 
-    # Down-the-barrel dramatic 9:16 portrait camera framing all 15 spheres + obsidian floor reflections (87% height)
-    cam_loc = Vector((0.0, -7.25, 2.38))
-    cam_tgt = Vector((0.0, 2.30, 1.72))
+    # Down-the-barrel dramatic 9:16 portrait camera framing all 15 spheres + obsidian floor reflections (87% height, zero side clip)
+    cam_loc = Vector((0.0, -9.15, 2.34))
+    cam_tgt = Vector((0.0, 2.35, 1.78))
     cam = hb.setup_portrait_camera(
         scene,
         location=cam_loc,
         target=cam_tgt,
         lens_mm=58.0,
         dof_fstop=3.6,
-        dof_dist=7.8,
+        dof_dist=9.5,
     )
 
     for f in range(1, hb.TOTAL_FRAMES + 1):
@@ -179,7 +179,7 @@ def main():
     build_and_animate(scene)
 
     if rnd == "r1":
-        frames = [1, 318, 360]
+        frames = [1, 323, 360]
     elif rnd == "r2":
         frames = hb.r2_frame_list()
     else:

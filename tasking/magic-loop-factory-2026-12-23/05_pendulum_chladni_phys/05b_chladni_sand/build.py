@@ -144,17 +144,20 @@ def simulate_cyclic_grains() -> list[tuple[np.ndarray, np.ndarray]]:
                     gx_tot += w * gx
                     gy_tot += w * gy
 
-                # Potential E = 0.5 * psi^2 => force = -psi * grad(psi) toward nodal lines psi == 0!
-                fx = -0.052 * psi_tot * gx_tot
-                fy = -0.052 * psi_tot * gy_tot
+                # Signed Euclidean Newton-Raphson projection onto nodal curves psi == 0:
+                # prevents high-harmonic overshoot and fills 100% of continuous golden Chladni curves evenly!
+                gnorm = np.sqrt(gx_tot * gx_tot + gy_tot * gy_tot + 0.35)
+                step_d = np.clip(psi_tot / gnorm, -0.085, 0.085)
+                fx = -0.34 * step_d * (gx_tot / gnorm)
+                fy = -0.34 * step_d * (gy_tot / gnorm)
 
                 # Acoustic plate vibration kicks grains strongly at antinodes (|psi| large) and leaves nodes calm!
-                amp = (0.14 + np.abs(psi_tot)) * jitter
-                vx = 0.58 * vx + fx + kx * amp
-                vy = 0.58 * vy + fy + ky * amp
+                amp = (0.05 + np.abs(psi_tot) * 0.85) * jitter
+                vx = 0.42 * vx + fx + kx * amp
+                vy = 0.42 * vy + fy + ky * amp
 
-                x = np.clip(x + vx, -0.975, 0.975)
-                y = np.clip(y + vy, -1.690, 1.690)
+                x = np.clip(x + vx, -0.965, 0.965)
+                y = np.clip(y + vy, -1.675, 1.675)
 
             if cyc == n_cycles - 1:
                 recorded.append((x.copy(), y.copy()))
@@ -267,19 +270,18 @@ def splat_gold_grains(
     np.add.at(dens, (iy + 1, ix), (1.0 - fx) * fy)
     np.add.at(dens, (iy + 1, ix + 1), fx * fy)
 
-    # Widen grain radius slightly at 1080p so individual sand grains & ridges sparkle crisply on phone screens
-    if W >= 1000:
-        import cv2
-        dens = cv2.GaussianBlur(dens, (3, 3), sigmaX=0.72, sigmaY=0.72) * 1.45
+    # Widen grain radius slightly so golden sand ridges sparkle boldly on phone screens
+    import cv2
+    dens = cv2.GaussianBlur(dens, (3, 3), sigmaX=0.75, sigmaY=0.75) * 1.85
 
     # Grazing 3000K upper-left micro-relief shading from density gradient!
     gx = np.roll(dens, -1, axis=1) - np.roll(dens, 1, axis=1)
     gy = np.roll(dens, -1, axis=0) - np.roll(dens, 1, axis=0)
-    relief = np.clip(0.55 - 0.28 * (gx + gy), 0.20, 1.35)
+    relief = np.clip(0.68 - 0.26 * (gx + gy), 0.28, 1.42)
 
     # Rich 24k gold base + hot white-gold specular ridge highlights
-    cov = 1.0 - np.exp(-dens * 0.92)
-    spec = np.clip((dens - 1.35) * 0.42, 0.0, 1.0)
+    cov = 1.0 - np.exp(-dens * 1.15)
+    spec = np.clip((dens - 1.10) * 0.52, 0.0, 1.0)
 
     rgb = np.zeros((H, W, 3), dtype=np.float32)
     rgb[:, :, 0] = np.clip((cov * 238.0 * relief) + spec * 95.0, 0.0, 255.0)

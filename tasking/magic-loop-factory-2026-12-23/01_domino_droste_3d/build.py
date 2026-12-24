@@ -347,12 +347,9 @@ def build_and_animate(scene, exr_path: str | None, theme: str = "ivory", face_di
 
     motes = create_dust_motes(scene)
 
-    # 3/4 hero portrait angle from +X, -Y looking back-left across the entire 8-domino diagonal:
-    # - All 8 dominoes fit inside 9:16 frame (85-90% vertical height, zero clipped edges!)
-    # - Remaining count (5->4->3->2->1 standing) is 100% visible muted in <1s
-    # - Domino #8 & #4-#7 front faces (+X, gold bar + pips) face directly toward camera!
-    cam_start = Vector((9.55, -7.10, 4.10))
-    look_start = Vector((3.25, 0.0, 0.88))
+    # Steep 3/4 vertical-stacking portrait framing: centers #1..#8 cleanly inside 9:16 width with full right margin on #8!
+    cam_start = Vector((10.95, -6.35, 4.45))
+    look_start = Vector((4.55, -0.04, 0.88))
     cam = hb.setup_portrait_camera(scene, location=cam_start, target=look_start, lens_mm=hb.LENS_MM, dof_fstop=2.8)
 
     q_end = Euler((0.0, 0.0, -math.pi * 0.5), "XYZ").to_quaternion()
@@ -387,9 +384,8 @@ def build_and_animate(scene, exr_path: str | None, theme: str = "ivory", face_di
         # Camera focus rack onto Domino #8 + Droste dive (virtual F0361 == F0001)
         if f <= 218:
             t_hold = hb.smooth((f - 1.0) / 217.0)
-            # Push gently toward Domino #8 during the hesitation beat to heighten dramatic tension
-            drift_loc = cam_start + Vector((-1.15 * t_hold, 1.85 * t_hold, -1.05 * t_hold))
-            focus_pt = look_start.lerp(Vector((domino_x_pos(7, float(f)) - 0.18, 0.0, 0.96)), hb.smooth((f - 55.0) / 110.0))
+            drift_loc = cam_start + Vector((-0.85 * t_hold, 0.95 * t_hold, -1.15 * t_hold))
+            focus_pt = look_start.lerp(Vector((domino_x_pos(7, float(f)) - 0.15, 0.0, 0.96)), hb.smooth((f - 55.0) / 110.0))
             cam.location = drift_loc
             q_cur = (focus_pt - drift_loc).to_track_quat("-Z", "Y")
             cam.rotation_euler = q_cur.to_euler("XYZ")
@@ -403,8 +399,8 @@ def build_and_animate(scene, exr_path: str | None, theme: str = "ivory", face_di
             u_z = (f - 218.0) / (361.0 - 218.0)  # virtual F0361 target!
             e_z = 0.25 * u_z + 0.75 * (u_z ** 1.45)
 
-            p218 = cam_start + Vector((-1.15, 1.85, -1.05))
-            focus218 = Vector((domino_x_pos(7, 218.0) - 0.18, 0.0, 0.96))
+            p218 = cam_start + Vector((-0.85, 0.95, -1.15))
+            focus218 = Vector((domino_x_pos(7, 218.0) - 0.15, 0.0, 0.96))
             q218 = (focus218 - p218).to_track_quat("-Z", "Y")
 
             arc_z = 1.05 * math.sin(math.pi * hb.clamp(u_z / 0.86)) * (1.0 - hb.smooth((u_z - 0.72) / 0.20))

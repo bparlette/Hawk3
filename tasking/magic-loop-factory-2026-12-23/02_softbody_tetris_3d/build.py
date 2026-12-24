@@ -301,15 +301,15 @@ def build_and_animate(scene, exr_path: str | None):
     droste_mat, droste_mix = hb.make_droste_exr_mat(exr_path, name="TetrisDrosteEXR")
     portal = create_droste_jelly_portal(exr_path, amber_mat, droste_mat)
 
-    # Portrait camera framing the entire 9:16 machined slate well at 88% vertical height
-    cam_start = Vector((0.0, -10.35, z_center + 0.05))
-    look_start = Vector((0.0, 0.0, z_center - 0.04))
+    # Portrait camera framing the entire 9:16 machined slate well at 88% vertical height with clean margin
+    cam_start = Vector((0.0, -10.85, z_center + 0.04))
+    look_start = Vector((0.0, 0.0, z_center - 0.03))
     cam = hb.setup_portrait_camera(scene, location=cam_start, target=look_start, lens_mm=hb.LENS_MM, dof_fstop=4.0)
 
-    # Portal final lock position centered at (0, -0.42, z_portal)
+    # Portal final lock position centered at (0, -0.48, z_portal) — inset 0.4% inside W_IN so zero bevel leaks
     y_portal = -0.48
     z_portal = 0.42 + 2.0 * CELL
-    cam_end = Vector((0.0, y_portal - 0.07 - D_LOCK, z_portal))
+    cam_end = Vector((0.0, y_portal - 0.07 - D_LOCK * 0.995, z_portal))
 
     def drop_curve(f: float, f_start: float, f_land: float, z_from: float, z_to: float) -> tuple[float, float]:
         """Returns (z, squash_z) with crisp gravity drop + damped elastic jelly bounce on landing."""

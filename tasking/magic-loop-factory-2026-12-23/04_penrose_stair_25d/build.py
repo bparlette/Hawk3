@@ -35,25 +35,39 @@ BALL_R = 0.25
 
 def compute_12_steps() -> list[dict]:
     """
-    Returns the 12 ascending steps around the 4-flight Penrose loop:
-    - Flight 1 (Steps 1..3): Back-Top (0,0,0) -> Front-Left (0, -4.80, 0.54)
-    - Flight 2 (Steps 4..6): Front-Left -> Front-Bottom (4.80, -4.80, 1.08)
-    - Flight 3 (Steps 7..9): Front-Bottom -> Right (4.80, -2.16, 1.62)
-    - Flight 4 (Steps 10..12): Right -> Back-Top (+2.16, -2.16, +2.16) == (0,0,0) + SHIFT_VEC!
+    Exact Z-buffer-natural 12-step Penrose loop starting at Front-Bottom Corner (0, 0, 0):
+    - Flight 1 (Steps 1..3): Front-Bottom -> Right (+Y, step 0.94 -> +2.82), away-right
+    - Flight 2 (Steps 4..6): Right -> Back-Top (-X, step 0.94 -> -2.82), away-left
+    - Flight 3 (Steps 7..9): Back-Top -> Left (-Y, step 1.66 -> +2.82 - 4.98 = -2.16), toward-left
+    - Flight 4 (Steps 10..12): Left -> Front-Bottom (+X, step 1.66 -> -2.82 + 4.98 = +2.16), toward-right!
+    Step 12 lands at (+2.16, -2.16, +2.16) == (0, 0, 0) + SHIFT_VEC (Front-Bottom Corner!),
+    which has GREATER camera depth (+6.48) than Step 1 (0, +0.94, +0.18) behind it (-0.76),
+    so Step 12's full tall front pillar naturally sits IN FRONT OF Step 1's lower pillar while
+    Step 1's higher riser & cream stone tread rise 100% flush behind Step 12's back-right edge!
     """
     steps = []
-    # Flight 1 (-Y, 3 steps of 1.60)
+    # Flight 1 (+Y, 3 steps of 0.94, width X=1.18, length Y=0.92)
     for j in range(1, 4):
-        steps.append({"pos": Vector((0.0, -1.60 * j, RISE * j)), "sx": 1.08, "sy": 1.54, "flight": 1})
-    # Flight 2 (+X, 3 steps of 1.60)
+        sy = 1.18 if j == 3 else 0.92
+        y_c = 0.94 * j + (0.13 if j == 3 else 0.0)
+        steps.append({"pos": Vector((0.0, y_c, RISE * j)), "sx": 1.18, "sy": sy, "flight": 1})
+    # Flight 2 (-X, 3 steps of 0.94 from corner (0, 2.95))
     for j in range(1, 4):
-        steps.append({"pos": Vector((1.60 * j, -4.80, 0.54 + RISE * j)), "sx": 1.54, "sy": 1.08, "flight": 2})
-    # Flight 3 (+Y, 3 steps of 0.88 -> -4.80 + 2.64 = -2.16)
+        sx = 1.18 if j == 3 else 0.92
+        x_c = -0.94 * j - (0.13 if j == 3 else 0.0)
+        steps.append({"pos": Vector((x_c, 2.95, 0.54 + RISE * j)), "sx": sx, "sy": 1.18, "flight": 2})
+    # Flight 3 (-Y, 3 steps from (-2.95, 2.95) to (-2.95, -2.16): total dy = -5.11 => 1.7033/step)
+    dy3 = 5.11 / 3.0
     for j in range(1, 4):
-        steps.append({"pos": Vector((4.80, -4.80 + 0.88 * j, 1.08 + RISE * j)), "sx": 1.08, "sy": 0.84, "flight": 3})
-    # Flight 4 (-X, 3 steps of 0.88 -> 4.80 - 2.64 = +2.16)
+        sy = 1.18 if j == 3 else (dy3 - 0.02)
+        y_c = 2.95 - dy3 * j + (0.0 if j == 3 else 0.24)
+        steps.append({"pos": Vector((-2.95, y_c, 1.08 + RISE * j)), "sx": 1.18, "sy": sy, "flight": 3})
+    # Flight 4 (+X, 3 steps from (-2.95, -2.16) to (+2.16, -2.16): total dx = +5.11 => 1.7033/step)
+    dx4 = 5.11 / 3.0
     for j in range(1, 4):
-        steps.append({"pos": Vector((4.80 - 0.88 * j, -2.16, 1.62 + RISE * j)), "sx": 0.84, "sy": 1.08, "flight": 4})
+        sx = 1.18 if j == 3 else (dx4 - 0.02)
+        x_c = -2.95 + dx4 * j - (0.0 if j == 3 else 0.24)
+        steps.append({"pos": Vector((x_c, -2.16, 1.62 + RISE * j)), "sx": sx, "sy": 1.18, "flight": 4})
     return steps
 
 
@@ -112,31 +126,24 @@ def setup_monument_studio(scene):
 
 
 def build_architecture(scene, steps: list[dict], terra_mat, cream_mat, brass_mat):
-    """Builds the 12 beveled architectural columns + treads + brushed-brass handrails with clean apex depth cut."""
-    base_z = -4.20
+    """Builds the 12 beveled architectural columns + treads + brushed-brass handrails with natural front-corner Z-occlusion."""
+    base_z = -5.50
     tread_h = 0.13
 
     for idx, st in enumerate(steps):
         p = st["pos"]
         sx, sy = st["sx"], st["sy"]
+        col_h = (p.z - tread_h) - base_z
 
-        # Steps 11 & 12 (idx 10, 11) near the Back-Top Apex use shallow upper bridge pillars + shadow-cull
-        # so they connect visually flush into Step 1's tall base column without occluding Step 1's cream tread!
-        is_apex_bridge = (idx in (9, 10, 11))
-        col_bot = (p.z - 0.52) if is_apex_bridge else base_z
-        col_h = (p.z - tread_h) - col_bot
-
-        bpy.ops.mesh.primitive_cube_add(size=1.0, location=(p.x, p.y, col_bot + col_h * 0.5))
+        bpy.ops.mesh.primitive_cube_add(size=1.0, location=(p.x, p.y, base_z + col_h * 0.5))
         col = bpy.context.active_object
         col.name = f"Pillar_{idx+1}"
-        col.scale = (sx * 0.94, sy * 0.94, col_h)
+        col.scale = (sx * 0.95, sy * 0.95, col_h)
         bpy.ops.object.transform_apply(scale=True)
         bev = col.modifiers.new("Bevel", "BEVEL")
-        bev.width = 0.022
+        bev.width = 0.020
         bev.segments = 4
         col.data.materials.append(terra_mat)
-        if is_apex_bridge:
-            col.visible_shadow = False
 
         # Matte cream stone beveled step tread (top surface sits at exact z = p.z)
         bpy.ops.mesh.primitive_cube_add(size=1.0, location=(p.x, p.y, p.z - tread_h * 0.5))
@@ -145,29 +152,14 @@ def build_architecture(scene, steps: list[dict], terra_mat, cream_mat, brass_mat
         tread.scale = (sx, sy, tread_h)
         bpy.ops.object.transform_apply(scale=True)
         tbev = tread.modifiers.new("Bevel", "BEVEL")
-        tbev.width = 0.028
+        tbev.width = 0.026
         tbev.segments = 5
         tread.data.materials.append(cream_mat)
-        if is_apex_bridge:
-            tread.visible_shadow = False
 
-    # Add tall foundational Back-Top corner pillar at (0, 0, 0) behind Step 12's bridge cap!
-    p0_top = 0.0 - tread_h
-    p0_h = p0_top - base_z
-    bpy.ops.mesh.primitive_cube_add(size=1.0, location=(0.0, 0.0, base_z + p0_h * 0.5))
-    p0 = bpy.context.active_object
-    p0.name = "ApexBasePillar"
-    p0.scale = (1.02, 1.02, p0_h)
-    bpy.ops.object.transform_apply(scale=True)
-    p0_bev = p0.modifiers.new("Bevel", "BEVEL")
-    p0_bev.width = 0.022
-    p0_bev.segments = 4
-    p0.data.materials.append(terra_mat)
-
-    # Brushed-brass architectural handrails & posts along outer flights 1 & 2 for luxury detail
+    # Brushed-brass architectural handrails along outer foreground flights 3 & 4
     rail_pts = [
-        (Vector((-0.56, -0.75, 0.58)), Vector((-0.56, -4.85, 1.12))),
-        (Vector((-0.52, -5.36, 1.12)), Vector((4.85, -5.36, 1.66))),
+        (Vector((-3.52, 3.35, 1.72)), Vector((-3.52, -2.55, 2.26))),
+        (Vector((-3.45, -2.74, 2.26)), Vector((2.55, -2.74, 2.80))),
     ]
     for r_i, (a, b) in enumerate(rail_pts):
         mid = (a + b) * 0.5
@@ -179,9 +171,9 @@ def build_architecture(scene, steps: list[dict], terra_mat, cream_mat, brass_mat
         for poly in rail.data.polygons:
             poly.use_smooth = True
         rail.data.materials.append(brass_mat)
-        for u_post in (0.04, 0.50, 0.96):
+        for u_post in (0.05, 0.50, 0.95):
             pt = a.lerp(b, u_post)
-            bpy.ops.mesh.primitive_cylinder_add(vertices=24, radius=0.024, depth=0.46, location=(pt.x, pt.y, pt.z - 0.23))
+            bpy.ops.mesh.primitive_cylinder_add(vertices=24, radius=0.024, depth=0.52, location=(pt.x, pt.y, pt.z - 0.26))
             post = bpy.context.active_object
             for poly in post.data.polygons:
                 poly.use_smooth = True
@@ -302,13 +294,12 @@ def build_and_animate(scene):
     ball.data.materials.append(gold_ball_mat)
 
     # Strict isometric ORTHO camera: rot_x = 54.7356103 deg, rot_z = 45.0 deg
-    # Sightline passes through stair center (2.10, -3.10, 0.45) along (-1, +1, -1)
-    center_pt = Vector((2.28, -3.18, 0.42))
+    center_pt = Vector((-0.52, 0.25, 0.65))
     cam_loc = center_pt + Vector((18.0, -18.0, 18.0))
     cam_data = bpy.data.cameras.new("PenroseOrthoCam")
     cam_data.type = "ORTHO"
     cam_data.sensor_fit = "VERTICAL"
-    cam_data.ortho_scale = 8.85  # fills ~87% of 9:16 vertical height with architectural tower + apex jump!
+    cam_data.ortho_scale = 8.95  # fills ~87% of 9:16 vertical height with architectural tower + apex jump!
     cam_data.clip_start = 0.1
     cam_data.clip_end = 120.0
     cam = bpy.data.objects.new("PenroseOrthoCam", cam_data)
