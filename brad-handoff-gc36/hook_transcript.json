@@ -1,0 +1,27 @@
+{
+ "master_sha256": "c7ea7244d45346a009d8a013a2f8eb49e5d73384fbaf33543dafc2a71bcf46c1",
+ "model": "small",
+ "window_s": 3.5,
+ "words": [
+  {
+   "word": "Dad,",
+   "start": 0.0,
+   "end": 0.62
+  },
+  {
+   "word": "did",
+   "start": 0.92,
+   "end": 1.18
+  },
+  {
+   "word": "the",
+   "start": 1.18,
+   "end": 1.4
+  },
+  {
+   "word": "elf?",
+   "start": 1.4,
+   "end": 1.64
+  }
+ ]
+}

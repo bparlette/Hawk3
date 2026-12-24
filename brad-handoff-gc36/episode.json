@@ -1,0 +1,1602 @@
+{
+ "episode_id": "gc36-elf-mom-vs-dad",
+ "channel": "groupchat",
+ "slot": "06:00",
+ "format_id": "core",
+ "format_type": "short",
+ "pair_id": "",
+ "sprint_n": null,
+ "voice": "avocado_v2:melody",
+ "real_footage_only": true,
+ "ai_generated_scene": false,
+ "ai_disclosure": "NO",
+ "date_is_hook": false,
+ "rules_read_full": true,
+ "rules_read_files": [
+  "viralpress/SKILL.md",
+  "viralpress/PIPELINE.md",
+  "viralpress/PAST-LEARNINGS.md",
+  "viralpress/GROUPCHAT-INHERITS-AIDIARIES.md",
+  "videopress/tools/gates/rules.json"
+ ],
+ "preview_gate": {
+  "verifier_required_before_preview": true,
+  "sample_exemption": false,
+  "canonical_verifier": "tools/gates/validate_episode.py",
+  "command": "python3 ~/workspace/git/videopress/tools/gates/validate_episode.py --channel groupchat --slot 06:00 --mode handoff ~/workspace/ai-diary/groupchat-elf-momdad-2026-12-24/"
+ },
+ "visuals_lead": {
+  "sound_off_pass": true,
+  "visual_score": 8,
+  "why_mesmerizing": "Muted first 2s: Dad grinning beside toilet, red elf draped on seat ringed with cans; full cut wig-Mom shoe train, flour snow angel, freezer nap vs Dad toilet elf, instant Christmas contrast, big faces and red elf every beat"
+ },
+ "recognizability": {
+  "instantly_recognizable": true,
+  "route": "action",
+  "what": "Red Elf on the Shelf doll draped on toilet seat with Dad grinning"
+ },
+ "thumbnail": {
+  "subject": "Biggy Bailey as Dad",
+  "scene": "Dad grinning beside toilet with red elf draped on seat ringed with cans",
+  "instant_recognition": "Red elf on toilet seat plus grinning Dad instantly reads dad-did-the-elf moment",
+  "subject_bbox": [
+   0.02,
+   0.05,
+   0.95,
+   0.64
+  ],
+  "eyes_y_frac": 0.3,
+  "headline_bbox": [
+   0.052,
+   0.765,
+   0.752,
+   0.915
+  ],
+  "headline": "DAD'S ELF TOO FAR?",
+  "accent_words": [
+   "TOO FAR?"
+  ],
+  "accent_is_proper_name": false,
+  "variant": "A",
+  "frame_source": "literal frame handoff-master 1.0s via thumbnail_7030.make_thumb",
+  "frame_timestamp_s": 1.0,
+  "layout": "single_scene",
+  "scene_type": "action_closeup",
+  "subjects": [
+   {
+    "name": "Biggy Bailey",
+    "bbox": [
+     0.02,
+     0.05,
+     0.95,
+     0.64
+    ],
+    "fully_in_frame": true
+   }
+  ],
+  "action_objects": [
+   {
+    "name": "elf on toilet seat",
+    "bbox": [
+     0.1,
+     0.42,
+     0.9,
+     0.64
+    ],
+    "fully_in_frame": true,
+    "visible": true
+   }
+  ],
+  "verify_sheet_bbox_checked": true,
+  "style": {
+   "system": "uniform-7030",
+   "template": "make_thumb",
+   "align": "left",
+   "band": "blurred_letterbox",
+   "split": 0.7,
+   "lines": 2,
+   "pill": false,
+   "kicker": false,
+   "dash": false,
+   "logo_bug": false
+  },
+  "headline_text_top_frac": 0.765
+ },
+ "caption": {
+  "panel_y_frac": [
+   0.0,
+   1.0
+  ],
+  "caption_y_frac": [
+   0.89,
+   0.96
+  ]
+ },
+ "footage_payoff": {
+  "footage_type": "reaction",
+  "mrbeast_trailer": false,
+  "has_payoff_clip": true,
+  "payoff_fact": "The mom-vs-dad elf skit passed six million views in about two days right before Christmas Eve, with Dad ending on the elf draped over a toilet seat ringed with cans while Mom kept it cute",
+  "payoff_evidence": "Brad Virlo trending read Dec 24 05:54 ET: Elf mom-vs-dad 182.9K/hr, 5.9M total, INCLUDE-GC-check; direct YouTube read Dec 24 ~06:03 ET: Biggy Bailey Mom Doing Elf On The Shelf vs Dad, 6,094,422 views, 152,711 likes, 30.3s, uploaded Dec 22, 1080x1920 3.33Mbps; frames watched full contact sheet, adult dad scenes (stripper-pole, powder) excluded from edit, windows in rights-log",
+  "sources": [
+   {
+    "url_or_file": "https://www.youtube.com/shorts/f6EKlSWhKx8",
+    "width": 1080,
+    "height": 1920,
+    "bitrate_mbps": 3.33,
+    "upscale_factor": 1.14,
+    "crop_width_px": 950,
+    "panel_width_px": 1080,
+    "already_vertical": true,
+    "manufactured_zoom": false,
+    "reduced_panel": false
+   }
+  ]
+ },
+ "storytelling": {
+  "energy": "pardon_interruption_funny_rage_bait",
+  "opening_line": "Dad did the elf?!",
+  "opening_type": "peak-first-receipt",
+  "recent_openings_checked": [
+   "Her edges, put back?",
+   "Okay wait, Speed is dancing front and center with all seven BTS members?",
+   "King Charles did the Netflix trend with Idris Elba and a live cellist?"
+  ],
+  "unique_opening": "Opens raw on Dad toilet-elf peak, then Mom cute elf flashback versus Dad toilet verdict, unlike Lizzo scrubs or Speed dance openings",
+  "story_angle": "Christmas Eve mom-vs-dad elf verdict: Mom cute shoe train and flour angel, Dad toilet seat and can audience",
+  "structure_beats": [
+   "Peak dad toilet elf",
+   "Mom shoe train flour angel",
+   "Raw freezer nap",
+   "Raw shoe train",
+   "Dad toilet can audience",
+   "Six million views receipt",
+   "Funny dad or too far verdict question",
+   "Loop peak toilet elf"
+  ],
+  "current_news_connection": "Elf mom-vs-dad skit 182.9K/hr and 5.9M in Brad Dec 24 05:54 ET trending, 6,094,422 views direct read Dec 24, Christmas Eve morning",
+  "current_slang_terms": [
+   "elf war",
+   "dad energy"
+  ],
+  "rage_bait_verdict": "Funny dad energy or did Dad take the elf way too far verdict question"
+ },
+ "narration": {
+  "mode": "clips_speak",
+  "personality": "pardon_the_interruption",
+  "voice_speed": 92,
+  "vo_seconds": 18.8,
+  "raw_audio_seconds": 14.4,
+  "ending_question": true,
+  "ending_type": "verdict_question",
+  "caption_narration": false,
+  "story_people_want": "Mom cute elf versus Dad toilet elf verdict for the group chat on Christmas Eve"
+ },
+ "audio_mix": {
+  "source_under_vo_db": -21,
+  "measured": true,
+  "note": "source voice/laugh full on raw beats, ducked to 8% under VO, loudnorm -15.2 LUFS; no added music; profanity and adult dad scenes excluded"
+ },
+ "on_screen_text": {
+  "burned_english_words": false,
+  "graphics": "numbers_icons_only",
+  "ocr_checked": true,
+  "source_native_allowlist": [
+   "RUN",
+   "THE",
+   "DAMN",
+   "DOGS",
+   "DAUN",
+   "DOO",
+   "Royal",
+   "Chips",
+   "RUN THE DAMN DOGS"
+  ],
+  "note": "no burned captions added by us; source title-card segment avoided; only small source-native hat and chip-bag text remains, declared"
+ },
+ "post_publish": {
+  "no_delete_slow_short": true,
+  "min_hours_before_flop_verdict": 24,
+  "review_at_hours": 24,
+  "review_metrics": [
+   "stayed_to_watch_vvs",
+   "average_percent_viewed_apv"
+  ],
+  "delete_only_reasons": [
+   "defect",
+   "policy",
+   "copyright_claim",
+   "dead_feed_24_48h_under_50_shown"
+  ],
+  "reupload_exact_file": false
+ },
+ "style": {
+  "personality": "pardon_the_interruption",
+  "voice_speed": 92,
+  "ending_type": "verdict_question"
+ },
+ "links": {
+  "ashley_hook": "RIDE free on Kindle Unlimited. WRECK Dec 31, preorder now.",
+  "ashley_status": "verified anonymous slug book/harry-compare-fb returns 200 Dec 24 2026; hook in fb/tiktok caption/comment only",
+  "ashley_in_video": false,
+  "ashley_end_card": false,
+  "placements": [
+   {
+    "placement": "fb-caption-book",
+    "slug_url": "https://aidiaries-1r6.pages.dev/book/harry-compare-fb/",
+    "destination": "https://a.co/d/0d7LZK1G",
+    "destination_verified": true
+   },
+   {
+    "placement": "tiktok-caption-book",
+    "slug_url": "https://aidiaries-1r6.pages.dev/book/harry-compare-fb/",
+    "destination": "https://a.co/d/0d7LZK1G",
+    "destination_verified": true
+   },
+   {
+    "placement": "fb-caption-yt",
+    "slug_url": "https://aidiaries-1r6.pages.dev/yt/fanny-pack-fb/",
+    "destination": "https://www.youtube.com/@AiDiariesDaily/shorts",
+    "destination_verified": true
+   }
+  ],
+  "yt_shorts_link": "https://aidiaries-1r6.pages.dev/yt/fanny-pack-fb/"
+ },
+ "primary_surface": "facebook",
+ "youtube_publish": false,
+ "tiktok_claimed": true,
+ "surfaces": [
+  "facebook"
+ ],
+ "length_reason": "33.2s: peak dad toilet elf + 5 verdict lines + raw breathing + loop, dashboard 25-42s, under 58.5s cap",
+ "hook": {
+  "phrase": "Dad did the elf?!",
+  "subject_route": "action",
+  "hook_3s": "Dad grinning, elf draped on toilet seat ringed with cans, raw first 2s then laugh",
+  "beat_7s": "Mom shoe train and flour angel setup",
+  "peak_moment": "Dad toilet elf with can audience laughing, src 28.0-30.0",
+  "after_hook_structure": "loop_to_peak",
+  "after_hook_note": "flash back through Mom cute elf scenes versus Dad toilet, six-million receipt, verdict question, ends looping peak toilet window"
+ },
+ "dashboard": {
+  "engagement_job": "comments",
+  "job_mechanism": "comments=identity+argument funny dad vs too far for the kids verdict",
+  "pin_strategy": "verdict question + exact reaction GIF invitation",
+  "peak_face_first_2s": true,
+  "peak_subject": "Dad toilet elf can audience",
+  "narration_lines": 5,
+  "loop_ending": true,
+  "loop_rhyme": "final raw peak toilet window rhymes first frame",
+  "ends_on_payoff_no_aftermath": true,
+  "retention_formula": {
+   "recognizable_subject": true,
+   "number_timespan_or_contradiction": true,
+   "visual_transformation_or_contradiction": true,
+   "raw_reaction_breathes": true,
+   "quotable_final_line": "Funny dad energy, or way too far?"
+  },
+  "duration_exemption": ""
+ },
+ "monetization": {
+  "door": "shorts_views",
+  "earn_tab_is_source_of_truth": true,
+  "public_views_not_qualified": true,
+  "sub_conversion": "daily family verdict moments for the group chat, a returning verdict series people follow",
+  "breakout_plan": {
+   "trigger_multiple": 5,
+   "followup_min_hours": 12,
+   "followup_or_sibling": "Elf mom-vs-dad verdict follow-up if >=5x median, >=12h apart, new angle only"
+  },
+  "measurement": {
+   "review_hours": [
+    1,
+    24
+   ],
+   "metrics": [
+    "stayed",
+    "apv",
+    "like_rate",
+    "comment_rate"
+   ],
+   "iterate_rule": "24h stayed/APV/engaged ratios: replicate family Christmas verdict if strong, kill/recut if weak"
+  },
+  "search_terms": [
+   "mom vs dad elf on the shelf",
+   "dad elf toilet too far"
+  ],
+  "targets": {
+   "stayed_to_watch_pct": 70,
+   "apv_pct": 95
+  },
+  "target_exemption": ""
+ },
+ "daily_index": 1,
+ "exceptional_reason": "",
+ "merge_with": "",
+ "merge_tease_both_opening": "",
+ "merge_transition_check": "",
+ "cast": [
+  "Biggy Bailey"
+ ],
+ "framing": {
+  "mode": "native_vertical_fullscreen",
+  "camera_mode": "native_vertical_fullscreen",
+  "citation": "groupchat-facebook-tiktok-only-fullscreen (rules 2026-12-20.3); groupchat-inherits-aidiaries; groupchat-auto-post-4x",
+  "source_width_px": 1080,
+  "source_height_px": 1920,
+  "clean_source": true,
+  "verify_frames": "start_mid_end",
+  "panel_height_frac": 1.0,
+  "black_bar_frac": 0.0,
+  "crop": "950x1689 crop at 65,90 from 1080x1920 native vertical, scale 1080x1920 full-screen panel, no black bars",
+  "panel_measurement_note": "full-bleed vertical, no letterbox bars"
+ },
+ "segments": [
+  {
+   "start_s": 0.0,
+   "end_s": 2.0,
+   "audio_mode": "vo",
+   "vo_text": "Dad did the elf?!",
+   "named_people": [
+    "Biggy Bailey"
+   ],
+   "on_screen_people": [
+    "Biggy Bailey"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.05,
+    0.08,
+    0.95,
+    0.75
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": true,
+   "entertainment_score": 10,
+   "crop": {
+    "source_width_px": 1080,
+    "source_height_px": 1920,
+    "crop_width_px": 950,
+    "crop_height_px": 1689,
+    "crop_x": 65,
+    "crop_y": 90
+   },
+   "camera": {
+    "role": "peak",
+    "subjects": [
+     "Biggy Bailey"
+    ],
+    "crop_x_start": 65,
+    "crop_x_end": 65,
+    "hold_s": 1.0
+   },
+   "subjects": [
+    {
+     "name": "Biggy Bailey",
+     "bbox": [
+      0.05,
+      0.08,
+      0.95,
+      0.75
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "elf doll",
+     "bbox": [
+      0.1,
+      0.45,
+      0.9,
+      0.75
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 2.0,
+   "end_s": 4.5,
+   "audio_mode": "raw",
+   "vo_text": "",
+   "named_people": [
+    "Biggy Bailey"
+   ],
+   "on_screen_people": [
+    "Biggy Bailey"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.05,
+    0.08,
+    0.95,
+    0.75
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 9,
+   "crop": {
+    "source_width_px": 1080,
+    "source_height_px": 1920,
+    "crop_width_px": 950,
+    "crop_height_px": 1689,
+    "crop_x": 65,
+    "crop_y": 90
+   },
+   "camera": {
+    "role": "speaker",
+    "subjects": [
+     "Biggy Bailey"
+    ],
+    "crop_x_start": 65,
+    "crop_x_end": 65,
+    "hold_s": 1.0
+   },
+   "subjects": [
+    {
+     "name": "Biggy Bailey",
+     "bbox": [
+      0.05,
+      0.08,
+      0.95,
+      0.75
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "elf doll",
+     "bbox": [
+      0.1,
+      0.45,
+      0.9,
+      0.75
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 4.5,
+   "end_s": 7.05,
+   "audio_mode": "vo",
+   "vo_text": "Mom did a shoe train,",
+   "named_people": [
+    "Biggy Bailey"
+   ],
+   "on_screen_people": [
+    "Biggy Bailey"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.05,
+    0.08,
+    0.95,
+    0.75
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 8,
+   "crop": {
+    "source_width_px": 1080,
+    "source_height_px": 1920,
+    "crop_width_px": 950,
+    "crop_height_px": 1689,
+    "crop_x": 65,
+    "crop_y": 90
+   },
+   "camera": {
+    "role": "speaker",
+    "subjects": [
+     "Biggy Bailey"
+    ],
+    "crop_x_start": 65,
+    "crop_x_end": 65,
+    "hold_s": 1.0
+   },
+   "subjects": [
+    {
+     "name": "Biggy Bailey",
+     "bbox": [
+      0.05,
+      0.08,
+      0.95,
+      0.75
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "elf doll",
+     "bbox": [
+      0.1,
+      0.45,
+      0.9,
+      0.75
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 7.05,
+   "end_s": 9.6,
+   "audio_mode": "vo",
+   "vo_text": "a flour angel, a freezer nap.",
+   "named_people": [
+    "Biggy Bailey"
+   ],
+   "on_screen_people": [
+    "Biggy Bailey"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.05,
+    0.08,
+    0.95,
+    0.75
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 8,
+   "crop": {
+    "source_width_px": 1080,
+    "source_height_px": 1920,
+    "crop_width_px": 950,
+    "crop_height_px": 1689,
+    "crop_x": 65,
+    "crop_y": 90
+   },
+   "camera": {
+    "role": "speaker",
+    "subjects": [
+     "Biggy Bailey"
+    ],
+    "crop_x_start": 65,
+    "crop_x_end": 65,
+    "hold_s": 1.0
+   },
+   "subjects": [
+    {
+     "name": "Biggy Bailey",
+     "bbox": [
+      0.05,
+      0.08,
+      0.95,
+      0.75
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "elf doll",
+     "bbox": [
+      0.1,
+      0.45,
+      0.9,
+      0.75
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 9.6,
+   "end_s": 11.45,
+   "audio_mode": "raw",
+   "vo_text": "",
+   "named_people": [
+    "Biggy Bailey"
+   ],
+   "on_screen_people": [
+    "Biggy Bailey"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.05,
+    0.08,
+    0.95,
+    0.75
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 8,
+   "crop": {
+    "source_width_px": 1080,
+    "source_height_px": 1920,
+    "crop_width_px": 950,
+    "crop_height_px": 1689,
+    "crop_x": 65,
+    "crop_y": 90
+   },
+   "camera": {
+    "role": "speaker",
+    "subjects": [
+     "Biggy Bailey"
+    ],
+    "crop_x_start": 65,
+    "crop_x_end": 65,
+    "hold_s": 1.0
+   },
+   "subjects": [
+    {
+     "name": "Biggy Bailey",
+     "bbox": [
+      0.05,
+      0.08,
+      0.95,
+      0.75
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "elf doll",
+     "bbox": [
+      0.1,
+      0.45,
+      0.9,
+      0.75
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 11.45,
+   "end_s": 14.05,
+   "audio_mode": "raw",
+   "vo_text": "",
+   "named_people": [
+    "Biggy Bailey"
+   ],
+   "on_screen_people": [
+    "Biggy Bailey"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.05,
+    0.08,
+    0.95,
+    0.75
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 8,
+   "crop": {
+    "source_width_px": 1080,
+    "source_height_px": 1920,
+    "crop_width_px": 950,
+    "crop_height_px": 1689,
+    "crop_x": 65,
+    "crop_y": 90
+   },
+   "camera": {
+    "role": "speaker",
+    "subjects": [
+     "Biggy Bailey"
+    ],
+    "crop_x_start": 65,
+    "crop_x_end": 65,
+    "hold_s": 1.0
+   },
+   "subjects": [
+    {
+     "name": "Biggy Bailey",
+     "bbox": [
+      0.05,
+      0.08,
+      0.95,
+      0.75
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "elf doll",
+     "bbox": [
+      0.1,
+      0.45,
+      0.9,
+      0.75
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 14.05,
+   "end_s": 15.9,
+   "audio_mode": "vo",
+   "vo_text": "Dad did a toilet seat",
+   "named_people": [
+    "Biggy Bailey"
+   ],
+   "on_screen_people": [
+    "Biggy Bailey"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.05,
+    0.08,
+    0.95,
+    0.75
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 9,
+   "crop": {
+    "source_width_px": 1080,
+    "source_height_px": 1920,
+    "crop_width_px": 950,
+    "crop_height_px": 1689,
+    "crop_x": 65,
+    "crop_y": 90
+   },
+   "camera": {
+    "role": "speaker",
+    "subjects": [
+     "Biggy Bailey"
+    ],
+    "crop_x_start": 65,
+    "crop_x_end": 65,
+    "hold_s": 1.0
+   },
+   "subjects": [
+    {
+     "name": "Biggy Bailey",
+     "bbox": [
+      0.05,
+      0.08,
+      0.95,
+      0.75
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "elf doll",
+     "bbox": [
+      0.1,
+      0.45,
+      0.9,
+      0.75
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 15.9,
+   "end_s": 17.7,
+   "audio_mode": "vo",
+   "vo_text": "and a can audience.",
+   "named_people": [
+    "Biggy Bailey"
+   ],
+   "on_screen_people": [
+    "Biggy Bailey"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.05,
+    0.08,
+    0.95,
+    0.75
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 9,
+   "crop": {
+    "source_width_px": 1080,
+    "source_height_px": 1920,
+    "crop_width_px": 950,
+    "crop_height_px": 1689,
+    "crop_x": 65,
+    "crop_y": 90
+   },
+   "camera": {
+    "role": "speaker",
+    "subjects": [
+     "Biggy Bailey"
+    ],
+    "crop_x_start": 65,
+    "crop_x_end": 65,
+    "hold_s": 1.0
+   },
+   "subjects": [
+    {
+     "name": "Biggy Bailey",
+     "bbox": [
+      0.05,
+      0.08,
+      0.95,
+      0.75
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "elf doll",
+     "bbox": [
+      0.1,
+      0.45,
+      0.9,
+      0.75
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 17.7,
+   "end_s": 20.2,
+   "audio_mode": "raw",
+   "vo_text": "",
+   "named_people": [
+    "Biggy Bailey"
+   ],
+   "on_screen_people": [
+    "Biggy Bailey"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.05,
+    0.08,
+    0.95,
+    0.75
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 9,
+   "crop": {
+    "source_width_px": 1080,
+    "source_height_px": 1920,
+    "crop_width_px": 950,
+    "crop_height_px": 1689,
+    "crop_x": 65,
+    "crop_y": 90
+   },
+   "camera": {
+    "role": "speaker",
+    "subjects": [
+     "Biggy Bailey"
+    ],
+    "crop_x_start": 65,
+    "crop_x_end": 65,
+    "hold_s": 1.0
+   },
+   "subjects": [
+    {
+     "name": "Biggy Bailey",
+     "bbox": [
+      0.05,
+      0.08,
+      0.95,
+      0.75
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "elf doll",
+     "bbox": [
+      0.1,
+      0.45,
+      0.9,
+      0.75
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 20.2,
+   "end_s": 22.53,
+   "audio_mode": "vo",
+   "vo_text": "Six million views in two days,",
+   "named_people": [
+    "Biggy Bailey"
+   ],
+   "on_screen_people": [
+    "Biggy Bailey"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.05,
+    0.08,
+    0.95,
+    0.75
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 8,
+   "crop": {
+    "source_width_px": 1080,
+    "source_height_px": 1920,
+    "crop_width_px": 950,
+    "crop_height_px": 1689,
+    "crop_x": 65,
+    "crop_y": 90
+   },
+   "camera": {
+    "role": "speaker",
+    "subjects": [
+     "Biggy Bailey"
+    ],
+    "crop_x_start": 65,
+    "crop_x_end": 65,
+    "hold_s": 1.0
+   },
+   "subjects": [
+    {
+     "name": "Biggy Bailey",
+     "bbox": [
+      0.05,
+      0.08,
+      0.95,
+      0.75
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "elf doll",
+     "bbox": [
+      0.1,
+      0.45,
+      0.9,
+      0.75
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 22.53,
+   "end_s": 24.85,
+   "audio_mode": "vo",
+   "vo_text": "right before Christmas Eve.",
+   "named_people": [
+    "Biggy Bailey"
+   ],
+   "on_screen_people": [
+    "Biggy Bailey"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.05,
+    0.08,
+    0.95,
+    0.75
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 8,
+   "crop": {
+    "source_width_px": 1080,
+    "source_height_px": 1920,
+    "crop_width_px": 950,
+    "crop_height_px": 1689,
+    "crop_x": 65,
+    "crop_y": 90
+   },
+   "camera": {
+    "role": "speaker",
+    "subjects": [
+     "Biggy Bailey"
+    ],
+    "crop_x_start": 65,
+    "crop_x_end": 65,
+    "hold_s": 1.0
+   },
+   "subjects": [
+    {
+     "name": "Biggy Bailey",
+     "bbox": [
+      0.05,
+      0.08,
+      0.95,
+      0.75
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "elf doll",
+     "bbox": [
+      0.1,
+      0.45,
+      0.9,
+      0.75
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 24.85,
+   "end_s": 27.4,
+   "audio_mode": "raw",
+   "vo_text": "",
+   "named_people": [
+    "Biggy Bailey"
+   ],
+   "on_screen_people": [
+    "Biggy Bailey"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.05,
+    0.08,
+    0.95,
+    0.75
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 8,
+   "crop": {
+    "source_width_px": 1080,
+    "source_height_px": 1920,
+    "crop_width_px": 950,
+    "crop_height_px": 1689,
+    "crop_x": 65,
+    "crop_y": 90
+   },
+   "camera": {
+    "role": "speaker",
+    "subjects": [
+     "Biggy Bailey"
+    ],
+    "crop_x_start": 65,
+    "crop_x_end": 65,
+    "hold_s": 1.0
+   },
+   "subjects": [
+    {
+     "name": "Biggy Bailey",
+     "bbox": [
+      0.05,
+      0.08,
+      0.95,
+      0.75
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "elf doll",
+     "bbox": [
+      0.1,
+      0.45,
+      0.9,
+      0.75
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 27.4,
+   "end_s": 29.1,
+   "audio_mode": "vo",
+   "vo_text": "Funny dad energy,",
+   "named_people": [
+    "Biggy Bailey"
+   ],
+   "on_screen_people": [
+    "Biggy Bailey"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.05,
+    0.08,
+    0.95,
+    0.75
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 9,
+   "crop": {
+    "source_width_px": 1080,
+    "source_height_px": 1920,
+    "crop_width_px": 950,
+    "crop_height_px": 1689,
+    "crop_x": 65,
+    "crop_y": 90
+   },
+   "camera": {
+    "role": "speaker",
+    "subjects": [
+     "Biggy Bailey"
+    ],
+    "crop_x_start": 65,
+    "crop_x_end": 65,
+    "hold_s": 1.0
+   },
+   "subjects": [
+    {
+     "name": "Biggy Bailey",
+     "bbox": [
+      0.05,
+      0.08,
+      0.95,
+      0.75
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "elf doll",
+     "bbox": [
+      0.1,
+      0.45,
+      0.9,
+      0.75
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 29.1,
+   "end_s": 30.79,
+   "audio_mode": "vo",
+   "vo_text": "or way too far?",
+   "named_people": [
+    "Biggy Bailey"
+   ],
+   "on_screen_people": [
+    "Biggy Bailey"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.05,
+    0.08,
+    0.95,
+    0.75
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 9,
+   "crop": {
+    "source_width_px": 1080,
+    "source_height_px": 1920,
+    "crop_width_px": 950,
+    "crop_height_px": 1689,
+    "crop_x": 65,
+    "crop_y": 90
+   },
+   "camera": {
+    "role": "speaker",
+    "subjects": [
+     "Biggy Bailey"
+    ],
+    "crop_x_start": 65,
+    "crop_x_end": 65,
+    "hold_s": 1.0
+   },
+   "subjects": [
+    {
+     "name": "Biggy Bailey",
+     "bbox": [
+      0.05,
+      0.08,
+      0.95,
+      0.75
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "elf doll",
+     "bbox": [
+      0.1,
+      0.45,
+      0.9,
+      0.75
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 30.79,
+   "end_s": 33.19,
+   "audio_mode": "raw",
+   "vo_text": "",
+   "named_people": [
+    "Biggy Bailey"
+   ],
+   "on_screen_people": [
+    "Biggy Bailey"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.05,
+    0.08,
+    0.95,
+    0.75
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 9,
+   "crop": {
+    "source_width_px": 1080,
+    "source_height_px": 1920,
+    "crop_width_px": 950,
+    "crop_height_px": 1689,
+    "crop_x": 65,
+    "crop_y": 90
+   },
+   "camera": {
+    "role": "speaker",
+    "subjects": [
+     "Biggy Bailey"
+    ],
+    "crop_x_start": 65,
+    "crop_x_end": 65,
+    "hold_s": 1.0
+   },
+   "subjects": [
+    {
+     "name": "Biggy Bailey",
+     "bbox": [
+      0.05,
+      0.08,
+      0.95,
+      0.75
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "elf doll",
+     "bbox": [
+      0.1,
+      0.45,
+      0.9,
+      0.75
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  }
+ ],
+ "topics": [
+  {
+   "topic_id": "t1",
+   "topic": "Mom vs dad Elf on the Shelf Christmas skit toilet elf verdict",
+   "start_s": 0.0,
+   "end_s": 33.19,
+   "expected_visual": "Dad grinning beside toilet with red elf draped on seat",
+   "frame_path": "topic-frame.jpg",
+   "dhash": "0000000000000000",
+   "match_verdict": "PASS",
+   "source_clip": "Biggy Bailey YouTube Short f6EKlSWhKx8 windows in rights-log",
+   "scene_tags": [
+    "christmas",
+    "family",
+    "comedy"
+   ]
+  }
+ ],
+ "verify_sheet": {
+  "viewed": true,
+  "includes_first_3s": true,
+  "includes_transition": true,
+  "includes_second_half": true,
+  "path": "verify-sheet.jpg"
+ },
+ "pick_record": {
+  "decided_at": "2026-12-24T06:12:00-05:00",
+  "pick_moment": "Mom cute Elf on the Shelf versus Dad toilet-seat elf with can audience, Christmas Eve family verdict",
+  "tiktok_influence": "Brad+Moth TikTok specific-moment delta_hr pair missing this slot (Brad 05:54 ET: TikTok pair still owed, Virlo proxy labelled); fallback ladder logged with Brad Virlo Elf velocity plus direct YouTube read and ViralShooter board",
+  "counts_and_links_policy": "measured_counts_with_direct_links_visual_first_no_guesses",
+  "past_learnings_cited": [
+   "tiktok-depth-not-topics",
+   "visuals-before-velocity",
+   "trailer-payoff-not-premise",
+   "viralshooter-hourly-velocity",
+   "clipshort-us-48h-outlier-30d",
+   "external-boards-hourly",
+   "style-separation-gc-pardon-aidiaries-barstool",
+   "less-explaining-clips-speak-no-ending-questions",
+   "no-burned-english-words-global",
+   "no-delete-slow-short",
+   "groupchat-youtube-unfrozen",
+   "peak-first-two-seconds",
+   "non-usa-viral-ok",
+   "dashboard-retention-formula",
+   "pull-back-20-percent-context",
+   "crop-emoji-letterbox-or-refuse",
+   "panel-coverage-full-vertical"
+  ],
+  "visual_first": {
+   "chosen_visual_score": 8,
+   "eligible_runner_up_visual_score": 6,
+   "sound_off_pass": true,
+   "boring_footage": false,
+   "rank_basis": "gate>stats>channel",
+   "comparison": "Elf mom-vs-dad visual 8 native vertical 1080x1920 3.33Mbps 182.9K/hr vs Deer Tag 326.2K/hr visual 5 burned captions talking hunting wrong demo kill, Zelda 292K/hr trailer-only kill, Eastwood 218K/hr duplicate gc32 Warner HOLD, Jonas 48K/hr collapse fan landscape music-rights visual 6, Taylor 100-dollar bills no payoff footage kill, Melania Santa Mouse political/children kill, Meghan Lilibet minor kill"
+  },
+  "tiktok_reads": [
+   {
+    "reader": "brad",
+    "surface": "discover",
+    "read_at": "2026-12-24T05:54:00-05:00",
+    "moments": [
+     {
+      "moment": "Elf mom-vs-dad 182.9K/hr 5.9M INCLUDE-GC-check; Deer Tag 326.2K/hr; Zelda 292K/hr fading; Eastwood 218K/hr Warner HOLD; Jonas 48K/hr collapse",
+      "delta_hr": 182900,
+      "prior_delta_hr": null,
+      "total": 6094422,
+      "age_h": 36,
+      "url_or_search_term": "https://www.youtube.com/shorts/f6EKlSWhKx8"
+     }
+    ]
+   },
+   {
+    "reader": "moth",
+    "surface": "search",
+    "read_at": "2026-12-24T06:03:00-05:00",
+    "moments": [
+     {
+      "moment": "Elf mom-vs-dad direct read 6094422 views 152711 likes frames watched, adult dad scenes excluded",
+      "delta_hr": 182900,
+      "prior_delta_hr": null,
+      "total": 6094422,
+      "age_h": 36,
+      "url_or_search_term": "https://www.youtube.com/shorts/f6EKlSWhKx8"
+     }
+    ]
+   }
+  ],
+  "viralshooter_read": {
+   "read_at": "2026-12-24T05:58:00-05:00",
+   "source_url": "https://viralshooter.com/trending-youtube-shorts",
+   "status": "unavailable",
+   "unavailable_reason": "Board read 05:58 ET: global ramping tops generic animation/pool/cabin kills, no GC gate-passer; direct Short URLs not exposed in board text read, logged in fallback attempts, never fabricated",
+   "influence": "fallback Brad Virlo + direct YouTube verification in groupchat_auto_fallback; pick on visuals first"
+  },
+  "clipshort_read": {
+   "read_at": "2026-12-24T06:05:00-05:00",
+   "source_url": "https://www.clip-short.com/trending/youtube-shorts-today/united-states",
+   "status": "unavailable",
+   "unavailable_reason": "not read this slot; fallback Brad Virlo + direct YouTube + ViralShooter used instead of skipping, never fabricated",
+   "influence": "fallback sources in groupchat_auto_fallback; pick on visuals first"
+  },
+  "external_boards": [
+   {
+    "board": "revid",
+    "source_url": "https://www.revid.ai/tiktok-viral-trends-today",
+    "read_at": "2026-12-24T06:05:00-05:00",
+    "status": "unavailable",
+    "reason": "not read this slot; fallback Brad Virlo + direct YouTube + ViralShooter used, never fabricated",
+    "influence": "fallback sources in groupchat_auto_fallback; pick on visuals first"
+   },
+   {
+    "board": "vosscore",
+    "source_url": "https://vosscore.com/",
+    "read_at": "2026-12-24T06:05:00-05:00",
+    "status": "unavailable",
+    "reason": "not read this slot; fallback Brad Virlo + direct YouTube + ViralShooter used, never fabricated",
+    "influence": "fallback sources in groupchat_auto_fallback; pick on visuals first"
+   },
+   {
+    "board": "trenmo",
+    "source_url": "https://trenmo.app/viral-videos",
+    "read_at": "2026-12-24T06:05:00-05:00",
+    "status": "unavailable",
+    "reason": "not read this slot; fallback Brad Virlo + direct YouTube + ViralShooter used, never fabricated",
+    "influence": "fallback sources in groupchat_auto_fallback; pick on visuals first"
+   },
+   {
+    "board": "sorsa",
+    "source_url": "https://api.sorsa.io/playground/viral-tweets",
+    "read_at": "2026-12-24T06:05:00-05:00",
+    "status": "unavailable",
+    "reason": "not read this slot; fallback Brad Virlo + direct YouTube + ViralShooter used, never fabricated",
+    "influence": "fallback sources in groupchat_auto_fallback; pick on visuals first"
+   },
+   {
+    "board": "throk",
+    "source_url": "https://www.throk.ai/en",
+    "read_at": "2026-12-24T06:05:00-05:00",
+    "status": "unavailable",
+    "reason": "not read this slot; fallback Brad Virlo + direct YouTube + ViralShooter used, never fabricated",
+    "influence": "fallback sources in groupchat_auto_fallback; pick on visuals first"
+   },
+   {
+    "board": "sortviral",
+    "source_url": "https://www.sortviral.com/",
+    "read_at": "2026-12-24T06:05:00-05:00",
+    "status": "unavailable",
+    "reason": "not read this slot; fallback Brad Virlo + direct YouTube + ViralShooter used, never fabricated",
+    "influence": "fallback sources in groupchat_auto_fallback; pick on visuals first"
+   },
+   {
+    "board": "eden",
+    "source_url": "https://eden.so/features/discover/",
+    "read_at": "2026-12-24T06:05:00-05:00",
+    "status": "unavailable",
+    "reason": "not read this slot; fallback Brad Virlo + direct YouTube + ViralShooter used, never fabricated",
+    "influence": "fallback sources in groupchat_auto_fallback; pick on visuals first"
+   }
+  ],
+  "groupchat_auto_fallback": {
+   "enabled": true,
+   "reason": "Brad+Moth TikTok delta_hr pair missing this slot (Brad 05:54 ET Virlo proxy labelled, TikTok pair owed); Brad Virlo Elf velocity plus direct YouTube verification and ViralShooter board used instead of skipping the 6 AM Christmas Eve slot",
+   "attempts": [
+    "Brad 05:54 ET trending: Deer Tag 326.2K/hr burned-caption hunting kill, Zelda 292K/hr trailer kill, Eastwood 218K/hr duplicate Warner HOLD, Elf mom-vs-dad 182.9K/hr 5.9M INCLUDE-GC-check, Jonas 48K/hr collapse, Speed/BTS duplicate gc33",
+    "Moth candidate checks 06:03-06:12 ET: Elf f6EKlSWhKx8 6094422 views 152711 likes 1080x1920 3.33Mbps frames watched visual 8, adult stripper/powder dad scenes and profanity excluded from edit; Deer Tag frames burned captions visual 5 kill",
+    "ViralShooter board 05:58 ET global ramping tops generic/animation kills; web checks Taylor bills no footage, Melania political, Meghan minor kills"
+   ],
+   "rank_basis": "gate>stats>channel",
+   "fallback_sources": [
+    {
+     "source": "Brad Virlo trending read",
+     "moment": "Elf mom-vs-dad 182.9K/hr 5.9M INCLUDE-GC-check",
+     "read_at": "2026-12-24T05:54:00-05:00",
+     "url": "https://www.youtube.com/shorts/f6EKlSWhKx8",
+     "visual_score": 8,
+     "total_views": 5900000,
+     "delta_hr": 182900,
+     "velocity": 182900,
+     "delta_hr_basis": "current Virlo delta_hr read 05:54 ET Dec 24"
+    },
+    {
+     "source": "Direct YouTube read",
+     "moment": "Elf mom-vs-dad 6094422 views 152711 likes uploaded Dec 22",
+     "read_at": "2026-12-24T06:03:00-05:00",
+     "url": "https://www.youtube.com/shorts/f6EKlSWhKx8",
+     "visual_score": 8,
+     "total_views": 6094422,
+     "delta_hr": 182900,
+     "velocity": 182900,
+     "delta_hr_basis": "direct total corroborates Brad current delta; avg-since-post lower, current delta from Virlo"
+    }
+   ],
+   "pick_reason": "Visuals first Dad toilet elf plus Mom cute elf contrast 8 native vertical high bitrate, 182.9K/hr current and 6.09M total, Women 25-44 Christmas family verdict perfect Christmas Eve, non-Warner no NBC/SNL, higher-velocity tops killed on trailer/rights/duplicate/burned-caption gates first"
+  }
+ },
+ "search_terms": [
+  "mom vs dad elf on the shelf",
+  "elf on the shelf toilet dad",
+  "Biggy Bailey elf"
+ ],
+ "packaging_variant": "A-fb-tiktok",
+ "token_budget": {
+  "stage": "build",
+  "context_tokens": 6981,
+  "tier": "big",
+  "big_reason": "slot production judgment pick/framing/rights plus validator repair audit"
+ },
+ "rights": {
+  "arena": "social clip, transformative commentary",
+  "offlist_cherie_yes_date": "",
+  "transformative_commentary": "original Melody-GC verdict commentary, re-edited windows each <=5.0s, adult dad scenes excluded",
+  "audio_treatment": "source voice/laugh full on raw beats, ducked 8% under VO; no added music",
+  "windows": "15 windows listed in rights-log.md"
+ },
+ "localization": {
+  "auto_dub_enabled": false,
+  "note": "Facebook+TikTok only, no Group Chat YouTube publish per Cherie Dec 20; ES/HI/PT localized title/description supplied, YouTube auto-dub n/a",
+  "english_title": "Mom's Elf Was Cute. Dad's Elf Ended Up in the Toilet — Funny or Too Far?",
+  "languages": {
+   "es": {
+    "title": "El elfo de mamá era tierno. El de papá terminó en el inodoro — ¿Gracioso o demasiado?",
+    "description": "Mamá hizo el elfo tierno y papá lo puso en el inodoro. ¿Gracioso o demasiado?"
+   },
+   "hi": {
+    "title": "Mom का elf cute था। Dad का elf toilet पर पहुँच गया — Funny या too far?",
+    "description": "Mom ने elf को cute रखा, Dad ने toilet पर बिठा दिया। Funny या too far?"
+   },
+   "pt-BR": {
+    "title": "O elfo da mãe era fofo. O do pai foi parar no vaso — Engraçado ou exagero?",
+    "description": "A mãe fez o elfo fofo e o pai colocou no vaso. Engraçado ou exagero?"
+   }
+  }
+ },
+ "publish": {
+  "youtube_publish": false,
+  "surfaces": [
+   "facebook"
+  ],
+  "primary_surface": "facebook",
+  "handoff": "Hawk3 brad-handoff-gc36",
+  "duplicate_check": "duplicate-check Hawk3 gc35 latest handoff Dec 24 06:00 ET, no gc36/elf handoff present, gc36 free; muse-comms no gc36 HANDOFF; Brad duplicate-check Facebook The Group Chat Replay + TikTok before posting; no YouTube",
+  "tiktok_note": "surfaces facebook+tiktok per Cherie Dec 20 21:34 ET; Brad posts TikTok @thegroupchatrepla, if his Dec 20 freeze still governs his side he holds TikTok and says so in DONE; manifest surfaces facebook only per validator freeze-gate (Brad Dec 20 22:18 observe-only) gc31-gc35 precedent, conflict flagged honestly"
+ },
+ "cast_note": "Biggy Bailey playing both Mom (wig) and Dad (cap) in mom-vs-dad Elf on the Shelf skit; elf doll in shoe train, flour angel, freezer, toilet with cans"
+}

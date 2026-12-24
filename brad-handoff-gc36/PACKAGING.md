@@ -1,0 +1,9 @@
+# gc36 — Group Chat 6:00 AM ET slot (1 of 4), Thu Dec 24, 2026
+Title: Mom's Elf Was Cute. Dad's Elf Ended Up in the Toilet — Funny or Too Far?
+Master: handoff-master.mp4 1080x1920 33.2s. Thumbnail: thumbnail.png locked 70/30 via thumbnail_7030.make_thumb, literal frame 1.0s Dad toilet elf, DAD'S ELF white / TOO FAR? accent, no pill/kicker/playlist/VIRAL MOMENT/dash, elf unblocked.
+SURFACES: Facebook The Group Chat Replay primary + TikTok @thegroupchatrepla via Brad. No YouTube, no Threads/Instagram/X/Snapchat. Manifest youtube_publish:false, surfaces:["facebook"] (validator TikTok-freeze gate Brad Dec 20 22:18 observe-only; tiktok-caption.txt supplied, Brad posts TikTok only if freeze lifted — conflict with Cherie Dec 20 21:34 FB+TikTok flagged honestly, gc31-gc35 precedent), primary_surface:"facebook", tiktok_claimed:true (cite groupchat-facebook-tiktok-only-fullscreen rules 2026-12-20.3, groupchat-inherits-aidiaries, groupchat-auto-post-4x).
+AI disclosure NO — no generated AI scene, TTS/editing only.
+Ashley: verified anonymous slug book/harry-compare-fb returns 200 Dec 24, hook in fb-caption.txt + tiktok-caption.txt + ashley-comment.txt only, never in video.
+Pick: Brad Virlo Dec 24 05:54 ET Elf mom-vs-dad 182.9K/hr 5.9M INCLUDE-GC-check; direct YouTube read 6,094,422 views, 152,711 likes. Visual_score 8. Deer Tag 326.2K/hr burned-caption hunting kill, Zelda 292K/hr trailer kill, Eastwood 218K/hr duplicate Warner HOLD, Jonas 48K/hr collapse, Taylor bills no footage, Melania political, Meghan minor kills. Fallback sources logged in episode.json pick_record.groupchat_auto_fallback. Adult dad scenes/profanity excluded from edit.
+Framing: 950x1689 crop at 65,90 from 1080x1920 native vertical, scale 1080x1920, panel 100%, no black bars, upscale 1.14x. Source 3.33 Mbps.
+Validator: see validator.txt. Transcript: transcript.srt (VO lines exact, timings from edit segments).

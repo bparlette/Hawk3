@@ -1,0 +1,6 @@
+# Rights log — gc36 Elf mom vs dad
+Source: Biggy Bailey YouTube Short https://www.youtube.com/shorts/f6EKlSWhKx8 (1080x1920 native vertical, 30.3s, 3.33 Mbps, 6,094,422 views and 152,711 likes read Dec 24, 2026 ~06:03 ET; uploaded Dec 22, 2026). Brad Virlo trending Dec 24 05:54 ET: 182.9K/hr, 5.9M, INCLUDE-GC-check. Moment: same creator plays Mom (wig, cute elf scenes) vs Dad (cap, toilet elf).
+Transformative original Melody-GC verdict commentary; re-edited windows, each <=5.0s:
+28.0-30.0, 27.7-30.2, 5.25-7.8, 11.45-14.0, 23.3-25.15, 5.25-7.85, 21.4-23.25, 25.6-27.4, 27.7-30.2, 17.9-20.23, 11.5-13.82, 11.35-13.9, 23.5-25.2, 28.0-29.69, 27.8-30.2.
+Adult dad scenes in source (stripper-pole Barbie, powder pile) and profanity lines deliberately EXCLUDED; only mom cute scenes plus dad toilet-elf scenes used. Source title-card burned text avoided; small source-native hat/chip-bag text declared in manifest.
+Crop 950x1689 at 65,90 from 1080x1920 native vertical (upscale 1.14x), scale 1080x1920 full-screen panel, no black bars. Audio: source voice/laugh full on raw beats, ducked to 8% under VO; no added music. AI disclosure NO — no generated AI scene; TTS/editing only. Non-Warner, no NBC/SNL. Brad reports any claim/mute in DONE.

@@ -1,0 +1,7 @@
+/home/hatch/workspace/git/videopress/tools/gates/validate_episode.py:140: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  im = Image.open(png).convert("L"); px = list(im.getdata()); w, h = im.size
+WARN [title] no number in title (number+famous face+curiosity gap)
+WARN [title] thumbnail subject 'Biggy Bailey as Dad' not named in title
+WARN [thumbnail] channel colour strip not detected at top
+WARN [script] no RAW AUDIO highlight beat marked (highlights formula)
+PASS . (0 fail, 4 warn, 31 pass)
