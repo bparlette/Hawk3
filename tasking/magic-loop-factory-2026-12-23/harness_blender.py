@@ -494,15 +494,17 @@ def make_droste_exr_mat(exr_path: str | None, name="DrosteEXR"):
     emis = nt.nodes.new("ShaderNodeEmission")
     emis.inputs["Strength"].default_value = 1.0
 
-    tex = nt.nodes.new("ShaderNodeTexImage")
     if exr_path and os.path.exists(exr_path):
+        tex = nt.nodes.new("ShaderNodeTexImage")
         img = bpy.data.images.load(exr_path, check_existing=True)
         img.colorspace_settings.name = "Linear Rec.709"
         tex.image = img
-    tex.extension = "EXTEND"
-
-    nt.links.new(tex.outputs["Color"], bsdf.inputs["Base Color"])
-    nt.links.new(tex.outputs["Color"], emis.inputs["Color"])
+        tex.extension = "EXTEND"
+        nt.links.new(tex.outputs["Color"], bsdf.inputs["Base Color"])
+        nt.links.new(tex.outputs["Color"], emis.inputs["Color"])
+    else:
+        bsdf.inputs["Base Color"].default_value = (0.94, 0.89, 0.79, 1.0)
+        emis.inputs["Color"].default_value = (0.94, 0.89, 0.79, 1.0)
     nt.links.new(bsdf.outputs["BSDF"], mix.inputs[1])
     nt.links.new(emis.outputs["Emission"], mix.inputs[2])
     nt.links.new(mix.outputs["Shader"], out.inputs["Surface"])
