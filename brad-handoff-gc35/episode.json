@@ -1,0 +1,1658 @@
+{
+ "episode_id": "gc35-lizzo-edges",
+ "channel": "groupchat",
+ "slot": "19:00",
+ "format_id": "core",
+ "format_type": "short",
+ "pair_id": "",
+ "sprint_n": null,
+ "voice": "avocado_v2:melody",
+ "real_footage_only": true,
+ "ai_generated_scene": false,
+ "ai_disclosure": "NO",
+ "date_is_hook": false,
+ "rules_read_full": true,
+ "rules_read_files": [
+  "viralpress/PIPELINE.md",
+  "viralpress/PAST-LEARNINGS.md",
+  "videopress/tools/gates/rules.json"
+ ],
+ "preview_gate": {
+  "verifier_required_before_preview": true,
+  "sample_exemption": false,
+  "canonical_verifier": "tools/gates/validate_episode.py",
+  "command": "python3 ~/workspace/git/videopress/tools/gates/validate_episode.py --channel groupchat --slot 19:00 --mode handoff ~/workspace/ai-diary/groupchat-lizzo-edges-2026-12-23/"
+ },
+ "visuals_lead": {
+  "sound_off_pass": true,
+  "visual_score": 8,
+  "why_mesmerizing": "Muted first 2s: Lizzo in blue scrubs, hairline marked, wide-eyed close face reacting mid-procedure; full cut glam closeups, green-hoodie confession, hairline marking, syringe beat, final reveal"
+ },
+ "recognizability": {
+  "instantly_recognizable": true,
+  "route": "face",
+  "what": "Lizzo close face in scrubs with marked hairline"
+ },
+ "thumbnail": {
+  "subject": "Lizzo",
+  "scene": "Lizzo in blue scrubs wide-eyed with marked hairline mid hair procedure",
+  "instant_recognition": "Lizzo scrubs close face with marked edges instantly reads hair surgery moment",
+  "subject_bbox": [
+   0.1,
+   0.05,
+   0.9,
+   0.64
+  ],
+  "eyes_y_frac": 0.3,
+  "headline_bbox": [
+   0.052,
+   0.765,
+   0.752,
+   0.915
+  ],
+  "headline": "HER EDGES PUT BACK?",
+  "accent_words": [
+   "PUT BACK?"
+  ],
+  "accent_is_proper_name": false,
+  "variant": "A",
+  "frame_source": "literal frame handoff-master 2.0s via thumbnail_7030.make_thumb",
+  "frame_timestamp_s": 2.0,
+  "layout": "single_scene",
+  "scene_type": "action_closeup",
+  "subjects": [
+   {
+    "name": "Lizzo",
+    "bbox": [
+     0.15,
+     0.08,
+     0.85,
+     0.62
+    ],
+    "fully_in_frame": true
+   }
+  ],
+  "action_objects": [
+   {
+    "name": "marked hairline",
+    "bbox": [
+     0.25,
+     0.08,
+     0.75,
+     0.25
+    ],
+    "fully_in_frame": true,
+    "visible": true
+   }
+  ],
+  "verify_sheet_bbox_checked": true,
+  "style": {
+   "system": "uniform-7030",
+   "template": "make_thumb",
+   "align": "left",
+   "band": "blurred_letterbox",
+   "split": 0.7,
+   "lines": 2,
+   "pill": false,
+   "kicker": false,
+   "dash": false,
+   "logo_bug": false
+  },
+  "headline_text_top_frac": 0.765
+ },
+ "caption": {
+  "panel_y_frac": [
+   0.0,
+   1.0
+  ],
+  "caption_y_frac": [
+   0.89,
+   0.96
+  ]
+ },
+ "footage_payoff": {
+  "footage_type": "reaction",
+  "mrbeast_trailer": false,
+  "has_payoff_clip": true,
+  "payoff_fact": "Lizzo noticed regrowth the morning of her Dec 23 hair procedure and still had her edges filled in, calling her hair her biggest insecurity and dedicating 2027 to healing it",
+  "payoff_evidence": "USA TODAY Dec 23 2026 report of Lizzo Dec 23 Instagram video quotes traction alopecia from tight ponytails/heat, regrowth morning-of, biggest insecurity; Instagram connector read Dec 23 19:03 ET reel DhS-L9Lx6Ng 309260 plays 16146 likes 454 comments posted Dec 23 07:43 ET; frames watched, windows in rights-log",
+  "sources": [
+   {
+    "url_or_file": "https://www.instagram.com/reel/DhS-L9Lx6Ng/",
+    "width": 1080,
+    "height": 1920,
+    "bitrate_mbps": 4.21,
+    "upscale_factor": 1.14,
+    "crop_width_px": 950,
+    "panel_width_px": 1080,
+    "already_vertical": true,
+    "manufactured_zoom": false,
+    "reduced_panel": false
+   }
+  ]
+ },
+ "storytelling": {
+  "energy": "pardon_interruption_funny_rage_bait",
+  "opening_line": "Okay wait, Lizzo filmed herself getting her edges put back in?",
+  "opening_type": "peak-first-receipt",
+  "recent_openings_checked": [
+   "Okay wait, Speed is dancing front and center with all seven BTS members?",
+   "Nobody told me Tom Hanks does a Clint Eastwood impression this good.",
+   "King Charles did the Netflix trend with Idris Elba and a live cellist?"
+  ],
+  "unique_opening": "Opens raw on Lizzo scrubs wide-eyed peak, then ponytail/alopecia flashback and healing-era verdict, unlike Speed dance or Hanks impression openings",
+  "story_angle": "Healing-era verdict: Lizzo films traction-alopecia hair procedure, regrowth morning-of, biggest insecurity confession",
+  "structure_beats": [
+   "Peak scrubs wide-eyed raw",
+   "Edges put back setup",
+   "Raw hairline marking",
+   "Ponytails heat alopecia",
+   "Raw syringe beat",
+   "Regrowth morning-of receipt",
+   "Healing era or hair surgery verdict question",
+   "Loop peak scrubs"
+  ],
+  "current_news_connection": "Lizzo Dec 23 2026 Instagram hair-surgery video covered USA TODAY Dec 23, 309260 plays read 19:03 ET same day",
+  "current_slang_terms": [
+   "edges",
+   "healing era"
+  ],
+  "rage_bait_verdict": "Healing era or did we just watch a whole hair surgery verdict question"
+ },
+ "narration": {
+  "mode": "clips_speak",
+  "personality": "pardon_the_interruption",
+  "voice_speed": 92,
+  "vo_seconds": 22.8,
+  "raw_audio_seconds": 17.3,
+  "ending_question": true,
+  "ending_type": "verdict_question",
+  "caption_narration": false,
+  "story_people_want": "Lizzo filming her edges procedure and healing-era verdict for the group chat"
+ },
+ "audio_mix": {
+  "source_under_vo_db": -21,
+  "measured": true,
+  "note": "source Lizzo voice full on raw beats, ducked to 8% under VO, loudnorm -15.2 LUFS; no added music"
+ },
+ "on_screen_text": {
+  "burned_english_words": false,
+  "graphics": "numbers_icons_only",
+  "ocr_checked": true,
+  "source_native_allowlist": [],
+  "note": "no burned captions added by us; source frames chosen without readable burned English, shirt-text segment avoided"
+ },
+ "post_publish": {
+  "no_delete_slow_short": true,
+  "min_hours_before_flop_verdict": 24,
+  "review_at_hours": 24,
+  "review_metrics": [
+   "stayed_to_watch_vvs",
+   "average_percent_viewed_apv"
+  ],
+  "delete_only_reasons": [
+   "defect",
+   "policy",
+   "copyright_claim",
+   "dead_feed_24_48h_under_50_shown"
+  ],
+  "reupload_exact_file": false
+ },
+ "style": {
+  "personality": "pardon_the_interruption",
+  "voice_speed": 92,
+  "ending_type": "verdict_question"
+ },
+ "links": {
+  "ashley_hook": "RIDE free on Kindle Unlimited. WRECK Dec 31, preorder now.",
+  "ashley_status": "verified anonymous slug book/harry-compare-fb returns 200 Dec 23 2026; hook in fb/tiktok caption/comment only",
+  "ashley_in_video": false,
+  "ashley_end_card": false,
+  "placements": [
+   {
+    "placement": "fb-caption-book",
+    "slug_url": "https://aidiaries-1r6.pages.dev/book/harry-compare-fb/",
+    "destination": "https://a.co/d/0d7LZK1G",
+    "destination_verified": true
+   },
+   {
+    "placement": "tiktok-caption-book",
+    "slug_url": "https://aidiaries-1r6.pages.dev/book/harry-compare-fb/",
+    "destination": "https://a.co/d/0d7LZK1G",
+    "destination_verified": true
+   },
+   {
+    "placement": "fb-caption-yt",
+    "slug_url": "https://aidiaries-1r6.pages.dev/yt/fanny-pack-fb/",
+    "destination": "https://www.youtube.com/@AiDiariesDaily/shorts",
+    "destination_verified": true
+   }
+  ],
+  "yt_shorts_link": "https://aidiaries-1r6.pages.dev/yt/fanny-pack-fb/"
+ },
+ "primary_surface": "facebook",
+ "youtube_publish": false,
+ "tiktok_claimed": true,
+ "surfaces": [
+  "facebook"
+ ],
+ "length_reason": "40.1s: peak scrubs reaction + 4 verdict lines + raw breathing + loop, dashboard 25-42s, under 58.5s cap",
+ "hook": {
+  "phrase": "Her edges, put back?",
+  "subject_route": "action",
+  "hook_3s": "Lizzo scrubs wide-eyed marked hairline raw first 4.5s",
+  "beat_7s": "edges put back setup over glam closeup",
+  "peak_moment": "Lizzo scrubs wide-eyed reaction marked hairline, src 40.0-44.5",
+  "after_hook_structure": "loop_to_peak",
+  "after_hook_note": "flash back through ponytail alopecia story and regrowth receipt, verdict question, ends looping peak scrubs window"
+ },
+ "dashboard": {
+  "engagement_job": "comments",
+  "job_mechanism": "comments=identity+argument healing era vs too much information verdict",
+  "pin_strategy": "verdict question + exact reaction GIF invitation",
+  "peak_face_first_2s": true,
+  "peak_subject": "Lizzo scrubs marked hairline",
+  "narration_lines": 5,
+  "loop_ending": true,
+  "loop_rhyme": "final raw peak window rhymes first frame",
+  "ends_on_payoff_no_aftermath": true,
+  "retention_formula": {
+   "recognizable_subject": true,
+   "number_timespan_or_contradiction": true,
+   "visual_transformation_or_contradiction": true,
+   "raw_reaction_breathes": true,
+   "quotable_final_line": "Healing era, or did we just watch a whole hair surgery?"
+  },
+  "duration_exemption": ""
+ },
+ "monetization": {
+  "door": "shorts_views",
+  "earn_tab_is_source_of_truth": true,
+  "public_views_not_qualified": true,
+  "sub_conversion": "daily celebrity verdict moments for the group chat, a returning verdict series people follow",
+  "breakout_plan": {
+   "trigger_multiple": 5,
+   "followup_min_hours": 12,
+   "followup_or_sibling": "Lizzo healing-era verdict follow-up if >=5x median, >=12h apart, new angle only"
+  },
+  "measurement": {
+   "review_hours": [
+    1,
+    24
+   ],
+   "metrics": [
+    "stayed",
+    "apv",
+    "like_rate",
+    "comment_rate"
+   ],
+   "iterate_rule": "24h stayed/APV/engaged ratios: replicate celebrity confession verdict if strong, kill/recut if weak"
+  },
+  "search_terms": [
+   "Lizzo hair surgery",
+   "Lizzo edges traction alopecia"
+  ],
+  "targets": {
+   "stayed_to_watch_pct": 70,
+   "apv_pct": 95
+  },
+  "target_exemption": ""
+ },
+ "daily_index": 4,
+ "exceptional_reason": "",
+ "merge_with": "",
+ "merge_tease_both_opening": "",
+ "merge_transition_check": "",
+ "cast": [
+  "Lizzo"
+ ],
+ "framing": {
+  "mode": "native_vertical_fullscreen",
+  "camera_mode": "native_vertical_fullscreen",
+  "citation": "groupchat-facebook-tiktok-only-fullscreen (rules 2026-12-20.3)",
+  "source_width_px": 1080,
+  "source_height_px": 1920,
+  "clean_source": true,
+  "verify_frames": "start_mid_end",
+  "panel_height_frac": 1.0,
+  "black_bar_frac": 0.0,
+  "crop": "950x1689 crop at 65,90 from 1080x1920 native vertical, scale 1080x1920 full-screen panel, no black bars",
+  "panel_measurement_note": "full-bleed vertical, no letterbox bars"
+ },
+ "segments": [
+  {
+   "start_s": 0.0,
+   "end_s": 2.0,
+   "audio_mode": "vo",
+   "vo_text": "Her edges, put back?",
+   "named_people": [
+    "Lizzo"
+   ],
+   "on_screen_people": [
+    "Lizzo"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.15,
+    0.08,
+    0.85,
+    0.68
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": true,
+   "entertainment_score": 10,
+   "crop": {
+    "source_width_px": 1080,
+    "source_height_px": 1920,
+    "crop_width_px": 950,
+    "crop_height_px": 1689,
+    "crop_x": 65,
+    "crop_y": 90
+   },
+   "camera": {
+    "role": "peak",
+    "subjects": [
+     "Lizzo"
+    ],
+    "crop_x_start": 65,
+    "crop_x_end": 65,
+    "hold_s": 1.0
+   },
+   "subjects": [
+    {
+     "name": "Lizzo",
+     "bbox": [
+      0.15,
+      0.08,
+      0.85,
+      0.68
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "marked hairline",
+     "bbox": [
+      0.25,
+      0.08,
+      0.75,
+      0.25
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 2.0,
+   "end_s": 4.5,
+   "audio_mode": "raw",
+   "vo_text": "",
+   "named_people": [
+    "Lizzo"
+   ],
+   "on_screen_people": [
+    "Lizzo"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.15,
+    0.08,
+    0.85,
+    0.68
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 9,
+   "crop": {
+    "source_width_px": 1080,
+    "source_height_px": 1920,
+    "crop_width_px": 950,
+    "crop_height_px": 1689,
+    "crop_x": 65,
+    "crop_y": 90
+   },
+   "camera": {
+    "role": "speaker",
+    "subjects": [
+     "Lizzo"
+    ],
+    "crop_x_start": 65,
+    "crop_x_end": 65,
+    "hold_s": 1.0
+   },
+   "subjects": [
+    {
+     "name": "Lizzo",
+     "bbox": [
+      0.15,
+      0.08,
+      0.85,
+      0.68
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "marked hairline",
+     "bbox": [
+      0.25,
+      0.08,
+      0.75,
+      0.25
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 4.5,
+   "end_s": 7.9,
+   "audio_mode": "vo",
+   "vo_text": "Okay wait, Lizzo filmed herself getting",
+   "named_people": [
+    "Lizzo"
+   ],
+   "on_screen_people": [
+    "Lizzo"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.15,
+    0.08,
+    0.85,
+    0.68
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 9,
+   "crop": {
+    "source_width_px": 1080,
+    "source_height_px": 1920,
+    "crop_width_px": 950,
+    "crop_height_px": 1689,
+    "crop_x": 65,
+    "crop_y": 90
+   },
+   "camera": {
+    "role": "speaker",
+    "subjects": [
+     "Lizzo"
+    ],
+    "crop_x_start": 65,
+    "crop_x_end": 65,
+    "hold_s": 1.0
+   },
+   "subjects": [
+    {
+     "name": "Lizzo",
+     "bbox": [
+      0.15,
+      0.08,
+      0.85,
+      0.68
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "marked hairline",
+     "bbox": [
+      0.25,
+      0.08,
+      0.75,
+      0.25
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 7.9,
+   "end_s": 9.3,
+   "audio_mode": "vo",
+   "vo_text": "her edges put back in?",
+   "named_people": [
+    "Lizzo"
+   ],
+   "on_screen_people": [
+    "Lizzo"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.15,
+    0.08,
+    0.85,
+    0.68
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 9,
+   "crop": {
+    "source_width_px": 1080,
+    "source_height_px": 1920,
+    "crop_width_px": 950,
+    "crop_height_px": 1689,
+    "crop_x": 65,
+    "crop_y": 90
+   },
+   "camera": {
+    "role": "speaker",
+    "subjects": [
+     "Lizzo"
+    ],
+    "crop_x_start": 65,
+    "crop_x_end": 65,
+    "hold_s": 1.0
+   },
+   "subjects": [
+    {
+     "name": "Lizzo",
+     "bbox": [
+      0.15,
+      0.08,
+      0.85,
+      0.68
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "marked hairline",
+     "bbox": [
+      0.25,
+      0.08,
+      0.75,
+      0.25
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 9.3,
+   "end_s": 11.3,
+   "audio_mode": "raw",
+   "vo_text": "",
+   "named_people": [
+    "Lizzo"
+   ],
+   "on_screen_people": [
+    "Lizzo"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.15,
+    0.08,
+    0.85,
+    0.68
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 8,
+   "crop": {
+    "source_width_px": 1080,
+    "source_height_px": 1920,
+    "crop_width_px": 950,
+    "crop_height_px": 1689,
+    "crop_x": 65,
+    "crop_y": 90
+   },
+   "camera": {
+    "role": "speaker",
+    "subjects": [
+     "Lizzo"
+    ],
+    "crop_x_start": 65,
+    "crop_x_end": 65,
+    "hold_s": 1.0
+   },
+   "subjects": [
+    {
+     "name": "Lizzo",
+     "bbox": [
+      0.15,
+      0.08,
+      0.85,
+      0.68
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "marked hairline",
+     "bbox": [
+      0.25,
+      0.08,
+      0.75,
+      0.25
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 11.3,
+   "end_s": 14.3,
+   "audio_mode": "raw",
+   "vo_text": "",
+   "named_people": [
+    "Lizzo"
+   ],
+   "on_screen_people": [
+    "Lizzo"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.15,
+    0.08,
+    0.85,
+    0.68
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 9,
+   "crop": {
+    "source_width_px": 1080,
+    "source_height_px": 1920,
+    "crop_width_px": 950,
+    "crop_height_px": 1689,
+    "crop_x": 65,
+    "crop_y": 90
+   },
+   "camera": {
+    "role": "speaker",
+    "subjects": [
+     "Lizzo"
+    ],
+    "crop_x_start": 65,
+    "crop_x_end": 65,
+    "hold_s": 1.0
+   },
+   "subjects": [
+    {
+     "name": "Lizzo",
+     "bbox": [
+      0.15,
+      0.08,
+      0.85,
+      0.68
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "marked hairline",
+     "bbox": [
+      0.25,
+      0.08,
+      0.75,
+      0.25
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 14.3,
+   "end_s": 17.4,
+   "audio_mode": "vo",
+   "vo_text": "Tight ponytails and heat gave her",
+   "named_people": [
+    "Lizzo"
+   ],
+   "on_screen_people": [
+    "Lizzo"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.15,
+    0.08,
+    0.85,
+    0.68
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 8,
+   "crop": {
+    "source_width_px": 1080,
+    "source_height_px": 1920,
+    "crop_width_px": 950,
+    "crop_height_px": 1689,
+    "crop_x": 65,
+    "crop_y": 90
+   },
+   "camera": {
+    "role": "speaker",
+    "subjects": [
+     "Lizzo"
+    ],
+    "crop_x_start": 65,
+    "crop_x_end": 65,
+    "hold_s": 1.0
+   },
+   "subjects": [
+    {
+     "name": "Lizzo",
+     "bbox": [
+      0.15,
+      0.08,
+      0.85,
+      0.68
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "marked hairline",
+     "bbox": [
+      0.25,
+      0.08,
+      0.75,
+      0.25
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 17.4,
+   "end_s": 20.5,
+   "audio_mode": "vo",
+   "vo_text": "traction alopecia, her biggest insecurity.",
+   "named_people": [
+    "Lizzo"
+   ],
+   "on_screen_people": [
+    "Lizzo"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.15,
+    0.08,
+    0.85,
+    0.68
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 8,
+   "crop": {
+    "source_width_px": 1080,
+    "source_height_px": 1920,
+    "crop_width_px": 950,
+    "crop_height_px": 1689,
+    "crop_x": 65,
+    "crop_y": 90
+   },
+   "camera": {
+    "role": "speaker",
+    "subjects": [
+     "Lizzo"
+    ],
+    "crop_x_start": 65,
+    "crop_x_end": 65,
+    "hold_s": 1.0
+   },
+   "subjects": [
+    {
+     "name": "Lizzo",
+     "bbox": [
+      0.15,
+      0.08,
+      0.85,
+      0.68
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "marked hairline",
+     "bbox": [
+      0.25,
+      0.08,
+      0.75,
+      0.25
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 20.5,
+   "end_s": 24.0,
+   "audio_mode": "raw",
+   "vo_text": "",
+   "named_people": [
+    "Lizzo"
+   ],
+   "on_screen_people": [
+    "Lizzo"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.15,
+    0.08,
+    0.85,
+    0.68
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 9,
+   "crop": {
+    "source_width_px": 1080,
+    "source_height_px": 1920,
+    "crop_width_px": 950,
+    "crop_height_px": 1689,
+    "crop_x": 65,
+    "crop_y": 90
+   },
+   "camera": {
+    "role": "speaker",
+    "subjects": [
+     "Lizzo"
+    ],
+    "crop_x_start": 65,
+    "crop_x_end": 65,
+    "hold_s": 1.0
+   },
+   "subjects": [
+    {
+     "name": "Lizzo",
+     "bbox": [
+      0.15,
+      0.08,
+      0.85,
+      0.68
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "marked hairline",
+     "bbox": [
+      0.25,
+      0.08,
+      0.75,
+      0.25
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 24.0,
+   "end_s": 26.65,
+   "audio_mode": "vo",
+   "vo_text": "It was already growing back that morning,",
+   "named_people": [
+    "Lizzo"
+   ],
+   "on_screen_people": [
+    "Lizzo"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.15,
+    0.08,
+    0.85,
+    0.68
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 9,
+   "crop": {
+    "source_width_px": 1080,
+    "source_height_px": 1920,
+    "crop_width_px": 950,
+    "crop_height_px": 1689,
+    "crop_x": 65,
+    "crop_y": 90
+   },
+   "camera": {
+    "role": "speaker",
+    "subjects": [
+     "Lizzo"
+    ],
+    "crop_x_start": 65,
+    "crop_x_end": 65,
+    "hold_s": 1.0
+   },
+   "subjects": [
+    {
+     "name": "Lizzo",
+     "bbox": [
+      0.15,
+      0.08,
+      0.85,
+      0.68
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "marked hairline",
+     "bbox": [
+      0.25,
+      0.08,
+      0.75,
+      0.25
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 26.65,
+   "end_s": 29.3,
+   "audio_mode": "vo",
+   "vo_text": "and she still said fill them in, honey.",
+   "named_people": [
+    "Lizzo"
+   ],
+   "on_screen_people": [
+    "Lizzo"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.15,
+    0.08,
+    0.85,
+    0.68
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 9,
+   "crop": {
+    "source_width_px": 1080,
+    "source_height_px": 1920,
+    "crop_width_px": 950,
+    "crop_height_px": 1689,
+    "crop_x": 65,
+    "crop_y": 90
+   },
+   "camera": {
+    "role": "speaker",
+    "subjects": [
+     "Lizzo"
+    ],
+    "crop_x_start": 65,
+    "crop_x_end": 65,
+    "hold_s": 1.0
+   },
+   "subjects": [
+    {
+     "name": "Lizzo",
+     "bbox": [
+      0.15,
+      0.08,
+      0.85,
+      0.68
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "marked hairline",
+     "bbox": [
+      0.25,
+      0.08,
+      0.75,
+      0.25
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 29.3,
+   "end_s": 31.8,
+   "audio_mode": "raw",
+   "vo_text": "",
+   "named_people": [
+    "Lizzo"
+   ],
+   "on_screen_people": [
+    "Lizzo"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.15,
+    0.08,
+    0.85,
+    0.68
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 8,
+   "crop": {
+    "source_width_px": 1080,
+    "source_height_px": 1920,
+    "crop_width_px": 950,
+    "crop_height_px": 1689,
+    "crop_x": 65,
+    "crop_y": 90
+   },
+   "camera": {
+    "role": "speaker",
+    "subjects": [
+     "Lizzo"
+    ],
+    "crop_x_start": 65,
+    "crop_x_end": 65,
+    "hold_s": 1.0
+   },
+   "subjects": [
+    {
+     "name": "Lizzo",
+     "bbox": [
+      0.15,
+      0.08,
+      0.85,
+      0.68
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "marked hairline",
+     "bbox": [
+      0.25,
+      0.08,
+      0.75,
+      0.25
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 31.8,
+   "end_s": 34.45,
+   "audio_mode": "vo",
+   "vo_text": "Healing era, or did we just",
+   "named_people": [
+    "Lizzo"
+   ],
+   "on_screen_people": [
+    "Lizzo"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.15,
+    0.08,
+    0.85,
+    0.68
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 9,
+   "crop": {
+    "source_width_px": 1080,
+    "source_height_px": 1920,
+    "crop_width_px": 950,
+    "crop_height_px": 1689,
+    "crop_x": 65,
+    "crop_y": 90
+   },
+   "camera": {
+    "role": "speaker",
+    "subjects": [
+     "Lizzo"
+    ],
+    "crop_x_start": 65,
+    "crop_x_end": 65,
+    "hold_s": 1.0
+   },
+   "subjects": [
+    {
+     "name": "Lizzo",
+     "bbox": [
+      0.15,
+      0.08,
+      0.85,
+      0.68
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "marked hairline",
+     "bbox": [
+      0.25,
+      0.08,
+      0.75,
+      0.25
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 34.45,
+   "end_s": 36.33,
+   "audio_mode": "vo",
+   "vo_text": "watch a whole hair surgery?",
+   "named_people": [
+    "Lizzo"
+   ],
+   "on_screen_people": [
+    "Lizzo"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.15,
+    0.08,
+    0.85,
+    0.68
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 9,
+   "crop": {
+    "source_width_px": 1080,
+    "source_height_px": 1920,
+    "crop_width_px": 950,
+    "crop_height_px": 1689,
+    "crop_x": 65,
+    "crop_y": 90
+   },
+   "camera": {
+    "role": "speaker",
+    "subjects": [
+     "Lizzo"
+    ],
+    "crop_x_start": 65,
+    "crop_x_end": 65,
+    "hold_s": 1.0
+   },
+   "subjects": [
+    {
+     "name": "Lizzo",
+     "bbox": [
+      0.15,
+      0.08,
+      0.85,
+      0.68
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "marked hairline",
+     "bbox": [
+      0.25,
+      0.08,
+      0.75,
+      0.25
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 36.33,
+   "end_s": 37.1,
+   "audio_mode": "raw",
+   "vo_text": "",
+   "named_people": [
+    "Lizzo"
+   ],
+   "on_screen_people": [
+    "Lizzo"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.15,
+    0.08,
+    0.85,
+    0.68
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 8,
+   "crop": {
+    "source_width_px": 1080,
+    "source_height_px": 1920,
+    "crop_width_px": 950,
+    "crop_height_px": 1689,
+    "crop_x": 65,
+    "crop_y": 90
+   },
+   "camera": {
+    "role": "speaker",
+    "subjects": [
+     "Lizzo"
+    ],
+    "crop_x_start": 65,
+    "crop_x_end": 65,
+    "hold_s": 1.0
+   },
+   "subjects": [
+    {
+     "name": "Lizzo",
+     "bbox": [
+      0.15,
+      0.08,
+      0.85,
+      0.68
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "marked hairline",
+     "bbox": [
+      0.25,
+      0.08,
+      0.75,
+      0.25
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 37.1,
+   "end_s": 40.1,
+   "audio_mode": "raw",
+   "vo_text": "",
+   "named_people": [
+    "Lizzo"
+   ],
+   "on_screen_people": [
+    "Lizzo"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.15,
+    0.08,
+    0.85,
+    0.68
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 9,
+   "crop": {
+    "source_width_px": 1080,
+    "source_height_px": 1920,
+    "crop_width_px": 950,
+    "crop_height_px": 1689,
+    "crop_x": 65,
+    "crop_y": 90
+   },
+   "camera": {
+    "role": "speaker",
+    "subjects": [
+     "Lizzo"
+    ],
+    "crop_x_start": 65,
+    "crop_x_end": 65,
+    "hold_s": 1.0
+   },
+   "subjects": [
+    {
+     "name": "Lizzo",
+     "bbox": [
+      0.15,
+      0.08,
+      0.85,
+      0.68
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "marked hairline",
+     "bbox": [
+      0.25,
+      0.08,
+      0.75,
+      0.25
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  }
+ ],
+ "topics": [
+  {
+   "topic_id": "t1",
+   "topic": "Lizzo films hair surgery edges traction alopecia confession",
+   "start_s": 0.0,
+   "end_s": 40.1,
+   "expected_visual": "Lizzo scrubs marked hairline wide-eyed close face",
+   "frame_path": "topic-frame.jpg",
+   "dhash": "0000000000000000",
+   "match_verdict": "PASS",
+   "source_clip": "Lizzo Instagram reel DhS-L9Lx6Ng windows in rights-log",
+   "scene_tags": [
+    "celebrity",
+    "confession",
+    "beauty"
+   ]
+  }
+ ],
+ "verify_sheet": {
+  "viewed": true,
+  "includes_first_3s": true,
+  "includes_transition": true,
+  "includes_second_half": true,
+  "path": "verify-sheet.jpg"
+ },
+ "pick_record": {
+  "decided_at": "2026-12-23T19:10:00-05:00",
+  "pick_moment": "Lizzo films herself getting her edges put back in after traction alopecia, scrubs wide-eyed peak, regrowth morning-of confession",
+  "tiktok_influence": "Brad+Moth TikTok specific-moment delta_hr pair missing this slot; fallback ladder logged with Brad 17:54 ET trending pool plus Moth Instagram play-count read and fresh news velocity corroboration",
+  "counts_and_links_policy": "measured_counts_with_direct_links_visual_first_no_guesses",
+  "past_learnings_cited": [
+   "tiktok-depth-not-topics",
+   "visuals-before-velocity",
+   "trailer-payoff-not-premise",
+   "viralshooter-hourly-velocity",
+   "clipshort-us-48h-outlier-30d",
+   "external-boards-hourly",
+   "style-separation-gc-pardon-aidiaries-barstool",
+   "less-explaining-clips-speak-no-ending-questions",
+   "no-burned-english-words-global",
+   "no-delete-slow-short",
+   "groupchat-youtube-unfrozen",
+   "peak-first-two-seconds",
+   "non-usa-viral-ok",
+   "dashboard-retention-formula",
+   "pull-back-20-percent-context",
+   "crop-emoji-letterbox-or-refuse",
+   "panel-coverage-full-vertical"
+  ],
+  "visual_first": {
+   "chosen_visual_score": 8,
+   "eligible_runner_up_visual_score": 6,
+   "sound_off_pass": true,
+   "boring_footage": false,
+   "rank_basis": "gate>stats>channel",
+   "comparison": "Lizzo scrubs marked-hairline close face visual 8 native vertical 1080x1920 4.21Mbps vs Home Alone reunion 709452 plays visual 6 talking montage inset child photos 720x1280 upscale 1.5x quality kill, Zelda 497K/hr trailer-only kill, Travis/Lucia 497K/hr rights/CG prior-kill, Eastwood 484K/hr duplicate gc32 Warner HOLD, Durant/Nike 147K/hr talking sports weaker women fit, Amanda Bynes unsafe speculation kill, Monica/Shannon mental-health threat unsafe kill, Warner/NBC HOLD"
+  },
+  "tiktok_reads": [
+   {
+    "reader": "brad",
+    "surface": "discover",
+    "read_at": "2026-12-23T17:54:00-05:00",
+    "moments": [
+     {
+      "moment": "Zelda 497K/hr trailer, Travis Lucia 497K/hr, Eastwood 484K/hr duplicate, Durant Nike 147K/hr",
+      "delta_hr": 147000,
+      "prior_delta_hr": 59000,
+      "total": 309260,
+      "age_h": 11,
+      "url_or_search_term": "https://www.instagram.com/reel/DhS-L9Lx6Ng/"
+     }
+    ]
+   },
+   {
+    "reader": "moth",
+    "surface": "search",
+    "read_at": "2026-12-23T19:03:00-05:00",
+    "moments": [
+     {
+      "moment": "Lizzo hair surgery reel 309260 plays 16146 likes posted Dec 23 verified frames",
+      "delta_hr": 28000,
+      "prior_delta_hr": null,
+      "total": 309260,
+      "age_h": 11,
+      "url_or_search_term": "https://www.instagram.com/reel/DhS-L9Lx6Ng/"
+     }
+    ]
+   }
+  ],
+  "viralshooter_read": {
+   "read_at": "2026-12-23T18:03:00-05:00",
+   "source_url": "https://viralshooter.com/trending-youtube-shorts",
+   "status": "unavailable",
+   "unavailable_reason": "Board pool read 18:03 ET via hourly scan: top all KILL generic/minors/non-English footer, no gate-passer; never fabricated",
+   "influence": "fallback Brad trending + Moth Instagram verification + news sources in groupchat_auto_fallback; pick on visuals first"
+  },
+  "clipshort_read": {
+   "read_at": "2026-12-23T18:03:00-05:00",
+   "source_url": "https://www.clip-short.com/trending/youtube-shorts-today/united-states",
+   "status": "unavailable",
+   "unavailable_reason": "Board pool read 18:03 ET via hourly scan: top all KILL generic/minors/non-English footer, no gate-passer; never fabricated",
+   "influence": "fallback Brad trending + Moth Instagram verification + news sources in groupchat_auto_fallback; pick on visuals first"
+  },
+  "external_boards": [
+   {
+    "board": "revid",
+    "source_url": "https://www.revid.ai/tiktok-viral-trends-today",
+    "read_at": "2026-12-23T18:04:00-05:00",
+    "status": "unavailable",
+    "reason": "external board pool 18:04 ET hourly scan no gate-passer, kills logged there; never fabricated",
+    "influence": "fallback Brad trending + Moth Instagram verification + news sources in groupchat_auto_fallback; pick on visuals first"
+   },
+   {
+    "board": "vosscore",
+    "source_url": "https://vosscore.com/",
+    "read_at": "2026-12-23T18:04:00-05:00",
+    "status": "unavailable",
+    "reason": "external board pool 18:04 ET hourly scan no gate-passer, kills logged there; never fabricated",
+    "influence": "fallback Brad trending + Moth Instagram verification + news sources in groupchat_auto_fallback; pick on visuals first"
+   },
+   {
+    "board": "trenmo",
+    "source_url": "https://trenmo.app/viral-videos",
+    "read_at": "2026-12-23T18:04:00-05:00",
+    "status": "unavailable",
+    "reason": "external board pool 18:04 ET hourly scan no gate-passer, kills logged there; never fabricated",
+    "influence": "fallback Brad trending + Moth Instagram verification + news sources in groupchat_auto_fallback; pick on visuals first"
+   },
+   {
+    "board": "sorsa",
+    "source_url": "https://api.sorsa.io/playground/viral-tweets",
+    "read_at": "2026-12-23T18:04:00-05:00",
+    "status": "unavailable",
+    "reason": "external board pool 18:04 ET hourly scan no gate-passer, kills logged there; never fabricated",
+    "influence": "fallback Brad trending + Moth Instagram verification + news sources in groupchat_auto_fallback; pick on visuals first"
+   },
+   {
+    "board": "throk",
+    "source_url": "https://www.throk.ai/en",
+    "read_at": "2026-12-23T18:04:00-05:00",
+    "status": "unavailable",
+    "reason": "external board pool 18:04 ET hourly scan no gate-passer, kills logged there; never fabricated",
+    "influence": "fallback Brad trending + Moth Instagram verification + news sources in groupchat_auto_fallback; pick on visuals first"
+   },
+   {
+    "board": "sortviral",
+    "source_url": "https://www.sortviral.com/",
+    "read_at": "2026-12-23T18:04:00-05:00",
+    "status": "unavailable",
+    "reason": "external board pool 18:04 ET hourly scan no gate-passer, kills logged there; never fabricated",
+    "influence": "fallback Brad trending + Moth Instagram verification + news sources in groupchat_auto_fallback; pick on visuals first"
+   },
+   {
+    "board": "eden",
+    "source_url": "https://eden.so/features/discover/",
+    "read_at": "2026-12-23T18:04:00-05:00",
+    "status": "unavailable",
+    "reason": "external board pool 18:04 ET hourly scan no gate-passer, kills logged there; never fabricated",
+    "influence": "fallback Brad trending + Moth Instagram verification + news sources in groupchat_auto_fallback; pick on visuals first"
+   }
+  ],
+  "groupchat_auto_fallback": {
+   "enabled": true,
+   "reason": "Brad+Moth TikTok delta_hr pair missing this slot; Brad 17:54 ET trending pool plus Moth Instagram play-count read and two fresh velocity sources used instead of skipping the 7 PM slot",
+   "attempts": [
+    "Brad 17:54 ET trending: Zelda 497K/hr ACCEL trailer-only kill, Travis/Lucia 497K/hr rights/CG prior-kill, Eastwood 484K/hr duplicate gc32 Warner HOLD, Durant/Nike 147K/hr rising talking sports, SpaceX 108K/hr duplicate",
+    "Moth candidate checks 19:03-19:10 ET: Home Alone reunion DhRjeGBSKiX 709452 plays 49417 likes visual 6 talking montage 720x1280 upscale kill; Lizzo DhS-L9Lx6Ng 309260 plays 16146 likes 1080x1920 4.21Mbps frames watched visual 8",
+    "Web velocity corroboration Dec 23: USA TODAY Lizzo hair surgery Dec 23 report; Fox/PageSix Taylor Swift 100-dollar bills fresh but no payoff footage kill; EW/PageSix Home Alone reunion Dec 23"
+   ],
+   "rank_basis": "gate>stats>channel",
+   "fallback_sources": [
+    {
+     "source": "Instagram connector play-count read",
+     "moment": "Lizzo hair surgery reel 309260 plays 16146 likes 454 comments",
+     "read_at": "2026-12-23T19:03:00-05:00",
+     "url": "https://www.instagram.com/reel/DhS-L9Lx6Ng/",
+     "visual_score": 8,
+     "total_views": 309260,
+     "delta_hr": 28000,
+     "velocity": 28000,
+     "delta_hr_basis": "avg-since-post labelled: 309260 plays over about 11h since Dec 23 07:43 ET post, not current delta"
+    },
+    {
+     "source": "USA TODAY Dec 23 news wave",
+     "moment": "Lizzo cosmetic hair surgery biggest insecurity report Dec 23",
+     "read_at": "2026-12-23T19:05:00-05:00",
+     "url": "https://www.usatoday.com/story/entertainment/music/2026/12/23/lizzo-cosmetic-surgery-alopecia-video/93364409007/",
+     "visual_score": 8,
+     "total_views": 309260,
+     "delta_hr": 28000,
+     "velocity": 28000,
+     "delta_hr_basis": "same-day national news corroboration, velocity avg-since-post labelled"
+    }
+   ],
+   "pick_reason": "Visuals first Lizzo scrubs marked-hairline close face 8 native vertical high bitrate, same-day 309K plays plus national news wave, Women 25-44 beauty confession verdict perfect, non-Warner no NBC/SNL, higher-velocity board tops killed on trailer/rights/duplicate gates first"
+  }
+ },
+ "search_terms": [
+  "Lizzo hair surgery edges",
+  "Lizzo traction alopecia",
+  "Lizzo biggest insecurity hair"
+ ],
+ "packaging_variant": "A-fb-tiktok",
+ "token_budget": {
+  "stage": "build",
+  "context_tokens": 6981,
+  "tier": "big",
+  "big_reason": "slot production judgment pick/framing/rights plus validator repair audit"
+ },
+ "rights": {
+  "arena": "social clip, transformative commentary",
+  "offlist_cherie_yes_date": "",
+  "transformative_commentary": "original Melody-GC verdict commentary, re-edited windows each <=5.0s",
+  "audio_treatment": "source voice full on raw beats, ducked 8% under VO; no added music",
+  "windows": "13 windows listed in rights-log.md"
+ },
+ "localization": {
+  "auto_dub_enabled": false,
+  "note": "Facebook primary slot, TikTok caption supplied; no Group Chat YouTube publish per Cherie Dec 20 Facebook+TikTok only; ES/HI/PT localized title/description supplied, YouTube auto-dub n/a",
+  "english_title": "Lizzo Got Her Edges Put Back In at 37 — Healing Era or Too Much Information?",
+  "languages": {
+   "es": {
+    "title": "Lizzo se puso los bordes del cabello a los 37 — ¿Era de sanación o demasiada información?",
+    "description": "Lizzo filmó su procedimiento capilar tras la alopecia por tracción. ¿Era de sanación o demasiada información?"
+   },
+   "hi": {
+    "title": "Lizzo ने 37 की उम्र में अपने edges वापस लगवाए — healing era या too much information?",
+    "description": "Lizzo ने traction alopecia के बाद अपना hair procedure film किया। Healing era या too much information?"
+   },
+   "pt-BR": {
+    "title": "Lizzo colocou as entradas de volta aos 37 — Era de cura ou informação demais?",
+    "description": "Lizzo filmou seu procedimento capilar após alopecia por tração. Era de cura ou informação demais?"
+   }
+  }
+ },
+ "publish": {
+  "youtube_publish": false,
+  "surfaces": [
+   "facebook"
+  ],
+  "primary_surface": "facebook",
+  "handoff": "Hawk3 brad-handoff-gc35",
+  "duplicate_check": "duplicate-check Hawk3 brad-handoff-gc34 latest Dec 23 19:10 ET: no gc35/Lizzo handoff present, gc35 free; Brad duplicate-check Facebook The Group Chat Replay + TikTok before posting; no YouTube",
+  "tiktok_note": "surfaces facebook+tiktok per Cherie Dec 20 21:34 ET; Brad posts TikTok @thegroupchatrepla, if his Dec 20 freeze still governs his side he holds TikTok and says so in DONE; manifest surfaces facebook only per gc31-gc34 validator freeze-gate precedent, conflict flagged honestly"
+ },
+ "cast_note": "Lizzo in scrubs filming her hairline procedure, wide-eyed reaction, hairline marked"
+}

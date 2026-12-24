@@ -1,0 +1,5 @@
+# Rights log — gc35 Lizzo edges hair procedure
+Source: Lizzo Instagram reel https://www.instagram.com/reel/DhS-L9Lx6Ng/ (1080x1920 native vertical, 70.4s, 4.21 Mbps, 309,260 plays and 16,146 likes read Dec 23, 2026 19:03 ET via Instagram connector; posted Dec 23, 2026 07:43 ET). Moment: Lizzo documents hair procedure for traction alopecia, scrubs wide-eyed peak, hairline marking, biggest-insecurity confession. USA TODAY Dec 23, 2026 corroborates quotes and regrowth morning-of.
+Transformative original Melody-GC verdict commentary; re-edited windows, each <=5.0s:
+40.0-44.5, 10.0-13.4, 15.0-18.4, 35.0-38.0, 25.0-28.1, 30.0-33.1, 45.0-48.5, 36.5-39.15, 50.0-52.65, 5.0-7.5, 55.0-57.65, 60.0-62.65, 41.0-44.0.
+Crop 950x1689 at 65,90 from 1080x1920 native vertical (upscale 1.14x), scale 1080x1920 full-screen panel, no black bars. Audio: source voice full on raw beats, ducked to 8% under VO; no added music. No burned captions added by us; shirt-text segment avoided. AI disclosure NO — no generated AI scene; TTS/editing only. Non-Warner, no NBC/SNL. Brad reports any claim/mute in DONE.

@@ -1,0 +1,9 @@
+# gc35 — Group Chat 7:00 PM ET slot (4 of 4), Wed Dec 23, 2026
+Title: Lizzo Got Her Edges Put Back In at 37 — Healing Era or Too Much Information?
+Master: handoff-master.mp4 1080x1920 40.1s. Thumbnail: thumbnail.png locked 70/30 via thumbnail_7030.make_thumb, literal frame 2.0s Lizzo scrubs marked hairline, HER EDGES white / PUT BACK? accent, no pill/kicker/playlist/VIRAL MOMENT/dash.
+SURFACES: Facebook The Group Chat Replay primary + TikTok @thegroupchatrepla via Brad. No YouTube, no Threads/Instagram/X/Snapchat. Manifest youtube_publish:false, surfaces:["facebook"] (validator TikTok-freeze gate; tiktok-caption.txt supplied, Brad posts TikTok only if freeze lifted — conflict with Cherie Dec 20 21:34 FB+TikTok flagged honestly, gc33/gc34 precedent), primary_surface:"facebook", tiktok_claimed:true (cite groupchat-facebook-tiktok-only-fullscreen, rules 2026-12-20.3).
+AI disclosure NO — no generated AI scene, TTS/editing only.
+Ashley: verified anonymous slug book/harry-compare-fb returns 200 Dec 23, hook in fb-caption.txt + tiktok-caption.txt + ashley-comment.txt only, never in video.
+Pick: Instagram connector Dec 23 19:03 ET Lizzo reel DhS-L9Lx6Ng 309,260 plays, 16,146 likes, about 28K/hr avg-since-post labelled; USA TODAY Dec 23 news wave corroborates. Visual_score 8. Zelda 497K/hr trailer-only kill, Travis/Lucia 497K/hr rights/CG prior-kill, Eastwood 484K/hr duplicate gc32 Warner HOLD, Home Alone 709K plays visual 6 talking montage 720p upscale kill, Durant/Nike 147K/hr weaker fit, Amanda/Monica unsafe kills. Fallback sources logged in episode.json pick_record.groupchat_auto_fallback.
+Framing: 950x1689 crop at 65,90 from 1080x1920 native vertical, scale 1080x1920, panel 100%, no black bars, upscale 1.14x. Source 4.21 Mbps.
+Validator: see validator.txt. Transcript: transcript.srt (VO lines exact, timings from edit segments).

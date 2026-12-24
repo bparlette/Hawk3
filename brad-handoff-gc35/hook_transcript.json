@@ -1,0 +1,37 @@
+{
+ "master_sha256": "a567338ca02d3f3530a20f6f808d0e200c6f5dd603d2a91c1a27cfeefd4bdf09",
+ "model": "small",
+ "window_s": 3.5,
+ "words": [
+  {
+   "word": "Her",
+   "start": 0.0,
+   "end": 0.26
+  },
+  {
+   "word": "edges",
+   "start": 0.26,
+   "end": 0.76
+  },
+  {
+   "word": "put",
+   "start": 0.76,
+   "end": 1.52
+  },
+  {
+   "word": "back",
+   "start": 1.52,
+   "end": 1.9
+  },
+  {
+   "word": "streaming",
+   "start": 1.9,
+   "end": 2.36
+  },
+  {
+   "word": "live.",
+   "start": 2.36,
+   "end": 2.86
+  }
+ ]
+}
