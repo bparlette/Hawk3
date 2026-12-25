@@ -50,3 +50,6 @@ New format design, generic engine slates, combinatorics, character cast work, Bl
 3. 11 spike arena, 03 hex shatter, 07 sand arena. Push each.
 4. Remaining styles in the order above. Push each.
 5. Variant inventory from passing rebuilds only: variants by numbers (count, hole, speed, palette), dedupe by motion/payoff, rank by source views/day. Push.
+
+## PIVOT Dec 25, 2026 12:04 PM ET — Loop Soup puzzle loop physics only
+Cherie: no more stories, only puzzle loop physics, better than GridLoops + BallVerse combined, prioritize best work. Carbon depth/real-physics rebuilds are top priority (08, 08b, 11, 03, 07), no characters just balls/dice/tiles/shapes/objects. Hold story scheduled work; best physics gets noon/6PM slots first.
