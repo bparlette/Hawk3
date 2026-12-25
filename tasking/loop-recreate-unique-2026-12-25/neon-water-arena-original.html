@@ -1,0 +1,1169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Water Arena Challenge — 60fps HTML5 Canvas Recreation</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: #07020f;
+      color: #f8fafc;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 10px;
+      gap: 10px;
+    }
+
+    /* 9:16 Responsive Stage Wrapper */
+    .stage-shell {
+      position: relative;
+      height: calc(100vh - 74px);
+      max-height: 920px;
+      aspect-ratio: 9 / 16;
+      max-width: calc(100vw - 20px);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow:
+        0 0 0 1px rgba(168, 85, 247, 0.25),
+        0 20px 60px rgba(0, 0, 0, 0.75),
+        0 0 40px rgba(88, 28, 135, 0.25);
+      background: #090214;
+      cursor: pointer;
+    }
+
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Compact Unobtrusive Control Bar */
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: rgba(20, 10, 38, 0.85);
+      border: 1px solid rgba(168, 85, 247, 0.22);
+      padding: 6px 10px;
+      border-radius: 12px;
+      backdrop-filter: blur(10px);
+      max-width: 100%;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.06);
+      color: #e2e8f0;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s, transform 0.1s;
+      user-select: none;
+    }
+
+    .btn:hover {
+      background: rgba(255, 255, 255, 0.14);
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+
+    .btn:active {
+      transform: scale(0.95);
+    }
+
+    .btn.active {
+      background: rgba(139, 92, 246, 0.35);
+      border-color: rgba(167, 139, 250, 0.7);
+      color: #ffffff;
+    }
+
+    .divider {
+      width: 1px;
+      height: 18px;
+      background: rgba(255, 255, 255, 0.12);
+      margin: 0 2px;
+    }
+
+    .speed-group {
+      display: inline-flex;
+      gap: 3px;
+    }
+
+    .speed-group .btn {
+      padding: 6px 8px;
+      font-size: 11px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 9:16 Vertical Canvas Stage -->
+  <div class="stage-shell" id="stage-shell" title="Click to unlock audio">
+    <canvas id="arena" width="540" height="960"></canvas>
+  </div>
+
+  <!-- Compact Control Bar -->
+  <div class="controls">
+    <button class="btn" id="btn-replay">Replay</button>
+    <button class="btn" id="btn-play">Pause</button>
+    <div class="divider"></div>
+    <button class="btn" id="btn-sound">Sound: OFF</button>
+    <button class="btn active" id="btn-loop">Auto-Loop: ON</button>
+    <div class="divider"></div>
+    <div class="speed-group">
+      <button class="btn" data-speed="0.5">0.5x</button>
+      <button class="btn active" data-speed="1">1x</button>
+      <button class="btn" data-speed="1.5">1.5x</button>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. CONSTANTS, STAGES & FUNNEL GEOMETRY (540 x 960 internal resolution)
+    // =========================================================================
+    const W = 540;
+    const H = 960;
+
+    const STAGES = [
+      { name: 'TRIANGLE',   sides: 3,  radius: 48 },
+      { name: 'SQUARE',     sides: 4,  radius: 45 },
+      { name: 'PENTAGON',   sides: 5,  radius: 42 },
+      { name: 'HEXAGON',    sides: 6,  radius: 39 },
+      { name: 'HEPTAGON',   sides: 7,  radius: 36 },
+      { name: 'OCTAGON',    sides: 8,  radius: 33 },
+      { name: 'NONAGON',    sides: 9,  radius: 30 },
+      { name: 'DECAGON',    sides: 10, radius: 27 },
+      { name: 'HENDECAGON', sides: 11, radius: 24.5 },
+      { name: 'DODECAGON',  sides: 12, radius: 22 },
+      { name: 'CIRCLE',     sides: 0,  radius: 19.5 } // 0 = Circle
+    ];
+
+    // Three stacked V-shaped neon funnels
+    const FUNNELS_DEF = [
+      {
+        id: 0,
+        left:  { x1: 38,  y1: 165, x2: 312, y2: 375 },
+        right: { x1: 502, y1: 165, x2: 396, y2: 375 },
+        topY: 165,
+        botY: 375,
+        drainX: 354,
+        drainW: 84,
+        leftColors:  ['#ff3b30', '#ff9500', '#a3e635'],
+        rightColors: ['#ff3b30', '#ff9500', '#facc15'],
+        flashColor:  '#ff9500',
+        maxVol: 1.0,
+        drainRate: 0.145
+      },
+      {
+        id: 1,
+        left:  { x1: 44,  y1: 405, x2: 160, y2: 565 },
+        right: { x1: 496, y1: 405, x2: 222, y2: 565 },
+        topY: 405,
+        botY: 565,
+        drainX: 191,
+        drainW: 62,
+        leftColors:  ['#4ade80', '#2dd4bf', '#22d3ee'],
+        rightColors: ['#4ade80', '#2dd4bf', '#22d3ee'],
+        flashColor:  '#22d3ee',
+        maxVol: 1.0,
+        drainRate: 0.12
+      },
+      {
+        id: 2,
+        left:  { x1: 56,  y1: 595, x2: 328, y2: 742 },
+        right: { x1: 484, y1: 595, x2: 376, y2: 742 },
+        topY: 595,
+        botY: 742,
+        drainX: 352,
+        drainW: 48,
+        leftColors:  ['#3b82f6', '#8b5cf6', '#d946ef'],
+        rightColors: ['#3b82f6', '#8b5cf6', '#d946ef'],
+        flashColor:  '#d946ef',
+        maxVol: 1.0,
+        drainRate: 0.085
+      }
+    ];
+
+    const SPIKE_PIT = {
+      leftX: 34,
+      rightX: 506,
+      tipY: 798,
+      baseY: 902,
+      count: 18
+    };
+
+    // Helper: interpolate wall X at a given Y
+    function wallXAtY(seg, y) {
+      const t = Math.max(0, Math.min(1, (y - seg.y1) / (seg.y2 - seg.y1)));
+      return seg.x1 + (seg.x2 - seg.x1) * t;
+    }
+
+    // =========================================================================
+    // 2. WEB AUDIO API PROCEDURAL SOUND ENGINE (Zero External Files)
+    // =========================================================================
+    class SoundEngine {
+      constructor() {
+        this.ctx = null;
+        this.enabled = false;
+        // Ascending major pentatonic / lydian marimba-bell frequencies
+        this.scale = [
+          329.63, // E4
+          369.99, // F#4
+          415.30, // G#4
+          493.88, // B4
+          554.37, // C#5
+          659.25, // E5
+          739.99, // F#5
+          830.61, // G#5
+          987.77, // B5
+          1108.73,// C#6
+          1318.51 // E6
+        ];
+      }
+
+      unlock() {
+        if (!this.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) this.ctx = new AudioCtx();
+        }
+        if (this.ctx && this.ctx.state === 'suspended') {
+          this.ctx.resume();
+        }
+      }
+
+      setEnabled(val) {
+        this.enabled = val;
+        if (val) this.unlock();
+      }
+
+      playBounce(stageIndex) {
+        if (!this.enabled || !this.ctx) return;
+        const now = this.ctx.currentTime;
+        const freq = this.scale[Math.min(stageIndex, this.scale.length - 1)];
+
+        // FM Bell / Marimba tone
+        const osc = this.ctx.createOscillator();
+        const mod = this.ctx.createOscillator();
+        const modGain = this.ctx.createGain();
+        const gain = this.ctx.createGain();
+
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, now);
+
+        mod.type = 'triangle';
+        mod.frequency.setValueAtTime(freq * 2.0, now);
+        modGain.gain.setValueAtTime(freq * 0.45, now);
+        modGain.gain.exponentialRampToValueAtTime(0.01, now + 0.16);
+
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(0.22, now + 0.008);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.34);
+
+        mod.connect(modGain);
+        modGain.connect(osc.frequency);
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+
+        osc.start(now);
+        mod.start(now);
+        osc.stop(now + 0.36);
+        mod.stop(now + 0.36);
+      }
+
+      playSplash() {
+        if (!this.enabled || !this.ctx) return;
+        const now = this.ctx.currentTime;
+        // Soft water bloop
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(240, now);
+        osc.frequency.exponentialRampToValueAtTime(520, now + 0.09);
+        gain.gain.setValueAtTime(0.08, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.12);
+
+        // Filtered noise burst
+        const bufSize = Math.floor(this.ctx.sampleRate * 0.12);
+        const buf = this.ctx.createBuffer(1, bufSize, this.ctx.sampleRate);
+        const data = buf.getChannelData(0);
+        for (let i = 0; i < bufSize; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / bufSize);
+        const noise = this.ctx.createBufferSource();
+        noise.buffer = buf;
+        const filter = this.ctx.createBiquadFilter();
+        filter.type = 'bandpass';
+        filter.frequency.setValueAtTime(1100, now);
+        filter.Q.setValueAtTime(1.5, now);
+        const nGain = this.ctx.createGain();
+        nGain.gain.setValueAtTime(0.07, now);
+        nGain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+        noise.connect(filter);
+        filter.connect(nGain);
+        nGain.connect(this.ctx.destination);
+        noise.start(now);
+      }
+
+      playFinale() {
+        if (!this.enabled || !this.ctx) return;
+        const now = this.ctx.currentTime;
+        const chord = [523.25, 659.25, 783.99, 1046.5, 1318.51];
+        chord.forEach((f, i) => {
+          const t = now + i * 0.055;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(f, t);
+          gain.gain.setValueAtTime(0.001, t);
+          gain.gain.linearRampToValueAtTime(0.16, t + 0.015);
+          gain.gain.exponentialRampToValueAtTime(0.001, t + 0.65);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(t);
+          osc.stop(t + 0.68);
+        });
+      }
+    }
+
+    const sound = new SoundEngine();
+
+    // =========================================================================
+    // 3. SIMULATION STATE
+    // =========================================================================
+    const canvas = document.getElementById('arena');
+    const ctx = canvas.getContext('2d');
+
+    let isPlaying = true;
+    let autoLoop = true;
+    let speedMult = 1.0;
+
+    let simTime = 0;
+    let funnels = [];
+    let hero = null;
+    let droplets = [];
+    let bubbles = [];
+    let sparks = [];
+    let ripples = [];
+    let labelState = { current: 'TRIANGLE', prev: '', morphTimer: 0 };
+    let popTimer = -1;
+
+    function createFunnelState(def) {
+      const nodes = 32;
+      return {
+        ...def,
+        volume: def.id === 0 ? 0.15 : 0.0,
+        waterY: def.botY,
+        overflowing: false,
+        waveY: new Float32Array(nodes),
+        waveV: new Float32Array(nodes),
+        nodes
+      };
+    }
+
+    function resetSimulation() {
+      simTime = 0;
+      popTimer = -1;
+      funnels = FUNNELS_DEF.map(createFunnelState);
+      droplets = [];
+      bubbles = [];
+      sparks = [];
+      ripples = [];
+
+      hero = {
+        x: 240,
+        y: 190,
+        vx: 135,
+        vy: -20,
+        angle: -0.25,
+        omega: 1.8,
+        stage: 0,
+        radius: STAGES[0].radius,
+        targetRadius: STAGES[0].radius,
+        bounceCooldown: 0,
+        outlineFlash: 0,
+        flashColor: '#ffe600',
+        inWater: false,
+        alive: true
+      };
+
+      labelState = { current: STAGES[0].name, prev: '', morphTimer: 0 };
+    }
+
+    // =========================================================================
+    // 4. WATER SIMULATION (1D SPRING WAVES + STREAMS + OVERFLOW)
+    // =========================================================================
+    function disturbWave(funnel, worldX, strength) {
+      const lx = wallXAtY(funnel.left, funnel.waterY);
+      const rx = wallXAtY(funnel.right, funnel.waterY);
+      if (rx <= lx + 2) return;
+      const t = (worldX - lx) / (rx - lx);
+      const idx = Math.floor(t * (funnel.nodes - 1));
+      for (let i = Math.max(1, idx - 2); i <= Math.min(funnel.nodes - 2, idx + 2); i++) {
+        const falloff = 1 - Math.abs(i - idx) * 0.32;
+        funnel.waveV[i] += strength * falloff;
+      }
+    }
+
+    function spawnDroplet(x, y, vx, vy, r = 2.4, color = '#7dd3fc') {
+      if (droplets.length > 220) return;
+      droplets.push({ x, y, vx, vy, r, color, life: 1.0 });
+    }
+
+    function spawnBubble(x, y, r = 3) {
+      if (bubbles.length > 90) return;
+      bubbles.push({ x, y, r, vy: -35 - Math.random() * 45, wobble: Math.random() * 6.28, life: 1.0 });
+    }
+
+    function updateWater(dt) {
+      // Pouring into Tier 1
+      const pourRate = 0.21;
+      funnels[0].volume = Math.min(1.0, funnels[0].volume + pourRate * dt);
+
+      // Splash where top pour hits Tier 1 left wall (~x=95, y=208)
+      if (Math.random() < 0.65) {
+        spawnDroplet(95 + (Math.random() - 0.5) * 8, 208, 45 + Math.random() * 65, -35 - Math.random() * 45, 2 + Math.random() * 2, '#bae6fd');
+      }
+
+      // Transfer water between tiers & update waves
+      for (let i = 0; i < funnels.length; i++) {
+        const f = funnels[i];
+        const drainAmt = f.volume > 0.01 ? Math.min(f.volume, f.drainRate * dt * (0.6 + f.volume * 0.8)) : 0;
+        f.volume = Math.max(0, f.volume - drainAmt);
+
+        if (i < funnels.length - 1) {
+          funnels[i + 1].volume = Math.min(1.04, funnels[i + 1].volume + drainAmt * 1.18);
+          if (drainAmt > 0.0005 && Math.random() < 0.45) {
+            const nextF = funnels[i + 1];
+            disturbWave(nextF, f.drainX, 38);
+            spawnDroplet(f.drainX + (Math.random() - 0.5) * 14, nextF.waterY, (Math.random() - 0.5) * 90, -40 - Math.random() * 55, 2.2, '#c8f0ff');
+          }
+        } else {
+          // Tier 3 drains into spike pit
+          if (drainAmt > 0.0005 && Math.random() < 0.4) {
+            spawnDroplet(f.drainX + (Math.random() - 0.5) * 16, SPIKE_PIT.tipY + 18, (Math.random() - 0.5) * 100, -45 - Math.random() * 50, 2.2, '#bae6fd');
+          }
+        }
+
+        // Tier 3 rim overflow
+        f.overflowing = (i === 2 && f.volume >= 0.96);
+        if (f.overflowing) {
+          f.volume = 0.98;
+          if (Math.random() < 0.45) {
+            spawnDroplet(f.left.x1 - 4, SPIKE_PIT.tipY + 12, -25 - Math.random() * 40, -35 - Math.random() * 40, 2.3, '#c8f0ff');
+            spawnDroplet(f.right.x1 + 4, SPIKE_PIT.tipY + 12, 25 + Math.random() * 40, -35 - Math.random() * 40, 2.3, '#c8f0ff');
+          }
+        }
+
+        // Map volume (0..1) to water surface Y (non-linear because V-funnel is narrower at bottom)
+        const fillH = Math.pow(Math.min(1, f.volume), 0.65);
+        f.waterY = f.botY - fillH * (f.botY - f.topY - 10);
+
+        // Gentle agitation from Tier 1 slide stream
+        if (i === 0 && Math.random() < 0.35) {
+          const hitX = wallXAtY(f.left, f.waterY) + 10;
+          disturbWave(f, hitX, 26);
+        }
+
+        // 1D Spring-Wave Physics
+        const k = 110;
+        const damp = 4.2;
+        const spread = 0.24;
+        for (let n = 0; n < f.nodes; n++) {
+          const acc = -k * f.waveY[n] - damp * f.waveV[n];
+          f.waveV[n] += acc * dt;
+          f.waveY[n] += f.waveV[n] * dt;
+        }
+        // Neighbor coupling
+        for (let pass = 0; pass < 2; pass++) {
+          for (let n = 1; n < f.nodes - 1; n++) {
+            const leftD = spread * (f.waveY[n] - f.waveY[n - 1]);
+            const rightD = spread * (f.waveY[n] - f.waveY[n + 1]);
+            f.waveV[n - 1] += leftD * 22;
+            f.waveV[n + 1] += rightD * 22;
+          }
+        }
+        f.waveY[0] = 0;
+        f.waveY[f.nodes - 1] = 0;
+      }
+
+      // Update droplets
+      for (let i = droplets.length - 1; i >= 0; i--) {
+        const d = droplets[i];
+        d.vy += 680 * dt;
+        d.x += d.vx * dt;
+        d.y += d.vy * dt;
+        d.life -= dt * 1.45;
+        if (d.life <= 0 || d.y > SPIKE_PIT.baseY) droplets.splice(i, 1);
+      }
+
+      // Update bubbles
+      for (let i = bubbles.length - 1; i >= 0; i--) {
+        const b = bubbles[i];
+        b.y += b.vy * dt;
+        b.x += Math.sin(simTime * 8 + b.wobble) * 18 * dt;
+        b.life -= dt * 1.1;
+        if (b.life <= 0) bubbles.splice(i, 1);
+      }
+    }
+
+    // =========================================================================
+    // 5. HERO PHYSICS, WALL COLLISIONS & MORPHING PROGRESSION
+    // =========================================================================
+    function collideSegment(seg, flashColor) {
+      const dx = seg.x2 - seg.x1;
+      const dy = seg.y2 - seg.y1;
+      const lenSq = dx * dx + dy * dy;
+      let t = ((hero.x - seg.x1) * dx + (hero.y - seg.y1) * dy) / lenSq;
+      t = Math.max(0, Math.min(1, t));
+
+      const cx = seg.x1 + t * dx;
+      const cy = seg.y1 + t * dy;
+      const distX = hero.x - cx;
+      const distY = hero.y - cy;
+      const dist = Math.hypot(distX, distY);
+
+      if (dist < hero.radius && dist > 0.001) {
+        const nx = distX / dist;
+        const ny = distY / dist;
+        const overlap = hero.radius - dist;
+        hero.x += nx * overlap;
+        hero.y += ny * overlap;
+
+        const vn = hero.vx * nx + hero.vy * ny;
+        if (vn < 0) {
+          const restitution = 0.86;
+          hero.vx -= (1 + restitution) * vn * nx;
+          hero.vy -= (1 + restitution) * vn * ny;
+
+          // Keep energy lively
+          const speed = Math.hypot(hero.vx, hero.vy);
+          if (speed < 190) {
+            const boost = 190 / Math.max(speed, 1);
+            hero.vx *= boost;
+            hero.vy *= boost;
+          }
+          // Spin from tangential impact
+          const tx = -ny, ty = nx;
+          const vt = hero.vx * tx + hero.vy * ty;
+          hero.omega = Math.max(-9, Math.min(9, vt * 0.032));
+
+          // Morph progression on wall impact
+          if (hero.bounceCooldown <= 0) {
+            hero.bounceCooldown = 0.28;
+            hero.outlineFlash = 1.0;
+            hero.flashColor = flashColor;
+
+            // Ripple ring & sparks
+            ripples.push({ x: cx, y: cy, r: 6, maxR: 54, color: flashColor, life: 1.0 });
+            for (let s = 0; s < 10; s++) {
+              const ang = Math.atan2(ny, nx) + (Math.random() - 0.5) * 1.9;
+              const spd = 80 + Math.random() * 160;
+              sparks.push({ x: cx, y: cy, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd, color: s % 2 ? '#ffffff' : flashColor, r: 2.5, life: 1.0 });
+            }
+
+            // Advance polygon stage
+            if (hero.stage < STAGES.length - 1) {
+              labelState.prev = STAGES[hero.stage].name;
+              hero.stage++;
+              labelState.current = STAGES[hero.stage].name;
+              labelState.morphTimer = 1.0;
+              hero.targetRadius = STAGES[hero.stage].radius;
+            }
+            sound.playBounce(hero.stage);
+          }
+        }
+      }
+    }
+
+    function updateHero(dt) {
+      if (!hero.alive) {
+        popTimer += dt;
+        if (autoLoop && popTimer >= 1.55) {
+          resetSimulation();
+        }
+        return;
+      }
+
+      hero.bounceCooldown = Math.max(0, hero.bounceCooldown - dt);
+      hero.outlineFlash = Math.max(0, hero.outlineFlash - dt * 3.2);
+      hero.radius += (hero.targetRadius - hero.radius) * Math.min(1, dt * 10);
+
+      // Gravity
+      hero.vy += 640 * dt;
+
+      // Check if submerged in any funnel's water
+      let submergedFunnel = null;
+      for (const f of funnels) {
+        if (hero.y + hero.radius * 0.4 > f.waterY && hero.y - hero.radius * 0.4 < f.botY + 6) {
+          const lx = wallXAtY(f.left, Math.min(f.botY, hero.y));
+          const rx = wallXAtY(f.right, Math.min(f.botY, hero.y));
+          if (hero.x > lx && hero.x < rx && f.volume > 0.04) {
+            submergedFunnel = f;
+            break;
+          }
+        }
+      }
+
+      if (submergedFunnel) {
+        if (!hero.inWater) {
+          hero.inWater = true;
+          disturbWave(submergedFunnel, hero.x, Math.min(180, Math.abs(hero.vy) * 0.45));
+          sound.playSplash();
+          for (let k = 0; k < 7; k++) {
+            spawnDroplet(hero.x + (Math.random() - 0.5) * hero.radius, submergedFunnel.waterY, (Math.random() - 0.5) * 140, -70 - Math.random() * 80, 2.6, '#c8f0ff');
+          }
+        }
+        // Buoyancy + water drag + subtle drain current pull
+        hero.vy -= 210 * dt;
+        hero.vx *= Math.pow(0.45, dt);
+        hero.vy *= Math.pow(0.55, dt);
+        const pullX = submergedFunnel.drainX - hero.x;
+        const canFit = hero.radius * 2 < submergedFunnel.drainW - 2;
+        hero.vx += pullX * (canFit ? 2.4 : 0.7) * dt;
+        if (canFit && Math.abs(pullX) < submergedFunnel.drainW * 0.45) {
+          hero.vy += 180 * dt;
+        }
+        if (Math.random() < 0.35) {
+          spawnBubble(hero.x + (Math.random() - 0.5) * hero.radius, hero.y + (Math.random() - 0.5) * hero.radius, 2 + Math.random() * 2.5);
+        }
+      } else {
+        hero.inWater = false;
+      }
+
+      // Integrate position & rotation
+      hero.x += hero.vx * dt;
+      hero.y += hero.vy * dt;
+      hero.angle += hero.omega * dt;
+
+      // Side canvas bounds
+      if (hero.x - hero.radius < 12) { hero.x = 12 + hero.radius; hero.vx = Math.abs(hero.vx) * 0.85; }
+      if (hero.x + hero.radius > W - 12) { hero.x = W - 12 - hero.radius; hero.vx = -Math.abs(hero.vx) * 0.85; }
+
+      // Collide with all 6 funnel wall segments
+      for (const f of funnels) {
+        collideSegment(f.left, f.flashColor);
+        collideSegment(f.right, f.flashColor);
+      }
+
+      // Spike Pit Finale Collision
+      if (hero.y + hero.radius >= SPIKE_PIT.tipY + 6) {
+        hero.alive = false;
+        popTimer = 0;
+        sound.playFinale();
+        ripples.push({ x: hero.x, y: hero.y, r: 10, maxR: 130, color: '#ffe600', life: 1.0 });
+        for (let i = 0; i < 42; i++) {
+          const ang = Math.random() * Math.PI * 2;
+          const spd = 90 + Math.random() * 290;
+          const hue = i % 2 === 0 ? 54 : Math.floor(Math.random() * 360);
+          sparks.push({
+            x: hero.x, y: hero.y,
+            vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd - 90,
+            color: `hsl(${hue}, 100%, 60%)`,
+            r: 3 + Math.random() * 4.5,
+            life: 1.0
+          });
+        }
+      }
+    }
+
+    function updateFX(dt) {
+      if (labelState.morphTimer > 0) {
+        labelState.morphTimer = Math.max(0, labelState.morphTimer - dt * 3.8);
+      }
+      for (let i = ripples.length - 1; i >= 0; i--) {
+        const rp = ripples[i];
+        rp.r += (rp.maxR - rp.r) * Math.min(1, dt * 8);
+        rp.life -= dt * 2.6;
+        if (rp.life <= 0) ripples.splice(i, 1);
+      }
+      for (let i = sparks.length - 1; i >= 0; i--) {
+        const sp = sparks[i];
+        sp.vy += 420 * dt;
+        sp.x += sp.vx * dt;
+        sp.y += sp.vy * dt;
+        sp.life -= dt * 1.35;
+        if (sp.life <= 0) sparks.splice(i, 1);
+      }
+    }
+
+    // =========================================================================
+    // 6. RENDERING PIPELINE (60FPS CRISP NEON & WATER)
+    // =========================================================================
+    function drawBackground() {
+      const grad = ctx.createRadialGradient(W * 0.5, H * 0.46, 20, W * 0.5, H * 0.5, 560);
+      grad.addColorStop(0, '#1d0833');
+      grad.addColorStop(1, '#090214');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, W, H);
+    }
+
+    function drawTopLabel() {
+      ctx.save();
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.font = '900 40px Inter, system-ui, sans-serif';
+
+      if (labelState.morphTimer > 0 && labelState.prev) {
+        const t = labelState.morphTimer; // 1 -> 0
+        // Outgoing blurred glitch text
+        ctx.save();
+        ctx.globalAlpha = t * 0.7;
+        ctx.fillStyle = '#a855f7';
+        ctx.fillText(labelState.prev, W / 2 + (Math.random() - 0.5) * 8 * t, 105 - (1 - t) * 14);
+        ctx.restore();
+
+        // Incoming crisp text
+        ctx.save();
+        ctx.globalAlpha = 1 - t * 0.6;
+        ctx.shadowColor = 'rgba(255, 255, 255, 0.45)';
+        ctx.shadowBlur = 12 * t + 6;
+        ctx.fillStyle = '#ffffff';
+        ctx.fillText(labelState.current, W / 2, 105 + t * 10);
+        ctx.restore();
+      } else {
+        ctx.shadowColor = 'rgba(255, 255, 255, 0.35)';
+        ctx.shadowBlur = 10;
+        ctx.fillStyle = '#ffffff';
+        ctx.fillText(labelState.current, W / 2, 105);
+      }
+      ctx.restore();
+    }
+
+    function drawWaterStreams() {
+      ctx.save();
+      const wobble1 = Math.sin(simTime * 16) * 2.5;
+
+      // 1. Top-left pouring stream (x=95, y=0 -> hits Tier 1 left wall at y=208, slides down)
+      const hitY = 208;
+      const gTop = ctx.createLinearGradient(95, 0, 95, hitY);
+      gTop.addColorStop(0, 'rgba(125, 211, 252, 0.85)');
+      gTop.addColorStop(1, 'rgba(56, 168, 240, 0.9)');
+      ctx.strokeStyle = gTop;
+      ctx.lineWidth = 10;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(95, 0);
+      ctx.quadraticCurveTo(95 + wobble1, hitY * 0.5, 95, hitY);
+      ctx.stroke();
+
+      // Sliding ribbon down Tier 1 left wall into basin
+      const f0 = funnels[0];
+      const targetY = Math.min(f0.waterY + 4, f0.botY);
+      const targetX = wallXAtY(f0.left, targetY);
+      ctx.strokeStyle = 'rgba(125, 211, 252, 0.72)';
+      ctx.lineWidth = 9;
+      ctx.beginPath();
+      ctx.moveTo(95, hitY);
+      ctx.lineTo(targetX, targetY);
+      ctx.stroke();
+
+      // 2. Drain streams between tiers
+      for (let i = 0; i < funnels.length; i++) {
+        const f = funnels[i];
+        if (f.volume < 0.02) continue;
+        const nextY = i < funnels.length - 1 ? funnels[i + 1].waterY + 6 : SPIKE_PIT.baseY - 12;
+        const streamW = Math.max(4, Math.min(14, f.volume * 16));
+        const wob = Math.sin(simTime * 18 + i * 2) * 3.5;
+
+        ctx.strokeStyle = 'rgba(56, 168, 240, 0.78)';
+        ctx.lineWidth = streamW;
+        ctx.beginPath();
+        ctx.moveTo(f.drainX, f.botY - 2);
+        ctx.quadraticCurveTo(f.drainX + wob, (f.botY + nextY) * 0.5, f.drainX - wob * 0.5, nextY);
+        ctx.stroke();
+
+        // Bright inner foam core
+        ctx.strokeStyle = 'rgba(200, 240, 255, 0.65)';
+        ctx.lineWidth = streamW * 0.36;
+        ctx.stroke();
+      }
+
+      // 3. Tier 3 rim overflow down both outer sides
+      const f2 = funnels[2];
+      if (f2.overflowing) {
+        ctx.strokeStyle = 'rgba(56, 168, 240, 0.72)';
+        ctx.lineWidth = 7;
+        // Left overflow
+        ctx.beginPath();
+        ctx.moveTo(f2.left.x1, f2.topY + 2);
+        ctx.quadraticCurveTo(f2.left.x1 - 14, f2.topY + 40, f2.left.x1 - 8, SPIKE_PIT.baseY - 10);
+        ctx.stroke();
+        // Right overflow
+        ctx.beginPath();
+        ctx.moveTo(f2.right.x1, f2.topY + 2);
+        ctx.quadraticCurveTo(f2.right.x1 + 14, f2.topY + 40, f2.right.x1 + 8, SPIKE_PIT.baseY - 10);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    function drawFunnelWater(f) {
+      if (f.volume <= 0.01) return;
+      const lx = wallXAtY(f.left, f.waterY);
+      const rx = wallXAtY(f.right, f.waterY);
+      if (rx <= lx + 2) return;
+
+      ctx.save();
+      // Clip to funnel interior
+      ctx.beginPath();
+      ctx.moveTo(f.left.x1, f.left.y1);
+      ctx.lineTo(f.left.x2, f.left.y2);
+      ctx.lineTo(f.right.x2, f.right.y2);
+      ctx.lineTo(f.right.x1, f.right.y1);
+      ctx.closePath();
+      ctx.clip();
+
+      // Build dynamic wave surface polygon
+      const grad = ctx.createLinearGradient(0, f.waterY, 0, f.botY);
+      grad.addColorStop(0, 'rgba(56, 168, 240, 0.68)');
+      grad.addColorStop(1, 'rgba(14, 116, 210, 0.82)');
+
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      for (let n = 0; n < f.nodes; n++) {
+        const px = lx + (rx - lx) * (n / (f.nodes - 1));
+        const py = f.waterY + f.waveY[n];
+        if (n === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      }
+      ctx.lineTo(f.right.x2, f.botY + 4);
+      ctx.lineTo(f.left.x2, f.botY + 4);
+      ctx.closePath();
+      ctx.fill();
+
+      // Bright foamy crest line
+      ctx.strokeStyle = '#c8f0ff';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      for (let n = 0; n < f.nodes; n++) {
+        const px = lx + (rx - lx) * (n / (f.nodes - 1));
+        const py = f.waterY + f.waveY[n];
+        if (n === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      }
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function drawNeonSegment(seg, colors) {
+      const grad = ctx.createLinearGradient(seg.x1, seg.y1, seg.x2, seg.y2);
+      colors.forEach((c, idx) => grad.addColorStop(idx / (colors.length - 1), c));
+
+      ctx.save();
+      ctx.strokeStyle = grad;
+      ctx.lineWidth = 5;
+      ctx.lineCap = 'round';
+      ctx.shadowColor = colors[1];
+      ctx.shadowBlur = 16;
+      ctx.beginPath();
+      ctx.moveTo(seg.x1, seg.y1);
+      ctx.lineTo(seg.x2, seg.y2);
+      ctx.stroke();
+
+      // Crisp inner highlight core
+      ctx.shadowBlur = 0;
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.45)';
+      ctx.lineWidth = 1.6;
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function drawFunnels() {
+      for (const f of funnels) {
+        drawNeonSegment(f.left, f.leftColors);
+        drawNeonSegment(f.right, f.rightColors);
+      }
+    }
+
+    function drawHero() {
+      if (!hero.alive) return;
+      const st = STAGES[hero.stage];
+      const r = hero.radius;
+
+      ctx.save();
+      ctx.translate(hero.x, hero.y);
+      ctx.rotate(hero.angle);
+
+      // Build polygon or circle path
+      ctx.beginPath();
+      if (st.sides === 0) {
+        ctx.arc(0, 0, r, 0, Math.PI * 2);
+      } else {
+        for (let i = 0; i < st.sides; i++) {
+          const a = (i * Math.PI * 2) / st.sides - Math.PI / 2;
+          const px = Math.cos(a) * r;
+          const py = Math.sin(a) * r;
+          if (i === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        }
+        ctx.closePath();
+      }
+
+      // Bright yellow fill
+      ctx.fillStyle = '#ffe600';
+      ctx.fill();
+
+      // Subtle aqua tint overlay when underwater
+      if (hero.inWater) {
+        ctx.fillStyle = 'rgba(56, 189, 248, 0.28)';
+        ctx.fill();
+      }
+
+      // Neon outline that flashes wall color on impact
+      ctx.lineWidth = 3.2;
+      ctx.strokeStyle = hero.outlineFlash > 0.1 ? hero.flashColor : '#fff59d';
+      ctx.shadowColor = hero.outlineFlash > 0.1 ? hero.flashColor : '#ffe600';
+      ctx.shadowBlur = 10 + hero.outlineFlash * 14;
+      ctx.stroke();
+      ctx.shadowBlur = 0;
+
+      // Vertical-oval solid black eyes
+      const eyeX = r * 0.27;
+      const eyeY = -r * 0.16;
+      ctx.fillStyle = '#0f172a';
+      ctx.beginPath();
+      ctx.ellipse(-eyeX, eyeY, r * 0.1, r * 0.17, 0, 0, Math.PI * 2);
+      ctx.ellipse(eyeX, eyeY, r * 0.1, r * 0.17, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Cheeky wide toothy grin
+      const mw = r * 0.52;
+      const my = r * 0.12;
+      const mh = r * 0.34;
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(-mw, my);
+      ctx.quadraticCurveTo(0, my + mh * 0.25, mw, my);
+      ctx.quadraticCurveTo(mw * 0.72, my + mh * 1.15, 0, my + mh * 1.15);
+      ctx.quadraticCurveTo(-mw * 0.72, my + mh * 1.15, -mw, my);
+      ctx.closePath();
+      ctx.fillStyle = '#ffffff';
+      ctx.fill();
+      ctx.clip();
+
+      // Vertical tooth divider lines
+      ctx.strokeStyle = '#0f172a';
+      ctx.lineWidth = Math.max(1.2, r * 0.045);
+      for (let t = -2; t <= 2; t++) {
+        const tx = t * (mw * 0.36);
+        ctx.beginPath();
+        ctx.moveTo(tx, my - 2);
+        ctx.lineTo(tx, my + mh * 1.2);
+        ctx.stroke();
+      }
+      ctx.restore();
+
+      // Bold black mouth outline
+      ctx.strokeStyle = '#0f172a';
+      ctx.lineWidth = Math.max(1.8, r * 0.065);
+      ctx.beginPath();
+      ctx.moveTo(-mw, my);
+      ctx.quadraticCurveTo(0, my + mh * 0.25, mw, my);
+      ctx.quadraticCurveTo(mw * 0.72, my + mh * 1.15, 0, my + mh * 1.15);
+      ctx.quadraticCurveTo(-mw * 0.72, my + mh * 1.15, -mw, my);
+      ctx.closePath();
+      ctx.stroke();
+
+      ctx.restore();
+    }
+
+    function drawSpikePit() {
+      const { leftX, rightX, tipY, baseY, count } = SPIKE_PIT;
+      const totalW = rightX - leftX;
+      const sw = totalW / count;
+
+      ctx.save();
+      // 18 tall conical rainbow spikes
+      for (let i = 0; i < count; i++) {
+        const x1 = leftX + i * sw;
+        const xm = x1 + sw * 0.5;
+        const x2 = x1 + sw;
+        const hue = (i / (count - 1)) * 315; // red -> magenta
+
+        // Left lit facet
+        ctx.fillStyle = `hsl(${hue}, 95%, 56%)`;
+        ctx.beginPath();
+        ctx.moveTo(x1, baseY);
+        ctx.lineTo(xm, tipY);
+        ctx.lineTo(xm, baseY);
+        ctx.closePath();
+        ctx.fill();
+
+        // Right shaded facet for subtle 3D depth
+        ctx.fillStyle = `hsl(${hue}, 90%, 38%)`;
+        ctx.beginPath();
+        ctx.moveTo(xm, tipY);
+        ctx.lineTo(x2, baseY);
+        ctx.lineTo(xm, baseY);
+        ctx.closePath();
+        ctx.fill();
+
+        // Faint vertical dotted glow line beneath base
+        ctx.strokeStyle = `hsla(${hue}, 95%, 60%, 0.28)`;
+        ctx.lineWidth = 1.5;
+        ctx.setLineDash([3, 4]);
+        ctx.beginPath();
+        ctx.moveTo(xm, baseY + 6);
+        ctx.lineTo(xm, baseY + 34);
+        ctx.stroke();
+      }
+      ctx.setLineDash([]);
+
+      // Glowing magenta/purple U-shaped bracket frame
+      ctx.strokeStyle = '#d946ef';
+      ctx.lineWidth = 4.5;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.shadowColor = '#c026d3';
+      ctx.shadowBlur = 16;
+      ctx.beginPath();
+      ctx.moveTo(leftX - 2, tipY + 10);
+      ctx.lineTo(leftX - 2, baseY + 4);
+      ctx.lineTo(rightX + 2, baseY + 4);
+      ctx.lineTo(rightX + 2, tipY + 10);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function drawParticles() {
+      // Bubbles
+      ctx.save();
+      for (const b of bubbles) {
+        ctx.strokeStyle = `rgba(255, 255, 255, ${b.life * 0.65})`;
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+
+      // Water droplets
+      for (const d of droplets) {
+        ctx.fillStyle = d.color;
+        ctx.globalAlpha = Math.max(0, d.life);
+        ctx.beginPath();
+        ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Impact ripples
+      for (const rp of ripples) {
+        ctx.strokeStyle = rp.color;
+        ctx.globalAlpha = Math.max(0, rp.life);
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+
+      // Sparks
+      for (const sp of sparks) {
+        ctx.fillStyle = sp.color;
+        ctx.globalAlpha = Math.max(0, sp.life);
+        ctx.beginPath();
+        ctx.arc(sp.x, sp.y, sp.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+
+    // =========================================================================
+    // 7. MAIN 60FPS LOOP & CONTROLS
+    // =========================================================================
+    let lastTs = performance.now();
+    function loop(ts) {
+      const rawDt = Math.min(0.033, (ts - lastTs) / 1000);
+      lastTs = ts;
+
+      if (isPlaying) {
+        const dt = rawDt * speedMult;
+        simTime += dt;
+        updateWater(dt);
+        updateHero(dt);
+        updateFX(dt);
+      }
+
+      drawBackground();
+      drawTopLabel();
+      drawWaterStreams();
+      for (const f of funnels) drawFunnelWater(f);
+      drawHero();
+      drawFunnels();
+      drawSpikePit();
+      drawParticles();
+
+      requestAnimationFrame(loop);
+    }
+
+    // UI Controls
+    const btnReplay = document.getElementById('btn-replay');
+    const btnPlay   = document.getElementById('btn-play');
+    const btnSound  = document.getElementById('btn-sound');
+    const btnLoop   = document.getElementById('btn-loop');
+
+    btnReplay.addEventListener('click', () => {
+      sound.unlock();
+      resetSimulation();
+      isPlaying = true;
+      btnPlay.textContent = 'Pause';
+    });
+
+    btnPlay.addEventListener('click', () => {
+      isPlaying = !isPlaying;
+      btnPlay.textContent = isPlaying ? 'Pause' : 'Play';
+    });
+
+    btnSound.addEventListener('click', () => {
+      sound.setEnabled(!sound.enabled);
+      btnSound.textContent = sound.enabled ? 'Sound: ON' : 'Sound: OFF';
+      btnSound.classList.toggle('active', sound.enabled);
+    });
+
+    btnLoop.addEventListener('click', () => {
+      autoLoop = !autoLoop;
+      btnLoop.textContent = autoLoop ? 'Auto-Loop: ON' : 'Auto-Loop: OFF';
+      btnLoop.classList.toggle('active', autoLoop);
+    });
+
+    document.querySelectorAll('[data-speed]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        speedMult = parseFloat(btn.dataset.speed);
+        document.querySelectorAll('[data-speed]').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+      });
+    });
+
+    // Clicking the canvas unlocks audio and enables sound if off
+    document.getElementById('stage-shell').addEventListener('click', () => {
+      if (!sound.enabled) {
+        sound.setEnabled(true);
+        btnSound.textContent = 'Sound: ON';
+        btnSound.classList.add('active');
+      }
+    });
+
+    window.onload = function () {
+      resetSimulation();
+      requestAnimationFrame(loop);
+    };
+  </script>
+</body>
+</html>
