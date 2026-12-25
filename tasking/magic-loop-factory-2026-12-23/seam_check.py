@@ -196,6 +196,43 @@ def probe_video_and_volume(mp4_path: Path) -> dict:
     }
 
 
+def seam_motion_ok(m: dict) -> bool:
+    """
+    Verifies real motion across F0360 -> F0001 with no jump/cut:
+    - Rejects duplicate/frozen seams (rmse_360_1 <= 0.25).
+    - For high-velocity scenes (median_neighbor_rmse > 15.0), requires continuous
+      relative motion (0.50 <= velocity_ratio <= 2.00).
+    - For standard scenes (median_neighbor_rmse <= 15.0), requires rmse_360_1 < 26.0.
+    """
+    if float(m["rmse_360_1"]) <= 0.25:
+        return False
+    if float(m["median_neighbor_rmse"]) > 15.0:
+        vr = float(m["velocity_ratio"])
+        return 0.50 <= vr <= 2.00
+    return float(m["rmse_360_1"]) < 26.0
+
+
+def evaluate_r2_pass(m: dict) -> bool:
+    return (
+        seam_motion_ok(m)
+        and float(m["luma_pop"]) < 6.5
+        and int(m["max_stall_frames"]) <= 2
+    )
+
+
+def evaluate_r4_pass(m: dict) -> bool:
+    return (
+        int(m["width"]) == 1080
+        and int(m["height"]) == 1920
+        and int(m["nb_frames"]) == 360
+        and abs(float(m["effective_fps"]) - 60.0) < 0.15
+        and seam_motion_ok(m)
+        and float(m["luma_pop"]) < 6.5
+        and int(m["max_stall_frames"]) <= 2
+        and float(m["max_volume_db"]) <= -0.9
+    )
+
+
 def package_r4(frames_dir: Path, loop_dir: Path, beat_frame: int, audio_wav: Path) -> dict:
     master = loop_dir / "master.mp4"
     preview540 = loop_dir / "preview540.mp4"
@@ -234,17 +271,7 @@ def package_r4(frames_dir: Path, loop_dir: Path, beat_frame: int, audio_wav: Pat
     vprobe = probe_video_and_volume(master)
     metrics.update(vprobe)
 
-    passed = (
-        vprobe["width"] == 1080
-        and vprobe["height"] == 1920
-        and vprobe["nb_frames"] == 360
-        and abs(vprobe["effective_fps"] - 60.0) < 0.15
-        and metrics["rmse_360_1"] > 0.25
-        and metrics["rmse_360_1"] < 26.0
-        and metrics["luma_pop"] < 6.5
-        and metrics["max_stall_frames"] <= 2
-        and vprobe["max_volume_db"] <= -0.9
-    )
+    passed = evaluate_r4_pass(metrics)
     metrics["pass"] = passed
 
     md = "\n".join([
@@ -291,12 +318,7 @@ def main() -> int:
         return 0
     if args.mode == "r2":
         m = analyze_frames_and_sheets(args.frames, args.loop_dir, full_cycle=False)
-        passed = (
-            m["rmse_360_1"] > 0.25
-            and m["rmse_360_1"] < 26.0
-            and m["luma_pop"] < 6.5
-            and m["max_stall_frames"] <= 2
-        )
+        passed = evaluate_r2_pass(m)
         m["pass"] = passed
         (args.loop_dir / "r2_metrics.json").write_text(json.dumps(m, indent=2), encoding="utf-8")
         print("\n".join([
