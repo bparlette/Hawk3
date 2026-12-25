@@ -1,0 +1,22 @@
+{
+  "pre_seam_rmse_mean": 20.759,
+  "rmse_360_1": 20.571,
+  "post_seam_rmse_mean": 20.441,
+  "median_neighbor_rmse": 20.603,
+  "velocity_ratio": 0.998,
+  "luma_360": 11.69,
+  "luma_1": 11.65,
+  "luma_pop": 0.04,
+  "seam_flicker_max": 0.536,
+  "max_stall_frames": 0,
+  "min_step_rmse": 18.306,
+  "width": 1080,
+  "height": 1920,
+  "nb_frames": 360,
+  "duration_s": 6.0,
+  "r_fps": 60.0,
+  "effective_fps": 60.0,
+  "mean_volume_db": -27.6,
+  "max_volume_db": -1.8,
+  "pass": true
+}
