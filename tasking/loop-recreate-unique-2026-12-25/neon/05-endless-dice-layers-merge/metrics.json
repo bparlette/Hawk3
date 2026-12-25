@@ -1,0 +1,47 @@
+{
+  "pass": false,
+  "failures": [
+    "max_stall_frames 4 > 2"
+  ],
+  "render_seconds": 16.09,
+  "seam_rmse": 10.128,
+  "pre_seam_rmse": 0.138,
+  "post_seam_rmse": 8.393,
+  "velocity_ratio": 27.879,
+  "luma_pop": 0.11,
+  "max_stall_frames": 4,
+  "min_frame_luma": 78.93,
+  "width": 1080,
+  "height": 1920,
+  "nb_frames": 420,
+  "duration_s": 7.0,
+  "fps": 60.0,
+  "effective_fps": 60.0,
+  "size_mb": 4.594,
+  "mp4_lufs": -14.8,
+  "mp4_true_peak_db": -1.6,
+  "audio": {
+    "timbre": "cube_click",
+    "event_count": 19,
+    "note_count": 19,
+    "first_midi": 84,
+    "final_midi": 84,
+    "unique_pitch_groups": [
+      84,
+      87,
+      89,
+      91,
+      94,
+      96
+    ],
+    "pitch_groups_monotonic": true,
+    "final_equals_first": true,
+    "integrated_lufs": -14.8,
+    "true_peak_db": -1.3
+  },
+  "style": 5,
+  "slug": "05-endless-dice-layers-merge",
+  "source_url": "https://www.youtube.com/shorts/1aj7jCBLC-c",
+  "character_pack": "none",
+  "character_id": "cubie"
+}
