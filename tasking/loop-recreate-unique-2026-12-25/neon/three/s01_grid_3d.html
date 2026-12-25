@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Style 01 — 3D Studded Brick Grid Hole-Zoom Anomaly (Three.js Shared CDN)</title>
+  <style>
+    html, body { margin: 0; padding: 0; width: 1080px; height: 1920px; overflow: hidden; background: #09060c; }
+    canvas { display: block; width: 1080px; height: 1920px; }
+  </style>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+<script type="module">
+import * as THREE from 'three';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { BokehPass } from 'three/addons/postprocessing/BokehPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+import { createDesignCharacter3D } from './packs3d.mjs';
+
+const W = 1080;
+const H = 1920;
+
+// Exact 9x self-similar fractal 3D brick architecture!
+// Every level's geometry, brick drop animation, and hero pose depends STRICTLY on `relCamY = camY / levelScale`.
+// Therefore at u=1.0 (camY = Y_START / 9), Level (li+1) has the BIT-FOR-BIT IDENTICAL relCamY, lighting, shadows,
+// and frustum projection as Level (li) had at u=0.0 -> exact F_{N+1} == F_1 pixel lock!
+const SUBDIV = 9.0;
+const CELL = 2.0;
+const BRICK_H = 0.76;
+const Y_START = 16.5;
+
+let renderer, scene, camera, composer, bokehPass, keyLight, rimLight;
+let levelData = [];
+
+function clamp(v, lo = 0, hi = 1) { return v < lo ? lo : (v > hi ? hi : v); }
+function smoother(t) { const x = clamp(t); return x * x * x * (x * (x * 6 - 15) + 10); }
+
+function isPlusHole(ix, iz) {
+  return (ix === 0 && iz === 0) || (Math.abs(ix) + Math.abs(iz) === 1);
+}
+
+function buildBrickBoardLevel({ levelIdx, scale, redMat, clearMat, baseGeo, studGeo, packId, charId }) {
+  const grp = new THREE.Group();
+  grp.scale.setScalar(scale);
+
+  // Dark recessed subfloor ONLY in the 4 arms + outer deck (leaves center (0,0) square OPEN so deeper fractal level shines through!)
+  const wallMat = new THREE.MeshStandardMaterial({ color: 0x160710, roughness: 0.65, metalness: 0.25 });
+  const armCoords = [[1, 0], [-1, 0], [0, 1], [0, -1]];
+  for (const [ax, az] of armCoords) {
+    const well = new THREE.Mesh(new THREE.BoxGeometry(CELL * 0.99, BRICK_H * 1.4, CELL * 0.99), wallMat);
+    well.position.set(ax * CELL, -BRICK_H * 0.92, az * CELL);
+    well.receiveShadow = true;
+    grp.add(well);
+  }
+
+  // Build 13x13 checkerboard of real 3D 2x2 studded bricks around the central '+' chasm!
+  const half = 6;
+  const studOffsets = [[-0.46, -0.46], [0.46, -0.46], [-0.46, 0.46], [0.46, 0.46]];
+  const bricks = [];
+
+  for (let ix = -half; ix <= half; ix++) {
+    for (let iz = -half; iz <= half; iz++) {
+      if (isPlusHole(ix, iz)) continue;
+
+      const isRed = ((ix + iz) & 1) === 0;
+      const mat = isRed ? redMat : clearMat;
+      const brick = new THREE.Group();
+      brick.position.set(ix * CELL, 0, iz * CELL);
+
+      const base = new THREE.Mesh(baseGeo, mat);
+      base.castShadow = true;
+      base.receiveShadow = true;
+      brick.add(base);
+
+      for (const [ox, oz] of studOffsets) {
+        const stud = new THREE.Mesh(studGeo, mat);
+        stud.position.set(ox, BRICK_H * 0.5 + 0.14, oz);
+        stud.castShadow = true;
+        stud.receiveShadow = true;
+        brick.add(stud);
+      }
+
+      grp.add(brick);
+      const ringDist = Math.max(Math.abs(ix), Math.abs(iz)); // 1..6
+      // Outer rings drop in first as camera approaches, inner rings finish snapping right before relCamY reaches 22!
+      const order = ((6 - ringDist) / 5.0) * 0.68 + (((Math.abs(ix * 7 + iz * 13)) % 7) / 7.0) * 0.18;
+      bricks.push({ brick, ringDist, order });
+    }
+  }
+
+  // Sleek 3D anomaly hero perched on the lip of the '+' chasm (disable pointLight so tiny inner levels never blow out exposure!)
+  const hero = createDesignCharacter3D({ packId, charId, scale: 0.44 });
+  if (hero.auraLight) hero.auraLight.intensity = 0.0;
+  hero.group.position.set(0.0, 0.34, 0.0);
+  hero.group.rotation.x = -Math.PI * 0.34;
+  grp.add(hero.group);
+
+  return { levelIdx, scale, grp, bricks, hero };
+}
+
+window.initScene = async function initScene(cfg = {}) {
+  const packId = cfg.packId || 'design_matte';
+  const charId = cfg.charId || 'cubie';
+
+  renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance', preserveDrawingBuffer: true });
+  renderer.setSize(W, H, false);
+  renderer.setPixelRatio(1);
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 0.86;
+  document.body.appendChild(renderer.domElement);
+
+  scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x09060e);
+
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+  scene.environmentIntensity = 0.55;
+
+  camera = new THREE.PerspectiveCamera(38, W / H, 0.01, 160);
+
+  // Crisp 3-Point Architectural Studio Lighting + Real Soft Shadows!
+  scene.add(new THREE.HemisphereLight(0xedf2ff, 0x1c0810, 0.55));
+
+  keyLight = new THREE.DirectionalLight(0xfff4e6, 2.05);
+  keyLight.castShadow = true;
+  keyLight.shadow.mapSize.set(2048, 2048);
+  keyLight.shadow.bias = -0.0004;
+  scene.add(keyLight);
+  scene.add(keyLight.target);
+
+  rimLight = new THREE.DirectionalLight(0x7cb8ff, 1.15);
+  scene.add(rimLight);
+  scene.add(rimLight.target);
+
+  // Deep Glossy Crimson Ruby + Crisp Cool Frosted Crystal 2x2 Studded Bricks!
+  const redMat = new THREE.MeshPhysicalMaterial({
+    color: 0xb80d22,
+    roughness: 0.22,
+    metalness: 0.05,
+    clearcoat: 0.90,
+    clearcoatRoughness: 0.10,
+  });
+  const clearMat = new THREE.MeshPhysicalMaterial({
+    color: 0xd6dfec,
+    roughness: 0.20,
+    metalness: 0.04,
+    clearcoat: 0.92,
+    clearcoatRoughness: 0.10,
+  });
+
+  const baseGeo = new RoundedBoxGeometry(CELL * 0.955, BRICK_H, CELL * 0.955, 4, 0.10);
+  const studGeo = new THREE.CylinderGeometry(0.285, 0.295, 0.28, 20);
+
+  // Build 3 exact 9x self-similar nested 3D boards (1.0, 1/9, 1/81)
+  const scales = [1.0, 1.0 / SUBDIV, 1.0 / (SUBDIV * SUBDIV)];
+  for (let li = 0; li < scales.length; li++) {
+    const ld = buildBrickBoardLevel({
+      levelIdx: li,
+      scale: scales[li],
+      redMat,
+      clearMat,
+      baseGeo,
+      studGeo,
+      packId,
+      charId,
+    });
+    scene.add(ld.grp);
+    levelData.push(ld);
+  }
+
+  composer = new EffectComposer(renderer);
+  composer.addPass(new RenderPass(scene, camera));
+
+  bokehPass = new BokehPass(scene, camera, {
+    focus: Y_START,
+    aperture: 0.00018,
+    maxblur: 0.0055,
+  });
+  composer.addPass(bokehPass);
+
+  const bloomPass = new UnrealBloomPass(new THREE.Vector2(W, H), 0.08, 0.35, 0.95);
+  composer.addPass(bloomPass);
+  composer.addPass(new OutputPass());
+
+  return { ok: true, levels: levelData.length, subdiv: SUBDIV };
+};
+
+window.renderFrame = function renderFrame(fn, totalFrames) {
+  const u = ((fn - 1) % totalFrames) / totalFrames;
+
+  // Exact continuous 9.0x exponential camera plunge straight into the central '+' chasm!
+  const zoomScale = Math.pow(SUBDIV, -u); // 1.0 -> 1/9
+  const camY = Y_START * zoomScale;
+  const camXZ = 2.85 * zoomScale;
+
+  camera.position.set(camXZ, camY, camXZ);
+  camera.up.set(-0.7071, 0, -0.7071);
+  camera.lookAt(0, 0, 0);
+  camera.near = Math.max(0.012, 0.06 * zoomScale);
+  camera.far = Math.max(20.0, 140.0 * zoomScale);
+  camera.updateProjectionMatrix();
+
+  // Scale studio lights & shadow frustum in strict lockstep with zoomScale!
+  keyLight.position.set(11.0 * zoomScale, 18.0 * zoomScale, 6.0 * zoomScale);
+  keyLight.target.position.set(0, 0, 0);
+  keyLight.target.updateMatrixWorld();
+  const sf = 15.0 * zoomScale;
+  keyLight.shadow.camera.left = -sf;
+  keyLight.shadow.camera.right = sf;
+  keyLight.shadow.camera.top = sf;
+  keyLight.shadow.camera.bottom = -sf;
+  keyLight.shadow.camera.near = 1.0 * zoomScale;
+  keyLight.shadow.camera.far = 42.0 * zoomScale;
+  keyLight.shadow.camera.updateProjectionMatrix();
+
+  rimLight.position.set(-10.0 * zoomScale, 10.0 * zoomScale, -12.0 * zoomScale);
+  rimLight.target.position.set(0, 0, 0);
+  rimLight.target.updateMatrixWorld();
+
+  const camDist = Math.hypot(camXZ, camY, camXZ);
+  bokehPass.uniforms['focus'].value = camDist * 0.98;
+
+  // Scale-invariant animation driven PURELY by relCamY = camY / scale!
+  // -> At u=0.0: Level 0 has relCamY=16.5 (100% built), Level 1 has relCamY=148.5 (ring-by-ring build starts!)
+  // -> As u -> 1.0: Level 1 relCamY drops 148.5 -> 16.5 (builds ring-by-ring and locks 100% flush by relCamY=22!),
+  //                 Level 2 relCamY drops 1336 -> 148.5 (EXACTLY matching Level 1 at u=0.0!)
+  // Result: BIT-FOR-BIT scale invariance across F_{N+1} == F_1!
+  for (let li = 0; li < levelData.length; li++) {
+    const ld = levelData[li];
+    const relCamY = camY / ld.scale;
+
+    // Progress p_board in [0..1]: 0 when relCamY >= 145, 1 when relCamY <= 24!
+    const boardProg = clamp((145.0 - relCamY) / (145.0 - 24.0), 0.0, 1.0);
+    for (let i = 0; i < ld.bricks.length; i++) {
+      const it = ld.bricks[i];
+      const p = smoother(clamp((boardProg - it.order * 0.72) / 0.28));
+      if (p <= 0.001) {
+        it.brick.visible = false;
+      } else {
+        it.brick.visible = true;
+        it.brick.position.y = (1.0 - p) * 3.6 + Math.sin(p * Math.PI) * 0.22 * (1.0 - p);
+        it.brick.scale.setScalar(0.15 + 0.85 * p);
+      }
+    }
+
+    // Hero 3D anomaly glance, blink, and duck-out strictly as a function of relCamY!
+    const alert = smoother(clamp((14.0 - relCamY) / 5.5)) * (1.0 - smoother(clamp((4.6 - relCamY) / 2.2)));
+    const blink = (relCamY > 7.0 && relCamY < 7.8) ? 1.0 : 0.0;
+    const duck = smoother(clamp((4.5 - relCamY) / 2.2));
+    ld.hero.group.visible = (relCamY > 2.2 && relCamY < 165.0);
+    if (ld.hero.group.visible) {
+      ld.hero.group.position.set(duck * 1.5, 0.34 - duck * 1.2, duck * 1.5);
+      ld.hero.group.scale.setScalar(0.44 * (1.0 - duck * 0.90));
+      ld.hero.update({
+        lookX: Math.sin(Math.log(Math.max(1.0, relCamY)) * 3.0) * 0.32,
+        lookY: alert * 0.38,
+        blink,
+        alert,
+        pulse: alert,
+        bounceY: alert * 0.16,
+      });
+      if (ld.hero.auraLight) ld.hero.auraLight.intensity = 0.0;
+    }
+  }
+
+  composer.render();
+};
+</script>
+</body>
+</html>
