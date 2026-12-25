@@ -53,3 +53,46 @@ New format design, generic engine slates, combinatorics, character cast work, Bl
 
 ## PIVOT Dec 25, 2026 12:04 PM ET — Loop Soup puzzle loop physics only
 Cherie: no more stories, only puzzle loop physics, better than GridLoops + BallVerse combined, prioritize best work. Carbon depth/real-physics rebuilds are top priority (08, 08b, 11, 03, 07), no characters just balls/dice/tiles/shapes/objects. Hold story scheduled work; best physics gets noon/6PM slots first.
+
+## FRAME-MIMIC UPDATE Dec 25, 2026 4:26 PM ET — supersedes similarity claims above
+Cherie: Carbon tasking will fail like Neon's if it does not mimic source frame by frame.
+Moth audited all 4 Carbon builds side-by-side vs source frames (sheets: carbon/frame-audit/).
+Claimed 85-86% is retracted. Honest: 08 Water ~50%, 11 Spike ~50%, 07 Sand ~45%,
+08b Bottleneck ~15% vs its cited source (it is an original balls format, not a replica).
+03 Shatter, 05 Merge, 06 Superzoom were never built. Full audit: carbon/frame-audit/AUDIT.md.
+Source frames pack: loop-soup docs/2026-12-25/neon-source-frames-pack-2026-12-25.zip
+plus carbon/frame-audit/src/ stills for spike/sand/shatter/merge/superzoom.
+
+### Mandatory method, every build, before code
+1. Extract source frames (download/storyboard/oar stills) at 8/40/72/93% + payoff. If you
+   cannot get frames, STOP and say so. Never build from title/mechanic description.
+2. FRAME-MATCH.md per build: describe each frame — composition, bg hex, arena shape/orientation,
+   hero size % frame width + position, camera, counter position, payoff, loop point.
+3. Build the SAME scene. BallVerse morph sources: dark void, NO walls/box, three V tiers of
+   THIN neon gradient lines, hero huge (~20% width) plain glossy yellow polygon (no face),
+   number counter top-center (no burned English), rainbow spike row bottom, FIXED camera.
+   Thick pastel rails, walled boxes, tiny hero, camera scroll = FAIL on sight.
+4. Prove it: source-vs-ours.jpg labeled phases at 390 wide, viewed by you, weighted element
+   table (composition/camera/hero/payoff double), cap 25% if any of those mismatch.
+   Not visible in a phone-size frame = does not exist. Never report from code/metrics.
+5. Only then secondary gates: real physics/escapes, seam measured, audio density -14..-16 LUFS
+   final=first, 1080x1920 60fps <10MB, frequent pushes, every version in loop-soup.
+
+### Scrap vs enhance, per video
+- 08 Water: ENHANCE tier/morph layout; SCRAP thick rails, walls, cyan slabs. Thin neon lines,
+  translucent steel-blue liquid, ribbon cascades, hero 20% width, fixed camera.
+- 08b Bottleneck: relabel ORIGINAL format (source is the water video). Enhance as own idea
+  (balls smaller, frame filled, no empty tail) or drop replica claim. Do not cite 1mqRiCnM62I.
+- 11 Spike: ENHANCE V-tier layout; SCRAP rails/box/bumpers/crystal crown. Thin lines closing,
+  hero huge morphing, three faceted crystal spikes bottom only, fixed camera.
+- 07 Sand: ENHANCE tiers; SCRAP macro pastel balls. Fine white grains (thousands, GPU/points),
+  thin lines, hero buried/morphing, rainbow spike row.
+- 03 Shatter (O2JxNc8BsnY): BUILD frame-first. Blue hex floor to horizon, huge glossy ball
+  ~55% width smashing shell, shards toward camera. Blender or Three.js true 3D, pre-fracture.
+  2.5D version = FAIL.
+- 05 Merge (1aj7jCBLC-c): BUILD frame-first. Magenta/cyan dice field, black dots, center hole
+  revealing layers, dice merge waves. Three.js instanced.
+- 06 Superzoom (B39S7elsQ78): DROP. Photoreal person/arch zoom, not puzzle physics.
+  Only if Cherie directs a Blender/AI-video pass.
+- 15/16 etc: no new family until 03+05 frame-matched and 08/11/07 enhanced versions pass
+  side-by-side. Order: 03, 05, 08, 11, 07, 08b-original.
