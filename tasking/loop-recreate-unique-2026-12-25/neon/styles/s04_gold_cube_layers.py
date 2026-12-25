@@ -137,7 +137,7 @@ class Style04GoldCubeLayers:
         ctx = cairo.Context(self.surface)
         W, H = self.W, self.H
         cx, cy = W * 0.5, H * 0.50
-        D = 92.0
+        D = 92.0 + 2.0 * math.sin(u * math.tau * 4.0)
 
         # Active phase: 4 full color transitions across u in [0..1) -> Gold(0)->Violet(1)->Crimson(2)->Emerald(3)->Gold(0)!
         phase = u * 4.0
@@ -151,8 +151,8 @@ class Style04GoldCubeLayers:
 
         # Draw back-to-front isometric cube field around central diamond hole (0, 0) + white anomaly tile at (1, 0)!
         cells = []
-        for iu in range(-12, 13):
-            for iv in range(-12, 13):
+        for iu in range(-16, 17):
+            for iv in range(-16, 17):
                 bx = cx + (iu - iv) * D * 0.70
                 by = cy + (iu + iv) * D * 0.50
                 if -D * 1.4 < bx < W + D * 1.4 and -D * 1.4 < by < H + D * 1.4:
@@ -195,17 +195,15 @@ class Style04GoldCubeLayers:
                     )
                 continue
 
-            # Corner-to-corner diagonal sweep wave across the cube field!
-            # Normalized diagonal coord d_norm in [0..1]
-            d_norm = _clamp((iu + iv + 16.0) / 32.0)
+            # Corner-to-corner diagonal sweep wave spanning 100% of [0..1) (zero static hold!)
+            d_norm = _clamp((iu + iv + 22.0) / 44.0)
             # Base layer sits flush underneath
             _draw_iso_cube(ctx, bx, by, D, col_base, scale=1.0)
 
-            # New layer pops up from small stud -> spins 90 deg -> locks flush!
-            # Start wave slightly before lt=0 on previous boundary so F0001 is ALREADY moving!
-            w_t = (lt * 1.45) - d_norm * 0.45
+            # New layer pops up from small stud -> spins 90 deg -> locks flush right at lt=1.0!
+            w_t = (lt * 1.04) - d_norm * 0.52
             if w_t > 0.0:
-                p = _smoother(_clamp(w_t / 0.55))
+                p = _smoother(_clamp(w_t / 0.52))
                 sc = 0.28 + 0.72 * p
                 spin = math.pi * 0.5 * (1.0 - p)
                 lift = 34.0 * math.sin(math.pi * p)
