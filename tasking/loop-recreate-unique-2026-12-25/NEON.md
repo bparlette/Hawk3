@@ -307,3 +307,6 @@ IP: Clean premise, do not copy script
 - Domino/marble/hydraulic legacy not in top scan, do not revive.
 - Satisfying 2X and Zack are separate long/narrated lanes, not silent loop slate, ranked last despite velocity.
 
+
+## Water Arena priority (Cherie Dec 25 9:59 AM ET)
+Neon who built Water Arena: swap characters for our style (demo 20-34, no IP, Sprout Bot/Bolt/Cubie/Nib direction or none, no baby), improve over original https://www.youtube.com/shorts/1mqRiCnM62I, goal mesmerizing viral Short, loop: water eventually busts through bottom of screen, camera follows it down into same exact scene we started at. That is the loop, physical, no fade/pop/picture-zoom. Discrete plinks final==first, no burned English, pacing compress tier3, hero huge readable.
