@@ -11,9 +11,9 @@ FACTORY_DIR="$(cd "$(dirname "$0")" && pwd)"
 REPO_ROOT="$(cd "$FACTORY_DIR/../.." && pwd)"
 cd "$FACTORY_DIR"
 
-if pgrep -fl "[B]lender|[b]lender" >/dev/null 2>&1; then
+if pgrep -f "([B]lender\.app|/bin/blender)" >/dev/null 2>&1; then
   echo "[ABORT] Another Blender process is still using the M4 GPU. Wait until it finishes, then re-run."
-  pgrep -fl "[B]lender|[b]lender"
+  pgrep -fl "([B]lender\.app|/bin/blender)"
   exit 1
 fi
 

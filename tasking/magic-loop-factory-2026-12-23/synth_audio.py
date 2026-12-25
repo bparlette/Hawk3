@@ -35,7 +35,8 @@ def shepard_weight(freq_hz: float, center_hz: float = 1250.0, sigma_oct: float =
 
 def add_circular(buf: np.ndarray, start_idx: int, sig: np.ndarray, pan: float = 0.0):
     n = sig.shape[0]
-    idx = (np.arange(n) + int(start_idx)) % N_SAMPLES
+    total_n = buf.shape[0]
+    idx = (np.arange(n) + int(start_idx)) % total_n
     lg = math.sqrt(max(0.0, (1.0 - pan) * 0.5)) * 1.4142
     rg = math.sqrt(max(0.0, (1.0 + pan) * 0.5)) * 1.4142
     np.add.at(buf[:, 0], idx, sig * lg)
@@ -183,16 +184,16 @@ def apply_circular_reverb(buf: np.ndarray) -> np.ndarray:
     return out
 
 
-def make_room_bed(seed: int = 42, target_dbfs: float = -52.0) -> np.ndarray:
+def make_room_bed(seed: int = 42, target_dbfs: float = -52.0, n_samples: int = N_SAMPLES) -> np.ndarray:
     rng = np.random.default_rng(seed)
     xf = int(0.020 * SR)
-    raw = rng.standard_normal((N_SAMPLES + xf, 2))
+    raw = rng.standard_normal((n_samples + xf, 2))
     k = np.ones(24, dtype=np.float64) / 24.0
     for ch in range(2):
         raw[:, ch] = np.convolve(raw[:, ch], k, mode="same")
-    bed = raw[:N_SAMPLES].copy()
+    bed = raw[:n_samples].copy()
     theta = np.linspace(0.0, math.pi * 0.5, xf)[:, None]
-    bed[:xf] = bed[:xf] * np.sin(theta) + raw[N_SAMPLES:] * np.cos(theta)
+    bed[:xf] = bed[:xf] * np.sin(theta) + raw[n_samples:] * np.cos(theta)
     rms = math.sqrt(float(np.mean(bed ** 2))) + 1e-12
     return bed * ((10.0 ** (target_dbfs / 20.0)) / rms)
 
@@ -203,19 +204,21 @@ def render_collision_audio(
     style: str = "ivory_click",
     seed: int = 101,
     extra_bed: np.ndarray | None = None,
+    total_dur_s: float = DUR_S,
 ) -> dict:
     """
-    Public API shared by Carbon & Neon builds.
+    Public API shared by Carbon & Neon builds (supports 6.0s default or 8.0s = 384,000 samples).
     `events`: list of dicts `{frame: int (or t_s: float), step_frac?: float, kind?: str, amp?: float, pan?: float, dur_s?: float}`
     """
-    buf = np.zeros((N_SAMPLES, 2), dtype=np.float64)
+    n_tot = int(round(SR * float(total_dur_s)))
+    buf = np.zeros((n_tot, 2), dtype=np.float64)
     if extra_bed is not None:
         buf += extra_bed
 
     n_ev = max(1, len(events))
     for idx, ev in enumerate(events):
         t_s = float(ev["t_s"]) if "t_s" in ev else ((float(ev["frame"]) - 1.0) / 60.0)
-        start_idx = int(round(t_s * SR)) % N_SAMPLES
+        start_idx = int(round(t_s * SR)) % n_tot
         step_frac = float(ev.get("step_frac", idx / float(n_ev)))
         kind = str(ev.get("kind", style))
         amp = float(ev.get("amp", 0.78))
@@ -225,7 +228,7 @@ def render_collision_audio(
         add_circular(buf, start_idx, sig, pan=pan)
 
     buf = apply_circular_reverb(buf)
-    buf += make_room_bed(seed=seed + 997, target_dbfs=-52.0)
+    buf += make_room_bed(seed=seed + 997, target_dbfs=-52.0, n_samples=n_tot)
 
     peak = float(np.max(np.abs(buf))) + 1e-12
     buf *= (10.0 ** (-1.5 / 20.0)) / peak
@@ -243,8 +246,8 @@ def render_collision_audio(
     return {
         "style": style,
         "sample_rate": SR,
-        "samples": N_SAMPLES,
-        "duration_s": 6.0,
+        "samples": n_tot,
+        "duration_s": round(float(total_dur_s), 3),
         "events": len(events),
         "peak_dbfs": round(peak_dbfs, 2),
         "out": str(out_p),
@@ -383,6 +386,62 @@ def build_preset(preset: str, out_wav: Path, seed: int = 101) -> dict:
             {"frame": 346, "step_frac": 0.04, "kind": "marimba_hop", "amp": 0.58, "pan":  0.05},
         ]
         return render_collision_audio(evs, out_wav, style="glass_clink", seed=seed + 120)
+
+    if preset == "13_boggs_grid_hole_droste_3d":
+        # 8.0s (480f = 384,000 samples): 6 inner-ring tiles snapping flush + Boggs blink/duck squeaks + Droste dive
+        evs = [
+            {"frame": 45,  "step_frac": 0/8, "kind": "ivory_click", "amp": 0.74, "pan": -0.22},
+            {"frame": 95,  "step_frac": 1/8, "kind": "ivory_click", "amp": 0.78, "pan":  0.22},
+            {"frame": 145, "step_frac": 2/8, "kind": "ivory_click", "amp": 0.82, "pan":  0.20},
+            {"frame": 195, "step_frac": 3/8, "kind": "ivory_click", "amp": 0.86, "pan": -0.20},
+            {"frame": 245, "step_frac": 4/8, "kind": "ivory_click", "amp": 0.90, "pan":  0.00},
+            {"frame": 295, "step_frac": 5/8, "kind": "ivory_slam",  "amp": 0.94, "pan":  0.00},
+            # Boggs quick double-blink & nervous duck pop as final tile hesitates above hole (F355..F398)
+            {"frame": 356, "step_frac": 6/8, "kind": "kalimba_pop", "amp": 0.68, "pan":  0.00},
+            {"frame": 382, "step_frac": 7/8, "kind": "jelly_squish","amp": 0.82, "pan":  0.00},
+            {"frame": 405, "step_frac": 0.96,"kind": "air_whoosh",  "amp": 0.62, "pan":  0.00, "dur_s": 1.15},
+        ]
+        return render_collision_audio(evs, out_wav, style="ivory_click", seed=seed + 130, total_dur_s=8.0)
+
+    if preset == "14_boggs_as_ball_doubling_3d":
+        # 8.0s (480f = 384,000 samples): squishy Boggs-ball bounces + 1->2->4->8->16 doubling pops + container tip slam!
+        evs = []
+        bounce_frames = [18, 48, 82, 118, 154, 196, 234, 276, 308, 338, 366]
+        for idx, fn in enumerate(bounce_frames):
+            is_double = fn in (48, 118, 196, 276)
+            evs.append({
+                "frame": fn,
+                "step_frac": (idx / float(len(bounce_frames))) % 1.0,
+                "kind": "jelly_squish" if is_double else "marimba_hop",
+                "amp": 0.92 if is_double else 0.68,
+                "pan": 0.28 * math.sin(idx * 1.4),
+            })
+        # Container overload crack/tip at F398 + rebound launch at F450
+        evs.append({"frame": 398, "step_frac": 0.92, "kind": "ivory_slam",  "amp": 1.00, "pan": 0.00})
+        evs.append({"frame": 414, "step_frac": 0.96, "kind": "glass_clink", "amp": 0.80, "pan": 0.12})
+        evs.append({"frame": 452, "step_frac": 0.99, "kind": "kalimba_pop", "amp": 0.76, "pan": -0.10})
+        return render_collision_audio(evs, out_wav, style="marimba_hop", seed=seed + 140, total_dur_s=8.0)
+
+    if preset == "15_boggs_three_tries_story_3d":
+        # 8.0s (480f = 384,000 samples): silent 3-attempt slapstick foley (hat pat, 3 escalating lunges & boops, gravity flip!)
+        evs = [
+            {"frame": 18,  "step_frac": 0.05, "kind": "soft_tick",    "amp": 0.50, "pan": -0.25},  # straightens fedora
+            # Attempt 1: polite hop & boop
+            {"frame": 68,  "step_frac": 0.16, "kind": "marimba_hop",  "amp": 0.68, "pan": -0.15},
+            {"frame": 94,  "step_frac": 0.26, "kind": "kalimba_pop",  "amp": 0.82, "pan":  0.20},
+            {"frame": 126, "step_frac": 0.32, "kind": "jelly_squish", "amp": 0.66, "pan": -0.25},
+            # Attempt 2: running dive & ceiling pancake slam
+            {"frame": 186, "step_frac": 0.44, "kind": "marimba_hop",  "amp": 0.80, "pan": -0.10},
+            {"frame": 218, "step_frac": 0.56, "kind": "glass_clink",  "amp": 0.90, "pan":  0.22},
+            {"frame": 252, "step_frac": 0.66, "kind": "ivory_slam",   "amp": 0.92, "pan":  0.00},
+            {"frame": 288, "step_frac": 0.72, "kind": "jelly_squish", "amp": 0.72, "pan": -0.22},
+            # Attempt 3: super-charge -> triumphant catch F376 -> gravity-flip loop-de-loop F418..F478!
+            {"frame": 348, "step_frac": 0.82, "kind": "kalimba_pop",  "amp": 0.86, "pan": -0.05},
+            {"frame": 376, "step_frac": 0.90, "kind": "pendulum_chime","amp": 0.96, "pan": 0.20},
+            {"frame": 418, "step_frac": 0.97, "kind": "ivory_slam",   "amp": 1.00, "pan":  0.00},
+            {"frame": 424, "step_frac": 0.99, "kind": "air_whoosh",   "amp": 0.68, "pan":  0.00, "dur_s": 0.88},
+        ]
+        return render_collision_audio(evs, out_wav, style="kalimba_pop", seed=seed + 150, total_dur_s=8.0)
 
     raise ValueError(f"Unknown audio preset: {preset}")
 

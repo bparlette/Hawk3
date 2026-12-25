@@ -716,3 +716,212 @@ def make_loopsoup_cel_mat(name: str, color_lin: tuple[float, float, float, float
     nt.links.new(ink_emis.outputs["Emission"], mix.inputs[2])
     nt.links.new(mix.outputs["Shader"], out.inputs["Surface"])
     return mat
+
+
+def create_boggs_3d(
+    scene,
+    name: str = "Boggs",
+    art_style: str = "cinema",
+    as_ball: bool = False,
+    scale: float = 1.0,
+) -> dict:
+    """
+    Canonical 3D Boggs Mascot Rig (matches bparlette/loop-soup cast/cast-lineup-v3.png):
+    - Mint-teal body (tapered pill silhouette, or plump sphere when as_ball=True)
+    - Brown double-pinch fedora hat + dark chocolate hatband (parented to hat_pivot for tilt gags!)
+    - Dark slate-teal necktie on chest
+    - Expressive googly white eyes + dark pupils + blink eyelids
+    Returns dict: {"root", "body", "hat", "pupil_l", "pupil_r", "eyelid_l", "eyelid_r"}.
+    """
+    is_ls = (art_style == "loopsoup")
+    mint_lin = srgb_rgba_to_linear(0.52, 0.90, 0.88)
+    hat_lin = srgb_rgba_to_linear(0.50, 0.37, 0.25)
+    band_lin = srgb_rgba_to_linear(0.25, 0.17, 0.11)
+    tie_lin = srgb_rgba_to_linear(0.12, 0.28, 0.30)
+    white_lin = (0.98, 0.98, 0.98, 1.0)
+    ink_lin = LOOPSOUP_INK_LIN
+
+    if is_ls:
+        mat_body = make_loopsoup_cel_mat(f"{name}_MintMat", mint_lin)
+        mat_hat = make_loopsoup_cel_mat(f"{name}_HatMat", hat_lin)
+        mat_band = make_loopsoup_cel_mat(f"{name}_BandMat", band_lin, rim_ink=False)
+        mat_tie = make_loopsoup_cel_mat(f"{name}_TieMat", tie_lin)
+        mat_white = make_loopsoup_cel_mat(f"{name}_EyeWhite", white_lin)
+    else:
+        mat_body = make_pearl_ivory_mat(f"{name}_MintPearl", base_color=mint_lin)
+        mat_hat = make_architectural_stone_mat(f"{name}_FeltFedora", hat_lin, r_min=0.52, r_max=0.72)
+        mat_band = make_architectural_stone_mat(f"{name}_HatBand", band_lin, r_min=0.35, r_max=0.50)
+        mat_tie = make_pearl_ivory_mat(f"{name}_SilkTie", base_color=tie_lin)
+        mat_white = make_pearl_ivory_mat(f"{name}_EyeSclera", base_color=white_lin)
+
+    mat_pupil = bpy.data.materials.new(f"{name}_PupilInk")
+    mat_pupil.use_nodes = True
+    pnt = mat_pupil.node_tree
+    pnt.nodes.clear()
+    pout = pnt.nodes.new("ShaderNodeOutputMaterial")
+    pbsdf = pnt.nodes.new("ShaderNodeBsdfPrincipled")
+    pbsdf.inputs["Base Color"].default_value = ink_lin
+    pbsdf.inputs["Roughness"].default_value = 0.08
+    pnt.links.new(pbsdf.outputs["BSDF"], pout.inputs["Surface"])
+
+    root = bpy.data.objects.new(f"{name}_Root", None)
+    scene.collection.objects.link(root)
+
+    if as_ball:
+        # Plump spherical Boggs-as-the-ball (origin at sphere center!)
+        r_b = 0.42 * scale
+        bpy.ops.mesh.primitive_uv_sphere_add(segments=48, ring_count=24, radius=r_b, location=(0, 0, 0))
+        body = bpy.context.active_object
+        body.name = f"{name}_BallBody"
+        for p in body.data.polygons:
+            p.use_smooth = True
+        body.data.materials.append(mat_body)
+        body.parent = root
+        eye_z = 0.10 * scale
+        eye_y = -r_b * 0.90
+        eye_sep = 0.145 * scale
+        eye_rad = 0.105 * scale
+        hat_z = r_b * 0.92
+        tie_z = -0.17 * scale
+        tie_y = -r_b * 0.94
+        tie_sc = 0.65 * scale
+    else:
+        # Canonical tall tapered Boggs pill character (origin at feet Z=0, total height ~1.55 * scale)
+        bpy.ops.mesh.primitive_cone_add(
+            vertices=48,
+            radius1=0.38 * scale,
+            radius2=0.25 * scale,
+            depth=1.18 * scale,
+            location=(0, 0, 0.59 * scale),
+        )
+        trunk = bpy.context.active_object
+        bpy.ops.mesh.primitive_uv_sphere_add(
+            segments=48,
+            ring_count=24,
+            radius=0.25 * scale,
+            location=(0, 0, 1.18 * scale),
+        )
+        dome = bpy.context.active_object
+        bpy.ops.object.select_all(action="DESELECT")
+        trunk.select_set(True)
+        dome.select_set(True)
+        bpy.context.view_layer.objects.active = trunk
+        bpy.ops.object.join()
+        body = bpy.context.active_object
+        body.name = f"{name}_Body"
+        bev = body.modifiers.new("SmoothBase", "BEVEL")
+        bev.width = 0.03 * scale
+        bev.segments = 4
+        for p in body.data.polygons:
+            p.use_smooth = True
+        body.data.materials.append(mat_body)
+        body.parent = root
+        eye_z = 1.10 * scale
+        eye_y = -0.235 * scale
+        eye_sep = 0.105 * scale
+        eye_rad = 0.088 * scale
+        hat_z = 1.38 * scale
+        tie_z = 0.66 * scale
+        tie_y = -0.32 * scale
+        tie_sc = 1.0 * scale
+
+    # Signature dark-teal tie
+    bpy.ops.mesh.primitive_cube_add(size=1.0, location=(0.0, tie_y, tie_z))
+    tie = bpy.context.active_object
+    tie.name = f"{name}_Tie"
+    tie.scale = (0.095 * tie_sc, 0.035 * tie_sc, 0.28 * tie_sc)
+    bpy.ops.object.transform_apply(scale=True)
+    tbev = tie.modifiers.new("Bevel", "BEVEL")
+    tbev.width = 0.014 * tie_sc
+    tbev.segments = 3
+    tie.data.materials.append(mat_tie)
+    tie.parent = body
+
+    # Googly eyes + tracking pupils + blink eyelids
+    pupils = []
+    eyelids = []
+    for side_nm, sgn in (("L", -1.0), ("R", +1.0)):
+        ex = sgn * eye_sep
+        bpy.ops.mesh.primitive_uv_sphere_add(segments=32, ring_count=16, radius=eye_rad, location=(ex, eye_y, eye_z))
+        ew = bpy.context.active_object
+        ew.name = f"{name}_Eye_{side_nm}"
+        ew.scale = (1.0, 0.55, 1.15)
+        for p in ew.data.polygons:
+            p.use_smooth = True
+        ew.data.materials.append(mat_white)
+        ew.parent = body
+
+        bpy.ops.mesh.primitive_uv_sphere_add(
+            segments=24,
+            ring_count=12,
+            radius=eye_rad * 0.44,
+            location=(ex, eye_y - eye_rad * 0.46, eye_z),
+        )
+        pu = bpy.context.active_object
+        pu.name = f"{name}_Pupil_{side_nm}"
+        pu.scale = (1.0, 0.45, 1.05)
+        for p in pu.data.polygons:
+            p.use_smooth = True
+        pu.data.materials.append(mat_pupil)
+        pu.parent = body
+        pupils.append(pu)
+
+        # Blink eyelid cap over top of eye
+        bpy.ops.mesh.primitive_uv_sphere_add(
+            segments=24,
+            ring_count=12,
+            radius=eye_rad * 1.06,
+            location=(ex, eye_y - 0.004 * scale, eye_z + eye_rad * 0.65),
+        )
+        lid = bpy.context.active_object
+        lid.name = f"{name}_Lid_{side_nm}"
+        lid.scale = (1.0, 0.58, 0.12)
+        for p in lid.data.polygons:
+            p.use_smooth = True
+        lid.data.materials.append(mat_body)
+        lid.parent = body
+        eyelids.append(lid)
+
+    # Signature Brown Fedora Hat on its own pivot empty (for tilt/pop gags!)
+    hat_piv = bpy.data.objects.new(f"{name}_HatPivot", None)
+    scene.collection.objects.link(hat_piv)
+    hat_piv.location = (0.0, 0.0, hat_z)
+    hat_piv.parent = body
+
+    hs = 0.82 * scale if as_ball else 1.0 * scale
+    bpy.ops.mesh.primitive_cylinder_add(vertices=48, radius=0.44 * hs, depth=0.036 * hs, location=(0, 0, 0))
+    brim = bpy.context.active_object
+    bbev = brim.modifiers.new("Bevel", "BEVEL")
+    bbev.width = 0.012 * hs
+    bbev.segments = 3
+    for p in brim.data.polygons:
+        p.use_smooth = True
+    brim.data.materials.append(mat_hat)
+    brim.parent = hat_piv
+
+    bpy.ops.mesh.primitive_cone_add(vertices=48, radius1=0.25 * hs, radius2=0.18 * hs, depth=0.26 * hs, location=(0, 0, 0.14 * hs))
+    crown = bpy.context.active_object
+    cbev = crown.modifiers.new("Bevel", "BEVEL")
+    cbev.width = 0.022 * hs
+    cbev.segments = 4
+    for p in crown.data.polygons:
+        p.use_smooth = True
+    crown.data.materials.append(mat_hat)
+    crown.parent = hat_piv
+
+    bpy.ops.mesh.primitive_cylinder_add(vertices=48, radius=0.252 * hs, depth=0.048 * hs, location=(0, 0, 0.042 * hs))
+    band = bpy.context.active_object
+    for p in band.data.polygons:
+        p.use_smooth = True
+    band.data.materials.append(mat_band)
+    band.parent = hat_piv
+
+    return {
+        "root": root,
+        "body": body,
+        "hat": hat_piv,
+        "pupil_l": pupils[0],
+        "pupil_r": pupils[1],
+        "eyelid_l": eyelids[0],
+        "eyelid_r": eyelids[1],
+    }

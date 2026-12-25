@@ -50,11 +50,11 @@ def luma(a: np.ndarray) -> float:
     return float(np.mean(0.2126 * a[:, :, 0] + 0.7152 * a[:, :, 1] + 0.0722 * a[:, :, 2]))
 
 
-def build_r1_check(frames_dir: Path, beat_frame: int, out_jpg: Path):
+def build_r1_check(frames_dir: Path, beat_frame: int, out_jpg: Path, total_frames: int = 360):
     items = [
         (1, "F0001 (Opening)"),
         (beat_frame, f"F{beat_frame:04d} (90-95% Beat)"),
-        (360, "F0360 (Last Frame)"),
+        (total_frames, f"F{total_frames:04d} (Last Frame)"),
     ]
     tw, th = 360, 640
     pad, hdr = 12, 42
@@ -72,14 +72,15 @@ def build_r1_check(frames_dir: Path, beat_frame: int, out_jpg: Path):
     print(f"WROTE {out_jpg}")
 
 
-def analyze_frames_and_sheets(frames_dir: Path, loop_dir: Path, full_cycle: bool = False) -> dict:
+def analyze_frames_and_sheets(frames_dir: Path, loop_dir: Path, full_cycle: bool = False, total_frames: int = 360) -> dict:
+    tf = int(total_frames)
     # 1. 20-frame contact sheet
-    cs_frames = [int(round(1 + i * (359.0 / 19.0))) for i in range(20)]
+    cs_frames = [int(round(1 + i * ((tf - 1.0) / 19.0))) for i in range(20)]
     cw, ch = 180, 320
     pad = 8
     cs = Image.new("RGB", (5 * cw + 6 * pad, 4 * ch + 5 * pad + 36), (12, 14, 18))
     cd = ImageDraw.Draw(cs)
-    cd.text((pad, 8), f"{loop_dir.name} — 20-Frame Contact Sheet (F0001..F0360)", fill=(240, 240, 240), font=_font(18))
+    cd.text((pad, 8), f"{loop_dir.name} — 20-Frame Contact Sheet (F0001..F{tf:04d})", fill=(240, 240, 240), font=_font(18))
     for idx, fn in enumerate(cs_frames):
         p = frames_dir / f"frame_{fn:04d}.png"
         if not p.exists():
@@ -92,12 +93,12 @@ def analyze_frames_and_sheets(frames_dir: Path, loop_dir: Path, full_cycle: bool
         cd.text((x + 5, y + ch - 17), f"F{fn:04d}", fill=(255, 220, 120), font=_font(13))
     cs.save(loop_dir / "contact-sheet.jpg", quality=92)
 
-    # 2. 20-frame seam strip: F0351..F0360 + F0001..F0010
-    seam_nums = list(range(351, 361)) + list(range(1, 11))
+    # 2. 20-frame seam strip: F(tf-9)..F(tf) + F0001..F0010
+    seam_nums = list(range(tf - 9, tf + 1)) + list(range(1, 11))
     sw, sh = 144, 256
     ss = Image.new("RGB", (10 * sw + 11 * pad, 2 * sh + 3 * pad + 38), (12, 14, 18))
     sd = ImageDraw.Draw(ss)
-    sd.text((pad, 8), f"{loop_dir.name} — Seam Strip (Row 1: F0351..F0360 | Row 2: F0001..F0010)", fill=(240, 240, 240), font=_font(18))
+    sd.text((pad, 8), f"{loop_dir.name} — Seam Strip (Row 1: F{tf-9:04d}..F{tf:04d} | Row 2: F0001..F0010)", fill=(240, 240, 240), font=_font(18))
     seam_arrs = {}
     for idx, fn in enumerate(seam_nums):
         p = frames_dir / f"frame_{fn:04d}.png"
@@ -107,15 +108,15 @@ def analyze_frames_and_sheets(frames_dir: Path, loop_dir: Path, full_cycle: bool
         r, c = idx // 10, idx % 10
         x, y = pad + c * (sw + pad), 38 + pad + r * (sh + pad)
         ss.paste(im, (x, y))
-        tag_col = (255, 100, 100) if fn in (360, 1) else (255, 220, 120)
+        tag_col = (255, 100, 100) if fn in (tf, 1) else (255, 220, 120)
         sd.rectangle([x, y + sh - 20, x + sw, y + sh], fill=(0, 0, 0))
         sd.text((x + 5, y + sh - 17), f"F{fn:04d}", fill=tag_col, font=_font(13))
     ss.save(loop_dir / "seam-strip.jpg", quality=93)
 
-    # 3. 15-frame consecutive motion & flicker gate around seam (F0353..F0360 + F0001..F0007)
-    win15 = list(range(353, 361)) + list(range(1, 8))
-    pre_rmses = [rmse(seam_arrs[f], seam_arrs[f + 1]) for f in range(353, 360)]
-    seam_rmse = rmse(seam_arrs[360], seam_arrs[1])
+    # 3. 15-frame consecutive motion & flicker gate around seam (F(tf-7)..F(tf) + F0001..F0007)
+    win15 = list(range(tf - 7, tf + 1)) + list(range(1, 8))
+    pre_rmses = [rmse(seam_arrs[f], seam_arrs[f + 1]) for f in range(tf - 7, tf)]
+    seam_rmse = rmse(seam_arrs[tf], seam_arrs[1])
     post_rmses = [rmse(seam_arrs[f], seam_arrs[f + 1]) for f in range(1, 7)]
     med_neighbor = float(np.median(pre_rmses + post_rmses))
     vel_ratio = seam_rmse / max(0.05, med_neighbor)
@@ -123,22 +124,22 @@ def analyze_frames_and_sheets(frames_dir: Path, loop_dir: Path, full_cycle: bool
     lumas_15 = [luma(seam_arrs[f]) for f in win15]
     # Second-difference flicker metric across the 15-frame seam window
     flicker_max = max(abs(lumas_15[i + 1] - 2 * lumas_15[i] + lumas_15[i - 1]) for i in range(1, len(lumas_15) - 1))
-    luma_360 = luma(seam_arrs[360])
+    luma_360 = luma(seam_arrs[tf])
     luma_1 = luma(seam_arrs[1])
     luma_pop = abs(luma_360 - luma_1)
 
-    # 4. Stall scan (full 360 frames in R4, or 20-frame seam sequence in R2)
+    # 4. Stall scan (full cycle in R4, or 20-frame seam sequence in R2)
     if full_cycle:
         cycle_rmses = []
         prev = _load_rgb(frames_dir / "frame_0001.png")
         first = prev
-        for fn in range(2, 361):
+        for fn in range(2, tf + 1):
             cur = _load_rgb(frames_dir / f"frame_{fn:04d}.png")
             cycle_rmses.append(rmse(prev, cur))
             prev = cur
         cycle_rmses.append(rmse(prev, first))
     else:
-        cycle_rmses = [rmse(seam_arrs[f], seam_arrs[f + 1]) for f in range(351, 360)] + [seam_rmse] + [rmse(seam_arrs[f], seam_arrs[f + 1]) for f in range(1, 10)]
+        cycle_rmses = [rmse(seam_arrs[f], seam_arrs[f + 1]) for f in range(tf - 9, tf)] + [seam_rmse] + [rmse(seam_arrs[f], seam_arrs[f + 1]) for f in range(1, 10)]
 
     max_stall = 0
     cur_stall = 0
@@ -220,11 +221,11 @@ def evaluate_r2_pass(m: dict) -> bool:
     )
 
 
-def evaluate_r4_pass(m: dict) -> bool:
+def evaluate_r4_pass(m: dict, expected_frames: int = 360) -> bool:
     return (
         int(m["width"]) == 1080
         and int(m["height"]) == 1920
-        and int(m["nb_frames"]) == 360
+        and int(m["nb_frames"]) == int(expected_frames)
         and abs(float(m["effective_fps"]) - 60.0) < 0.15
         and seam_motion_ok(m)
         and float(m["luma_pop"]) < 6.5
@@ -233,7 +234,8 @@ def evaluate_r4_pass(m: dict) -> bool:
     )
 
 
-def package_r4(frames_dir: Path, loop_dir: Path, beat_frame: int, audio_wav: Path) -> dict:
+def package_r4(frames_dir: Path, loop_dir: Path, beat_frame: int, audio_wav: Path, total_frames: int = 360) -> dict:
+    tf = int(total_frames)
     master = loop_dir / "master.mp4"
     preview540 = loop_dir / "preview540.mp4"
     loop5x = loop_dir / "loop-5x.mp4"
@@ -246,7 +248,7 @@ def package_r4(frames_dir: Path, loop_dir: Path, beat_frame: int, audio_wav: Pat
         "-i", str(audio_wav),
         "-c:v", "libx264", "-crf", "16", "-preset", "slow", "-pix_fmt", "yuv420p",
         "-c:a", "aac", "-b:a", "256k", "-ar", "48000",
-        "-frames:v", "360",
+        "-frames:v", str(tf),
         "-movflags", "+faststart", str(master),
     ], check=True)
 
@@ -267,11 +269,11 @@ def package_r4(frames_dir: Path, loop_dir: Path, beat_frame: int, audio_wav: Pat
 
     shutil.copy2(frames_dir / f"frame_{beat_frame:04d}.png", thumb)
 
-    metrics = analyze_frames_and_sheets(frames_dir, loop_dir, full_cycle=True)
+    metrics = analyze_frames_and_sheets(frames_dir, loop_dir, full_cycle=True, total_frames=tf)
     vprobe = probe_video_and_volume(master)
     metrics.update(vprobe)
 
-    passed = evaluate_r4_pass(metrics)
+    passed = evaluate_r4_pass(metrics, expected_frames=tf)
     metrics["pass"] = passed
 
     md = "\n".join([
@@ -310,14 +312,16 @@ def main() -> int:
     ap.add_argument("--frames", required=True, type=Path)
     ap.add_argument("--loop-dir", required=True, type=Path)
     ap.add_argument("--beat", type=int, default=165)
+    ap.add_argument("--total-frames", type=int, default=360)
     ap.add_argument("--audio", type=Path, default=None)
     args = ap.parse_args()
 
+    tf = int(args.total_frames)
     if args.mode == "r1":
-        build_r1_check(args.frames, args.beat, args.loop_dir / "r1_check.jpg")
+        build_r1_check(args.frames, args.beat, args.loop_dir / "r1_check.jpg", total_frames=tf)
         return 0
     if args.mode == "r2":
-        m = analyze_frames_and_sheets(args.frames, args.loop_dir, full_cycle=False)
+        m = analyze_frames_and_sheets(args.frames, args.loop_dir, full_cycle=False, total_frames=tf)
         passed = evaluate_r2_pass(m)
         m["pass"] = passed
         (args.loop_dir / "r2_metrics.json").write_text(json.dumps(m, indent=2), encoding="utf-8")
@@ -331,7 +335,7 @@ def main() -> int:
     if args.mode == "r4":
         if not args.audio or not args.audio.exists():
             raise FileNotFoundError(f"Audio WAV required for r4: {args.audio}")
-        m = package_r4(args.frames, args.loop_dir, args.beat, args.audio)
+        m = package_r4(args.frames, args.loop_dir, args.beat, args.audio, total_frames=tf)
         return 0 if m["pass"] else 2
     return 1
 
