@@ -1,0 +1,507 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Carbon Style 08 — 3D Water Funnel Morph Arena (Three.js Shared CDN)</title>
+  <style>
+    html, body { margin: 0; padding: 0; width: 1080px; height: 1920px; overflow: hidden; background: #0c0418; }
+    canvas { display: block; width: 1080px; height: 1920px; }
+  </style>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+<script type="module">
+import * as THREE from 'three';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { BokehPass } from 'three/addons/postprocessing/BokehPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+
+const W = 1080;
+const H = 1920;
+
+let renderer, scene, camera, composer, bokehPass, keyLight, rimLight;
+let sim = null;
+let blocks = []; // 3 stacked 3D arena blocks (k = -1, 0, +1) for seamless periodic vertical waterfall scroll!
+const heroGeoCache = new Map();
+const dummy = new THREE.Object3D();
+
+function clamp(v, lo = 0, hi = 1) { return v < lo ? lo : (v > hi ? hi : v); }
+function smoother(t) { const x = clamp(t); return x * x * x * (x * (x * 6 - 15) + 10); }
+
+function getHeroGeometry(sides) {
+  if (heroGeoCache.has(sides)) return heroGeoCache.get(sides);
+  const shape = new THREE.Shape();
+  const n = sides >= 20 ? 40 : sides;
+  for (let i = 0; i < n; i++) {
+    const a = (i / n) * Math.PI * 2 - Math.PI * 0.5;
+    const x = Math.cos(a) * 0.88;
+    const y = Math.sin(a) * 0.88;
+    if (i === 0) shape.moveTo(x, y);
+    else shape.lineTo(x, y);
+  }
+  shape.closePath();
+  const geo = new THREE.ExtrudeGeometry(shape, {
+    depth: 0.76,
+    bevelEnabled: true,
+    bevelSegments: 5,
+    steps: 1,
+    bevelSize: 0.12,
+    bevelThickness: 0.14,
+  });
+  geo.center();
+  heroGeoCache.set(sides, geo);
+  return geo;
+}
+
+function makeBeamMesh(seg, colorHex, emissiveHex) {
+  const dx = seg.bx - seg.ax;
+  const dy = seg.by - seg.ay;
+  const len = Math.hypot(dx, dy);
+  const ang = Math.atan2(dy, dx);
+  const geo = new RoundedBoxGeometry(len + 0.24, 0.30, 1.85, 4, 0.08);
+  const mat = new THREE.MeshPhysicalMaterial({
+    color: colorHex,
+    emissive: emissiveHex,
+    emissiveIntensity: 0.42,
+    roughness: 0.18,
+    metalness: 0.22,
+    clearcoat: 0.92,
+  });
+  const mesh = new THREE.Mesh(geo, mat);
+  mesh.position.set((seg.ax + seg.bx) * 0.5, (seg.ay + seg.by) * 0.5, 0);
+  mesh.rotation.z = ang;
+  mesh.castShadow = true;
+  mesh.receiveShadow = true;
+  return { mesh, mat };
+}
+
+function buildArenaBlock(funnelsDef, maxDrops) {
+  const group = new THREE.Group();
+
+  // Recessed dark plum-obsidian architectural back wall with subtle vertical ribs (receives real 3D shadows!)
+  const backWall = new THREE.Mesh(
+    new THREE.BoxGeometry(10.5, 20.6, 0.35),
+    new THREE.MeshStandardMaterial({ color: 0x130824, roughness: 0.72, metalness: 0.18 })
+  );
+  backWall.position.set(0, -0.4, -1.15);
+  backWall.receiveShadow = true;
+  group.add(backWall);
+
+  // Outer 3D smoky-crystal containment rails at x = +-5.05
+  const railMat = new THREE.MeshPhysicalMaterial({
+    color: 0x2a1848, emissive: 0x522888, emissiveIntensity: 0.22,
+    roughness: 0.15, metalness: 0.4, clearcoat: 0.9,
+  });
+  const railGeo = new RoundedBoxGeometry(0.32, 20.8, 1.95, 3, 0.07);
+  for (const sx of [-5.05, 5.05]) {
+    const r = new THREE.Mesh(railGeo, railMat);
+    r.position.set(sx, -0.4, 0);
+    r.castShadow = true;
+    r.receiveShadow = true;
+    group.add(r);
+  }
+
+  // Top-left 3D chrome supply pipe + pouring water column
+  const pipe = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.44, 0.48, 2.2, 24),
+    new THREE.MeshPhysicalMaterial({ color: 0x354258, metalness: 0.88, roughness: 0.18, clearcoat: 0.8 })
+  );
+  pipe.position.set(-3.45, 9.6, 0);
+  pipe.rotation.z = -0.18;
+  pipe.castShadow = true;
+  group.add(pipe);
+
+  const waterMat = new THREE.MeshPhysicalMaterial({
+    color: 0x18b8dc,
+    emissive: 0x094862,
+    emissiveIntensity: 0.25,
+    roughness: 0.10,
+    metalness: 0.05,
+    transparent: true,
+    opacity: 0.82,
+    clearcoat: 1.0,
+    clearcoatRoughness: 0.06,
+  });
+
+  const pipeJet = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.34, 4.6, 18), waterMat);
+  pipeJet.position.set(-3.05, 6.8, 0);
+  pipeJet.rotation.z = -0.14;
+  group.add(pipeJet);
+
+  // 3 Thick 3D Neon Funnels + Dynamic 3D Extruded Wavy Water Volumes + Cascading Spout Streams!
+  const funnelColors = [
+    [0xff4a1c, 0xff9800],
+    [0x18e678, 0x12c8e8],
+    [0x3a6cff, 0xc82cff],
+  ];
+  const funnelVisuals = funnelsDef.map((fd, idx) => {
+    const [cMain, cEm] = funnelColors[idx];
+    const bL = makeBeamMesh(fd.left, cMain, cEm);
+    const bR = makeBeamMesh(fd.right, cMain, cEm);
+    group.add(bL.mesh, bR.mesh);
+
+    // Dynamic 3D water prism mesh (updated per frame from simulated volume + 16-node wave!)
+    const waterMesh = new THREE.Mesh(new THREE.BufferGeometry(), waterMat);
+    waterMesh.castShadow = false;
+    waterMesh.receiveShadow = true;
+    group.add(waterMesh);
+
+    // Meniscus frothy crest ribbon
+    const crestMat = new THREE.MeshStandardMaterial({
+      color: 0xc8faff, emissive: 0x70ecff, emissiveIntensity: 0.55, roughness: 0.2,
+    });
+    const crestMesh = new THREE.Mesh(new THREE.BufferGeometry(), crestMat);
+    group.add(crestMesh);
+
+    // Vertical spout waterfall stream below throat
+    const spoutLen = idx < 2 ? 3.8 : 2.5;
+    const spoutMesh = new THREE.Mesh(new THREE.CylinderGeometry(fd.drainW * 0.32, fd.drainW * 0.38, spoutLen, 16), waterMat);
+    spoutMesh.position.set(fd.drainX, fd.botY - spoutLen * 0.5, 0);
+    group.add(spoutMesh);
+
+    return { fd, bL, bR, waterMesh, crestMesh, spoutMesh };
+  });
+
+  // Lower Pressurized Basin Water + Breakaway Hinged Floor Doors + 18 Glossy 3D Rainbow Cone Spikes!
+  const basinWater = new THREE.Mesh(new RoundedBoxGeometry(9.7, 2.2, 1.55, 3, 0.08), waterMat);
+  group.add(basinWater);
+
+  const breachJet = new THREE.Mesh(new THREE.CylinderGeometry(1.25, 1.55, 7.5, 20), waterMat);
+  breachJet.position.set(0, -12.2, 0);
+  group.add(breachJet);
+
+  // 18 3D Metallic Rainbow Cone Spikes (center 6 mounted on left/right breakaway floor doors so they swing open on hydrostatic burst!)
+  const doorL = new THREE.Group();
+  doorL.position.set(-1.55, -9.45, 0);
+  const doorR = new THREE.Group();
+  doorR.position.set(1.55, -9.45, 0);
+  group.add(doorL, doorR);
+
+  const slabMat = new THREE.MeshPhysicalMaterial({ color: 0x221638, metalness: 0.6, roughness: 0.3 });
+  const slabL = new THREE.Mesh(new RoundedBoxGeometry(3.3, 0.32, 1.85, 3, 0.06), slabMat);
+  slabL.position.set(-1.65, 0, 0);
+  const slabR = new THREE.Mesh(new RoundedBoxGeometry(3.3, 0.32, 1.85, 3, 0.06), slabMat);
+  slabR.position.set(1.65, 0, 0);
+  const hatchL = new THREE.Mesh(new RoundedBoxGeometry(1.55, 0.28, 1.80, 3, 0.05), slabMat);
+  hatchL.position.set(0.77, 0, 0);
+  const hatchR = new THREE.Mesh(new RoundedBoxGeometry(1.55, 0.28, 1.80, 3, 0.05), slabMat);
+  hatchR.position.set(-0.77, 0, 0);
+  doorL.add(hatchL);
+  doorR.add(hatchR);
+
+  const fixedFloorL = new THREE.Group();
+  fixedFloorL.position.set(-1.55, -9.45, 0);
+  fixedFloorL.add(slabL);
+  const fixedFloorR = new THREE.Group();
+  fixedFloorR.position.set(1.55, -9.45, 0);
+  fixedFloorR.add(slabR);
+  group.add(fixedFloorL, fixedFloorR);
+
+  const nSpikes = 18;
+  const spikeGeo = new THREE.ConeGeometry(0.25, 1.35, 16);
+  for (let i = 0; i < nSpikes; i++) {
+    const x = -4.55 + (i / (nSpikes - 1)) * 9.10;
+    const hue = i / nSpikes;
+    const col = new THREE.Color().setHSL(hue, 0.90, 0.56);
+    const sMat = new THREE.MeshPhysicalMaterial({
+      color: col, emissive: col, emissiveIntensity: 0.18,
+      metalness: 0.72, roughness: 0.18, clearcoat: 0.9,
+    });
+    const cone = new THREE.Mesh(spikeGeo, sMat);
+    cone.castShadow = true;
+    cone.receiveShadow = true;
+    if (x < -1.55) {
+      cone.position.set(x - (-1.55), 0.78, 0);
+      fixedFloorL.add(cone);
+    } else if (x > 1.55) {
+      cone.position.set(x - 1.55, 0.78, 0);
+      fixedFloorR.add(cone);
+    } else if (x <= 0) {
+      cone.position.set(x - (-1.55), 0.78, 0);
+      doorL.add(cone);
+    } else {
+      cone.position.set(x - 1.55, 0.78, 0);
+      doorR.add(cone);
+    }
+  }
+
+  // Hero Glossy 3D Gold-Amber Beveled Geometric Prism (NO FACE, NO MASCOT — pure tactile 3D luxury object!)
+  const heroMat = new THREE.MeshPhysicalMaterial({
+    color: 0xffbe18,
+    emissive: 0xff6a00,
+    emissiveIntensity: 0.24,
+    roughness: 0.14,
+    metalness: 0.38,
+    clearcoat: 1.0,
+    clearcoatRoughness: 0.06,
+  });
+  const heroMesh = new THREE.Mesh(getHeroGeometry(3), heroMat);
+  heroMesh.castShadow = true;
+  heroMesh.receiveShadow = true;
+  group.add(heroMesh);
+
+  // Instanced 3D Water/Foam Spheres (180 real rigid-body droplets!)
+  const dropGeo = new THREE.SphereGeometry(1.0, 12, 10);
+  const dropMat = new THREE.MeshPhysicalMaterial({
+    color: 0x7ef4ff, emissive: 0x1cb8d8, emissiveIntensity: 0.28,
+    roughness: 0.08, metalness: 0.1, clearcoat: 1.0,
+  });
+  const dropInst = new THREE.InstancedMesh(dropGeo, dropMat, maxDrops);
+  dropInst.castShadow = true;
+  group.add(dropInst);
+
+  return {
+    group, pipeJet, funnelVisuals, basinWater, breachJet, doorL, doorR,
+    heroMesh, heroMat, currentSides: 3, dropInst, maxDrops,
+  };
+}
+
+function updateWaterGeometry(fv, fnlState) {
+  const fd = fv.fd;
+  if (fnlState.v <= 0.015) {
+    fv.waterMesh.visible = false;
+    fv.crestMesh.visible = false;
+    return;
+  }
+  fv.waterMesh.visible = true;
+  fv.crestMesh.visible = true;
+
+  const wy = Math.min(fd.topY - 0.08, Math.max(fd.botY + 0.12, fnlState.wy));
+  const t = clamp((wy - fd.left.ay) / (fd.left.by - fd.left.ay), 0, 1);
+  const lxTop = fd.left.ax + (fd.left.bx - fd.left.ax) * t;
+  const rxTop = fd.right.ax + (fd.right.bx - fd.right.ax) * t;
+  const lxBot = fd.left.bx;
+  const rxBot = fd.right.bx;
+
+  const waves = fnlState.w;
+  const n = waves.length;
+  const shape = new THREE.Shape();
+  shape.moveTo(lxBot, fd.botY);
+  for (let i = 0; i < n; i++) {
+    const f = i / (n - 1);
+    const x = lxTop + (rxTop - lxTop) * f;
+    const y = wy + waves[i] * Math.sin(f * Math.PI);
+    shape.lineTo(x, y);
+  }
+  shape.lineTo(rxBot, fd.botY);
+  shape.closePath();
+
+  fv.waterMesh.geometry.dispose();
+  const geo = new THREE.ExtrudeGeometry(shape, { depth: 1.46, bevelEnabled: false });
+  geo.translate(0, 0, -0.73);
+  fv.waterMesh.geometry = geo;
+
+  // Frothy crest bar along top surface
+  const pts = [];
+  for (let i = 0; i < n; i++) {
+    const f = i / (n - 1);
+    pts.push(new THREE.Vector3(lxTop + (rxTop - lxTop) * f, wy + waves[i] * Math.sin(f * Math.PI), 0.72));
+  }
+  fv.crestMesh.geometry.dispose();
+  fv.crestMesh.geometry = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 20, 0.055, 8, false);
+}
+
+window.initCarbonScene = async function initCarbonScene(simData, cfg = {}) {
+  sim = simData;
+
+  renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance', preserveDrawingBuffer: true });
+  renderer.setSize(W, H, false);
+  renderer.setPixelRatio(1);
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.04;
+  document.body.appendChild(renderer.domElement);
+
+  scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x0c0418);
+  scene.fog = new THREE.FogExp2(0x0c0418, 0.012);
+
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+  scene.environmentIntensity = 0.85;
+
+  // True 3D perspective camera framing the 10.8 x 19.2 arena tightly with strong depth parallax!
+  camera = new THREE.PerspectiveCamera(39, W / H, 0.5, 110);
+
+  scene.add(new THREE.HemisphereLight(0xeef4ff, 0x220a38, 0.65));
+
+  keyLight = new THREE.DirectionalLight(0xfff5e8, 2.35);
+  keyLight.castShadow = true;
+  keyLight.shadow.mapSize.set(2048, 2048);
+  keyLight.shadow.camera.near = 2;
+  keyLight.shadow.camera.far = 55;
+  const sf = 13;
+  keyLight.shadow.camera.left = -sf;
+  keyLight.shadow.camera.right = sf;
+  keyLight.shadow.camera.top = sf * 1.6;
+  keyLight.shadow.camera.bottom = -sf * 1.6;
+  keyLight.shadow.bias = -0.0005;
+  scene.add(keyLight);
+  scene.add(keyLight.target);
+
+  rimLight = new THREE.DirectionalLight(0x52d8ff, 1.35);
+  scene.add(rimLight);
+  scene.add(rimLight.target);
+
+  // Build 3 vertically tiled 3D Arena Blocks (k = -1 at +TOWER_H, k = 0 at 0, k = +1 at -TOWER_H)
+  const maxDrops = cfg.count || 180;
+  for (const k of [-1, 0, 1]) {
+    const blk = buildArenaBlock(sim.funnels_def, maxDrops);
+    blk.k = k;
+    blk.group.position.y = -k * sim.meta.tower_h;
+    scene.add(blk.group);
+    blocks.push(blk);
+  }
+
+  composer = new EffectComposer(renderer);
+  composer.addPass(new RenderPass(scene, camera));
+
+  bokehPass = new BokehPass(scene, camera, {
+    focus: 26.8,
+    aperture: 0.00012,
+    maxblur: 0.0045,
+  });
+  composer.addPass(bokehPass);
+
+  const bloomPass = new UnrealBloomPass(new THREE.Vector2(W, H), 0.16, 0.40, 0.90);
+  composer.addPass(bloomPass);
+  composer.addPass(new OutputPass());
+
+  return { ok: true, blocks: blocks.length };
+};
+
+/**
+ * C2-continuous periodic vertical camera scroll camY(u):
+ * - Follows hero smoothly inside Block 0 during u in [0.08 .. 0.72],
+ * - Accelerates downward with the hydrostatic floor-breach waterfall across u in [0.72 .. 1.08] (wrapped mod 1!)
+ *   so camY(1) == camY(0) - TOWER_H AND d(camY)/du(1) == d(camY)/du(0) (non-zero continuous motion across seam -> vr ~ 1.05x!).
+ */
+function computePeriodicCamY(u, towerH) {
+  // Base gentle drift (-0.18 * towerH * u) + wrapped smooth plunge (-0.82 * towerH) centered across the seam window [0.72 .. 1.08]!
+  // Let's construct an exact periodic derivative v(s) >= 0 and integrate analytically:
+  // Even simpler & exact: piecewise-C1 periodic Hermite / raised-cosine integral!
+  // Let w(s) be a smooth periodic bump centered at s = 0.90 of width W_b = 0.36 (spanning 0.72 -> 1.08 mod 1.0)!
+  // Let's compute numeric integral over 1000 steps of periodic speed profile speed(s) = 0.18 + 0.82 * bump(s)!
+  const N = 500;
+  let acc = 0;
+  let total = 0;
+  const targetSteps = Math.round(u * N);
+  for (let i = 0; i < N; i++) {
+    const s = (i + 0.5) / N;
+    // Shortest wrapped distance to peak plunge center s0 = 0.89
+    let d = s - 0.89;
+    if (d > 0.5) d -= 1.0;
+    if (d < -0.5) d += 1.0;
+    const hw = 0.19; // spans [0.70 .. 1.08] -> active non-zero motion right across u=0 / u=1!
+    const bump = Math.abs(d) < hw ? Math.pow(Math.cos((d / hw) * Math.PI * 0.5), 2) : 0.0;
+    const spd = 0.16 + 3.2 * bump;
+    total += spd;
+    if (i < targetSteps) acc += spd;
+  }
+  // Offset slightly so u=0 frames Funnel 0 + top pipe cleanly!
+  return 0.65 - towerH * (acc / total);
+}
+
+window.renderFrame = function renderFrame(fn, totalFrames) {
+  const u = ((fn - 1) % totalFrames) / totalFrames;
+  const towerH = sim.meta.tower_h;
+  const preF = sim.meta.pre_frames;
+  const N = sim.meta.total_frames;
+
+  const camY = computePeriodicCamY(u, towerH);
+  const swayX = 0.32 * Math.sin(u * Math.PI * 2);
+  const camZ = 26.8 + 0.35 * Math.cos(u * Math.PI * 2);
+
+  camera.position.set(swayX, camY, camZ);
+  camera.lookAt(0, camY - 0.35, 0);
+
+  keyLight.position.set(9.5, camY + 12.0, 14.0);
+  keyLight.target.position.set(0, camY - 1.0, 0);
+  keyLight.target.updateMatrixWorld();
+
+  rimLight.position.set(-10.0, camY + 4.0, -10.0);
+  rimLight.target.position.set(0, camY, 0);
+  rimLight.target.updateMatrixWorld();
+
+  bokehPass.uniforms['focus'].value = camZ;
+
+  // Update each of the 3 stacked 3D Arena Blocks k in [-1, 0, +1] at exact shifted sim frame f_k = preF + round(u*N) - k*N!
+  const fCur = Math.round(u * N);
+  for (const blk of blocks) {
+    const fSim = preF + fCur - blk.k * N;
+    if (fSim < 0 || fSim >= sim.frames.length) {
+      blk.group.visible = false;
+      continue;
+    }
+    blk.group.visible = true;
+    const st = sim.frames[fSim];
+
+    // 1. Update Hero 3D Beveled Polygon (positioned z=+0.52 forward of translucent water so its glossy bevels shine crisply!)
+    const [hx, hy, hang, hr, hsides, hsq, hsqAng, hfl] = st.h;
+    if (blk.currentSides !== hsides) {
+      blk.heroMesh.geometry = getHeroGeometry(hsides);
+      blk.currentSides = hsides;
+    }
+    blk.heroMesh.position.set(hx, hy, 0.52);
+    blk.heroMesh.rotation.set(0, 0, hang);
+    const sx = hr * (1.0 + hsq * 0.65);
+    const sy = hr * (1.0 - hsq * 0.55);
+    blk.heroMesh.scale.set(sx, sy, hr);
+    blk.heroMat.emissiveIntensity = 0.28 + hfl * 0.90;
+    blk.heroMesh.visible = (st.hr === 1 && hy > -27.5 && hy < 11.5);
+    blk.pipeJet.visible = (st.po > 0.05);
+
+    // 2. Update 3 Funnels (wavy 3D water prism + spout streams + wall impact flash!)
+    for (let fi = 0; fi < 3; fi++) {
+      const fv = blk.funnelVisuals[fi];
+      const fs = st.f[fi];
+      fv.bL.mat.emissiveIntensity = 0.40 + fs.fl * 0.95;
+      fv.bR.mat.emissiveIntensity = 0.40 + fs.fl * 0.95;
+      updateWaterGeometry(fv, fs);
+      fv.spoutMesh.visible = fs.v > 0.05;
+      const sScale = clamp(0.35 + fs.v * 0.85, 0.2, 1.25);
+      fv.spoutMesh.scale.set(sScale, 1.0, sScale);
+    }
+
+    // 3. Update Lower Spike Basin Water + Breakaway Hinged Floor Doors + Hydrostatic Breach Waterfall!
+    blk.basinWater.visible = st.bv > 0.04;
+    const bh = Math.max(0.15, 2.1 * clamp(st.bv, 0, 1.1));
+    blk.basinWater.scale.set(1.0, bh / 2.2, 1.0);
+    blk.basinWater.position.set(0, -9.35 + bh * 0.5, 0);
+
+    blk.doorL.rotation.z = -st.go * 1.32;
+    blk.doorR.rotation.z = st.go * 1.32;
+    blk.breachJet.visible = st.go > 0.08;
+    blk.breachJet.scale.set(0.3 + 0.9 * st.go, 1.0, 0.3 + 0.9 * st.go);
+
+    // 4. Update Instanced 3D Rigid-Body Water/Foam Droplets!
+    const dList = st.d;
+    const cnt = Math.min(blk.maxDrops, dList.length);
+    blk.dropInst.count = cnt;
+    for (let i = 0; i < cnt; i++) {
+      const [dx, dy, dr] = dList[i];
+      dummy.position.set(dx, dy, ((i % 5) - 2) * 0.14);
+      dummy.scale.setScalar(dr);
+      dummy.updateMatrix();
+      blk.dropInst.setMatrixAt(i, dummy.matrix);
+    }
+    blk.dropInst.instanceMatrix.needsUpdate = true;
+  }
+
+  composer.render();
+};
+</script>
+</body>
+</html>
