@@ -31,7 +31,7 @@ import { createDesignCharacter3D } from './packs3d.mjs';
 const W = 1080;
 const H = 1920;
 
-const N_ROWS = 18;
+const N_ROWS = 22;
 const N_COLS = 11;
 const SLOT_COL = 6; // Right-of-center contested channel matching svM8Ie0LrSM!
 const CELL = 1.06;
@@ -126,17 +126,17 @@ window.initScene = async function initScene(cfg = {}) {
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.08;
+  renderer.toneMappingExposure = 0.86;
   document.body.appendChild(renderer.domElement);
 
   scene = new THREE.Scene();
   scene.background = new THREE.Color(0x14131c);
-  scene.fog = new THREE.FogExp2(0x14131c, 0.022);
+  scene.fog = new THREE.FogExp2(0x14131c, 0.018);
 
   // Rich metallic studio HDRI via RoomEnvironment
   const pmrem = new THREE.PMREMGenerator(renderer);
   scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.03).texture;
-  scene.environmentIntensity = 1.15;
+  scene.environmentIntensity = 0.92;
 
   // Steep macro 3/4 perspective matching svM8Ie0LrSM!
   camera = new THREE.PerspectiveCamera(37, W / H, 0.3, 85);
@@ -176,10 +176,10 @@ window.initScene = async function initScene(cfg = {}) {
   // Shared beveled 3D die geometry
   const dieGeo = new RoundedBoxGeometry(0.96, 0.96, 0.96, 5, 0.14);
 
-  const mintMats = makeDiceMaterialArray('#d6edc9', { roughness: 0.34, metalness: 0.04, clearcoat: 0.42 });
-  const lavMats = makeDiceMaterialArray('#cac0ec', { roughness: 0.34, metalness: 0.04, clearcoat: 0.42 });
-  goldMats = makeDiceMaterialArray('#f5b818', { roughness: 0.14, metalness: 0.92, clearcoat: 0.92 });
-  magMats = makeDiceMaterialArray('#ea1a78', { roughness: 0.14, metalness: 0.92, clearcoat: 0.92 });
+  const mintMats = makeDiceMaterialArray('#b8deb0', { roughness: 0.36, metalness: 0.04, clearcoat: 0.38 });
+  const lavMats = makeDiceMaterialArray('#b0a4df', { roughness: 0.36, metalness: 0.04, clearcoat: 0.38 });
+  goldMats = makeDiceMaterialArray('#e8a410', { roughness: 0.16, metalness: 0.92, clearcoat: 0.90 });
+  magMats = makeDiceMaterialArray('#e01470', { roughness: 0.16, metalness: 0.92, clearcoat: 0.90 });
 
   const xOffset = -(N_COLS - 1) * 0.5 * CELL;
   const zFront = 3.2;
@@ -241,7 +241,7 @@ window.initScene = async function initScene(cfg = {}) {
   });
   composer.addPass(bokehPass);
 
-  const bloomPass = new UnrealBloomPass(new THREE.Vector2(W, H), 0.18, 0.40, 0.92);
+  const bloomPass = new UnrealBloomPass(new THREE.Vector2(W, H), 0.08, 0.35, 0.95);
   composer.addPass(bloomPass);
   composer.addPass(new OutputPass());
 
