@@ -59,6 +59,27 @@ def _load_style_class(style_num: int):
     if style_num == 10:
         from styles.s10_crowd_anomaly import Style10CrowdAnomaly
         return "10-crowd-anomaly-reaction", Style10CrowdAnomaly
+    if style_num == 11:
+        from styles.s11_closing_spike_arena import Style11ClosingSpikeArena
+        return "11-closing-spike-arena-escape", Style11ClosingSpikeArena
+    if style_num == 12:
+        from styles.s12_shape_morph_circle import Style12ShapeMorphCircle
+        return "12-shape-morph-circle-guess", Style12ShapeMorphCircle
+    if style_num == 13:
+        from styles.s13_maze_reboot_spark import Style13MazeRebootSpark
+        return "13-maze-reboot-spark-escape", Style13MazeRebootSpark
+    if style_num == 14:
+        from styles.s14_dice_slot_steal import Style14DiceSlotSteal
+        return "14-dice-slot-steal-flip", Style14DiceSlotSteal
+    if style_num == 15:
+        from styles.s15_color_escape_race import Style15ColorEscapeRace
+        return "15-color-escape-race-guess", Style15ColorEscapeRace
+    if style_num == 16:
+        from styles.s16_hazard_acid_arena import Style16HazardAcidArena
+        return "16-hazard-acid-arena", Style16HazardAcidArena
+    if style_num == 80:
+        from styles.s08b_hundreds_balls_bottleneck import Style08bHundredsBallsBottleneck
+        return "08b-hundreds-balls-bottleneck", Style08bHundredsBallsBottleneck
     raise ValueError(f"Style #{style_num:02d} not implemented yet")
 
 
