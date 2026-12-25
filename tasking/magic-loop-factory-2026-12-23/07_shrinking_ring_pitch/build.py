@@ -137,7 +137,7 @@ def simulate(bounces_target: int = 18, seed: int = 202):
     return frames_data, audio_events
 
 
-def draw_frame(canvas: h2d.CairoFrameCanvas, state, pal: dict, f_num: int):
+def draw_frame(canvas: h2d.CairoFrameCanvas, state, pal: dict, f_num: int, art_style: str = "cinema"):
     x, y, ring_r, ripples, burst_r, burst_alpha = state
     W, H = canvas.width, canvas.height
     ctx = canvas.ctx
@@ -146,6 +146,33 @@ def draw_frame(canvas: h2d.CairoFrameCanvas, state, pal: dict, f_num: int):
     dx, dy = h2d.micro_shake(f_num, TOTAL_FRAMES, amp_px=2.0 * scale, seed=23)
     cx, cy = W * 0.5 + dx, H * 0.5 + dy
     base_r = W * 0.42
+    rr_px = ring_r * base_r
+    px, py = cx + x * base_r, cy + y * base_r
+    orb_px = 0.092 * base_r
+
+    if art_style == "loopsoup":
+        h2d.draw_loopsoup_paper_bg(canvas)
+        for rr, al in ripples:
+            ctx.set_line_width(7.0 * scale)
+            ctx.arc(cx, cy, rr * base_r, 0.0, math.tau)
+            ctx.set_source_rgba(*h2d.LOOPSOUP_COLORS[1], al * 0.55)
+            ctx.stroke()
+        if burst_alpha > 0.01:
+            ctx.set_line_width(14.0 * scale)
+            ctx.arc(cx, cy, burst_r * base_r, 0.0, math.tau)
+            ctx.set_source_rgba(*h2d.LOOPSOUP_COLORS[2], burst_alpha * 0.75)
+            ctx.stroke()
+        # Bold comic-inked shrinking ring
+        ctx.set_line_width(34.0 * scale)
+        ctx.arc(cx, cy, rr_px, 0.0, math.tau)
+        ctx.set_source_rgba(*h2d.LOOPSOUP_INK, 1.0)
+        ctx.stroke()
+        ctx.set_line_width(20.0 * scale)
+        ctx.arc(cx, cy, rr_px, 0.0, math.tau)
+        ctx.set_source_rgba(*h2d.LOOPSOUP_COLORS[5], 1.0)
+        ctx.stroke()
+        h2d.draw_loopsoup_ball(ctx, px, py, orb_px * 1.12, h2d.LOOPSOUP_COLORS[2], scale=scale, look_dx=-x, look_dy=-y, with_eyes=True)
+        return
 
     canvas.clear(bg_rgb=pal["bg"])
 
@@ -217,6 +244,7 @@ def main() -> int:
     ap.add_argument("--round", choices=["r1", "r2", "r3"], default="r1")
     ap.add_argument("--out-dir", default="")
     ap.add_argument("--palette", choices=list(PALETTES.keys()), default="cyan")
+    ap.add_argument("--art-style", choices=["cinema", "loopsoup"], default="cinema")
     ap.add_argument("--bounces", type=int, default=18)
     ap.add_argument("--seed", type=int, default=202)
     args = ap.parse_args()
@@ -243,21 +271,24 @@ def main() -> int:
     else:
         target_set = set(range(1, TOTAL_FRAMES + 1))
 
-    canvas = h2d.CairoFrameCanvas(W, H, grain_pct=0.018)
-    trail = h2d.TrailBuffer(W, H, decay=0.62)
+    is_ls = (args.art_style == "loopsoup")
+    canvas = h2d.CairoFrameCanvas(W, H, grain_pct=0.008 if is_ls else 0.018)
+    trail = h2d.TrailBuffer(W, H, decay=0.45 if is_ls else 0.62)
+    b_gain = 0.0 if is_ls else 0.95
+    t_blend = 0.16 if is_ls else 0.34
 
     for fw in range(TOTAL_FRAMES - 11, TOTAL_FRAMES + 1):
-        draw_frame(canvas, frames_data[fw - 1], pal, fw)
-        canvas.composite_rgb(frame_seed=fw, trail=trail, trail_blend=0.34, bloom_gain=0.95)
+        draw_frame(canvas, frames_data[fw - 1], pal, fw, art_style=args.art_style)
+        canvas.composite_rgb(frame_seed=fw, trail=trail, trail_blend=t_blend, bloom_gain=b_gain)
 
     saved = 0
     for fn in range(1, TOTAL_FRAMES + 1):
-        draw_frame(canvas, frames_data[fn - 1], pal, fn)
+        draw_frame(canvas, frames_data[fn - 1], pal, fn, art_style=args.art_style)
         if fn in target_set:
-            canvas.save_png(out_dir / f"frame_{fn:04d}.png", frame_seed=fn, trail=trail, trail_blend=0.34, bloom_gain=0.95)
+            canvas.save_png(out_dir / f"frame_{fn:04d}.png", frame_seed=fn, trail=trail, trail_blend=t_blend, bloom_gain=b_gain)
             saved += 1
         else:
-            canvas.composite_rgb(frame_seed=fn, trail=trail, trail_blend=0.34, bloom_gain=0.95)
+            canvas.composite_rgb(frame_seed=fn, trail=trail, trail_blend=t_blend, bloom_gain=b_gain)
 
     print(f"DONE_RENDER round={rnd} frames={saved} events={len(audio_events)} dir={out_dir}")
     return 0

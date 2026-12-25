@@ -167,7 +167,7 @@ def simulate(max_balls: int = 16, ring_speed: float = 1.0, seed: int = 101):
             balls = converged
 
         ring_flash = max(0.0, ring_flash - 0.06)
-        snap_frame = [(b["x"], b["y"], b["col_i"], b.get("flash", 0.0), b.get("alpha", 1.0)) for b in balls]
+        snap_frame = [(b["x"], b["y"], b["col_i"], b.get("flash", 0.0), b.get("alpha", 1.0), b.get("vx", 0.0), b.get("vy", 0.0)) for b in balls]
         frames_data.append((gap_ang, ring_flash, snap_frame))
 
     if not audio_events:
@@ -175,7 +175,7 @@ def simulate(max_balls: int = 16, ring_speed: float = 1.0, seed: int = 101):
     return frames_data, audio_events
 
 
-def draw_frame(canvas: h2d.CairoFrameCanvas, gap_ang: float, ring_flash: float, balls_snap, pal: dict, f_num: int):
+def draw_frame(canvas: h2d.CairoFrameCanvas, gap_ang: float, ring_flash: float, balls_snap, pal: dict, f_num: int, art_style: str = "cinema"):
     W, H = canvas.width, canvas.height
     ctx = canvas.ctx
     gctx = canvas.glow_ctx
@@ -184,6 +184,39 @@ def draw_frame(canvas: h2d.CairoFrameCanvas, gap_ang: float, ring_flash: float, 
     cx, cy = W * 0.5 + dx, H * 0.5 + dy
     ring_r = W * 0.405
     gap_half = math.radians(24.0)
+    a0 = gap_ang + gap_half
+    a1 = gap_ang + math.tau - gap_half
+    ball_px = 0.078 * ring_r
+
+    if art_style == "loopsoup":
+        h2d.draw_loopsoup_paper_bg(canvas)
+        # Bold comic-inked rotating notched ring (outer ink + pastel mint fill + inner ink)
+        ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+        ctx.set_line_width(38.0 * scale)
+        ctx.arc(cx, cy, ring_r, a0, a1)
+        ctx.set_source_rgba(*h2d.LOOPSOUP_INK, 1.0)
+        ctx.stroke()
+
+        ctx.set_line_width(24.0 * scale)
+        ctx.arc(cx, cy, ring_r, a0, a1)
+        rc = h2d.LOOPSOUP_COLORS[0] if ring_flash < 0.4 else h2d.LOOPSOUP_COLORS[2]
+        ctx.set_source_rgba(*rc, 1.0)
+        ctx.stroke()
+
+        # White comic highlight arc along ring
+        ctx.set_line_width(6.0 * scale)
+        ctx.arc(cx, cy, ring_r - 5.0 * scale, a0 + 0.06, a1 - 0.06)
+        ctx.set_source_rgba(1.0, 1.0, 1.0, 0.65)
+        ctx.stroke()
+
+        if ring_flash > 0.25:
+            h2d.draw_loopsoup_star(ctx, cx + math.cos(gap_ang) * ring_r, cy + math.sin(gap_ang) * ring_r, 34.0 * scale * ring_flash, scale=scale, alpha=ring_flash)
+
+        for bx, by, col_i, bflash, alpha, bvx, bvy in balls_snap:
+            px, py = cx + bx * ring_r, cy + by * ring_r
+            col = h2d.LOOPSOUP_COLORS[(col_i + 1) % len(h2d.LOOPSOUP_COLORS)]
+            h2d.draw_loopsoup_ball(ctx, px, py, ball_px * 1.08, col, scale=scale, look_dx=bvx, look_dy=bvy, alpha=alpha, with_eyes=True)
+        return
 
     canvas.clear(bg_rgb=pal["bg"])
 
@@ -195,10 +228,6 @@ def draw_frame(canvas: h2d.CairoFrameCanvas, gap_ang: float, ring_flash: float, 
     ctx.set_source(bg_g)
     ctx.rectangle(0, 0, W, H)
     ctx.fill()
-
-    # Outer rotating notched metallic ring
-    a0 = gap_ang + gap_half
-    a1 = gap_ang + math.tau - gap_half
 
     # Base ring body
     ctx.set_line_width(22.0 * scale)
@@ -222,8 +251,7 @@ def draw_frame(canvas: h2d.CairoFrameCanvas, gap_ang: float, ring_flash: float, 
     gctx.stroke()
 
     # Draw glossy 3D-shaded spheres + additive bloom
-    ball_px = 0.078 * ring_r
-    for bx, by, col_i, bflash, alpha in balls_snap:
+    for bx, by, col_i, bflash, alpha, _bvx, _bvy in balls_snap:
         px = cx + bx * ring_r
         py = cy + by * ring_r
         col = pal["balls"][col_i % len(pal["balls"])]
@@ -249,6 +277,7 @@ def main() -> int:
     ap.add_argument("--round", choices=["r1", "r2", "r3"], default="r1")
     ap.add_argument("--out-dir", default="")
     ap.add_argument("--palette", choices=list(PALETTES.keys()), default="gold")
+    ap.add_argument("--art-style", choices=["cinema", "loopsoup"], default="cinema")
     ap.add_argument("--max-balls", type=int, default=16)
     ap.add_argument("--ring-speed", type=float, default=1.0)
     ap.add_argument("--seed", type=int, default=101)
@@ -276,24 +305,27 @@ def main() -> int:
     else:
         target_set = set(range(1, TOTAL_FRAMES + 1))
 
-    canvas = h2d.CairoFrameCanvas(W, H, grain_pct=0.018)
-    trail = h2d.TrailBuffer(W, H, decay=0.60)
+    is_ls = (args.art_style == "loopsoup")
+    canvas = h2d.CairoFrameCanvas(W, H, grain_pct=0.008 if is_ls else 0.018)
+    trail = h2d.TrailBuffer(W, H, decay=0.45 if is_ls else 0.60)
+    b_gain = 0.0 if is_ls else 0.90
+    t_blend = 0.16 if is_ls else 0.32
 
     # Warm trail buffer across F0349..F0360 so F0001 matches virtual F0361 seamlessly!
     for fw in range(TOTAL_FRAMES - 11, TOTAL_FRAMES + 1):
         gap_ang, rf, bsnap = frames_data[fw - 1]
-        draw_frame(canvas, gap_ang, rf, bsnap, pal, fw)
-        canvas.composite_rgb(frame_seed=fw, trail=trail, trail_blend=0.32, bloom_gain=0.90)
+        draw_frame(canvas, gap_ang, rf, bsnap, pal, fw, art_style=args.art_style)
+        canvas.composite_rgb(frame_seed=fw, trail=trail, trail_blend=t_blend, bloom_gain=b_gain)
 
     saved = 0
     for fn in range(1, TOTAL_FRAMES + 1):
         gap_ang, rf, bsnap = frames_data[fn - 1]
-        draw_frame(canvas, gap_ang, rf, bsnap, pal, fn)
+        draw_frame(canvas, gap_ang, rf, bsnap, pal, fn, art_style=args.art_style)
         if fn in target_set:
-            canvas.save_png(out_dir / f"frame_{fn:04d}.png", frame_seed=fn, trail=trail, trail_blend=0.32, bloom_gain=0.90)
+            canvas.save_png(out_dir / f"frame_{fn:04d}.png", frame_seed=fn, trail=trail, trail_blend=t_blend, bloom_gain=b_gain)
             saved += 1
         else:
-            canvas.composite_rgb(frame_seed=fn, trail=trail, trail_blend=0.32, bloom_gain=0.90)
+            canvas.composite_rgb(frame_seed=fn, trail=trail, trail_blend=t_blend, bloom_gain=b_gain)
 
     print(f"DONE_RENDER round={rnd} frames={saved} events={len(audio_events)} dir={out_dir}")
     return 0

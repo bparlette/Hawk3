@@ -198,13 +198,57 @@ def simulate(ball_count: int = 6, seed: int = 303):
     return pegs, frames_data, audio_events
 
 
-def draw_frame(canvas: h2d.CairoFrameCanvas, pegs, state, pal: dict, f_num: int):
+def draw_frame(canvas: h2d.CairoFrameCanvas, pegs, state, pal: dict, f_num: int, art_style: str = "cinema"):
     m_pos, spin_angles, winner_flash, winner_idx = state
     W, H = canvas.width, canvas.height
     ctx = canvas.ctx
     gctx = canvas.glow_ctx
     sc = W / 1080.0
     dx, dy = h2d.micro_shake(f_num, TOTAL_FRAMES, amp_px=1.8 * sc, seed=31)
+
+    if art_style == "loopsoup":
+        h2d.draw_loopsoup_paper_bg(canvas)
+        # Bold ink rails
+        ctx.set_line_width(12.0 * sc)
+        ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+        ctx.set_source_rgba(*h2d.LOOPSOUP_INK, 1.0)
+        for (x0, y0), (x1, y1) in [((72, 60), (72, 1860)), ((1008, 60), (1008, 1860)), ((72, 1520), (310, 1740)), ((1008, 1520), (770, 1740))]:
+            ctx.move_to(x0 * sc + dx, y0 * sc + dy)
+            ctx.line_to(x1 * sc + dx, y1 * sc + dy)
+            ctx.stroke()
+        # Checkered/coral finish ribbon
+        fy = 1680.0 * sc + dy
+        ctx.set_line_width(14.0 * sc)
+        ctx.set_source_rgba(*h2d.LOOPSOUP_COLORS[6], 1.0)
+        ctx.move_to(245 * sc + dx, fy)
+        ctx.line_to(835 * sc + dx, fy)
+        ctx.stroke()
+        # Ink-outlined pastel pegs
+        for px, py, pr in pegs:
+            h2d.draw_loopsoup_ball(ctx, px * sc + dx, py * sc + dy, pr * sc, (0.94, 0.78, 0.42), scale=sc, with_eyes=False)
+        # Ink-outlined rotating spinner paddles
+        for sx, sy, slen, ang in spin_angles:
+            cx_s, cy_s = sx * sc + dx, sy * sc + dy
+            ex, ey = slen * sc * math.cos(ang), slen * sc * math.sin(ang)
+            ctx.set_line_width(30.0 * sc)
+            ctx.set_source_rgba(*h2d.LOOPSOUP_INK, 1.0)
+            ctx.move_to(cx_s - ex, cy_s - ey)
+            ctx.line_to(cx_s + ex, cy_s + ey)
+            ctx.stroke()
+            ctx.set_line_width(18.0 * sc)
+            ctx.set_source_rgba(*h2d.LOOPSOUP_COLORS[4], 1.0)
+            ctx.move_to(cx_s - ex, cy_s - ey)
+            ctx.line_to(cx_s + ex, cy_s + ey)
+            ctx.stroke()
+        # Cute racing cartoon-eyed Boggs marbles!
+        mr = 34.0 * sc
+        for bx, by, idx in m_pos:
+            mx, my = bx * sc + dx, by * sc + dy
+            col = h2d.LOOPSOUP_COLORS[idx % len(h2d.LOOPSOUP_COLORS)]
+            h2d.draw_loopsoup_ball(ctx, mx, my, mr, col, scale=sc, look_dx=0.0, look_dy=1.0, with_eyes=True)
+            if idx == winner_idx and winner_flash > 0.15:
+                h2d.draw_loopsoup_star(ctx, mx, my - mr * 1.4, 28.0 * sc * winner_flash, scale=sc, alpha=winner_flash)
+        return
 
     canvas.clear(bg_rgb=pal["bg"])
 
@@ -289,6 +333,7 @@ def main() -> int:
     ap.add_argument("--round", choices=["r1", "r2", "r3"], default="r1")
     ap.add_argument("--out-dir", default="")
     ap.add_argument("--palette", choices=list(PALETTES.keys()), default="jewel")
+    ap.add_argument("--art-style", choices=["cinema", "loopsoup"], default="cinema")
     ap.add_argument("--ball-count", type=int, default=6)
     ap.add_argument("--seed", type=int, default=303)
     args = ap.parse_args()
@@ -315,21 +360,24 @@ def main() -> int:
     else:
         target_set = set(range(1, TOTAL_FRAMES + 1))
 
-    canvas = h2d.CairoFrameCanvas(W, H, grain_pct=0.018)
-    trail = h2d.TrailBuffer(W, H, decay=0.56)
+    is_ls = (args.art_style == "loopsoup")
+    canvas = h2d.CairoFrameCanvas(W, H, grain_pct=0.008 if is_ls else 0.018)
+    trail = h2d.TrailBuffer(W, H, decay=0.42 if is_ls else 0.56)
+    b_gain = 0.0 if is_ls else 0.88
+    t_blend = 0.14 if is_ls else 0.30
 
     for fw in range(TOTAL_FRAMES - 11, TOTAL_FRAMES + 1):
-        draw_frame(canvas, pegs, frames_data[fw - 1], pal, fw)
-        canvas.composite_rgb(frame_seed=fw, trail=trail, trail_blend=0.30, bloom_gain=0.88)
+        draw_frame(canvas, pegs, frames_data[fw - 1], pal, fw, art_style=args.art_style)
+        canvas.composite_rgb(frame_seed=fw, trail=trail, trail_blend=t_blend, bloom_gain=b_gain)
 
     saved = 0
     for fn in range(1, TOTAL_FRAMES + 1):
-        draw_frame(canvas, pegs, frames_data[fn - 1], pal, fn)
+        draw_frame(canvas, pegs, frames_data[fn - 1], pal, fn, art_style=args.art_style)
         if fn in target_set:
-            canvas.save_png(out_dir / f"frame_{fn:04d}.png", frame_seed=fn, trail=trail, trail_blend=0.30, bloom_gain=0.88)
+            canvas.save_png(out_dir / f"frame_{fn:04d}.png", frame_seed=fn, trail=trail, trail_blend=t_blend, bloom_gain=b_gain)
             saved += 1
         else:
-            canvas.composite_rgb(frame_seed=fn, trail=trail, trail_blend=0.30, bloom_gain=0.88)
+            canvas.composite_rgb(frame_seed=fn, trail=trail, trail_blend=t_blend, bloom_gain=b_gain)
 
     print(f"DONE_RENDER round={rnd} frames={saved} events={len(audio_events)} dir={out_dir}")
     return 0

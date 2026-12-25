@@ -131,3 +131,138 @@ class CairoFrameCanvas:
         out.parent.mkdir(parents=True, exist_ok=True)
         Image.fromarray(arr, mode="RGB").save(out)
         return arr
+
+
+# ---------------------------------------------------------------------------
+# Loop Soup Cartoon Art Style Helpers (from bparlette/loop-soup cast/rig)
+# Warm parchment backdrop, #1A1822 bold ink outlines, pastel-pop cel fills,
+# white comic highlight crescents, velocity-tracking cartoon eyes, ink stars.
+# ---------------------------------------------------------------------------
+
+LOOPSOUP_INK = (26 / 255.0, 24 / 255.0, 34 / 255.0)
+LOOPSOUP_BG = (247 / 255.0, 240 / 255.0, 217 / 255.0)       # warm cream parchment
+LOOPSOUP_BG_DOT = (232 / 255.0, 222 / 255.0, 194 / 255.0)   # subtle wallpaper dots
+LOOPSOUP_COLORS = [
+    (0.52, 0.90, 0.88),  # Boggs mint-teal
+    (0.98, 0.64, 0.72),  # Wife bubblegum pink
+    (0.99, 0.84, 0.32),  # Kid sunny yellow
+    (0.72, 0.62, 0.94),  # Boss soft lavender
+    (0.98, 0.64, 0.28),  # Cat tangerine orange
+    (0.48, 0.78, 0.96),  # Sky blue
+    (0.94, 0.36, 0.42),  # Coral red
+    (0.54, 0.86, 0.56),  # Mint leaf green
+]
+
+
+def draw_loopsoup_paper_bg(canvas: CairoFrameCanvas):
+    """Warm parchment cartoon backdrop with subtle halftone wallpaper dots (zero dark void)."""
+    W, H = canvas.width, canvas.height
+    ctx = canvas.ctx
+    canvas.clear(bg_rgb=LOOPSOUP_BG)
+
+    # Soft warm radial vignette at paper edges
+    bg_g = cairo.RadialGradient(W * 0.5, H * 0.48, W * 0.15, W * 0.5, H * 0.5, H * 0.68)
+    bg_g.add_color_stop_rgba(0.0, 1.00, 0.98, 0.92, 0.45)
+    bg_g.add_color_stop_rgba(1.0, 0.86, 0.80, 0.66, 0.35)
+    ctx.set_source(bg_g)
+    ctx.rectangle(0, 0, W, H)
+    ctx.fill()
+
+    # Subtle comic wallpaper polka dots
+    sc = W / 1080.0
+    step = int(round(68 * sc))
+    dot_r = 3.2 * sc
+    ctx.set_source_rgba(*LOOPSOUP_BG_DOT, 0.85)
+    for row, y in enumerate(range(step // 2, H, step)):
+        x_off = (step // 2) if (row % 2) else 0
+        for x in range(x_off, W, step):
+            ctx.arc(x, y, dot_r, 0.0, math.tau)
+            ctx.fill()
+
+
+def draw_loopsoup_ball(
+    ctx,
+    px: float,
+    py: float,
+    r: float,
+    color: tuple[float, float, float],
+    scale: float = 1.0,
+    look_dx: float = 0.0,
+    look_dy: float = 0.0,
+    alpha: float = 1.0,
+    with_eyes: bool = True,
+):
+    """Bold-inked 2-tone cel-shaded Loop Soup ball with white highlight and optional cartoon eyes."""
+    if alpha <= 0.02:
+        return
+    # Soft drop shadow offset
+    ctx.arc(px + 5.0 * scale, py + 7.0 * scale, r, 0.0, math.tau)
+    ctx.set_source_rgba(*LOOPSOUP_INK, 0.16 * alpha)
+    ctx.fill()
+
+    # Main pastel cel fill
+    ctx.arc(px, py, r, 0.0, math.tau)
+    ctx.set_source_rgba(color[0], color[1], color[2], alpha)
+    ctx.fill()
+
+    # Crisp bottom-right cel shadow crescent (clipped inside ball)
+    ctx.save()
+    ctx.arc(px, py, r, 0.0, math.tau)
+    ctx.clip()
+    ctx.arc(px - r * 0.22, py - r * 0.22, r * 1.02, 0.0, math.tau)
+    ctx.set_source_rgba(min(1.0, color[0] * 1.12), min(1.0, color[1] * 1.12), min(1.0, color[2] * 1.12), 0.35 * alpha)
+    ctx.fill()
+    # White comic shine oval upper-left
+    ctx.arc(px - r * 0.34, py - r * 0.36, r * 0.20, 0.0, math.tau)
+    ctx.set_source_rgba(1.0, 1.0, 1.0, 0.72 * alpha)
+    ctx.fill()
+    ctx.restore()
+
+    # Bold #1A1822 comic ink outline
+    ctx.set_line_width(max(2.5, 6.5 * scale))
+    ctx.arc(px, py, r, 0.0, math.tau)
+    ctx.set_source_rgba(*LOOPSOUP_INK, alpha)
+    ctx.stroke()
+
+    if with_eyes and r >= 14.0 * scale:
+        # Cute Boggs-style googly cartoon eyes tracking motion direction!
+        lm = math.hypot(look_dx, look_dy)
+        lx = (look_dx / lm) if lm > 1e-5 else 0.0
+        ly = (look_dy / lm) if lm > 1e-5 else 0.0
+        eye_r = r * 0.28
+        sep = r * 0.31
+        ey = py - r * 0.06
+        for sgn in (-1.0, 1.0):
+            ex = px + sgn * sep
+            ctx.arc(ex, ey, eye_r, 0.0, math.tau)
+            ctx.set_source_rgba(1.0, 1.0, 1.0, alpha)
+            ctx.fill()
+            ctx.set_line_width(max(1.8, 3.6 * scale))
+            ctx.arc(ex, ey, eye_r, 0.0, math.tau)
+            ctx.set_source_rgba(*LOOPSOUP_INK, alpha)
+            ctx.stroke()
+            # Pupil tracking velocity
+            ctx.arc(ex + lx * eye_r * 0.36, ey + ly * eye_r * 0.36, eye_r * 0.44, 0.0, math.tau)
+            ctx.set_source_rgba(*LOOPSOUP_INK, alpha)
+            ctx.fill()
+
+
+def draw_loopsoup_star(ctx, x: float, y: float, r: float, color=(1.0, 0.84, 0.32), scale: float = 1.0, alpha: float = 1.0):
+    """5-point comic star with bold #1A1822 ink outline."""
+    if r <= 2.0 or alpha <= 0.02:
+        return
+    ctx.new_sub_path()
+    for i in range(10):
+        ang = -math.pi * 0.5 + i * math.pi / 5.0
+        rr = r if (i % 2 == 0) else r * 0.46
+        px, py = x + rr * math.cos(ang), y + rr * math.sin(ang)
+        if i == 0:
+            ctx.move_to(px, py)
+        else:
+            ctx.line_to(px, py)
+    ctx.close_path()
+    ctx.set_source_rgba(color[0], color[1], color[2], alpha)
+    ctx.fill_preserve()
+    ctx.set_line_width(max(2.0, 4.5 * scale))
+    ctx.set_source_rgba(*LOOPSOUP_INK, alpha)
+    ctx.stroke()

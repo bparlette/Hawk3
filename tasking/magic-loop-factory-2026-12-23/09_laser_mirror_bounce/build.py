@@ -149,7 +149,7 @@ def simulate(sides: int = 6, max_bounces: int = 12, seed: int = 404):
     return frames_data, audio_events
 
 
-def draw_frame(canvas: h2d.CairoFrameCanvas, state, pal: dict, f_num: int):
+def draw_frame(canvas: h2d.CairoFrameCanvas, state, pal: dict, f_num: int, art_style: str = "cinema"):
     verts, pts, wall_glow = state
     W, H = canvas.width, canvas.height
     ctx = canvas.ctx
@@ -158,11 +158,58 @@ def draw_frame(canvas: h2d.CairoFrameCanvas, state, pal: dict, f_num: int):
     dx, dy = h2d.micro_shake(f_num, TOTAL_FRAMES, amp_px=1.6 * sc, seed=41)
     cx, cy = W * 0.5 + dx, H * 0.5 + dy
     rad = W * 0.435
+    n = len(verts)
+
+    if art_style == "loopsoup":
+        h2d.draw_loopsoup_paper_bg(canvas)
+        # Soft mint-cream polygon room fill
+        ctx.new_sub_path()
+        for i, (vx, vy) in enumerate(verts):
+            px, py = cx + vx * rad, cy + vy * rad
+            if i == 0:
+                ctx.move_to(px, py)
+            else:
+                ctx.line_to(px, py)
+        ctx.close_path()
+        ctx.set_source_rgba(1.0, 0.99, 0.95, 0.85)
+        ctx.fill()
+
+        # Bold ink-outlined polygon walls that pop into pastel colors on hit!
+        for i in range(n):
+            x1, y1 = cx + verts[i][0] * rad, cy + verts[i][1] * rad
+            x2, y2 = cx + verts[(i + 1) % n][0] * rad, cy + verts[(i + 1) % n][1] * rad
+            gl = wall_glow[i]
+            ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+            ctx.set_line_width(28.0 * sc)
+            ctx.set_source_rgba(*h2d.LOOPSOUP_INK, 1.0)
+            ctx.move_to(x1, y1); ctx.line_to(x2, y2); ctx.stroke()
+            col = h2d.LOOPSOUP_COLORS[i % len(h2d.LOOPSOUP_COLORS)] if gl > 0.2 else (0.86, 0.84, 0.78)
+            ctx.set_line_width(16.0 * sc)
+            ctx.set_source_rgba(*col, 1.0)
+            ctx.move_to(x1, y1); ctx.line_to(x2, y2); ctx.stroke()
+
+        # Crisp comic-inked rainbow laser ribbons + star bursts at bounce vertices
+        for idx in range(len(pts) - 1):
+            x1, y1 = cx + pts[idx][0] * rad, cy + pts[idx][1] * rad
+            x2, y2 = cx + pts[idx + 1][0] * rad, cy + pts[idx + 1][1] * rad
+            col = h2d.LOOPSOUP_COLORS[idx % len(h2d.LOOPSOUP_COLORS)]
+            ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+            ctx.set_line_width(14.0 * sc)
+            ctx.set_source_rgba(*h2d.LOOPSOUP_INK, 0.85)
+            ctx.move_to(x1, y1); ctx.line_to(x2, y2); ctx.stroke()
+            ctx.set_line_width(7.5 * sc)
+            ctx.set_source_rgba(*col, 1.0)
+            ctx.move_to(x1, y1); ctx.line_to(x2, y2); ctx.stroke()
+            if idx < 5:
+                h2d.draw_loopsoup_star(ctx, x2, y2, (22.0 - idx * 2.2) * sc, color=col, scale=sc)
+
+        ex, ey = cx + pts[0][0] * rad, cy + pts[0][1] * rad
+        h2d.draw_loopsoup_ball(ctx, ex, ey, 28.0 * sc, h2d.LOOPSOUP_COLORS[2], scale=sc, look_dx=pts[1][0] - pts[0][0], look_dy=pts[1][1] - pts[0][1], with_eyes=True)
+        return
 
     canvas.clear(bg_rgb=pal["bg"])
 
     wc = pal["wall"]
-    n = len(verts)
 
     # Subtle interior dark polygon fill
     ctx.new_sub_path()
@@ -250,6 +297,7 @@ def main() -> int:
     ap.add_argument("--round", choices=["r1", "r2", "r3"], default="r1")
     ap.add_argument("--out-dir", default="")
     ap.add_argument("--palette", choices=list(PALETTES.keys()), default="gold")
+    ap.add_argument("--art-style", choices=["cinema", "loopsoup"], default="cinema")
     ap.add_argument("--sides", type=int, default=6)
     ap.add_argument("--bounces", type=int, default=12)
     ap.add_argument("--seed", type=int, default=404)
@@ -277,21 +325,24 @@ def main() -> int:
     else:
         target_set = set(range(1, TOTAL_FRAMES + 1))
 
-    canvas = h2d.CairoFrameCanvas(W, H, grain_pct=0.018)
-    trail = h2d.TrailBuffer(W, H, decay=0.64)
+    is_ls = (args.art_style == "loopsoup")
+    canvas = h2d.CairoFrameCanvas(W, H, grain_pct=0.008 if is_ls else 0.018)
+    trail = h2d.TrailBuffer(W, H, decay=0.42 if is_ls else 0.64)
+    b_gain = 0.0 if is_ls else 0.98
+    t_blend = 0.14 if is_ls else 0.36
 
     for fw in range(TOTAL_FRAMES - 11, TOTAL_FRAMES + 1):
-        draw_frame(canvas, frames_data[fw - 1], pal, fw)
-        canvas.composite_rgb(frame_seed=fw, trail=trail, trail_blend=0.36, bloom_gain=0.98)
+        draw_frame(canvas, frames_data[fw - 1], pal, fw, art_style=args.art_style)
+        canvas.composite_rgb(frame_seed=fw, trail=trail, trail_blend=t_blend, bloom_gain=b_gain)
 
     saved = 0
     for fn in range(1, TOTAL_FRAMES + 1):
-        draw_frame(canvas, frames_data[fn - 1], pal, fn)
+        draw_frame(canvas, frames_data[fn - 1], pal, fn, art_style=args.art_style)
         if fn in target_set:
-            canvas.save_png(out_dir / f"frame_{fn:04d}.png", frame_seed=fn, trail=trail, trail_blend=0.36, bloom_gain=0.98)
+            canvas.save_png(out_dir / f"frame_{fn:04d}.png", frame_seed=fn, trail=trail, trail_blend=t_blend, bloom_gain=b_gain)
             saved += 1
         else:
-            canvas.composite_rgb(frame_seed=fn, trail=trail, trail_blend=0.36, bloom_gain=0.98)
+            canvas.composite_rgb(frame_seed=fn, trail=trail, trail_blend=t_blend, bloom_gain=b_gain)
 
     print(f"DONE_RENDER round={rnd} frames={saved} events={len(audio_events)} dir={out_dir}")
     return 0
