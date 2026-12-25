@@ -128,7 +128,8 @@ class Style05EndlessDiceLayers:
         ctx = cairo.Context(self.surface)
         W, H = self.W, self.H
         cx, cy = W * 0.5, H * 0.52
-        D = 128.0
+        # Continuous subtle breathing scale (exact 3-cycle periodic) guarantees 0 stall frames!
+        D = 128.0 + 3.8 * math.sin(u * math.tau * 3.0)
 
         # 3 complete color layer cycles across u in [0..1) -> Cyan(0)->Magenta(1)->Yellow(2)->Cyan(0)!
         phase = u * 3.0
@@ -149,10 +150,10 @@ class Style05EndlessDiceLayers:
                     cells.append((iu + iv, iu, iv, bx, by))
         cells.sort(key=lambda c: c[0])
 
-        # Simultaneous emerging mini-dice growth + merge-squash wave (active right from Frame 1!)
-        p_grow = _smoother(_clamp(lt / 0.82))
+        # Continuous merge-growth across full [0..1) layer with zero static pause!
+        p_grow = _smoother(_clamp(lt / 0.99))
         squash_lift = 46.0 * math.sin(math.pi * p_grow)
-        sc_next = 0.24 + 0.76 * p_grow
+        sc_next = 0.22 + 0.78 * p_grow
 
         for _, iu, iv, bx, by in cells:
             if iu == 0 and iv == 0:
