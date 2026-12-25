@@ -1,0 +1,42 @@
+{
+ "master_sha256": "3239de6f46c848e7e11bd5f57f61a05cb70ac1eaf62e0b3a5e138d1d5e26153e",
+ "model": "small",
+ "window_s": 3.5,
+ "words": [
+  {
+   "word": "They",
+   "start": 0.0,
+   "end": 0.4
+  },
+  {
+   "word": "ditched",
+   "start": 0.4,
+   "end": 1.24
+  },
+  {
+   "word": "stockings",
+   "start": 1.24,
+   "end": 1.8
+  },
+  {
+   "word": "for",
+   "start": 1.8,
+   "end": 2.04
+  },
+  {
+   "word": "that",
+   "start": 2.04,
+   "end": 2.64
+  },
+  {
+   "word": "this",
+   "start": 2.64,
+   "end": 3.48
+  },
+  {
+   "word": "year",
+   "start": 3.48,
+   "end": 3.6
+  }
+ ]
+}

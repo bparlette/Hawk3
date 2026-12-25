@@ -1,0 +1,6 @@
+/home/hatch/workspace/git/videopress/tools/gates/validate_episode.py:140: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  im = Image.open(png).convert("L"); px = list(im.getdata()); w, h = im.size
+WARN [title] thumbnail subject 'Nanajoe19 sister with giant saran ball' not named in title
+WARN [thumbnail] channel colour strip not detected at top
+WARN [script] no RAW AUDIO highlight beat marked (highlights formula)
+PASS /home/hatch/workspace/ai-diary/groupchat-saranball-2026-12-25 (0 fail, 3 warn, 31 pass)

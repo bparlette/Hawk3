@@ -1,0 +1,9 @@
+# gc37 — Group Chat 11:00 AM ET slot (1 of 2 twice-daily), Fri Dec 25, 2026
+Title: Sisters Ditched Stockings for a 50-Pound Saran-Wrap Ball — Chaos or Christmas Crime?
+Master: handoff-master.mp4 1080x1920 36.9s. Thumbnail: thumbnail.png locked 70/30 via thumbnail_7030.make_thumb, literal frame 1.0s giant ball hug, 50-POUND white / BALL?! accent, no pill/kicker/playlist/VIRAL MOMENT/dash, ball unblocked.
+SURFACES: Facebook The Group Chat Replay primary + TikTok @thegroupchatrepla via Brad. No YouTube, no Threads/Instagram/X/Snapchat. Manifest youtube_publish:false, surfaces:["facebook"] (validator TikTok-freeze gate; tiktok-caption supplied held), primary_surface:"facebook", tiktok_claimed:true (cite groupchat-facebook-tiktok-only-fullscreen rules 2026-12-20.3, groupchat-inherits-aidiaries, groupchat-auto-post-4x). TikTok freeze still applies: post TikTok only if freeze lifted for gc37, say held/posted in DONE either way (gc34 lift was gc34-only).
+AI disclosure NO — no generated AI scene, TTS/editing only.
+Ashley: verified anonymous slug book/harry-compare-fb returns 200 Dec 25, hook in fb-caption.txt + tiktok-caption.txt + ashley-comment.txt only, never in video.
+Pick: Nanajoe19 Instagram DhWu3lSM0Pt 59,739 likes ~4,500 likes/hr posted Dec 24 9:45 PM ET, visual_score 8, frames+transcript watched. Madison Humphrey 201,950 likes burned-English kill, Katy Perry low-res burned-caption music kill, Denys 2M/hr visual-unverified minors-risk, Trickpro Santa male-stunt weak fit. Fallback sources logged in episode.json pick_record.groupchat_auto_fallback (Brad TikTok pair stale since Dec 24 05:54 ET). Possible-minor 56s segment excluded.
+Framing: 950x1689 crop at 65,90 from 1080x1920 native vertical, scale 1080x1920, panel 100%, no black bars, upscale 1.14x. Source 3.06 Mbps.
+Validator: see validator.txt. Transcript: transcript.srt (VO lines exact, timings from edit segments).

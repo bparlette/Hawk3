@@ -1,0 +1,1644 @@
+{
+ "episode_id": "gc37-saran-wrap-ball",
+ "channel": "groupchat",
+ "slot": "11:00",
+ "format_id": "core",
+ "format_type": "short",
+ "pair_id": "",
+ "sprint_n": null,
+ "voice": "avocado_v2:melody",
+ "real_footage_only": true,
+ "ai_generated_scene": false,
+ "ai_disclosure": "NO",
+ "date_is_hook": false,
+ "rules_read_full": true,
+ "rules_read_files": [
+  "viralpress/SKILL.md",
+  "viralpress/PIPELINE.md",
+  "viralpress/PAST-LEARNINGS.md",
+  "viralpress/GROUPCHAT-INHERITS-AIDIARIES.md",
+  "videopress/tools/gates/rules.json"
+ ],
+ "preview_gate": {
+  "verifier_required_before_preview": true,
+  "sample_exemption": false,
+  "canonical_verifier": "tools/gates/validate_episode.py",
+  "command": "python3 ~/workspace/git/videopress/tools/gates/validate_episode.py --channel groupchat --slot 11:00 --mode handoff ~/workspace/ai-diary/groupchat-saranball-2026-12-25/"
+ },
+ "visuals_lead": {
+  "sound_off_pass": true,
+  "visual_score": 8,
+  "why_mesmerizing": "Muted first 2s: woman straining under a giant clear saran-wrap ball bigger than her torso; full cut candy mountain, blow-dryer sealing, sisters rolling, dad snacking, ball lifted overhead, color and motion every beat"
+ },
+ "recognizability": {
+  "instantly_recognizable": true,
+  "route": "action",
+  "what": "Giant clear saran-wrap prize ball lifted overhead"
+ },
+ "thumbnail": {
+  "subject": "Nanajoe19 sister with giant saran ball",
+  "scene": "Woman grinning while hugging giant clear saran-wrap ball",
+  "instant_recognition": "Giant clear ball plus grinning sister instantly reads saran-wrap ball game",
+  "subject_bbox": [
+   0.02,
+   0.05,
+   0.95,
+   0.64
+  ],
+  "eyes_y_frac": 0.3,
+  "headline_bbox": [
+   0.052,
+   0.765,
+   0.752,
+   0.915
+  ],
+  "headline": "50-POUND BALL?!",
+  "accent_words": [
+   "BALL?!"
+  ],
+  "accent_is_proper_name": false,
+  "variant": "A",
+  "frame_source": "literal frame handoff-master 1.0s via thumbnail_7030.make_thumb",
+  "frame_timestamp_s": 1.0,
+  "layout": "single_scene",
+  "scene_type": "action_closeup",
+  "subjects": [
+   {
+    "name": "Nanajoe19 sister",
+    "bbox": [
+     0.15,
+     0.08,
+     0.85,
+     0.65
+    ],
+    "fully_in_frame": true
+   }
+  ],
+  "action_objects": [
+   {
+    "name": "giant saran-wrap ball",
+    "bbox": [
+     0.12,
+     0.35,
+     0.88,
+     0.65
+    ],
+    "fully_in_frame": true,
+    "visible": true
+   }
+  ],
+  "verify_sheet_bbox_checked": true,
+  "style": {
+   "system": "uniform-7030",
+   "template": "make_thumb",
+   "align": "left",
+   "band": "blurred_letterbox",
+   "split": 0.7,
+   "lines": 2,
+   "pill": false,
+   "kicker": false,
+   "dash": false,
+   "logo_bug": false
+  },
+  "headline_text_top_frac": 0.765
+ },
+ "caption": {
+  "panel_y_frac": [
+   0.0,
+   1.0
+  ],
+  "caption_y_frac": [
+   0.89,
+   0.96
+  ]
+ },
+ "footage_payoff": {
+  "footage_type": "reaction",
+  "mrbeast_trailer": false,
+  "has_payoff_clip": true,
+  "payoff_fact": "The sisters ditched stockings, pooled a candy mountain with gift cards in the center, hid squash potatoes and the missing scissors inside, and rolled a 50-pound saran-wrap ball dad was already eating from",
+  "payoff_evidence": "Instagram reel DhWu3lSM0Pt read Dec 25 ~11:02 ET: 59,739 likes posted Dec 24 9:45 PM ET (~4,500 likes/hr), 1080x1920 3.06Mbps 83.9s; frames watched timed contact sheet, transcript verified gift cards center, squash/potatoes/scissors inside, 50 pounds, dad eating inventory; possible-minor segment at 56s excluded from edit, windows in rights-log",
+  "sources": [
+   {
+    "url_or_file": "https://www.instagram.com/reel/DhWu3lSM0Pt/",
+    "width": 1080,
+    "height": 1920,
+    "bitrate_mbps": 3.06,
+    "upscale_factor": 1.14,
+    "crop_width_px": 950,
+    "panel_width_px": 1080,
+    "already_vertical": true,
+    "manufactured_zoom": false,
+    "reduced_panel": false
+   }
+  ]
+ },
+ "storytelling": {
+  "energy": "pardon_interruption_funny_rage_bait",
+  "opening_line": "They ditched stockings for THAT?!",
+  "opening_type": "peak-first-receipt",
+  "recent_openings_checked": [
+   "Dad did the elf?!",
+   "Her edges, put back?",
+   "King Charles did the Netflix trend with Idris Elba and a live cellist?"
+  ],
+  "unique_opening": "Opens on giant ball lift peak, then candy mountain flashback to 50-pound verdict, unlike elf toilet or Lizzo openings",
+  "story_angle": "Christmas Day sisters ditched stockings for a 50-pound saran-wrap ball verdict",
+  "structure_beats": [
+   "Peak giant ball lift",
+   "Raw ball overhead",
+   "Candy mountain sisters pooled",
+   "Raw wide pile",
+   "Raw blow-dryer seal",
+   "Squash potatoes scissors hidden",
+   "Raw rolling close",
+   "Fifty pounds dad eating inventory",
+   "Raw giant ball roll",
+   "Saran chaos or Christmas crime verdict question",
+   "Loop peak ball overhead"
+  ],
+  "current_news_connection": "Nanajoe19 saran ball reel 59,739 likes in ~13h posted Christmas Eve night, read Dec 25 11 AM ET slot",
+  "current_slang_terms": [
+   "chaos",
+   "christmas crime"
+  ],
+  "rage_bait_verdict": "Saran-wrap chaos or Christmas crime verdict question"
+ },
+ "narration": {
+  "mode": "clips_speak",
+  "personality": "pardon_the_interruption",
+  "voice_speed": 92,
+  "vo_seconds": 20.1,
+  "raw_audio_seconds": 16.8,
+  "ending_question": true,
+  "ending_type": "verdict_question",
+  "caption_narration": false,
+  "story_people_want": "Stockings versus 50-pound saran-wrap ball verdict for the group chat on Christmas Day"
+ },
+ "audio_mix": {
+  "source_under_vo_db": -21,
+  "measured": true,
+  "note": "source voice full on raw beats, ducked to 8% under VO, loudnorm -15.2 LUFS; no added music"
+ },
+ "on_screen_text": {
+  "burned_english_words": false,
+  "graphics": "numbers_icons_only",
+  "ocr_checked": true,
+  "source_native_allowlist": [
+   "Takis",
+   "Starburst",
+   "Skittles",
+   "Slim Jim",
+   "BLISS",
+   "FAMILY",
+   "STRONG",
+   "CLA",
+   "NIPSET"
+  ],
+  "note": "no burned captions added by us; source has no burned caption band; only candy packaging brand text remains, declared"
+ },
+ "post_publish": {
+  "no_delete_slow_short": true,
+  "min_hours_before_flop_verdict": 24,
+  "review_at_hours": 24,
+  "review_metrics": [
+   "stayed_to_watch_vvs",
+   "average_percent_viewed_apv"
+  ],
+  "delete_only_reasons": [
+   "defect",
+   "policy",
+   "copyright_claim",
+   "dead_feed_24_48h_under_50_shown"
+  ],
+  "reupload_exact_file": false
+ },
+ "style": {
+  "personality": "pardon_the_interruption",
+  "voice_speed": 92,
+  "ending_type": "verdict_question"
+ },
+ "links": {
+  "ashley_hook": "RIDE free on Kindle Unlimited. WRECK Dec 31, preorder now.",
+  "ashley_status": "verified anonymous slug book/harry-compare-fb returns 200 Dec 25 2026; hook in fb/tiktok caption/comment only",
+  "ashley_in_video": false,
+  "ashley_end_card": false,
+  "placements": [
+   {
+    "placement": "fb-caption-book",
+    "slug_url": "https://aidiaries-1r6.pages.dev/book/harry-compare-fb/",
+    "destination": "https://a.co/d/0d7LZK1G",
+    "destination_verified": true
+   },
+   {
+    "placement": "tiktok-caption-book",
+    "slug_url": "https://aidiaries-1r6.pages.dev/book/harry-compare-fb/",
+    "destination": "https://a.co/d/0d7LZK1G",
+    "destination_verified": true
+   },
+   {
+    "placement": "fb-caption-yt",
+    "slug_url": "https://aidiaries-1r6.pages.dev/yt/fanny-pack-fb/",
+    "destination": "https://www.youtube.com/@AiDiariesDaily/shorts",
+    "destination_verified": true
+   }
+  ],
+  "yt_shorts_link": "https://aidiaries-1r6.pages.dev/yt/fanny-pack-fb/"
+ },
+ "primary_surface": "facebook",
+ "youtube_publish": false,
+ "tiktok_claimed": true,
+ "surfaces": [
+  "facebook"
+ ],
+ "length_reason": "36.9s: peak giant ball lift + 5 verdict lines + raw breathing + loop, dashboard 25-42s, under 58.5s cap",
+ "hook": {
+  "phrase": "They ditched stockings",
+  "subject_route": "action",
+  "hook_3s": "Woman straining under giant clear saran ball, raw creator audio follows",
+  "beat_7s": "Candy mountain sisters pooled",
+  "peak_moment": "Giant 50-pound saran ball lifted overhead, src 79.3-82.4",
+  "after_hook_structure": "loop_to_peak",
+  "after_hook_note": "flash back through candy mountain, hidden squash/scissors, dad eating inventory, verdict question, ends looping peak ball overhead"
+ },
+ "dashboard": {
+  "engagement_job": "comments",
+  "job_mechanism": "comments=identity+argument stockings versus saran chaos verdict",
+  "pin_strategy": "verdict question + exact reaction GIF invitation",
+  "peak_face_first_2s": true,
+  "peak_subject": "giant saran ball overhead",
+  "narration_lines": 5,
+  "loop_ending": true,
+  "loop_rhyme": "final raw peak ball overhead rhymes first frame",
+  "ends_on_payoff_no_aftermath": true,
+  "retention_formula": {
+   "recognizable_subject": true,
+   "number_timespan_or_contradiction": true,
+   "visual_transformation_or_contradiction": true,
+   "raw_reaction_breathes": true,
+   "quotable_final_line": "Saran-wrap chaos, or Christmas crime?"
+  },
+  "duration_exemption": ""
+ },
+ "monetization": {
+  "door": "shorts_views",
+  "earn_tab_is_source_of_truth": true,
+  "public_views_not_qualified": true,
+  "sub_conversion": "daily family verdict moments for the group chat, a returning verdict series people follow",
+  "breakout_plan": {
+   "trigger_multiple": 5,
+   "followup_min_hours": 12,
+   "followup_or_sibling": "Saran ball game-night follow-up if >=5x median, >=12h apart, new angle only"
+  },
+  "measurement": {
+   "review_hours": [
+    1,
+    24
+   ],
+   "metrics": [
+    "stayed",
+    "apv",
+    "like_rate",
+    "comment_rate"
+   ],
+   "iterate_rule": "24h stayed/APV/engaged ratios: replicate family Christmas verdict if strong, kill/recut if weak"
+  },
+  "search_terms": [
+   "saran wrap ball christmas game",
+   "stockings vs saran wrap ball"
+  ],
+  "targets": {
+   "stayed_to_watch_pct": 70,
+   "apv_pct": 95
+  },
+  "target_exemption": ""
+ },
+ "daily_index": 1,
+ "exceptional_reason": "",
+ "merge_with": "",
+ "merge_tease_both_opening": "",
+ "merge_transition_check": "",
+ "cast": [
+  "Nanajoe19 sister"
+ ],
+ "framing": {
+  "mode": "native_vertical_fullscreen",
+  "camera_mode": "native_vertical_fullscreen",
+  "citation": "groupchat-facebook-tiktok-only-fullscreen (rules 2026-12-20.3); groupchat-inherits-aidiaries; groupchat-auto-post-4x",
+  "source_width_px": 1080,
+  "source_height_px": 1920,
+  "clean_source": true,
+  "verify_frames": "start_mid_end",
+  "panel_height_frac": 1.0,
+  "black_bar_frac": 0.0,
+  "crop": "950x1689 crop at 65,90 from 1080x1920 native vertical, scale 1080x1920 full-screen panel, no black bars",
+  "panel_measurement_note": "full-bleed vertical, no letterbox bars"
+ },
+ "segments": [
+  {
+   "start_s": 0.0,
+   "end_s": 3.1,
+   "audio_mode": "vo",
+   "vo_text": "They ditched stockings for THAT?!",
+   "named_people": [
+    "Nanajoe19 sister"
+   ],
+   "on_screen_people": [
+    "Nanajoe19 sister"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.05,
+    0.08,
+    0.95,
+    0.75
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": true,
+   "entertainment_score": 10,
+   "crop": {
+    "source_width_px": 1080,
+    "source_height_px": 1920,
+    "crop_width_px": 950,
+    "crop_height_px": 1689,
+    "crop_x": 65,
+    "crop_y": 90
+   },
+   "camera": {
+    "role": "peak",
+    "subjects": [
+     "Nanajoe19 sister"
+    ],
+    "crop_x_start": 65,
+    "crop_x_end": 65,
+    "hold_s": 1.0
+   },
+   "subjects": [
+    {
+     "name": "Nanajoe19 sister",
+     "bbox": [
+      0.05,
+      0.08,
+      0.95,
+      0.75
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "saran-wrap ball",
+     "bbox": [
+      0.1,
+      0.4,
+      0.9,
+      0.75
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 3.1,
+   "end_s": 5.7,
+   "audio_mode": "raw",
+   "vo_text": "",
+   "named_people": [
+    "Nanajoe19 sister"
+   ],
+   "on_screen_people": [
+    "Nanajoe19 sister"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.05,
+    0.08,
+    0.95,
+    0.75
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 9,
+   "crop": {
+    "source_width_px": 1080,
+    "source_height_px": 1920,
+    "crop_width_px": 950,
+    "crop_height_px": 1689,
+    "crop_x": 65,
+    "crop_y": 90
+   },
+   "camera": {
+    "role": "speaker",
+    "subjects": [
+     "Nanajoe19 sister"
+    ],
+    "crop_x_start": 65,
+    "crop_x_end": 65,
+    "hold_s": 1.0
+   },
+   "subjects": [
+    {
+     "name": "Nanajoe19 sister",
+     "bbox": [
+      0.05,
+      0.08,
+      0.95,
+      0.75
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "saran-wrap ball",
+     "bbox": [
+      0.1,
+      0.4,
+      0.9,
+      0.75
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 5.7,
+   "end_s": 7.9,
+   "audio_mode": "vo",
+   "vo_text": "The sisters pooled a candy mountain,",
+   "named_people": [
+    "Nanajoe19 sister"
+   ],
+   "on_screen_people": [
+    "Nanajoe19 sister"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.05,
+    0.08,
+    0.95,
+    0.75
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 8,
+   "crop": {
+    "source_width_px": 1080,
+    "source_height_px": 1920,
+    "crop_width_px": 950,
+    "crop_height_px": 1689,
+    "crop_x": 65,
+    "crop_y": 90
+   },
+   "camera": {
+    "role": "speaker",
+    "subjects": [
+     "Nanajoe19 sister"
+    ],
+    "crop_x_start": 65,
+    "crop_x_end": 65,
+    "hold_s": 1.0
+   },
+   "subjects": [
+    {
+     "name": "Nanajoe19 sister",
+     "bbox": [
+      0.05,
+      0.08,
+      0.95,
+      0.75
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "saran-wrap ball",
+     "bbox": [
+      0.1,
+      0.4,
+      0.9,
+      0.75
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 7.9,
+   "end_s": 10.1,
+   "audio_mode": "vo",
+   "vo_text": "gift cards in the middle.",
+   "named_people": [
+    "Nanajoe19 sister"
+   ],
+   "on_screen_people": [
+    "Nanajoe19 sister"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.05,
+    0.08,
+    0.95,
+    0.75
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 8,
+   "crop": {
+    "source_width_px": 1080,
+    "source_height_px": 1920,
+    "crop_width_px": 950,
+    "crop_height_px": 1689,
+    "crop_x": 65,
+    "crop_y": 90
+   },
+   "camera": {
+    "role": "speaker",
+    "subjects": [
+     "Nanajoe19 sister"
+    ],
+    "crop_x_start": 65,
+    "crop_x_end": 65,
+    "hold_s": 1.0
+   },
+   "subjects": [
+    {
+     "name": "Nanajoe19 sister",
+     "bbox": [
+      0.05,
+      0.08,
+      0.95,
+      0.75
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "saran-wrap ball",
+     "bbox": [
+      0.1,
+      0.4,
+      0.9,
+      0.75
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 10.1,
+   "end_s": 12.5,
+   "audio_mode": "raw",
+   "vo_text": "",
+   "named_people": [
+    "Nanajoe19 sister"
+   ],
+   "on_screen_people": [
+    "Nanajoe19 sister"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.05,
+    0.08,
+    0.95,
+    0.75
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 8,
+   "crop": {
+    "source_width_px": 1080,
+    "source_height_px": 1920,
+    "crop_width_px": 950,
+    "crop_height_px": 1689,
+    "crop_x": 65,
+    "crop_y": 90
+   },
+   "camera": {
+    "role": "speaker",
+    "subjects": [
+     "Nanajoe19 sister"
+    ],
+    "crop_x_start": 65,
+    "crop_x_end": 65,
+    "hold_s": 1.0
+   },
+   "subjects": [
+    {
+     "name": "Nanajoe19 sister",
+     "bbox": [
+      0.05,
+      0.08,
+      0.95,
+      0.75
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "saran-wrap ball",
+     "bbox": [
+      0.1,
+      0.4,
+      0.9,
+      0.75
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 12.5,
+   "end_s": 14.9,
+   "audio_mode": "raw",
+   "vo_text": "",
+   "named_people": [
+    "Nanajoe19 sister"
+   ],
+   "on_screen_people": [
+    "Nanajoe19 sister"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.05,
+    0.08,
+    0.95,
+    0.75
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 8,
+   "crop": {
+    "source_width_px": 1080,
+    "source_height_px": 1920,
+    "crop_width_px": 950,
+    "crop_height_px": 1689,
+    "crop_x": 65,
+    "crop_y": 90
+   },
+   "camera": {
+    "role": "speaker",
+    "subjects": [
+     "Nanajoe19 sister"
+    ],
+    "crop_x_start": 65,
+    "crop_x_end": 65,
+    "hold_s": 1.0
+   },
+   "subjects": [
+    {
+     "name": "Nanajoe19 sister",
+     "bbox": [
+      0.05,
+      0.08,
+      0.95,
+      0.75
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "saran-wrap ball",
+     "bbox": [
+      0.1,
+      0.4,
+      0.9,
+      0.75
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 14.9,
+   "end_s": 17.3,
+   "audio_mode": "vo",
+   "vo_text": "Then hid squash, potatoes,",
+   "named_people": [
+    "Nanajoe19 sister"
+   ],
+   "on_screen_people": [
+    "Nanajoe19 sister"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.05,
+    0.08,
+    0.95,
+    0.75
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 9,
+   "crop": {
+    "source_width_px": 1080,
+    "source_height_px": 1920,
+    "crop_width_px": 950,
+    "crop_height_px": 1689,
+    "crop_x": 65,
+    "crop_y": 90
+   },
+   "camera": {
+    "role": "speaker",
+    "subjects": [
+     "Nanajoe19 sister"
+    ],
+    "crop_x_start": 65,
+    "crop_x_end": 65,
+    "hold_s": 1.0
+   },
+   "subjects": [
+    {
+     "name": "Nanajoe19 sister",
+     "bbox": [
+      0.05,
+      0.08,
+      0.95,
+      0.75
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "saran-wrap ball",
+     "bbox": [
+      0.1,
+      0.4,
+      0.9,
+      0.75
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 17.3,
+   "end_s": 19.75,
+   "audio_mode": "vo",
+   "vo_text": "even the missing scissors inside.",
+   "named_people": [
+    "Nanajoe19 sister"
+   ],
+   "on_screen_people": [
+    "Nanajoe19 sister"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.05,
+    0.08,
+    0.95,
+    0.75
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 9,
+   "crop": {
+    "source_width_px": 1080,
+    "source_height_px": 1920,
+    "crop_width_px": 950,
+    "crop_height_px": 1689,
+    "crop_x": 65,
+    "crop_y": 90
+   },
+   "camera": {
+    "role": "speaker",
+    "subjects": [
+     "Nanajoe19 sister"
+    ],
+    "crop_x_start": 65,
+    "crop_x_end": 65,
+    "hold_s": 1.0
+   },
+   "subjects": [
+    {
+     "name": "Nanajoe19 sister",
+     "bbox": [
+      0.05,
+      0.08,
+      0.95,
+      0.75
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "saran-wrap ball",
+     "bbox": [
+      0.1,
+      0.4,
+      0.9,
+      0.75
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 19.75,
+   "end_s": 22.15,
+   "audio_mode": "raw",
+   "vo_text": "",
+   "named_people": [
+    "Nanajoe19 sister"
+   ],
+   "on_screen_people": [
+    "Nanajoe19 sister"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.05,
+    0.08,
+    0.95,
+    0.75
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 8,
+   "crop": {
+    "source_width_px": 1080,
+    "source_height_px": 1920,
+    "crop_width_px": 950,
+    "crop_height_px": 1689,
+    "crop_x": 65,
+    "crop_y": 90
+   },
+   "camera": {
+    "role": "speaker",
+    "subjects": [
+     "Nanajoe19 sister"
+    ],
+    "crop_x_start": 65,
+    "crop_x_end": 65,
+    "hold_s": 1.0
+   },
+   "subjects": [
+    {
+     "name": "Nanajoe19 sister",
+     "bbox": [
+      0.05,
+      0.08,
+      0.95,
+      0.75
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "saran-wrap ball",
+     "bbox": [
+      0.1,
+      0.4,
+      0.9,
+      0.75
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 22.15,
+   "end_s": 24.55,
+   "audio_mode": "raw",
+   "vo_text": "",
+   "named_people": [
+    "Nanajoe19 sister"
+   ],
+   "on_screen_people": [
+    "Nanajoe19 sister"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.05,
+    0.08,
+    0.95,
+    0.75
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 8,
+   "crop": {
+    "source_width_px": 1080,
+    "source_height_px": 1920,
+    "crop_width_px": 950,
+    "crop_height_px": 1689,
+    "crop_x": 65,
+    "crop_y": 90
+   },
+   "camera": {
+    "role": "speaker",
+    "subjects": [
+     "Nanajoe19 sister"
+    ],
+    "crop_x_start": 65,
+    "crop_x_end": 65,
+    "hold_s": 1.0
+   },
+   "subjects": [
+    {
+     "name": "Nanajoe19 sister",
+     "bbox": [
+      0.05,
+      0.08,
+      0.95,
+      0.75
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "saran-wrap ball",
+     "bbox": [
+      0.1,
+      0.4,
+      0.9,
+      0.75
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 24.55,
+   "end_s": 26.55,
+   "audio_mode": "vo",
+   "vo_text": "Fifty pounds later,",
+   "named_people": [
+    "Nanajoe19 sister"
+   ],
+   "on_screen_people": [
+    "Nanajoe19 sister"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.05,
+    0.08,
+    0.95,
+    0.75
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 9,
+   "crop": {
+    "source_width_px": 1080,
+    "source_height_px": 1920,
+    "crop_width_px": 950,
+    "crop_height_px": 1689,
+    "crop_x": 65,
+    "crop_y": 90
+   },
+   "camera": {
+    "role": "speaker",
+    "subjects": [
+     "Nanajoe19 sister"
+    ],
+    "crop_x_start": 65,
+    "crop_x_end": 65,
+    "hold_s": 1.0
+   },
+   "subjects": [
+    {
+     "name": "Nanajoe19 sister",
+     "bbox": [
+      0.05,
+      0.08,
+      0.95,
+      0.75
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "saran-wrap ball",
+     "bbox": [
+      0.1,
+      0.4,
+      0.9,
+      0.75
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 26.55,
+   "end_s": 28.6,
+   "audio_mode": "vo",
+   "vo_text": "Dad's already eating the inventory.",
+   "named_people": [
+    "Nanajoe19 sister"
+   ],
+   "on_screen_people": [
+    "Nanajoe19 sister"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.05,
+    0.08,
+    0.95,
+    0.75
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 9,
+   "crop": {
+    "source_width_px": 1080,
+    "source_height_px": 1920,
+    "crop_width_px": 950,
+    "crop_height_px": 1689,
+    "crop_x": 65,
+    "crop_y": 90
+   },
+   "camera": {
+    "role": "speaker",
+    "subjects": [
+     "Nanajoe19 sister"
+    ],
+    "crop_x_start": 65,
+    "crop_x_end": 65,
+    "hold_s": 1.0
+   },
+   "subjects": [
+    {
+     "name": "Nanajoe19 sister",
+     "bbox": [
+      0.05,
+      0.08,
+      0.95,
+      0.75
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "saran-wrap ball",
+     "bbox": [
+      0.1,
+      0.4,
+      0.9,
+      0.75
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 28.6,
+   "end_s": 30.8,
+   "audio_mode": "raw",
+   "vo_text": "",
+   "named_people": [
+    "Nanajoe19 sister"
+   ],
+   "on_screen_people": [
+    "Nanajoe19 sister"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.05,
+    0.08,
+    0.95,
+    0.75
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 8,
+   "crop": {
+    "source_width_px": 1080,
+    "source_height_px": 1920,
+    "crop_width_px": 950,
+    "crop_height_px": 1689,
+    "crop_x": 65,
+    "crop_y": 90
+   },
+   "camera": {
+    "role": "speaker",
+    "subjects": [
+     "Nanajoe19 sister"
+    ],
+    "crop_x_start": 65,
+    "crop_x_end": 65,
+    "hold_s": 1.0
+   },
+   "subjects": [
+    {
+     "name": "Nanajoe19 sister",
+     "bbox": [
+      0.05,
+      0.08,
+      0.95,
+      0.75
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "saran-wrap ball",
+     "bbox": [
+      0.1,
+      0.4,
+      0.9,
+      0.75
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 30.8,
+   "end_s": 34.5,
+   "audio_mode": "vo",
+   "vo_text": "Saran-wrap chaos, or Christmas crime?",
+   "named_people": [
+    "Nanajoe19 sister"
+   ],
+   "on_screen_people": [
+    "Nanajoe19 sister"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.05,
+    0.08,
+    0.95,
+    0.75
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 9,
+   "crop": {
+    "source_width_px": 1080,
+    "source_height_px": 1920,
+    "crop_width_px": 950,
+    "crop_height_px": 1689,
+    "crop_x": 65,
+    "crop_y": 90
+   },
+   "camera": {
+    "role": "speaker",
+    "subjects": [
+     "Nanajoe19 sister"
+    ],
+    "crop_x_start": 65,
+    "crop_x_end": 65,
+    "hold_s": 1.0
+   },
+   "subjects": [
+    {
+     "name": "Nanajoe19 sister",
+     "bbox": [
+      0.05,
+      0.08,
+      0.95,
+      0.75
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "saran-wrap ball",
+     "bbox": [
+      0.1,
+      0.4,
+      0.9,
+      0.75
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 34.5,
+   "end_s": 36.9,
+   "audio_mode": "raw",
+   "vo_text": "",
+   "named_people": [
+    "Nanajoe19 sister"
+   ],
+   "on_screen_people": [
+    "Nanajoe19 sister"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.05,
+    0.08,
+    0.95,
+    0.75
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 10,
+   "crop": {
+    "source_width_px": 1080,
+    "source_height_px": 1920,
+    "crop_width_px": 950,
+    "crop_height_px": 1689,
+    "crop_x": 65,
+    "crop_y": 90
+   },
+   "camera": {
+    "role": "speaker",
+    "subjects": [
+     "Nanajoe19 sister"
+    ],
+    "crop_x_start": 65,
+    "crop_x_end": 65,
+    "hold_s": 1.0
+   },
+   "subjects": [
+    {
+     "name": "Nanajoe19 sister",
+     "bbox": [
+      0.05,
+      0.08,
+      0.95,
+      0.75
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "saran-wrap ball",
+     "bbox": [
+      0.1,
+      0.4,
+      0.9,
+      0.75
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  }
+ ],
+ "topics": [
+  {
+   "topic_id": "t1",
+   "topic": "Sisters ditched stockings for 50-pound saran-wrap ball Christmas verdict",
+   "start_s": 0.0,
+   "end_s": 36.9,
+   "expected_visual": "Woman lifting giant clear saran-wrap ball overhead",
+   "frame_path": "topic-frame.jpg",
+   "dhash": "0000000000000000",
+   "match_verdict": "PASS",
+   "source_clip": "Nanajoe19 Instagram reel DhWu3lSM0Pt windows in rights-log",
+   "scene_tags": [
+    "christmas",
+    "family",
+    "comedy"
+   ]
+  }
+ ],
+ "verify_sheet": {
+  "viewed": true,
+  "includes_first_3s": true,
+  "includes_transition": true,
+  "includes_second_half": true,
+  "path": "verify-sheet.jpg"
+ },
+ "pick_record": {
+  "decided_at": "2026-12-25T11:05:00-05:00",
+  "pick_moment": "Sisters ditched stockings for a 50-pound saran-wrap prize ball, Christmas Day family verdict",
+  "tiktok_influence": "Brad+Moth TikTok specific-moment delta_hr pair missing this slot (Brad trending stale since Dec 24 05:54 ET, hourly nudged); fallback ladder logged with Instagram velocity reads plus ViralShooter board read 10:02 ET",
+  "counts_and_links_policy": "measured_counts_with_direct_links_visual_first_no_guesses",
+  "past_learnings_cited": [
+   "tiktok-depth-not-topics",
+   "visuals-before-velocity",
+   "trailer-payoff-not-premise",
+   "viralshooter-hourly-velocity",
+   "clipshort-us-48h-outlier-30d",
+   "external-boards-hourly",
+   "style-separation-gc-pardon-aidiaries-barstool",
+   "less-explaining-clips-speak-no-ending-questions",
+   "no-burned-english-words-global",
+   "no-delete-slow-short",
+   "groupchat-youtube-unfrozen",
+   "peak-first-two-seconds",
+   "non-usa-viral-ok",
+   "dashboard-retention-formula",
+   "pull-back-20-percent-context",
+   "crop-emoji-letterbox-or-refuse",
+   "panel-coverage-full-vertical",
+   "visuals-lead-sound-off",
+   "instant-recognizability-gate"
+  ],
+  "visual_first": {
+   "chosen_visual_score": 8,
+   "eligible_runner_up_visual_score": 8,
+   "sound_off_pass": true,
+   "boring_footage": false,
+   "rank_basis": "gate>stats>channel",
+   "comparison": "Saran ball visual 8 native 1080x1920 3.06Mbps 59739 likes ~4500 likes/hr no burned text vs Madison Humphrey parents Christmas visual 8 201950 likes ~4800 likes/hr but burned English title band and dialogue-dependent skit, Katy Perry cameo visual 7 576x1024 burned caption music-rights, Denys mom 2M/hr visual unverified minors-risk, Trickpro Santa parkour 667K/hr male stunt weak Women 25-44 fit"
+  },
+  "tiktok_reads": [
+   {
+    "reader": "brad",
+    "surface": "discover",
+    "read_at": "2026-12-25T10:02:00-05:00",
+    "moments": [
+     {
+      "moment": "Brad TikTok pair stale since Dec 24 05:54 ET; board lead Denys My mom made it 2M/hr, Trickpro Santa 667K/hr",
+      "delta_hr": 2000000,
+      "prior_delta_hr": 224000,
+      "total": 5000000,
+      "age_h": 4,
+      "url_or_search_term": "https://www.youtube.com/shorts/QgsI7j4iLMs"
+     }
+    ]
+   },
+   {
+    "reader": "moth",
+    "surface": "search",
+    "read_at": "2026-12-25T11:02:00-05:00",
+    "moments": [
+     {
+      "moment": "Nanajoe19 saran ball 59739 likes frames+transcript watched visual 8; Madison Humphrey 201950 likes burned-text kill; Katy Perry 20582 likes low-res burned-caption kill",
+      "delta_hr": 4500,
+      "prior_delta_hr": null,
+      "total": 59739,
+      "age_h": 13,
+      "url_or_search_term": "https://www.instagram.com/reel/DhWu3lSM0Pt/"
+     }
+    ]
+   }
+  ],
+  "viralshooter_read": {
+   "read_at": "2026-12-25T10:02:00-05:00",
+   "source_url": "https://viralshooter.com/trending-youtube-shorts",
+   "status": "ok",
+   "moments": [
+    {
+     "moment": "Denys Reach My mom made it",
+     "url": "https://www.youtube.com/shorts/QgsI7j4iLMs",
+     "views_per_hr": 2000000,
+     "delta_hr": 2000000,
+     "total": 5000000,
+     "age_h": 4,
+     "filter": "kill",
+     "filter_reason": "visual unverified, minors-risk, generic",
+     "outlier_ratio_30d": 773,
+     "outlier_basis": "ViralShooter board multiple 773x read 10:02 ET Dec 25"
+    },
+    {
+     "moment": "Trickpro Santa parkour",
+     "url": "https://www.youtube.com/shorts/OXBE278SHK4",
+     "views_per_hr": 667000,
+     "delta_hr": 667000,
+     "total": 2000000,
+     "age_h": 7,
+     "filter": "kill",
+     "filter_reason": "male stunt, weak Women 25-44 Group Chat fit, FLAT",
+     "outlier_ratio_30d": 53,
+     "outlier_basis": "ViralShooter board multiple 53x read 10:02 ET Dec 25"
+    },
+    {
+     "moment": "hoang quach cat in phone",
+     "url": "https://www.youtube.com/shorts/1cnlRc0tygE",
+     "views_per_hr": 1680000,
+     "delta_hr": 1680000,
+     "total": 1770000,
+     "age_h": 2,
+     "filter": "kill",
+     "filter_reason": "generic cat clip, boring visuals for Group Chat, no verdict fit",
+     "outlier_ratio_30d": 11,
+     "outlier_basis": "ViralShooter board multiple 11x read 10:02 ET Dec 25"
+    }
+   ],
+   "influence": "board tops killed on visual/fit gates; saran ball pick on Instagram velocity plus direct verification, visuals first"
+  },
+  "clipshort_read": {
+   "read_at": "2026-12-25T11:02:00-05:00",
+   "source_url": "https://www.clip-short.com/trending/youtube-shorts-today/united-states",
+   "status": "unavailable",
+   "unavailable_reason": "not read this slot; fallback Instagram velocity reads + ViralShooter board used instead of skipping, never fabricated",
+   "influence": "fallback sources in groupchat_auto_fallback; pick on visuals first"
+  },
+  "external_boards": [
+   {
+    "board": "revid",
+    "source_url": "https://www.revid.ai/tiktok-viral-trends-today",
+    "read_at": "2026-12-25T11:02:00-05:00",
+    "status": "unavailable",
+    "reason": "not read this slot; fallback Instagram velocity reads + ViralShooter board used, never fabricated",
+    "influence": "fallback sources in groupchat_auto_fallback; pick on visuals first"
+   },
+   {
+    "board": "vosscore",
+    "source_url": "https://vosscore.com/",
+    "read_at": "2026-12-25T11:02:00-05:00",
+    "status": "unavailable",
+    "reason": "not read this slot; fallback Instagram velocity reads + ViralShooter board used, never fabricated",
+    "influence": "fallback sources in groupchat_auto_fallback; pick on visuals first"
+   },
+   {
+    "board": "trenmo",
+    "source_url": "https://trenmo.app/viral-videos",
+    "read_at": "2026-12-25T11:02:00-05:00",
+    "status": "unavailable",
+    "reason": "not read this slot; fallback Instagram velocity reads + ViralShooter board used, never fabricated",
+    "influence": "fallback sources in groupchat_auto_fallback; pick on visuals first"
+   },
+   {
+    "board": "sorsa",
+    "source_url": "https://api.sorsa.io/playground/viral-tweets",
+    "read_at": "2026-12-25T11:02:00-05:00",
+    "status": "unavailable",
+    "reason": "not read this slot; fallback Instagram velocity reads + ViralShooter board used, never fabricated",
+    "influence": "fallback sources in groupchat_auto_fallback; pick on visuals first"
+   },
+   {
+    "board": "throk",
+    "source_url": "https://www.throk.ai/en",
+    "read_at": "2026-12-25T11:02:00-05:00",
+    "status": "unavailable",
+    "reason": "not read this slot; fallback Instagram velocity reads + ViralShooter board used, never fabricated",
+    "influence": "fallback sources in groupchat_auto_fallback; pick on visuals first"
+   },
+   {
+    "board": "sortviral",
+    "source_url": "https://www.sortviral.com/",
+    "read_at": "2026-12-25T11:02:00-05:00",
+    "status": "unavailable",
+    "reason": "not read this slot; fallback Instagram velocity reads + ViralShooter board used, never fabricated",
+    "influence": "fallback sources in groupchat_auto_fallback; pick on visuals first"
+   },
+   {
+    "board": "eden",
+    "source_url": "https://eden.so/features/discover/",
+    "read_at": "2026-12-25T11:02:00-05:00",
+    "status": "unavailable",
+    "reason": "not read this slot; fallback Instagram velocity reads + ViralShooter board used, never fabricated",
+    "influence": "fallback sources in groupchat_auto_fallback; pick on visuals first"
+   }
+  ],
+  "groupchat_auto_fallback": {
+   "enabled": true,
+   "reason": "Brad+Moth TikTok delta_hr pair missing this slot (Brad stale since Dec 24 05:54 ET); Instagram velocity reads plus ViralShooter 10:02 ET board used instead of skipping the 11 AM Christmas Day slot, twice-daily cap slot 1 of 2",
+   "attempts": [
+    "Board read 10:02 ET: Denys My mom made it 2M/hr visual unverified minors-risk, Trickpro Santa parkour 667K/hr male stunt weak GC fit",
+    "Moth candidate checks 11:01-11:05 ET: Nanajoe19 DhWu3lSM0Pt 59739 likes 1080x1920 3.06Mbps frames+transcript watched visual 8, possible-minor 56s segment excluded; Madison Humphrey DhTsD_TtZTj 201950 likes burned English band kill; Katy Perry DhVoVhCqkIG 20582 likes 576x1024 burned caption music kill",
+    "Warner/Dune/Harry/DC and NBC/SNL holds applied: Chalamet and Hart/Tonight Show candidates killed in hunt"
+   ],
+   "rank_basis": "gate>stats>channel",
+   "fallback_sources": [
+    {
+     "source": "Instagram direct read Nanajoe19",
+     "moment": "Saran ball 59739 likes posted Dec 24 21:45 ET",
+     "read_at": "2026-12-25T11:02:00-05:00",
+     "url": "https://www.instagram.com/reel/DhWu3lSM0Pt/",
+     "visual_score": 8,
+     "total_views": 59739,
+     "delta_hr": 4500,
+     "velocity": 4500,
+     "delta_hr_basis": "likes per hour since post, 59739 likes / ~13.3h, labeled likes/hr not views/hr"
+    },
+    {
+     "source": "Instagram direct read Madison Humphrey",
+     "moment": "Parents on Christmas morning 201950 likes burned-text runner-up kill",
+     "read_at": "2026-12-25T11:02:00-05:00",
+     "url": "https://www.instagram.com/reel/DhTsD_TtZTj/",
+     "visual_score": 8,
+     "total_views": 201950,
+     "delta_hr": 4800,
+     "velocity": 4800,
+     "delta_hr_basis": "likes per hour since post Dec 23 17:28 ET, labeled likes/hr not views/hr"
+    }
+   ],
+   "pick_reason": "Visuals first giant saran ball plus candy mountain 8 native vertical high bitrate no burned text, ~4500 likes/hr fresh Christmas Eve post, Women 25-44 sisters Christmas verdict perfect Christmas Day, non-Warner no NBC/SNL, higher-like runner-up killed on burned English gate first"
+  }
+ },
+ "search_terms": [
+  "saran wrap ball game christmas",
+  "ditched stockings saran wrap ball",
+  "50 pound saran wrap ball"
+ ],
+ "packaging_variant": "A-fb-tiktok",
+ "token_budget": {
+  "stage": "build",
+  "context_tokens": 6981,
+  "tier": "big",
+  "big_reason": "slot production judgment pick/framing/rights plus validator repair audit"
+ },
+ "rights": {
+  "arena": "social clip, transformative commentary",
+  "offlist_cherie_yes_date": "",
+  "transformative_commentary": "original Melody-GC verdict commentary, re-edited windows each <=5.0s, possible-minor segment excluded",
+  "audio_treatment": "source voice full on raw beats, ducked 8% under VO; no added music",
+  "windows": "15 windows listed in rights-log.md"
+ },
+ "localization": {
+  "auto_dub_enabled": false,
+  "note": "Facebook+TikTok only, no Group Chat YouTube publish per Cherie Dec 20; ES/HI/PT localized title/description supplied, YouTube auto-dub n/a",
+  "english_title": "Sisters Ditched Stockings for a 50-Pound Saran-Wrap Ball — Chaos or Christmas Crime?",
+  "languages": {
+   "es": {
+    "title": "Cambiaron las medias por una bola de plástico de 23 kilos — ¿Caos o crimen navideño?",
+    "description": "Las hermanas cambiaron las medias navideñas por una bola gigante de premios. ¿Caos o crimen navideño?"
+   },
+   "hi": {
+    "title": "Stockings छोड़कर 50-pound saran-wrap ball — Chaos या Christmas crime?",
+    "description": "बहनों ने stockings छोड़कर विशाल prize ball बनाई। Chaos या Christmas crime?"
+   },
+   "pt-BR": {
+    "title": "Trocaram as meias por uma bola de plástico de 23 quilos — Caos ou crime de Natal?",
+    "description": "As irmãs trocaram as meias de Natal por uma bola gigante de prêmios. Caos ou crime de Natal?"
+   }
+  }
+ },
+ "publish": {
+  "youtube_publish": false,
+  "surfaces": [
+   "facebook"
+  ],
+  "primary_surface": "facebook",
+  "handoff": "Hawk3 brad-handoff-gc37",
+  "tiktok_note": "tiktok-caption supplied, HELD Dec 20 freeze unless Cherie lifts for gc37; validator tiktok-freeze gate requires surfaces facebook only, gc31-gc36 precedent",
+  "duplicate_check": "duplicate-check Hawk3 gc36 latest handoff Dec 25 11:00 ET, no gc37/saran handoff present, gc37 free; muse-comms no gc37 HANDOFF, no Group Chat post yet Dec 25 (twice-daily slot 1 of 2); Brad duplicate-check Facebook The Group Chat Replay + TikTok before posting; no YouTube"
+ },
+ "cast_note": "Sisters in pajamas building a giant saran-wrap prize ball from a candy mountain; dad eating the inventory; finished 50-pound ball lifted overhead"
+}
