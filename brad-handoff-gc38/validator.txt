@@ -1,0 +1,34 @@
+FAIL [package] missing description.txt
+WARN [title] no number in title (number+famous face+curiosity gap)
+WARN [title] thumbnail subject 'Nanajoe19 sister with giant saran ball' not named in title
+WARN [thumbnail] channel colour strip not detected at top
+WARN [thumbnail] no face-detector on box: subject identity = manifest attestation + verify-sheet visual check (must be viewed, not assumed)
+FAIL [thumbnail] 70/30 pixel gate: panel split 1.000 != 0.70+-0.02 (70% sharp top / 30% blurred letterbox) (measured {'size': [1080, 1920], 'split': 1.0, 'split_score': 9.7, 'upper_grad': 9.74, 'lower_grad': 5.96, 'blur_ratio': 0.611, 'lower_mean': 65.0, 'lower_var': 3101.3, 'lower_p90': 142.3, 'headline_bbox': [0.05185185185185185, 0.7, 0.8740740740740741, 0.9979166666666667], 'pill_red_frac': 0.0, 'dash': False, 'ocr': None})
+FAIL [thumbnail] 70/30 pixel gate: lower panel not blurred (blur_ratio 0.611) — sharp image/gradient behind headline (measured {'size': [1080, 1920], 'split': 1.0, 'split_score': 9.7, 'upper_grad': 9.74, 'lower_grad': 5.96, 'blur_ratio': 0.611, 'lower_mean': 65.0, 'lower_var': 3101.3, 'lower_p90': 142.3, 'headline_bbox': [0.05185185185185185, 0.7, 0.8740740740740741, 0.9979166666666667], 'pill_red_frac': 0.0, 'dash': False, 'ocr': None})
+WARN [visuals] soft frames at frac [0.5]
+FAIL [rights] no source URL in rights-log
+WARN [rights] no transformative-commentary note
+WARN [script] no RAW AUDIO highlight beat marked (highlights formula)
+FAIL [narration_breathing] segments[11] span 26.55-28.6s invalid for 27.733333s master — narration cannot cover the whole video; let original clip sound/voices breathe some scenes (Cherie Dec 18 22:14 ET)
+FAIL [dashboard_retention] quotable_final_line not found in script — final line must actually be spoken [dashboard-retention-formula Dec 19 2026]
+FAIL [burned_words] No OCR backend installed (neither tesseract nor rapidocr_onnxruntime) — burned-words gate cannot pass on attestation; run bash tools/autopilot/setup_vm.sh
+FAIL [payoff] payoff_fact is not in the script (<2 of its new content words appear) — the interesting fact must be spoken/shown, not just attested in the manifest
+FAIL [first-split-second] hook_transcript.json missing — run first_split_second_gate.py --make-transcript MASTER (faster-whisper word timestamps, first 3.5s); phrase completeness is measured, never attested
+FAIL [video-framing] segments[3] 7.9-10.1s: top banner height 0.09 (pixel-measured) — banner eats the action
+FAIL [video-framing] segments[3] 7.9-10.1s: subject 'Nanajoe19 sister' bbox top 0.08 under measured top banner 0.09
+FAIL [video-framing] segments[5] 12.5-14.9s: bottom banner/letterbox height 0.25 > 0.05 of canvas (pixel-measured sampled frame) — banner eats the action
+FAIL [video-framing] segments[6] 14.9-17.3s: bottom banner/letterbox height 0.14 > 0.05 of canvas (pixel-measured sampled frame) — banner eats the action
+FAIL [video-framing] segments[7] 17.3-19.75s: top banner height 0.10 (pixel-measured) — banner eats the action
+FAIL [video-framing] segments[7] 17.3-19.75s: subject 'Nanajoe19 sister' bbox top 0.08 under measured top banner 0.10
+FAIL [video-framing] segments[11] 26.55-28.6s: bottom banner/letterbox height 0.50 > 0.05 of canvas (pixel-measured sampled frame) — banner eats the action
+FAIL [video-framing] segments[11] 26.55-28.6s: top banner height 0.30 (pixel-measured) — banner eats the action
+FAIL [video-framing] segments[11] 26.55-28.6s: horizontal split-screen seam at y=0.28 (pixel-measured sampled frame) — single scene only, no split-screen in video
+FAIL [video-framing] segments[11] 26.55-28.6s: horizontal split-screen seam at y=0.40 (pixel-measured sampled frame) — single scene only, no split-screen in video
+FAIL [video-framing] segments[11] 26.55-28.6s: subject 'Nanajoe19 sister' bbox bottom 0.75 under measured banner top 0.50 — banner covering subject/action
+FAIL [video-framing] segments[11] 26.55-28.6s: subject 'Nanajoe19 sister' bbox top 0.08 under measured top banner 0.30
+FAIL [video-framing] segments[11] 26.55-28.6s: action_object 'saran-wrap ball' bbox bottom 0.75 under measured banner top 0.50 — banner covering subject/action
+FAIL [topic_clip_match] topics[0] missing extracted frame file 'topic-frame.jpg'
+FAIL [thumbnail_7030] panel split 1.000 != 0.70+-0.02 (70% sharp top / 30% blurred letterbox) | Rule: Shorts thumbnail = literal screenshot, ~70% sharp subject over ~30% mid-opaque blurred mirror, headline left white/yellow, no pill/kicker/playlist/VIRAL MOMENT/yellow line, no stretching, subject unblocked. (Cherie Dec 20-21 2026 thumbnail style re-lock)
+FAIL [thumbnail_7030] lower panel not blurred (blur_ratio 0.611) — sharp image/gradient behind headline | Rule: Shorts thumbnail = literal screenshot, ~70% sharp subject over ~30% mid-opaque blurred mirror, headline left white/yellow, no pill/kicker/playlist/VIRAL MOMENT/yellow line, no stretching, subject unblocked. (Cherie Dec 20-21 2026 thumbnail style re-lock)
+FAIL [verify] no verify sheet — run make_verify_sheet.py and VIEW it (faces clear, subject close, caption placement)
+FAIL gc38 (26 fail, 7 warn, 25 pass)
