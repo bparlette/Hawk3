@@ -42,3 +42,17 @@ cd tasking/loop-recreate-unique-2026-12-25/neon
 ## Character Swap Proofs
 - **Style 01 (`01-grid-hole-zoom-anomaly/swap_proof_3packs.jpg`):** `design_matte` (`cubie`) vs `chrome_studio` (`cubie`) vs `none` — identical 9× Euclidean fractal grid, timing, audio (`31/31`, `85->85`), and seam.
 - **Style 08 (`08-water-funnel-morph/swap_proof_3packs.jpg`):** `design_matte` (`nib`) vs `chrome_studio` (`nib`) vs `none` — identical 3-funnel water physics, bust-through-bottom camera-follow loop, and pentatonic plinks (`28/28`, `79->79`).
+
+## Three.js 3D Depth Rebuilds (Shared jsDelivr CDN v0.170.0 — Never Inlined)
+
+Rebuilt **Styles 10, 14, and 01** in real Three.js WebGL (`three/render_three.mjs`, `three/packs3d.mjs`, `three/run_three_style.py`, auto-dispatched by `./press --style <10|14|01>`) with real 3D geometry, `RoomEnvironment` IBL reflections, `PCFSoftShadowMap` shadows, foreground occlusion parallax, GPU `BokehPass` depth of field, subtle `UnrealBloomPass`, and exact frame-wrap loop geography (`F_{N+1} == F_1`).
+
+| # | Folder | Paired Source | Sim % | Size (MB) | LUFS / Peak | Notes (First→Final) | Seam RMSE / Wrap RMSE / VR / Stalls | Commit |
+|---|---|---|---:|---:|---|---|---|---|
+| 10 | `10-crowd-anomaly-reaction/` | https://www.youtube.com/shorts/AoQE5Nk1Q0U | 87% | 4.550 | -14.8 / -1.4 dB | `25/25 (85->85)` | `24.72` / `4.05` / `1.066x` / `0` | `a2b4dde` |
+| 14 | `14-dice-slot-steal-flip/` | https://www.youtube.com/shorts/svM8Ie0LrSM | 88% | 4.339 | -14.7 / -1.2 dB | `20/20 (80->80)` | `12.58` / `2.90` / `1.272x` / `0` | `4d14608` |
+| 01 | `01-grid-hole-zoom-anomaly/` | https://www.youtube.com/shorts/mx_89Vcytag | 88% | 5.739 | -14.8 / -1.6 dB | `31/31 (85->85)` | `13.88` / `4.36` / `0.936x` / `0` | `fd75ffe` |
+
+- **3D Character Swap Proofs (`design_matte` / `chrome_studio` / `none`):**
+  - Style 10 (`0393a30`): `10-crowd-anomaly-reaction/swap_proof_3packs.jpg`
+  - Style 01 (`68b6eee`): `01-grid-hole-zoom-anomaly/swap_proof_3packs.jpg`
