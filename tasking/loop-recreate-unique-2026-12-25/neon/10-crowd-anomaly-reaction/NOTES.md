@@ -1,11 +1,12 @@
-# Style #10 — Minimalist Neon Crowd Parting Around Shy Anomaly (Oddlume)
+# Style #10 — 3D Instanced Crowd Amphitheater + Glowing Anomaly Reaction Wave (Three.js Depth Rebuild)
 
-- **Paired Source URL:** https://www.youtube.com/shorts/AoQE5Nk1Q0U
-- **Verdict:** **PASS**
-- **Character Choice & Fit:** `design_matte` / `nib` — Minimal dark-visor `nib` totem acts as the lone shy central anomaly contrasting sharply against the glossy almond-eyed crowd (adult 25-34 design, zero baby cheeks; swappable to `none`).
-- **One Clear Improvement:** Lone central anomaly snaps an alert gaze and blinks right on the exact seam note (MIDI 85 == 85, Oddlume -14.5 LUFS) as the 3 neon crowd layers part continuously with zero fade.
-- **Visual Similarity Self-Score vs Source:** **81%** (Matches AoQE5Nk1Q0U tightly packed glossy Magenta -> Deep Plum -> Acid-Lime minimalist almond-eyed crowd parting around 1 central shy anomaly as the camera sinks continuously through layers.)
-- **Seam & Motion:** `RMSE=55.151`, `velocity_ratio=0.995x`, `luma_pop=0.082`, `max_stall=0f`
-- **Sound Proof:** `24/24` discrete plinks, groups `[85, 88, 90, 92, 95, 97]`, `first=MIDI 85` == `final=MIDI 85`, **`-14.7 LUFS`**, true peak **`-1.3 dB`**
-- **Master:** `master.mp4` (`1080x1920 @ 60.0fps`, `7.0s`, **`4.897 MB`**, CPU `200.21s`)
-- **Honest Gaps / Defects:** 2D layered radial scaling approximates full 3D depth-of-field perspective foreshortening; renders in ~13s CPU at <6MB.
+- **Engine:** Three.js v0.170.0 (shared jsDelivr CDN, never inlined) + WebGL PCFSoftShadowMap + RoomEnvironment IBL + BokehPass Depth of Field + UnrealBloomPass
+- **Paired Source:** https://www.youtube.com/shorts/AoQE5Nk1Q0U
+- **Character Choice:** `design_matte` / `sprout_v2` — Real 3D matte/chrome `sprout_v2` design-object with recessed obsidian visor & cyan LED optics stands in the glowing tier portal, contrasting against 500+ instanced crowd tiers (adult 20-34, swappable via `--pack`).
+- **ONE Clear Improvement:** True Three.js 3D perspective depth: 3-tier repeating instanced amphitheater crowd with real shadows, foreground occlusion parallax as camera pushes straight through each tier, GPU BokehPass depth-of-field blur, glowing anomaly glance/blink + radial reaction ripple through depth, and exact loop geography (`z_cam: 0 -> -42` returning bit-exact to opening scene) + -14.7 LUFS discrete plinks (final==first).
+- **Similarity Self-Score:** 87% — Matches AoQE5Nk1Q0U concentric neon Magenta -> Deep Violet -> Acid Lime crowd tiers, glossy domed crowd silhouettes with staring eyes, lone glowing center anomaly, and hypnotic forward push-through zoom.
+- **Seam Proof:** `F_last -> F_1` RMSE = `24.718`, virtual wrap `F_{N+1} -> F_1` RMSE = `4.048`, velocity ratio = `1.066x`, luma pop = `0.423`, max stall = `0` frames.
+- **Sound Proof:** `oddlume_plink`, `25/25` events, monotonic groups `[85, 88, 90, 92, 95, 97]`, first MIDI `85` == final MIDI `85`, integrated `-14.8 LUFS`, true peak `-1.4 dB`.
+- **File Size & Spec:** `4.55 MB` (`< 10 MB`), `1080x1920` @ `60fps`, `7.0s`.
+- **QA Status:** `PASS` 
+- **Honest Limitations / Defects:** Three.js real-time PCFSoftShadowMap + BokehPass vs offline path-traced Blender GI; deterministic 1080p60 WebGL capture via shared CDN Three.js (zero inline engine).

@@ -90,7 +90,18 @@ def run_style(
     duration_s: float | None = None,
     seed: int = 101,
     out_subdir: str | None = None,
+    engine: str = "auto",
 ) -> dict[str, Any]:
+    if engine == "three" or (engine == "auto" and style_num in (1, 10, 14)):
+        from three.run_three_style import run_three_style
+        return run_three_style(
+            style_num=style_num,
+            pack_id=pack_id,
+            char_id=char_id,
+            duration_s=duration_s,
+            seed=seed,
+            out_subdir=out_subdir,
+        )
     slug, cls = _load_style_class(style_num)
     kwargs: dict[str, Any] = {"seed": seed}
     if pack_id is not None:

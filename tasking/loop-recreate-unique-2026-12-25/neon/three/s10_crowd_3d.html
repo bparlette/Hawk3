@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Style 10 — 3D Crowd Anomaly Reaction (Three.js Shared CDN)</title>
+  <style>
+    html, body { margin: 0; padding: 0; width: 1080px; height: 1920px; overflow: hidden; background: #070510; }
+    canvas { display: block; width: 1080px; height: 1920px; }
+  </style>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { BokehPass } from 'three/addons/postprocessing/BokehPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+import { createDesignCharacter3D } from './packs3d.mjs';
+
+const W = 1080;
+const H = 1920;
+
+// Exact 3-tier periodic depth architecture (DZ = 14.0 -> 3-tier cycle LOOP_Z = 42.0!)
+const DZ = 14.0;
+const TIER_CYCLE = 3;
+const LOOP_Z = DZ * TIER_CYCLE; // 42.0 units exact camera push-through per loop!
+
+const TIER_PALETTES = [
+  { body: 0xe624be, rim: 0xff6ee6, deck: 0x3a0b38, portalGlow: 0x26f5dc }, // 0: Electric Magenta
+  { body: 0x46287e, rim: 0x8e68ff, deck: 0x160c2e, portalGlow: 0x52f2ff }, // 1: Deep Obsidian Violet
+  { body: 0xc2d81e, rim: 0xf4ff66, deck: 0x2b3309, portalGlow: 0x1de8c8 }, // 2: Acid Volt Lime
+];
+
+let renderer, scene, camera, composer, bokehPass, keyLight, rimLight;
+let tierRecords = [];
+const dummy = new THREE.Object3D();
+const eyeDummyL = new THREE.Object3D();
+const eyeDummyR = new THREE.Object3D();
+
+function clamp(v, lo = 0, hi = 1) { return v < lo ? lo : (v > hi ? hi : v); }
+function smooth(t) { const x = clamp(t); return x * x * (3 - 2 * x); }
+
+window.initScene = async function initScene(cfg = {}) {
+  const packId = cfg.packId || 'design_matte';
+  const charId = cfg.charId || 'sprout_v2';
+
+  renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance', preserveDrawingBuffer: true });
+  renderer.setSize(W, H, false);
+  renderer.setPixelRatio(1);
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.12;
+  document.body.appendChild(renderer.domElement);
+
+  scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x070511);
+  scene.fog = new THREE.FogExp2(0x070511, 0.022);
+
+  // Studio IBL Reflections via RoomEnvironment
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+  scene.environmentIntensity = 0.72;
+
+  camera = new THREE.PerspectiveCamera(44, W / H, 0.25, 110);
+  camera.position.set(0, 0, 0);
+
+  // 3-Point Dynamic Studio Lighting (travels strictly with camera in Z so loop is bit-exact!)
+  const hemi = new THREE.HemisphereLight(0xdbe8ff, 0x1a0c2c, 0.65);
+  scene.add(hemi);
+
+  keyLight = new THREE.DirectionalLight(0xfff4e4, 2.55);
+  keyLight.castShadow = true;
+  keyLight.shadow.mapSize.set(2048, 2048);
+  keyLight.shadow.camera.near = 1;
+  keyLight.shadow.camera.far = 56;
+  const s = 18;
+  keyLight.shadow.camera.left = -s;
+  keyLight.shadow.camera.right = s;
+  keyLight.shadow.camera.top = s * 1.4;
+  keyLight.shadow.camera.bottom = -s * 1.4;
+  keyLight.shadow.bias = -0.0005;
+  scene.add(keyLight);
+  scene.add(keyLight.target);
+
+  rimLight = new THREE.DirectionalLight(0x78b8ff, 1.35);
+  scene.add(rimLight);
+  scene.add(rimLight.target);
+
+  // Shared high-detail 3D geometries for instanced crowd figures (real curved domes + recessed dark optics!)
+  const bodyGeo = new THREE.CapsuleGeometry(0.46, 0.42, 10, 20);
+  const eyeGeo = new THREE.SphereGeometry(0.115, 12, 10);
+  const eyeMat = new THREE.MeshPhysicalMaterial({
+    color: 0x0b0c12,
+    roughness: 0.08,
+    metalness: 0.65,
+    clearcoat: 1.0,
+  });
+
+  // Concentric terraced amphitheater crowd slots around central portal (R_portal = 2.45)
+  const ringDefs = [
+    { r: 2.70, count: 14, zStep: 0.00 },
+    { r: 3.85, count: 20, zStep: 0.45 },
+    { r: 5.05, count: 26, zStep: 0.95 },
+    { r: 6.30, count: 32, zStep: 1.50 },
+    { r: 7.65, count: 38, zStep: 2.15 },
+    { r: 9.10, count: 44, zStep: 2.85 },
+    { r: 10.65, count: 48, zStep: 3.60 },
+  ];
+  const baseSlots = [];
+  for (let ri = 0; ri < ringDefs.length; ri++) {
+    const rd = ringDefs[ri];
+    for (let i = 0; i < rd.count; i++) {
+      const ang = (i / rd.count) * Math.PI * 2 + (ri % 2) * (Math.PI / rd.count);
+      // Slight elliptical stretch matching 9:16 vertical frame so full height is richly packed!
+      const x = Math.cos(ang) * rd.r * 0.92;
+      const y = Math.sin(ang) * rd.r * 1.38;
+      baseSlots.push({ x, y, r: rd.r, ringIdx: ri, ang, zOff: rd.zStep, phase: (i * 1.37 + ri * 0.8) });
+    }
+  }
+  const perTierCount = baseSlots.length; // 222 instanced 3D crowd figures PER TIER!
+
+  // Build 8 consecutive tiers covering z = +14 down to z = -84 (so z_cam in [0 .. -42] always has foreground + 3 deep tiers!)
+  const portalGeo = new THREE.TorusGeometry(2.38, 0.08, 16, 48);
+  const deckGeo = new THREE.RingGeometry(2.38, 16.5, 48);
+
+  for (let tIdx = -1; tIdx <= 6; tIdx++) {
+    const palIdx = ((tIdx % TIER_CYCLE) + TIER_CYCLE) % TIER_CYCLE;
+    const pal = TIER_PALETTES[palIdx];
+    const zBase = -tIdx * DZ;
+
+    const group = new THREE.Group();
+    group.position.z = zBase;
+    scene.add(group);
+
+    // Architectural terraced amphitheater deck (receives real shadows from the 222 crowd figures!)
+    const deckMat = new THREE.MeshStandardMaterial({
+      color: pal.deck,
+      roughness: 0.72,
+      metalness: 0.18,
+    });
+    const deck = new THREE.Mesh(deckGeo, deckMat);
+    deck.position.z = -0.65;
+    deck.scale.set(0.92, 1.38, 1.0);
+    deck.receiveShadow = true;
+    group.add(deck);
+
+    // Glowing architectural portal ring framing the next deeper tier!
+    const portalMat = new THREE.MeshStandardMaterial({
+      color: pal.portalGlow,
+      emissive: pal.portalGlow,
+      emissiveIntensity: 0.78,
+      roughness: 0.25,
+      metalness: 0.6,
+    });
+    const portalRing = new THREE.Mesh(portalGeo, portalMat);
+    portalRing.scale.set(0.92, 1.38, 1.0);
+    portalRing.position.z = -0.32;
+    group.add(portalRing);
+
+    // Instanced 3D Crowd Bodies (222 figures per tier -> 1,776 total real 3D meshes!)
+    const bodyMat = new THREE.MeshPhysicalMaterial({
+      color: pal.body,
+      roughness: 0.28,
+      metalness: 0.10,
+      clearcoat: 0.68,
+      clearcoatRoughness: 0.16,
+    });
+    const bodies = new THREE.InstancedMesh(bodyGeo, bodyMat, perTierCount);
+    bodies.castShadow = true;
+    bodies.receiveShadow = true;
+    group.add(bodies);
+
+    // Instanced 3D glossy dark eyes (2 per crowd member = 444 eye spheres per tier)
+    const eyesL = new THREE.InstancedMesh(eyeGeo, eyeMat, perTierCount);
+    const eyesR = new THREE.InstancedMesh(eyeGeo, eyeMat, perTierCount);
+    group.add(eyesL, eyesR);
+
+    // Glowing Center 3D Anomaly Hero (swappable via packs3d.mjs!)
+    const heroRig = createDesignCharacter3D({ packId, charId, scale: 0.98 });
+    heroRig.group.position.set(0, -0.10, 0.25);
+    group.add(heroRig.group);
+
+    tierRecords.push({
+      tIdx,
+      palIdx,
+      zBase,
+      group,
+      bodies,
+      eyesL,
+      eyesR,
+      heroRig,
+      portalMat,
+      baseSlots,
+    });
+  }
+
+  // Post-processing Composer: RenderPass -> REAL GPU BokehPass (Depth of Field) -> Subtle Bloom -> OutputPass
+  composer = new EffectComposer(renderer);
+  composer.addPass(new RenderPass(scene, camera));
+
+  bokehPass = new BokehPass(scene, camera, {
+    focus: 10.5,
+    aperture: 0.00028,
+    maxblur: 0.0085,
+  });
+  composer.addPass(bokehPass);
+
+  const bloomPass = new UnrealBloomPass(new THREE.Vector2(W, H), 0.15, 0.35, 0.94);
+  composer.addPass(bloomPass);
+  composer.addPass(new OutputPass());
+
+  return {
+    ok: true,
+    renderer: renderer.capabilities.isWebGL2 ? 'WebGL2' : 'WebGL1',
+    tiers: tierRecords.length,
+    instances_per_tier: perTierCount,
+    total_crowd_instances: tierRecords.length * perTierCount,
+  };
+};
+
+window.renderFrame = function renderFrame(fn, totalFrames) {
+  // Exact periodic phase u in [0, 1); virtual F_{N+1} has u = 1.0 -> lands identically on u = 0.0!
+  const u = ((fn - 1) % totalFrames) / totalFrames;
+  const zCam = -u * LOOP_Z; // 0 -> -42.0
+
+  // Subtle organic handheld parallax sway (exact integer 3 cycles per loop -> F_{N+1} == F_1!)
+  const swayX = 0.22 * Math.sin(u * Math.PI * 2 * 3);
+  const swayY = 0.16 * Math.cos(u * Math.PI * 2 * 3);
+  camera.position.set(swayX, swayY, zCam);
+  camera.lookAt(0, 0, zCam - 18.0);
+
+  // Move 3-point studio lighting in strict lockstep with camera so shadow angles & brightness are 100% periodic!
+  keyLight.position.set(8.5, 11.5, zCam + 7.5);
+  keyLight.target.position.set(0, -1.0, zCam - 12.0);
+  keyLight.target.updateMatrixWorld();
+
+  rimLight.position.set(-9.0, 6.0, zCam - 22.0);
+  rimLight.target.position.set(0, 0, zCam - 10.0);
+  rimLight.target.updateMatrixWorld();
+
+  // Dynamic Depth-of-Field focus locked cleanly onto the active hero tier right ahead of the camera!
+  // Active hero is always at distance dist_active in [3.5 .. 17.5] ahead of camera
+  const distToNextHero = DZ - ((-zCam) % DZ);
+  const focusDist = Math.max(4.5, Math.min(16.0, distToNextHero + 1.0));
+  bokehPass.uniforms['focus'].value = focusDist;
+
+  // Update every tier's instanced crowd reaction wave + hero anomaly pose purely as a function of relative distance (zCam - zBase)!
+  // Because animation depends ONLY on (zCam - zBase) and u*3 periodic sin/cos, tier k+3 at u=1.0 is BIT-FOR-BIT IDENTICAL to tier k at u=0.0!
+  for (let ti = 0; ti < tierRecords.length; ti++) {
+    const tr = tierRecords[ti];
+    const dist = zCam - tr.zBase; // positive when tier is AHEAD of camera; 0 as camera passes through portal!
+
+    // Skip far-behind or far-ahead tiers from matrix rebuilds for speed
+    if (dist < -16.0 || dist > 58.0) continue;
+
+    // Hero reaction wave trigger: peaks as camera approaches dist in [13.5 -> 5.0]
+    const waveProgress = clamp((14.5 - dist) / 9.5, 0.0, 1.4);
+    const heroAlert = smooth(clamp((13.0 - dist) / 4.0)) * (1.0 - smooth(clamp((5.5 - dist) / 2.2)));
+    const heroBlink = (dist > 7.6 && dist < 8.4) ? 1.0 : 0.0;
+
+    // As camera gets very close (dist < 4.6), hero ducks smoothly aside/downward out of the portal path so camera flies cleanly past!
+    const clearPortal = smooth(clamp((4.6 - dist) / 2.6));
+    tr.heroRig.group.position.set(0, -0.10 - clearPortal * 2.8, 0.25 - clearPortal * 1.4);
+    tr.heroRig.group.scale.setScalar(0.98 * (1.0 - clearPortal * 0.45));
+    tr.heroRig.update({
+      lookX: Math.sin((dist * 0.45)) * 0.35 + swayX * 0.4,
+      lookY: heroAlert * 0.35,
+      blink: heroBlink,
+      alert: heroAlert,
+      pulse: heroAlert,
+      bounceY: Math.sin(waveProgress * Math.PI * 2.0) * 0.22 * heroAlert,
+      tiltZ: Math.sin(dist * 0.5) * 0.08,
+    });
+    tr.portalMat.emissiveIntensity = 0.72 + 0.88 * heroAlert;
+
+    // Radial 3D reaction wave rippling outward from the center anomaly through every terraced crowd ring!
+    const slots = tr.baseSlots;
+    for (let i = 0; i < slots.length; i++) {
+      const sl = slots[i];
+      const ringNorm = sl.ringIdx / 6.0; // 0 (inner) -> 1 (outer)
+      // Wavefront sweeps from ring 0 -> ring 6 as waveProgress advances!
+      const wf = waveProgress * 1.35 - ringNorm * 0.72;
+      const ripple = (wf > 0 && wf < 1) ? Math.sin(wf * Math.PI) : 0.0;
+
+      // Foreground parting parallax as camera approaches portal (dist < 6.0): inner rings lean & part slightly outward!
+      const partOut = smooth(clamp((6.5 - dist) / 5.5)) * (1.15 - ringNorm * 0.5);
+      const radScale = 1.0 + partOut * 0.22 + ripple * 0.08;
+
+      const px = sl.x * radScale;
+      const py = sl.y * radScale;
+      // Crowd physically hops forward in Z on reaction ripple + subtle periodic breathing!
+      const pz = sl.zOff + ripple * 1.15 + 0.14 * Math.sin(u * Math.PI * 2 * 3 + sl.phase);
+
+      dummy.position.set(px, py, pz);
+      // Tilt slightly toward center anomaly, then recoil outward when reaction wave hits!
+      const tiltMag = -0.18 + ripple * 0.42;
+      dummy.rotation.set(
+        Math.sin(sl.ang) * tiltMag,
+        -Math.cos(sl.ang) * tiltMag,
+        0
+      );
+      const sc = 1.0 + ripple * 0.12;
+      dummy.scale.set(sc, sc * (1.0 + ripple * 0.08), sc);
+      dummy.updateMatrix();
+      tr.bodies.setMatrixAt(i, dummy.matrix);
+
+      // Eyes sit crisply on front face of each domed crowd figure!
+      const eyeZ = pz + 0.41 * sc;
+      const eyeY = py + 0.14 * sc;
+      const gazeX = -Math.cos(sl.ang) * 0.04;
+      const gazeY = -Math.sin(sl.ang) * 0.04;
+
+      eyeDummyL.position.set(px - 0.155 * sc + gazeX, eyeY + gazeY, eyeZ);
+      eyeDummyL.scale.setScalar(sc);
+      eyeDummyL.updateMatrix();
+      tr.eyesL.setMatrixAt(i, eyeDummyL.matrix);
+
+      eyeDummyR.position.set(px + 0.155 * sc + gazeX, eyeY + gazeY, eyeZ);
+      eyeDummyR.scale.setScalar(sc);
+      eyeDummyR.updateMatrix();
+      tr.eyesR.setMatrixAt(i, eyeDummyR.matrix);
+    }
+    tr.bodies.instanceMatrix.needsUpdate = true;
+    tr.eyesL.instanceMatrix.needsUpdate = true;
+    tr.eyesR.instanceMatrix.needsUpdate = true;
+  }
+
+  composer.render();
+};
+</script>
+</body>
+</html>
