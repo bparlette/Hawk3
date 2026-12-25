@@ -1,0 +1,39 @@
+{
+  "pass": true,
+  "fails": [],
+  "engine": "threejs_cdn_webgl_metal",
+  "width": 1080,
+  "height": 1920,
+  "fps": "60/1",
+  "total_frames": 420,
+  "duration_s": 7.0,
+  "size_mb": 4.536,
+  "mp4_lufs": -14.8,
+  "mp4_true_peak_db": -1.4,
+  "seam_rmse": 25.161,
+  "wrap_exact_rmse": 4.393,
+  "median_neighbor_rmse": 23.049,
+  "velocity_ratio": 1.092,
+  "luma_pop": 0.739,
+  "max_stall_frames": 0,
+  "render_seconds": 45.8,
+  "audio": {
+    "timbre": "oddlume_plink",
+    "event_count": 25,
+    "note_count": 25,
+    "first_midi": 85,
+    "final_midi": 85,
+    "unique_pitch_groups": [
+      85,
+      88,
+      90,
+      92,
+      95,
+      97
+    ],
+    "pitch_groups_monotonic": true,
+    "final_equals_first": true,
+    "integrated_lufs": -14.8,
+    "true_peak_db": -1.2
+  }
+}
