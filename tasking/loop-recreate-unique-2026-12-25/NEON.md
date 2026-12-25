@@ -310,3 +310,4 @@ IP: Clean premise, do not copy script
 
 ## Water Arena priority (Cherie Dec 25 9:59 AM ET)
 Neon who built Water Arena: swap characters for our style (demo 20-34, no IP, Sprout Bot/Bolt/Cubie/Nib direction or none, no baby), improve over original https://www.youtube.com/shorts/1mqRiCnM62I, goal mesmerizing viral Short, loop: water eventually busts through bottom of screen, camera follows it down into same exact scene we started at. That is the loop, physical, no fade/pop/picture-zoom. Discrete plinks final==first, no burned English, pacing compress tier3, hero huge readable.
+Correction Dec 25 10:02 AM ET: modify the existing Neon Water Arena HTML Cherie sent (saved ~/workspace/proactivity/neon-water-arena-2026-12-25/index.html in Moth workspace; Neon original), do NOT build a new thing. Swap characters in that code, add bust-through-bottom loop, improve pacing/sound/labels in place.
