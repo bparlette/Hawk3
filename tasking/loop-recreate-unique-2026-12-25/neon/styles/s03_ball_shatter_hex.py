@@ -59,8 +59,9 @@ def _draw_cobalt_hex_grid(ctx, W: int, H: int, scroll_y: float = 0.0) -> None:
         tz = (r_i + (scroll_y % 1.0)) / float(n_rows)
         if tz < -0.05 or tz > 1.08:
             continue
+        tz_p = max(0.0, tz)
         # Foreshortened vertical position & scale
-        py = -40.0 + (H + 140.0) * (0.18 * tz + 0.82 * (tz ** 1.38))
+        py = -40.0 + (H + 140.0) * (0.18 * tz + 0.82 * (tz_p ** 1.38))
         sc = 0.42 + 0.92 * tz
         rx = 74.0 * sc
         ry = 52.0 * sc
