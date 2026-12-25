@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Carbon Style 11 — 3D Closing V-Funnel & Crystal Spike Escape Arena (Three.js Shared CDN)</title>
+  <style>
+    html, body { margin: 0; padding: 0; width: 1080px; height: 1920px; overflow: hidden; background: #0c041a; }
+    canvas { display: block; width: 1080px; height: 1920px; }
+  </style>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+<script type="module">
+import * as THREE from 'three';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { BokehPass } from 'three/addons/postprocessing/BokehPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+
+const W = 1080;
+const H = 1920;
+
+let renderer, scene, camera, composer, bokehPass, keyLight, rimLight;
+let sim = null;
+let blocks = [];
+const heroGeoCache = new Map();
+const dummy = new THREE.Object3D();
+
+function getHeroGeometry(sides) {
+  if (heroGeoCache.has(sides)) return heroGeoCache.get(sides);
+  const shape = new THREE.Shape();
+  const n = sides >= 24 ? 44 : sides;
+  for (let i = 0; i < n; i++) {
+    const a = (i / n) * Math.PI * 2 - Math.PI * 0.5;
+    const x = Math.cos(a) * 0.88;
+    const y = Math.sin(a) * 0.88;
+    if (i === 0) shape.moveTo(x, y);
+    else shape.lineTo(x, y);
+  }
+  shape.closePath();
+  const geo = new THREE.ExtrudeGeometry(shape, {
+    depth: 0.80,
+    bevelEnabled: true,
+    bevelSegments: 5,
+    steps: 1,
+    bevelSize: 0.12,
+    bevelThickness: 0.14,
+  });
+  geo.center();
+  heroGeoCache.set(sides, geo);
+  return geo;
+}
+
+function buildClosingBlock() {
+  const group = new THREE.Group();
+
+  const backWall = new THREE.Mesh(
+    new THREE.BoxGeometry(10.4, 20.6, 0.35),
+    new THREE.MeshStandardMaterial({ color: 0x130726, roughness: 0.72, metalness: 0.18 })
+  );
+  backWall.position.set(0, -0.4, -1.05);
+  backWall.receiveShadow = true;
+  group.add(backWall);
+
+  // Outer 3D containment rails at x = +-5.05
+  const railMat = new THREE.MeshPhysicalMaterial({
+    color: 0x2a164a, emissive: 0x562898, emissiveIntensity: 0.24, roughness: 0.16, metalness: 0.45, clearcoat: 0.9,
+  });
+  const railGeo = new RoundedBoxGeometry(0.34, 20.8, 1.9, 3, 0.07);
+  for (const sx of [-5.05, 5.05]) {
+    const r = new THREE.Mesh(railGeo, railMat);
+    r.position.set(sx, -0.4, 0);
+    r.castShadow = true;
+    r.receiveShadow = true;
+    group.add(r);
+  }
+
+  // 3 Dynamic Closing 3D V-Funnels with glowing chrome hinge pins at top corners!
+  const fDefs = [
+    { topY: 7.30, botY: 3.10, drainX: 0.35, col: 0xd946ef, em: 0x38bdf8 },
+    { topY: 2.00, botY: -2.10, drainX: -0.45, col: 0x14e8c8, em: 0x22c55e },
+    { topY: -3.20, botY: -7.10, drainX: 0.55, col: 0xa3e635, em: 0xf97316 },
+  ];
+  const pinGeo = new THREE.CylinderGeometry(0.24, 0.24, 2.0, 20);
+  const pinMat = new THREE.MeshPhysicalMaterial({ color: 0xffffff, emissive: 0xa855f7, emissiveIntensity: 0.4, metalness: 0.85, roughness: 0.15 });
+  const armGeo = new RoundedBoxGeometry(1.0, 0.34, 1.80, 4, 0.08);
+
+  const funnelArms = fDefs.map((fd) => {
+    for (const sx of [-4.75, 4.75]) {
+      const pin = new THREE.Mesh(pinGeo, pinMat);
+      pin.rotation.x = Math.PI * 0.5;
+      pin.position.set(sx, fd.topY, 0);
+      group.add(pin);
+    }
+    const matL = new THREE.MeshPhysicalMaterial({ color: fd.col, emissive: fd.em, emissiveIntensity: 0.42, roughness: 0.16, metalness: 0.25, clearcoat: 0.92 });
+    const matR = matL.clone();
+    const armL = new THREE.Mesh(armGeo, matL);
+    const armR = new THREE.Mesh(armGeo, matR);
+    armL.castShadow = true; armL.receiveShadow = true;
+    armR.castShadow = true; armR.receiveShadow = true;
+    group.add(armL, armR);
+    return { fd, armL, armR, matL, matR };
+  });
+
+  // 3 Giant Faceted 3D Crystal Spikes on central obsidian ledge + outer rock shoulders!
+  const crystalMat = new THREE.MeshPhysicalMaterial({
+    color: 0x22d3ee,
+    emissive: 0xec4899,
+    emissiveIntensity: 0.36,
+    roughness: 0.10,
+    metalness: 0.32,
+    clearcoat: 1.0,
+    clearcoatRoughness: 0.04,
+    flatShading: true,
+  });
+  const crystalGroup = new THREE.Group();
+  const ledge = new THREE.Mesh(
+    new RoundedBoxGeometry(3.45, 0.45, 1.85, 3, 0.08),
+    new THREE.MeshStandardMaterial({ color: 0x160b2c, roughness: 0.5, metalness: 0.4 })
+  );
+  ledge.position.set(0, -9.65, 0);
+  ledge.castShadow = true; ledge.receiveShadow = true;
+  crystalGroup.add(ledge);
+
+  const spireSpecs = [
+    { x: 0.0,  y: -8.45, r: 0.78, h: 2.35, tilt: 0.0 },
+    { x: -1.15, y: -8.70, r: 0.56, h: 1.80, tilt: 0.22 },
+    { x:  1.15, y: -8.70, r: 0.56, h: 1.80, tilt: -0.22 },
+  ];
+  for (const sp of spireSpecs) {
+    const cone = new THREE.Mesh(new THREE.ConeGeometry(sp.r, sp.h, 6), crystalMat);
+    cone.position.set(sp.x, sp.y, 0);
+    cone.rotation.z = sp.tilt;
+    cone.castShadow = true;
+    cone.receiveShadow = true;
+    crystalGroup.add(cone);
+  }
+  group.add(crystalGroup);
+
+  // Outer lower rock shoulders framing the twin side escape chutes
+  const shMat = new THREE.MeshPhysicalMaterial({ color: 0x3b1d68, emissive: 0x6d28d9, emissiveIntensity: 0.25, roughness: 0.3, metalness: 0.4 });
+  for (const [ax, ay, bx, by] of [[-5.05, -8.30, -3.45, -9.55], [5.05, -8.30, 3.45, -9.55]]) {
+    const dx = bx - ax, dy = by - ay;
+    const m = new THREE.Mesh(new RoundedBoxGeometry(Math.hypot(dx, dy) + 0.2, 0.34, 1.85, 3, 0.06), shMat);
+    m.position.set((ax + bx) * 0.5, (ay + by) * 0.5, 0);
+    m.rotation.z = Math.atan2(dy, dx);
+    m.castShadow = true;
+    group.add(m);
+  }
+
+  // Hero Glossy 3D Gold-Amber Beveled Prism (NO FACE, NO BORROWED IP!)
+  const heroMat = new THREE.MeshPhysicalMaterial({
+    color: 0xffc818,
+    emissive: 0xff5500,
+    emissiveIntensity: 0.28,
+    roughness: 0.12,
+    metalness: 0.42,
+    clearcoat: 1.0,
+  });
+  const heroMesh = new THREE.Mesh(getHeroGeometry(4), heroMat);
+  heroMesh.castShadow = true;
+  heroMesh.receiveShadow = true;
+  group.add(heroMesh);
+
+  // Impact Spark Spheres
+  const sparkInst = new THREE.InstancedMesh(
+    new THREE.SphereGeometry(0.09, 10, 8),
+    new THREE.MeshBasicMaterial({ color: 0xfff088 }),
+    32
+  );
+  sparkInst.frustumCulled = false;
+  group.add(sparkInst);
+
+  return { group, funnelArms, crystalMat, heroMesh, heroMat, currentSides: 4, sparkInst };
+}
+
+function positionArm(mesh, ax, ay, bx, by) {
+  const dx = bx - ax, dy = by - ay;
+  const len = Math.hypot(dx, dy);
+  mesh.position.set((ax + bx) * 0.5, (ay + by) * 0.5, 0);
+  mesh.rotation.z = Math.atan2(dy, dx);
+  mesh.scale.set(len + 0.22, 1, 1);
+}
+
+function computePeriodicCamY(u, towerH) {
+  const N = 500;
+  let acc = 0, total = 0;
+  const target = Math.round(u * N);
+  for (let i = 0; i < N; i++) {
+    const s = (i + 0.5) / N;
+    let d = s - 0.88;
+    if (d > 0.5) d -= 1.0;
+    if (d < -0.5) d += 1.0;
+    const hw = 0.20;
+    const bump = Math.abs(d) < hw ? Math.pow(Math.cos((d / hw) * Math.PI * 0.5), 2) : 0.0;
+    const spd = 0.18 + 3.1 * bump;
+    total += spd;
+    if (i < target) acc += spd;
+  }
+  return 0.55 - towerH * (acc / total);
+}
+
+window.initCarbonScene = async function initCarbonScene(simData) {
+  sim = simData;
+
+  renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance', preserveDrawingBuffer: true });
+  renderer.setSize(W, H, false);
+  renderer.setPixelRatio(1);
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.05;
+  document.body.appendChild(renderer.domElement);
+
+  scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x0c041a);
+  scene.fog = new THREE.FogExp2(0x0c041a, 0.012);
+
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+  scene.environmentIntensity = 0.88;
+
+  camera = new THREE.PerspectiveCamera(39, W / H, 0.5, 110);
+  scene.add(new THREE.HemisphereLight(0xf0f4ff, 0x240a3c, 0.68));
+
+  keyLight = new THREE.DirectionalLight(0xfff5e8, 2.4);
+  keyLight.castShadow = true;
+  keyLight.shadow.mapSize.set(2048, 2048);
+  keyLight.shadow.camera.near = 2;
+  keyLight.shadow.camera.far = 55;
+  const sf = 13;
+  keyLight.shadow.camera.left = -sf;
+  keyLight.shadow.camera.right = sf;
+  keyLight.shadow.camera.top = sf * 1.6;
+  keyLight.shadow.camera.bottom = -sf * 1.6;
+  keyLight.shadow.bias = -0.0005;
+  scene.add(keyLight);
+  scene.add(keyLight.target);
+
+  rimLight = new THREE.DirectionalLight(0x60d8ff, 1.3);
+  scene.add(rimLight);
+  scene.add(rimLight.target);
+
+  for (const k of [-1, 0, 1]) {
+    const blk = buildClosingBlock();
+    blk.k = k;
+    blk.group.position.y = -k * sim.meta.tower_h;
+    scene.add(blk.group);
+    blocks.push(blk);
+  }
+
+  composer = new EffectComposer(renderer);
+  composer.addPass(new RenderPass(scene, camera));
+  bokehPass = new BokehPass(scene, camera, { focus: 26.6, aperture: 0.00012, maxblur: 0.0045 });
+  composer.addPass(bokehPass);
+  composer.addPass(new UnrealBloomPass(new THREE.Vector2(W, H), 0.16, 0.40, 0.90));
+  composer.addPass(new OutputPass());
+
+  return { ok: true };
+};
+
+window.renderFrame = function renderFrame(fn, totalFrames) {
+  const N = sim.meta.total_frames;
+  const preF = sim.meta.pre_frames;
+  const idx = (fn - 1) % N;
+  const u = idx / N;
+
+  const camY = computePeriodicCamY(u, sim.meta.tower_h);
+  const swayX = 0.28 * Math.sin(u * Math.PI * 2);
+  const camZ = 26.6 + 0.30 * Math.cos(u * Math.PI * 2);
+
+  camera.position.set(swayX, camY, camZ);
+  camera.lookAt(0, camY - 0.35, 0);
+
+  keyLight.position.set(9.0, camY + 12.0, 14.0);
+  keyLight.target.position.set(0, camY - 1.0, 0);
+  keyLight.target.updateMatrixWorld();
+
+  rimLight.position.set(-10.0, camY + 4.0, -10.0);
+  rimLight.target.position.set(0, camY, 0);
+  rimLight.target.updateMatrixWorld();
+  bokehPass.uniforms['focus'].value = camZ;
+
+  const crystalHue = u;
+  for (const blk of blocks) {
+    const fSim = preF + idx - blk.k * N;
+    if (fSim < 0 || fSim >= sim.frames.length) {
+      blk.group.visible = false;
+      continue;
+    }
+    blk.group.visible = true;
+    const st = sim.frames[fSim];
+
+    // Update dynamic closing funnel jaws!
+    const ht = 0.17;
+    for (let fi = 0; fi < 3; fi++) {
+      const fa = blk.funnelArms[fi];
+      const [clearW, fl] = st.cw[fi];
+      positionArm(fa.armL, -4.75, fa.fd.topY, fa.fd.drainX - (clearW * 0.5 + ht), fa.fd.botY);
+      positionArm(fa.armR,  4.75, fa.fd.topY, fa.fd.drainX + (clearW * 0.5 + ht), fa.fd.botY);
+      fa.matL.emissiveIntensity = 0.42 + fl * 0.95;
+      fa.matR.emissiveIntensity = 0.42 + fl * 0.95;
+    }
+
+    // Shift crystal spire color smoothly + flash on impact!
+    blk.crystalMat.color.setHSL(crystalHue, 0.88, 0.56);
+    blk.crystalMat.emissive.setHSL((crystalHue + 0.35) % 1.0, 0.90, 0.45);
+    blk.crystalMat.emissiveIntensity = 0.34 + st.cf * 1.1;
+
+    // Update Hero 3D Beveled Prism
+    const [hx, hy, hang, hr, hsides, hsq, hfl] = st.h;
+    if (blk.currentSides !== hsides) {
+      blk.heroMesh.geometry = getHeroGeometry(hsides);
+      blk.currentSides = hsides;
+    }
+    blk.heroMesh.position.set(hx, hy, 0.15);
+    blk.heroMesh.rotation.set(0, 0, hang);
+    blk.heroMesh.scale.set(hr * (1.0 + hsq * 0.65), hr * (1.0 - hsq * 0.55), hr);
+    blk.heroMat.emissiveIntensity = 0.28 + hfl * 0.95;
+    blk.heroMesh.visible = (st.hr === 1 && hy > -27.5 && hy < 11.5);
+
+    // Sparks
+    const sps = st.sp;
+    blk.sparkInst.count = sps.length;
+    for (let i = 0; i < sps.length; i++) {
+      dummy.position.set(sps[i][0], sps[i][1], 0.4);
+      dummy.scale.setScalar(Math.max(0.2, sps[i][2] * 2.2));
+      dummy.updateMatrix();
+      blk.sparkInst.setMatrixAt(i, dummy.matrix);
+    }
+    blk.sparkInst.instanceMatrix.needsUpdate = true;
+  }
+
+  composer.render();
+};
+</script>
+</body>
+</html>
