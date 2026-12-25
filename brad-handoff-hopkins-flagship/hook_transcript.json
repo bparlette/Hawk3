@@ -1,0 +1,37 @@
+{
+ "master_sha256": "b1482c25e1fb595f0a68809a6a2e3db9827385392fccd1a5ef8e2a3e331ae6bb",
+ "model": "small",
+ "window_s": 3.5,
+ "words": [
+  {
+   "word": "Hannibal",
+   "start": 0.0,
+   "end": 0.42
+  },
+  {
+   "word": "Lecter",
+   "start": 0.42,
+   "end": 0.98
+  },
+  {
+   "word": "is",
+   "start": 0.98,
+   "end": 1.32
+  },
+  {
+   "word": "making",
+   "start": 1.32,
+   "end": 1.76
+  },
+  {
+   "word": "Christmas",
+   "start": 1.76,
+   "end": 2.4
+  },
+  {
+   "word": "sauce.",
+   "start": 2.4,
+   "end": 2.92
+  }
+ ]
+}

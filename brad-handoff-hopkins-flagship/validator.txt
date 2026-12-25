@@ -1,0 +1,18 @@
+/home/hatch/workspace/git/videopress/tools/gates/validate_episode.py:140: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  im = Image.open(png).convert("L"); px = list(im.getdata()); w, h = im.size
+WARN [title] no number in title (number+famous face+curiosity gap)
+WARN [thumbnail] channel colour strip not detected at top
+FAIL [narration_breathing] narration only 7.1s = 28% of runtime (<30% floor) — barely-two-sentences defect; Cherie Dec 22 2026 happy medium is ~50/50 Melody vs raw clip sound (acceptable VO 40-60%, approved Ludacris/Timberlake v10 = 51% Melody / 49% raw) — write Melody back in, do not just let the video breathe
+FAIL [narration_breathing] only 1 raw breathing scene(s) >=1.5s (need >=2)
+FAIL [dashboard_retention] dashboard.narration_lines=4 disagrees with script sentence count 5 — measure, don't attest [dashboard-retention-formula Dec 19 2026]
+WARN [payoff] footage_payoff.sources[1] upscale 1.78x > 1.15x exempt — valid Hart talk full-height pan plan (hart-talk-camera-zoom-standard, Cherie Dec 20)
+WARN [payoff] footage_payoff.sources[1] panel 1080px from 607px crop = 1.78x upscale exempt — valid Hart talk plan (hart-talk-camera-zoom-standard)
+WARN [payoff] footage_payoff.sources[2] upscale 2.67x > 1.15x exempt — valid Hart talk full-height pan plan (hart-talk-camera-zoom-standard, Cherie Dec 20)
+WARN [payoff] footage_payoff.sources[2] panel 1080px from 405px crop = 2.67x upscale exempt — valid Hart talk plan (hart-talk-camera-zoom-standard)
+FAIL [first-split-second] subject not HUGE in first 2s: max face height 0.14 of frame < 0.2 — named subject huge from frame 1
+FAIL [first-split-second] hook phrase 'Hannibal Lecter is making Christmas sauce' ends at 2.92s > 2.0s — complete phrase inside first 2s
+FAIL [video-framing] segments[1] 2.5-5.5s: bottom banner/letterbox height 0.26 > 0.05 of canvas (pixel-measured sampled frame) — banner eats the action
+FAIL [video-framing] segments[4] 13.1-17.9s: bottom banner/letterbox height 0.33 > 0.05 of canvas (pixel-measured sampled frame) — banner eats the action
+FAIL [hard_framing] segments[4] 13.1-17.9s mid frame 15.50s panel 0.891 < 0.95 — Hart crop must fill full height | Rule: Pixel-measured hard framing: panel >=95%, black bars <=5%, every segment subjects boxed fully in frame, key_objects declared visible (hammer/subject), Hart-talk full-height crop/pan/start-mid-end evidence, first-2s hook and breathe evidence. Measurement failure fails closed. (Cherie Dec 20 2026 22:14 ET code the rules hard)
+FAIL [panel_span] measured active_panel_y_frac=0.928 (<0.95) or black_bars=0.000 (>0.05), panel_over_blur=False, blur_margins=(None,None) | Rule: Full-screen Short panel must cover >=95% of frame height with black bars <=5% total (AiDiaries AND Group Chat), without panel-over-blur framing. 70-75% panel-over-black REFUSED. (Cherie Dec 20 2026 21:34 ET full-screen fix, both Shorts channels)
+FAIL . (9 fail, 6 warn, 35 pass)
