@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Style 14 — 3D Dice Slot Steal (Three.js Shared CDN)</title>
+  <style>
+    html, body { margin: 0; padding: 0; width: 1080px; height: 1920px; overflow: hidden; background: #14131c; }
+    canvas { display: block; width: 1080px; height: 1920px; }
+  </style>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+<script type="module">
+import * as THREE from 'three';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { BokehPass } from 'three/addons/postprocessing/BokehPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+import { createDesignCharacter3D } from './packs3d.mjs';
+
+const W = 1080;
+const H = 1920;
+
+const N_ROWS = 18;
+const N_COLS = 11;
+const SLOT_COL = 6; // Right-of-center contested channel matching svM8Ie0LrSM!
+const CELL = 1.06;
+
+let renderer, scene, camera, composer, bokehPass;
+let bgDice = [];
+let slotDice = [];
+let heroGoldMesh, heroMagMesh, heroCharRig;
+let goldMats, magMats;
+
+function clamp(v, lo = 0, hi = 1) { return v < lo ? lo : (v > hi ? hi : v); }
+function smoother(t) { const x = clamp(t); return x * x * x * (x * (x * 6 - 15) + 10); }
+
+const PIP_LAYOUTS = {
+  1: [[0, 0]],
+  2: [[-0.48, -0.48], [0.48, 0.48]],
+  3: [[-0.50, -0.50], [0, 0], [0.50, 0.50]],
+  4: [[-0.48, -0.48], [0.48, -0.48], [-0.48, 0.48], [0.48, 0.48]],
+  5: [[-0.50, -0.50], [0.50, -0.50], [0, 0], [-0.50, 0.50], [0.50, 0.50]],
+  6: [[-0.48, -0.52], [0.48, -0.52], [-0.48, 0], [0.48, 0], [-0.48, 0.52], [0.48, 0.52]],
+};
+
+function makeDieFaceTexture(pips, bgHex, pipHex = '#101016', isBump = false) {
+  const sz = 256;
+  const c = document.createElement('canvas');
+  c.width = sz;
+  c.height = sz;
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = isBump ? '#ffffff' : bgHex;
+  ctx.fillRect(0, 0, sz, sz);
+
+  if (!isBump) {
+    // Subtle studio edge vignette on each face
+    const vg = ctx.createRadialGradient(sz * 0.5, sz * 0.5, sz * 0.15, sz * 0.5, sz * 0.5, sz * 0.72);
+    vg.addColorStop(0, 'rgba(255,255,255,0.08)');
+    vg.addColorStop(1, 'rgba(0,0,0,0.14)');
+    ctx.fillStyle = vg;
+    ctx.fillRect(0, 0, sz, sz);
+  }
+
+  const pts = PIP_LAYOUTS[pips] || PIP_LAYOUTS[5];
+  const r = sz * 0.092;
+  for (const [px, py] of pts) {
+    const cx = sz * 0.5 + px * sz * 0.52;
+    const cy = sz * 0.5 + py * sz * 0.52;
+    const g = ctx.createRadialGradient(cx, cy, r * 0.15, cx, cy, r * 1.15);
+    if (isBump) {
+      g.addColorStop(0, '#000000');
+      g.addColorStop(0.78, '#202020');
+      g.addColorStop(1, '#ffffff');
+    } else {
+      g.addColorStop(0, '#050508');
+      g.addColorStop(0.82, pipHex);
+      g.addColorStop(1, 'rgba(0,0,0,0)');
+    }
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.arc(cx, cy, r * 1.12, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = isBump ? THREE.NoColorSpace : THREE.SRGBColorSpace;
+  tex.anisotropy = 8;
+  return tex;
+}
+
+function makeDiceMaterialArray(bgHex, { roughness, metalness, clearcoat }) {
+  // Box faces order: +x, -x, +y (top), -y (bottom), +z, -z
+  const facePips = [2, 5, 4, 3, 1, 6];
+  return facePips.map((p) => {
+    const map = makeDieFaceTexture(p, bgHex, '#0c0c12', false);
+    const bumpMap = makeDieFaceTexture(p, bgHex, '#000000', true);
+    return new THREE.MeshPhysicalMaterial({
+      map,
+      bumpMap,
+      bumpScale: 0.045,
+      roughness,
+      metalness,
+      clearcoat,
+      clearcoatRoughness: roughness * 0.7,
+    });
+  });
+}
+
+window.initScene = async function initScene(cfg = {}) {
+  const packId = cfg.packId || 'none';
+  const charId = cfg.charId || 'cubie';
+
+  renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance', preserveDrawingBuffer: true });
+  renderer.setSize(W, H, false);
+  renderer.setPixelRatio(1);
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.08;
+  document.body.appendChild(renderer.domElement);
+
+  scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x14131c);
+  scene.fog = new THREE.FogExp2(0x14131c, 0.022);
+
+  // Rich metallic studio HDRI via RoomEnvironment
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.03).texture;
+  scene.environmentIntensity = 1.15;
+
+  // Steep macro 3/4 perspective matching svM8Ie0LrSM!
+  camera = new THREE.PerspectiveCamera(37, W / H, 0.3, 85);
+  camera.position.set(-0.7, 9.2, 7.6);
+  camera.lookAt(0.75, -0.4, -4.6);
+
+  // 3-Point Macro Studio Lighting + Real Soft Shadows!
+  scene.add(new THREE.HemisphereLight(0xf6f8ff, 0x241c38, 0.65));
+
+  const keyLight = new THREE.DirectionalLight(0xfff5e4, 2.5);
+  keyLight.position.set(8.5, 16.0, 9.5);
+  keyLight.castShadow = true;
+  keyLight.shadow.mapSize.set(2048, 2048);
+  keyLight.shadow.camera.near = 2;
+  keyLight.shadow.camera.far = 42;
+  keyLight.shadow.camera.left = -12;
+  keyLight.shadow.camera.right = 12;
+  keyLight.shadow.camera.top = 15;
+  keyLight.shadow.camera.bottom = -15;
+  keyLight.shadow.bias = -0.0005;
+  scene.add(keyLight);
+
+  const rimLight = new THREE.DirectionalLight(0x88b4ff, 1.35);
+  rimLight.position.set(-10.0, 8.0, -12.0);
+  scene.add(rimLight);
+
+  // Deep machined dark-obsidian base slab under the recessed channel
+  const troughFloor = new THREE.Mesh(
+    new THREE.PlaneGeometry(40, 40),
+    new THREE.MeshStandardMaterial({ color: 0x0b0a12, roughness: 0.65, metalness: 0.3 })
+  );
+  troughFloor.rotation.x = -Math.PI * 0.5;
+  troughFloor.position.y = -0.96;
+  troughFloor.receiveShadow = true;
+  scene.add(troughFloor);
+
+  // Shared beveled 3D die geometry
+  const dieGeo = new RoundedBoxGeometry(0.96, 0.96, 0.96, 5, 0.14);
+
+  const mintMats = makeDiceMaterialArray('#d6edc9', { roughness: 0.34, metalness: 0.04, clearcoat: 0.42 });
+  const lavMats = makeDiceMaterialArray('#cac0ec', { roughness: 0.34, metalness: 0.04, clearcoat: 0.42 });
+  goldMats = makeDiceMaterialArray('#f5b818', { roughness: 0.14, metalness: 0.92, clearcoat: 0.92 });
+  magMats = makeDiceMaterialArray('#ea1a78', { roughness: 0.14, metalness: 0.92, clearcoat: 0.92 });
+
+  const xOffset = -(N_COLS - 1) * 0.5 * CELL;
+  const zFront = 3.2;
+
+  for (let r = 0; r < N_ROWS; r++) {
+    const z = zFront - r * CELL;
+    for (let c = 0; c < N_COLS; c++) {
+      const x = xOffset + c * CELL;
+      if (c === SLOT_COL) {
+        // Physically RECESSED slot die (sits -0.44 lower inside the channel, casting deep contact shadows!)
+        // Build a dual-sided 3D container: top half = Magenta, bottom half = Gold, or swap mat cleanly during 180° flip!
+        const mesh = new THREE.Mesh(dieGeo, magMats);
+        mesh.position.set(x, -0.44, z);
+        mesh.castShadow = true;
+        mesh.receiveShadow = true;
+        scene.add(mesh);
+        slotDice.push({ r, x, z, baseY: -0.44, mesh });
+      } else {
+        const isMint = (r + c) % 2 === 0;
+        const mesh = new THREE.Mesh(dieGeo, isMint ? mintMats : lavMats);
+        mesh.position.set(x, 0.0, z);
+        // Deterministic varied top pip face per die!
+        const rotIdx = (r * 3 + c * 5) % 4;
+        mesh.rotation.y = rotIdx * (Math.PI * 0.5);
+        mesh.rotation.x = ((r + c) % 3) * (Math.PI * 0.5);
+        mesh.castShadow = true;
+        mesh.receiveShadow = true;
+        scene.add(mesh);
+        bgDice.push({ r, c, x, z, mesh });
+      }
+    }
+  }
+
+  // Hero Tumbling Metallic Gold & Metallic Magenta 3D Dice!
+  const heroGeo = new RoundedBoxGeometry(1.06, 1.06, 1.06, 6, 0.16);
+  heroGoldMesh = new THREE.Mesh(heroGeo, goldMats);
+  heroGoldMesh.castShadow = true;
+  heroGoldMesh.receiveShadow = true;
+  scene.add(heroGoldMesh);
+
+  heroMagMesh = new THREE.Mesh(heroGeo, magMats);
+  heroMagMesh.castShadow = true;
+  heroMagMesh.receiveShadow = true;
+  scene.add(heroMagMesh);
+
+  if (packId !== 'none') {
+    heroCharRig = createDesignCharacter3D({ packId, charId, scale: 0.42 });
+    scene.add(heroCharRig.group);
+  }
+
+  // Composer: RenderPass -> Macro BokehPass Depth of Field -> Subtle Specular Bloom -> OutputPass
+  composer = new EffectComposer(renderer);
+  composer.addPass(new RenderPass(scene, camera));
+
+  bokehPass = new BokehPass(scene, camera, {
+    focus: 12.2,
+    aperture: 0.00018,
+    maxblur: 0.0065,
+  });
+  composer.addPass(bokehPass);
+
+  const bloomPass = new UnrealBloomPass(new THREE.Vector2(W, H), 0.18, 0.40, 0.92);
+  composer.addPass(bloomPass);
+  composer.addPass(new OutputPass());
+
+  return { ok: true, slot_dice: slotDice.length, bg_dice: bgDice.length };
+};
+
+window.renderFrame = function renderFrame(fn, totalFrames) {
+  const u = ((fn - 1) % totalFrames) / totalFrames;
+
+  // Subtle periodic macro camera hover (exact 2 cycles -> bit-exact at u=0 and u=1!)
+  camera.position.set(
+    -0.70 + 0.18 * Math.sin(u * Math.PI * 2),
+    9.20 + 0.14 * Math.cos(u * Math.PI * 2 * 2),
+    7.60 + 0.20 * Math.sin(u * Math.PI * 2)
+  );
+  camera.lookAt(0.75, -0.42, -4.6);
+
+  // Two symmetric runs:
+  // Beat 1 (u in 0.00..0.50): Gold roller climbs row 0 -> 17 flipping Magenta -> Gold!
+  // Beat 2 (u in 0.50..1.00): Magenta roller climbs row 0 -> 17 flipping Gold -> Magenta!
+  const isGoldRun = u < 0.50;
+  const runP = isGoldRun ? (u / 0.50) : ((u - 0.50) / 0.50);
+  const rollerRow = -0.3 + runP * (N_ROWS + 0.2);
+
+  const slotX = -(N_COLS - 1) * 0.5 * CELL + SLOT_COL * CELL;
+  const zFront = 3.2;
+
+  // Update recessed slot dice: each die physically flips 180° around X with bounce lift as the hero die passes over it!
+  for (let i = 0; i < slotDice.length; i++) {
+    const sd = slotDice[i];
+    const d = rollerRow - sd.r; // negative before pass, 0..1 during flip, >1 after pass
+    const flipP = smoother(clamp((d + 0.35) / 0.90));
+    const passed = flipP >= 0.5;
+
+    if (isGoldRun) {
+      sd.mesh.material = passed ? goldMats : magMats;
+    } else {
+      sd.mesh.material = passed ? magMats : goldMats;
+    }
+    const hop = Math.sin(flipP * Math.PI) * 0.36;
+    sd.mesh.position.y = sd.baseY + hop;
+    sd.mesh.rotation.x = -flipP * Math.PI;
+    sd.mesh.rotation.z = Math.sin(flipP * Math.PI) * 0.12 * (isGoldRun ? 1 : -1);
+  }
+
+  // Subtle living breathing wave across surrounding pastel dice so macro shadows shimmer continuously!
+  for (let i = 0; i < bgDice.length; i++) {
+    const bd = bgDice[i];
+    const distToRoller = Math.abs(bd.r - rollerRow);
+    const recoil = Math.max(0, 1.0 - distToRoller / 2.6) * (Math.abs(bd.c - SLOT_COL) === 1 ? 0.14 : 0.04);
+    bd.mesh.position.y = recoil + 0.03 * Math.sin(u * Math.PI * 2 * 2 + bd.r * 0.45 + bd.c * 0.35);
+  }
+
+  // Position the active tumbling 3D hero die (parabolic end-over-end cube-roll up the recessed channel!)
+  const hz = zFront - rollerRow * CELL;
+  const stepFrac = ((rollerRow % 1.0) + 1.0) % 1.0;
+  const bounceH = Math.sin(stepFrac * Math.PI) * 0.52;
+  const hy = 0.62 + bounceH;
+  const rotX = -rollerRow * (Math.PI * 0.5);
+  const rotZ = Math.sin(rollerRow * Math.PI) * 0.18;
+
+  heroGoldMesh.visible = isGoldRun;
+  heroMagMesh.visible = !isGoldRun;
+  const activeHero = isGoldRun ? heroGoldMesh : heroMagMesh;
+  activeHero.position.set(slotX, hy, hz);
+  activeHero.rotation.set(rotX, 0.08 * Math.sin(runP * Math.PI * 4), rotZ);
+
+  if (heroCharRig) {
+    heroCharRig.group.position.set(slotX, hy + 0.78, hz);
+    heroCharRig.update({ lookY: 0.25, alert: bounceH > 0.3 ? 1 : 0, pulse: bounceH });
+  }
+
+  // Lock macro BokehPass focus dynamically onto the active tumbling hero die's real 3D camera distance!
+  const heroDist = camera.position.distanceTo(activeHero.position);
+  bokehPass.uniforms['focus'].value = clamp(heroDist, 8.5, 22.0);
+
+  composer.render();
+};
+</script>
+</body>
+</html>
