@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Carbon Style 08b — 600-Ball Multi-Shape Bottleneck Scroll Loop (Three.js Shared CDN)</title>
+  <style>
+    html, body { margin: 0; padding: 0; width: 1080px; height: 1920px; overflow: hidden; background: #090514; }
+    canvas { display: block; width: 1080px; height: 1920px; }
+  </style>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+<script type="module">
+import * as THREE from 'three';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { BokehPass } from 'three/addons/postprocessing/BokehPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+
+const W = 1080;
+const H = 1920;
+
+const PALETTES = {
+  neon: [0x20e8ff, 0xff2a85, 0xffbe18, 0x22f078, 0x9c4dff, 0xf4f8ff],
+  cyber: [0x00f5d4, 0xf15bb5, 0xfee440, 0x00bbf9, 0x9b5de5, 0xffffff],
+  gold_cyan: [0xffc824, 0xff9214, 0x24e8ff, 0x18a8f0, 0xfff0b8, 0xe85028],
+};
+
+let renderer, scene, camera, composer, bokehPass, keyLight, rimLight;
+let sim = null;
+let blocks = [];
+let camYTable = [];
+const dummy = new THREE.Object3D();
+
+function decodeInt16Base64(b64) {
+  const bin = atob(b64);
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return new Int16Array(bytes.buffer);
+}
+
+function make3DBeam(seg) {
+  const dx = seg.bx - seg.ax;
+  const dy = seg.by - seg.ay;
+  const len = Math.hypot(dx, dy);
+  const ang = Math.atan2(dy, dx);
+  const geo = new RoundedBoxGeometry(len + 0.24, (seg.halfThick || 0.16) * 2.0, 1.85, 4, 0.08);
+  const mat = new THREE.MeshPhysicalMaterial({
+    color: seg.color || 0x38bdf8,
+    emissive: seg.color || 0x38bdf8,
+    emissiveIntensity: 0.34,
+    roughness: 0.18,
+    metalness: 0.28,
+    clearcoat: 0.92,
+  });
+  const mesh = new THREE.Mesh(geo, mat);
+  mesh.position.set((seg.ax + seg.bx) * 0.5, (seg.ay + seg.by) * 0.5, 0);
+  mesh.rotation.z = ang;
+  mesh.castShadow = true;
+  mesh.receiveShadow = true;
+  return mesh;
+}
+
+function buildTowerBlock(geom, ballProps, paletteName) {
+  const group = new THREE.Group();
+  const pal = PALETTES[paletteName] || PALETTES.neon;
+
+  // Recessed dark architectural backplate with subtle horizontal depth channels (receives real 600-ball shadows!)
+  const backWall = new THREE.Mesh(
+    new THREE.BoxGeometry(10.2, 25.8, 0.4),
+    new THREE.MeshStandardMaterial({ color: 0x100920, roughness: 0.72, metalness: 0.20 })
+  );
+  backWall.position.set(0, 0, -0.95);
+  backWall.receiveShadow = true;
+  group.add(backWall);
+
+  // Outer 3D containment rails at x = +-4.95
+  const railMat = new THREE.MeshPhysicalMaterial({
+    color: 0x261844, emissive: 0x482880, emissiveIntensity: 0.22,
+    roughness: 0.16, metalness: 0.45, clearcoat: 0.9,
+  });
+  const railGeo = new RoundedBoxGeometry(0.34, 26.0, 1.95, 3, 0.07);
+  for (const sx of [-4.95, 4.95]) {
+    const r = new THREE.Mesh(railGeo, railMat);
+    r.position.set(sx, 0, 0);
+    r.castShadow = true;
+    r.receiveShadow = true;
+    group.add(r);
+  }
+
+  // All thick 3D funnel/splitter walls
+  for (const w of geom.walls) {
+    group.add(make3DBeam(w));
+  }
+
+  // Oscillating 3D chrome arch-breaker pin above Chamber 2's 1-at-a-time throat!
+  const pinMesh = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.20, 0.20, 1.75, 20),
+    new THREE.MeshPhysicalMaterial({ color: 0xffe066, emissive: 0xff9900, emissiveIntensity: 0.35, metalness: 0.85, roughness: 0.15 })
+  );
+  pinMesh.rotation.x = Math.PI * 0.5;
+  pinMesh.position.set(0, 2.05, 0);
+  pinMesh.castShadow = true;
+  group.add(pinMesh);
+
+  // Weight-triggered 3D Floodgate Doors at bottom of Chamber 4 (y = -10.8)
+  const gateMat = new THREE.MeshPhysicalMaterial({
+    color: 0xb366ff, emissive: 0x7c2ae8, emissiveIntensity: 0.38, metalness: 0.55, roughness: 0.2, clearcoat: 0.9,
+  });
+  const halfGateLen = geom.wWide * 0.5 + geom.ht;
+  const gateGeo = new RoundedBoxGeometry(halfGateLen, 0.30, 1.80, 3, 0.06);
+
+  const gatePivotL = new THREE.Group();
+  gatePivotL.position.set(-halfGateLen, -10.8, 0);
+  const gateBladeL = new THREE.Mesh(gateGeo, gateMat);
+  gateBladeL.position.set(halfGateLen * 0.5, 0, 0);
+  gateBladeL.castShadow = true;
+  gatePivotL.add(gateBladeL);
+
+  const gatePivotR = new THREE.Group();
+  gatePivotR.position.set(halfGateLen, -10.8, 0);
+  const gateBladeR = new THREE.Mesh(gateGeo, gateMat);
+  gateBladeR.position.set(-halfGateLen * 0.5, 0, 0);
+  gateBladeR.castShadow = true;
+  gatePivotR.add(gateBladeR);
+
+  group.add(gatePivotL, gatePivotR);
+
+  // InstancedMesh for all 600 glossy 3D spheres with per-instance color!
+  const nBalls = ballProps.length;
+  const sphereGeo = new THREE.SphereGeometry(1.0, 20, 16);
+  const sphereMat = new THREE.MeshPhysicalMaterial({
+    color: 0xffffff,
+    roughness: 0.15,
+    metalness: 0.18,
+    clearcoat: 1.0,
+    clearcoatRoughness: 0.08,
+  });
+  const inst = new THREE.InstancedMesh(sphereGeo, sphereMat, nBalls);
+  inst.frustumCulled = false;
+  inst.castShadow = true;
+  inst.receiveShadow = true;
+  const tmpCol = new THREE.Color();
+  for (let i = 0; i < nBalls; i++) {
+    tmpCol.setHex(pal[ballProps[i][1] % pal.length]);
+    inst.setColorAt(i, tmpCol);
+  }
+  inst.instanceColor.needsUpdate = true;
+  group.add(inst);
+
+  return { group, pinMesh, gatePivotL, gatePivotR, inst, nBalls };
+}
+
+/**
+ * Builds a C1-periodic majority-following camera curve camYTable[0..N] directly from the simulated 600-ball median_y!
+ * Speed changes emerge from the physical bottleneck (slow while jammed at 1-at-a-time throat, fast during 10-at-a-time floodgates),
+ * while traversing exactly -TOWER_H across [0..N] with matching boundary velocity at u=0 and u=1!
+ */
+function buildMajorityFollowingCamTable(simData) {
+  const N = simData.meta.total_frames;
+  const pre = simData.meta.pre_frames;
+  const towerH = simData.meta.tower_h;
+  const med = simData.median_y;
+
+  // Raw physical downward speed from simulated median_y (clamped inside active block [-14..+12] so post-floodgate freefall doesn't whip camera!)
+  const clampMed = (idx) => Math.max(-14.5, Math.min(11.0, med[idx]));
+  const rawSpd = new Float64Array(N);
+  for (let i = 0; i < N; i++) {
+    let sum = 0;
+    let cnt = 0;
+    for (let k = -18; k <= 18; k++) {
+      const idx = Math.max(1, Math.min(med.length - 1, pre + i + k));
+      const dy = Math.max(0.005, clampMed(idx - 1) - clampMed(idx));
+      sum += dy;
+      cnt++;
+    }
+    rawSpd[i] = sum / cnt;
+  }
+
+  // Blend first & last 36 frames periodically so velocity across F_last -> F_1 seam is 100% smooth & continuous!
+  const W_BLEND = 42;
+  const perSpd = Float64Array.from(rawSpd);
+  const seamAvg = 0.5 * (rawSpd[0] + rawSpd[N - 1]);
+  for (let k = 0; k < W_BLEND; k++) {
+    const w = 1.0 - (k / W_BLEND);
+    const s = w * w * (3 - 2 * w);
+    perSpd[k] = rawSpd[k] * (1 - s) + Math.max(0.018, seamAvg) * s;
+    perSpd[N - 1 - k] = rawSpd[N - 1 - k] * (1 - s) + Math.max(0.018, seamAvg) * s;
+  }
+
+  // Integrate & normalize total travel to exact -TOWER_H!
+  let total = 0;
+  for (let i = 0; i < N; i++) total += perSpd[i];
+  const out = new Float64Array(N + 1);
+  // Anchor frame 0 right around the simulated opening median_y so camera frames the majority of balls dead-center!
+  const y0 = med[pre] - 1.6;
+  out[0] = y0;
+  let acc = 0;
+  for (let i = 0; i < N; i++) {
+    acc += perSpd[i];
+    out[i + 1] = y0 - towerH * (acc / total);
+  }
+  return out;
+}
+
+window.initCarbonScene = async function initCarbonScene(simData, cfg = {}) {
+  sim = simData;
+  // Pre-decode base64 Int16 ball positions for blazing fast 60fps rendering!
+  for (const fr of sim.frames) {
+    fr.xy = decodeInt16Base64(fr.b64);
+    delete fr.b64;
+  }
+  camYTable = buildMajorityFollowingCamTable(sim);
+
+  renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance', preserveDrawingBuffer: true });
+  renderer.setSize(W, H, false);
+  renderer.setPixelRatio(1);
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.05;
+  document.body.appendChild(renderer.domElement);
+
+  scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x090514);
+  scene.fog = new THREE.FogExp2(0x090514, 0.011);
+
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+  scene.environmentIntensity = 0.88;
+
+  camera = new THREE.PerspectiveCamera(39, W / H, 0.5, 115);
+
+  scene.add(new THREE.HemisphereLight(0xf0f5ff, 0x1e0c36, 0.68));
+
+  keyLight = new THREE.DirectionalLight(0xfff6ea, 2.35);
+  keyLight.castShadow = true;
+  keyLight.shadow.mapSize.set(2048, 2048);
+  keyLight.shadow.camera.near = 2;
+  keyLight.shadow.camera.far = 56;
+  const sf = 13;
+  keyLight.shadow.camera.left = -sf;
+  keyLight.shadow.camera.right = sf;
+  keyLight.shadow.camera.top = sf * 1.65;
+  keyLight.shadow.camera.bottom = -sf * 1.65;
+  keyLight.shadow.bias = -0.0005;
+  scene.add(keyLight);
+  scene.add(keyLight.target);
+
+  rimLight = new THREE.DirectionalLight(0x60d8ff, 1.25);
+  scene.add(rimLight);
+  scene.add(rimLight.target);
+
+  // Stack 3 tower blocks (k = -1, 0, +1) separated by exact TOWER_H = 26.0!
+  for (const k of [-1, 0, 1]) {
+    const blk = buildTowerBlock(sim.geom, sim.ball_props, cfg.palette || 'neon');
+    blk.k = k;
+    blk.group.position.y = -k * sim.meta.tower_h;
+    scene.add(blk.group);
+    blocks.push(blk);
+  }
+
+  composer = new EffectComposer(renderer);
+  composer.addPass(new RenderPass(scene, camera));
+
+  bokehPass = new BokehPass(scene, camera, {
+    focus: 26.2,
+    aperture: 0.00012,
+    maxblur: 0.0045,
+  });
+  composer.addPass(bokehPass);
+
+  const bloomPass = new UnrealBloomPass(new THREE.Vector2(W, H), 0.14, 0.38, 0.91);
+  composer.addPass(bloomPass);
+  composer.addPass(new OutputPass());
+
+  return { ok: true, balls: sim.ball_props.length, blocks: blocks.length };
+};
+
+window.renderFrame = function renderFrame(fn, totalFrames) {
+  const N = sim.meta.total_frames;
+  const preF = sim.meta.pre_frames;
+  const idx = (fn - 1) % N;
+  const u = idx / N;
+
+  const camY = camYTable[idx];
+  const swayX = 0.28 * Math.sin(u * Math.PI * 2);
+  const camZ = 26.2 + 0.30 * Math.cos(u * Math.PI * 2);
+
+  camera.position.set(swayX, camY, camZ);
+  camera.lookAt(0, camY - 0.3, 0);
+
+  keyLight.position.set(9.0, camY + 12.0, 14.5);
+  keyLight.target.position.set(0, camY - 1.0, 0);
+  keyLight.target.updateMatrixWorld();
+
+  rimLight.position.set(-10.0, camY + 4.0, -10.0);
+  rimLight.target.position.set(0, camY, 0);
+  rimLight.target.updateMatrixWorld();
+
+  bokehPass.uniforms['focus'].value = camZ;
+
+  for (const blk of blocks) {
+    const fSim = preF + idx - blk.k * N;
+    if (fSim < 0 || fSim >= sim.frames.length) {
+      blk.group.visible = false;
+      continue;
+    }
+    blk.group.visible = true;
+    const st = sim.frames[fSim];
+    blk.pinMesh.position.x = st.px;
+    blk.gatePivotL.rotation.z = -st.fg * 1.15;
+    blk.gatePivotR.rotation.z = st.fg * 1.15;
+
+    const xy = st.xy;
+    const props = sim.ball_props;
+    for (let i = 0; i < blk.nBalls; i++) {
+      const bx = xy[i * 2] * 0.001;
+      const by = xy[i * 2 + 1] * 0.001;
+      // Hide balls still parked in staging hopper (y > 11.8) before tau = -0.65s!
+      if (by > 11.85 || by < -31.5) {
+        dummy.position.set(0, -999, 0);
+        dummy.scale.setScalar(0.0001);
+      } else {
+        const [rad, , zOff] = props[i];
+        dummy.position.set(bx, by, zOff);
+        dummy.scale.setScalar(rad);
+      }
+      dummy.updateMatrix();
+      blk.inst.setMatrixAt(i, dummy.matrix);
+    }
+    blk.inst.instanceMatrix.needsUpdate = true;
+  }
+
+  composer.render();
+};
+</script>
+</body>
+</html>
