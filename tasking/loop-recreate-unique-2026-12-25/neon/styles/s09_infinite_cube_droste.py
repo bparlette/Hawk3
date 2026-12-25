@@ -222,16 +222,18 @@ class Style09InfiniteCubeDroste:
                 rot = sx_dir * 0.48 * (1.0 - p)
                 _draw_dropping_3d_cube(ctx, cx + dx, cy + dy, r_hole * (0.95 - 0.12 * p), col, rot)
 
-        # ONE IMPROVEMENT: Minimal matte `cubie` anomaly peeking inside the live central shaft & glancing at camera!
+        # ONE IMPROVEMENT: Minimal matte `cubie` anomaly peeking inside EVERY even fractal doorway shaft
+        # (k in 2, 4, 6 -> at u=1.0, k=6 lands BIT-FOR-BIT at k=4's exact F0001 pixel size -> vr ~ 1.0x!)
         if self.pack_id != "none":
-            r_center = R_BASE * (3.0 ** (-4)) * S
-            if 10.0 < r_center < 280.0:
-                expr = "alert" if (0.38 < u < 0.50 or 0.86 < u < 0.98) else "cool"
-                packs.draw_design_character(
-                    ctx, self.pack_id, self.char_id,
-                    cx, cy + r_center * 0.08, r_center * 0.66,
-                    {"expression": expr, "anomaly": True, "shadow": False},
-                )
+            for k_c in (2, 4, 6):
+                r_center = R_BASE * (3.0 ** (-k_c)) * S
+                if 10.0 < r_center < 240.0:
+                    expr = "alert" if (0.38 < u < 0.50 or 0.86 < u < 0.98) else "cool"
+                    packs.draw_design_character(
+                        ctx, self.pack_id, self.char_id,
+                        cx, cy + r_center * 0.08, r_center * 0.66,
+                        {"expression": expr, "anomaly": True, "shadow": False},
+                    )
 
         self.surface.flush()
         return bytes(self.surface.get_data())
