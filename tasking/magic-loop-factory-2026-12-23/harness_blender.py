@@ -68,18 +68,19 @@ def configure_cycles(
     prefs = bpy.context.preferences.addons["cycles"].preferences
 
     backend_used = "CPU"
-    for backend in ("METAL", "OPTIX", "CUDA"):
-        try:
-            prefs.compute_device_type = backend
-            prefs.get_devices()
-            gpus = [d for d in prefs.devices if d.type == backend]
-            if gpus:
-                for d in prefs.devices:
-                    d.use = (d.type == backend)
-                backend_used = backend
-                break
-        except Exception:
-            continue
+    if "--dry-build" not in sys.argv:
+        for backend in ("METAL", "OPTIX", "CUDA"):
+            try:
+                prefs.compute_device_type = backend
+                prefs.get_devices()
+                gpus = [d for d in prefs.devices if d.type == backend]
+                if gpus:
+                    for d in prefs.devices:
+                        d.use = (d.type == backend)
+                    backend_used = backend
+                    break
+            except Exception:
+                continue
 
     if backend_used == "METAL":
         for attr in ("metalrt", "use_metalrt"):
@@ -548,13 +549,16 @@ def r2_frame_list(total_frames: int = TOTAL_FRAMES) -> list[int]:
 
 def parse_cli_args(extra_defaults: dict | None = None) -> dict:
     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
-    args = {"round": "r1", "samples": None}
+    args = {"round": "r1", "samples": None, "dry_build": False}
     if extra_defaults:
         args.update(extra_defaults)
     i = 0
     while i < len(argv):
         k = argv[i]
-        if k.startswith("--") and i + 1 < len(argv):
+        if k == "--dry-build":
+            args["dry_build"] = True
+            i += 1
+        elif k.startswith("--") and i + 1 < len(argv):
             key = k[2:].replace("-", "_")
             val = argv[i + 1]
             if key == "samples":
@@ -564,3 +568,151 @@ def parse_cli_args(extra_defaults: dict | None = None) -> dict:
         else:
             i += 1
     return args
+
+
+# ---------------------------------------------------------------------------
+# Loop Soup 3D Cartoon Toon / Freestyle Ink Helpers (--art-style loopsoup)
+# Matches bparlette/loop-soup: warm cream parchment backdrop, #1A1822 bold ink
+# outlines via Cycles Freestyle + Fresnel silhouette ink, pastel Boggs cel fills.
+# ---------------------------------------------------------------------------
+
+def _srgb_to_lin(c: float) -> float:
+    return c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4
+
+
+def srgb_rgba_to_linear(r: float, g: float, b: float, a: float = 1.0) -> tuple[float, float, float, float]:
+    return (_srgb_to_lin(r), _srgb_to_lin(g), _srgb_to_lin(b), a)
+
+
+LOOPSOUP_INK_LIN = srgb_rgba_to_linear(26 / 255.0, 24 / 255.0, 34 / 255.0)
+LOOPSOUP_BG_LIN = srgb_rgba_to_linear(247 / 255.0, 240 / 255.0, 217 / 255.0)
+LOOPSOUP_PASTELS_LIN = [
+    srgb_rgba_to_linear(0.52, 0.90, 0.88),  # 0: Boggs mint-teal
+    srgb_rgba_to_linear(0.98, 0.64, 0.72),  # 1: Wife bubblegum pink
+    srgb_rgba_to_linear(0.99, 0.84, 0.32),  # 2: Kid sunny yellow
+    srgb_rgba_to_linear(0.72, 0.62, 0.94),  # 3: Boss soft lavender
+    srgb_rgba_to_linear(0.98, 0.64, 0.28),  # 4: Cat tangerine orange
+    srgb_rgba_to_linear(0.48, 0.78, 0.96),  # 5: Sky blue
+    srgb_rgba_to_linear(0.94, 0.36, 0.42),  # 6: Coral red
+    srgb_rgba_to_linear(0.54, 0.86, 0.56),  # 7: Mint leaf green
+]
+
+
+def enable_loopsoup_freestyle(scene, line_px: float = 4.2):
+    """Enables crisp #1A1822 2D comic ink outlines over Cycles 3D geometry."""
+    scene.render.use_freestyle = True
+    scene.render.line_thickness_mode = "ABSOLUTE"
+    scene.render.line_thickness = float(line_px) * (scene.render.resolution_x / 1080.0)
+    try:
+        vl = scene.view_layers[0]
+        vl.use_freestyle = True
+        fs = vl.freestyle_settings
+        while len(fs.linesets) == 0:
+            fs.linesets.new("LoopSoupInk")
+        ls = fs.linesets[0]
+        ls.select_silhouette = True
+        ls.select_border = True
+        ls.select_crease = True
+        ls.select_external_contour = True
+        fs.crease_angle = math.radians(122.0)
+        if ls.linestyle:
+            ls.linestyle.color = LOOPSOUP_INK_LIN[:3]
+            ls.linestyle.thickness = float(line_px)
+            ls.linestyle.caps = "ROUND"
+    except Exception:
+        pass
+
+
+def setup_loopsoup_studio(scene, center=(0.0, 0.0, 1.0), floor_z: float | None = 0.0):
+    """Warm cream parchment world + optional dotted paper floor + bright even cartoon key lights."""
+    enable_loopsoup_freestyle(scene, line_px=4.2)
+    scene.view_settings.view_transform = "Standard"
+    scene.view_settings.look = "None"
+    scene.view_settings.exposure = 0.0
+
+    world = bpy.data.worlds.new("LoopSoupWorld")
+    scene.world = world
+    world.use_nodes = True
+    nt = world.node_tree
+    nt.nodes.clear()
+    bg = nt.nodes.new("ShaderNodeBackground")
+    bg.inputs["Color"].default_value = LOOPSOUP_BG_LIN
+    bg.inputs["Strength"].default_value = 0.92
+    out = nt.nodes.new("ShaderNodeOutputWorld")
+    nt.links.new(bg.outputs["Background"], out.inputs["Surface"])
+
+    cx, cy, cz = center
+    key = _add_area_light(scene, "LSKey", (cx - 4.5, cy - 6.0, cz + 6.0), center, 1650.0, (1.0, 0.98, 0.94), 8.0, 8.0)
+    fill = _add_area_light(scene, "LSFill", (cx + 4.5, cy - 5.0, cz + 4.0), center, 950.0, (0.98, 0.97, 1.0), 8.0, 8.0)
+
+    floor = None
+    if floor_z is not None:
+        bpy.ops.mesh.primitive_plane_add(size=70.0, location=(cx, cy, floor_z))
+        floor = bpy.context.active_object
+        floor.name = "LoopSoupPaperFloor"
+        fmat = bpy.data.materials.new("LoopSoupPaperMat")
+        fmat.use_nodes = True
+        fnt = fmat.node_tree
+        fnt.nodes.clear()
+        fout = fnt.nodes.new("ShaderNodeOutputMaterial")
+        fbsdf = fnt.nodes.new("ShaderNodeBsdfPrincipled")
+        fbsdf.inputs["Roughness"].default_value = 0.95
+        tc = fnt.nodes.new("ShaderNodeTexCoord")
+        vor = fnt.nodes.new("ShaderNodeTexVoronoi")
+        vor.inputs["Scale"].default_value = 3.6
+        vor.inputs["Randomness"].default_value = 0.0
+        ramp = fnt.nodes.new("ShaderNodeValToRGB")
+        ramp.color_ramp.interpolation = "CONSTANT"
+        ramp.color_ramp.elements[0].position = 0.0
+        ramp.color_ramp.elements[0].color = srgb_rgba_to_linear(230 / 255.0, 219 / 255.0, 190 / 255.0)
+        ramp.color_ramp.elements[1].position = 0.16
+        ramp.color_ramp.elements[1].color = LOOPSOUP_BG_LIN
+        fnt.links.new(tc.outputs["Object"], vor.inputs["Vector"])
+        fnt.links.new(vor.outputs["Distance"], ramp.inputs["Fac"])
+        fnt.links.new(ramp.outputs["Color"], fbsdf.inputs["Base Color"])
+        fnt.links.new(fbsdf.outputs["BSDF"], fout.inputs["Surface"])
+        floor.data.materials.append(fmat)
+
+    return {"key": key, "fill": fill, "floor": floor}
+
+
+def make_loopsoup_cel_mat(name: str, color_lin: tuple[float, float, float, float], rim_ink: bool = True):
+    """2-tone pastel Boggs cel material with crisp white highlight and silhouette ink rim."""
+    mat = bpy.data.materials.new(name)
+    mat.use_nodes = True
+    nt = mat.node_tree
+    nt.nodes.clear()
+    out = nt.nodes.new("ShaderNodeOutputMaterial")
+
+    bsdf = nt.nodes.new("ShaderNodeBsdfPrincipled")
+    bsdf.inputs["Base Color"].default_value = color_lin
+    bsdf.inputs["Roughness"].default_value = 0.36
+    if "Coat Weight" in bsdf.inputs:
+        bsdf.inputs["Coat Weight"].default_value = 0.55
+        bsdf.inputs["Coat Roughness"].default_value = 0.08
+
+    if not rim_ink:
+        nt.links.new(bsdf.outputs["BSDF"], out.inputs["Surface"])
+        return mat
+
+    # Silhouette grazing ink contour so smooth spheres & metaballs also get crisp #1A1822 outlines
+    lw = nt.nodes.new("ShaderNodeLayerWeight")
+    lw.inputs["Blend"].default_value = 0.28
+    ramp = nt.nodes.new("ShaderNodeValToRGB")
+    ramp.color_ramp.interpolation = "LINEAR"
+    ramp.color_ramp.elements[0].position = 0.72
+    ramp.color_ramp.elements[0].color = (0.0, 0.0, 0.0, 1.0)
+    ramp.color_ramp.elements[1].position = 0.80
+    ramp.color_ramp.elements[1].color = (1.0, 1.0, 1.0, 1.0)
+
+    ink_emis = nt.nodes.new("ShaderNodeEmission")
+    ink_emis.inputs["Color"].default_value = LOOPSOUP_INK_LIN
+    ink_emis.inputs["Strength"].default_value = 1.0
+
+    mix = nt.nodes.new("ShaderNodeMixShader")
+    nt.links.new(lw.outputs["Facing"], ramp.inputs["Fac"])
+    nt.links.new(ramp.outputs["Color"], mix.inputs["Fac"])
+    nt.links.new(bsdf.outputs["BSDF"], mix.inputs[1])
+    nt.links.new(ink_emis.outputs["Emission"], mix.inputs[2])
+    nt.links.new(mix.outputs["Shader"], out.inputs["Surface"])
+    return mat

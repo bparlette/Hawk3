@@ -330,6 +330,60 @@ def build_preset(preset: str, out_wav: Path, seed: int = 101) -> dict:
         ]
         return render_collision_audio(evs, out_wav, style="pendulum_chime", seed=seed + 60, extra_bed=drone)
 
+    if preset == "10_brass_gear_train_3d":
+        # 48-tooth harmonic escapement ticks + dramatic hesitation tremor F284-F308 + flush lock slam at F318!
+        evs = []
+        for k in range(24):
+            fn = 1 + int(round(k * (360.0 / 24.0)))
+            evs.append({
+                "frame": fn,
+                "step_frac": (k / 24.0) % 1.0,
+                "kind": "soft_tick",
+                "amp": 0.52 + 0.16 * (k / 24.0),
+                "pan": 0.22 * math.sin(k * 0.7),
+            })
+        # Tension tooth-tip hover clicks + F0318 flush engagement chime/slam
+        for hf, sf in ((288, 0.82), (296, 0.88), (304, 0.93)):
+            evs.append({"frame": hf, "step_frac": sf, "kind": "ivory_click", "amp": 0.72, "pan": 0.25})
+        evs.append({"frame": 318, "step_frac": 0.98, "kind": "ivory_slam", "amp": 1.00, "pan": 0.18})
+        evs.append({"frame": 319, "step_frac": 0.99, "kind": "glass_clink", "amp": 0.78, "pan": 0.18})
+        return render_collision_audio(evs, out_wav, style="soft_tick", seed=seed + 100)
+
+    if preset == "11_mercury_droplet_merge_3d":
+        # Coalescing liquid-metal droplet pops spiraling inward + F278-F302 wobble + F308 mirror sphere fusion!
+        merge_frames = [22, 54, 88, 122, 156, 188, 218, 246, 276, 290]
+        evs = [
+            {
+                "frame": fn,
+                "step_frac": i / float(len(merge_frames) + 2),
+                "kind": "jelly_squish" if (i % 2 == 0) else "kalimba_pop",
+                "amp": 0.62 + 0.28 * (i / float(len(merge_frames))),
+                "pan": 0.35 * math.cos(i * 1.3),
+            }
+            for i, fn in enumerate(merge_frames)
+        ]
+        evs.append({"frame": 308, "step_frac": 0.95, "kind": "pendulum_chime", "amp": 1.00, "pan": 0.0})
+        evs.append({"frame": 324, "step_frac": 0.99, "kind": "air_whoosh", "amp": 0.52, "pan": 0.0, "dur_s": 0.65})
+        return render_collision_audio(evs, out_wav, style="kalimba_pop", seed=seed + 110)
+
+    if preset == "12_concentric_ring_align_3d":
+        # Subtle harmonic ring ticks + rapid 5-ring crystal cascade F303..F321 as gold sphere drops straight through!
+        evs = [
+            {"frame": 36,  "step_frac": 0.10, "kind": "soft_tick",   "amp": 0.44, "pan": -0.20},
+            {"frame": 96,  "step_frac": 0.24, "kind": "soft_tick",   "amp": 0.48, "pan":  0.20},
+            {"frame": 156, "step_frac": 0.38, "kind": "soft_tick",   "amp": 0.52, "pan": -0.16},
+            {"frame": 216, "step_frac": 0.52, "kind": "soft_tick",   "amp": 0.56, "pan":  0.16},
+            {"frame": 276, "step_frac": 0.68, "kind": "ivory_click", "amp": 0.66, "pan":  0.00},
+            # 5-ring straight-down drop arpeggio (F303, F308, F312, F317, F321)
+            {"frame": 303, "step_frac": 0.76, "kind": "glass_clink", "amp": 0.78, "pan":  0.00},
+            {"frame": 308, "step_frac": 0.82, "kind": "glass_clink", "amp": 0.84, "pan":  0.00},
+            {"frame": 312, "step_frac": 0.88, "kind": "glass_clink", "amp": 0.90, "pan":  0.00},
+            {"frame": 317, "step_frac": 0.94, "kind": "glass_clink", "amp": 0.95, "pan":  0.00},
+            {"frame": 321, "step_frac": 0.99, "kind": "pendulum_chime", "amp": 1.00, "pan": 0.00},
+            {"frame": 346, "step_frac": 0.04, "kind": "marimba_hop", "amp": 0.58, "pan":  0.05},
+        ]
+        return render_collision_audio(evs, out_wav, style="glass_clink", seed=seed + 120)
+
     raise ValueError(f"Unknown audio preset: {preset}")
 
 
