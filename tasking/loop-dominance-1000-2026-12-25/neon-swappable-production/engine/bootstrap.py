@@ -30,7 +30,7 @@ def ensure_venv_and_cairo() -> None:
     except ImportError:
         pass
 
-    if os.environ.get("_LOOP_PRESS_REEXEC") == "1":
+    if os.environ.get("_LOOP_PRESS_REEXEC_PID") == str(os.getpid()):
         raise RuntimeError(
             "Missing Python dependencies (numpy, Pillow, cairocffi, opencv-python-headless). "
             f"Run: bash {ROOT_DIR / 'setup_venv.sh'}"
@@ -47,7 +47,7 @@ def ensure_venv_and_cairo() -> None:
         if cand and os.path.isfile(cand) and os.access(cand, os.X_OK):
             if os.path.realpath(cand) != os.path.realpath(sys.executable):
                 env = dict(os.environ)
-                env["_LOOP_PRESS_REEXEC"] = "1"
+                env["_LOOP_PRESS_REEXEC_PID"] = str(os.getpid())
                 os.execve(cand, [cand, *sys.argv], env)
 
     raise RuntimeError(

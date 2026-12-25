@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# press — Executable wrapper for Loop Soup Swappable Production Press CLI
+set -euo pipefail
+DIR="$(cd "$(dirname "$0")" && pwd)"
+exec python3 "$DIR/press.py" "$@"
