@@ -1,0 +1,52 @@
+{
+ "master_sha256": "4aa58a554df83d3f7f22935d4a2e1ef7621c80d28acbfa6bc33045f7c4198d4e",
+ "model": "small",
+ "window_s": 3.5,
+ "words": [
+  {
+   "word": "Pardon",
+   "start": 0.0,
+   "end": 0.5
+  },
+  {
+   "word": "the",
+   "start": 0.5,
+   "end": 0.68
+  },
+  {
+   "word": "interruption,",
+   "start": 0.68,
+   "end": 1.18
+  },
+  {
+   "word": "but",
+   "start": 1.5,
+   "end": 1.66
+  },
+  {
+   "word": "Hannibal",
+   "start": 1.66,
+   "end": 2.42
+  },
+  {
+   "word": "is",
+   "start": 2.42,
+   "end": 2.94
+  },
+  {
+   "word": "in",
+   "start": 2.94,
+   "end": 3.22
+  },
+  {
+   "word": "the",
+   "start": 3.22,
+   "end": 3.34
+  },
+  {
+   "word": "kitchen.",
+   "start": 3.34,
+   "end": 3.48
+  }
+ ]
+}

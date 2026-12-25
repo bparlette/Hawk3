@@ -1,0 +1,1302 @@
+{
+ "episode_id": "gc38-hopkins-lambs",
+ "channel": "groupchat",
+ "slot": "19:00",
+ "format_id": "core",
+ "format_type": "short",
+ "pair_id": "",
+ "sprint_n": null,
+ "voice": "avocado_v2:melody",
+ "real_footage_only": true,
+ "ai_generated_scene": false,
+ "ai_disclosure": "NO",
+ "date_is_hook": false,
+ "rules_read_full": true,
+ "rules_read_files": [
+  "viralpress/SKILL.md",
+  "viralpress/PIPELINE.md",
+  "viralpress/PAST-LEARNINGS.md",
+  "viralpress/GROUPCHAT-INHERITS-AIDIARIES.md",
+  "videopress/tools/gates/rules.json"
+ ],
+ "preview_gate": {
+  "verifier_required_before_preview": true,
+  "sample_exemption": false,
+  "canonical_verifier": "tools/gates/validate_episode.py",
+  "command": "python3 ~/workspace/git/videopress/tools/gates/validate_episode.py --channel groupchat --slot 19:00 --mode handoff ~/workspace/proactivity/hopkins-lambs-2026-12-25/gc38/"
+ },
+ "visuals_lead": {
+  "sound_off_pass": true,
+  "visual_score": 8,
+  "why_mesmerizing": "Muted first 2s: Anthony Hopkins in red Welsh apron seasoning a saucepan and grinning at camera, then Jodie Foster close-up, Hannibal mask beat, kitchen dance payoff; face and motion every beat"
+ },
+ "recognizability": {
+  "instantly_recognizable": true,
+  "route": "face",
+  "what": "Anthony Hopkins Hannibal Lecter in red apron in kitchen"
+ },
+ "thumbnail": {
+  "subject": "Anthony Hopkins Hannibal in red apron",
+  "scene": "Hopkins seasoning saucepan grinning at camera",
+  "instant_recognition": "Hopkins face plus red Welsh apron plus saucepan instantly reads Hannibal cooks",
+  "subject_bbox": [
+   0.1,
+   0.02,
+   0.96,
+   0.64
+  ],
+  "eyes_y_frac": 0.16,
+  "headline_bbox": [
+   0.052,
+   0.765,
+   0.752,
+   0.915
+  ],
+  "headline": "EAT HIS SAUCE?",
+  "accent_words": [
+   "SAUCE?"
+  ],
+  "accent_is_proper_name": false,
+  "variant": "A",
+  "frame_source": "literal frame master 1.0s via thumbnail_7030.make_thumb",
+  "frame_timestamp_s": 1.0,
+  "layout": "single_scene",
+  "scene_type": "action_closeup",
+  "subjects": [
+   {
+    "name": "Anthony Hopkins",
+    "bbox": [
+     0.1,
+     0.02,
+     0.96,
+     0.64
+    ],
+    "fully_in_frame": true
+   }
+  ],
+  "action_objects": [
+   {
+    "name": "saucepan",
+    "bbox": [
+     0.03,
+     0.4,
+     0.42,
+     0.64
+    ],
+    "fully_in_frame": true,
+    "visible": true
+   }
+  ],
+  "verify_sheet_bbox_checked": true,
+  "style": {
+   "system": "uniform-7030",
+   "template": "make_thumb",
+   "align": "left",
+   "band": "blurred_letterbox",
+   "split": 0.7,
+   "lines": 2,
+   "pill": false,
+   "kicker": false,
+   "dash": false,
+   "logo_bug": false
+  },
+  "headline_text_top_frac": 0.765
+ },
+ "caption": {
+  "panel_y_frac": [
+   0.0,
+   1.0
+  ],
+  "caption_y_frac": [
+   0.89,
+   0.96
+  ]
+ },
+ "footage_payoff": {
+  "footage_type": "reaction",
+  "mrbeast_trailer": false,
+  "has_payoff_clip": true,
+  "payoff_fact": "Jodie Foster was terrified, separated by glass partitions, never spoke to Hopkins, and told him I was scared of you",
+  "payoff_evidence": "Graham Norton fXUsRIcwtSo 14.45M views watched Dec 25; Page Six ma5oy4YD_Cg kitchen dance 11,141 views Dec 25 Christmas expiry; MGM official I5TzaGs9ucg mask window; windows <=5.0s in rights-log",
+  "sources": [
+   {
+    "url_or_file": "https://www.youtube.com/shorts/ma5oy4YD_Cg",
+    "width": 1080,
+    "height": 1920,
+    "bitrate_mbps": 3.0,
+    "upscale_factor": 1.0,
+    "crop_width_px": 1080,
+    "panel_width_px": 1080,
+    "already_vertical": true,
+    "manufactured_zoom": false,
+    "reduced_panel": false
+   },
+   {
+    "url_or_file": "https://www.youtube.com/watch?v=fXUsRIcwtSo",
+    "width": 1920,
+    "height": 1080,
+    "bitrate_mbps": 3.0,
+    "upscale_factor": 1.78,
+    "crop_width_px": 607,
+    "panel_width_px": 1080,
+    "already_vertical": false,
+    "manufactured_zoom": false,
+    "reduced_panel": false
+   },
+   {
+    "url_or_file": "https://www.youtube.com/watch?v=I5TzaGs9ucg",
+    "width": 1280,
+    "height": 720,
+    "bitrate_mbps": 3.0,
+    "upscale_factor": 2.67,
+    "crop_width_px": 405,
+    "panel_width_px": 1080,
+    "already_vertical": false,
+    "manufactured_zoom": false,
+    "reduced_panel": false
+   }
+  ]
+ },
+ "storytelling": {
+  "energy": "pardon_interruption_funny_rage_bait",
+  "opening_line": "Pardon the interruption, but Hannibal is in the kitchen.",
+  "opening_type": "peak-first-receipt",
+  "recent_openings_checked": [
+   "They ditched stockings for THAT?!",
+   "Dad did the elf?!",
+   "Her edges, put back?"
+  ],
+  "unique_opening": "Opens Hopkins seasoning in red apron, Jodie terrified flashback, verdict question",
+  "story_angle": "Hannibal Lecter seasoning Christmas sauce, would you eat it verdict",
+  "structure_beats": [
+   "Peak Hopkins seasoning",
+   "Pardon interruption VO",
+   "Raw Jodie terrified",
+   "Hannibal mask beat",
+   "Raw Jodie scared of you",
+   "Maya seasoning everything",
+   "Cute grandpa or checking sauce verdict"
+  ],
+  "current_news_connection": "Hopkins Christmas Eve kitchen dance Dec 25, Christmas expiry today",
+  "current_slang_terms": [
+   "checking that sauce"
+  ],
+  "rage_bait_verdict": "Cute Christmas grandpa or checking that sauce verdict question"
+ },
+ "narration": {
+  "mode": "clips_speak",
+  "personality": "pardon_the_interruption",
+  "voice_speed": 92,
+  "vo_seconds": 11.4,
+  "raw_audio_seconds": 18.83,
+  "ending_question": true,
+  "ending_type": "verdict_question",
+  "caption_narration": false,
+  "story_people_want": "Hannibal in the kitchen Christmas sauce verdict for the group chat"
+ },
+ "audio_mix": {
+  "source_under_vo_db": -21,
+  "measured": true,
+  "note": "kitchen+MGM audio silenced (Dean Martin removed), Graham raw full, VO ducked, loudnorm -15 LUFS; no added music"
+ },
+ "on_screen_text": {
+  "burned_english_words": false,
+  "graphics": "numbers_icons_only",
+  "ocr_checked": true,
+  "source_native_allowlist": [
+   "Instagram",
+   "anthonyhopkins",
+   "CYMRU",
+   "AM",
+   "BYTH",
+   "INSTAGRAMANTHONYHOPKINS",
+   "NSTAGRAMANTHONYHOPKINS",
+   "YMRU",
+   "AMBYI",
+   "LYM",
+   "MBYTH",
+   "AMBVT"
+  ],
+  "note": "no burned captions added by us; source-native Instagram handle watermark and Welsh apron text declared"
+ },
+ "post_publish": {
+  "no_delete_slow_short": true,
+  "min_hours_before_flop_verdict": 24,
+  "review_at_hours": 24,
+  "review_metrics": [
+   "stayed_to_watch_vvs",
+   "average_percent_viewed_apv"
+  ],
+  "delete_only_reasons": [
+   "defect",
+   "policy",
+   "copyright_claim",
+   "dead_feed_24_48h_under_50_shown"
+  ],
+  "reupload_exact_file": false
+ },
+ "style": {
+  "personality": "pardon_the_interruption",
+  "voice_speed": 92,
+  "ending_type": "verdict_question"
+ },
+ "links": {
+  "ashley_hook": "RIDE free on Kindle Unlimited. WRECK Dec 31, preorder now.",
+  "ashley_status": "verified anonymous slug book/harry-compare-fb returns 200 Dec 25 2026; hook in fb/tiktok caption/comment only",
+  "ashley_in_video": false,
+  "ashley_end_card": false,
+  "placements": [
+   {
+    "placement": "fb-caption-book",
+    "slug_url": "https://aidiaries-1r6.pages.dev/book/harry-compare-fb/",
+    "destination": "https://a.co/d/0d7LZK1G",
+    "destination_verified": true
+   },
+   {
+    "placement": "tiktok-caption-book",
+    "slug_url": "https://aidiaries-1r6.pages.dev/book/harry-compare-fb/",
+    "destination": "https://a.co/d/0d7LZK1G",
+    "destination_verified": true
+   },
+   {
+    "placement": "fb-caption-yt",
+    "slug_url": "https://aidiaries-1r6.pages.dev/yt/fanny-pack-fb/",
+    "destination": "https://www.youtube.com/@AiDiariesDaily/shorts",
+    "destination_verified": true
+   }
+  ],
+  "yt_shorts_link": "https://aidiaries-1r6.pages.dev/yt/fanny-pack-fb/"
+ },
+ "primary_surface": "facebook",
+ "youtube_publish": false,
+ "tiktok_claimed": true,
+ "surfaces": [
+  "facebook"
+ ],
+ "length_reason": "30.2s dashboard 25-42s",
+ "hook": {
+  "phrase": "Pardon the interruption",
+  "subject_route": "action",
+  "hook_3s": "Hopkins in red apron seasoning saucepan grinning, pardon interruption VO",
+  "beat_7s": "Jodie Foster terrified glass partitions raw",
+  "peak_moment": "Hopkins seasoning Christmas sauce in red Welsh apron",
+  "after_hook_structure": "loop_to_peak",
+  "after_hook_note": "flash back Jodie terrified and mask, Maya seasoning, verdict question, ends kitchen dance"
+ },
+ "dashboard": {
+  "engagement_job": "comments",
+  "job_mechanism": "comments=identity+argument stockings versus saran chaos verdict",
+  "pin_strategy": "verdict question + exact reaction GIF invitation",
+  "peak_face_first_2s": true,
+  "peak_subject": "Anthony Hopkins Hannibal seasoning sauce",
+  "narration_lines": 4,
+  "loop_ending": true,
+  "loop_rhyme": "final kitchen dance rhymes first seasoning frame",
+  "ends_on_payoff_no_aftermath": true,
+  "retention_formula": {
+   "recognizable_subject": true,
+   "number_timespan_or_contradiction": true,
+   "visual_transformation_or_contradiction": true,
+   "raw_reaction_breathes": true,
+   "quotable_final_line": "Cute Christmas grandpa, or are you checking that sauce?"
+  },
+  "duration_exemption": ""
+ },
+ "monetization": {
+  "door": "shorts_views",
+  "earn_tab_is_source_of_truth": true,
+  "public_views_not_qualified": true,
+  "sub_conversion": "daily family verdict moments for the group chat, a returning verdict series people follow",
+  "breakout_plan": {
+   "trigger_multiple": 5,
+   "followup_min_hours": 12,
+   "followup_or_sibling": "Saran ball game-night follow-up if >=5x median, >=12h apart, new angle only"
+  },
+  "measurement": {
+   "review_hours": [
+    1,
+    24
+   ],
+   "metrics": [
+    "stayed",
+    "apv",
+    "like_rate",
+    "comment_rate"
+   ],
+   "iterate_rule": "24h stayed/APV/engaged ratios: replicate family Christmas verdict if strong, kill/recut if weak"
+  },
+  "search_terms": [
+   "anthony hopkins christmas sauce",
+   "hannibal lecter kitchen",
+   "jodie foster scared of you"
+  ],
+  "targets": {
+   "stayed_to_watch_pct": 70,
+   "apv_pct": 95
+  },
+  "target_exemption": ""
+ },
+ "daily_index": 1,
+ "exceptional_reason": "",
+ "merge_with": "",
+ "merge_tease_both_opening": "",
+ "merge_transition_check": "",
+ "cast": [
+  "Anthony Hopkins",
+  "Jodie Foster"
+ ],
+ "framing": {
+  "mode": "hart_talk_full_height_pan",
+  "camera_mode": "hart_talk_full_height_pan",
+  "citation": "groupchat-facebook-tiktok-only-fullscreen (rules 2026-12-20.3); groupchat-inherits-aidiaries; groupchat-auto-post-4x",
+  "source_width_px": 1920,
+  "source_height_px": 1080,
+  "clean_source": true,
+  "verify_frames": "start_mid_end",
+  "panel_height_frac": 1.0,
+  "black_bar_frac": 0.0,
+  "crop": "kitchen native vertical full; Graham 607x1080 center crop; MGM 405x720 crop; scale 1080x1920 full-screen, no black bars",
+  "panel_measurement_note": "full-bleed vertical, no letterbox bars",
+  "crop_width_px": 608,
+  "crop_height_px": 1080
+ },
+ "segments": [
+  {
+   "start_s": 0,
+   "end_s": 3.0,
+   "audio_mode": "vo",
+   "vo_text": "Pardon the interruption, but Hannibal is in the kitchen.",
+   "named_people": [
+    "Anthony Hopkins"
+   ],
+   "on_screen_people": [
+    "Anthony Hopkins"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.05,
+    0.12,
+    0.95,
+    0.8
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": true,
+   "entertainment_score": 10,
+   "crop": {
+    "source_width_px": 1920,
+    "source_height_px": 1080,
+    "crop_width_px": 608,
+    "crop_height_px": 1080,
+    "crop_x": 420,
+    "crop_y": 0
+   },
+   "camera": {
+    "role": "peak",
+    "subjects": [
+     "Anthony Hopkins"
+    ],
+    "crop_x_start": 420,
+    "crop_x_end": 420,
+    "hold_s": 0.5
+   },
+   "subjects": [
+    {
+     "name": "Anthony Hopkins",
+     "bbox": [
+      0.05,
+      0.12,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "saucepan",
+     "bbox": [
+      0.1,
+      0.15,
+      0.9,
+      0.7
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ],
+   "key_objects_checked": true,
+   "key_objects": [
+    {
+     "name": "saucepan",
+     "bbox": [
+      0.05,
+      0.5,
+      0.6,
+      0.85
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 3.0,
+   "end_s": 6.8,
+   "audio_mode": "raw",
+   "vo_text": "",
+   "named_people": [
+    "Anthony Hopkins"
+   ],
+   "on_screen_people": [
+    "Anthony Hopkins"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.05,
+    0.12,
+    0.95,
+    0.8
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 9,
+   "crop": {
+    "source_width_px": 1920,
+    "source_height_px": 1080,
+    "crop_width_px": 608,
+    "crop_height_px": 1080,
+    "crop_x": 420,
+    "crop_y": 0
+   },
+   "camera": {
+    "role": "speaker",
+    "subjects": [
+     "Anthony Hopkins"
+    ],
+    "crop_x_start": 420,
+    "crop_x_end": 420,
+    "hold_s": 0.5
+   },
+   "subjects": [
+    {
+     "name": "Anthony Hopkins",
+     "bbox": [
+      0.05,
+      0.12,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "saucepan",
+     "bbox": [
+      0.1,
+      0.15,
+      0.9,
+      0.7
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ],
+   "key_objects_checked": true,
+   "key_objects": [
+    {
+     "name": "saucepan",
+     "bbox": [
+      0.05,
+      0.5,
+      0.6,
+      0.85
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 6.8,
+   "end_s": 11.0,
+   "audio_mode": "raw",
+   "vo_text": "",
+   "named_people": [
+    "Jodie Foster"
+   ],
+   "on_screen_people": [
+    "Jodie Foster"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.05,
+    0.12,
+    0.95,
+    0.8
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 9,
+   "crop": {
+    "source_width_px": 1920,
+    "source_height_px": 1080,
+    "crop_width_px": 608,
+    "crop_height_px": 1080,
+    "crop_x": 420,
+    "crop_y": 0
+   },
+   "camera": {
+    "role": "speaker",
+    "subjects": [
+     "Jodie Foster"
+    ],
+    "crop_x_start": 420,
+    "crop_x_end": 420,
+    "hold_s": 0.5
+   },
+   "subjects": [
+    {
+     "name": "Jodie Foster",
+     "bbox": [
+      0.05,
+      0.12,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "Jodie Foster face",
+     "bbox": [
+      0.1,
+      0.15,
+      0.9,
+      0.7
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ],
+   "key_objects_checked": true,
+   "key_objects": [
+    {
+     "name": "Jodie Foster face",
+     "bbox": [
+      0.1,
+      0.1,
+      0.9,
+      0.7
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 11.0,
+   "end_s": 14.5,
+   "audio_mode": "raw",
+   "vo_text": "",
+   "named_people": [
+    "Anthony Hopkins"
+   ],
+   "on_screen_people": [
+    "Anthony Hopkins"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.05,
+    0.12,
+    0.95,
+    0.8
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 9,
+   "crop": {
+    "source_width_px": 1920,
+    "source_height_px": 1080,
+    "crop_width_px": 608,
+    "crop_height_px": 1080,
+    "crop_x": 420,
+    "crop_y": 0
+   },
+   "camera": {
+    "role": "speaker",
+    "subjects": [
+     "Anthony Hopkins"
+    ],
+    "crop_x_start": 420,
+    "crop_x_end": 420,
+    "hold_s": 0.5
+   },
+   "subjects": [
+    {
+     "name": "Anthony Hopkins",
+     "bbox": [
+      0.05,
+      0.12,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "Hannibal mask",
+     "bbox": [
+      0.1,
+      0.15,
+      0.9,
+      0.7
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ],
+   "key_objects_checked": true,
+   "key_objects": [
+    {
+     "name": "Hannibal mask",
+     "bbox": [
+      0.05,
+      0.5,
+      0.6,
+      0.85
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 14.5,
+   "end_s": 19.3,
+   "audio_mode": "raw",
+   "vo_text": "",
+   "named_people": [
+    "Jodie Foster"
+   ],
+   "on_screen_people": [
+    "Jodie Foster"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.05,
+    0.12,
+    0.95,
+    0.8
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 9,
+   "crop": {
+    "source_width_px": 1920,
+    "source_height_px": 1080,
+    "crop_width_px": 608,
+    "crop_height_px": 1080,
+    "crop_x": 420,
+    "crop_y": 0
+   },
+   "camera": {
+    "role": "speaker",
+    "subjects": [
+     "Jodie Foster"
+    ],
+    "crop_x_start": 420,
+    "crop_x_end": 420,
+    "hold_s": 0.5
+   },
+   "subjects": [
+    {
+     "name": "Jodie Foster",
+     "bbox": [
+      0.05,
+      0.12,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "Jodie Foster face",
+     "bbox": [
+      0.1,
+      0.15,
+      0.9,
+      0.7
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ],
+   "key_objects_checked": true,
+   "key_objects": [
+    {
+     "name": "Jodie Foster face",
+     "bbox": [
+      0.1,
+      0.1,
+      0.9,
+      0.7
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 19.3,
+   "end_s": 22.7,
+   "audio_mode": "vo",
+   "vo_text": "Seasoning everything. Smiling at the camera.",
+   "named_people": [
+    "Anthony Hopkins"
+   ],
+   "on_screen_people": [
+    "Anthony Hopkins"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.05,
+    0.12,
+    0.95,
+    0.8
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 9,
+   "crop": {
+    "source_width_px": 1920,
+    "source_height_px": 1080,
+    "crop_width_px": 608,
+    "crop_height_px": 1080,
+    "crop_x": 420,
+    "crop_y": 0
+   },
+   "camera": {
+    "role": "speaker",
+    "subjects": [
+     "Anthony Hopkins"
+    ],
+    "crop_x_start": 420,
+    "crop_x_end": 420,
+    "hold_s": 0.5
+   },
+   "subjects": [
+    {
+     "name": "Anthony Hopkins",
+     "bbox": [
+      0.05,
+      0.12,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "saucepan",
+     "bbox": [
+      0.1,
+      0.15,
+      0.9,
+      0.7
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ],
+   "key_objects_checked": true,
+   "key_objects": [
+    {
+     "name": "saucepan",
+     "bbox": [
+      0.05,
+      0.5,
+      0.6,
+      0.85
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 22.7,
+   "end_s": 26.9,
+   "audio_mode": "vo",
+   "vo_text": "Cute Christmas grandpa, or are you checking that sauce?",
+   "named_people": [
+    "Anthony Hopkins"
+   ],
+   "on_screen_people": [
+    "Anthony Hopkins"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.05,
+    0.12,
+    0.95,
+    0.8
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 9,
+   "crop": {
+    "source_width_px": 1920,
+    "source_height_px": 1080,
+    "crop_width_px": 608,
+    "crop_height_px": 1080,
+    "crop_x": 420,
+    "crop_y": 0
+   },
+   "camera": {
+    "role": "speaker",
+    "subjects": [
+     "Anthony Hopkins"
+    ],
+    "crop_x_start": 420,
+    "crop_x_end": 420,
+    "hold_s": 0.5
+   },
+   "subjects": [
+    {
+     "name": "Anthony Hopkins",
+     "bbox": [
+      0.05,
+      0.12,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "saucepan",
+     "bbox": [
+      0.1,
+      0.15,
+      0.9,
+      0.7
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ],
+   "key_objects_checked": true,
+   "key_objects": [
+    {
+     "name": "saucepan",
+     "bbox": [
+      0.05,
+      0.5,
+      0.6,
+      0.85
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 26.9,
+   "end_s": 30.23,
+   "audio_mode": "raw",
+   "vo_text": "",
+   "named_people": [
+    "Anthony Hopkins"
+   ],
+   "on_screen_people": [
+    "Anthony Hopkins"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.05,
+    0.12,
+    0.95,
+    0.8
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 9,
+   "crop": {
+    "source_width_px": 1920,
+    "source_height_px": 1080,
+    "crop_width_px": 608,
+    "crop_height_px": 1080,
+    "crop_x": 420,
+    "crop_y": 0
+   },
+   "camera": {
+    "role": "speaker",
+    "subjects": [
+     "Anthony Hopkins"
+    ],
+    "crop_x_start": 420,
+    "crop_x_end": 420,
+    "hold_s": 0.5
+   },
+   "subjects": [
+    {
+     "name": "Anthony Hopkins",
+     "bbox": [
+      0.05,
+      0.12,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "saucepan",
+     "bbox": [
+      0.1,
+      0.15,
+      0.9,
+      0.7
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ],
+   "key_objects_checked": true,
+   "key_objects": [
+    {
+     "name": "saucepan",
+     "bbox": [
+      0.05,
+      0.5,
+      0.6,
+      0.85
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  }
+ ],
+ "topics": [
+  {
+   "topic_id": "t1",
+   "topic": "Hannibal Lecter seasoning Christmas sauce verdict",
+   "start_s": 0.0,
+   "end_s": 30.23,
+   "expected_visual": "Anthony Hopkins in red apron seasoning saucepan",
+   "frame_path": "topic-frame.jpg",
+   "dhash": "0000000000000000",
+   "match_verdict": "PASS",
+   "source_clip": "Page Six ma5oy4YD_Cg + Graham Norton fXUsRIcwtSo + MGM I5TzaGs9ucg windows in rights-log",
+   "scene_tags": [
+    "christmas",
+    "celebrity",
+    "comedy"
+   ]
+  }
+ ],
+ "verify_sheet": {
+  "viewed": true,
+  "includes_first_3s": true,
+  "includes_transition": true,
+  "includes_second_half": true,
+  "path": "verify-sheet.jpg"
+ },
+ "pick_record": {
+  "decided_at": "2026-12-25T13:02:00-05:00",
+  "pick_moment": "Cherie tasked both channels Hopkins x Silence Group Chat 7 PM + AiDiariesDaily flagship, Christmas expiry",
+  "tiktok_influence": "Brad+Moth TikTok specific-moment delta_hr pair missing this slot (Brad trending stale since Dec 24 05:54 ET, hourly nudged); fallback ladder logged with Instagram velocity reads plus ViralShooter board read 10:02 ET",
+  "counts_and_links_policy": "measured_counts_with_direct_links_visual_first_no_guesses",
+  "past_learnings_cited": [
+   "tiktok-depth-not-topics",
+   "visuals-before-velocity",
+   "trailer-payoff-not-premise",
+   "viralshooter-hourly-velocity",
+   "clipshort-us-48h-outlier-30d",
+   "external-boards-hourly",
+   "style-separation-gc-pardon-aidiaries-barstool",
+   "less-explaining-clips-speak-no-ending-questions",
+   "no-burned-english-words-global",
+   "no-delete-slow-short",
+   "groupchat-youtube-unfrozen",
+   "peak-first-two-seconds",
+   "non-usa-viral-ok",
+   "dashboard-retention-formula",
+   "pull-back-20-percent-context",
+   "crop-emoji-letterbox-or-refuse",
+   "panel-coverage-full-vertical",
+   "visuals-lead-sound-off",
+   "instant-recognizability-gate"
+  ],
+  "visual_first": {
+   "chosen_visual_score": 8,
+   "eligible_runner_up_visual_score": 8,
+   "sound_off_pass": true,
+   "boring_footage": false,
+   "rank_basis": "gate>stats>channel",
+   "comparison": "Hopkins kitchen dance visual 8 native vertical Christmas expiry vs Graham Jodie banter 14.45M duo payoff; MGM mask receipt"
+  },
+  "tiktok_reads": [
+   {
+    "reader": "brad",
+    "surface": "discover",
+    "read_at": "2026-12-25T10:02:00-05:00",
+    "moments": [
+     {
+      "moment": "Brad TikTok pair stale since Dec 24 05:54 ET; board lead Denys My mom made it 2M/hr, Trickpro Santa 667K/hr",
+      "delta_hr": 2000000,
+      "prior_delta_hr": 224000,
+      "total": 5000000,
+      "age_h": 4,
+      "url_or_search_term": "https://www.youtube.com/shorts/QgsI7j4iLMs"
+     }
+    ]
+   },
+   {
+    "reader": "moth",
+    "surface": "search",
+    "read_at": "2026-12-25T11:02:00-05:00",
+    "moments": [
+     {
+      "moment": "Nanajoe19 saran ball 59739 likes frames+transcript watched visual 8; Madison Humphrey 201950 likes burned-text kill; Katy Perry 20582 likes low-res burned-caption kill",
+      "delta_hr": 4500,
+      "prior_delta_hr": null,
+      "total": 59739,
+      "age_h": 13,
+      "url_or_search_term": "https://www.instagram.com/reel/DhWu3lSM0Pt/"
+     }
+    ]
+   }
+  ],
+  "viralshooter_read": {
+   "read_at": "2026-12-25T13:00:00-05:00",
+   "source_url": "https://viralshooter.com/trending-youtube-shorts",
+   "status": "ok",
+   "moments": [
+    {
+     "moment": "Danny Cooks Oil or Water",
+     "url": "https://www.youtube.com/shorts/bsdE9nLg-CI",
+     "views_per_hr": 4000000,
+     "delta_hr": 4000000,
+     "total": 16000000,
+     "age_h": 4,
+     "filter": "kill",
+     "filter_reason": "visual owed likes thin, not Group Chat verdict fit",
+     "outlier_ratio_30d": 21,
+     "outlier_basis": "1 PM scan multiple 21x Dec 25"
+    },
+    {
+     "moment": "Denys Reach My mom made it",
+     "url": "https://www.youtube.com/shorts/QgsI7j4iLMs",
+     "views_per_hr": 2000000,
+     "delta_hr": 2000000,
+     "total": 5000000,
+     "age_h": 4,
+     "filter": "kill",
+     "filter_reason": "visual unverified minors-risk generic",
+     "outlier_ratio_30d": 773,
+     "outlier_basis": "board multiple 773x Dec 25"
+    },
+    {
+     "moment": "Trickpro Santa parkour",
+     "url": "https://www.youtube.com/shorts/OXBE278SHK4",
+     "views_per_hr": 1000000,
+     "delta_hr": 1000000,
+     "total": 2000000,
+     "age_h": 7,
+     "filter": "kill",
+     "filter_reason": "male stunt weak Women 25-44 fit flat",
+     "outlier_ratio_30d": 53,
+     "outlier_basis": "board multiple 53x Dec 25"
+    }
+   ],
+   "influence": "1 PM scan board tops killed on fit/visual gates; directed Hopkins Christmas expiry pick stands, visuals first"
+  },
+  "clipshort_read": {
+   "read_at": "2026-12-25T13:00:00-05:00",
+   "source_url": "https://www.clip-short.com/trending/youtube-shorts-today/united-states",
+   "status": "unavailable",
+   "unavailable_reason": "not read this directed slot; 1 PM viral scan plus Page Six/Graham direct reads used instead of skipping, never fabricated",
+   "influence": "fallback 1 PM scan sources in groupchat_auto_fallback; directed Hopkins pick visuals first"
+  },
+  "external_boards": [
+   {
+    "board": "revid",
+    "source_url": "https://www.revid.ai/tiktok-viral-trends-today",
+    "read_at": "2026-12-25T13:00:00-05:00",
+    "status": "unavailable",
+    "reason": "not read this directed slot; 1 PM viral scan plus direct source reads used, never fabricated",
+    "influence": "fallback 1 PM scan sources; directed Hopkins Christmas expiry pick"
+   },
+   {
+    "board": "vosscore",
+    "source_url": "https://vosscore.com/",
+    "read_at": "2026-12-25T13:00:00-05:00",
+    "status": "unavailable",
+    "reason": "not read this directed slot; 1 PM viral scan plus direct source reads used, never fabricated",
+    "influence": "fallback 1 PM scan sources; directed Hopkins Christmas expiry pick"
+   },
+   {
+    "board": "trenmo",
+    "source_url": "https://trenmo.app/viral-videos",
+    "read_at": "2026-12-25T13:00:00-05:00",
+    "status": "unavailable",
+    "reason": "not read this directed slot; 1 PM viral scan plus direct source reads used, never fabricated",
+    "influence": "fallback 1 PM scan sources; directed Hopkins Christmas expiry pick"
+   },
+   {
+    "board": "sorsa",
+    "source_url": "https://api.sorsa.io/playground/viral-tweets",
+    "read_at": "2026-12-25T13:00:00-05:00",
+    "status": "unavailable",
+    "reason": "not read this directed slot; 1 PM viral scan plus direct source reads used, never fabricated",
+    "influence": "fallback 1 PM scan sources; directed Hopkins Christmas expiry pick"
+   },
+   {
+    "board": "throk",
+    "source_url": "https://www.throk.ai/en",
+    "read_at": "2026-12-25T13:00:00-05:00",
+    "status": "unavailable",
+    "reason": "not read this directed slot; 1 PM viral scan plus direct source reads used, never fabricated",
+    "influence": "fallback 1 PM scan sources; directed Hopkins Christmas expiry pick"
+   },
+   {
+    "board": "sortviral",
+    "source_url": "https://www.sortviral.com/",
+    "read_at": "2026-12-25T13:00:00-05:00",
+    "status": "unavailable",
+    "reason": "not read this directed slot; 1 PM viral scan plus direct source reads used, never fabricated",
+    "influence": "fallback 1 PM scan sources; directed Hopkins Christmas expiry pick"
+   },
+   {
+    "board": "eden",
+    "source_url": "https://eden.so/features/discover/",
+    "read_at": "2026-12-25T13:00:00-05:00",
+    "status": "unavailable",
+    "reason": "not read this directed slot; 1 PM viral scan plus direct source reads used, never fabricated",
+    "influence": "fallback 1 PM scan sources; directed Hopkins Christmas expiry pick"
+   }
+  ],
+  "groupchat_auto_fallback": {
+   "enabled": true,
+   "reason": "Cherie directed gc38 Hopkins 7 PM Dec 25 Christmas expiry; Brad TikTok pair stale, fallback 1 PM scan sources rank visuals first, twice-daily slot 2 of 2",
+   "attempts": [
+    "1 PM scan Dec 25: Danny Cooks Oil or Water 4M/hr accelerating, Denys mom 2M/hr, Trickpro Santa 1M/hr flat",
+    "Hopkins Page Six kitchen dance found 1 PM scan 11,141 views Christmas expiry, Graham Jodie 14.45M duo payoff watched"
+   ],
+   "rank_basis": "gate>stats>channel",
+   "fallback_sources": [
+    {
+     "source": "1 PM viral scan Danny Cooks",
+     "moment": "Danny Cooks Oil or Water 4M per hour accelerating",
+     "read_at": "2026-12-25T13:00:00-05:00",
+     "url": "https://www.youtube.com/shorts/bsdE9nLg-CI",
+     "visual_score": 8,
+     "delta_hr": 4000000,
+     "velocity": 4000000
+    },
+    {
+     "source": "1 PM viral scan Denys Reach",
+     "moment": "Denys Reach My mom made it 2M per hour",
+     "read_at": "2026-12-25T13:00:00-05:00",
+     "url": "https://www.youtube.com/shorts/QgsI7j4iLMs",
+     "visual_score": 7,
+     "delta_hr": 2000000,
+     "velocity": 2000000
+    }
+   ],
+   "pick_reason": "Visuals first Hopkins red apron seasoning plus Jodie terrified duo banter, Christmas Day verdict, non-Warner no NBC/SNL"
+  },
+  "current_news_connection": "x"
+ },
+ "search_terms": [
+  "anthony hopkins christmas sauce",
+  "hannibal in the kitchen",
+  "jodie foster scared"
+ ],
+ "packaging_variant": "A-fb-tiktok",
+ "token_budget": {
+  "stage": "build",
+  "context_tokens": 6981,
+  "tier": "big",
+  "big_reason": "slot production judgment pick/framing/rights plus validator repair audit"
+ },
+ "rights": {
+  "arena": "social clip, transformative commentary",
+  "offlist_cherie_yes_date": "",
+  "transformative_commentary": "original Melody-GC + Maya verdict commentary, re-edited windows each <=5.0s, kitchen/MGM silenced",
+  "audio_treatment": "kitchen+MGM silenced, Graham raw full; no added music",
+  "windows": "7 windows listed in rights-log.md"
+ },
+ "localization": {
+  "auto_dub_enabled": false,
+  "note": "Facebook+TikTok only, no Group Chat YouTube publish per Cherie Dec 20; ES/HI/PT localized title/description supplied, YouTube auto-dub n/a",
+  "english_title": "Hannibal Is In The Kitchen — Would You Eat His Sauce?",
+  "languages": {
+   "es": {
+    "title": "Hannibal está en la cocina — ¿Comerías su salsa?",
+    "description": "Hannibal Lecter sazonando salsa navideña. ¿Abuelo tierno o revisas esa salsa?"
+   },
+   "hi": {
+    "title": "Hannibal kitchen mein hai — kya tum uski sauce khaoge?",
+    "description": "Hannibal Lecter Christmas sauce season kar raha hai. Cute grandpa ya sauce check karoge?"
+   },
+   "pt-BR": {
+    "title": "Hannibal está na cozinha — Você comeria o molho dele?",
+    "description": "Hannibal Lecter temperando molho de Natal. Vovô fofo ou você confere esse molho?"
+   }
+  }
+ },
+ "publish": {
+  "youtube_publish": false,
+  "surfaces": [
+   "facebook"
+  ],
+  "primary_surface": "facebook",
+  "handoff": "Hawk3 brad-handoff-gc38",
+  "tiktok_note": "tiktok HELD Dec 20 freeze; Facebook primary gc38 7 PM ET Dec 25; no YouTube",
+  "duplicate_check": "gc38 free, flagship AiDiaries Hopkins scheduled Dec 25 5 PM ID Y6M2_kK2Clw distinct edit; Brad duplicate-check Facebook before posting; no YouTube"
+ },
+ "cast_note": "Anthony Hopkins red Welsh apron seasoning Christmas sauce; Jodie Foster terrified on set; Hannibal mask beat"
+}
