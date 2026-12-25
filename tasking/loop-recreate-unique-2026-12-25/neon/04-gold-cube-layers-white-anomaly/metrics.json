@@ -1,0 +1,47 @@
+{
+  "pass": false,
+  "failures": [
+    "max_stall_frames 32 > 2"
+  ],
+  "render_seconds": 12.47,
+  "seam_rmse": 4.897,
+  "pre_seam_rmse": 2.826,
+  "post_seam_rmse": 7.546,
+  "velocity_ratio": 1.52,
+  "luma_pop": 0.528,
+  "max_stall_frames": 32,
+  "min_frame_luma": 91.22,
+  "width": 1080,
+  "height": 1920,
+  "nb_frames": 420,
+  "duration_s": 7.0,
+  "fps": 60.0,
+  "effective_fps": 60.0,
+  "size_mb": 4.675,
+  "mp4_lufs": -14.7,
+  "mp4_true_peak_db": -1.2,
+  "audio": {
+    "timbre": "cube_click",
+    "event_count": 25,
+    "note_count": 25,
+    "first_midi": 82,
+    "final_midi": 82,
+    "unique_pitch_groups": [
+      82,
+      85,
+      87,
+      89,
+      92,
+      94
+    ],
+    "pitch_groups_monotonic": true,
+    "final_equals_first": true,
+    "integrated_lufs": -14.7,
+    "true_peak_db": -1.2
+  },
+  "style": 4,
+  "slug": "04-gold-cube-layers-white-anomaly",
+  "source_url": "https://www.youtube.com/shorts/nRDgxp8XY1g",
+  "character_pack": "design_matte",
+  "character_id": "cubie"
+}
