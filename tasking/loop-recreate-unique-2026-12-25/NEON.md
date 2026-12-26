@@ -4,6 +4,17 @@ STOP all prior Neon/Carbon tasking. This file replaces it. Carbon is stopped fro
 Repo: bparlette/Hawk3, branch main. Work folder: tasking/loop-recreate-unique-2026-12-25/neon/
 Point Neon at THIS file only. Everything needed is here: links, sound, character, create/improve/swap, gates, push cadence.
 
+
+## STANDING RULE — MINIMUMS, NEVER LIMITS; USE YOUR BEST JUDGEMENT (Cherie, Dec 25, 2026 8:06 PM ET)
+
+Cherie, verbatim: "Never limit the frames and things always set minimum they should do and always recommend them make their best judgement for how to make the best product"
+
+- Every number in this tasking for frames, stills, side-by-side phases, iterations, checks, objects, improvements, variants, or deliverables is a MINIMUM floor, never a cap, quota, or target to stop at. Doing exactly the minimum and stopping when more would make a better product is a FAIL.
+- Frames specifically: the listed source frames (e.g. 8/40/72/93% + payoff) are the minimum. Extract LOTS of frames — every beat, contact, fall-in, pop-out, payoff, and seam moment you need to truly match the source frame by frame — and use as many as your best judgement says the remake needs. More frames is encouraged, never penalized.
+- Same for everything else: more iterations, more side-by-side phases, more checks, more polish passes, at least one improvement (more if they make it better) — all encouraged whenever your best judgement says they improve the product.
+- We recommend, and expect, that you use your best judgement for how to make the best possible product. If you see a better way than the letter of this tasking — better framing, timing, physics, materials, seam, sound, thumbnail — do it, and say in NOTES.md what you changed and why it is better. Do not ask permission to exceed a minimum; do not dumb work down to fit a number.
+- This supersedes any earlier wording that reads as a cap on frames/effort/iterations/improvements (e.g. "exactly one improvement" now reads "at least one improvement"). Product specs are not effort limits and still hold: exactly 8.00s scheduled loops (Water 11s one-off excepted), no burned English, no borrowed IP, -14 to -16 LUFS, final note == first, frame-match before metrics, one style at a time / frozen batch renders until the gate passes, frequent pushes, every version checked in.
+
 ## Mission
 Recreate first, improve second, invent last. Neon proved Water Arena recreation is easy and close (75-80% similar); Moth primitive mimics were <1% and are killed. Watch each exact source URL below, recreate rule/container/timing/materials/motion/seam/sound visually, side-by-side at phone size, then exactly ONE improvement per video. Never copy audio, sprites, characters, exact frames, or scripts.
 
