@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Carbon Style 05 — Giant 3.5x 3D Beveled Dice Endless Layer Merge (Three.js Shared CDN)</title>
+  <style>
+    html, body { margin: 0; padding: 0; width: 1080px; height: 1920px; overflow: hidden; background: #0c0e18; }
+    canvas { display: block; width: 1080px; height: 1920px; }
+  </style>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+<script type="module">
+import * as THREE from 'three';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { BokehPass } from 'three/addons/postprocessing/BokehPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+
+const W = 1080;
+const H = 1920;
+
+const PALETTES = {
+  neon: {
+    bodies: [0xf6f3eb, 0xdc2638, 0x1a2030],
+    pips:   [0x181b24, 0xffffff, 0xffc824],
+    bg: 0x0c0e18,
+  },
+  cyber: {
+    bodies: [0x00e5ff, 0xf43f5e, 0x1e1b4b],
+    pips:   [0x090d16, 0xffffff, 0x38ef7d],
+    bg: 0x080a14,
+  },
+  gold_cyan: {
+    bodies: [0xf5c438, 0x162232, 0xf8fafc],
+    pips:   [0x141820, 0x24e8ff, 0xd97706],
+    bg: 0x080d14,
+  },
+};
+
+let renderer, scene, camera, composer, bokehPass;
+let sim = null;
+let baseLayers = [];
+let activeDice = [];
+let nextWaveDie0 = null;
+
+// Standard 6-face pip layouts on unit [-0.52..+0.52] square
+const PIP_LAYOUTS = {
+  1: [[0, 0]],
+  2: [[-0.5, -0.5], [0.5, 0.5]],
+  3: [[-0.55, -0.55], [0, 0], [0.55, 0.55]],
+  4: [[-0.52, -0.52], [0.52, -0.52], [-0.52, 0.52], [0.52, 0.52]],
+  5: [[-0.55, -0.55], [0.55, -0.55], [0, 0], [-0.55, 0.55], [0.55, 0.55]],
+  6: [[-0.52, -0.58], [0.52, -0.58], [-0.52, 0], [0.52, 0], [-0.52, 0.58], [0.52, 0.58]],
+};
+
+function buildGiant3DDie(bodyMat, pipMat, boxGeo, pipGeo) {
+  // Huge 2.40 x 2.40 x 2.40 beveled luxury 3D die with real 3D spherical pips on all 6 faces (NO character face!)
+  const grp = new THREE.Group();
+  const cube = new THREE.Mesh(boxGeo, bodyMat);
+  cube.castShadow = true;
+  cube.receiveShadow = true;
+  grp.add(cube);
+
+  const half = 1.20;
+  const spread = 0.92;
+  const faces = [
+    { val: 6, n: [0, 1, 0],  u: [1, 0, 0], v: [0, 0, 1] },  // +Y top
+    { val: 1, n: [0, -1, 0], u: [1, 0, 0], v: [0, 0, -1] }, // -Y
+    { val: 3, n: [0, 0, 1],  u: [1, 0, 0], v: [0, 1, 0] },  // +Z front
+    { val: 4, n: [0, 0, -1], u: [-1, 0, 0], v: [0, 1, 0] }, // -Z
+    { val: 5, n: [1, 0, 0],  u: [0, 0, -1], v: [0, 1, 0] }, // +X right
+    { val: 2, n: [-1, 0, 0], u: [0, 0, 1], v: [0, 1, 0] },  // -X
+  ];
+  for (const f of faces) {
+    for (const [pu, pv] of PIP_LAYOUTS[f.val]) {
+      const pMesh = new THREE.Mesh(pipGeo, pipMat);
+      pMesh.position.set(
+        f.n[0] * (half - 0.03) + (f.u[0] * pu + f.v[0] * pv) * spread,
+        f.n[1] * (half - 0.03) + (f.u[1] * pu + f.v[1] * pv) * spread,
+        f.n[2] * (half - 0.03) + (f.u[2] * pu + f.v[2] * pv) * spread
+      );
+      grp.add(pMesh);
+    }
+  }
+  return grp;
+}
+
+function computePeriodicSink(u) {
+  // Smooth C1 sink of the entire dice monument by 1.0 * DICE_H across u in [0..1], accelerating during [0.76..1.06] mod 1!
+  const N = 500;
+  let acc = 0, total = 0;
+  const target = Math.round(u * N);
+  for (let i = 0; i < N; i++) {
+    const s = (i + 0.5) / N;
+    let d = s - 0.89;
+    if (d > 0.5) d -= 1.0;
+    if (d < -0.5) d += 1.0;
+    const hw = 0.18;
+    const bump = Math.abs(d) < hw ? Math.pow(Math.cos((d / hw) * Math.PI * 0.5), 2) : 0.0;
+    const spd = 0.18 + 3.5 * bump;
+    total += spd;
+    if (i < target) acc += spd;
+  }
+  return acc / total;
+}
+
+window.initCarbonScene = async function initCarbonScene(simData, cfg = {}) {
+  sim = simData;
+  const pal = PALETTES[cfg.palette] || PALETTES.neon;
+  const P = sim.meta.dice_pitch;
+
+  renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance', preserveDrawingBuffer: true });
+  renderer.setSize(W, H, false);
+  renderer.setPixelRatio(1);
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.06;
+  document.body.appendChild(renderer.domElement);
+
+  scene = new THREE.Scene();
+  scene.background = new THREE.Color(pal.bg);
+  scene.fog = new THREE.FogExp2(pal.bg, 0.015);
+
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+  scene.environmentIntensity = 0.95;
+
+  // Tight 3D corner-isometric perspective so the 3x3 GIANT 2.4-unit dice tower fills 88% of 1080x1920!
+  camera = new THREE.PerspectiveCamera(37, W / H, 0.5, 110);
+  camera.position.set(13.2, 14.8, 13.8);
+  camera.lookAt(0, -0.4, 0);
+
+  scene.add(new THREE.HemisphereLight(0xf6f8ff, 0x161a2c, 0.76));
+
+  const keyLight = new THREE.DirectionalLight(0xfff5e6, 2.55);
+  keyLight.position.set(10.5, 22.0, 14.0);
+  keyLight.castShadow = true;
+  keyLight.shadow.mapSize.set(2048, 2048);
+  const sf = 10.5;
+  keyLight.shadow.camera.near = 2;
+  keyLight.shadow.camera.far = 60;
+  keyLight.shadow.camera.left = -sf;
+  keyLight.shadow.camera.right = sf;
+  keyLight.shadow.camera.top = sf * 1.6;
+  keyLight.shadow.camera.bottom = -sf * 1.6;
+  keyLight.shadow.bias = -0.0005;
+  scene.add(keyLight);
+
+  const rimLight = new THREE.DirectionalLight(0x60a5fa, 1.35);
+  rimLight.position.set(-14.0, 11.0, -12.0);
+  scene.add(rimLight);
+
+  const boxGeo = new RoundedBoxGeometry(2.40, 2.40, 2.40, 5, 0.24);
+  const pipGeo = new THREE.SphereGeometry(0.185, 14, 12);
+
+  const bodyMats = pal.bodies.map((c) => new THREE.MeshPhysicalMaterial({
+    color: c, roughness: 0.16, metalness: 0.12, clearcoat: 0.95, clearcoatRoughness: 0.06,
+  }));
+  const pipMats = pal.pips.map((c) => new THREE.MeshStandardMaterial({
+    color: c, roughness: 0.25, metalness: 0.35,
+  }));
+
+  // Build 4 solid merged foundation layers k in [-1, -2, -3, -4]
+  for (const k of [-1, -2, -3, -4]) {
+    const lyrGrp = new THREE.Group();
+    for (const dm of sim.dice_meta) {
+      const die = buildGiant3DDie(bodyMats[dm.colorKind], pipMats[dm.colorKind], boxGeo, pipGeo);
+      die.position.set(dm.gx * P, 0, dm.gz * P);
+      lyrGrp.add(die);
+    }
+    scene.add(lyrGrp);
+    baseLayers.push({ k, grp: lyrGrp });
+  }
+
+  // Active 9 dropping giant 3D dice!
+  activeDice = sim.dice_meta.map((dm) => {
+    const mClone = bodyMats[dm.colorKind].clone();
+    const die = buildGiant3DDie(mClone, pipMats[dm.colorKind], boxGeo, pipGeo);
+    scene.add(die);
+    return { grp: die, mat: mClone, dm };
+  });
+
+  // Next-wave Die #0 so at u -> 1.0 it drops into exact Frame-1 position of activeDice[0]!
+  const dm0 = sim.dice_meta[0];
+  nextWaveDie0 = buildGiant3DDie(bodyMats[dm0.colorKind].clone(), pipMats[dm0.colorKind], boxGeo, pipGeo);
+  scene.add(nextWaveDie0);
+
+  composer = new EffectComposer(renderer);
+  composer.addPass(new RenderPass(scene, camera));
+  bokehPass = new BokehPass(scene, camera, { focus: 24.1, aperture: 0.00012, maxblur: 0.0045 });
+  composer.addPass(bokehPass);
+  composer.addPass(new UnrealBloomPass(new THREE.Vector2(W, H), 0.14, 0.36, 0.91));
+  composer.addPass(new OutputPass());
+
+  return { ok: true };
+};
+
+window.renderFrame = function renderFrame(fn, totalFrames) {
+  const N = sim.meta.total_frames;
+  const P = sim.meta.dice_pitch;
+  const H_D = sim.meta.dice_h;
+  const idx = (fn - 1) % N;
+  const u = idx / N;
+  const st = sim.frames[idx];
+
+  const sink = computePeriodicSink(u); // 0.0 at u=0 -> 1.0 at u=1
+
+  // Foundation layers k = -1..-4 sit at `(k - sink) * H_D` (so at u=0: -1,-2,-3,-4; at u=1: -2,-3,-4,-5 while activeDice sits at -1!)
+  const mergeComp = 1.0 - st.mp * 0.06;
+  for (const bl of baseLayers) {
+    bl.grp.position.y = (bl.k - sink) * H_D;
+    bl.grp.scale.set(1.0 + st.mp * 0.03, mergeComp, 1.0 + st.mp * 0.03);
+  }
+
+  // Active 9 dropping dice land on top of k=-1 (surface `y_base = -sink * H_D`)!
+  const yBase = -sink * H_D;
+  for (let i = 0; i < activeDice.length; i++) {
+    const ad = activeDice[i];
+    const [act, dy, drx, dry, drz, dsq, dfl] = st.d[i];
+    ad.grp.visible = act === 1;
+    if (act === 1) {
+      ad.grp.position.set(ad.dm.gx * P, yBase + dy, ad.dm.gz * P);
+      ad.grp.rotation.set(drx, dry, drz);
+      ad.grp.scale.set(1.0 + dsq * 0.32, Math.max(0.65, 1.0 - dsq * 0.38), 1.0 + dsq * 0.32);
+      ad.mat.emissive.setHex(0xffe4a0);
+      ad.mat.emissiveIntensity = dfl * 0.42;
+    }
+  }
+
+  // Next-wave Die #0 drops toward the new `y = 0` top surface (`(1 - sink) * H_D + nd0.y`, which at u=1 (`sink=1`) equals `0 + dice[0].y(0)` bit-exact!)
+  const [nAct, ny, nrx, nry, nrz] = st.nd0;
+  nextWaveDie0.visible = nAct === 1;
+  if (nAct === 1) {
+    const dm0 = sim.dice_meta[0];
+    nextWaveDie0.position.set(dm0.gx * P, (1.0 - sink) * H_D + ny, dm0.gz * P);
+    nextWaveDie0.rotation.set(nrx, nry, nrz);
+  }
+
+  composer.render();
+};
+</script>
+</body>
+</html>

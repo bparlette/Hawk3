@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Carbon Style 06 — True 3D Macro Aerodynamic Arrow Flight & Aperture Superzoom (Three.js Shared CDN)</title>
+  <style>
+    html, body { margin: 0; padding: 0; width: 1080px; height: 1920px; overflow: hidden; background: #070b14; }
+    canvas { display: block; width: 1080px; height: 1920px; }
+  </style>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+<script type="module">
+import * as THREE from 'three';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { BokehPass } from 'three/addons/postprocessing/BokehPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+
+const W = 1080;
+const H = 1920;
+
+let renderer, scene, camera, composer, bokehPass, lights = [];
+let sim = null;
+let levels = [];
+
+function build3DMacroArrow() {
+  // True 3D Machined Titanium & Brushed-Gold Ring-Fletched Precision Arrow!
+  // Hollow tail-nock bore (`R_inner = 1.24`, centered at local z = 0) + 4 outer twin-spar titanium rails + 4 swept gold fletching vanes + outer ring tip!
+  // Notice: center axis `(x=0, y=0)` through the ring-arrow is CLEAR BORE (`r >= 1.22`) so as the camera dives along `(0,0,z)` through the tail-nock at `z=0`,
+  // ZERO central shaft blocks the nested 1/8-scale world ahead, while 4 thick 3D machined titanium fuselage spars & 4 gold fins streak right past the macro lens!
+  const grp = new THREE.Group();
+
+  const goldMat = new THREE.MeshPhysicalMaterial({
+    color: 0xf5b824, emissive: 0xd97706, emissiveIntensity: 0.18, metalness: 0.85, roughness: 0.15, clearcoat: 1.0,
+  });
+  const tiMat = new THREE.MeshPhysicalMaterial({
+    color: 0xe2e8f0, metalness: 0.90, roughness: 0.14, clearcoat: 0.95,
+  });
+  const cyanGlowMat = new THREE.MeshPhysicalMaterial({
+    color: 0x22d3ee, emissive: 0x06b6d4, emissiveIntensity: 0.85, roughness: 0.1, clearcoat: 1.0,
+  });
+
+  // 1. Machined-Gold Tail-Nock Aperture Ring at local `z = 0` (`R = 1.44, tube = 0.19` -> clear bore `1.25`!)
+  const tailRing = new THREE.Mesh(new THREE.TorusGeometry(1.44, 0.19, 24, 64), goldMat);
+  tailRing.castShadow = true;
+  grp.add(tailRing);
+
+  // Inner glowing cyan precision bezel inside the tail-nock (`R = 1.26, tube = 0.045`)
+  const bezelRing = new THREE.Mesh(new THREE.TorusGeometry(1.26, 0.045, 16, 56), cyanGlowMat);
+  grp.add(bezelRing);
+
+  // 2. Forward Nose Ring at local `z = -3.4`
+  const noseRing = new THREE.Mesh(new THREE.TorusGeometry(1.32, 0.13, 20, 56), goldMat);
+  noseRing.position.z = -3.4;
+  grp.add(noseRing);
+
+  // 3. 4 Machined Titanium Fuselage Spars + 4 Swept Brushed-Gold Aerodynamic Fletching Vanes + 4 Broadhead Blades!
+  for (let i = 0; i < 4; i++) {
+    const a = (i / 4) * Math.PI * 2 + Math.PI * 0.25;
+    const arm = new THREE.Group();
+    arm.rotation.z = a;
+
+    // Fuselage spar connecting tail-nock (`z = 0`) to nose ring (`z = -3.4`) at radius `r = 1.38`
+    const spar = new THREE.Mesh(new RoundedBoxGeometry(0.18, 0.22, 3.55, 3, 0.04), tiMat);
+    spar.position.set(0, 1.38, -1.72);
+    spar.castShadow = true;
+    arm.add(spar);
+
+    // Swept 3D gold fletching fin (`r = 1.48 .. 2.38`, `z = +0.15 .. -1.35`)
+    const finShape = new THREE.Shape();
+    finShape.moveTo(0, 1.42);
+    finShape.lineTo(0, 2.42);
+    finShape.lineTo(-0.95, 1.85);
+    finShape.lineTo(-1.35, 1.40);
+    finShape.closePath();
+    const finGeo = new THREE.ExtrudeGeometry(finShape, { depth: 0.10, bevelEnabled: true, bevelSegments: 2, bevelSize: 0.025, bevelThickness: 0.025 });
+    finGeo.rotateY(Math.PI * 0.5);
+    const fin = new THREE.Mesh(finGeo, goldMat);
+    fin.position.set(-0.05, 0, 0.12);
+    fin.castShadow = true;
+    arm.add(fin);
+
+    // Forward titanium broadhead tip vane (`z = -3.4 .. -4.4`)
+    const tip = new THREE.Mesh(new THREE.ConeGeometry(0.18, 1.05, 4), tiMat);
+    tip.rotation.x = -Math.PI * 0.5;
+    tip.position.set(0, 1.30, -3.92);
+    arm.add(tip);
+
+    grp.add(arm);
+  }
+
+  return grp;
+}
+
+function buildTargetHallLevel(simData) {
+  const root = new THREE.Group();
+
+  const hallWallMat = new THREE.MeshPhysicalMaterial({
+    color: 0x0f172a, roughness: 0.36, metalness: 0.42, clearcoat: 0.75,
+  });
+  const brassMat = new THREE.MeshPhysicalMaterial({
+    color: 0xd99b26, roughness: 0.20, metalness: 0.80, clearcoat: 0.9,
+  });
+
+  // Cylindrical architectural tunnel ribs framing the flight corridor (`z in [-6 .. +12]`, `R = 4.6`)
+  for (let z = -5.5; z <= 11.5; z += 1.7) {
+    const arch = new THREE.Mesh(new THREE.TorusGeometry(4.65, 0.18, 14, 44), hallWallMat);
+    arch.position.z = z;
+    root.add(arch);
+  }
+  for (let i = 0; i < 8; i++) {
+    const a = (i / 8) * Math.PI * 2;
+    const beam = new THREE.Mesh(new RoundedBoxGeometry(0.24, 0.28, 18.0, 2, 0.04), hallWallMat);
+    beam.position.set(Math.cos(a) * 4.72, Math.sin(a) * 4.72, 3.0);
+    root.add(beam);
+  }
+
+  // 5 Concentric 3D Iris Target Gates along corridor (`gate_zs`)!
+  const irisGates = simData.gate_zs.map((gz, idx) => {
+    const col = idx % 2 === 0 ? 0x38bdf8 : 0xf59e0b;
+    const mat = new THREE.MeshPhysicalMaterial({
+      color: col, emissive: col, emissiveIntensity: 0.26, metalness: 0.65, roughness: 0.16, clearcoat: 1.0,
+    });
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(2.85, 0.22, 20, 56), mat);
+    ring.position.z = gz;
+    root.add(ring);
+    return { ring, mat };
+  });
+
+  // Bullseye Monument Frame at `z = 0` surrounding the `1/8`-scale nested world!
+  const bullseyeOuter = new THREE.Mesh(new THREE.TorusGeometry(3.45, 0.28, 22, 64), brassMat);
+  const bullseyeMid = new THREE.Mesh(
+    new THREE.TorusGeometry(2.35, 0.16, 18, 56),
+    new THREE.MeshPhysicalMaterial({ color: 0xdc2638, emissive: 0x991b1b, emissiveIntensity: 0.25, roughness: 0.2, clearcoat: 0.9 })
+  );
+  root.add(bullseyeOuter, bullseyeMid);
+
+  const arrow = build3DMacroArrow();
+  root.add(arrow);
+
+  return { root, irisGates, arrow };
+}
+
+function computePeriodicZoomExp(u) {
+  // Smooth C1 logarithmic dive `camScale = 8^(-zExp(u))`:
+  // Cruises close behind the flying 3D arrow (`u in [0 .. 0.64]`), then accelerates right through the hollow machined-gold tail-nock bore across `[0.66 .. 1.06] mod 1`!
+  const N = 500;
+  let acc = 0, total = 0;
+  const target = Math.round(u * N);
+  for (let i = 0; i < N; i++) {
+    const s = (i + 0.5) / N;
+    let d = s - 0.86;
+    if (d > 0.5) d -= 1.0;
+    if (d < -0.5) d += 1.0;
+    const hw = 0.22;
+    const bump = Math.abs(d) < hw ? Math.pow(Math.cos((d / hw) * Math.PI * 0.5), 2) : 0.0;
+    const spd = 0.28 + 3.4 * bump;
+    total += spd;
+    if (i < target) acc += spd;
+  }
+  return acc / total;
+}
+
+function applyHallState(lvl, frameIdx) {
+  const st = sim.frames[frameIdx];
+  lvl.arrow.position.z = st.az;
+  lvl.arrow.rotation.z = st.ar;
+  for (let i = 0; i < lvl.irisGates.length; i++) {
+    const ig = lvl.irisGates[i];
+    const [gsq, gfl] = st.g[i];
+    ig.ring.scale.setScalar(1.0 + gsq * 0.18);
+    ig.mat.emissiveIntensity = 0.26 + gfl * 1.1;
+  }
+}
+
+window.initCarbonScene = async function initCarbonScene(simData) {
+  sim = simData;
+
+  renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance', preserveDrawingBuffer: true });
+  renderer.setSize(W, H, false);
+  renderer.setPixelRatio(1);
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.10;
+  document.body.appendChild(renderer.domElement);
+
+  scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x070b14);
+
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+  scene.environmentIntensity = 1.05;
+
+  camera = new THREE.PerspectiveCamera(46, W / H, 0.005, 130);
+  scene.add(new THREE.HemisphereLight(0xf1f5ff, 0x0b132b, 0.85));
+
+  const L1 = new THREE.PointLight(0xfff1d0, 2.5, 0, 1.4);
+  const L2 = new THREE.PointLight(0x38bdf8, 2.0, 0, 1.4);
+  scene.add(L1, L2);
+  lights = [L1, L2];
+
+  // 4 Nested Self-Similar 3D Target Halls & Flying 3D Titanium-Gold Arrows (scales 1, 1/8, 1/64, 1/512)!
+  const R = sim.meta.scale_ratio; // 8.0
+  for (let k = 0; k < 4; k++) {
+    const lvl = buildTargetHallLevel(sim);
+    const sc = Math.pow(1.0 / R, k);
+    lvl.root.scale.setScalar(sc);
+    scene.add(lvl.root);
+    levels.push(lvl);
+  }
+
+  composer = new EffectComposer(renderer);
+  composer.addPass(new RenderPass(scene, camera));
+  // Strong macro lens BokehPass so foreground gold arrow tail-nock blurs lusciously as camera dives through!
+  bokehPass = new BokehPass(scene, camera, { focus: 6.0, aperture: 0.00022, maxblur: 0.008 });
+  composer.addPass(bokehPass);
+  composer.addPass(new UnrealBloomPass(new THREE.Vector2(W, H), 0.18, 0.40, 0.88));
+  composer.addPass(new OutputPass());
+
+  return { ok: true, levels: levels.length };
+};
+
+window.renderFrame = function renderFrame(fn, totalFrames) {
+  const N = sim.meta.total_frames;
+  const R = sim.meta.scale_ratio; // 8.0
+  const idx = (fn - 1) % N;
+  const u = idx / N;
+
+  const zExp = computePeriodicZoomExp(u);
+  const camScale = Math.pow(R, -zExp);
+
+  // At u = 0 (`camScale = 1.0`), camera is at `z = 14.8`, right behind Level 0's arrow (`zTail = +8.6`)!
+  // At u = 1 (`camScale = 1/8`), camera is at `z = 14.8 / 8 = 1.85` (having flown cleanly THROUGH Level 0's hollow tail-nock at `z = 0`!),
+  // right behind Level 1's arrow (`zTail_local = +8.6 -> world +1.075`) — BIT-EXACT TO FRAME 1!
+  const camZ = 14.8 * camScale;
+  const swayX = 0.18 * Math.sin(u * Math.PI * 2) * camScale;
+  const swayY = 0.16 * Math.cos(u * Math.PI * 2) * camScale;
+  camera.position.set(swayX, swayY, camZ);
+  camera.lookAt(0, 0, 0);
+  camera.near = Math.max(0.002, 0.08 * camScale);
+  camera.far = 95.0 * camScale;
+  camera.updateProjectionMatrix();
+
+  const iScale = Math.pow(camScale, 1.4);
+  lights[0].position.set(2.4 * camScale, 2.8 * camScale, (camZ * 0.75));
+  lights[0].intensity = 34.0 * iScale;
+  lights[1].position.set(-2.4 * camScale, -2.0 * camScale, (camZ * 0.35));
+  lights[1].intensity = 24.0 * iScale;
+
+  bokehPass.uniforms['focus'].value = 6.2 * camScale;
+
+  // Level 0 flies & embeds; Levels 1..3 hold Frame 0 ready inside the bullseye aperture!
+  applyHallState(levels[0], idx);
+  applyHallState(levels[1], 0);
+  applyHallState(levels[2], 0);
+  applyHallState(levels[3], 0);
+
+  composer.render();
+};
+</script>
+</body>
+</html>

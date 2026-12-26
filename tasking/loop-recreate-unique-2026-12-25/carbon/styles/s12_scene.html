@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Carbon Style 12 — 3D Polygon-to-360-Sphere Bounce Morph Gauntlet (Three.js Shared CDN)</title>
+  <style>
+    html, body { margin: 0; padding: 0; width: 1080px; height: 1920px; overflow: hidden; background: #0c051c; }
+    canvas { display: block; width: 1080px; height: 1920px; }
+  </style>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+<script type="module">
+import * as THREE from 'three';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { BokehPass } from 'three/addons/postprocessing/BokehPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+
+const W = 1080;
+const H = 1920;
+
+const BUMPER_COLORS = [0xff3b5c, 0xff9f1c, 0xfee440, 0x2ec4b6, 0x3a86ff, 0xb5179e];
+
+let renderer, scene, camera, composer, bokehPass, keyLight, rimLight;
+let sim = null;
+let blocks = [];
+const heroGeoCache = new Map();
+const badgeTexCache = new Map();
+
+function getHeroGeometry(sides) {
+  if (heroGeoCache.has(sides)) return heroGeoCache.get(sides);
+  if (sides >= 60) {
+    const g = new THREE.SphereGeometry(0.95, 44, 32);
+    heroGeoCache.set(sides, g);
+    return g;
+  }
+  const shape = new THREE.Shape();
+  for (let i = 0; i < sides; i++) {
+    const a = (i / sides) * Math.PI * 2 - Math.PI * 0.5;
+    const x = Math.cos(a) * 0.88, y = Math.sin(a) * 0.88;
+    if (i === 0) shape.moveTo(x, y); else shape.lineTo(x, y);
+  }
+  shape.closePath();
+  const geo = new THREE.ExtrudeGeometry(shape, {
+    depth: 0.82, bevelEnabled: true, bevelSegments: 5, steps: 1, bevelSize: 0.12, bevelThickness: 0.14,
+  });
+  geo.center();
+  heroGeoCache.set(sides, geo);
+  return geo;
+}
+
+// Pure NUMERIC-ONLY (`3` .. `360`) glowing digital counter texture — ZERO letters or English words!
+function getNumericBadgeTexture(numVal) {
+  if (badgeTexCache.has(numVal)) return badgeTexCache.get(numVal);
+  const c = document.createElement('canvas');
+  c.width = 256; c.height = 128;
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = '#150a2e';
+  ctx.beginPath();
+  ctx.roundRect(8, 8, 240, 112, 28);
+  ctx.fill();
+  ctx.lineWidth = 6;
+  ctx.strokeStyle = numVal === 360 ? '#22f0a8' : '#a855f7';
+  ctx.stroke();
+  ctx.fillStyle = numVal === 360 ? '#7efce0' : '#ffffff';
+  ctx.font = '800 68px ui-monospace, Menlo, monospace';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText(String(numVal), 128, 67);
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  badgeTexCache.set(numVal, tex);
+  return tex;
+}
+
+function buildMorphBlock(bumpersDef) {
+  const group = new THREE.Group();
+
+  const backWall = new THREE.Mesh(
+    new THREE.BoxGeometry(10.2, 21.6, 0.35),
+    new THREE.MeshStandardMaterial({ color: 0x130828, roughness: 0.72, metalness: 0.20 })
+  );
+  backWall.position.set(0, -0.5, -1.05);
+  backWall.receiveShadow = true;
+  group.add(backWall);
+
+  const railMat = new THREE.MeshPhysicalMaterial({ color: 0x2c1654, emissive: 0x5b21b6, emissiveIntensity: 0.25, roughness: 0.16, metalness: 0.45 });
+  const railGeo = new RoundedBoxGeometry(0.34, 21.8, 1.9, 3, 0.07);
+  for (const sx of [-4.95, 4.95]) {
+    const r = new THREE.Mesh(railGeo, railMat);
+    r.position.set(sx, -0.5, 0);
+    r.castShadow = true; r.receiveShadow = true;
+    group.add(r);
+  }
+
+  // Numeric-only 3D recessed display plaque mounted near top-right wall (`3` -> `360`, zero words!)
+  const badgeMat = new THREE.MeshBasicMaterial({ map: getNumericBadgeTexture(3), transparent: true });
+  const badgeMesh = new THREE.Mesh(new THREE.PlaneGeometry(2.5, 1.25), badgeMat);
+  badgeMesh.position.set(2.85, 8.15, -0.65);
+  group.add(badgeMesh);
+
+  const bumperVisuals = bumpersDef.map((bd) => {
+    const dx = bd.bx - bd.ax, dy = bd.by - bd.ay;
+    const len = Math.hypot(dx, dy);
+    const col = BUMPER_COLORS[bd.hueIdx % BUMPER_COLORS.length];
+    const mat = new THREE.MeshPhysicalMaterial({
+      color: col, emissive: col, emissiveIntensity: 0.38, roughness: 0.16, metalness: 0.25, clearcoat: 0.92,
+    });
+    const mesh = new THREE.Mesh(new RoundedBoxGeometry(len + 0.28, 0.40, 1.85, 4, 0.10), mat);
+    mesh.position.set((bd.ax + bd.bx) * 0.5, (bd.ay + bd.by) * 0.5, 0);
+    mesh.rotation.z = Math.atan2(dy, dx);
+    mesh.castShadow = true;
+    mesh.receiveShadow = true;
+    group.add(mesh);
+    return { mesh, mat };
+  });
+
+  // Glowing 3D Precision Circle Ring Gauge at bottom throat (`y = -8.75`, `r_inner = 0.68`)!
+  const gaugeMat = new THREE.MeshPhysicalMaterial({
+    color: 0x22f0a8, emissive: 0x10b981, emissiveIntensity: 0.45, metalness: 0.6, roughness: 0.15, clearcoat: 1.0,
+  });
+  const gaugeRing = new THREE.Mesh(new THREE.TorusGeometry(0.84, 0.13, 18, 42), gaugeMat);
+  gaugeRing.rotation.x = Math.PI * 0.5;
+  gaugeRing.position.set(0, -8.75, 0);
+  gaugeRing.castShadow = true;
+  group.add(gaugeRing);
+
+  const heroMat = new THREE.MeshPhysicalMaterial({
+    color: 0xffc824, emissive: 0xf43f5e, emissiveIntensity: 0.28, roughness: 0.12, metalness: 0.38, clearcoat: 1.0,
+  });
+  const heroMesh = new THREE.Mesh(getHeroGeometry(3), heroMat);
+  heroMesh.castShadow = true;
+  heroMesh.receiveShadow = true;
+  group.add(heroMesh);
+
+  return { group, bumperVisuals, gaugeMat, badgeMat, currentBadge: 3, heroMesh, heroMat, currentSides: 3 };
+}
+
+function computePeriodicCamY(u, towerH) {
+  const N = 500;
+  let acc = 0, total = 0;
+  const target = Math.round(u * N);
+  for (let i = 0; i < N; i++) {
+    const s = (i + 0.5) / N;
+    let d = s - 0.88;
+    if (d > 0.5) d -= 1.0;
+    if (d < -0.5) d += 1.0;
+    const hw = 0.19;
+    const bump = Math.abs(d) < hw ? Math.pow(Math.cos((d / hw) * Math.PI * 0.5), 2) : 0.0;
+    const spd = 0.20 + 3.2 * bump;
+    total += spd;
+    if (i < target) acc += spd;
+  }
+  return 0.45 - towerH * (acc / total);
+}
+
+window.initCarbonScene = async function initCarbonScene(simData) {
+  sim = simData;
+
+  renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance', preserveDrawingBuffer: true });
+  renderer.setSize(W, H, false);
+  renderer.setPixelRatio(1);
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.05;
+  document.body.appendChild(renderer.domElement);
+
+  scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x0c051c);
+  scene.fog = new THREE.FogExp2(0x0c051c, 0.012);
+
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+  scene.environmentIntensity = 0.88;
+
+  camera = new THREE.PerspectiveCamera(39, W / H, 0.5, 110);
+  scene.add(new THREE.HemisphereLight(0xf2f5ff, 0x220c3c, 0.70));
+
+  keyLight = new THREE.DirectionalLight(0xfff5e8, 2.4);
+  keyLight.castShadow = true;
+  keyLight.shadow.mapSize.set(2048, 2048);
+  const sf = 13;
+  keyLight.shadow.camera.near = 2;
+  keyLight.shadow.camera.far = 55;
+  keyLight.shadow.camera.left = -sf;
+  keyLight.shadow.camera.right = sf;
+  keyLight.shadow.camera.top = sf * 1.6;
+  keyLight.shadow.camera.bottom = -sf * 1.6;
+  keyLight.shadow.bias = -0.0005;
+  scene.add(keyLight);
+  scene.add(keyLight.target);
+
+  rimLight = new THREE.DirectionalLight(0x60d8ff, 1.3);
+  scene.add(rimLight);
+  scene.add(rimLight.target);
+
+  for (const k of [-1, 0, 1]) {
+    const blk = buildMorphBlock(sim.bumpers_def);
+    blk.k = k;
+    blk.group.position.y = -k * sim.meta.tower_h;
+    scene.add(blk.group);
+    blocks.push(blk);
+  }
+
+  composer = new EffectComposer(renderer);
+  composer.addPass(new RenderPass(scene, camera));
+  bokehPass = new BokehPass(scene, camera, { focus: 26.6, aperture: 0.00012, maxblur: 0.0045 });
+  composer.addPass(bokehPass);
+  composer.addPass(new UnrealBloomPass(new THREE.Vector2(W, H), 0.16, 0.38, 0.90));
+  composer.addPass(new OutputPass());
+
+  return { ok: true };
+};
+
+window.renderFrame = function renderFrame(fn, totalFrames) {
+  const N = sim.meta.total_frames;
+  const preF = sim.meta.pre_frames;
+  const idx = (fn - 1) % N;
+  const u = idx / N;
+
+  const camY = computePeriodicCamY(u, sim.meta.tower_h);
+  const swayX = 0.25 * Math.sin(u * Math.PI * 2);
+  const camZ = 26.6 + 0.28 * Math.cos(u * Math.PI * 2);
+
+  camera.position.set(swayX, camY, camZ);
+  camera.lookAt(0, camY - 0.35, 0);
+
+  keyLight.position.set(9.0, camY + 12.0, 14.0);
+  keyLight.target.position.set(0, camY - 1.0, 0);
+  keyLight.target.updateMatrixWorld();
+
+  rimLight.position.set(-10.0, camY + 4.0, -10.0);
+  rimLight.target.position.set(0, camY, 0);
+  rimLight.target.updateMatrixWorld();
+  bokehPass.uniforms['focus'].value = camZ;
+
+  for (const blk of blocks) {
+    const fSim = preF + idx - blk.k * N;
+    if (fSim < 0 || fSim >= sim.frames.length) {
+      blk.group.visible = false;
+      continue;
+    }
+    blk.group.visible = true;
+    const st = sim.frames[fSim];
+
+    for (let bi = 0; bi < blk.bumperVisuals.length; bi++) {
+      blk.bumperVisuals[bi].mat.emissiveIntensity = 0.38 + st.bf[bi] * 0.95;
+    }
+    blk.gaugeMat.emissiveIntensity = 0.45 + st.gf * 1.25;
+
+    const [hx, hy, hang, hr, hsides, hlabel, hsq, hfl] = st.h;
+    if (blk.currentSides !== hsides) {
+      blk.heroMesh.geometry = getHeroGeometry(hsides);
+      blk.currentSides = hsides;
+    }
+    if (blk.currentBadge !== hlabel) {
+      blk.badgeMat.map = getNumericBadgeTexture(hlabel);
+      blk.badgeMat.needsUpdate = true;
+      blk.currentBadge = hlabel;
+    }
+    blk.heroMesh.position.set(hx, hy, 0.16);
+    blk.heroMesh.rotation.set(0, 0, hang);
+    blk.heroMesh.scale.set(hr * (1.0 + hsq * 0.65), hr * (1.0 - hsq * 0.55), hr);
+    blk.heroMat.emissiveIntensity = 0.28 + hfl * 0.95;
+    blk.heroMesh.visible = (st.hr === 1 && hy > -28.0 && hy < 11.5);
+  }
+
+  composer.render();
+};
+</script>
+</body>
+</html>

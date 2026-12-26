@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Carbon Style 13 — 3D Labyrinth Ricochet Spark & Maze-Reboot Loop (Three.js Shared CDN)</title>
+  <style>
+    html, body { margin: 0; padding: 0; width: 1080px; height: 1920px; overflow: hidden; background: #070b18; }
+    canvas { display: block; width: 1080px; height: 1920px; }
+  </style>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+<script type="module">
+import * as THREE from 'three';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { BokehPass } from 'three/addons/postprocessing/BokehPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+
+const W = 1080;
+const H = 1920;
+
+let renderer, scene, camera, composer, bokehPass, keyLight, sparkLight;
+let sim = null;
+let blocks = [];
+const dummy = new THREE.Object3D();
+
+function buildLabyrinthBlock(mirrorsDef, wallsDef) {
+  const group = new THREE.Group();
+
+  // Deep recessed architectural slate floor with etched grid channels
+  const floor = new THREE.Mesh(
+    new THREE.BoxGeometry(9.5, 17.95, 0.4),
+    new THREE.MeshStandardMaterial({ color: 0x0b1226, roughness: 0.68, metalness: 0.25 })
+  );
+  floor.position.set(0, 0, -0.75);
+  floor.receiveShadow = true;
+  group.add(floor);
+
+  const wallMat = new THREE.MeshPhysicalMaterial({
+    color: 0x1e3a8a, emissive: 0x1d4ed8, emissiveIntensity: 0.18, roughness: 0.22, metalness: 0.42, clearcoat: 0.88,
+  });
+
+  // Outer left/right 3D canyon walls (`x = +-4.65`)
+  for (const sx of [-4.65, 4.65]) {
+    const rw = new THREE.Mesh(new RoundedBoxGeometry(0.42, 18.0, 1.45, 3, 0.08), wallMat);
+    rw.position.set(sx, 0, 0);
+    rw.castShadow = true; rw.receiveShadow = true;
+    group.add(rw);
+  }
+
+  // Interior horizontal 3D labyrinth walls (flip 180 deg around X during physical reboot wave!)
+  const wallMeshes = wallsDef.map(([ax, ay, bx, by]) => {
+    const len = Math.hypot(bx - ax, by - ay);
+    const m = new THREE.Mesh(new RoundedBoxGeometry(len + 0.2, 0.42, 1.35, 3, 0.08), wallMat.clone());
+    m.position.set((ax + bx) * 0.5, (ay + by) * 0.5, 0);
+    m.rotation.z = Math.atan2(by - ay, bx - ax);
+    m.castShadow = true; m.receiveShadow = true;
+    group.add(m);
+    return m;
+  });
+
+  // 8 Angled 45-deg 3D Brushed-Cyan Deflector Bumpers (flash bright gold-white when struck by plasma orb!)
+  const mirrorVisuals = mirrorsDef.map((md) => {
+    const dx = md.bx - md.ax, dy = md.by - md.ay;
+    const len = Math.hypot(dx, dy);
+    const mat = new THREE.MeshPhysicalMaterial({
+      color: 0x22d3ee, emissive: 0x0ea5e9, emissiveIntensity: 0.42, roughness: 0.12, metalness: 0.55, clearcoat: 1.0,
+    });
+    const mesh = new THREE.Mesh(new RoundedBoxGeometry(len, 0.36, 1.42, 4, 0.08), mat);
+    mesh.position.set(md.cx, md.cy, 0);
+    mesh.rotation.z = Math.atan2(dy, dx);
+    mesh.castShadow = true; mesh.receiveShadow = true;
+    group.add(mesh);
+    return { mesh, mat };
+  });
+
+  // Hero Blazing 3D Plasma-Gold Sphere + 18 Instanced 3D Glowing Ember Trail Spheres!
+  const orbMat = new THREE.MeshPhysicalMaterial({
+    color: 0xfff3b0, emissive: 0xff9500, emissiveIntensity: 1.35, roughness: 0.08, metalness: 0.2, clearcoat: 1.0,
+  });
+  const orbMesh = new THREE.Mesh(new THREE.SphereGeometry(0.44, 32, 24), orbMat);
+  orbMesh.castShadow = true;
+  group.add(orbMesh);
+
+  const trailInst = new THREE.InstancedMesh(
+    new THREE.SphereGeometry(0.32, 14, 10),
+    new THREE.MeshBasicMaterial({ color: 0xffb703 }),
+    18
+  );
+  trailInst.frustumCulled = false;
+  group.add(trailInst);
+
+  return { group, wallMeshes, mirrorVisuals, orbMesh, orbMat, trailInst };
+}
+
+function computePeriodicCamY(u, mazeH) {
+  const N = 500;
+  let acc = 0, total = 0;
+  const target = Math.round(u * N);
+  for (let i = 0; i < N; i++) {
+    const s = (i + 0.5) / N;
+    let d = s - 0.90;
+    if (d > 0.5) d -= 1.0;
+    if (d < -0.5) d += 1.0;
+    const hw = 0.18;
+    const bump = Math.abs(d) < hw ? Math.pow(Math.cos((d / hw) * Math.PI * 0.5), 2) : 0.0;
+    const spd = 0.35 + 2.8 * bump;
+    total += spd;
+    if (i < target) acc += spd;
+  }
+  return 0.4 - mazeH * (acc / total);
+}
+
+window.initCarbonScene = async function initCarbonScene(simData) {
+  sim = simData;
+
+  renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance', preserveDrawingBuffer: true });
+  renderer.setSize(W, H, false);
+  renderer.setPixelRatio(1);
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.06;
+  document.body.appendChild(renderer.domElement);
+
+  scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x070b18);
+  scene.fog = new THREE.FogExp2(0x070b18, 0.014);
+
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+  scene.environmentIntensity = 0.85;
+
+  // Tilted 3D perspective camera so thick 3D labyrinth walls show deep side facets, occlusion, & shadows!
+  camera = new THREE.PerspectiveCamera(39, W / H, 0.5, 100);
+  scene.add(new THREE.HemisphereLight(0xeef5ff, 0x0d1530, 0.72));
+
+  keyLight = new THREE.DirectionalLight(0xfff5e6, 2.35);
+  keyLight.castShadow = true;
+  keyLight.shadow.mapSize.set(2048, 2048);
+  const sf = 12;
+  keyLight.shadow.camera.near = 2;
+  keyLight.shadow.camera.far = 52;
+  keyLight.shadow.camera.left = -sf;
+  keyLight.shadow.camera.right = sf;
+  keyLight.shadow.camera.top = sf * 1.6;
+  keyLight.shadow.camera.bottom = -sf * 1.6;
+  keyLight.shadow.bias = -0.0005;
+  scene.add(keyLight);
+  scene.add(keyLight.target);
+
+  sparkLight = new THREE.PointLight(0xffaa00, 14.0, 10.0, 1.5);
+  scene.add(sparkLight);
+
+  for (const k of [-1, 0, 1]) {
+    const blk = buildLabyrinthBlock(sim.mirrors_def, sim.walls_def);
+    blk.k = k;
+    blk.group.position.y = -k * sim.meta.maze_h;
+    scene.add(blk.group);
+    blocks.push(blk);
+  }
+
+  composer = new EffectComposer(renderer);
+  composer.addPass(new RenderPass(scene, camera));
+  bokehPass = new BokehPass(scene, camera, { focus: 23.8, aperture: 0.00012, maxblur: 0.0045 });
+  composer.addPass(bokehPass);
+  composer.addPass(new UnrealBloomPass(new THREE.Vector2(W, H), 0.24, 0.42, 0.85));
+  composer.addPass(new OutputPass());
+
+  return { ok: true };
+};
+
+window.renderFrame = function renderFrame(fn, totalFrames) {
+  const N = sim.meta.total_frames;
+  const preF = sim.meta.pre_frames;
+  const mazeH = sim.meta.maze_h;
+  const idx = (fn - 1) % N;
+  const u = idx / N;
+
+  const camY = computePeriodicCamY(u, mazeH);
+  const camX = 1.45 + 0.25 * Math.sin(u * Math.PI * 2);
+  const camZ = 23.6;
+  camera.position.set(camX, camY - 1.4, camZ);
+  camera.lookAt(0, camY - 0.1, 0);
+
+  keyLight.position.set(8.5, camY + 11.0, 14.0);
+  keyLight.target.position.set(0, camY, 0);
+  keyLight.target.updateMatrixWorld();
+  bokehPass.uniforms['focus'].value = camZ;
+
+  // Point light tracks active Block 0 orb!
+  const st0 = sim.frames[preF + idx];
+  sparkLight.position.set(st0.b[0], st0.b[1], 1.1);
+
+  for (const blk of blocks) {
+    const fSim = preF + idx - blk.k * N;
+    if (fSim < 0 || fSim >= sim.frames.length) {
+      blk.group.visible = false;
+      continue;
+    }
+    blk.group.visible = true;
+    const st = sim.frames[fSim];
+
+    // Physical 180-deg 3D wall-flip reboot wave when orb exits this block!
+    const rw = st.rw;
+    for (let wi = 0; wi < blk.wallMeshes.length; wi++) {
+      const wm = blk.wallMeshes[wi];
+      const localP = Math.max(0, Math.min(1, rw * 1.4 - wi * 0.06));
+      wm.rotation.x = localP * Math.PI;
+      wm.material.emissiveIntensity = 0.18 + Math.sin(localP * Math.PI) * 0.85;
+    }
+
+    for (let mi = 0; mi < blk.mirrorVisuals.length; mi++) {
+      blk.mirrorVisuals[mi].mat.emissiveIntensity = 0.42 + st.mf[mi] * 1.25;
+    }
+
+    const [bx, by, bang, bsq, bfl] = st.b;
+    // Only show orb inside its own block range `[ -9.0 .. +9.0 ]` so Block 0's exiting orb hands off seamlessly to Block +1's entering orb!
+    const inBlock = (by <= 9.02 && by >= -9.02);
+    blk.orbMesh.visible = inBlock;
+    blk.orbMesh.position.set(bx, by, 0.15);
+    blk.orbMesh.rotation.z = bang;
+    blk.orbMesh.scale.set(1.0 + bsq * 0.45, Math.max(0.65, 1.0 - bsq * 0.45), 1.0);
+    blk.orbMat.emissiveIntensity = 1.35 + bfl * 1.1;
+
+    const tr = st.tr;
+    let visCnt = 0;
+    for (let i = 0; i < tr.length; i++) {
+      const [tx, ty] = tr[i];
+      if (ty <= 9.02 && ty >= -9.02) {
+        const frac = (i + 1) / tr.length;
+        dummy.position.set(tx, ty, 0.05);
+        dummy.scale.setScalar(0.22 + 0.72 * frac);
+        dummy.updateMatrix();
+        blk.trailInst.setMatrixAt(visCnt++, dummy.matrix);
+      }
+    }
+    blk.trailInst.count = visCnt;
+    blk.trailInst.instanceMatrix.needsUpdate = true;
+  }
+
+  composer.render();
+};
+</script>
+</body>
+</html>

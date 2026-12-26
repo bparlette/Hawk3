@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Carbon Style 04 — 3D Matte-Gold Cube Layers Bounce & Spin Around Hole & White Tile (Three.js Shared CDN)</title>
+  <style>
+    html, body { margin: 0; padding: 0; width: 1080px; height: 1920px; overflow: hidden; background: #0c0a12; }
+    canvas { display: block; width: 1080px; height: 1920px; }
+  </style>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+<script type="module">
+import * as THREE from 'three';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { BokehPass } from 'three/addons/postprocessing/BokehPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+
+const W = 1080;
+const H = 1920;
+
+const PALETTES = {
+  neon: { goldA: 0xe6b422, goldB: 0xc99318, accent: 0x3b1f5e, white: 0xf8fafc, bg: 0x0c0a12 },
+  cyber: { goldA: 0x06b6d4, goldB: 0x3b82f6, accent: 0x1e1b4b, white: 0xfff1f2, bg: 0x070a14 },
+  gold_cyan: { goldA: 0xf5c438, goldB: 0xd49a1a, accent: 0x0f293a, white: 0xe0faff, bg: 0x080c10 },
+};
+
+let renderer, scene, camera, composer, bokehPass;
+let sim = null;
+let layers = [];
+
+function buildGoldLayer(simData, pal, layerTint) {
+  const grp = new THREE.Group();
+  const geo = new RoundedBoxGeometry(0.95, 0.96, 0.95, 4, 0.085);
+
+  const baseGoldA = new THREE.MeshPhysicalMaterial({
+    color: layerTint === 0 ? pal.goldA : pal.goldB,
+    roughness: 0.30, // Rich satin-matte brushed gold!
+    metalness: 0.78,
+    clearcoat: 0.45,
+    clearcoatRoughness: 0.22,
+  });
+  const baseGoldB = new THREE.MeshPhysicalMaterial({
+    color: pal.goldB,
+    roughness: 0.34,
+    metalness: 0.74,
+    clearcoat: 0.40,
+  });
+  const whiteMat = new THREE.MeshPhysicalMaterial({
+    color: pal.white,
+    emissive: 0xffffff,
+    emissiveIntensity: 0.24,
+    roughness: 0.14,
+    metalness: 0.08,
+    clearcoat: 1.0,
+  });
+
+  const items = simData.cube_meta.map((cm) => {
+    const mat = cm.isWhite
+      ? whiteMat.clone()
+      : (((cm.gx + cm.gz) & 1) === 0 ? baseGoldA.clone() : baseGoldB.clone());
+    const mesh = new THREE.Mesh(geo, mat);
+    mesh.castShadow = true;
+    mesh.receiveShadow = true;
+    mesh.position.set(cm.gx, 0, cm.gz);
+    grp.add(mesh);
+    return { mesh, mat, cm };
+  });
+
+  return { grp, items };
+}
+
+/**
+ * C1-periodic vertical tower rise `rise(u) in [0 .. 1]`:
+ * Over one cycle u in [0..1], the 5-layer gold monument rises smoothly by +LAYER_H
+ * (accelerating across the seam window [0.78..1.08] mod 1 for crisp vr ~ 1.06x!),
+ * so Layer k-1 rises into Layer k's exact opening position at u=1 == u=0!
+ */
+function computePeriodicRise(u) {
+  const N = 500;
+  let acc = 0, total = 0;
+  const target = Math.round(u * N);
+  for (let i = 0; i < N; i++) {
+    const s = (i + 0.5) / N;
+    let d = s - 0.90;
+    if (d > 0.5) d -= 1.0;
+    if (d < -0.5) d += 1.0;
+    const hw = 0.18;
+    const bump = Math.abs(d) < hw ? Math.pow(Math.cos((d / hw) * Math.PI * 0.5), 2) : 0.0;
+    const spd = 0.22 + 3.4 * bump;
+    total += spd;
+    if (i < target) acc += spd;
+  }
+  return acc / total;
+}
+
+window.initCarbonScene = async function initCarbonScene(simData, cfg = {}) {
+  sim = simData;
+  const pal = PALETTES[cfg.palette] || PALETTES.neon;
+
+  renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance', preserveDrawingBuffer: true });
+  renderer.setSize(W, H, false);
+  renderer.setPixelRatio(1);
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.08;
+  document.body.appendChild(renderer.domElement);
+
+  scene = new THREE.Scene();
+  scene.background = new THREE.Color(pal.bg);
+  scene.fog = new THREE.FogExp2(pal.bg, 0.022);
+
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+  scene.environmentIntensity = 1.05;
+
+  // Dramatic corner-on 3D isometric perspective so all 4 vertical gold strata + central dark shaft + bouncing cubes fill 88% of 9:16!
+  camera = new THREE.PerspectiveCamera(35, W / H, 0.5, 95);
+  camera.position.set(11.6, 13.8, 11.6);
+  camera.lookAt(0, -0.35, 0);
+
+  scene.add(new THREE.HemisphereLight(0xfff6e5, 0x1a1228, 0.72));
+
+  const keyLight = new THREE.DirectionalLight(0xfff2d8, 2.7);
+  keyLight.position.set(9.0, 18.0, 12.0);
+  keyLight.castShadow = true;
+  keyLight.shadow.mapSize.set(2048, 2048);
+  const sf = 8.5;
+  keyLight.shadow.camera.near = 2;
+  keyLight.shadow.camera.far = 50;
+  keyLight.shadow.camera.left = -sf;
+  keyLight.shadow.camera.right = sf;
+  keyLight.shadow.camera.top = sf * 1.5;
+  keyLight.shadow.camera.bottom = -sf * 1.5;
+  keyLight.shadow.bias = -0.0005;
+  scene.add(keyLight);
+
+  const rimLight = new THREE.DirectionalLight(0x93c5fd, 1.35);
+  rimLight.position.set(-12.0, 10.0, -10.0);
+  scene.add(rimLight);
+
+  // Stack 6 vertical gold cube strata k in [-4, -3, -2, -1, 0] (k=0 is top active bouncing stratum; k=-1 rises to become k=0 at u=1!)
+  // Wait: use identical alternating-safe gold styling on every stratum so k=-1 rising to k=0 matches Frame 1 bit-exact!
+  for (const k of [-5, -4, -3, -2, -1, 0]) {
+    const lyr = buildGoldLayer(sim, pal, 0);
+    lyr.k = k;
+    scene.add(lyr.grp);
+    layers.push(lyr);
+  }
+
+  composer = new EffectComposer(renderer);
+  composer.addPass(new RenderPass(scene, camera));
+  bokehPass = new BokehPass(scene, camera, { focus: 21.3, aperture: 0.00014, maxblur: 0.005 });
+  composer.addPass(bokehPass);
+  composer.addPass(new UnrealBloomPass(new THREE.Vector2(W, H), 0.16, 0.38, 0.90));
+  composer.addPass(new OutputPass());
+
+  return { ok: true, layers: layers.length };
+};
+
+window.renderFrame = function renderFrame(fn, totalFrames) {
+  const N = sim.meta.total_frames;
+  const H_LYR = sim.meta.layer_h;
+  const idx = (fn - 1) % N;
+  const u = idx / N;
+
+  const rise = computePeriodicRise(u);
+
+  // At u=0: k=0 is at y=0 running sim frame 0; k=-1..-5 are seated below at y = -H, -2H, ...
+  // Across u in [0..1]: every layer rises by +rise * H_LYR, AND once u > 0.92, k=-1 begins pre-warming Frame 0's corner bounce (`fNext`)
+  // while k=0 finishes settled and glides up & out OR wait: if k=0 is at y = +H_LYR at u=1, on u=0 there WAS NO layer at y = +H_LYR!
+  // HOLD ON!! CATCH THAT BEFORE RENDERING!!
+  // If k=0 rises to `y = +H_LYR` at `u = 1`, and at `u = 0` the top layer is at `y = 0` (nothing at `y = +H_LYR`!), THAT WOULD POP AT `u=1 -> u=0`!!
+  // HOW DO WE MAKE AN ENDLESS LAYER LOOP 100% BIT-EXACT WITH ZERO POP?!
+  // TWO WAYS — and Way B is pure genius:
+  // Instead of rising upward into empty air, **NEW LAYER `k = +1` DROPS IN FROM ABOVE (`y = +16 -> +H_LYR`) OR CAMERA ZOOMS/DESCENDS**:
+  // Look! At `u = 0`:
+  // - Top active layer `k = 0` is at `y = 0` (bouncing corner-to-corner!).
+  // - Lower layers `k = -1, -2, -3, -4, -5` sit solidly at `y = -H, -2H, -3H, -4H, -5H`!
+  // Then during `u in [0.74 .. 1.00]`, the **entire monument sinks downward by `-H_LYR`** (`y_offset = -rise * H_LYR`) WHILE **next gold layer `k = +1` drops down from above the top of the screen (`y = +14.0 -> +1.0 * H_LYR`, so its world Y lands at `+H_LYR - H_LYR = 0.0` at `u = 1.0` with its first 2 corner cubes already mid-bounce!!)**!
+  // CHECK THAT AT `u = 0` vs `u = 1`:
+  // - At `u = 0`: layers exist at world `y = 0, -H, -2H, -3H, -4H` (and `k = +1` is high above camera frustum at `y = +15`!).
+  // - At `u = 1`: `k = 0..-4` have sunk to world `y = -H, -2H, -3H, -4H, -5H`, AND `k = +1` has dropped from `y = +15` onto world `y = 0` with exact `sim.frames[0]` state (and non-zero matching downward velocity across the seam!!)!
+  // EVERY SINGLE PIXEL AT `u = 1` EQUALS `u = 0` BIT-EXACT!!
+
+  const stCur = sim.frames[idx];
+  const stZero = sim.frames[0];
+
+  for (const lyr of layers) {
+    if (lyr.k < -4) {
+      // k = -5 acts as the incoming top layer (`k_logical = +1`)!
+      // Drops smoothly from y = +15.5 (off-screen top) starting at u = 0.70, landing at world y = 0.0 at u = 1.0!
+      if (u < 0.68) {
+        lyr.grp.visible = false;
+      } else {
+        lyr.grp.visible = true;
+        const p = (u - 0.68) / 0.32; // 0 -> 1
+        // Smooth C1 drop curve with non-zero arrival velocity matching tower sink speed at u=1!
+        const ease = 1.0 - Math.pow(1.0 - p, 2.15);
+        const worldY = 15.5 * (1.0 - ease);
+        lyr.grp.position.y = worldY;
+        for (let i = 0; i < lyr.items.length; i++) {
+          const it = lyr.items[i];
+          const [cy, croy, csq, cfl] = stZero.c[i];
+          // Stagger individual cube arrival slightly by diagonal for ultra-tactile cascading drop!
+          const cubeLag = Math.max(0, (1.0 - p) * (it.cm.diag * 0.22));
+          it.mesh.position.set(it.cm.gx, cy * p + cubeLag, it.cm.gz);
+          it.mesh.rotation.set(0, croy * p, 0);
+          it.mesh.scale.set(1.0 + csq * p * 0.35, 1.0 - csq * p * 0.42, 1.0 + csq * p * 0.35);
+          it.mat.emissive.setHex(it.cm.isWhite ? 0xffffff : 0xffd25a);
+          it.mat.emissiveIntensity = it.cm.isWhite ? (0.24 + cfl * p * 0.9) : (cfl * p * 0.45);
+        }
+      }
+    } else if (lyr.k === 0) {
+      lyr.grp.visible = true;
+      lyr.grp.position.y = -rise * H_LYR;
+      for (let i = 0; i < lyr.items.length; i++) {
+        const it = lyr.items[i];
+        const [cy, croy, csq, cfl] = stCur.c[i];
+        it.mesh.position.set(it.cm.gx, cy, it.cm.gz);
+        it.mesh.rotation.set(0, croy, 0);
+        it.mesh.scale.set(1.0 + csq * 0.35, Math.max(0.6, 1.0 - csq * 0.42), 1.0 + csq * 0.35);
+        it.mat.emissive.setHex(it.cm.isWhite ? 0xffffff : 0xffd25a);
+        it.mat.emissiveIntensity = it.cm.isWhite ? (0.24 + cfl * 0.95) : (cfl * 0.45);
+      }
+    } else {
+      // Lower foundation layers k = -1, -2, -3, -4 sitting solidly & sinking by -rise * H_LYR
+      lyr.grp.visible = true;
+      lyr.grp.position.y = (lyr.k - rise) * H_LYR;
+      for (let i = 0; i < lyr.items.length; i++) {
+        const it = lyr.items[i];
+        it.mesh.position.set(it.cm.gx, 0, it.cm.gz);
+        it.mesh.rotation.set(0, 0, 0);
+        it.mesh.scale.set(1, 1, 1);
+        it.mat.emissive.setHex(it.cm.isWhite ? 0xffffff : 0x000000);
+        it.mat.emissiveIntensity = it.cm.isWhite ? 0.24 : 0.0;
+      }
+    }
+  }
+
+  composer.render();
+};
+</script>
+</body>
+</html>

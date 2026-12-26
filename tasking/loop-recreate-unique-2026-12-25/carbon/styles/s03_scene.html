@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Carbon Style 03 — 3D Glossy Sphere Shatter on Thick Recessed Hex Grid (Three.js Shared CDN)</title>
+  <style>
+    html, body { margin: 0; padding: 0; width: 1080px; height: 1920px; overflow: hidden; background: #070b2e; }
+    canvas { display: block; width: 1080px; height: 1920px; }
+  </style>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { BokehPass } from 'three/addons/postprocessing/BokehPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+
+const W = 1080;
+const H = 1920;
+
+let renderer, scene, camera, composer, bokehPass;
+let sim = null;
+let hexInst = null;
+let hexSlots = [];
+let ball1Group, ball2Group;
+let shardMeshes = [];
+let purpleShardMats, emeraldShardMats;
+const dummy = new THREE.Object3D();
+
+// Exact hex tiling constants (scrolls by 2 * ROW_Z per loop -> bit-exact periodic floor!)
+const HEX_R = 1.05;
+const COL_X = HEX_R * Math.sqrt(3); // 1.8186
+const ROW_Z = HEX_R * 1.5;          // 1.575
+const PERIOD_Z = ROW_Z * 2.0;       // 3.150 exact 2-row staggered period!
+
+function buildThickHexCellGeometry() {
+  // Thick 3D extruded hexagonal rim with hollow recessed inner socket (gives unmistakable 3D honeycomb wall thickness & shadows!)
+  const outer = new THREE.Shape();
+  const R_out = HEX_R * 0.97;
+  const R_in = HEX_R * 0.76;
+  for (let i = 0; i < 6; i++) {
+    const a = (i / 6) * Math.PI * 2 + Math.PI / 6;
+    const x = Math.cos(a) * R_out;
+    const y = Math.sin(a) * R_out;
+    if (i === 0) outer.moveTo(x, y); else outer.lineTo(x, y);
+  }
+  outer.closePath();
+
+  const hole = new THREE.Path();
+  for (let i = 0; i < 6; i++) {
+    const a = (i / 6) * Math.PI * 2 + Math.PI / 6;
+    const x = Math.cos(a) * R_in;
+    const y = Math.sin(a) * R_in;
+    if (i === 0) hole.moveTo(x, y); else hole.lineTo(x, y);
+  }
+  hole.closePath();
+  outer.holes.push(hole);
+
+  const geo = new THREE.ExtrudeGeometry(outer, {
+    depth: 0.75,
+    bevelEnabled: true,
+    bevelSegments: 3,
+    steps: 1,
+    bevelSize: 0.055,
+    bevelThickness: 0.065,
+  });
+  geo.rotateX(Math.PI * 0.5);
+  return geo;
+}
+
+function buildShardGeometry() {
+  // Sharp beveled 3D triangular wedge shard: outer curved cap uses material[0] (glossy purple/emerald), inner cut walls use material[1] (jet-black obsidian fracture!)
+  const sh = new THREE.Shape();
+  sh.moveTo(0, 0.95);
+  sh.lineTo(0.86, -0.68);
+  sh.lineTo(-0.78, -0.56);
+  sh.closePath();
+  const geo = new THREE.ExtrudeGeometry(sh, {
+    depth: 0.52,
+    bevelEnabled: true,
+    bevelSegments: 2,
+    steps: 1,
+    bevelSize: 0.05,
+    bevelThickness: 0.05,
+  });
+  geo.center();
+  return geo;
+}
+
+function buildBowlingBall(colorHex, r) {
+  const grp = new THREE.Group();
+  const mat = new THREE.MeshPhysicalMaterial({
+    color: colorHex,
+    roughness: 0.10,
+    metalness: 0.12,
+    clearcoat: 1.0,
+    clearcoatRoughness: 0.04,
+  });
+  const sphere = new THREE.Mesh(new THREE.SphereGeometry(r, 48, 36), mat);
+  sphere.castShadow = true;
+  sphere.receiveShadow = true;
+  grp.add(sphere);
+  return grp;
+}
+
+window.initCarbonScene = async function initCarbonScene(simData) {
+  sim = simData;
+
+  renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance', preserveDrawingBuffer: true });
+  renderer.setSize(W, H, false);
+  renderer.setPixelRatio(1);
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.05;
+  document.body.appendChild(renderer.domElement);
+
+  scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x070b2e);
+  scene.fog = new THREE.FogExp2(0x070b2e, 0.024);
+
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.03).texture;
+  scene.environmentIntensity = 0.95;
+
+  // Steep 3/4 macro perspective so foreground shards fly right across the lens with real Bokeh DOF blur!
+  camera = new THREE.PerspectiveCamera(40, W / H, 0.35, 90);
+  camera.position.set(0, 9.4, 12.2);
+  camera.lookAt(0, 0.6, -1.2);
+
+  scene.add(new THREE.HemisphereLight(0xeef4ff, 0x0a1045, 0.72));
+
+  const keyLight = new THREE.DirectionalLight(0xfff6ea, 2.55);
+  keyLight.position.set(8.5, 16.5, 9.5);
+  keyLight.castShadow = true;
+  keyLight.shadow.mapSize.set(2048, 2048);
+  keyLight.shadow.camera.near = 2;
+  keyLight.shadow.camera.far = 48;
+  const sf = 12;
+  keyLight.shadow.camera.left = -sf;
+  keyLight.shadow.camera.right = sf;
+  keyLight.shadow.camera.top = sf * 1.4;
+  keyLight.shadow.camera.bottom = -sf * 1.4;
+  keyLight.shadow.bias = -0.0005;
+  scene.add(keyLight);
+
+  const rimLight = new THREE.DirectionalLight(0x60a5fa, 1.45);
+  rimLight.position.set(-10.0, 9.0, -12.0);
+  scene.add(rimLight);
+
+  // Deep recessed royal-indigo subfloor beneath the 3D honeycomb sockets
+  const subFloor = new THREE.Mesh(
+    new THREE.PlaneGeometry(50, 50),
+    new THREE.MeshStandardMaterial({ color: 0x080e3a, roughness: 0.65, metalness: 0.25 })
+  );
+  subFloor.rotation.x = -Math.PI * 0.5;
+  subFloor.position.y = -0.76;
+  subFloor.receiveShadow = true;
+  scene.add(subFloor);
+
+  // Instanced 3D Thick Cobalt-Blue Honeycomb Floor (19 rows x 11 cols = 209 thick extruded 3D hex sockets!)
+  for (let r = -12; r <= 8; r++) {
+    for (let c = -5; c <= 5; c++) {
+      const x = c * COL_X + ((r & 1) ? COL_X * 0.5 : 0.0);
+      const z = r * ROW_Z;
+      hexSlots.push({ x, z, r, c });
+    }
+  }
+  const hexGeo = buildThickHexCellGeometry();
+  const hexMat = new THREE.MeshPhysicalMaterial({
+    color: 0x2238e8,
+    emissive: 0x0a1468,
+    emissiveIntensity: 0.22,
+    roughness: 0.24,
+    metalness: 0.18,
+    clearcoat: 0.88,
+    clearcoatRoughness: 0.12,
+  });
+  hexInst = new THREE.InstancedMesh(hexGeo, hexMat, hexSlots.length);
+  hexInst.frustumCulled = false;
+  hexInst.castShadow = true;
+  hexInst.receiveShadow = true;
+  scene.add(hexInst);
+
+  // Glossy Purple & Glossy Emerald 3D Bowling Spheres!
+  const rBall = sim.meta.r_ball;
+  ball1Group = buildBowlingBall(0xb838f5, rBall);
+  ball2Group = buildBowlingBall(0x1ee868, rBall);
+  scene.add(ball1Group, ball2Group);
+
+  // 44 Thick Beveled 3D Polyhedral Shards (glossy colored shell + jet-black fractured inner walls!)
+  const shardGeo = buildShardGeometry();
+  const blackCutMat = new THREE.MeshPhysicalMaterial({
+    color: 0x07070c, roughness: 0.28, metalness: 0.35, clearcoat: 0.6,
+  });
+  const purpleShellMat = new THREE.MeshPhysicalMaterial({
+    color: 0xc244ff, roughness: 0.12, metalness: 0.15, clearcoat: 1.0,
+  });
+  const emeraldShellMat = new THREE.MeshPhysicalMaterial({
+    color: 0x20ee6c, roughness: 0.12, metalness: 0.15, clearcoat: 1.0,
+  });
+  purpleShardMats = [purpleShellMat, blackCutMat];
+  emeraldShardMats = [emeraldShellMat, blackCutMat];
+
+  const sizes = sim.meta.shard_sizes;
+  for (let i = 0; i < sizes.length; i++) {
+    const m = new THREE.Mesh(shardGeo, purpleShardMats);
+    m.scale.setScalar(sizes[i]);
+    m.castShadow = true;
+    m.receiveShadow = true;
+    m.visible = false;
+    scene.add(m);
+    shardMeshes.push(m);
+  }
+
+  // Composer with REAL GPU BokehPass Depth of Field (shards flying near z=+9..+10 blur dramatically like a cinema macro lens!)
+  composer = new EffectComposer(renderer);
+  composer.addPass(new RenderPass(scene, camera));
+
+  bokehPass = new BokehPass(scene, camera, {
+    focus: 14.8,
+    aperture: 0.00028,
+    maxblur: 0.009,
+  });
+  composer.addPass(bokehPass);
+  composer.addPass(new UnrealBloomPass(new THREE.Vector2(W, H), 0.14, 0.38, 0.92));
+  composer.addPass(new OutputPass());
+
+  return { ok: true, hex_tiles: hexSlots.length, shards: shardMeshes.length };
+};
+
+window.renderFrame = function renderFrame(fn, totalFrames) {
+  const N = sim.meta.total_frames;
+  const idx = (fn - 1) % N;
+  const u = idx / N;
+  const st = sim.frames[idx];
+
+  // Periodic forward camera glide + exact 2-row hex grid scroll (`zOff = u * PERIOD_Z` -> bit-exact at u=0 and u=1!)
+  const zScroll = u * PERIOD_Z;
+  const [shockAmt, shockZ] = st.fs;
+
+  for (let i = 0; i < hexSlots.length; i++) {
+    const sl = hexSlots[i];
+    const zPos = sl.z + zScroll;
+    const dist = Math.hypot(sl.x, zPos - shockZ);
+    // Elastic impact shockwave depresses hex tiles radially around shatter point!
+    const wave = shockAmt > 0.01 ? Math.sin(Math.max(0, 1.0 - Math.abs(dist - (1.0 - shockAmt) * 9.0) * 0.65) * Math.PI * 0.5) * shockAmt : 0;
+    const yDepress = -wave * 0.38;
+    dummy.position.set(sl.x, yDepress, zPos);
+    dummy.rotation.set(0, 0, 0);
+    dummy.scale.setScalar(1.0);
+    dummy.updateMatrix();
+    hexInst.setMatrixAt(i, dummy.matrix);
+  }
+  hexInst.instanceMatrix.needsUpdate = true;
+
+  // Balls
+  if (st.b1) {
+    ball1Group.visible = true;
+    ball1Group.position.set(0, st.b1[0], 0);
+    ball1Group.rotation.set(u * Math.PI * 2, u * Math.PI * 2, 0);
+  } else {
+    ball1Group.visible = false;
+  }
+
+  if (st.b2) {
+    ball2Group.visible = true;
+    ball2Group.position.set(0, st.b2[0], -0.4);
+    ball2Group.rotation.set(-u * Math.PI * 4, u * Math.PI * 2, 0.2);
+  } else {
+    ball2Group.visible = false;
+  }
+
+  // Shards
+  for (let i = 0; i < shardMeshes.length; i++) shardMeshes[i].visible = false;
+  for (let k = 0; k < st.sh.length; k++) {
+    const [si, colIdx, sx, sy, sz, rx, ry, rz] = st.sh[k];
+    const m = shardMeshes[si];
+    m.visible = true;
+    m.material = colIdx === 0 ? purpleShardMats : emeraldShardMats;
+    m.position.set(sx, sy, sz);
+    m.rotation.set(rx, ry, rz);
+  }
+
+  composer.render();
+};
+</script>
+</body>
+</html>

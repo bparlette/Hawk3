@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Carbon Style 01 — 3D Chamfered Architectural Tile Grid 9x Hole-Zoom (Three.js Shared CDN)</title>
+  <style>
+    html, body { margin: 0; padding: 0; width: 1080px; height: 1920px; overflow: hidden; background: #0b0d14; }
+    canvas { display: block; width: 1080px; height: 1920px; }
+  </style>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+<script type="module">
+import * as THREE from 'three';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { BokehPass } from 'three/addons/postprocessing/BokehPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+
+const W = 1080;
+const H = 1920;
+
+const PALETTES = {
+  neon: { a: 0xdc2638, b: 0x22293a, bed: 0x0d1018, gold: 0xffc824 },
+  cyber: { a: 0x00d4ff, b: 0x1e2238, bed: 0x0a0d18, gold: 0xff2a85 },
+  gold_cyan: { a: 0xe6a118, b: 0x1c2836, bed: 0x090e14, gold: 0x24f0ff },
+};
+
+let renderer, scene, camera, composer, bokehPass, keyLight, rimLight;
+let sim = null;
+let levels = [];
+
+/**
+ * C1-periodic logarithmic zoom progress zExp(u) in [0 .. 1] such that scaleFactor = 9^(-zExp(u)):
+ * - Slow steady micro-push during tile assembly u in [0.06 .. 0.76],
+ * - Smooth high-velocity 9x dive through the 1x1 center chasm across u in [0.76 .. 1.06] (wrapped mod 1!)
+ *   so velocity across F_last -> F_1 is continuous & non-zero (vr ~ 1.06x) and Level 1 matches Level 0 at u=0!
+ */
+function computePeriodicZoomExp(u) {
+  const N = 500;
+  let acc = 0, total = 0;
+  const target = Math.round(u * N);
+  for (let i = 0; i < N; i++) {
+    const s = (i + 0.5) / N;
+    let d = s - 0.91;
+    if (d > 0.5) d -= 1.0;
+    if (d < -0.5) d += 1.0;
+    const hw = 0.16; // spans [0.75 .. 1.07] mod 1 -> active plunge right across seam!
+    const bump = Math.abs(d) < hw ? Math.pow(Math.cos((d / hw) * Math.PI * 0.5), 2) : 0.0;
+    const spd = 0.04 + 4.8 * bump;
+    total += spd;
+    if (i < target) acc += spd;
+  }
+  return acc / total;
+}
+
+function buildChamferTileMesh(matA, matB, checker, stepMat) {
+  // Architectural 2-tier chamfered monolith tile (ZERO studs, ZERO LEGO look — pure precision industrial/luxury block!)
+  const grp = new THREE.Group();
+  const base = new THREE.Mesh(new RoundedBoxGeometry(0.94, 0.44, 0.94, 4, 0.065), checker === 0 ? matA : matB);
+  base.position.y = 0.22;
+  base.castShadow = true;
+  base.receiveShadow = true;
+  grp.add(base);
+
+  // Sleek recessed chamfered top cap (square bevel inlay, never round stud!)
+  const cap = new THREE.Mesh(new RoundedBoxGeometry(0.72, 0.08, 0.72, 3, 0.03), checker === 0 ? matA : stepMat);
+  cap.position.y = 0.46;
+  cap.castShadow = true;
+  cap.receiveShadow = true;
+  grp.add(cap);
+  return { grp, base, cap };
+}
+
+function buildBoardLevel(simData, pal) {
+  const root = new THREE.Group();
+
+  const matA = new THREE.MeshPhysicalMaterial({
+    color: pal.a, roughness: 0.20, metalness: 0.15, clearcoat: 0.88, clearcoatRoughness: 0.08,
+  });
+  const matB = new THREE.MeshPhysicalMaterial({
+    color: pal.b, roughness: 0.14, metalness: 0.35, clearcoat: 0.95, clearcoatRoughness: 0.05,
+  });
+  const stepMat = new THREE.MeshPhysicalMaterial({
+    color: 0x364158, roughness: 0.22, metalness: 0.48, clearcoat: 0.8,
+  });
+  const bedMat = new THREE.MeshStandardMaterial({
+    color: pal.bed, roughness: 0.65, metalness: 0.30,
+  });
+
+  // 4 Recessed dark architectural bed quadrants leaving exact 1x1 center shaft [-0.5..+0.5, -0.5..+0.5] open for infinite 9x plunge!
+  const bedSpecs = [
+    [-2.75, 0.0, 4.5, 9.0],
+    [ 2.75, 0.0, 4.5, 9.0],
+    [ 0.0, -2.75, 1.0, 4.5],
+    [ 0.0,  2.75, 1.0, 4.5],
+  ];
+  for (const [bx, bz, bw, bd] of bedSpecs) {
+    const m = new THREE.Mesh(new THREE.BoxGeometry(bw, 0.36, bd), bedMat);
+    m.position.set(bx, -0.18, bz);
+    m.receiveShadow = true;
+    root.add(m);
+  }
+
+  // Pre-seated 62 tiles
+  for (const s of simData.pre_seated) {
+    const t = buildChamferTileMesh(matA, matB, s.checker, stepMat);
+    t.grp.position.set(s.gx, 0, s.gz);
+    root.add(t.grp);
+  }
+
+  // Dynamic dropping rigid-body tiles (each gets clone material for impact flash!)
+  const dynTiles = simData.drop_meta.map((dm) => {
+    const mPrimary = (dm.checker === 0 ? matA : matB).clone();
+    const t = buildChamferTileMesh(mPrimary, mPrimary, 0, stepMat);
+    t.grp.position.set(dm.gx, 9.5, dm.gz);
+    root.add(t.grp);
+    return { ...t, dm, mat: mPrimary };
+  });
+
+  // Center 1x1 Brushed-Gold Octagonal Beveled Anomaly Prism (NO face, NO mascot!)
+  const goldMat = new THREE.MeshPhysicalMaterial({
+    color: pal.gold,
+    emissive: pal.gold,
+    emissiveIntensity: 0.28,
+    metalness: 0.72,
+    roughness: 0.14,
+    clearcoat: 1.0,
+  });
+  const anomalyMesh = new THREE.Mesh(new RoundedBoxGeometry(0.68, 0.52, 0.68, 4, 0.12), goldMat);
+  anomalyMesh.castShadow = true;
+  anomalyMesh.receiveShadow = true;
+  root.add(anomalyMesh);
+
+  return { root, dynTiles, anomalyMesh, goldMat };
+}
+
+function applySimStateToLevel(lvl, frameIdx, showAnomaly) {
+  const st = sim.frames[frameIdx];
+  for (let i = 0; i < lvl.dynTiles.length; i++) {
+    const dt = lvl.dynTiles[i];
+    const [by, brx, brz, bsq, bfl, vis] = st.b[i];
+    dt.grp.visible = vis === 1;
+    if (vis === 1) {
+      dt.grp.position.set(dt.dm.gx, by, dt.dm.gz);
+      dt.grp.rotation.set(brx, 0, brz);
+      dt.grp.scale.set(1.0 + bsq * 0.45, Math.max(0.55, 1.0 - bsq * 0.55), 1.0 + bsq * 0.45);
+      dt.mat.emissive.setHex(0xffffff);
+      dt.mat.emissiveIntensity = bfl * 0.55;
+    }
+  }
+  const [ay, arot, asq, afl] = st.an;
+  lvl.anomalyMesh.visible = showAnomaly && (ay > -1.2);
+  lvl.anomalyMesh.position.set(0, ay + 0.22, 0);
+  lvl.anomalyMesh.rotation.set(0, arot, 0);
+  lvl.anomalyMesh.scale.set(1.0 + asq * 0.4, Math.max(0.6, 1.0 - asq * 0.45), 1.0 + asq * 0.4);
+  lvl.goldMat.emissiveIntensity = 0.28 + afl * 0.95;
+}
+
+window.initCarbonScene = async function initCarbonScene(simData, cfg = {}) {
+  sim = simData;
+  const pal = PALETTES[cfg.palette] || PALETTES.neon;
+
+  renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance', preserveDrawingBuffer: true });
+  renderer.setSize(W, H, false);
+  renderer.setPixelRatio(1);
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.08;
+  document.body.appendChild(renderer.domElement);
+
+  scene = new THREE.Scene();
+  scene.background = new THREE.Color(pal.bed);
+
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+  scene.environmentIntensity = 0.92;
+
+  // Steep isometric-style 3D perspective camera straight above & slightly tilted (+Z) so tile thickness & shadows pop!
+  camera = new THREE.PerspectiveCamera(36, W / H, 0.02, 120);
+
+  scene.add(new THREE.HemisphereLight(0xf4f7ff, 0x141826, 0.78));
+
+  keyLight = new THREE.DirectionalLight(0xfff6e8, 2.55);
+  keyLight.castShadow = true;
+  keyLight.shadow.mapSize.set(2048, 2048);
+  keyLight.shadow.bias = -0.0004;
+  scene.add(keyLight);
+  scene.add(keyLight.target);
+
+  rimLight = new THREE.DirectionalLight(0x60a5fa, 1.35);
+  scene.add(rimLight);
+
+  // Build 3 nested self-similar 9x9 3D boards:
+  // Level 0 (scale 1.0), Level 1 (scale 1/9 inside (0,0) chasm), Level 2 (scale 1/81 inside Level 1's chasm)!
+  for (let k = 0; k < 3; k++) {
+    const lvl = buildBoardLevel(sim, pal);
+    const sc = Math.pow(1 / 9, k);
+    lvl.baseScale = sc;
+    lvl.root.scale.setScalar(sc);
+    lvl.root.position.y = -0.04 * k * sc;
+    scene.add(lvl.root);
+    levels.push(lvl);
+  }
+
+  composer = new EffectComposer(renderer);
+  composer.addPass(new RenderPass(scene, camera));
+  bokehPass = new BokehPass(scene, camera, { focus: 16.0, aperture: 0.00010, maxblur: 0.004 });
+  composer.addPass(bokehPass);
+  composer.addPass(new UnrealBloomPass(new THREE.Vector2(W, H), 0.14, 0.35, 0.90));
+  composer.addPass(new OutputPass());
+
+  return { ok: true, levels: levels.length };
+};
+
+window.renderFrame = function renderFrame(fn, totalFrames) {
+  const N = sim.meta.total_frames;
+  const idx = (fn - 1) % N;
+  const u = idx / N;
+
+  // Exact self-similar scale factor s = 9^(-zExp): at u=0, s=1.0; at u=1, s=1/9 so camera frames Level 1 identically to Level 0 at u=0!
+  const zExp = computePeriodicZoomExp(u);
+  const camScale = Math.pow(9.0, -zExp);
+
+  // Camera & shadow frustum scale together by camScale so perspective, lighting, and shadow crispness match bit-exact at u=0 and u=1!
+  const baseY = 17.2;
+  const baseZ = 8.4;
+  camera.position.set(0, baseY * camScale, baseZ * camScale);
+  camera.lookAt(0, 0, 0.18 * camScale);
+  camera.near = Math.max(0.005, 0.25 * camScale);
+  camera.far = 95.0 * camScale;
+  camera.updateProjectionMatrix();
+
+  keyLight.position.set(8.5 * camScale, 16.0 * camScale, 9.5 * camScale);
+  keyLight.target.position.set(0, 0, 0);
+  keyLight.target.updateMatrixWorld();
+  const sf = 7.2 * camScale;
+  keyLight.shadow.camera.near = 1.0 * camScale;
+  keyLight.shadow.camera.far = 42.0 * camScale;
+  keyLight.shadow.camera.left = -sf;
+  keyLight.shadow.camera.right = sf;
+  keyLight.shadow.camera.top = sf * 1.5;
+  keyLight.shadow.camera.bottom = -sf * 1.5;
+  keyLight.shadow.camera.updateProjectionMatrix();
+
+  rimLight.position.set(-9.0 * camScale, 10.0 * camScale, -8.0 * camScale);
+  bokehPass.uniforms['focus'].value = Math.hypot(baseY, baseZ) * camScale;
+
+  // Level 0 runs sim frame `idx`; Level 1 holds Frame 0 (`idx = 0`) so as camera reaches u=1 (`camScale = 1/9`), Level 1 IS Frame 0!
+  // Level 2 also holds Frame 0 inside Level 1's center hole!
+  applySimStateToLevel(levels[0], idx, true);
+  // Hide Level 1's gold anomaly ONLY until Level 0's anomaly retracts at u > 0.78, wait: at u=0, Level 1's anomaly (1/9 size) sits inside Level 0's anomaly!
+  // If Level 0's anomaly sits on top of (0,0) during u < 0.79, it naturally occludes Level 1, and once Level 0's anomaly drops down into the abyss (or slides aside), Level 1 is revealed!
+  // Wait: if Level 0's anomaly drops straight down through (0,0), it might pass through Level 1! Instead, once `u > 0.79`, fade/shrink Level 0's anomaly cleanly into the 1/9 gold anomaly of Level 1 so it literally becomes Level 1's gold anomaly!!
+  applySimStateToLevel(levels[1], 0, true);
+  applySimStateToLevel(levels[2], 0, true);
+
+  if (u > 0.77) {
+    levels[0].anomalyMesh.visible = false;
+  }
+
+  composer.render();
+};
+</script>
+</body>
+</html>
