@@ -96,3 +96,94 @@ plus carbon/frame-audit/src/ stills for spike/sand/shatter/merge/superzoom.
   Only if Cherie directs a Blender/AI-video pass.
 - 15/16 etc: no new family until 03+05 frame-matched and 08/11/07 enhanced versions pass
   side-by-side. Order: 03, 05, 08, 11, 07, 08b-original.
+
+## FRAME-BY-FRAME REMAKE ORDER Dec 25, 2026 7:55 PM ET — supersedes order/claims above
+
+Cherie asked: prompt frame-by-frame remakes or what? Answer: YES. Frame-by-frame
+remakes, one at a time, judged on the side-by-side — not on Carbon's percentage.
+
+### Why: Carbon check-in 7:10 PM ET, Hawk3 5403a56, audited by Moth
+Style 03 rendered + code-only engines for 01,02,04,05,06,09,12,13,15,16.
+Claimed 86% / PASS. Honest ~30%, gate-capped 25%. Do NOT post. Other ten are
+NOT built — code only, no render/preview/thumbnail/frame proof. 06 was dropped.
+Defects vs source https://www.youtube.com/shorts/O2JxNc8BsnY :
+- Opening: source saturated cobalt hex floor fills frame to top edge, huge ball
+  on floor in dense shard ring. Ours: plain glossy pink mirror ball floating in
+  top corner, pale lavender floor, black sky band the source does not have.
+- Hero: source ball ~55% frame width, centered low, matte purple/green with
+  black triangulated seams + 3 bowling holes; next ball drops from above and
+  stacks on it. Ours: clean mirror sphere, no seams/holes, corner entry, never
+  centered in ring, no stacking payoff.
+- Shatter: source thin curved shell fragments, thin black edge, dense ring
+  around base settling into cells. Ours: thick flat triangular prisms, heavy
+  black slab sides, exploding high then floating sparse.
+- Middle: source stays dense. Ours hero-less sparse stretch ~f159-442/600 —
+  entertainment dies for seconds.
+- Floor/camera: source hex smaller/shallower, deep cobalt, thin rims. Ours
+  large deep recessed cups, pastel periwinkle, white highlights, dark pits.
+- Length: master 10.0s breaks exactly-8 rule. Thumbnail has no ball, just shards.
+- No FRAME-MATCH.md, no source-vs-ours side-by-side delivered. Metrics clean
+  (0 escapes, -15 LUFS) — metrics were never the problem, frame match is gate 1.
+Verdict: ENHANCE the engine (hex floor, shatter solver, seam, sound plumbing
+are usable), SCRAP the PASS claim and the scene dressing/hero/shard shape/timing.
+Worth continuing: yes. Self-grading: no.
+
+### Mandatory method, every remake, in this order
+1. Extract source frames at 8%, 40%, 72%, 93% + payoff frame. Cannot get
+   frames = STOP and say so. Never build from title/mechanic description.
+2. FRAME-MATCH.md BEFORE code changes: per frame — composition, background hex,
+   arena shape/orientation, hero size % frame width + position, camera, counter
+   position, payoff, loop point.
+3. Build the SAME scene frame by frame. Scrap/enhance per element below; code
+   that cannot match the frames gets scrapped and restarted, not decorated.
+4. Prove it: labeled source-vs-ours.jpg, source left / ours right, matched
+   phases, at 390px wide, viewed by Carbon before claiming anything. Weighted
+   element table (composition/camera/hero/payoff double weight); similarity
+   CAPPED at 25% if any of composition/camera/hero/payoff mismatches.
+   Not visible in a phone-size frame = does not exist.
+5. Exactly 8.00s every loop (speedup up to 2x; Water 11s was a one-off
+   exception, not a precedent). Payoff visible in first 2s. No hero-less
+   stretch over ~1s. Seam first==last, no pop/fade.
+6. Only then secondary gates: real physics, 0 escapes, plinks final=first,
+   -14..-16 LUFS, 1080x1920, thumbnail = literal peak with hero in frame,
+   no burned English, frequent pushes after each small task, every version
+   archived in loop-soup with liked/disliked verdict.
+
+### Task 1 — Style 03 Ball Shatter fix, frame by frame
+Source: https://www.youtube.com/shorts/O2JxNc8BsnY
+Keep: hex floor engine, shatter solver, seam/sound plumbing.
+Scrap: mirror-ball hero, thick prisms, pastel floor, black sky band, 10s timing.
+Required frame match:
+- Cobalt hex floor fills frame to top edge, no black band; smaller, shallower
+  hex cells, thin rims, deep cobalt (not pastel periwinkle cups).
+- Hero ball ~55% frame width, centered low, matte purple/green, black
+  triangulated seams + 3 bowling holes, sitting in dense shard ring.
+- Next ball drops from above and STACKS on the hero — that is the payoff.
+- Thin curved shell shards, thin black edge, dense base ring settling into
+  cells; shards toward camera; no thick slabs, no sparse float.
+- Cut the hero-less middle; exactly 8.00s (10->8 = 1.25x, inside 2x cap).
+- New thumbnail: ball in shard ring, hero large, no words.
+Deliver FRAME-MATCH.md + source-vs-ours at 390 + weighted table capped 25%
+on mismatch, with the render. Push proof, then stop for Moth/Cherie verdict.
+
+### Task 2 — Style 05 Endless Merge, same gate
+Source: https://www.youtube.com/shorts/1aj7jCBLC-c
+Frame-first: source frames 8/40/72/93% + payoff, FRAME-MATCH.md before code,
+magenta/cyan dice field, black dots, center hole revealing layers, dice merge
+waves, instanced Three.js, exactly 8.00s, side-by-side at 390, cap 25%.
+Do not start renders of anything else until 03 and 05 pass the frame gate.
+
+### Then, in order, same gate each
+3. 08 Water enhance (thin neon V tiers, translucent liquid, hero ~20% width,
+   dark void, fixed camera; scrap thick pastel rails/walled box/cyan slabs).
+4. 11 Spike enhance (thin lines closing, huge morphing hero, crystal spikes
+   bottom only, fixed camera; scrap rails/box/crown).
+5. 07 Sand enhance (fine white grains thousands, thin lines, hero buried/
+   morphing, rainbow spike row; scrap macro pastel balls).
+6. 08b Bottleneck as ORIGINAL format only, no replica claim.
+
+### FROZEN
+Renders of 01, 02, 04, 06, 09, 12, 13, 15, 16 are FROZEN until 03 + 05 pass
+frame-match. Code engines existing is fine; rendering ten near-identical
+misses is exactly the Neon failure and burns tokens. Release one at a time
+after the gate, never as a batch. 06 Superzoom stays dropped.
