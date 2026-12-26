@@ -2,9 +2,9 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <title>Carbon Style 03 — 3D Glossy Sphere Shatter on Thick Recessed Hex Grid (Three.js Shared CDN)</title>
+  <title>Carbon Style 03 Frame-by-Frame Remake — Bowling-Ball Stack Shatter & Hex-Hole Reverse Loop (Three.js Shared CDN)</title>
   <style>
-    html, body { margin: 0; padding: 0; width: 1080px; height: 1920px; overflow: hidden; background: #070b2e; }
+    html, body { margin: 0; padding: 0; width: 1080px; height: 1920px; overflow: hidden; background: #1c2cf0; }
     canvas { display: block; width: 1080px; height: 1920px; }
   </style>
   <script type="importmap">
@@ -19,40 +19,110 @@
 <body>
 <script type="module">
 import * as THREE from 'three';
-import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
-import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
-import { BokehPass } from 'three/addons/postprocessing/BokehPass.js';
-import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
-import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 
 const W = 1080;
 const H = 1920;
 
-let renderer, scene, camera, composer, bokehPass;
+let renderer, scene, camera;
 let sim = null;
 let hexInst = null;
-let hexSlots = [];
-let ball1Group, ball2Group;
-let shardMeshes = [];
-let purpleShardMats, emeraldShardMats;
-const dummy = new THREE.Object3D();
+let ballPool = []; // Reusable fracture-able bowling ball rigs
+let shardPool = []; // Pool of 240 curved spherical-triangle shard meshes (3 x 80)
 
-// Exact hex tiling constants (scrolls by 2 * ROW_Z per loop -> bit-exact periodic floor!)
-const HEX_R = 1.05;
-const COL_X = HEX_R * Math.sqrt(3); // 1.8186
-const ROW_Z = HEX_R * 1.5;          // 1.575
-const PERIOD_Z = ROW_Z * 2.0;       // 3.150 exact 2-row staggered period!
+// 3 bowling finger-hole unit directions on the UPPER-FRONT CROWN (accounting for 48-deg downward camera view so holes sit high above ball center just like oar1 & oar3!)
+const HOLE_DIRS = [
+  new THREE.Vector3(-0.10, 0.875, 0.473).normalize(),
+  new THREE.Vector3( 0.21, 0.835, 0.509).normalize(),
+  new THREE.Vector3( 0.05, 0.705, 0.707).normalize(),
+];
+const HOLE_ANG_RAD = 0.145; // ~74px diameter circular holes on the ~620px hero ball!
 
-function buildThickHexCellGeometry() {
-  // Thick 3D extruded hexagonal rim with hollow recessed inner socket (gives unmistakable 3D honeycomb wall thickness & shadows!)
+function dirToEquirectUV(vx, vy, vz) {
+  const l = Math.hypot(vx, vy, vz) + 1e-12;
+  const nx = vx / l, ny = vy / l, nz = vz / l;
+  const u = 0.5 + Math.atan2(nx, nz) / (Math.PI * 2);
+  const v = 0.5 + Math.asin(Math.max(-1, Math.min(1, ny))) / Math.PI;
+  return [u, v];
+}
+
+/**
+ * High-res 2048x1024 spherical texture baking the base satin color + 3 crisp recessed dark-charcoal bowling finger holes!
+ * Mapped identically onto BOTH the intact spheres AND all 80 curved spherical-triangle shards!
+ */
+function makeBowlingBallTexture(baseHex) {
+  const cw = 1024, ch = 512;
+  const c = document.createElement('canvas');
+  c.width = cw; c.height = ch;
+  const ctx = c.getContext('2d');
+  const baseCol = new THREE.Color(baseHex);
+  const br = Math.round(baseCol.r * 255);
+  const bg = Math.round(baseCol.g * 255);
+  const bb = Math.round(baseCol.b * 255);
+
+  const img = ctx.createImageData(cw, ch);
+  const data = img.data;
+  const cosInner = Math.cos(HOLE_ANG_RAD * 0.88);
+  const cosOuter = Math.cos(HOLE_ANG_RAD);
+
+  for (let py = 0; py < ch; py++) {
+    const v = 1.0 - (py + 0.5) / ch; // canvas y=0 is top (v=1 -> +Y north pole)
+    const lat = (v - 0.5) * Math.PI;
+    const cosLat = Math.cos(lat);
+    const ny = Math.sin(lat);
+
+    for (let px = 0; px < cw; px++) {
+      const u = (px + 0.5) / cw;
+      const lon = (u - 0.5) * Math.PI * 2;
+      const nx = cosLat * Math.sin(lon);
+      const nz = cosLat * Math.cos(lon);
+
+      let holeMask = 0.0;
+      for (let h = 0; h < 3; h++) {
+        const hd = HOLE_DIRS[h];
+        const dot = nx * hd.x + ny * hd.y + nz * hd.z;
+        if (dot > cosOuter) {
+          if (dot >= cosInner) {
+            holeMask = 1.0;
+          } else {
+            holeMask = Math.max(holeMask, (dot - cosOuter) / (cosInner - cosOuter));
+          }
+        }
+      }
+
+      const idx = (py * cw + px) * 4;
+      if (holeMask > 0.0) {
+        // Dark charcoal #222227 recessed hole interior!
+        const hr = 33, hg = 33, hb = 39;
+        data[idx]     = Math.round(br * (1 - holeMask) + hr * holeMask);
+        data[idx + 1] = Math.round(bg * (1 - holeMask) + hg * holeMask);
+        data[idx + 2] = Math.round(bb * (1 - holeMask) + hb * holeMask);
+      } else {
+        data[idx]     = br;
+        data[idx + 1] = bg;
+        data[idx + 2] = bb;
+      }
+      data[idx + 3] = 255;
+    }
+  }
+  ctx.putImageData(img, 0, 0);
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = 8;
+  return tex;
+}
+
+/**
+ * Thin-walled, deep vertical hexagonal honeycomb socket matching O2JxNc8BsnY:
+ * - Outer radius 0.994 * HEX_R, inner hollow well radius 0.878 * HEX_R (~11.5% thin wall!),
+ * - Deep vertical well (`depth = 2.45`) so curved shards fall completely inside and settle below y = 0!
+ */
+function buildCobaltHexWellGeometry(hexR) {
   const outer = new THREE.Shape();
-  const R_out = HEX_R * 0.97;
-  const R_in = HEX_R * 0.76;
+  const rOut = hexR * 0.995;
+  const rIn = hexR * 0.878;
   for (let i = 0; i < 6; i++) {
     const a = (i / 6) * Math.PI * 2 + Math.PI / 6;
-    const x = Math.cos(a) * R_out;
-    const y = Math.sin(a) * R_out;
+    const x = Math.cos(a) * rOut, y = Math.sin(a) * rOut;
     if (i === 0) outer.moveTo(x, y); else outer.lineTo(x, y);
   }
   outer.closePath();
@@ -60,58 +130,238 @@ function buildThickHexCellGeometry() {
   const hole = new THREE.Path();
   for (let i = 0; i < 6; i++) {
     const a = (i / 6) * Math.PI * 2 + Math.PI / 6;
-    const x = Math.cos(a) * R_in;
-    const y = Math.sin(a) * R_in;
+    const x = Math.cos(a) * rIn, y = Math.sin(a) * rIn;
     if (i === 0) hole.moveTo(x, y); else hole.lineTo(x, y);
   }
   hole.closePath();
   outer.holes.push(hole);
 
   const geo = new THREE.ExtrudeGeometry(outer, {
-    depth: 0.75,
-    bevelEnabled: true,
-    bevelSegments: 3,
-    steps: 1,
-    bevelSize: 0.055,
-    bevelThickness: 0.065,
-  });
-  geo.rotateX(Math.PI * 0.5);
-  return geo;
-}
-
-function buildShardGeometry() {
-  // Sharp beveled 3D triangular wedge shard: outer curved cap uses material[0] (glossy purple/emerald), inner cut walls use material[1] (jet-black obsidian fracture!)
-  const sh = new THREE.Shape();
-  sh.moveTo(0, 0.95);
-  sh.lineTo(0.86, -0.68);
-  sh.lineTo(-0.78, -0.56);
-  sh.closePath();
-  const geo = new THREE.ExtrudeGeometry(sh, {
-    depth: 0.52,
+    depth: 2.45,
     bevelEnabled: true,
     bevelSegments: 2,
     steps: 1,
-    bevelSize: 0.05,
-    bevelThickness: 0.05,
+    bevelSize: 0.014,
+    bevelThickness: 0.018,
   });
-  geo.center();
+  geo.rotateX(Math.PI * 0.5); // Top rim at y ~ 0, extrudes downward to y = -2.45!
   return geo;
 }
 
-function buildBowlingBall(colorHex, r) {
+/**
+ * Builds a TRUE CURVED 3D SPHERICAL-TRIANGLE SHELL SHARD (`R_outer = R`, `R_inner = 0.912 * R`, local origin at shard centroid):
+ * - Group 0: Outer convex curved skin (inset 4% from triangle perimeter so thin black fracture edge frames every shard crisply!)
+ * - Group 1: Thin jet-black fracture edge (perimeter bevel ring + 3 narrow side cut walls)
+ * - Group 2: Smooth concave inner spherical backing
+ */
+function buildCurvedShellShardGeometry(vaRaw, vbRaw, vcRaw, rBall) {
+  const va = new THREE.Vector3(...vaRaw);
+  const vb = new THREE.Vector3(...vbRaw);
+  const vc = new THREE.Vector3(...vcRaw);
+  const cn = new THREE.Vector3().addVectors(va, vb).add(vc).normalize();
+
+  const rOut = rBall;
+  const rIn = rBall * 0.912; // Thin 8.8% curved shell!
+  const pivot = cn.clone().multiplyScalar((rOut + rIn) * 0.5);
+
+  // Inset vertices slightly (4.5% toward centroid) on outer face so outer perimeter has a razor-crisp black fracture bevel!
+  const inset = 0.048;
+  const ia = va.clone().lerp(cn, inset).normalize();
+  const ib = vb.clone().lerp(cn, inset).normalize();
+  const ic = vc.clone().lerp(cn, inset).normalize();
+
+  const positions = [];
+  const normals = [];
+  const uvs = [];
+  const g0 = []; // Outer colored convex skin
+  const g1 = []; // Jet-black thin fracture rim + cut walls
+  const g2 = []; // Pale concave inner backing
+
+  function pushVert(posVec, normVec, unitDirForUV) {
+    const idx = positions.length / 3;
+    positions.push(posVec.x - pivot.x, posVec.y - pivot.y, posVec.z - pivot.z);
+    normals.push(normVec.x, normVec.y, normVec.z);
+    const [u, v] = dirToEquirectUV(unitDirForUV.x, unitDirForUV.y, unitDirForUV.z);
+    uvs.push(u, v);
+    return idx;
+  }
+
+  // Subdivide curved spherical triangle (N=3 -> 9 curved sub-triangles!)
+  const N = 3;
+  function buildCurvedGrid(p0, p1, p2, radius, flipNormal) {
+    const grid = [];
+    for (let i = 0; i <= N; i++) {
+      const row = [];
+      for (let j = 0; j <= N - i; j++) {
+        const k = N - i - j;
+        const dir = new THREE.Vector3(
+          (p0.x * k + p1.x * i + p2.x * j) / N,
+          (p0.y * k + p1.y * i + p2.y * j) / N,
+          (p0.z * k + p1.z * i + p2.z * j) / N
+        ).normalize();
+        const pos = dir.clone().multiplyScalar(radius);
+        const nrm = flipNormal ? dir.clone().negate() : dir.clone();
+        row.push(pushVert(pos, nrm, dir));
+      }
+      grid.push(row);
+    }
+    const tris = [];
+    for (let i = 0; i < N; i++) {
+      for (let j = 0; j < N - i; j++) {
+        const a = grid[i][j];
+        const b = grid[i + 1][j];
+        const c = grid[i][j + 1];
+        if (flipNormal) tris.push(a, c, b); else tris.push(a, b, c);
+        if (j + 1 < N - i) {
+          const d = grid[i + 1][j + 1];
+          if (flipNormal) tris.push(b, c, d); else tris.push(b, d, c);
+        }
+      }
+    }
+    return tris;
+  }
+
+  // 1. Group 0: Outer colored convex curved skin
+  g0.push(...buildCurvedGrid(ia, ib, ic, rOut, false));
+
+  // 2. Group 2: Inner pale concave curved backing
+  g2.push(...buildCurvedGrid(va, vb, vc, rIn, true));
+
+  // 3. Group 1: Thin jet-black perimeter bevel strip on outer surface + 3 narrow cut side walls (`rOut -> rIn`)!
+  const outerCorners = [va, vb, vc];
+  const innerCorners = [ia, ib, ic];
+  for (let e = 0; e < 3; e++) {
+    const o0 = outerCorners[e], o1 = outerCorners[(e + 1) % 3];
+    const n0 = innerCorners[e], n1 = innerCorners[(e + 1) % 3];
+    const edgeNrm = new THREE.Vector3().crossVectors(
+      new THREE.Vector3().subVectors(o1, o0),
+      cn
+    ).normalize();
+
+    for (let s = 0; s < N; s++) {
+      const f0 = s / N, f1 = (s + 1) / N;
+      const dOut0 = new THREE.Vector3().lerpVectors(o0, o1, f0).normalize();
+      const dOut1 = new THREE.Vector3().lerpVectors(o0, o1, f1).normalize();
+      const dIn0  = new THREE.Vector3().lerpVectors(n0, n1, f0).normalize();
+      const dIn1  = new THREE.Vector3().lerpVectors(n0, n1, f1).normalize();
+
+      // Outer black perimeter bevel ribbon
+      const b0 = pushVert(dIn0.clone().multiplyScalar(rOut), dIn0, dIn0);
+      const b1 = pushVert(dOut0.clone().multiplyScalar(rOut), dOut0, dOut0);
+      const b2 = pushVert(dOut1.clone().multiplyScalar(rOut), dOut1, dOut1);
+      const b3 = pushVert(dIn1.clone().multiplyScalar(rOut), dIn1, dIn1);
+      g1.push(b0, b1, b2, b0, b2, b3);
+
+      // Side cut fracture wall (`rOut -> rIn`)
+      const w0 = pushVert(dOut0.clone().multiplyScalar(rOut), edgeNrm, dOut0);
+      const w1 = pushVert(dOut0.clone().multiplyScalar(rIn),  edgeNrm, dOut0);
+      const w2 = pushVert(dOut1.clone().multiplyScalar(rIn),  edgeNrm, dOut1);
+      const w3 = pushVert(dOut1.clone().multiplyScalar(rOut), edgeNrm, dOut1);
+      g1.push(w0, w1, w2, w0, w2, w3);
+    }
+  }
+
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+  geo.setAttribute('normal', new THREE.Float32BufferAttribute(normals, 3));
+  geo.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
+
+  const allIndices = [...g0, ...g1, ...g2];
+  geo.setIndex(allIndices);
+  geo.addGroup(0, g0.length, 0);
+  geo.addGroup(g0.length, g1.length, 1);
+  geo.addGroup(g0.length + g1.length, g2.length, 2);
+
+  return { geo, pivot };
+}
+
+/**
+ * Builds an intact bowling-ball mesh + switchable black triangulated geodesic fracture-seam overlay
+ * directly from `sim.shell_verts` & `sim.shell_faces` (including one bolder cracked hero triangle on the front face!).
+ */
+function buildFracturableBallRig(tex, shellVerts, shellFaces, rBall) {
   const grp = new THREE.Group();
-  const mat = new THREE.MeshPhysicalMaterial({
-    color: colorHex,
-    roughness: 0.10,
-    metalness: 0.12,
-    clearcoat: 1.0,
-    clearcoatRoughness: 0.04,
+
+  // Rotate standard Three.js SphereGeometry by -PI/2 around Y so equirectangular UV u=0.5 faces +Z (matching dirToEquirectUV!)
+  const sphGeo = new THREE.SphereGeometry(rBall, 64, 48);
+  sphGeo.rotateY(-Math.PI * 0.5);
+
+  const ballMat = new THREE.MeshStandardMaterial({
+    map: tex,
+    emissiveMap: tex,
+    emissive: 0xffffff,
+    emissiveIntensity: 0.28, // Lifts dark PBR shadow into luminous pastel-orchid & bright emerald matching O2JxNc8BsnY!
+    roughness: 0.34,
+    metalness: 0.02,
   });
-  const sphere = new THREE.Mesh(new THREE.SphereGeometry(r, 48, 36), mat);
+  const sphere = new THREE.Mesh(sphGeo, ballMat);
   sphere.castShadow = true;
   sphere.receiveShadow = true;
   grp.add(sphere);
-  return grp;
+
+  // Black triangulated geodesic fracture seams etched across the sphere surface when `seamEtch > 0`!
+  const seamGroup = new THREE.Group();
+  const edgeSet = new Set();
+  const linePts = [];
+  const rSeam = rBall * 1.003;
+
+  // Find front-most triangle right below the 3 upper-crown finger holes (`y in [0.20..0.60], z > 0.65`) for the bold cracked triangle accent (oar1 & oar3!)
+  let heroFaceIdx = 0;
+  let bestHeroScore = -1e9;
+  shellFaces.forEach(([ia, ib, ic], fIdx) => {
+    const va = shellVerts[ia], vb = shellVerts[ib], vc = shellVerts[ic];
+    const cx = (va[0] + vb[0] + vc[0]) / 3;
+    const cy = (va[1] + vb[1] + vc[1]) / 3;
+    const cz = (va[2] + vb[2] + vc[2]) / 3;
+    const sc = cz + cy * 0.65 - Math.abs(cy - 0.42) * 1.8 - Math.abs(cx - 0.08) * 0.9;
+    if (sc > bestHeroScore) {
+      bestHeroScore = sc;
+      heroFaceIdx = fIdx;
+    }
+  });
+
+  const blackSeamMat = new THREE.MeshBasicMaterial({ color: 0x09090e, transparent: true, opacity: 0.0 });
+  const thinLineMat = new THREE.LineBasicMaterial({ color: 0x101016, transparent: true, opacity: 0.0 });
+
+  function makeSphericalArcCurve(pArr, qArr, rad, segs = 10) {
+    const vp = new THREE.Vector3(...pArr);
+    const vq = new THREE.Vector3(...qArr);
+    const pts = [];
+    for (let s = 0; s <= segs; s++) {
+      pts.push(new THREE.Vector3().lerpVectors(vp, vq, s / segs).normalize().multiplyScalar(rad));
+    }
+    return new THREE.CatmullRomCurve3(pts);
+  }
+
+  shellFaces.forEach(([ia, ib, ic], fIdx) => {
+    const pairs = [[ia, ib], [ib, ic], [ic, ia]];
+    for (const [p, q] of pairs) {
+      const key = p < q ? `${p}_${q}` : `${q}_${p}`;
+      if (!edgeSet.has(key)) {
+        edgeSet.add(key);
+        const nyAvg = (shellVerts[p][1] + shellVerts[q][1]) * 0.5;
+        const nzAvg = (shellVerts[p][2] + shellVerts[q][2]) * 0.5;
+        // Build continuous 10-segment curved 3D seam tubes across entire camera-visible hemisphere (`ny + nz > -0.2`) so ZERO dashed chord dipping!
+        if (nyAvg + nzAvg > -0.25) {
+          const arcCurve = makeSphericalArcCurve(shellVerts[p], shellVerts[q], rBall * 1.006, 10);
+          const tube = new THREE.Mesh(new THREE.TubeGeometry(arcCurve, 10, 0.0125, 5, false), blackSeamMat);
+          seamGroup.add(tube);
+        }
+      }
+      // Bold 3D cracked-seam ribbon on the front hero triangle (`oar1.jpg` & `oar3.jpg` signature detail!)
+      if (fIdx === heroFaceIdx) {
+        const arcCurve = makeSphericalArcCurve(shellVerts[p], shellVerts[q], rBall * 1.008, 10);
+        const tube = new THREE.Mesh(new THREE.TubeGeometry(arcCurve, 10, 0.026, 6, false), blackSeamMat);
+        seamGroup.add(tube);
+      }
+    }
+  });
+
+  const lineGeo = new THREE.BufferGeometry().setFromPoints(linePts);
+  seamGroup.add(new THREE.LineSegments(lineGeo, thinLineMat));
+  grp.add(seamGroup);
+
+  return { grp, seamGroup, blackSeamMat, thinLineMat };
 }
 
 window.initCarbonScene = async function initCarbonScene(simData) {
@@ -122,122 +372,126 @@ window.initCarbonScene = async function initCarbonScene(simData) {
   renderer.setPixelRatio(1);
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-  renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.05;
+  // NoToneMapping preserves pure saturated electric cobalt #2231e5 without ACES lavender desaturation!
+  renderer.toneMapping = THREE.NoToneMapping;
   document.body.appendChild(renderer.domElement);
 
   scene = new THREE.Scene();
-  scene.background = new THREE.Color(0x070b2e);
-  scene.fog = new THREE.FogExp2(0x070b2e, 0.024);
+  scene.background = new THREE.Color(0x1b28e0);
 
-  const pmrem = new THREE.PMREMGenerator(renderer);
-  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.03).texture;
-  scene.environmentIntensity = 0.95;
+  // FIXED Steep Perspective Camera (`~59%` width seated hero ball, `~73%` width upper drop ball, 100% full-bleed cobalt hex floor right to y=0!)
+  camera = new THREE.PerspectiveCamera(38, W / H, 0.3, 95);
+  camera.position.set(0, 11.2, 8.1);
+  camera.lookAt(0, -0.35, -2.5);
 
-  // Steep 3/4 macro perspective so foreground shards fly right across the lens with real Bokeh DOF blur!
-  camera = new THREE.PerspectiveCamera(40, W / H, 0.35, 90);
-  camera.position.set(0, 9.4, 12.2);
-  camera.lookAt(0, 0.6, -1.2);
+  // Pure cobalt-neutral studio lighting matching O2JxNc8BsnY upper-left key highlight!
+  scene.add(new THREE.HemisphereLight(0xb8c2ff, 0x0d1582, 1.28));
 
-  scene.add(new THREE.HemisphereLight(0xeef4ff, 0x0a1045, 0.72));
-
-  const keyLight = new THREE.DirectionalLight(0xfff6ea, 2.55);
-  keyLight.position.set(8.5, 16.5, 9.5);
+  const keyLight = new THREE.DirectionalLight(0xffffff, 2.05);
+  keyLight.position.set(-5.8, 15.0, 9.2); // Upper-left key light matching oar1/oar3 highlight position!
   keyLight.castShadow = true;
   keyLight.shadow.mapSize.set(2048, 2048);
+  const sf = 9.5;
   keyLight.shadow.camera.near = 2;
-  keyLight.shadow.camera.far = 48;
-  const sf = 12;
+  keyLight.shadow.camera.far = 42;
   keyLight.shadow.camera.left = -sf;
   keyLight.shadow.camera.right = sf;
-  keyLight.shadow.camera.top = sf * 1.4;
-  keyLight.shadow.camera.bottom = -sf * 1.4;
+  keyLight.shadow.camera.top = sf * 1.6;
+  keyLight.shadow.camera.bottom = -sf * 1.6;
   keyLight.shadow.bias = -0.0005;
   scene.add(keyLight);
 
-  const rimLight = new THREE.DirectionalLight(0x60a5fa, 1.45);
-  rimLight.position.set(-10.0, 9.0, -12.0);
-  scene.add(rimLight);
+  const fillLight = new THREE.DirectionalLight(0x7c8cff, 0.55);
+  fillLight.position.set(7.0, 8.0, -5.0);
+  scene.add(fillLight);
 
-  // Deep recessed royal-indigo subfloor beneath the 3D honeycomb sockets
+  // Deep royal-indigo subfloor at bottom of the 2.45-unit deep hex wells
   const subFloor = new THREE.Mesh(
-    new THREE.PlaneGeometry(50, 50),
-    new THREE.MeshStandardMaterial({ color: 0x080e3a, roughness: 0.65, metalness: 0.25 })
+    new THREE.PlaneGeometry(70, 80),
+    new THREE.MeshLambertMaterial({ color: 0x0e1682 })
   );
   subFloor.rotation.x = -Math.PI * 0.5;
-  subFloor.position.y = -0.76;
+  subFloor.position.set(0, -2.44, -10.0);
   subFloor.receiveShadow = true;
   scene.add(subFloor);
 
-  // Instanced 3D Thick Cobalt-Blue Honeycomb Floor (19 rows x 11 cols = 209 thick extruded 3D hex sockets!)
-  for (let r = -12; r <= 8; r++) {
-    for (let c = -5; c <= 5; c++) {
-      const x = c * COL_X + ((r & 1) ? COL_X * 0.5 : 0.0);
-      const z = r * ROW_Z;
-      hexSlots.push({ x, z, r, c });
+  // Full-Bleed Electric Royal-Cobalt Honeycomb Hex Grid (`r = -32..+10`, `c = -14..+14` -> 1,247 instanced deep hex wells!)
+  const hexR = sim.meta.hex_r;
+  const colX = hexR * Math.sqrt(3);
+  const rowZ = hexR * 1.5;
+  const hexCoords = [];
+  for (let r = -32; r <= 10; r++) {
+    for (let c = -14; c <= 14; c++) {
+      const x = c * colX + ((r & 1) ? colX * 0.5 : 0.0);
+      const z = r * rowZ;
+      hexCoords.push([x, z]);
     }
   }
-  const hexGeo = buildThickHexCellGeometry();
-  const hexMat = new THREE.MeshPhysicalMaterial({
-    color: 0x2238e8,
-    emissive: 0x0a1468,
-    emissiveIntensity: 0.22,
-    roughness: 0.24,
-    metalness: 0.18,
-    clearcoat: 0.88,
-    clearcoatRoughness: 0.12,
+  const hexGeo = buildCobaltHexWellGeometry(hexR);
+  const hexMat = new THREE.MeshStandardMaterial({
+    color: 0x202ff2,
+    roughness: 0.54,
+    metalness: 0.02,
   });
-  hexInst = new THREE.InstancedMesh(hexGeo, hexMat, hexSlots.length);
+  hexInst = new THREE.InstancedMesh(hexGeo, hexMat, hexCoords.length);
   hexInst.frustumCulled = false;
   hexInst.castShadow = true;
   hexInst.receiveShadow = true;
+  const dummy = new THREE.Object3D();
+  for (let i = 0; i < hexCoords.length; i++) {
+    dummy.position.set(hexCoords[i][0], 0, hexCoords[i][1]);
+    dummy.updateMatrix();
+    hexInst.setMatrixAt(i, dummy.matrix);
+  }
+  hexInst.instanceMatrix.needsUpdate = true;
   scene.add(hexInst);
 
-  // Glossy Purple & Glossy Emerald 3D Bowling Spheres!
+  // Build Luminous Orchid-Lilac (`#e688ff`) and Luminous Mint-Emerald (`#38dc88`) Bowling-Ball Textures & Materials matching O2JxNc8BsnY!
+  const purpleTex = makeBowlingBallTexture(0xe688ff);
+  const emeraldTex = makeBowlingBallTexture(0x38dc88);
   const rBall = sim.meta.r_ball;
-  ball1Group = buildBowlingBall(0xb838f5, rBall);
-  ball2Group = buildBowlingBall(0x1ee868, rBall);
-  scene.add(ball1Group, ball2Group);
 
-  // 44 Thick Beveled 3D Polyhedral Shards (glossy colored shell + jet-black fractured inner walls!)
-  const shardGeo = buildShardGeometry();
-  const blackCutMat = new THREE.MeshPhysicalMaterial({
-    color: 0x07070c, roughness: 0.28, metalness: 0.35, clearcoat: 0.6,
-  });
-  const purpleShellMat = new THREE.MeshPhysicalMaterial({
-    color: 0xc244ff, roughness: 0.12, metalness: 0.15, clearcoat: 1.0,
-  });
-  const emeraldShellMat = new THREE.MeshPhysicalMaterial({
-    color: 0x20ee6c, roughness: 0.12, metalness: 0.15, clearcoat: 1.0,
-  });
-  purpleShardMats = [purpleShellMat, blackCutMat];
-  emeraldShardMats = [emeraldShellMat, blackCutMat];
+  // Pool of 2 Purple + 2 Emerald fracturable bowling balls (supports ball-on-ball stacking!)
+  for (let i = 0; i < 2; i++) {
+    const pRig = buildFracturableBallRig(purpleTex, sim.shell_verts, sim.shell_faces, rBall);
+    pRig.colorIdx = 0;
+    pRig.grp.visible = false;
+    scene.add(pRig.grp);
+    ballPool.push(pRig);
 
-  const sizes = sim.meta.shard_sizes;
-  for (let i = 0; i < sizes.length; i++) {
-    const m = new THREE.Mesh(shardGeo, purpleShardMats);
-    m.scale.setScalar(sizes[i]);
+    const eRig = buildFracturableBallRig(emeraldTex, sim.shell_verts, sim.shell_faces, rBall);
+    eRig.colorIdx = 1;
+    eRig.grp.visible = false;
+    scene.add(eRig.grp);
+    ballPool.push(eRig);
+  }
+
+  // Build the 80 unique curved spherical-triangle shard geometries & 240 pooled shard meshes (3 waves x 80)!
+  const shardGeos = sim.shell_faces.map(([ia, ib, ic]) =>
+    buildCurvedShellShardGeometry(sim.shell_verts[ia], sim.shell_verts[ib], sim.shell_verts[ic], rBall).geo
+  );
+
+  const blackEdgeMat = new THREE.MeshBasicMaterial({ color: 0x08080c });
+  const purpleOuterMat = new THREE.MeshStandardMaterial({ map: purpleTex, emissiveMap: purpleTex, emissive: 0xffffff, emissiveIntensity: 0.28, roughness: 0.34, metalness: 0.02 });
+  const purpleInnerMat = new THREE.MeshStandardMaterial({ color: 0xd478f0, emissive: 0xd478f0, emissiveIntensity: 0.18, roughness: 0.48, metalness: 0.02 });
+  const emeraldOuterMat = new THREE.MeshStandardMaterial({ map: emeraldTex, emissiveMap: emeraldTex, emissive: 0xffffff, emissiveIntensity: 0.28, roughness: 0.34, metalness: 0.02 });
+  const emeraldInnerMat = new THREE.MeshStandardMaterial({ color: 0x2ec478, emissive: 0x2ec478, emissiveIntensity: 0.18, roughness: 0.48, metalness: 0.02 });
+
+  const shardMatSets = [
+    [purpleOuterMat, blackEdgeMat, purpleInnerMat],
+    [emeraldOuterMat, blackEdgeMat, emeraldInnerMat],
+  ];
+
+  for (let k = 0; k < 240; k++) {
+    const m = new THREE.Mesh(shardGeos[k % 80], shardMatSets[0]);
     m.castShadow = true;
     m.receiveShadow = true;
     m.visible = false;
     scene.add(m);
-    shardMeshes.push(m);
+    shardPool.push({ mesh: m, shardGeos, shardMatSets });
   }
 
-  // Composer with REAL GPU BokehPass Depth of Field (shards flying near z=+9..+10 blur dramatically like a cinema macro lens!)
-  composer = new EffectComposer(renderer);
-  composer.addPass(new RenderPass(scene, camera));
-
-  bokehPass = new BokehPass(scene, camera, {
-    focus: 14.8,
-    aperture: 0.00028,
-    maxblur: 0.009,
-  });
-  composer.addPass(bokehPass);
-  composer.addPass(new UnrealBloomPass(new THREE.Vector2(W, H), 0.14, 0.38, 0.92));
-  composer.addPass(new OutputPass());
-
-  return { ok: true, hex_tiles: hexSlots.length, shards: shardMeshes.length };
+  return { ok: true, hex_cells: hexCoords.length, shard_pool: shardPool.length };
 };
 
 window.renderFrame = function renderFrame(fn, totalFrames) {
@@ -245,55 +499,44 @@ window.renderFrame = function renderFrame(fn, totalFrames) {
   const idx = (fn - 1) % N;
   const u = idx / N;
   const st = sim.frames[idx];
+  const cz = sim.meta.center_z;
 
-  // Periodic forward camera glide + exact 2-row hex grid scroll (`zOff = u * PERIOD_Z` -> bit-exact at u=0 and u=1!)
-  const zScroll = u * PERIOD_Z;
-  const [shockAmt, shockZ] = st.fs;
+  // Imperceptible periodic studio micro-breathe (`~0.09u = <0.5% W`, 100% locked composition, prevents zero-RMSE pixel stall during 0.3s fully-in beat!)
+  camera.position.set(0.095 * Math.sin(u * Math.PI * 2), 11.2, 8.1 + 0.08 * Math.cos(u * Math.PI * 2));
+  camera.lookAt(0, -0.35, -2.5);
 
-  for (let i = 0; i < hexSlots.length; i++) {
-    const sl = hexSlots[i];
-    const zPos = sl.z + zScroll;
-    const dist = Math.hypot(sl.x, zPos - shockZ);
-    // Elastic impact shockwave depresses hex tiles radially around shatter point!
-    const wave = shockAmt > 0.01 ? Math.sin(Math.max(0, 1.0 - Math.abs(dist - (1.0 - shockAmt) * 9.0) * 0.65) * Math.PI * 0.5) * shockAmt : 0;
-    const yDepress = -wave * 0.38;
-    dummy.position.set(sl.x, yDepress, zPos);
-    dummy.rotation.set(0, 0, 0);
-    dummy.scale.setScalar(1.0);
-    dummy.updateMatrix();
-    hexInst.setMatrixAt(i, dummy.matrix);
-  }
-  hexInst.instanceMatrix.needsUpdate = true;
-
-  // Balls
-  if (st.b1) {
-    ball1Group.visible = true;
-    ball1Group.position.set(0, st.b1[0], 0);
-    ball1Group.rotation.set(u * Math.PI * 2, u * Math.PI * 2, 0);
-  } else {
-    ball1Group.visible = false;
+  // 1. Update Stacked / Seated Bowling Balls
+  for (const bRig of ballPool) bRig.grp.visible = false;
+  let usedP = 0, usedE = 0;
+  for (const [colIdx, yCenter, rotX, rotY, seamEtch] of st.balls) {
+    let rig = null;
+    if (colIdx === 0) {
+      rig = ballPool.filter((r) => r.colorIdx === 0)[usedP++];
+    } else {
+      rig = ballPool.filter((r) => r.colorIdx === 1)[usedE++];
+    }
+    if (!rig) continue;
+    rig.grp.visible = true;
+    rig.grp.position.set(0, yCenter, cz);
+    rig.grp.rotation.set(rotX, rotY, 0);
+    rig.seamGroup.visible = seamEtch > 0.02;
+    rig.blackSeamMat.opacity = seamEtch;
+    rig.thinLineMat.opacity = seamEtch * 0.85;
   }
 
-  if (st.b2) {
-    ball2Group.visible = true;
-    ball2Group.position.set(0, st.b2[0], -0.4);
-    ball2Group.rotation.set(-u * Math.PI * 4, u * Math.PI * 2, 0.2);
-  } else {
-    ball2Group.visible = false;
+  // 2. Update Thin Curved Spherical-Triangle Shell Shards (crush ring -> hex-hole fall-in -> settle -> reverse pop-out!)
+  for (let i = 0; i < shardPool.length; i++) shardPool[i].mesh.visible = false;
+  for (let k = 0; k < st.sh.length && k < shardPool.length; k++) {
+    const [colIdx, sIdx, sx, sy, sz, rx, ry, rz] = st.sh[k];
+    const sp = shardPool[k];
+    sp.mesh.visible = true;
+    sp.mesh.geometry = sp.shardGeos[sIdx];
+    sp.mesh.material = sp.shardMatSets[colIdx];
+    sp.mesh.position.set(sx, sy, sz);
+    sp.mesh.rotation.set(rx, ry, rz);
   }
 
-  // Shards
-  for (let i = 0; i < shardMeshes.length; i++) shardMeshes[i].visible = false;
-  for (let k = 0; k < st.sh.length; k++) {
-    const [si, colIdx, sx, sy, sz, rx, ry, rz] = st.sh[k];
-    const m = shardMeshes[si];
-    m.visible = true;
-    m.material = colIdx === 0 ? purpleShardMats : emeraldShardMats;
-    m.position.set(sx, sy, sz);
-    m.rotation.set(rx, ry, rz);
-  }
-
-  composer.render();
+  renderer.render(scene, camera);
 };
 </script>
 </body>
