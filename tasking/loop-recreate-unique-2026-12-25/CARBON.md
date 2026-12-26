@@ -166,6 +166,20 @@ Required frame match:
 Deliver FRAME-MATCH.md + source-vs-ours at 390 + weighted table capped 25%
 on mismatch, with the render. Push proof, then stop for Moth/Cherie verdict.
 
+### Cherie correction Dec 25, 2026 7:56 PM ET — pieces fall in, pop out, reassemble
+The shatter pieces must FALL INTO the hex holes/cells, then POP BACK OUT and
+REASSEMBLE — basically a reverse-video loop. That is the loop mechanism, not
+shards floating/exploding and resetting:
+- Shatter: thin curved shell pieces drop/settle INTO the hex cells (each piece
+  visibly entering a hole, not resting on top or floating sparse).
+- Reverse: pieces pop back OUT of the hex holes and fly back together,
+  reassembling the ball/shell exactly, so last frame == first frame and the
+  loop reads as reverse video.
+- Timing inside exactly 8.00s: payoff/shatter early, fall-in, brief settle,
+  pop-out + reassembly as the closing beat; no hero-less sparse middle.
+- FRAME-MATCH.md must call out fall-in frame, fully-in frame, pop-out frame,
+  and reassembled frame from the source phases; side-by-side must show all four.
+
 ### Task 2 — Style 05 Endless Merge, same gate
 Source: https://www.youtube.com/shorts/1aj7jCBLC-c
 Frame-first: source frames 8/40/72/93% + payoff, FRAME-MATCH.md before code,
