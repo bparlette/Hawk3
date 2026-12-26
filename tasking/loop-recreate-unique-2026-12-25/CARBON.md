@@ -211,6 +211,41 @@ pass, inside exactly 8.00s — reallocate time, do not lengthen the loop:
   must show the timing phases with timestamps: breaking, fall-in,
   fully-in, pop-out, reassembled.
 
+### Cherie physics correction Dec 25, 2026 11:00 PM ET — real rigid-body pieces
+Cherie: "Let's make sure more real physic how the broken pieces would
+explode bounce around flip and toggle into the holes." Apply in the Style
+03 polish pass (with the 10:55 PM timing correction above):
+- REAL PHYSICS, NOT SCRIPTED SLIDE: broken pieces are rigid bodies with
+  mass, velocity, and angular velocity — they EXPLODE outward from the
+  crush with varied speed/direction, BOUNCE off the hex floor and each
+  other, FLIP/TUMBLE in the air (visible rotation on multiple axes, not
+  flat gliding), clatter, and TOGGLE/SETTLE into the hex holes — rocking
+  on rims, catching an edge, tipping in, some needing a second bounce or
+  a wobble before they drop below the rim. No uniform easing curves, no
+  pieces sliding flat across the floor into pre-assigned slots, no
+  synchronized arrival.
+- COLLISIONS: piece-vs-floor, piece-vs-rim, and piece-vs-piece collision
+  with restitution (bounce decay), friction, and spin transfer. Pieces
+  that land across a rim should teeter/toggle — one side dipping into
+  the hole, rocking, then settling in or bouncing off to a neighbouring
+  cell — exactly how real shell fragments would behave. Varied outcomes
+  per piece are the point; identical trajectories read as fake.
+- POP-OUT KEEPS THE PHYSICS FEEL: reverse loop still closes
+  last==first, but pop-out/reassembly should read as the explosion in
+  reverse — pieces launch out of holes with spin, flip back, and snap
+  together with energy (faster, per 10:55 PM), not float up in formation.
+- SLOW BREAK STAYS: the slower readable fracture (cracks propagate,
+  shell separates in stages) comes first; the physics explosion is what
+  happens the instant it lets go, then immediate fall-in per 10:55 PM.
+- Minimums not limits: use best judgement for the best product — solver
+  substeps, piece count, bounce/flip tuning are floors to exceed, not
+  caps. Exactly 8.00s, payoff in first 2s, seam first==last.
+- Evidence: FRAME-MATCH.md / 390px side-by-side must include mid-explosion
+  and mid-toggle frames (pieces airborne flipping, pieces teetering on
+  rims) with timestamps, not only settled phases. Metrics (0 escapes,
+  stall, loudness) stay secondary to the pieces looking physically real
+  at phone size.
+
 ### Task 2 — Style 05 Endless Merge, same gate
 Source: https://www.youtube.com/shorts/1aj7jCBLC-c
 Frame-first: source frames 8/40/72/93% + payoff, FRAME-MATCH.md before code,
