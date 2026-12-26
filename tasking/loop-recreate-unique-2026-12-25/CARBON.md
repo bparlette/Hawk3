@@ -191,6 +191,26 @@ shards floating/exploding and resetting:
 - FRAME-MATCH.md must call out fall-in frame, fully-in frame, pop-out frame,
   and reassembled frame from the source phases; side-by-side must show all four.
 
+### Cherie timing correction Dec 25, 2026 10:55 PM ET — slow the break, fast in/out
+Replying to the Style 03 remake preview, Cherie: "Slowdown the actual
+breaking of the ball but have the pieces fall into the holes more immediately
+and come back out if [of] the holes faster." Apply in the Style 03 polish
+pass, inside exactly 8.00s — reallocate time, do not lengthen the loop:
+- SLOWER BREAK: linger on the actual breaking — seams/cracks etch and
+  propagate, shell separates in readable stages, ball visibly coming apart
+  before it is pieces. This is the beat to savour, not rush past.
+- MORE IMMEDIATE FALL-IN: once broken, pieces fall into the hex holes right
+  away — no lingering shard mound, no sparse float/dwell on top of the
+  floor. Broken means dropping into holes.
+- FASTER POP-OUT: pieces come back out of the holes faster — snappier
+  pop-out and reassembly, brief fully-in beat only, reverse loop closes
+  with energy instead of drifting back together.
+- Keep payoff (stacking crush) readable in the first 2s and seam
+  first==last. Minimums not limits: use best judgement for the best
+  product, more frames/detail encouraged. FRAME-MATCH.md / side-by-side
+  must show the timing phases with timestamps: breaking, fall-in,
+  fully-in, pop-out, reassembled.
+
 ### Task 2 — Style 05 Endless Merge, same gate
 Source: https://www.youtube.com/shorts/1aj7jCBLC-c
 Frame-first: source frames 8/40/72/93% + payoff, FRAME-MATCH.md before code,
