@@ -201,3 +201,17 @@ Renders of 01, 02, 04, 06, 09, 12, 13, 15, 16 are FROZEN until 03 + 05 pass
 frame-match. Code engines existing is fine; rendering ten near-identical
 misses is exactly the Neon failure and burns tokens. Release one at a time
 after the gate, never as a batch. 06 Superzoom stays dropped.
+
+### All five priority 3D styles are frame-by-frame remakes (Cherie Dec 25, 2026 7:58 PM ET)
+03 Shatter, 05 Merge, 08 Water, 11 Spike, 07 Sand: EACH is a frame-by-frame
+remake of its source, not a format-inspired original and not a metrics pass.
+For every one, in order, one at a time, stop for verdict before the next:
+extract source frames 8/40/72/93% + payoff BEFORE code, FRAME-MATCH.md
+before code, build the same scene frame by frame (scrap code that cannot
+match), labeled source-left/ours-right side-by-side at 390px, weighted
+similarity capped 25% on composition/camera/hero/payoff mismatch, exactly
+8.00s. No batch renders, no wiring/rendering multiple styles in one pass,
+no PASS claim from escapes/LUFS/seam alone. 08b Bottleneck is the only
+exception: ORIGINAL format, no replica claim, judged on its own frames
+(fall-in/pool/clog/release/reverse loop) with the same side-by-side discipline
+against its own first/last frames.
