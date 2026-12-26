@@ -226,3 +226,19 @@ no PASS claim from escapes/LUFS/seam alone. 08b Bottleneck is the only
 exception: ORIGINAL format, no replica claim, judged on its own frames
 (fall-in/pool/clog/release/reverse loop) with the same side-by-side discipline
 against its own first/last frames.
+
+### SOURCE FRAMES PACK IN REPO (Dec 25, 2026 8:00 PM ET — Cherie: "Did you put lots of frames in there")
+YES, now lots, actual extracted source images, not descriptions. Before this,
+carbon/frame-audit/src/ held only 3 storyboard stills + thumbnail per style
+(Water: thumbnail only) — that was NOT enough. New pack, 140 jpgs total:
+- Hawk3: tasking/loop-recreate-unique-2026-12-25/carbon/source-frames-pack-2026-12-25/
+- loop-soup mirror: docs/2026-12-25/carbon-source-frames-pack-2026-12-25/
+Per style (03 Shatter 32 jpgs; 05 Merge, 08 Water, 11 Spike, 07 Sand 27 each):
+source-frames/pct-000..pct-095 every 5% + pct-099 (21 dense frames),
+key-08pct/40pct/72pct/93pct.jpg, key-payoff.jpg, labeled
+contact-sheet-source-dense.jpg. Style 03 also phase-fall-in (pct-030),
+phase-fully-in (pct-050, floor empty), phase-pop-out (pct-070),
+phase-reassembling (pct-080), phase-reassembled (pct-090).
+Carbon: use THESE frames. FRAME-MATCH.md references them file by file before
+code; side-by-side left column is these exact images. No re-extracting, no
+building from memory of the source.
