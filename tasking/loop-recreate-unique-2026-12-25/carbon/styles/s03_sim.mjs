@@ -169,9 +169,9 @@ function simulateHexShatterRemake(cfg) {
   // Let's verify: every single ball & shard is physical, continuous, and reverses smoothly!
 
   const waveDefs = [
-    { waveIdx: 0, colorIdx: 0, tCrush: 0.64, ringRMin: 1.98, ringRMax: 3.45, fallStart: 1.96 },
-    { waveIdx: 1, colorIdx: 1, tCrush: 1.23, ringRMin: 1.88, ringRMax: 3.30, fallStart: 2.04 },
-    { waveIdx: 2, colorIdx: 0, tCrush: 1.90, ringRMin: 0.35, ringRMax: 3.05, fallStart: 2.12 },
+    { waveIdx: 0, colorIdx: 0, tCrush: 0.64, ringRMin: 2.16, ringRMax: 3.48, fallStart: 2.26 },
+    { waveIdx: 1, colorIdx: 1, tCrush: 1.23, ringRMin: 2.14, ringRMax: 3.38, fallStart: 2.34 },
+    { waveIdx: 2, colorIdx: 0, tCrush: 1.92, ringRMin: 0.35, ringRMax: 3.05, fallStart: 2.40 },
   ];
 
   // Pre-simulate each of the 240 curved shards with real sub-stepped Newtonian gravity, floor bounce, radial ring pileup,
@@ -225,11 +225,10 @@ function simulateHexShatterRemake(cfg) {
       const wellRy = ringRy + (rand() - 0.5) * 0.9;
       const wellRz = ringRz + (rand() - 0.5) * 0.8;
 
-      // Stagger fall-in window so at `3.20s` (40.0%) ~80% are already inside hex wells & ~20% are caught tipping into hex mouths (exact oar2 density!),
-      // and by `3.82s..4.00s` (50.0%) ALL 240 shards are settled deep inside the hex wells below `y = 0`!
+      // Stagger fall-in window so shards drop in across 2.26s..3.76s -> fully-in blue hex beat lasts ~0.50s (3.75s..4.25s, strictly < 1.0s rule!)
       const radialNorm = clamp(Math.hypot(bestCell.x, bestCell.z - CENTER_Z) / 5.2, 0, 1);
-      const tSlideStart = wd.fallStart + 0.14 * radialNorm + rand() * 0.68;
-      const tDropDone = Math.min(3.84, tSlideStart + 0.56 + rand() * 0.34);
+      const tSlideStart = wd.fallStart + 0.14 * radialNorm + rand() * 0.54;
+      const tDropDone = Math.min(3.82, tSlideStart + 0.54 + rand() * 0.28);
 
       const traj = new Array(halfFrames + 1);
       // Sub-stepped physical trajectory for this shard across `0 .. halfFrames` (`0.00s .. 4.00s`):
@@ -262,6 +261,16 @@ function simulateHexShatterRemake(cfg) {
             vz += (ringZ - pz) * kPull * subDt;
             vx *= 0.88;
             vz *= 0.88;
+            // Keep shards radially outside the seated hero ball (`R_clear = 2.08`) while a seated ball occupies center (`t < 1.90s`) so ZERO shards block hero face!
+            if (t < 1.90 && wd.waveIdx < 2) {
+              const dxC = px;
+              const dzC = pz - CENTER_Z;
+              const dC = Math.hypot(dxC, dzC) + 1e-6;
+              if (dC < 2.10 && py < R_BALL * 1.65) {
+                px = (dxC / dC) * 2.10;
+                pz = CENTER_Z + (dzC / dC) * 2.10;
+              }
+            }
             if (py < ringY) {
               py = ringY;
               vy = Math.abs(vy) * 0.32;
@@ -327,13 +336,13 @@ function simulateHexShatterRemake(cfg) {
     const t = f / fps;
     const balls = [];
 
-    // 1. Purple Ball A (`0.00s .. 0.64s`): drops under gravity from upper-center closer to lens (`y = 5.45 -> 1.86`), lands & etches black seams!
+    // 1. Purple Ball A (`0.00s .. 0.64s`): starts fully inside frame (`y = 4.55 -> 1.86`) with strong initial downward speed (`vr ~ 1.0x`)!
     if (t < 0.64) {
       let yA = R_BALL;
       let seamA = 0.0;
       if (t < 0.36) {
         const u = t / 0.36;
-        yA = 5.45 - (5.45 - R_BALL) * (0.35 * u + 0.65 * u * u);
+        yA = 4.55 - (4.55 - R_BALL) * (0.72 * u + 0.28 * u * u);
       } else {
         const b = (t - 0.36) / 0.28;
         yA = R_BALL + 0.14 * Math.sin(Math.min(1, b * 2.2) * Math.PI) * Math.exp(-b * 4.0);
@@ -368,7 +377,7 @@ function simulateHexShatterRemake(cfg) {
 
     // 4. Orchid-Purple Hero Ball C (`1.23s .. 1.90s` — starts AFTER `1.15s` so Row 2 is a pure 2-ball Green-on-Green stack, then lands at `1.46s`
     //    inside the 160-shard green+purple nest for `oar1.jpg` & Thumbnail at `t = 1.66s`!):
-    if (t >= 1.23 && t < 1.90) {
+    if (t >= 1.23 && t < 1.92) {
       let yC = R_BALL;
       let seamC = 0.0;
       if (t < 1.46) {

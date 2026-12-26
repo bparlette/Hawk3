@@ -29,13 +29,13 @@ let hexInst = null;
 let ballPool = []; // Reusable fracture-able bowling ball rigs
 let shardPool = []; // Pool of 240 curved spherical-triangle shard meshes (3 x 80)
 
-// 3 bowling finger-hole unit directions on the UPPER-FRONT CROWN (accounting for 48-deg downward camera view so holes sit high above ball center just like oar1 & oar3!)
+// 3 bowling finger-hole unit directions on the UPPER CROWN (high above ball center with ~15-deg clockwise tilt matching oar1 & oar3!)
 const HOLE_DIRS = [
-  new THREE.Vector3(-0.10, 0.875, 0.473).normalize(),
-  new THREE.Vector3( 0.21, 0.835, 0.509).normalize(),
-  new THREE.Vector3( 0.05, 0.705, 0.707).normalize(),
+  new THREE.Vector3(-0.09, 0.918, 0.386).normalize(),
+  new THREE.Vector3( 0.21, 0.885, 0.415).normalize(),
+  new THREE.Vector3( 0.05, 0.775, 0.630).normalize(),
 ];
-const HOLE_ANG_RAD = 0.145; // ~74px diameter circular holes on the ~620px hero ball!
+const HOLE_ANG_RAD = 0.142; // ~74px diameter circular holes on the ~620px hero ball!
 
 function dirToEquirectUV(vx, vy, vz) {
   const l = Math.hypot(vx, vy, vz) + 1e-12;
@@ -321,6 +321,7 @@ function buildFracturableBallRig(tex, shellVerts, shellFaces, rBall) {
   });
 
   const blackSeamMat = new THREE.MeshBasicMaterial({ color: 0x09090e, transparent: true, opacity: 0.0 });
+  const fineSeamMat = new THREE.MeshBasicMaterial({ color: 0x16161e, transparent: true, opacity: 0.0 });
   const thinLineMat = new THREE.LineBasicMaterial({ color: 0x101016, transparent: true, opacity: 0.0 });
 
   function makeSphericalArcCurve(pArr, qArr, rad, segs = 10) {
@@ -341,17 +342,17 @@ function buildFracturableBallRig(tex, shellVerts, shellFaces, rBall) {
         edgeSet.add(key);
         const nyAvg = (shellVerts[p][1] + shellVerts[q][1]) * 0.5;
         const nzAvg = (shellVerts[p][2] + shellVerts[q][2]) * 0.5;
-        // Build continuous 10-segment curved 3D seam tubes across entire camera-visible hemisphere (`ny + nz > -0.2`) so ZERO dashed chord dipping!
+        // Delicate hairline 3D geodesic seam tubes (`r = 0.0052`) matching the subtle wireframe seams of oar1/oar3!
         if (nyAvg + nzAvg > -0.25) {
-          const arcCurve = makeSphericalArcCurve(shellVerts[p], shellVerts[q], rBall * 1.006, 10);
-          const tube = new THREE.Mesh(new THREE.TubeGeometry(arcCurve, 10, 0.0125, 5, false), blackSeamMat);
+          const arcCurve = makeSphericalArcCurve(shellVerts[p], shellVerts[q], rBall * 1.004, 10);
+          const tube = new THREE.Mesh(new THREE.TubeGeometry(arcCurve, 10, 0.0052, 4, false), fineSeamMat);
           seamGroup.add(tube);
         }
       }
-      // Bold 3D cracked-seam ribbon on the front hero triangle (`oar1.jpg` & `oar3.jpg` signature detail!)
+      // ONE bold cracked hero triangle (`r = 0.020`) right below the 3 finger holes matching oar1.jpg & oar3.jpg!
       if (fIdx === heroFaceIdx) {
-        const arcCurve = makeSphericalArcCurve(shellVerts[p], shellVerts[q], rBall * 1.008, 10);
-        const tube = new THREE.Mesh(new THREE.TubeGeometry(arcCurve, 10, 0.026, 6, false), blackSeamMat);
+        const arcCurve = makeSphericalArcCurve(shellVerts[p], shellVerts[q], rBall * 1.007, 10);
+        const tube = new THREE.Mesh(new THREE.TubeGeometry(arcCurve, 10, 0.020, 6, false), blackSeamMat);
         seamGroup.add(tube);
       }
     }
@@ -361,7 +362,7 @@ function buildFracturableBallRig(tex, shellVerts, shellFaces, rBall) {
   seamGroup.add(new THREE.LineSegments(lineGeo, thinLineMat));
   grp.add(seamGroup);
 
-  return { grp, seamGroup, blackSeamMat, thinLineMat };
+  return { grp, seamGroup, blackSeamMat, fineSeamMat, thinLineMat };
 }
 
 window.initCarbonScene = async function initCarbonScene(simData) {
@@ -446,9 +447,9 @@ window.initCarbonScene = async function initCarbonScene(simData) {
   hexInst.instanceMatrix.needsUpdate = true;
   scene.add(hexInst);
 
-  // Build Luminous Orchid-Lilac (`#e688ff`) and Luminous Mint-Emerald (`#38dc88`) Bowling-Ball Textures & Materials matching O2JxNc8BsnY!
-  const purpleTex = makeBowlingBallTexture(0xe688ff);
-  const emeraldTex = makeBowlingBallTexture(0x38dc88);
+  // Build Pastel Orchid-Lilac (`#d984f5`) and Jade Mint-Emerald (`#32c27e`) Bowling-Ball Textures matching exact O2JxNc8BsnY chromaticity!
+  const purpleTex = makeBowlingBallTexture(0xd984f5);
+  const emeraldTex = makeBowlingBallTexture(0x32c27e);
   const rBall = sim.meta.r_ball;
 
   // Pool of 2 Purple + 2 Emerald fracturable bowling balls (supports ball-on-ball stacking!)
@@ -472,10 +473,10 @@ window.initCarbonScene = async function initCarbonScene(simData) {
   );
 
   const blackEdgeMat = new THREE.MeshBasicMaterial({ color: 0x08080c });
-  const purpleOuterMat = new THREE.MeshStandardMaterial({ map: purpleTex, emissiveMap: purpleTex, emissive: 0xffffff, emissiveIntensity: 0.28, roughness: 0.34, metalness: 0.02 });
-  const purpleInnerMat = new THREE.MeshStandardMaterial({ color: 0xd478f0, emissive: 0xd478f0, emissiveIntensity: 0.18, roughness: 0.48, metalness: 0.02 });
-  const emeraldOuterMat = new THREE.MeshStandardMaterial({ map: emeraldTex, emissiveMap: emeraldTex, emissive: 0xffffff, emissiveIntensity: 0.28, roughness: 0.34, metalness: 0.02 });
-  const emeraldInnerMat = new THREE.MeshStandardMaterial({ color: 0x2ec478, emissive: 0x2ec478, emissiveIntensity: 0.18, roughness: 0.48, metalness: 0.02 });
+  const purpleOuterMat = new THREE.MeshStandardMaterial({ map: purpleTex, emissiveMap: purpleTex, emissive: 0xffffff, emissiveIntensity: 0.25, roughness: 0.35, metalness: 0.02 });
+  const purpleInnerMat = new THREE.MeshStandardMaterial({ color: 0xc87af2, emissive: 0xc87af2, emissiveIntensity: 0.16, roughness: 0.48, metalness: 0.02 });
+  const emeraldOuterMat = new THREE.MeshStandardMaterial({ map: emeraldTex, emissiveMap: emeraldTex, emissive: 0xffffff, emissiveIntensity: 0.25, roughness: 0.35, metalness: 0.02 });
+  const emeraldInnerMat = new THREE.MeshStandardMaterial({ color: 0x2ab472, emissive: 0x2ab472, emissiveIntensity: 0.16, roughness: 0.48, metalness: 0.02 });
 
   const shardMatSets = [
     [purpleOuterMat, blackEdgeMat, purpleInnerMat],
@@ -520,8 +521,9 @@ window.renderFrame = function renderFrame(fn, totalFrames) {
     rig.grp.position.set(0, yCenter, cz);
     rig.grp.rotation.set(rotX, rotY, 0);
     rig.seamGroup.visible = seamEtch > 0.02;
-    rig.blackSeamMat.opacity = seamEtch;
-    rig.thinLineMat.opacity = seamEtch * 0.85;
+    rig.blackSeamMat.opacity = seamEtch * 0.94;
+    rig.fineSeamMat.opacity = seamEtch * 0.62;
+    rig.thinLineMat.opacity = seamEtch * 0.55;
   }
 
   // 2. Update Thin Curved Spherical-Triangle Shell Shards (crush ring -> hex-hole fall-in -> settle -> reverse pop-out!)

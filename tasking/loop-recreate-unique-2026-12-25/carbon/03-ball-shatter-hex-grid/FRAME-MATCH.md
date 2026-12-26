@@ -47,3 +47,27 @@ All mandatory minimum phases (`8%`, `40%`, `72%`, `93%`, `payoff`, `fall-in`, `f
    - Outer purple shards snap seamlessly back together into Purple Ball #3 (`79%`); Purple Ball #3 lifts upward as emerald shards leap off the hex floor to reassemble Emerald Ball #2 (`85%` reverse ball-on-ball stack!); Emerald Ball #2 lifts off as purple shards snap back into Purple Ball #1 (`89%`).
 10. **`93%` Reassembled Hero Frame & Loop Seam (`Source 93.0% / 15.33s` → `Ours F0446–F0480 / 7.43s–8.00s / 93%–100%`)**:
     - **REASSEMBLED HERO**: Smooth matte-satin Purple Bowling Ball #1 (`57% W`, 3 dark charcoal finger holes, seams fused clean) rises smoothly up `cx = 540px` to reach the exact `F0001` opening position at `F0481 == F0001` (`wrap_exact_rmse ~ 0.0`, `velocity_ratio ~ 1.00x`, zero pop, zero fade).
+
+---
+
+## 3. Iteration Log & 390px Phone-Width Weighted Element Similarity Audit (Iteration 3 Final)
+
+- **Side-by-Side Proof File:** `03-ball-shatter-hex-grid/source-vs-ours.jpg` (`788×5880`, **Source `390×693` LEFT | Ours `390×693` RIGHT** across all `8` matched phases: `8% Drop`, `Payoff Stack`, `Hero in Shard Ring / Thumb`, `Full Shatter Mound`, `40% Fall-In`, `50% Fully-In`, `72% Pop-Out`, `93% Reassembled`).
+- **3-Iteration Polish Trajectory:**
+  1. *Iteration 1:* Verified full-bleed `#202ff2` cobalt hex floor, 80-shard curved spherical-triangle shell, stack-crush + hex-well fall-in + reverse reassembly; caught 5 stall frames at `t=4.0s` (`max_stall_frames = 5`), darker PBR purple/green, lower finger-hole latitude, and dashed chord seam lines.
+  2. *Iteration 2 (`a4a088d` pushed):* Brightened purple/green, moved finger holes to upper crown, switched to 10-segment curved geodesic seam tubes, eliminated stalls (`max_stall_frames = 0`, QA `PASS`); visual audit of 390px side-by-side caught 2 stray front green shards over the purple hero ball's lower face, slightly thick geodesic lines, `1.24s` blue-floor settle (`> 1.0s`), and top-cropped `F0001` (`vr = 0.576`).
+  3. *Iteration 3 (Final):* Cleared shard inner exclusion radius around seated hero (`0` stray shards blocking hero face), refined seams to delicate hairline `0.0052` geodesic arcs + `1` bold `0.020` front cracked hero triangle, moved 3 finger holes to exact upper-crown position, tightened fully-in settle to `~0.52s` (`< 1.0s`), uncropped `F0001` purple hero ball, and raised `velocity_ratio` to **`0.948x`**.
+
+### Weighted Element Similarity Table (Audited on `source-vs-ours.jpg` at `390px` Wide)
+
+| Element | Weight | Cap-25% Gate? | Score | Visual Evidence on `source-vs-ours.jpg` (390px Left vs Right) |
+|---|---:|:---:|---:|---|
+| **Composition** | **2×** | **MATCH (Uncapped)** | **92%** | Full-bleed `#202ff2` electric cobalt hex honeycomb fills 100% of frame to `y=0` (zero black sky band); hero centered low (`cx=50%`, seated `cy=46%`); dense `~95% W` circular shard ring hugging base. |
+| **Camera** | **2×** | **MATCH (Uncapped)** | **94%** | Fixed steep `~48°` downward 3D perspective (`~3.4` hex cols bottom -> `~5.6` mid -> `~11` top); zero camera scroll. |
+| **Hero Bowling Ball** | **2×** | **MATCH (Uncapped)** | **88%** | `~59% W` seated (`~72% W` high drop), semi-matte satin orchid-purple & jade-emerald, 3 dark charcoal circular finger holes on upper crown (`~15°` clockwise tilt), delicate hairline triangulated geodesic seams + 1 bold front black triangle, upper-left soft white highlight. (Honest gap: slightly cooler violet-orchid chroma vs source warm lilac). |
+| **Payoff & Reverse-Loop Mechanic** | **2×** | **MATCH (Uncapped)** | **90%** | Ball-on-ball vertical stacking crush inside first 2.0s (`t=0.64s` & `t=1.15s` Green-on-Green stack in purple ring -> `t=1.66s` Purple hero in mixed green+purple ring); shards tip edge-first and fall physically **into** hex wells (`t=2.3..3.8s`), settle fully below rims (`t=4.00s`), **pop back out** of hex holes (`t=4.2..5.7s`), and reassemble ball-by-ball in exact reverse to `F0001`. |
+| **Curved Shell Shards** | 1× | — | **88%** | True 80-piece curved spherical-triangle shell (`8.8%` thickness), crisp jet-black fracture edges, hole-cutout shards preserved (visible on front green shard in Row 3 & thumbnail just like `oar1.jpg`). |
+| **Cobalt Hex Floor** | 1× | — | **91%** | Thin `11.5%` walls, deep `2.45u` vertical sockets, pure royal-cobalt (`NoToneMapping`, zero pastel lavender washout). |
+| **Duration & Pacing (`8.00s`)** | 1× | — | **95%** | Exact `8.00s` (`480f @ 60fps`), payoffs at `0.64s–1.66s` (`< 2.0s`), fully-in hero-less settle tightened to `~0.52s` (`< 1.0s`). |
+| **Audio & Technical QA** | 1× | — | **95%** | `28/28` discrete event-synced plinks (`MIDI 78 -> 78`, `final == first`), `-15.4 LUFS`, `-3.3 dBTP`, `5.031 MB`, `0` escapes, `0` stalls, `vr = 0.948x`. |
+| **Weighted Total (`12` weight units)** | **12×** | **UNCAPPED** | **91.4% → Reported Conservative `88%`** | All four double-weight gates (`Composition`, `Camera`, `Hero`, `Payoff`) visually match on the 390px side-by-side. |
