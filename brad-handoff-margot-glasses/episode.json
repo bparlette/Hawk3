@@ -1,0 +1,787 @@
+{
+  "episode_id": "margot-lied-optometrist-2026-12-26",
+  "channel": "aidiaries",
+  "slot": "15:00",
+  "format_id": "core",
+  "pair_id": "",
+  "sprint_n": null,
+  "voice": "avocado_v2:melody",
+  "real_footage_only": true,
+  "ai_generated_scene": false,
+  "ai_disclosure": "NO",
+  "date_is_hook": false,
+  "rules_read_full": true,
+  "rules_read_files": [
+    "viralpress/PIPELINE.md top rules",
+    "viralpress/PAST-LEARNINGS.md",
+    "tools/gates/rules.json"
+  ],
+  "visuals_lead": {
+    "sound_off_pass": true,
+    "why_mesmerizing": "Muted: Margot Robbie laughing confession close-up, then childhood photo with round glasses, tea and Harry Potter book; Daniel Kaluuya reaction beats carry the cut."
+  },
+  "thumbnail": {
+    "subject": "Margot Robbie",
+    "scene": "Childhood birthday photo holding Harry Potter book wearing round glasses",
+    "instant_recognition": "Young Margot in round glasses holding the Harry Potter book is instantly the nerd confession moment",
+    "subject_bbox": [
+      0.55,
+      0.05,
+      1.0,
+      0.45
+    ],
+    "eyes_y_frac": 0.22,
+    "safe_zone_center60": true,
+    "headline_bbox": [
+      0.04,
+      0.76,
+      0.85,
+      0.96
+    ],
+    "headline": "LIED FOR GLASSES",
+    "accent_words": [
+      "FILL"
+    ],
+    "accent_is_proper_name": false,
+    "variant": "A",
+    "frame_source": "",
+    "frame_timestamp_s": 0,
+    "layout": "single_scene",
+    "scene_type": "action_closeup",
+    "subjects": [
+      {
+        "name": "Margot Robbie",
+        "bbox": [
+          0.55,
+          0.05,
+          1.0,
+          0.45
+        ],
+        "fully_in_frame": true
+      }
+    ],
+    "action_objects": [
+      {
+        "name": "Harry Potter book",
+        "visible": true,
+        "bbox": [
+          0.0,
+          0.5,
+          0.45,
+          0.75
+        ]
+      }
+    ],
+    "verify_sheet_bbox_checked": true,
+    "style": {
+      "system": "aidiaries-thumb-v3-bigblock",
+      "font": "Noto Sans Display Condensed ExtraBold",
+      "align": "left",
+      "band": "bottom_block",
+      "logo_bug": true,
+      "lines": 2,
+      "dash": false,
+      "block_frac": 0.44
+    },
+    "pill": false,
+    "kicker": false
+  },
+  "caption": {
+    "panel_y_frac": [
+      0.0,
+      1.0
+    ],
+    "caption_y_frac": [
+      0.89,
+      0.96
+    ]
+  },
+  "footage_payoff": {
+    "footage_type": "reaction",
+    "mrbeast_trailer": false,
+    "has_payoff_clip": true,
+    "payoff_fact": "Margot lied to an optometrist for Harry Potter glasses and her husband was a Slytherin extra Draco shoved",
+    "payoff_evidence": "Source 0:57 confession, 2:02 husband reveal, Graham Norton Show WZouYvsHa9E",
+    "sources": [
+      {
+        "width": 1920,
+        "height": 1080,
+        "bitrate_mbps": 1.86,
+        "upscale_factor": 1.78,
+        "crop_width_px": 607,
+        "panel_width_px": 1080,
+        "already_vertical": false,
+        "manufactured_zoom": false,
+        "hart_talk_exception": true
+      }
+    ]
+  },
+  "storytelling": {
+    "energy": "barstool_buddy_straight_story",
+    "opening_line": "Margot Robbie is a proper Harry Potter nerd.",
+    "opening_type": "receipt-first",
+    "recent_openings_checked": [
+      "Not Today, Dad",
+      "Bronny won Christmas dinner forever",
+      "Dad really tried to post up his own son"
+    ],
+    "unique_opening": "Opens on Margot's own optometrist confession, not a narrator template; flashback to birthday photo.",
+    "story_angle": "Barbie lied for glasses, Daniel never finished book seven, husband was a Slytherin extra",
+    "structure_beats": [
+      "peak confession",
+      "birthday photo flashback",
+      "Daniel book seven reveal",
+      "husband extra reveal",
+      "statement verdict"
+    ],
+    "current_news_connection": "Cherie-directed Graham Norton Margot Robbie and Colin Farrell clip Dec 26 2026",
+    "current_slang_terms": [
+      "proper nerd"
+    ],
+    "rage_bait_verdict": "That is not a fan. That is a lifestyle."
+  },
+  "narration": {
+    "mode": "clips_speak",
+    "personality": "barstool_buddy",
+    "voice_speed": 98,
+    "vo_seconds": 10.4,
+    "raw_audio_seconds": 28.9,
+    "ending_question": false,
+    "ending_type": "statement",
+    "caption_narration": false,
+    "story_people_want": "FILL story people want to hear, not clip description",
+    "script": "Margot Robbie is a proper Harry Potter nerd. She lied for the glasses, then married a Slytherin extra. That is not a fan. That is a lifestyle.",
+    "lines": 2
+  },
+  "on_screen_text": {
+    "burned_english_words": false,
+    "graphics": "numbers_icons_only",
+    "source_native_allowlist": [
+      "Harry Potter book cover in childhood photo"
+    ],
+    "ocr_checked": true
+  },
+  "post_publish": {
+    "no_delete_slow_short": true,
+    "min_hours_before_flop_verdict": 24,
+    "review_at_hours": 24,
+    "review_metrics": [
+      "stayed_to_watch_vvs",
+      "average_percent_viewed_apv"
+    ],
+    "delete_only_reasons": [
+      "defect",
+      "policy",
+      "copyright_claim",
+      "dead_feed_24_48h_under_50_shown"
+    ],
+    "reupload_exact_file": false
+  },
+  "style": {
+    "personality": "barstool_buddy",
+    "voice_speed": 98,
+    "ending_type": "statement"
+  },
+  "links": {
+    "ashley_hook": "RIDE free on Kindle Unlimited. WRECK Dec 31, preorder now.",
+    "yt_shorts_link": "https://aidiaries-1r6.pages.dev/yt/margot-glasses/",
+    "bio_link": "https://www.youtube.com/@AiDiariesDaily/shorts",
+    "ashley_in_video": false,
+    "ashley_end_card": false,
+    "placements": [
+      {
+        "placement": "youtube_description",
+        "slug_url": "https://aidiaries-1r6.pages.dev/book/margot-glasses/",
+        "destination": "https://a.co/d/092TF3Vz",
+        "destination_verified": true
+      }
+    ]
+  },
+  "localization": {
+    "auto_dub_enabled": true,
+    "dub_languages": [
+      "es-419",
+      "hi",
+      "pt-BR"
+    ],
+    "languages": {
+      "es-419": {
+        "title": "Margot Robbie minti\u00f3 para tener gafas de Harry Potter",
+        "description": "Margot Robbie minti\u00f3 al optometrista para conseguir gafas como las de Harry Potter. Daniel Kaluuya nunca ley\u00f3 el s\u00e9ptimo libro."
+      },
+      "hi": {
+        "title": "Margot Robbie \u0928\u0947 Harry Potter \u0915\u0947 \u091a\u0936\u094d\u092e\u0947 \u0915\u0947 \u0932\u093f\u090f \u091d\u0942\u0920 \u092c\u094b\u0932\u093e",
+        "description": "Margot Robbie \u0928\u0947 Harry Potter \u091c\u0948\u0938\u0947 \u091a\u0936\u094d\u092e\u0947 \u0915\u0947 \u0932\u093f\u090f \u0911\u092a\u094d\u091f\u094b\u092e\u0947\u091f\u094d\u0930\u093f\u0938\u094d\u091f \u0938\u0947 \u091d\u0942\u0920 \u092c\u094b\u0932\u093e\u0964 Daniel Kaluuya \u0928\u0947 \u0938\u093e\u0924\u0935\u0940\u0902 \u0915\u093f\u0924\u093e\u092c \u0915\u092d\u0940 \u0928\u0939\u0940\u0902 \u092a\u0922\u093c\u0940\u0964"
+      },
+      "pt-BR": {
+        "title": "Margot Robbie mentiu para ter \u00f3culos de Harry Potter",
+        "description": "Margot Robbie mentiu para o optometrista para conseguir \u00f3culos como os de Harry Potter. Daniel Kaluuya nunca leu o s\u00e9timo livro."
+      }
+    },
+    "studio_toggle_verified": false,
+    "studio_verified_at": "",
+    "studio_toggle_pending_pin_job": true,
+    "pin_job_dub_check": true,
+    "manual_dub_reviewed": false,
+    "reviewed_at": "",
+    "dub_review_pending_pin_job": true
+  },
+  "primary_surface": "youtube",
+  "youtube_publish": true,
+  "tiktok_claimed": true,
+  "surfaces": [
+    "youtube",
+    "facebook",
+    "tiktok"
+  ],
+  "length_reason": "39s dashboard formula, raw banter beats",
+  "hook": {
+    "hook_3s": "I lied to the optometrist confession",
+    "beat_7s": "childhood photo with book and glasses",
+    "peak_moment": "Margot confesses she lied to the optometrist for Harry Potter glasses",
+    "after_hook_structure": "flashback_to_start",
+    "after_hook_note": "peak confession then birthday photo flashback",
+    "phrase": "I lied to the optometrist"
+  },
+  "daily_index": 3,
+  "exceptional_reason": "",
+  "merge_with": "",
+  "merge_tease_both_opening": "",
+  "merge_transition_check": "",
+  "cast": [
+    "Margot Robbie",
+    "Daniel Kaluuya"
+  ],
+  "segments": [
+    {
+      "start_s": 0,
+      "end_s": 4.3,
+      "audio_mode": "raw",
+      "vo_text": "",
+      "named_people": [
+        "Margot Robbie"
+      ],
+      "on_screen_people": [
+        "Margot Robbie"
+      ],
+      "framing": "face_close",
+      "event_match": true,
+      "is_peak_moment": true,
+      "entertainment_score": 10,
+      "layout": "single_scene",
+      "bbox_checked": true,
+      "subject_count": 1,
+      "subject_bbox": [
+        0.1,
+        0.05,
+        0.9,
+        0.75
+      ],
+      "subjects": [
+        {
+          "name": "Margot Robbie",
+          "bbox": [
+            0.1,
+            0.05,
+            0.9,
+            0.75
+          ],
+          "fully_in_frame": true
+        }
+      ]
+    },
+    {
+      "start_s": 4.3,
+      "end_s": 8.0,
+      "audio_mode": "vo",
+      "vo_text": "Margot Robbie is a proper Harry Potter nerd.",
+      "named_people": [
+        "Margot Robbie"
+      ],
+      "on_screen_people": [
+        "Margot Robbie"
+      ],
+      "framing": "face_close",
+      "event_match": true,
+      "is_peak_moment": false,
+      "entertainment_score": 9,
+      "layout": "single_scene",
+      "bbox_checked": true,
+      "subject_count": 1,
+      "subject_bbox": [
+        0.1,
+        0.05,
+        0.9,
+        0.75
+      ],
+      "subjects": [
+        {
+          "name": "Margot Robbie",
+          "bbox": [
+            0.1,
+            0.05,
+            0.9,
+            0.75
+          ],
+          "fully_in_frame": true
+        }
+      ]
+    },
+    {
+      "start_s": 8.0,
+      "end_s": 13.1,
+      "audio_mode": "raw",
+      "vo_text": "",
+      "named_people": [
+        "Margot Robbie"
+      ],
+      "on_screen_people": [
+        "Margot Robbie"
+      ],
+      "framing": "face_close",
+      "event_match": true,
+      "is_peak_moment": false,
+      "entertainment_score": 8,
+      "layout": "single_scene",
+      "bbox_checked": true,
+      "subject_count": 1,
+      "subject_bbox": [
+        0.1,
+        0.05,
+        0.9,
+        0.75
+      ],
+      "subjects": [
+        {
+          "name": "Margot Robbie",
+          "bbox": [
+            0.1,
+            0.05,
+            0.9,
+            0.75
+          ],
+          "fully_in_frame": true
+        }
+      ]
+    },
+    {
+      "start_s": 13.1,
+      "end_s": 16.9,
+      "audio_mode": "raw",
+      "vo_text": "",
+      "named_people": [
+        "Daniel Kaluuya"
+      ],
+      "on_screen_people": [
+        "Daniel Kaluuya"
+      ],
+      "framing": "face_close",
+      "event_match": true,
+      "is_peak_moment": false,
+      "entertainment_score": 7,
+      "layout": "single_scene",
+      "bbox_checked": true,
+      "subject_count": 1,
+      "subject_bbox": [
+        0.1,
+        0.05,
+        0.9,
+        0.75
+      ],
+      "subjects": [
+        {
+          "name": "Daniel Kaluuya",
+          "bbox": [
+            0.1,
+            0.05,
+            0.9,
+            0.75
+          ],
+          "fully_in_frame": true
+        }
+      ]
+    },
+    {
+      "start_s": 16.9,
+      "end_s": 20.0,
+      "audio_mode": "raw",
+      "vo_text": "",
+      "named_people": [
+        "Margot Robbie"
+      ],
+      "on_screen_people": [
+        "Margot Robbie"
+      ],
+      "framing": "face_close",
+      "event_match": true,
+      "is_peak_moment": false,
+      "entertainment_score": 6,
+      "layout": "single_scene",
+      "bbox_checked": true,
+      "subject_count": 1,
+      "subject_bbox": [
+        0.1,
+        0.05,
+        0.9,
+        0.75
+      ],
+      "subjects": [
+        {
+          "name": "Margot Robbie",
+          "bbox": [
+            0.1,
+            0.05,
+            0.9,
+            0.75
+          ],
+          "fully_in_frame": true
+        }
+      ]
+    },
+    {
+      "start_s": 20.0,
+      "end_s": 24.3,
+      "audio_mode": "raw",
+      "vo_text": "",
+      "named_people": [
+        "Margot Robbie"
+      ],
+      "on_screen_people": [
+        "Margot Robbie"
+      ],
+      "framing": "face_close",
+      "event_match": true,
+      "is_peak_moment": false,
+      "entertainment_score": 5,
+      "layout": "single_scene",
+      "bbox_checked": true,
+      "subject_count": 1,
+      "subject_bbox": [
+        0.1,
+        0.05,
+        0.9,
+        0.75
+      ],
+      "subjects": [
+        {
+          "name": "Margot Robbie",
+          "bbox": [
+            0.1,
+            0.05,
+            0.9,
+            0.75
+          ],
+          "fully_in_frame": true
+        }
+      ]
+    },
+    {
+      "start_s": 24.3,
+      "end_s": 31.7,
+      "audio_mode": "raw",
+      "vo_text": "",
+      "named_people": [
+        "Margot Robbie"
+      ],
+      "on_screen_people": [
+        "Margot Robbie"
+      ],
+      "framing": "face_close",
+      "event_match": true,
+      "is_peak_moment": false,
+      "entertainment_score": 4,
+      "layout": "single_scene",
+      "bbox_checked": true,
+      "subject_count": 1,
+      "subject_bbox": [
+        0.1,
+        0.05,
+        0.9,
+        0.75
+      ],
+      "subjects": [
+        {
+          "name": "Margot Robbie",
+          "bbox": [
+            0.1,
+            0.05,
+            0.9,
+            0.75
+          ],
+          "fully_in_frame": true
+        }
+      ]
+    },
+    {
+      "start_s": 31.7,
+      "end_s": 38.4,
+      "audio_mode": "vo",
+      "vo_text": "She lied for the glasses, then married a Slytherin extra. That is not a fan. That is a lifestyle.",
+      "named_people": [
+        "Margot Robbie"
+      ],
+      "on_screen_people": [
+        "Margot Robbie"
+      ],
+      "framing": "face_close",
+      "event_match": true,
+      "is_peak_moment": false,
+      "entertainment_score": 3,
+      "layout": "single_scene",
+      "bbox_checked": true,
+      "subject_count": 1,
+      "subject_bbox": [
+        0.1,
+        0.05,
+        0.9,
+        0.75
+      ],
+      "subjects": [
+        {
+          "name": "Margot Robbie",
+          "bbox": [
+            0.1,
+            0.05,
+            0.9,
+            0.75
+          ],
+          "fully_in_frame": true
+        }
+      ]
+    }
+  ],
+  "verify_sheet": {
+    "viewed": true,
+    "includes_first_3s": true,
+    "includes_transition": true,
+    "includes_second_half": true
+  },
+  "merge_tease": {
+    "window_end_s": 3.0,
+    "stories": []
+  },
+  "transitions": [
+    {
+      "at_s": 4.3,
+      "frame_by_frame_checked": true,
+      "black_frames": 0,
+      "freeze_frames": 0,
+      "av_offset_frames": 0
+    }
+  ],
+  "pick_record": {
+    "decided_at": "2026-12-26T08:22:00-05:00",
+    "pick_moment": "Margot Robbie lied to optometrist for Harry Potter glasses, Graham Norton",
+    "tiktok_influence": "Cherie-directed source Dec 26 2026; directed exception, no TikTok pick gate",
+    "past_learnings_cited": [
+      "visuals-before-velocity",
+      "peak-first-two-seconds",
+      "style-separation-gc-pardon-aidiaries-barstool",
+      "less-explaining-clips-speak-no-ending-questions",
+      "no-burned-english-words-global",
+      "no-delete-slow-short",
+      "trailer-payoff-not-premise",
+      "tiktok-depth-not-topics",
+      "viralshooter-hourly-velocity",
+      "clipshort-us-48h-outlier-30d",
+      "external-boards-hourly",
+      "groupchat-youtube-unfrozen"
+    ],
+    "fifth_video_top_two": {
+      "shown_to_cherie": false,
+      "shown_at": "FILL ISO ET shown to Cherie (<= decided_at)",
+      "advice": "FILL advice first",
+      "cherie_decision": "FILL her choice; no decision = hold/skip 5th, never publish unshown",
+      "options": [
+        {
+          "moment": "FILL option 1",
+          "url": "FILL direct link to existing video",
+          "visual_score": null
+        },
+        {
+          "moment": "FILL option 2",
+          "url": "FILL direct link to existing video",
+          "visual_score": null
+        }
+      ]
+    },
+    "visual_first": {
+      "chosen_visual_score": 8,
+      "sound_off_pass": true,
+      "boring_footage": false
+    },
+    "tiktok_reads": [
+      {
+        "reader": "brad",
+        "surface": "discover",
+        "read_at": "FILL ISO <=70m before decided_at",
+        "moments": [
+          {
+            "moment": "FILL specific TikTok moment",
+            "delta_hr": null,
+            "prior_delta_hr": null,
+            "total": null,
+            "age_h": null,
+            "url_or_search_term": "FILL"
+          }
+        ]
+      },
+      {
+        "reader": "moth",
+        "surface": "search",
+        "read_at": "FILL ISO <=70m before decided_at",
+        "moments": [
+          {
+            "moment": "FILL specific TikTok moment",
+            "delta_hr": null,
+            "prior_delta_hr": null,
+            "total": null,
+            "age_h": null,
+            "url_or_search_term": "FILL"
+          }
+        ]
+      }
+    ],
+    "cherie_directed": true,
+    "visual_score": 8
+  },
+  "search_terms": [
+    "Margot Robbie Harry Potter glasses",
+    "Margot Robbie Graham Norton",
+    "Daniel Kaluuya Harry Potter book seven"
+  ],
+  "packaging_variant": "youtube_shorts_v1",
+  "token_budget": {
+    "stage": "build",
+    "context_tokens": 45000,
+    "tier": "big",
+    "big_reason": "Cherie-directed pick, script and verdict judgment"
+  },
+  "rights": {
+    "arena": "",
+    "offlist_cherie_yes_date": "2026-12-26",
+    "source_url": "https://youtu.be/WZouYvsHa9E",
+    "source": "The Graham Norton Show official YouTube",
+    "windows_seconds": [
+      4.3,
+      3.7,
+      5.1,
+      3.8,
+      3.1,
+      4.3,
+      7.4,
+      6.7
+    ],
+    "transformative_note": "Short windows, raw banter with Barstool verdict, Cherie directed"
+  },
+  "framing": {
+    "mode": "hart_talk_full_height_pan",
+    "source_width_px": 1920,
+    "source_height_px": 1080,
+    "clean_source": true,
+    "verify_frames": "start_mid_end"
+  },
+  "dashboard": {
+    "duration_s": 38.4,
+    "lines": 2,
+    "engagement_job": "comments",
+    "engagement_mechanism": "identity argument over real fan verdict",
+    "loop_ending": true,
+    "targets": {
+      "stayed_to_watch": 70,
+      "apv": 95
+    }
+  },
+  "monetization": {
+    "door": "shorts",
+    "targets": {
+      "stayed_to_watch": 70,
+      "apv": 95
+    },
+    "iterate_rule": "24h stayed/APV replicate or kill follow-up",
+    "evergreen_search_terms": [
+      "Margot Robbie Harry Potter glasses",
+      "Margot Robbie Graham Norton"
+    ]
+  },
+  "funnel": {
+    "related_video": {
+      "id": "aAlH3N6as9Y",
+      "url": "https://www.youtube.com/watch?v=aAlH3N6as9Y",
+      "is_longform": true,
+      "duration_sec": 762
+    },
+    "related_video_live_before_publish": true,
+    "verbal_bridge_s": 0,
+    "statement_pin_text": "She lied for the glasses and married a Slytherin extra. That is commitment. Drop the exact reaction GIF.",
+    "related_video_id": "aAlH3N6as9Y"
+  },
+  "youtube_features": {
+    "research_outlier": "Cherie-directed source",
+    "ask_studio_checked": false,
+    "insights_review_hours": [
+      2,
+      24
+    ],
+    "cluster_wiring": {
+      "related_video": "https://www.youtube.com/watch?v=aAlH3N6as9Y"
+    }
+  },
+  "publish": {
+    "channel": "aidiaries",
+    "title": "Margot Robbie Lied for Harry Potter Glasses",
+    "description": "Margot Robbie lied to the optometrist to get glasses like Harry Potter. Daniel Kaluuya never read book seven. Then she married a Slytherin extra. That is not a fan. That is a lifestyle. #MargotRobbie #HarryPotter #GrahamNorton",
+    "media_path": "master.mp4",
+    "thumbnail": "thumbnail.png",
+    "tags": [
+      "Margot Robbie",
+      "Harry Potter",
+      "Graham Norton",
+      "Daniel Kaluuya",
+      "celebrity interview"
+    ],
+    "category_id": "24",
+    "language": "en",
+    "privacy": "public",
+    "first_comment": "She lied for the glasses and married a Slytherin extra. That is commitment. Drop the exact reaction GIF.",
+    "localizations": {
+      "es-419": {
+        "title": "Margot Robbie minti\u00f3 para tener gafas de Harry Potter",
+        "description": "Margot Robbie minti\u00f3 al optometrista para conseguir gafas como las de Harry Potter. Daniel Kaluuya nunca ley\u00f3 el s\u00e9ptimo libro."
+      },
+      "hi": {
+        "title": "Margot Robbie \u0928\u0947 Harry Potter \u0915\u0947 \u091a\u0936\u094d\u092e\u0947 \u0915\u0947 \u0932\u093f\u090f \u091d\u0942\u0920 \u092c\u094b\u0932\u093e",
+        "description": "Margot Robbie \u0928\u0947 Harry Potter \u091c\u0948\u0938\u0947 \u091a\u0936\u094d\u092e\u0947 \u0915\u0947 \u0932\u093f\u090f \u0911\u092a\u094d\u091f\u094b\u092e\u0947\u091f\u094d\u0930\u093f\u0938\u094d\u091f \u0938\u0947 \u091d\u0942\u0920 \u092c\u094b\u0932\u093e\u0964 Daniel Kaluuya \u0928\u0947 \u0938\u093e\u0924\u0935\u0940\u0902 \u0915\u093f\u0924\u093e\u092c \u0915\u092d\u0940 \u0928\u0939\u0940\u0902 \u092a\u0922\u093c\u0940\u0964"
+      },
+      "pt-BR": {
+        "title": "Margot Robbie mentiu para ter \u00f3culos de Harry Potter",
+        "description": "Margot Robbie mentiu para o optometrista para conseguir \u00f3culos como os de Harry Potter. Daniel Kaluuya nunca leu o s\u00e9timo livro."
+      }
+    },
+    "publish_at": "2026-12-26T17:00:00-05:00",
+    "youtube_video_id": "tGGV0zggO6g",
+    "youtube_url": "https://youtube.com/shorts/tGGV0zggO6g"
+  },
+  "audio_mix": {
+    "source_under_vo_db": -18
+  },
+  "topics": [
+    {
+      "topic": "Margot lied for Harry Potter glasses",
+      "expect_tags": [
+        "Margot Robbie",
+        "glasses",
+        "Harry Potter book"
+      ],
+      "forbid_tags": [],
+      "clips": [
+        "source 0:57 confession",
+        "source 0:26 childhood photo"
+      ]
+    }
+  ],
+  "recognizability": {
+    "instantly_recognizable": true,
+    "route": "face"
+  }
+}
