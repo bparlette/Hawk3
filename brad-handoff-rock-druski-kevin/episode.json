@@ -1,0 +1,710 @@
+{
+  "episode_id": "away-fresh-2026-12-27-0700-rock-druski-kevin",
+  "channel": "aidiaries",
+  "slot": "07:00",
+  "format_id": "core",
+  "voice": "avocado_v2:melody",
+  "real_footage_only": true,
+  "ai_generated_scene": false,
+  "ai_disclosure": "NO",
+  "date_is_hook": false,
+  "made_for_kids": false,
+  "rules_read_full": true,
+  "rules_read_files": [
+    "~/memory/topics/aidiaries-operation.md",
+    "viralpress/PIPELINE.md top rules",
+    "viralpress/PAST-LEARNINGS.md",
+    "tools/gates/rules.json"
+  ],
+  "visuals_lead": {
+    "sound_off_pass": true,
+    "why_mesmerizing": "Muted first 2s: Druski close-up gesturing into Rock close-up in red shades on gold throne; duo laughter, contestant reaction and height payoff keep faces large and moving throughout."
+  },
+  "thumbnail": {
+    "subject": "The Rock",
+    "scene": "Coulda Been Records Hollywood auditions, Rock close-up on gold throne at source 932s",
+    "instant_recognition": "The Rock huge in red shades fills frame; headline TALLER THAN KEVIN HART names the joke viewer wants to hear him say.",
+    "subject_bbox": [
+      0.08,
+      0.08,
+      0.92,
+      0.58
+    ],
+    "eyes_y_frac": 0.28,
+    "safe_zone_center60": true,
+    "headline_bbox": [
+      0.04,
+      0.58,
+      0.96,
+      0.78
+    ],
+    "headline": "TALLER THAN KEVIN HART",
+    "accent_words": [
+      "KEVIN",
+      "HART"
+    ],
+    "accent_is_proper_name": true,
+    "variant": "A",
+    "frame_source": "master.mp4 t=2.6s literal frame (source HgT8q2nj6Bg ~932s)",
+    "frame_timestamp_s": 932,
+    "layout": "single_scene",
+    "scene_type": "face_closeup_no_action",
+    "subjects": [
+      {
+        "name": "The Rock",
+        "bbox": [
+          0.08,
+          0.08,
+          0.92,
+          0.58
+        ],
+        "fully_in_frame": true
+      }
+    ],
+    "action_objects": [],
+    "verify_sheet_bbox_checked": true,
+    "style": {
+      "system": "aidiaries-thumb-v3-bigblock",
+      "font": "Noto Sans Display Condensed Bold",
+      "align": "left",
+      "band": "center_safe_headline",
+      "logo_bug": false,
+      "lines": 2,
+      "dash": false,
+      "headline_blocks": false,
+      "pill_count": 0,
+      "anchor": "center_safe_zone"
+    }
+  },
+  "caption": {
+    "panel_y_frac": [
+      0.0,
+      1.0
+    ],
+    "caption_y_frac": [
+      0.89,
+      0.96
+    ]
+  },
+  "footage_payoff": {
+    "footage_type": "payoff",
+    "mrbeast_trailer": false,
+    "has_payoff_clip": true,
+    "payoff_fact": "Jumanji little people question started it",
+    "payoff_evidence": "https://www.youtube.com/watch?v=HgT8q2nj6Bg&t=938s height exchange 938.9-942.4s",
+    "sources": [
+      {
+        "url_or_file": "https://www.youtube.com/watch?v=HgT8q2nj6Bg",
+        "width": 1920,
+        "height": 1080,
+        "bitrate_mbps": 4.7,
+        "upscale_factor": 1.78,
+        "crop_width_px": 608,
+        "panel_width_px": 1080,
+        "already_vertical": false,
+        "manufactured_zoom": false,
+        "reduced_panel": false
+      }
+    ]
+  },
+  "storytelling": {
+    "energy": "barstool_buddy_straight_story",
+    "opening_line": "The Rock dragged Kevin Hart into this.",
+    "opening_type": "verdict-first",
+    "recent_openings_checked": [
+      "Johnny Knoxville broke it. Then came the catheter.",
+      "Seth Rogen's tiger came from a stripper.",
+      "Keanu's bone was showing."
+    ],
+    "unique_opening": "Names Rock dragging Kevin in, unlike recent injury/animal openings; raw Jumanji/Kevin line lands by 5s.",
+    "story_angle": "Kevin Hart catches a height stray in a room he is not in, from his own duo partner.",
+    "structure_beats": [
+      "Jumanji/Kevin hook",
+      "It doesn't matter flashback",
+      "4-foot taller-than-Kevin payoff",
+      "laughter loop statement ending"
+    ],
+    "current_news_connection": "Episode premiered Christmas Day Dec 25 2026, 6.05M views by Dec 27 04:58 ET.",
+    "current_slang_terms": [
+      "dragged Kevin Hart into this",
+      "already clearing Kevin Hart"
+    ],
+    "rage_bait_verdict": "Already clearing Kevin Hart."
+  },
+  "narration": {
+    "mode": "clips_speak",
+    "personality": "barstool_buddy",
+    "voice_speed": 98,
+    "vo_seconds": 5.4,
+    "raw_audio_seconds": 19.9,
+    "ending_question": false,
+    "ending_type": "statement",
+    "caption_narration": false,
+    "story_people_want": "Rock roasting Kevin Hart's height to a 4-foot contestant while Druski loses it."
+  },
+  "on_screen_text": {
+    "burned_english_words": false,
+    "graphics": "numbers_icons_only",
+    "source_native_allowlist": [],
+    "ocr_checked": false,
+    "ocr_note": "tesseract not installed on box; visual verify-sheet check done, no burned words in chosen windows, lower-third cropped out"
+  },
+  "post_publish": {
+    "no_delete_slow_short": true,
+    "min_hours_before_flop_verdict": 24,
+    "review_at_hours": 24,
+    "review_metrics": [
+      "stayed_to_watch_vvs",
+      "average_percent_viewed_apv"
+    ],
+    "delete_only_reasons": [
+      "defect",
+      "policy",
+      "copyright_claim",
+      "dead_feed_24_48h_under_50_shown"
+    ],
+    "reupload_exact_file": false
+  },
+  "style": {
+    "personality": "barstool_buddy",
+    "voice": "avocado_v2:melody",
+    "voice_speed": 98,
+    "ending_type": "statement"
+  },
+  "audio_mix": {
+    "source_under_vo_db": -18.4,
+    "measured": true,
+    "note": "source volume=0.12 during VO segments, full volume raw elsewhere, loudnorm I=-14"
+  },
+  "localization": {
+    "auto_dub_enabled": true,
+    "dub_languages": [
+      "es-419",
+      "hi",
+      "pt-BR"
+    ],
+    "languages": {
+      "es-419": {
+        "title": "The Rock le dijo que ya es m\u00e1s alta que Kevin Hart",
+        "description": "The Rock fue coanfitri\u00f3n en las audiciones de Hollywood de Coulda Been Records de Druski y Kevin Hart recibi\u00f3 el golpe. A una concursante de 4 pies le dijeron que ya es m\u00e1s alta que Kevin.\n\nVer m\u00e1s: https://www.youtube.com/@AiDiariesDaily/shorts"
+      },
+      "hi": {
+        "title": "\u0926 \u0930\u0949\u0915 \u0928\u0947 \u0909\u0938\u0938\u0947 \u0915\u0939\u093e \u0915\u093f \u0935\u0939 \u092a\u0939\u0932\u0947 \u0938\u0947 \u0939\u0940 \u0915\u0947\u0935\u093f\u0928 \u0939\u093e\u0930\u094d\u091f \u0938\u0947 \u0932\u0902\u092c\u0940 \u0939\u0948",
+        "description": "\u0926 \u0930\u0949\u0915 \u0928\u0947 \u0921\u094d\u0930\u0941\u0938\u094d\u0915\u0940 \u0915\u0947 \u0915\u0941\u0921\u093e \u092c\u0940\u0928 \u0930\u093f\u0915\u0949\u0930\u094d\u0921\u094d\u0938 \u0939\u0949\u0932\u0940\u0935\u0941\u0921 \u0911\u0921\u093f\u0936\u0928 \u0915\u0940 \u0938\u0939-\u092e\u0947\u091c\u092c\u093e\u0928\u0940 \u0915\u0940 \u0914\u0930 \u0915\u0947\u0935\u093f\u0928 \u0939\u093e\u0930\u094d\u091f \u092a\u0930 \u0924\u0902\u091c \u0915\u0938\u093e \u0917\u092f\u093e\u0964 4 \u092b\u0941\u091f \u0915\u0940 \u092a\u094d\u0930\u0924\u093f\u092f\u094b\u0917\u0940 \u0938\u0947 \u0915\u0939\u093e \u0917\u092f\u093e \u0915\u093f \u0935\u0939 \u092a\u0939\u0932\u0947 \u0938\u0947 \u0939\u0940 \u0915\u0947\u0935\u093f\u0928 \u0938\u0947 \u0932\u0902\u092c\u0940 \u0939\u0948\u0964\n\n\u0914\u0930 \u0926\u0947\u0916\u0947\u0902: https://www.youtube.com/@AiDiariesDaily/shorts"
+      },
+      "pt-BR": {
+        "title": "The Rock disse que ela j\u00e1 \u00e9 mais alta que Kevin Hart",
+        "description": "The Rock coapresentou as audi\u00e7\u00f5es de Hollywood do Coulda Been Records do Druski e Kevin Hart levou a indireta. Uma participante de 4 p\u00e9s ouviu que j\u00e1 \u00e9 mais alta que Kevin.\n\nVeja mais: https://www.youtube.com/@AiDiariesDaily/shorts"
+      }
+    },
+    "studio_toggle_verified": false,
+    "studio_verified_at": "",
+    "studio_toggle_pending_pin_job": true,
+    "pin_job_dub_check": true,
+    "manual_dub_reviewed": false,
+    "reviewed_at": "",
+    "dub_review_pending_pin_job": true
+  },
+  "framing": {
+    "mode": "hart_talk_full_height_pan",
+    "source_width_px": 1920,
+    "source_height_px": 1080,
+    "clean_source": true,
+    "verify_frames": "start_mid_end"
+  },
+  "primary_surface": "youtube",
+  "youtube_publish": true,
+  "surfaces": [
+    "youtube",
+    "facebook",
+    "tiktok"
+  ],
+  "length_reason": "",
+  "hook": {
+    "hook_3s": "Druski/Rock close-ups, Jumanji little-people question, Kevin named by 5s",
+    "beat_7s": "We got Kevin plus duo laughter",
+    "phrase": "The Rock dragged Kevin Hart into this.",
+    "peak_moment": "Rock tells 4-foot contestant she is already taller than Kevin, Druski laughing",
+    "after_hook_structure": "flashback_to_start",
+    "after_hook_note": "After Kevin hook, flash back to It doesn't matter audition beat, then height payoff and laughter loop."
+  },
+  "daily_index": 1,
+  "merge_with": "",
+  "cast": [
+    "The Rock",
+    "Druski",
+    "Kevin Hart"
+  ],
+  "segments": [
+    {
+      "is_peak_moment": true,
+      "entertainment_score": 9,
+      "start_s": 0,
+      "end_s": 2.2,
+      "audio_mode": "vo_over_raw",
+      "vo_text": "The Rock dragged Kevin Hart into this.",
+      "named_people": [
+        "The Rock",
+        "Kevin Hart",
+        "Druski"
+      ],
+      "on_screen_people": [
+        "Druski"
+      ],
+      "framing": "face_close",
+      "subject_bbox": [
+        0.15,
+        0.05,
+        0.9,
+        0.6
+      ],
+      "subject_count": 1,
+      "event_match": true,
+      "layout": "single_scene",
+      "bbox_checked": true,
+      "subjects": [
+        {
+          "name": "Druski",
+          "bbox": [
+            0.15,
+            0.05,
+            0.9,
+            0.6
+          ],
+          "fully_in_frame": true
+        }
+      ],
+      "action_objects": []
+    },
+    {
+      "entertainment_score": 8,
+      "start_s": 2.2,
+      "end_s": 4.6,
+      "audio_mode": "vo_over_raw",
+      "vo_text": "The Rock dragged Kevin Hart into this.",
+      "named_people": [
+        "The Rock"
+      ],
+      "on_screen_people": [
+        "The Rock"
+      ],
+      "framing": "face_close",
+      "subject_bbox": [
+        0.1,
+        0.05,
+        0.9,
+        0.65
+      ],
+      "subject_count": 1,
+      "event_match": true,
+      "layout": "single_scene",
+      "bbox_checked": true,
+      "subjects": [
+        {
+          "name": "The Rock",
+          "bbox": [
+            0.1,
+            0.05,
+            0.9,
+            0.65
+          ],
+          "fully_in_frame": true
+        }
+      ],
+      "action_objects": []
+    },
+    {
+      "entertainment_score": 8,
+      "start_s": 4.6,
+      "end_s": 9.2,
+      "audio_mode": "raw",
+      "named_people": [
+        "The Rock",
+        "Druski",
+        "Kevin Hart"
+      ],
+      "on_screen_people": [
+        "The Rock",
+        "Druski"
+      ],
+      "framing": "both_people_wide",
+      "subject_bbox": [
+        0.05,
+        0.25,
+        0.95,
+        0.65
+      ],
+      "subject_count": 2,
+      "event_match": true,
+      "layout": "single_scene",
+      "bbox_checked": true,
+      "subjects": [
+        {
+          "name": "The Rock",
+          "bbox": [
+            0.05,
+            0.3,
+            0.45,
+            0.65
+          ],
+          "fully_in_frame": true
+        },
+        {
+          "name": "Druski",
+          "bbox": [
+            0.6,
+            0.3,
+            0.95,
+            0.65
+          ],
+          "fully_in_frame": true
+        }
+      ],
+      "action_objects": []
+    },
+    {
+      "entertainment_score": 8,
+      "start_s": 9.2,
+      "end_s": 14.1,
+      "audio_mode": "raw",
+      "named_people": [
+        "The Rock"
+      ],
+      "on_screen_people": [
+        "The Rock"
+      ],
+      "framing": "face_close",
+      "subject_bbox": [
+        0.1,
+        0.1,
+        0.9,
+        0.7
+      ],
+      "subject_count": 1,
+      "event_match": true,
+      "layout": "single_scene",
+      "bbox_checked": true,
+      "subjects": [
+        {
+          "name": "The Rock",
+          "bbox": [
+            0.1,
+            0.1,
+            0.9,
+            0.7
+          ],
+          "fully_in_frame": true
+        }
+      ],
+      "action_objects": []
+    },
+    {
+      "entertainment_score": 8,
+      "start_s": 14.1,
+      "end_s": 17.9,
+      "audio_mode": "raw",
+      "named_people": [
+        "The Rock"
+      ],
+      "on_screen_people": [
+        "The Rock"
+      ],
+      "framing": "face_close",
+      "subject_bbox": [
+        0.15,
+        0.1,
+        0.85,
+        0.7
+      ],
+      "subject_count": 1,
+      "event_match": true,
+      "layout": "single_scene",
+      "bbox_checked": true,
+      "subjects": [
+        {
+          "name": "The Rock",
+          "bbox": [
+            0.15,
+            0.1,
+            0.85,
+            0.7
+          ],
+          "fully_in_frame": true
+        }
+      ],
+      "action_objects": []
+    },
+    {
+      "entertainment_score": 8,
+      "start_s": 17.9,
+      "end_s": 19.2,
+      "audio_mode": "raw",
+      "named_people": [],
+      "on_screen_people": [
+        "contestant"
+      ],
+      "framing": "face_close",
+      "subject_bbox": [
+        0.1,
+        0.15,
+        0.9,
+        0.7
+      ],
+      "subject_count": 1,
+      "event_match": true,
+      "layout": "single_scene",
+      "bbox_checked": true,
+      "subjects": [
+        {
+          "name": "contestant",
+          "bbox": [
+            0.1,
+            0.15,
+            0.9,
+            0.7
+          ],
+          "fully_in_frame": true
+        }
+      ],
+      "action_objects": []
+    },
+    {
+      "entertainment_score": 8,
+      "start_s": 19.2,
+      "end_s": 22.7,
+      "audio_mode": "raw",
+      "named_people": [
+        "The Rock",
+        "Druski",
+        "Kevin Hart"
+      ],
+      "on_screen_people": [
+        "The Rock",
+        "Druski"
+      ],
+      "framing": "both_people_wide",
+      "subject_bbox": [
+        0.05,
+        0.25,
+        0.95,
+        0.65
+      ],
+      "subject_count": 2,
+      "event_match": true,
+      "layout": "single_scene",
+      "bbox_checked": true,
+      "subjects": [
+        {
+          "name": "The Rock",
+          "bbox": [
+            0.05,
+            0.3,
+            0.45,
+            0.65
+          ],
+          "fully_in_frame": true
+        },
+        {
+          "name": "Druski",
+          "bbox": [
+            0.6,
+            0.3,
+            0.95,
+            0.65
+          ],
+          "fully_in_frame": true
+        }
+      ],
+      "action_objects": []
+    },
+    {
+      "entertainment_score": 8,
+      "start_s": 22.7,
+      "end_s": 25.3,
+      "audio_mode": "vo_over_raw",
+      "vo_text": "Already clearing Kevin Hart.",
+      "named_people": [
+        "Kevin Hart",
+        "The Rock",
+        "Druski"
+      ],
+      "on_screen_people": [
+        "The Rock",
+        "Druski"
+      ],
+      "framing": "both_people_wide",
+      "subject_bbox": [
+        0.05,
+        0.25,
+        0.95,
+        0.65
+      ],
+      "subject_count": 2,
+      "event_match": true,
+      "layout": "single_scene",
+      "bbox_checked": true,
+      "subjects": [
+        {
+          "name": "The Rock",
+          "bbox": [
+            0.05,
+            0.3,
+            0.45,
+            0.65
+          ],
+          "fully_in_frame": true
+        },
+        {
+          "name": "Druski",
+          "bbox": [
+            0.6,
+            0.3,
+            0.95,
+            0.65
+          ],
+          "fully_in_frame": true
+        }
+      ],
+      "action_objects": []
+    }
+  ],
+  "verify_sheet": {
+    "viewed": true,
+    "includes_first_3s": true,
+    "includes_transition": true,
+    "includes_second_half": true
+  },
+  "transitions": [
+    {
+      "at_s": 4.6,
+      "frame_by_frame_checked": true,
+      "black_frames": 0,
+      "freeze_frames": 0,
+      "av_offset_frames": 0
+    },
+    {
+      "at_s": 9.2,
+      "frame_by_frame_checked": true,
+      "black_frames": 0,
+      "freeze_frames": 0,
+      "av_offset_frames": 0
+    },
+    {
+      "at_s": 17.9,
+      "frame_by_frame_checked": true,
+      "black_frames": 0,
+      "freeze_frames": 0,
+      "av_offset_frames": 0
+    }
+  ],
+  "pick_record": {
+    "decided_at": "2026-12-27T04:55:00-05:00",
+    "pick_moment": "The Rock guest-hosting Druski Coulda Been Records Hollywood, taller-than-Kevin height beat",
+    "visual_score": 7,
+    "tiktok_influence": "Pick decided by parent from hourly trending log and SEScoops; no fresh Brad/Moth TikTok reads taken in this production run - honest gap, not fabricated.",
+    "past_learnings_cited": [
+      "tiktok-depth-not-topics",
+      "trailer-payoff-not-premise",
+      "viralshooter-hourly-velocity",
+      "clipshort-us-48h-outlier-30d",
+      "external-boards-hourly",
+      "groupchat-youtube-unfrozen",
+      "visuals-before-velocity",
+      "style-separation-gc-pardon-aidiaries-barstool",
+      "less-explaining-clips-speak-no-ending-questions",
+      "no-burned-english-words-global",
+      "no-delete-slow-short"
+    ],
+    "visual_first": {
+      "chosen_visual_score": 7,
+      "eligible_runner_up_visual_score": null,
+      "sound_off_pass": true,
+      "boring_footage": false,
+      "rank_basis": "visual_score>velocity>search",
+      "comparison": "Duo banter with huge Rock/Druski faces and laughter beats; visual 7 verified Dec 26 log per parent brief."
+    },
+    "velocity_evidence": {
+      "source_url": "https://www.youtube.com/watch?v=HgT8q2nj6Bg",
+      "views_2026_12_26_0913_et": 3720000,
+      "views_2026_12_27_0458_et": 6051002,
+      "views_per_hour_between_reads": 118025,
+      "note": "1.8M by Fri night Dec 25 per SEScoops (parent brief); current velocity computed from two timestamped reads, not lifetime alone."
+    },
+    "tiktok_reads": []
+  },
+  "search_terms": [
+    "The Rock Druski Coulda Been Records",
+    "taller than Kevin Hart"
+  ],
+  "packaging_variant": "A",
+  "token_budget": {
+    "stage": "build",
+    "context_tokens": 50000,
+    "tier": "big",
+    "big_reason": "pick already decided; beat isolation, crop and gate judgment"
+  },
+  "rights": {
+    "arena": "Druski official YouTube, Content ID possible, not on Warner/NBC hold list",
+    "offlist_cherie_yes_date": ""
+  },
+  "recognizability": {
+    "instantly_recognizable": true,
+    "route": "face"
+  },
+  "funnel": {
+    "statement_pin_text": "Kevin Hart caught a stray at four feet and he was not even in the room. Drop the exact reaction GIF this moment deserves.",
+    "related_video_id": "6awmQSajj44",
+    "related_video_live_before_publish": false,
+    "verbal_bridge_s": 0,
+    "related_video": {
+      "video_id": "6awmQSajj44",
+      "title": "Hart/Rock long (parent-supplied)",
+      "is_longform": true,
+      "duration_s": 180,
+      "duration_note": "duration>=180 per parent brief, parent to verify in Studio"
+    }
+  },
+  "topics": [
+    {
+      "topic": "The Rock taller than Kevin Hart height joke",
+      "expect_tags": [
+        "rock",
+        "druski",
+        "kevin"
+      ],
+      "forbid_tags": [
+        "warner",
+        "nbc",
+        "snl"
+      ]
+    }
+  ],
+  "publish": {
+    "channel": "aidiaries",
+    "channel_id": "UCP_WY99nEsutFnaLGyfsKxA",
+    "handle": "@AiDiariesDaily",
+    "title": "The Rock Told Her She's Already Taller Than Kevin Hart",
+    "description": "The Rock guest-hosted Druski's Coulda Been Records Hollywood auditions and Kevin Hart caught the stray. A 4-foot contestant got told she's already taller than Kevin.\n\nWatch more: https://www.youtube.com/@AiDiariesDaily/shorts\n\n#TheRock #Druski #KevinHart",
+    "tags": [
+      "The Rock",
+      "Druski",
+      "Kevin Hart",
+      "Coulda Been Records",
+      "Dwayne Johnson"
+    ],
+    "category_id": "24",
+    "language": "en",
+    "privacy": "public",
+    "publish_at": "2026-12-27T12:00:00Z",
+    "media_path": "master.mp4",
+    "thumbnail": "thumbnail.png",
+    "made_for_kids": false,
+    "comments_on": true,
+    "playlist": "Going Viral",
+    "first_comment": "Kevin Hart caught a stray at four feet and he was not even in the room. Drop the exact reaction GIF this moment deserves.",
+    "related_video_id": "6awmQSajj44",
+    "ai_disclosure": "NO",
+    "youtube_video_id": "VWuxvkAUvMo",
+    "youtube_url": "https://youtube.com/shorts/VWuxvkAUvMo"
+  }
+}
