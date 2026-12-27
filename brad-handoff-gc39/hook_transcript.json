@@ -1,0 +1,42 @@
+{
+ "master_sha256": "2844bebb154d97c838d0ef84b5734e7caffbe13b9469763cbcb47459b3a9b890",
+ "model": "small",
+ "window_s": 3.5,
+ "words": [
+  {
+   "word": "Jack",
+   "start": 0.0,
+   "end": 0.4
+  },
+  {
+   "word": "Black's",
+   "start": 0.4,
+   "end": 0.88
+  },
+  {
+   "word": "mom",
+   "start": 0.88,
+   "end": 1.18
+  },
+  {
+   "word": "helped",
+   "start": 1.18,
+   "end": 1.54
+  },
+  {
+   "word": "save",
+   "start": 1.54,
+   "end": 2.0
+  },
+  {
+   "word": "Apollo",
+   "start": 2.0,
+   "end": 2.56
+  },
+  {
+   "word": "13?",
+   "start": 2.56,
+   "end": 3.14
+  }
+ ]
+}

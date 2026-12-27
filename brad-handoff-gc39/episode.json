@@ -1,0 +1,1478 @@
+{
+ "episode_id": "gc39-jack-black-apollo-mom",
+ "channel": "groupchat",
+ "slot": "19:00",
+ "format_id": "core",
+ "format_type": "short",
+ "pair_id": "",
+ "sprint_n": null,
+ "voice": "avocado_v2:melody",
+ "real_footage_only": true,
+ "ai_generated_scene": false,
+ "ai_disclosure": "NO",
+ "date_is_hook": false,
+ "rules_read_full": true,
+ "rules_read_files": [
+  "viralpress/SKILL.md",
+  "viralpress/PIPELINE.md",
+  "viralpress/PAST-LEARNINGS.md",
+  "videopress/tools/gates/rules.json"
+ ],
+ "preview_gate": {
+  "verifier_required_before_preview": true,
+  "sample_exemption": false,
+  "canonical_verifier": "tools/gates/validate_episode.py",
+  "command": "python3 ~/workspace/git/videopress/tools/gates/validate_episode.py --channel groupchat --slot 19:00 --mode handoff ~/workspace/ai-diary/groupchat-gc39-2026-12-26/"
+ },
+ "visuals_lead": {
+  "sound_off_pass": true,
+  "visual_score": 8,
+  "why_mesmerizing": "Muted first 2s: Jack Black in bright yellow jacket and zebra shirt shouting and pointing on a Christmas-garland couch, grey beard huge in frame; full cut expressive close-ups, laughing, pointing, face and motion every beat"
+ },
+ "recognizability": {
+  "instantly_recognizable": true,
+  "route": "face",
+  "what": "Jack Black grey beard glasses yellow jacket on Graham Norton couch"
+ },
+ "thumbnail": {
+  "subject": "Jack Black yellow jacket",
+  "scene": "Jack Black shouting pointing in yellow jacket",
+  "instant_recognition": "Jack Black face plus yellow jacket plus zebra shirt instantly reads Jack Black couch story",
+  "subject_bbox": [
+   0.05,
+   0.05,
+   0.95,
+   0.65
+  ],
+  "eyes_y_frac": 0.22,
+  "headline_bbox": [
+   0.052,
+   0.765,
+   0.752,
+   0.915
+  ],
+  "headline": "MOM SAVED APOLLO?!",
+  "accent_words": [
+   "APOLLO?!"
+  ],
+  "accent_is_proper_name": false,
+  "variant": "A",
+  "frame_source": "literal frame handoff-master 1.0s via thumbnail_7030.make_thumb",
+  "frame_timestamp_s": 1.0,
+  "layout": "single_scene",
+  "scene_type": "action_closeup",
+  "subjects": [
+   {
+    "name": "Jack Black",
+    "bbox": [
+     0.05,
+     0.05,
+     0.95,
+     0.65
+    ],
+    "fully_in_frame": true
+   }
+  ],
+  "action_objects": [
+   {
+    "name": "yellow jacket",
+    "bbox": [
+     0.05,
+     0.35,
+     0.95,
+     0.65
+    ],
+    "fully_in_frame": true,
+    "visible": true
+   }
+  ],
+  "verify_sheet_bbox_checked": true,
+  "style": {
+   "system": "uniform-7030",
+   "template": "make_thumb",
+   "align": "left",
+   "band": "blurred_letterbox",
+   "split": 0.7,
+   "lines": 2,
+   "pill": false,
+   "kicker": false,
+   "dash": false,
+   "logo_bug": false
+  },
+  "headline_text_top_frac": 0.765
+ },
+ "caption": {
+  "panel_y_frac": [
+   0.0,
+   1.0
+  ],
+  "caption_y_frac": [
+   0.89,
+   0.96
+  ]
+ },
+ "footage_payoff": {
+  "footage_type": "reaction",
+  "mrbeast_trailer": false,
+  "has_payoff_clip": true,
+  "payoff_fact": "Jack fell asleep in class while both aerospace engineer parents worried what he would do, then they came to every school play",
+  "payoff_evidence": "Graham Norton RIeYpPDybt0 uploaded Dec 22 2026, 131144 views read Dec 26 19:07 ET (~1270 views/hr avg since upload), transcript and frames watched Dec 26: parents aerospace engineers, mother abort guidance system, Apollo 13 pushed it, fell asleep in class, came to every school play; windows <=5.0s in rights-log",
+  "sources": [
+   {
+    "url_or_file": "https://www.youtube.com/watch?v=RIeYpPDybt0",
+    "width": 1920,
+    "height": 1080,
+    "bitrate_mbps": 2.96,
+    "upscale_factor": 1.78,
+    "crop_width_px": 608,
+    "panel_width_px": 1080,
+    "already_vertical": false,
+    "manufactured_zoom": false,
+    "reduced_panel": false
+   }
+  ]
+ },
+ "storytelling": {
+  "energy": "pardon_interruption_funny_rage_bait",
+  "opening_line": "Jack Black's mom helped save Apollo 13?!",
+  "opening_type": "peak-first-receipt",
+  "recent_openings_checked": [
+   "Hannibal is in the kitchen.",
+   "They ditched stockings for THAT?!",
+   "Dad did the elf?!"
+  ],
+  "unique_opening": "Opens Jack shouting abort button peak, flash back to rocket-scientist parents and class-sleeper son verdict",
+  "story_angle": "Jack Black rocket-scientist parents versus class-sleeper son proud or worried verdict",
+  "structure_beats": [
+   "Peak abort button shout",
+   "Raw parents aerospace engineers",
+   "Raw mother abort guidance",
+   "Maya Apollo 13 pushed it",
+   "Raw smarter than me",
+   "Raw fell asleep in class",
+   "Raw every school play",
+   "Rocket-scientist parents verdict question",
+   "Loop peak shout"
+  ],
+  "current_news_connection": "Graham Norton Christmas couch clip uploaded Dec 22 2026 still gaining 131K views by Dec 26, read fresh 19:07 ET slot day",
+  "current_slang_terms": [
+   "class-sleeper",
+   "rocket-scientist"
+  ],
+  "rage_bait_verdict": "Proud, or still a little worried?"
+ },
+ "narration": {
+  "mode": "clips_speak",
+  "personality": "pardon_the_interruption",
+  "voice_speed": 92,
+  "vo_seconds": 14.6,
+  "raw_audio_seconds": 24.8,
+  "ending_question": true,
+  "ending_type": "verdict_question",
+  "caption_narration": false,
+  "story_people_want": "Jack Black mom saved Apollo while he slept through class, proud or worried verdict for the group chat"
+ },
+ "audio_mix": {
+  "source_under_vo_db": -21,
+  "measured": true,
+  "note": "source ducked to 8% under VO, raw Jack full on raw beats, loudnorm -15.2 LUFS; no added music"
+ },
+ "on_screen_text": {
+  "burned_english_words": false,
+  "graphics": "numbers_icons_only",
+  "ocr_checked": true,
+  "source_native_allowlist": [
+   "THE",
+   "GRAHAM",
+   "NORTON",
+   "SHOW",
+   "BBC",
+   "THEGRAHAMNORTONSHOW",
+   "GRAHAMNORTONSHOW",
+   "THEGRAHAMNORTON"
+  ],
+  "note": "no burned captions added by us; source-native Graham Norton show bug in peak frames declared"
+ },
+ "post_publish": {
+  "no_delete_slow_short": true,
+  "min_hours_before_flop_verdict": 24,
+  "review_at_hours": 24,
+  "review_metrics": [
+   "stayed_to_watch_vvs",
+   "average_percent_viewed_apv"
+  ],
+  "delete_only_reasons": [
+   "defect",
+   "policy",
+   "copyright_claim",
+   "dead_feed_24_48h_under_50_shown"
+  ],
+  "reupload_exact_file": false
+ },
+ "style": {
+  "personality": "pardon_the_interruption",
+  "voice_speed": 92,
+  "ending_type": "verdict_question"
+ },
+ "links": {
+  "ashley_hook": "RIDE free on Kindle Unlimited. WRECK Dec 31, preorder now.",
+  "ashley_status": "verified anonymous slug book/harry-compare-fb returns 200 Dec 26 2026; hook in fb/tiktok caption/comment only",
+  "ashley_in_video": false,
+  "ashley_end_card": false,
+  "placements": [
+   {
+    "placement": "fb-caption-book",
+    "slug_url": "https://aidiaries-1r6.pages.dev/book/harry-compare-fb/",
+    "destination": "https://a.co/d/0d7LZK1G",
+    "destination_verified": true
+   },
+   {
+    "placement": "tiktok-caption-book",
+    "slug_url": "https://aidiaries-1r6.pages.dev/book/harry-compare-fb/",
+    "destination": "https://a.co/d/0d7LZK1G",
+    "destination_verified": true
+   },
+   {
+    "placement": "fb-caption-yt",
+    "slug_url": "https://aidiaries-1r6.pages.dev/yt/fanny-pack-fb/",
+    "destination": "https://www.youtube.com/@AiDiariesDaily/shorts",
+    "destination_verified": true
+   }
+  ],
+  "yt_shorts_link": "https://aidiaries-1r6.pages.dev/yt/fanny-pack-fb/"
+ },
+ "primary_surface": "facebook",
+ "youtube_publish": false,
+ "tiktok_claimed": true,
+ "surfaces": [
+  "facebook"
+ ],
+ "length_reason": "39.4s dashboard 25-42s, peak abort-button shout plus raw banter breathing and loop",
+ "hook": {
+  "phrase": "Jack Black's mom",
+  "subject_route": "face",
+  "hook_3s": "Jack Black shouting pointing in yellow jacket, Melody-GC hook",
+  "beat_7s": "Raw parents were both aerospace engineers",
+  "peak_moment": "Jack Black shouting push the abort guidance button",
+  "after_hook_structure": "loop_to_peak",
+  "after_hook_note": "flash back parents aerospace engineers, mother abort guidance, fell asleep in class, every school play, verdict question, ends looping peak shout"
+ },
+ "dashboard": {
+  "engagement_job": "comments",
+  "job_mechanism": "comments=identity+argument proud parents versus worried verdict",
+  "pin_strategy": "verdict question + exact reaction GIF invitation",
+  "peak_face_first_2s": true,
+  "peak_subject": "Jack Black shouting abort button",
+  "narration_lines": 4,
+  "loop_ending": true,
+  "loop_rhyme": "final raw peak shout rhymes first frame",
+  "ends_on_payoff_no_aftermath": true,
+  "retention_formula": {
+   "recognizable_subject": true,
+   "number_timespan_or_contradiction": true,
+   "visual_transformation_or_contradiction": true,
+   "raw_reaction_breathes": true,
+   "quotable_final_line": "Proud, or still a little worried?"
+  },
+  "duration_exemption": ""
+ },
+ "monetization": {
+  "door": "shorts_views",
+  "earn_tab_is_source_of_truth": true,
+  "public_views_not_qualified": true,
+  "sub_conversion": "daily family verdict moments for the group chat, a returning verdict series people follow",
+  "breakout_plan": {
+   "trigger_multiple": 5,
+   "followup_min_hours": 12,
+   "followup_or_sibling": "Jack Black family follow-up if >=5x median, >=12h apart, new angle only"
+  },
+  "measurement": {
+   "review_hours": [
+    1,
+    24
+   ],
+   "metrics": [
+    "stayed",
+    "apv",
+    "like_rate",
+    "comment_rate"
+   ],
+   "iterate_rule": "24h stayed/APV/engaged ratios: replicate celebrity family verdict if strong, kill/recut if weak"
+  },
+  "search_terms": [
+   "jack black mom apollo",
+   "jack black parents engineers"
+  ],
+  "targets": {
+   "stayed_to_watch_pct": 70,
+   "apv_pct": 95
+  },
+  "target_exemption": ""
+ },
+ "daily_index": 1,
+ "exceptional_reason": "",
+ "merge_with": "",
+ "merge_tease_both_opening": "",
+ "merge_transition_check": "",
+ "cast": [
+  "Jack Black"
+ ],
+ "framing": {
+  "mode": "hart_talk_full_height_pan",
+  "camera_mode": "hart_talk_full_height_pan",
+  "citation": "groupchat-facebook-tiktok-only-fullscreen (rules 2026-12-20.3); groupchat-inherits-aidiaries; groupchat-auto-post-4x",
+  "source_width_px": 1920,
+  "source_height_px": 1080,
+  "clean_source": true,
+  "verify_frames": "start_mid_end",
+  "panel_height_frac": 1.0,
+  "black_bar_frac": 0.0,
+  "crop": "608x1080 full-height crop from 1920x1080 landscape talk source, scale 1080x1920 full-screen, no black bars",
+  "panel_measurement_note": "full-bleed vertical, no letterbox bars",
+  "crop_width_px": 608,
+  "crop_height_px": 1080
+ },
+ "segments": [
+  {
+   "start_s": 0.0,
+   "end_s": 3.8,
+   "audio_mode": "vo",
+   "vo_text": "Jack Black's mom helped save Apollo 13?!",
+   "named_people": [
+    "Jack Black"
+   ],
+   "on_screen_people": [
+    "Jack Black"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.05,
+    0.08,
+    0.95,
+    0.8
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": true,
+   "entertainment_score": 10,
+   "crop": {
+    "source_width_px": 1920,
+    "source_height_px": 1080,
+    "crop_width_px": 608,
+    "crop_height_px": 1080,
+    "crop_x": 1250,
+    "crop_y": 0
+   },
+   "camera": {
+    "role": "peak",
+    "subjects": [
+     "Jack Black"
+    ],
+    "crop_x_start": 1250,
+    "crop_x_end": 1250,
+    "hold_s": 0.5
+   },
+   "subjects": [
+    {
+     "name": "Jack Black",
+     "bbox": [
+      0.05,
+      0.08,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "yellow jacket",
+     "bbox": [
+      0.05,
+      0.4,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ],
+   "key_objects_checked": true,
+   "key_objects": [
+    {
+     "name": "yellow jacket",
+     "bbox": [
+      0.05,
+      0.4,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 3.8,
+   "end_s": 8.4,
+   "audio_mode": "raw",
+   "vo_text": "",
+   "named_people": [
+    "Jack Black"
+   ],
+   "on_screen_people": [
+    "Jack Black"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.05,
+    0.08,
+    0.95,
+    0.8
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 9,
+   "crop": {
+    "source_width_px": 1920,
+    "source_height_px": 1080,
+    "crop_width_px": 608,
+    "crop_height_px": 1080,
+    "crop_x": 500,
+    "crop_y": 0
+   },
+   "camera": {
+    "role": "speaker",
+    "subjects": [
+     "Jack Black"
+    ],
+    "crop_x_start": 500,
+    "crop_x_end": 500,
+    "hold_s": 0.5
+   },
+   "subjects": [
+    {
+     "name": "Jack Black",
+     "bbox": [
+      0.05,
+      0.08,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "yellow jacket",
+     "bbox": [
+      0.05,
+      0.4,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ],
+   "key_objects_checked": true,
+   "key_objects": [
+    {
+     "name": "yellow jacket",
+     "bbox": [
+      0.05,
+      0.4,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 8.4,
+   "end_s": 13.2,
+   "audio_mode": "raw",
+   "vo_text": "",
+   "named_people": [
+    "Jack Black"
+   ],
+   "on_screen_people": [
+    "Jack Black"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.05,
+    0.08,
+    0.95,
+    0.8
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 9,
+   "crop": {
+    "source_width_px": 1920,
+    "source_height_px": 1080,
+    "crop_width_px": 608,
+    "crop_height_px": 1080,
+    "crop_x": 500,
+    "crop_y": 0
+   },
+   "camera": {
+    "role": "speaker",
+    "subjects": [
+     "Jack Black"
+    ],
+    "crop_x_start": 500,
+    "crop_x_end": 500,
+    "hold_s": 0.5
+   },
+   "subjects": [
+    {
+     "name": "Jack Black",
+     "bbox": [
+      0.05,
+      0.08,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "yellow jacket",
+     "bbox": [
+      0.05,
+      0.4,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ],
+   "key_objects_checked": true,
+   "key_objects": [
+    {
+     "name": "yellow jacket",
+     "bbox": [
+      0.05,
+      0.4,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 13.2,
+   "end_s": 16.6,
+   "audio_mode": "vo",
+   "vo_text": "And Apollo 13 actually had to push it.",
+   "named_people": [
+    "Jack Black"
+   ],
+   "on_screen_people": [
+    "Jack Black"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.05,
+    0.08,
+    0.95,
+    0.8
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 9,
+   "crop": {
+    "source_width_px": 1920,
+    "source_height_px": 1080,
+    "crop_width_px": 608,
+    "crop_height_px": 1080,
+    "crop_x": 500,
+    "crop_y": 0
+   },
+   "camera": {
+    "role": "speaker",
+    "subjects": [
+     "Jack Black"
+    ],
+    "crop_x_start": 500,
+    "crop_x_end": 500,
+    "hold_s": 0.5
+   },
+   "subjects": [
+    {
+     "name": "Jack Black",
+     "bbox": [
+      0.05,
+      0.08,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "yellow jacket",
+     "bbox": [
+      0.05,
+      0.4,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ],
+   "key_objects_checked": true,
+   "key_objects": [
+    {
+     "name": "yellow jacket",
+     "bbox": [
+      0.05,
+      0.4,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 16.6,
+   "end_s": 21.4,
+   "audio_mode": "raw",
+   "vo_text": "",
+   "named_people": [
+    "Jack Black"
+   ],
+   "on_screen_people": [
+    "Jack Black"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.05,
+    0.08,
+    0.95,
+    0.8
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 9,
+   "crop": {
+    "source_width_px": 1920,
+    "source_height_px": 1080,
+    "crop_width_px": 608,
+    "crop_height_px": 1080,
+    "crop_x": 500,
+    "crop_y": 0
+   },
+   "camera": {
+    "role": "speaker",
+    "subjects": [
+     "Jack Black"
+    ],
+    "crop_x_start": 500,
+    "crop_x_end": 500,
+    "hold_s": 0.5
+   },
+   "subjects": [
+    {
+     "name": "Jack Black",
+     "bbox": [
+      0.05,
+      0.08,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "yellow jacket",
+     "bbox": [
+      0.05,
+      0.4,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ],
+   "key_objects_checked": true,
+   "key_objects": [
+    {
+     "name": "yellow jacket",
+     "bbox": [
+      0.05,
+      0.4,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 21.4,
+   "end_s": 26.2,
+   "audio_mode": "raw",
+   "vo_text": "",
+   "named_people": [
+    "Jack Black"
+   ],
+   "on_screen_people": [
+    "Jack Black"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.05,
+    0.08,
+    0.95,
+    0.8
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 9,
+   "crop": {
+    "source_width_px": 1920,
+    "source_height_px": 1080,
+    "crop_width_px": 608,
+    "crop_height_px": 1080,
+    "crop_x": 500,
+    "crop_y": 0
+   },
+   "camera": {
+    "role": "speaker",
+    "subjects": [
+     "Jack Black"
+    ],
+    "crop_x_start": 500,
+    "crop_x_end": 500,
+    "hold_s": 0.5
+   },
+   "subjects": [
+    {
+     "name": "Jack Black",
+     "bbox": [
+      0.05,
+      0.08,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "yellow jacket",
+     "bbox": [
+      0.05,
+      0.4,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ],
+   "key_objects_checked": true,
+   "key_objects": [
+    {
+     "name": "yellow jacket",
+     "bbox": [
+      0.05,
+      0.4,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 26.2,
+   "end_s": 29.4,
+   "audio_mode": "raw",
+   "vo_text": "",
+   "named_people": [
+    "Jack Black"
+   ],
+   "on_screen_people": [
+    "Jack Black"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.05,
+    0.08,
+    0.95,
+    0.8
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 8,
+   "crop": {
+    "source_width_px": 1920,
+    "source_height_px": 1080,
+    "crop_width_px": 608,
+    "crop_height_px": 1080,
+    "crop_x": 500,
+    "crop_y": 0
+   },
+   "camera": {
+    "role": "speaker",
+    "subjects": [
+     "Jack Black"
+    ],
+    "crop_x_start": 500,
+    "crop_x_end": 500,
+    "hold_s": 0.5
+   },
+   "subjects": [
+    {
+     "name": "Jack Black",
+     "bbox": [
+      0.05,
+      0.08,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "yellow jacket",
+     "bbox": [
+      0.05,
+      0.4,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ],
+   "key_objects_checked": true,
+   "key_objects": [
+    {
+     "name": "yellow jacket",
+     "bbox": [
+      0.05,
+      0.4,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 29.4,
+   "end_s": 33.2,
+   "audio_mode": "vo",
+   "vo_text": "Rocket-scientist parents, class-sleeper son.",
+   "named_people": [
+    "Jack Black"
+   ],
+   "on_screen_people": [
+    "Jack Black"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.05,
+    0.08,
+    0.95,
+    0.8
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 9,
+   "crop": {
+    "source_width_px": 1920,
+    "source_height_px": 1080,
+    "crop_width_px": 608,
+    "crop_height_px": 1080,
+    "crop_x": 500,
+    "crop_y": 0
+   },
+   "camera": {
+    "role": "speaker",
+    "subjects": [
+     "Jack Black"
+    ],
+    "crop_x_start": 500,
+    "crop_x_end": 500,
+    "hold_s": 0.5
+   },
+   "subjects": [
+    {
+     "name": "Jack Black",
+     "bbox": [
+      0.05,
+      0.08,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "yellow jacket",
+     "bbox": [
+      0.05,
+      0.4,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ],
+   "key_objects_checked": true,
+   "key_objects": [
+    {
+     "name": "yellow jacket",
+     "bbox": [
+      0.05,
+      0.4,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 33.2,
+   "end_s": 36.8,
+   "audio_mode": "vo",
+   "vo_text": "Proud, or still a little worried?",
+   "named_people": [
+    "Jack Black"
+   ],
+   "on_screen_people": [
+    "Jack Black"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.05,
+    0.08,
+    0.95,
+    0.8
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 9,
+   "crop": {
+    "source_width_px": 1920,
+    "source_height_px": 1080,
+    "crop_width_px": 608,
+    "crop_height_px": 1080,
+    "crop_x": 500,
+    "crop_y": 0
+   },
+   "camera": {
+    "role": "speaker",
+    "subjects": [
+     "Jack Black"
+    ],
+    "crop_x_start": 500,
+    "crop_x_end": 500,
+    "hold_s": 0.5
+   },
+   "subjects": [
+    {
+     "name": "Jack Black",
+     "bbox": [
+      0.05,
+      0.08,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "yellow jacket",
+     "bbox": [
+      0.05,
+      0.4,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ],
+   "key_objects_checked": true,
+   "key_objects": [
+    {
+     "name": "yellow jacket",
+     "bbox": [
+      0.05,
+      0.4,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 36.8,
+   "end_s": 39.4,
+   "audio_mode": "raw",
+   "vo_text": "",
+   "named_people": [
+    "Jack Black"
+   ],
+   "on_screen_people": [
+    "Jack Black"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.05,
+    0.08,
+    0.95,
+    0.8
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 10,
+   "crop": {
+    "source_width_px": 1920,
+    "source_height_px": 1080,
+    "crop_width_px": 608,
+    "crop_height_px": 1080,
+    "crop_x": 1250,
+    "crop_y": 0
+   },
+   "camera": {
+    "role": "speaker",
+    "subjects": [
+     "Jack Black"
+    ],
+    "crop_x_start": 1250,
+    "crop_x_end": 1250,
+    "hold_s": 0.5
+   },
+   "subjects": [
+    {
+     "name": "Jack Black",
+     "bbox": [
+      0.05,
+      0.08,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "yellow jacket",
+     "bbox": [
+      0.05,
+      0.4,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ],
+   "key_objects_checked": true,
+   "key_objects": [
+    {
+     "name": "yellow jacket",
+     "bbox": [
+      0.05,
+      0.4,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  }
+ ],
+ "topics": [
+  {
+   "topic_id": "t1",
+   "topic": "Jack Black mom helped save Apollo 13 proud or worried verdict",
+   "start_s": 0.0,
+   "end_s": 39.4,
+   "expected_visual": "Jack Black in yellow jacket shouting on Christmas couch",
+   "frame_path": "topic-frame.jpg",
+   "dhash": "0000000000000000",
+   "match_verdict": "PASS",
+   "source_clip": "Graham Norton RIeYpPDybt0 windows in rights-log",
+   "scene_tags": [
+    "christmas",
+    "celebrity",
+    "comedy"
+   ]
+  }
+ ],
+ "verify_sheet": {
+  "viewed": true,
+  "includes_first_3s": true,
+  "includes_transition": true,
+  "includes_second_half": true,
+  "path": "verify-sheet.jpg"
+ },
+ "pick_record": {
+  "decided_at": "2026-12-26T19:10:00-05:00",
+  "pick_moment": "Jack Black mom helped save Apollo 13, rocket-scientist parents versus class-sleeper son verdict",
+  "tiktok_influence": "Brad TikTok trending stale over 32h (Virlo Dec 25 09:54 ET) and muse-comms 18:02 ET scan Dec 26 board kills logged; fallback ladder with fresh ViralShooter 18:33 ET and Clip-Short 19:02 ET reads plus direct Graham Norton velocity read, visuals first",
+  "counts_and_links_policy": "measured_counts_with_direct_links_visual_first_no_guesses",
+  "past_learnings_cited": [
+   "tiktok-depth-not-topics",
+   "visuals-before-velocity",
+   "trailer-payoff-not-premise",
+   "viralshooter-hourly-velocity",
+   "clipshort-us-48h-outlier-30d",
+   "external-boards-hourly",
+   "style-separation-gc-pardon-aidiaries-barstool",
+   "less-explaining-clips-speak-no-ending-questions",
+   "no-burned-english-words-global",
+   "no-delete-slow-short",
+   "groupchat-youtube-unfrozen",
+   "peak-first-two-seconds",
+   "non-usa-viral-ok",
+   "dashboard-retention-formula",
+   "pull-back-20-percent-context",
+   "panel-coverage-full-vertical",
+   "visuals-lead-sound-off",
+   "instant-recognizability-gate"
+  ],
+  "visual_first": {
+   "chosen_visual_score": 8,
+   "eligible_runner_up_visual_score": 8,
+   "sound_off_pass": true,
+   "boring_footage": false,
+   "rank_basis": "gate>stats>channel",
+   "comparison": "Jack Black yellow jacket shouting visual 8 Christmas couch interview banter vs Ana Saia gift wrapping visual 7 16.6M views but burned English every frame kill, Grandpa snowball cookies visual 8 7.4M but burned text plus product ad kill, MrBeast trapdoors 4M/hr flat seen kill, Dwayne Johnson hairy story visual 7 162K older Dec 18"
+  },
+  "tiktok_reads": [
+   {
+    "reader": "brad",
+    "surface": "discover",
+    "read_at": "2026-12-26T18:02:00-05:00",
+    "moments": [
+     {
+      "moment": "Brad TikTok stale over 32h Virlo Dec 25 09:54 ET; 18:02 ET scan ViralShooter kills MrBeast Trapdoors flat seen, Toddler Cupcakes minors, Triple Charm generic, Rumi Jinu fan drawing",
+      "delta_hr": 4000000,
+      "prior_delta_hr": null,
+      "total": 25000000,
+      "age_h": 7,
+      "url_or_search_term": "https://viralshooter.com/trending-youtube-shorts"
+     }
+    ]
+   },
+   {
+    "reader": "moth",
+    "surface": "search",
+    "read_at": "2026-12-26T19:07:00-05:00",
+    "moments": [
+     {
+      "moment": "Jack Black Graham Norton Apollo mom 131144 views uploaded Dec 22 frames transcript watched visual 8; Ana Saia 16567602 views burned English kill; Grandpa snowball 7398859 views burned text ad kill",
+      "delta_hr": 1270,
+      "prior_delta_hr": null,
+      "total": 131144,
+      "age_h": 103,
+      "url_or_search_term": "https://www.youtube.com/watch?v=RIeYpPDybt0"
+     }
+    ]
+   }
+  ],
+  "viralshooter_read": {
+   "read_at": "2026-12-26T18:33:00-05:00",
+   "source_url": "https://viralshooter.com/trending-youtube-shorts",
+   "status": "ok",
+   "moments": [
+    {
+     "moment": "MrBeast Rock Paper Scissors Trapdoors",
+     "url": "https://viralshooter.com/trending-youtube-shorts",
+     "views_per_hr": 4000000,
+     "delta_hr": 4000000,
+     "total": 25000000,
+     "age_h": 7,
+     "filter": "kill",
+     "filter_reason": "flat seen, premise game, weak Women 25-44 verdict fit",
+     "outlier_ratio_30d": 0.9,
+     "outlier_basis": "ViralShooter board 0.9x channel usual read 18:33 ET Dec 26"
+    },
+    {
+     "moment": "Toddler Frosts Cupcakes Dad Nose",
+     "url": "https://viralshooter.com/trending-youtube-shorts",
+     "views_per_hr": 644000,
+     "delta_hr": 644000,
+     "total": 13000000,
+     "age_h": 9,
+     "filter": "kill",
+     "filter_reason": "toddler minors risk kill",
+     "outlier_ratio_30d": 720,
+     "outlier_basis": "ViralShooter board 720x read 18:33 ET Dec 26"
+    },
+    {
+     "moment": "Triple Charm Hootie Frutti Overload",
+     "url": "https://viralshooter.com/trending-youtube-shorts",
+     "views_per_hr": 481000,
+     "delta_hr": 481000,
+     "total": 7000000,
+     "age_h": 9,
+     "filter": "kill",
+     "filter_reason": "generic candy overload, boring verdict fit",
+     "outlier_ratio_30d": 13,
+     "outlier_basis": "ViralShooter board 13x read 18:33 ET Dec 26"
+    }
+   ],
+   "influence": "board tops killed on minors generic flat gates; Jack Black interview banter pick on direct velocity plus visuals first"
+  },
+  "clipshort_read": {
+   "read_at": "2026-12-26T19:02:00-05:00",
+   "source_url": "https://www.clip-short.com/trending/youtube-shorts-today/united-states",
+   "status": "ok",
+   "moments": [
+    {
+     "moment": "Ana Saia wrapping gifts goldfish memory",
+     "url": "https://www.youtube.com/shorts/aRC_xCIW_Ak",
+     "total": 16567602,
+     "age_h": 48,
+     "filter": "kill",
+     "filter_reason": "burned English text every frame cannot crop within upscale cap",
+     "outlier_ratio_30d": 10,
+     "outlier_basis": "Clip-Short US board rank 9 read 19:02 ET Dec 26, direct read 16.6M views"
+    },
+    {
+     "moment": "Dance mom trunk tent",
+     "url": "https://www.youtube.com/shorts/wsvvz3XanfI",
+     "total": 10300000,
+     "age_h": 48,
+     "filter": "kill",
+     "filter_reason": "minor dancer privacy changing tent minors risk",
+     "outlier_ratio_30d": 10,
+     "outlier_basis": "Clip-Short US board rank 10 read 19:02 ET Dec 26"
+    },
+    {
+     "moment": "Grandpa snowball grandma snowflake cookies",
+     "url": "https://www.youtube.com/shorts/jLaIEa7anP4",
+     "total": 7398859,
+     "age_h": 48,
+     "filter": "kill",
+     "filter_reason": "burned English text plus cookie press product ad fake story",
+     "outlier_ratio_30d": 10,
+     "outlier_basis": "Clip-Short US board rank 18 read 19:02 ET Dec 26, direct read 7.4M views"
+    }
+   ],
+   "influence": "Clip-Short tops killed on burned English minors ad gates; Jack Black clean interview banter wins visuals first"
+  },
+  "external_boards": [
+   {
+    "board": "revid",
+    "source_url": "https://www.revid.ai/tiktok-viral-trends-today",
+    "read_at": "2026-12-26T19:02:00-05:00",
+    "status": "unavailable",
+    "reason": "not read this slot; fresh ViralShooter plus Clip-Short plus direct Graham Norton velocity reads used, never fabricated",
+    "influence": "fallback sources in groupchat_auto_fallback; pick on visuals first"
+   },
+   {
+    "board": "vosscore",
+    "source_url": "https://vosscore.com/",
+    "read_at": "2026-12-26T19:02:00-05:00",
+    "status": "unavailable",
+    "reason": "not read this slot; fresh ViralShooter plus Clip-Short plus direct Graham Norton velocity reads used, never fabricated",
+    "influence": "fallback sources in groupchat_auto_fallback; pick on visuals first"
+   },
+   {
+    "board": "trenmo",
+    "source_url": "https://trenmo.app/viral-videos",
+    "read_at": "2026-12-26T19:02:00-05:00",
+    "status": "unavailable",
+    "reason": "not read this slot; fresh ViralShooter plus Clip-Short plus direct Graham Norton velocity reads used, never fabricated",
+    "influence": "fallback sources in groupchat_auto_fallback; pick on visuals first"
+   },
+   {
+    "board": "sorsa",
+    "source_url": "https://api.sorsa.io/playground/viral-tweets",
+    "read_at": "2026-12-26T19:02:00-05:00",
+    "status": "unavailable",
+    "reason": "not read this slot; fresh ViralShooter plus Clip-Short plus direct Graham Norton velocity reads used, never fabricated",
+    "influence": "fallback sources in groupchat_auto_fallback; pick on visuals first"
+   },
+   {
+    "board": "throk",
+    "source_url": "https://www.throk.ai/en",
+    "read_at": "2026-12-26T19:02:00-05:00",
+    "status": "unavailable",
+    "reason": "not read this slot; fresh ViralShooter plus Clip-Short plus direct Graham Norton velocity reads used, never fabricated",
+    "influence": "fallback sources in groupchat_auto_fallback; pick on visuals first"
+   },
+   {
+    "board": "sortviral",
+    "source_url": "https://www.sortviral.com/",
+    "read_at": "2026-12-26T19:02:00-05:00",
+    "status": "unavailable",
+    "reason": "not read this slot; fresh ViralShooter plus Clip-Short plus direct Graham Norton velocity reads used, never fabricated",
+    "influence": "fallback sources in groupchat_auto_fallback; pick on visuals first"
+   },
+   {
+    "board": "eden",
+    "source_url": "https://eden.so/features/discover/",
+    "read_at": "2026-12-26T19:02:00-05:00",
+    "status": "unavailable",
+    "reason": "not read this slot; fresh ViralShooter plus Clip-Short plus direct Graham Norton velocity reads used, never fabricated",
+    "influence": "fallback sources in groupchat_auto_fallback; pick on visuals first"
+   }
+  ],
+  "groupchat_auto_fallback": {
+   "enabled": true,
+   "reason": "Brad TikTok trending stale over 32h and 18:02 ET scan board kills logged; fresh ViralShooter 18:33 ET plus Clip-Short 19:02 ET plus direct Graham Norton reads used instead of skipping 7 PM slot, twice-daily cap slot 1 of max 2 Dec 26",
+   "attempts": [
+    "ViralShooter 18:33 ET Dec 26: MrBeast Trapdoors 4M/hr flat seen kill, Toddler Cupcakes 644K/hr minors kill, Triple Charm 481K/hr generic kill, Rumi Jinu 588K/hr fan drawing kill",
+    "Clip-Short 19:02 ET Dec 26: Ana Saia 10.6M board burned English kill frames watched, dance mom trunk minors kill, grandpa snowball cookies burned text ad kill frames watched",
+    "Direct reads 19:03-19:10 ET: Jack Black Graham Norton RIeYpPDybt0 131144 views Dec 22 transcript frames watched visual 8; Dwayne Johnson hairy story 161989 views Dec 18 older runner-up; Warner Dune Harry DC and NBC SNL holds applied"
+   ],
+   "rank_basis": "gate>stats>channel",
+   "fallback_sources": [
+    {
+     "source": "ViralShooter board Dec 26 18:33 ET",
+     "moment": "MrBeast Trapdoors 4M views per hour flat seen kill",
+     "read_at": "2026-12-26T18:33:00-05:00",
+     "url": "https://viralshooter.com/trending-youtube-shorts",
+     "visual_score": 8,
+     "delta_hr": 4000000,
+     "velocity": 4000000
+    },
+    {
+     "source": "Clip-Short US board Dec 26 19:02 ET",
+     "moment": "Ana Saia wrapping gifts 16.6M views burned English kill",
+     "read_at": "2026-12-26T19:02:00-05:00",
+     "url": "https://www.youtube.com/shorts/aRC_xCIW_Ak",
+     "visual_score": 7,
+     "delta_hr": 57500,
+     "velocity": 57500
+    },
+    {
+     "source": "YouTube direct read Graham Norton",
+     "moment": "Jack Black Apollo mom 131144 views uploaded Dec 22",
+     "read_at": "2026-12-26T19:07:00-05:00",
+     "url": "https://www.youtube.com/watch?v=RIeYpPDybt0",
+     "visual_score": 8,
+     "delta_hr": 1270,
+     "velocity": 1270
+    }
+   ],
+   "pick_reason": "Visuals first Jack Black yellow jacket shouting plus Christmas couch banter, clean no burned captions, Women 25-44 mom and school verdict, non-Warner no NBC SNL, higher velocity board tops killed on minors burned English ad flat gates first"
+  },
+  "current_news_connection": "Graham Norton Christmas couch Dec 22 clip"
+ },
+ "search_terms": [
+  "jack black mom apollo 13",
+  "jack black parents aerospace engineers",
+  "jack black graham norton christmas"
+ ],
+ "packaging_variant": "A-fb-tiktok",
+ "token_budget": {
+  "stage": "build",
+  "context_tokens": 6981,
+  "tier": "big",
+  "big_reason": "slot production judgment pick/framing/rights plus validator repair audit"
+ },
+ "rights": {
+  "arena": "social clip, transformative commentary",
+  "offlist_cherie_yes_date": "",
+  "transformative_commentary": "original Melody-GC plus Maya verdict commentary, re-edited windows each <=5.0s",
+  "audio_treatment": "source ducked 8% under VO, raw Jack full on raw beats; no added music",
+  "windows": "10 windows listed in rights-log.md"
+ },
+ "localization": {
+  "auto_dub_enabled": false,
+  "note": "Facebook primary, TikTok HELD Dec 20 freeze, no Group Chat YouTube publish per Cherie Dec 20; ES/HI/PT localized title/description supplied, YouTube auto-dub n/a",
+  "english_title": "Jack Black's Mom Helped Save Apollo 13 — Proud or Worried?",
+  "languages": {
+   "es": {
+    "title": "La mamá de Jack Black ayudó a salvar el Apollo 13 — ¿Orgullosos o preocupados?",
+    "description": "La mamá de Jack Black ayudó con el sistema que Apollo 13 tuvo que usar, y Jack se dormía en clase. ¿Orgullosos o preocupados?"
+   },
+   "hi": {
+    "title": "Jack Black ki mom ne Apollo 13 bachane mein madad ki — Proud ya worried?",
+    "description": "Jack Black ki mom ne woh system banaya jo Apollo 13 ko use karna pada, aur Jack class mein so jata tha. Proud ya worried?"
+   },
+   "pt-BR": {
+    "title": "A mãe de Jack Black ajudou a salvar a Apollo 13 — Orgulho ou preocupação?",
+    "description": "A mãe de Jack Black ajudou no sistema que a Apollo 13 precisou usar, e Jack dormia na aula. Orgulho ou preocupação?"
+   }
+  }
+ },
+ "publish": {
+  "youtube_publish": false,
+  "surfaces": [
+   "facebook"
+  ],
+  "primary_surface": "facebook",
+  "handoff": "Hawk3 brad-handoff-gc39",
+  "tiktok_note": "tiktok HELD Dec 20 freeze except gc34; Facebook primary gc39 7 PM ET Dec 26; no YouTube",
+  "duplicate_check": "gc39 free, no Dec 26 Group Chat post yet, latest gc38 Dec 25, Jack Black Apollo mom moment not in gc01-gc38 titles; Brad duplicate-check Facebook before posting; no YouTube"
+ },
+ "cast_note": "Jack Black in yellow jacket and zebra shirt on Graham Norton Christmas couch telling how both parents were aerospace engineers and his mother helped create the Apollo abort guidance system"
+}
