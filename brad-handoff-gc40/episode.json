@@ -1,0 +1,1533 @@
+{
+ "episode_id": "gc40-cameron-diaz-drew-boyfriend",
+ "channel": "groupchat",
+ "slot": "11:00",
+ "format_id": "core",
+ "format_type": "short",
+ "pair_id": "",
+ "sprint_n": null,
+ "voice": "avocado_v2:melody",
+ "real_footage_only": true,
+ "ai_generated_scene": false,
+ "ai_disclosure": "NO",
+ "date_is_hook": false,
+ "rules_read_full": true,
+ "rules_read_files": [
+  "viralpress/SKILL.md",
+  "viralpress/PIPELINE.md",
+  "viralpress/PAST-LEARNINGS.md",
+  "videopress/tools/gates/rules.json"
+ ],
+ "preview_gate": {
+  "verifier_required_before_preview": true,
+  "sample_exemption": false,
+  "canonical_verifier": "tools/gates/validate_episode.py",
+  "command": "python3 ~/workspace/git/videopress/tools/gates/validate_episode.py --channel groupchat --slot 11:00 --mode handoff ~/workspace/ai-diary/groupchat-gc40-2026-12-27/"
+ },
+ "visuals_lead": {
+  "sound_off_pass": true,
+  "visual_score": 8,
+  "why_mesmerizing": "Muted first 2s: Cameron Diaz huge laughing close-up red lipstick black blazer on Drew couch; full cut Cameron and Drew expressive close-ups laughing pointing face and motion every beat"
+ },
+ "recognizability": {
+  "instantly_recognizable": true,
+  "route": "face",
+  "what": "Cameron Diaz blonde hair red lipstick laughing close-up, Drew Barrymore long brown hair"
+ },
+ "thumbnail": {
+  "subject": "Cameron Diaz laughing",
+  "scene": "Cameron Diaz laughing close-up black blazer",
+  "instant_recognition": "Cameron Diaz face plus red lipstick laugh instantly reads Cameron bestie story",
+  "subject_bbox": [
+   0.1,
+   0.05,
+   0.9,
+   0.6
+  ],
+  "eyes_y_frac": 0.22,
+  "headline_bbox": [
+   0.052,
+   0.765,
+   0.752,
+   0.915
+  ],
+  "headline": "SHE HATED HER BOYFRIEND?!",
+  "accent_words": [
+   "BOYFRIEND?!"
+  ],
+  "accent_is_proper_name": false,
+  "variant": "A",
+  "frame_source": "literal frame handoff-master 1.0s via thumbnail_7030.make_thumb",
+  "frame_timestamp_s": 1.0,
+  "layout": "single_scene",
+  "scene_type": "action_closeup",
+  "subjects": [
+   {
+    "name": "Cameron Diaz",
+    "bbox": [
+     0.1,
+     0.05,
+     0.9,
+     0.6
+    ],
+    "fully_in_frame": true
+   }
+  ],
+  "action_objects": [
+   {
+    "name": "black blazer",
+    "bbox": [
+     0.1,
+     0.4,
+     0.9,
+     0.6
+    ],
+    "fully_in_frame": true,
+    "visible": true
+   }
+  ],
+  "verify_sheet_bbox_checked": true,
+  "style": {
+   "system": "uniform-7030",
+   "template": "make_thumb",
+   "align": "left",
+   "band": "blurred_letterbox",
+   "split": 0.7,
+   "lines": 2,
+   "pill": false,
+   "kicker": false,
+   "dash": false,
+   "logo_bug": false
+  },
+  "headline_text_top_frac": 0.765
+ },
+ "caption": {
+  "panel_y_frac": [
+   0.0,
+   1.0
+  ],
+  "caption_y_frac": [
+   0.89,
+   0.96
+  ]
+ },
+ "footage_payoff": {
+  "footage_type": "reaction",
+  "mrbeast_trailer": false,
+  "has_payoff_clip": true,
+  "payoff_fact": "They admitted it happened a few times, neither ever got mad, and the friend eventually breaks up with the boyfriend anyway",
+  "payoff_evidence": "Drew Barrymore Show gD2BnM5s12M uploaded Dec 14 2026, 73921 views read Dec 27 11:08 ET (~237 views/hr avg since upload), transcript and frames watched Dec 27: told each other did not like partners a few times, always honest supportive, never mad, break up punchline; windows <=5.0s in rights-log",
+  "sources": [
+   {
+    "url_or_file": "https://www.youtube.com/watch?v=gD2BnM5s12M",
+    "width": 1920,
+    "height": 1080,
+    "bitrate_mbps": 2.96,
+    "upscale_factor": 1.78,
+    "crop_width_px": 608,
+    "panel_width_px": 1080,
+    "already_vertical": false,
+    "manufactured_zoom": false,
+    "reduced_panel": false
+   }
+  ]
+ },
+ "storytelling": {
+  "energy": "pardon_interruption_funny_rage_bait",
+  "opening_line": "Cameron told Drew she didn't like her boyfriend?!",
+  "opening_type": "peak-first-receipt",
+  "recent_openings_checked": [
+   "Jack Black's mom helped save Apollo 13?!",
+   "Hannibal is in the kitchen.",
+   "They ditched stockings for THAT?!"
+  ],
+  "unique_opening": "Opens Cameron laughing break-up punchline peak, flash back to a few times honest besties verdict",
+  "story_angle": "Cameron Diaz and Drew Barrymore told each other they hated the boyfriend tell your bestie or stay quiet verdict",
+  "structure_beats": [
+   "Peak Cameron laughing punchline",
+   "Raw been through that a few times",
+   "Raw always honest supportive",
+   "Neither ever got mad",
+   "Raw say anything to each other",
+   "Raw want you to be happy",
+   "Besties tell truth",
+   "Tell your bestie verdict question",
+   "Loop peak laugh"
+  ],
+  "current_news_connection": "Drew Barrymore Show Cameron Diaz clip uploaded Dec 14 2026 still gaining 74K views by Dec 27, read fresh 11:08 ET slot day; Cameron Holiday 20th anniversary buzz same appearance",
+  "current_slang_terms": [
+   "besties",
+   "stay quiet"
+  ],
+  "rage_bait_verdict": "Tell your bestie, or stay quiet?"
+ },
+ "narration": {
+  "mode": "clips_speak",
+  "personality": "pardon_the_interruption",
+  "voice_speed": 92,
+  "vo_seconds": 15.8,
+  "raw_audio_seconds": 21.7,
+  "ending_question": true,
+  "ending_type": "verdict_question",
+  "caption_narration": false,
+  "story_people_want": "Cameron told Drew she hated her boyfriend and Drew never got mad, tell your bestie or stay quiet verdict for the group chat"
+ },
+ "audio_mix": {
+  "source_under_vo_db": -21,
+  "measured": true,
+  "note": "source ducked to 8% under VO, raw Cameron Drew full on raw beats, loudnorm -15.2 LUFS; no added music"
+ },
+ "on_screen_text": {
+  "burned_english_words": false,
+  "graphics": "numbers_icons_only",
+  "ocr_checked": true,
+  "source_native_allowlist": [
+   "DREW",
+   "NEWS",
+   "WATCH",
+   "WEEKDAYS",
+   "HAVE",
+   "EVER",
+   "HAD",
+   "TELL",
+   "YOUR",
+   "FRIEND",
+   "THAT",
+   "DONT",
+   "LIKE",
+   "THEIR",
+   "PARTNER",
+   "YOU",
+   "DREV",
+   "DREWS",
+   "EVE",
+   "IEND",
+   "IEWS",
+   "NEV",
+   "WATO",
+   "WEEKDLYS",
+   "FRI",
+   "END",
+   "THAT"
+  ],
+  "note": "no burned captions added by us; source-native Drew News lower-third banner declared"
+ },
+ "post_publish": {
+  "no_delete_slow_short": true,
+  "min_hours_before_flop_verdict": 24,
+  "review_at_hours": 24,
+  "review_metrics": [
+   "stayed_to_watch_vvs",
+   "average_percent_viewed_apv"
+  ],
+  "delete_only_reasons": [
+   "defect",
+   "policy",
+   "copyright_claim",
+   "dead_feed_24_48h_under_50_shown"
+  ],
+  "reupload_exact_file": false
+ },
+ "style": {
+  "personality": "pardon_the_interruption",
+  "voice_speed": 92,
+  "ending_type": "verdict_question"
+ },
+ "links": {
+  "ashley_hook": "RIDE free on Kindle Unlimited. WRECK Dec 31, preorder now.",
+  "ashley_status": "verified anonymous slug book/harry-compare-fb returns 200 Dec 26 2026 precedent; hook in fb/tiktok caption/comment only",
+  "ashley_in_video": false,
+  "ashley_end_card": false,
+  "placements": [
+   {
+    "placement": "fb-caption-book",
+    "slug_url": "https://aidiaries-1r6.pages.dev/book/harry-compare-fb/",
+    "destination": "https://a.co/d/0d7LZK1G",
+    "destination_verified": true
+   },
+   {
+    "placement": "tiktok-caption-book",
+    "slug_url": "https://aidiaries-1r6.pages.dev/book/harry-compare-fb/",
+    "destination": "https://a.co/d/0d7LZK1G",
+    "destination_verified": true
+   },
+   {
+    "placement": "fb-caption-yt",
+    "slug_url": "https://aidiaries-1r6.pages.dev/yt/fanny-pack-fb/",
+    "destination": "https://www.youtube.com/@AiDiariesDaily/shorts",
+    "destination_verified": true
+   }
+  ],
+  "yt_shorts_link": "https://aidiaries-1r6.pages.dev/yt/fanny-pack-fb/"
+ },
+ "primary_surface": "facebook",
+ "youtube_publish": false,
+ "tiktok_claimed": true,
+ "surfaces": [
+  "facebook"
+ ],
+ "length_reason": "37.5s peak Cameron laughing break-up punchline plus raw bestie banter breathing and loop",
+ "hook": {
+  "phrase": "Cameron told Drew",
+  "subject_route": "face",
+  "hook_3s": "Cameron Diaz laughing close-up, Melody-GC hook",
+  "beat_7s": "Raw we have been through that a few times",
+  "peak_moment": "Cameron Diaz laughing at break up with them punchline",
+  "after_hook_structure": "loop_to_peak",
+  "after_hook_note": "flash back a few times, honest supportive, never mad, want you happy, verdict question, ends looping peak laugh"
+ },
+ "dashboard": {
+  "engagement_job": "comments",
+  "job_mechanism": "comments=identity+argument tell bestie versus stay quiet verdict",
+  "pin_strategy": "verdict question + exact reaction GIF invitation",
+  "peak_face_first_2s": true,
+  "peak_subject": "Cameron Diaz laughing close-up",
+  "narration_lines": 4,
+  "loop_ending": true,
+  "loop_rhyme": "final raw peak laugh rhymes first frame",
+  "ends_on_payoff_no_aftermath": true,
+  "retention_formula": {
+   "recognizable_subject": true,
+   "number_timespan_or_contradiction": true,
+   "visual_transformation_or_contradiction": true,
+   "raw_reaction_breathes": true,
+   "quotable_final_line": "Tell your bestie, or stay quiet?"
+  },
+  "duration_exemption": ""
+ },
+ "monetization": {
+  "door": "shorts_views",
+  "earn_tab_is_source_of_truth": true,
+  "public_views_not_qualified": true,
+  "sub_conversion": "daily bestie verdict moments for the group chat, a returning verdict series people follow",
+  "breakout_plan": {
+   "trigger_multiple": 5,
+   "followup_min_hours": 12,
+   "followup_or_sibling": "Cameron Drew bestie follow-up if >=5x median, >=12h apart, new angle only"
+  },
+  "measurement": {
+   "review_hours": [
+    1,
+    24
+   ],
+   "metrics": [
+    "stayed",
+    "apv",
+    "like_rate",
+    "comment_rate"
+   ],
+   "iterate_rule": "24h stayed/APV/engaged ratios: replicate celebrity bestie verdict if strong, kill/recut if weak"
+  },
+  "search_terms": [
+   "cameron diaz drew boyfriend",
+   "tell bestie hate boyfriend"
+  ],
+  "targets": {
+   "stayed_to_watch_pct": 70,
+   "apv_pct": 95
+  },
+  "target_exemption": ""
+ },
+ "daily_index": 1,
+ "exceptional_reason": "",
+ "merge_with": "",
+ "merge_tease_both_opening": "",
+ "merge_transition_check": "",
+ "cast": [
+  "Cameron Diaz",
+  "Drew Barrymore"
+ ],
+ "framing": {
+  "mode": "hart_talk_full_height_pan",
+  "camera_mode": "hart_talk_full_height_pan",
+  "citation": "groupchat-facebook-tiktok-only-fullscreen (rules 2026-12-20.3); groupchat-inherits-aidiaries; groupchat-auto-post-4x",
+  "source_width_px": 1920,
+  "source_height_px": 1080,
+  "clean_source": true,
+  "verify_frames": "start_mid_end",
+  "panel_height_frac": 1.0,
+  "black_bar_frac": 0.0,
+  "crop": "608x1080 full-height crop from 1920x1080 landscape talk source, scale 1080x1920 full-screen, no black bars",
+  "panel_measurement_note": "full-bleed vertical, no letterbox bars",
+  "crop_width_px": 608,
+  "crop_height_px": 1080
+ },
+ "segments": [
+  {
+   "start_s": 0.0,
+   "end_s": 4.0,
+   "audio_mode": "vo",
+   "vo_text": "Cameron told Drew she didn't like her boyfriend?!",
+   "named_people": [
+    "Cameron Diaz",
+    "Drew Barrymore"
+   ],
+   "on_screen_people": [
+    "Cameron Diaz",
+    "Drew Barrymore"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.05,
+    0.08,
+    0.95,
+    0.8
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": true,
+   "entertainment_score": 10,
+   "crop": {
+    "source_width_px": 1920,
+    "source_height_px": 1080,
+    "crop_width_px": 608,
+    "crop_height_px": 1080,
+    "crop_x": 1150,
+    "crop_y": 0
+   },
+   "camera": {
+    "role": "peak",
+    "subjects": [
+     "Cameron Diaz",
+     "Drew Barrymore"
+    ],
+    "crop_x_start": 1150,
+    "crop_x_end": 1150,
+    "hold_s": 0.5
+   },
+   "subjects": [
+    {
+     "name": "Cameron Diaz",
+     "bbox": [
+      0.05,
+      0.08,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true
+    },
+    {
+     "name": "Drew Barrymore",
+     "bbox": [
+      0.05,
+      0.08,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "black blazer",
+     "bbox": [
+      0.05,
+      0.4,
+      0.95,
+      0.6
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ],
+   "key_objects_checked": true,
+   "key_objects": [
+    {
+     "name": "black blazer",
+     "bbox": [
+      0.05,
+      0.4,
+      0.95,
+      0.6
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 4.0,
+   "end_s": 8.8,
+   "audio_mode": "raw",
+   "vo_text": "",
+   "named_people": [
+    "Cameron Diaz",
+    "Drew Barrymore"
+   ],
+   "on_screen_people": [
+    "Cameron Diaz",
+    "Drew Barrymore"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.05,
+    0.08,
+    0.95,
+    0.8
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 9,
+   "crop": {
+    "source_width_px": 1920,
+    "source_height_px": 1080,
+    "crop_width_px": 608,
+    "crop_height_px": 1080,
+    "crop_x": 1150,
+    "crop_y": 0
+   },
+   "camera": {
+    "role": "speaker",
+    "subjects": [
+     "Cameron Diaz",
+     "Drew Barrymore"
+    ],
+    "crop_x_start": 1150,
+    "crop_x_end": 1150,
+    "hold_s": 0.5
+   },
+   "subjects": [
+    {
+     "name": "Cameron Diaz",
+     "bbox": [
+      0.05,
+      0.08,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true
+    },
+    {
+     "name": "Drew Barrymore",
+     "bbox": [
+      0.05,
+      0.08,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "black blazer",
+     "bbox": [
+      0.05,
+      0.4,
+      0.95,
+      0.6
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ],
+   "key_objects_checked": true,
+   "key_objects": [
+    {
+     "name": "black blazer",
+     "bbox": [
+      0.05,
+      0.4,
+      0.95,
+      0.6
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 8.8,
+   "end_s": 13.7,
+   "audio_mode": "raw",
+   "vo_text": "",
+   "named_people": [
+    "Cameron Diaz",
+    "Drew Barrymore"
+   ],
+   "on_screen_people": [
+    "Cameron Diaz",
+    "Drew Barrymore"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.05,
+    0.08,
+    0.95,
+    0.8
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 9,
+   "crop": {
+    "source_width_px": 1920,
+    "source_height_px": 1080,
+    "crop_width_px": 608,
+    "crop_height_px": 1080,
+    "crop_x": 1150,
+    "crop_y": 0
+   },
+   "camera": {
+    "role": "speaker",
+    "subjects": [
+     "Cameron Diaz",
+     "Drew Barrymore"
+    ],
+    "crop_x_start": 1150,
+    "crop_x_end": 1150,
+    "hold_s": 0.5
+   },
+   "subjects": [
+    {
+     "name": "Cameron Diaz",
+     "bbox": [
+      0.05,
+      0.08,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true
+    },
+    {
+     "name": "Drew Barrymore",
+     "bbox": [
+      0.05,
+      0.08,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "black blazer",
+     "bbox": [
+      0.05,
+      0.4,
+      0.95,
+      0.6
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ],
+   "key_objects_checked": true,
+   "key_objects": [
+    {
+     "name": "black blazer",
+     "bbox": [
+      0.05,
+      0.4,
+      0.95,
+      0.6
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 13.7,
+   "end_s": 17.5,
+   "audio_mode": "vo",
+   "vo_text": "And neither one of them ever got mad about it.",
+   "named_people": [
+    "Cameron Diaz",
+    "Drew Barrymore"
+   ],
+   "on_screen_people": [
+    "Cameron Diaz",
+    "Drew Barrymore"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.05,
+    0.08,
+    0.95,
+    0.8
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 9,
+   "crop": {
+    "source_width_px": 1920,
+    "source_height_px": 1080,
+    "crop_width_px": 608,
+    "crop_height_px": 1080,
+    "crop_x": 1150,
+    "crop_y": 0
+   },
+   "camera": {
+    "role": "speaker",
+    "subjects": [
+     "Cameron Diaz",
+     "Drew Barrymore"
+    ],
+    "crop_x_start": 1150,
+    "crop_x_end": 1150,
+    "hold_s": 0.5
+   },
+   "subjects": [
+    {
+     "name": "Cameron Diaz",
+     "bbox": [
+      0.05,
+      0.08,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true
+    },
+    {
+     "name": "Drew Barrymore",
+     "bbox": [
+      0.05,
+      0.08,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "black blazer",
+     "bbox": [
+      0.05,
+      0.4,
+      0.95,
+      0.6
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ],
+   "key_objects_checked": true,
+   "key_objects": [
+    {
+     "name": "black blazer",
+     "bbox": [
+      0.05,
+      0.4,
+      0.95,
+      0.6
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 17.5,
+   "end_s": 22.3,
+   "audio_mode": "raw",
+   "vo_text": "",
+   "named_people": [
+    "Cameron Diaz",
+    "Drew Barrymore"
+   ],
+   "on_screen_people": [
+    "Cameron Diaz",
+    "Drew Barrymore"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.05,
+    0.08,
+    0.95,
+    0.8
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 9,
+   "crop": {
+    "source_width_px": 1920,
+    "source_height_px": 1080,
+    "crop_width_px": 608,
+    "crop_height_px": 1080,
+    "crop_x": 100,
+    "crop_y": 0
+   },
+   "camera": {
+    "role": "speaker",
+    "subjects": [
+     "Cameron Diaz",
+     "Drew Barrymore"
+    ],
+    "crop_x_start": 100,
+    "crop_x_end": 100,
+    "hold_s": 0.5
+   },
+   "subjects": [
+    {
+     "name": "Cameron Diaz",
+     "bbox": [
+      0.05,
+      0.08,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true
+    },
+    {
+     "name": "Drew Barrymore",
+     "bbox": [
+      0.05,
+      0.08,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "black blazer",
+     "bbox": [
+      0.05,
+      0.4,
+      0.95,
+      0.6
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ],
+   "key_objects_checked": true,
+   "key_objects": [
+    {
+     "name": "black blazer",
+     "bbox": [
+      0.05,
+      0.4,
+      0.95,
+      0.6
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 22.3,
+   "end_s": 26.9,
+   "audio_mode": "raw",
+   "vo_text": "",
+   "named_people": [
+    "Cameron Diaz",
+    "Drew Barrymore"
+   ],
+   "on_screen_people": [
+    "Cameron Diaz",
+    "Drew Barrymore"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.05,
+    0.08,
+    0.95,
+    0.8
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 9,
+   "crop": {
+    "source_width_px": 1920,
+    "source_height_px": 1080,
+    "crop_width_px": 608,
+    "crop_height_px": 1080,
+    "crop_x": 100,
+    "crop_y": 0
+   },
+   "camera": {
+    "role": "speaker",
+    "subjects": [
+     "Cameron Diaz",
+     "Drew Barrymore"
+    ],
+    "crop_x_start": 100,
+    "crop_x_end": 100,
+    "hold_s": 0.5
+   },
+   "subjects": [
+    {
+     "name": "Cameron Diaz",
+     "bbox": [
+      0.05,
+      0.08,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true
+    },
+    {
+     "name": "Drew Barrymore",
+     "bbox": [
+      0.05,
+      0.08,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "black blazer",
+     "bbox": [
+      0.05,
+      0.4,
+      0.95,
+      0.6
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ],
+   "key_objects_checked": true,
+   "key_objects": [
+    {
+     "name": "black blazer",
+     "bbox": [
+      0.05,
+      0.4,
+      0.95,
+      0.6
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 26.9,
+   "end_s": 31.1,
+   "audio_mode": "vo",
+   "vo_text": "Besties who tell the truth, every single time.",
+   "named_people": [
+    "Cameron Diaz",
+    "Drew Barrymore"
+   ],
+   "on_screen_people": [
+    "Cameron Diaz",
+    "Drew Barrymore"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.05,
+    0.08,
+    0.95,
+    0.8
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 9,
+   "crop": {
+    "source_width_px": 1920,
+    "source_height_px": 1080,
+    "crop_width_px": 608,
+    "crop_height_px": 1080,
+    "crop_x": 1150,
+    "crop_y": 0
+   },
+   "camera": {
+    "role": "speaker",
+    "subjects": [
+     "Cameron Diaz",
+     "Drew Barrymore"
+    ],
+    "crop_x_start": 1150,
+    "crop_x_end": 1150,
+    "hold_s": 0.5
+   },
+   "subjects": [
+    {
+     "name": "Cameron Diaz",
+     "bbox": [
+      0.05,
+      0.08,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true
+    },
+    {
+     "name": "Drew Barrymore",
+     "bbox": [
+      0.05,
+      0.08,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "black blazer",
+     "bbox": [
+      0.05,
+      0.4,
+      0.95,
+      0.6
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ],
+   "key_objects_checked": true,
+   "key_objects": [
+    {
+     "name": "black blazer",
+     "bbox": [
+      0.05,
+      0.4,
+      0.95,
+      0.6
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 31.1,
+   "end_s": 34.9,
+   "audio_mode": "vo",
+   "vo_text": "Tell your bestie, or stay quiet?",
+   "named_people": [
+    "Cameron Diaz",
+    "Drew Barrymore"
+   ],
+   "on_screen_people": [
+    "Cameron Diaz",
+    "Drew Barrymore"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.05,
+    0.08,
+    0.95,
+    0.8
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 9,
+   "crop": {
+    "source_width_px": 1920,
+    "source_height_px": 1080,
+    "crop_width_px": 608,
+    "crop_height_px": 1080,
+    "crop_x": 1150,
+    "crop_y": 0
+   },
+   "camera": {
+    "role": "speaker",
+    "subjects": [
+     "Cameron Diaz",
+     "Drew Barrymore"
+    ],
+    "crop_x_start": 1150,
+    "crop_x_end": 1150,
+    "hold_s": 0.5
+   },
+   "subjects": [
+    {
+     "name": "Cameron Diaz",
+     "bbox": [
+      0.05,
+      0.08,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true
+    },
+    {
+     "name": "Drew Barrymore",
+     "bbox": [
+      0.05,
+      0.08,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "black blazer",
+     "bbox": [
+      0.05,
+      0.4,
+      0.95,
+      0.6
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ],
+   "key_objects_checked": true,
+   "key_objects": [
+    {
+     "name": "black blazer",
+     "bbox": [
+      0.05,
+      0.4,
+      0.95,
+      0.6
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 34.9,
+   "end_s": 37.5,
+   "audio_mode": "raw",
+   "vo_text": "",
+   "named_people": [
+    "Cameron Diaz",
+    "Drew Barrymore"
+   ],
+   "on_screen_people": [
+    "Cameron Diaz",
+    "Drew Barrymore"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.05,
+    0.08,
+    0.95,
+    0.8
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 10,
+   "crop": {
+    "source_width_px": 1920,
+    "source_height_px": 1080,
+    "crop_width_px": 608,
+    "crop_height_px": 1080,
+    "crop_x": 1150,
+    "crop_y": 0
+   },
+   "camera": {
+    "role": "speaker",
+    "subjects": [
+     "Cameron Diaz",
+     "Drew Barrymore"
+    ],
+    "crop_x_start": 1150,
+    "crop_x_end": 1150,
+    "hold_s": 0.5
+   },
+   "subjects": [
+    {
+     "name": "Cameron Diaz",
+     "bbox": [
+      0.05,
+      0.08,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true
+    },
+    {
+     "name": "Drew Barrymore",
+     "bbox": [
+      0.05,
+      0.08,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "black blazer",
+     "bbox": [
+      0.05,
+      0.4,
+      0.95,
+      0.6
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ],
+   "key_objects_checked": true,
+   "key_objects": [
+    {
+     "name": "black blazer",
+     "bbox": [
+      0.05,
+      0.4,
+      0.95,
+      0.6
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  }
+ ],
+ "topics": [
+  {
+   "topic_id": "t1",
+   "topic": "Cameron Diaz told Drew she did not like her boyfriend tell bestie verdict",
+   "start_s": 0.0,
+   "end_s": 37.5,
+   "expected_visual": "Cameron Diaz laughing close-up on Drew couch",
+   "frame_path": "topic-frame.jpg",
+   "dhash": "0000000000000000",
+   "match_verdict": "PASS",
+   "source_clip": "Drew Barrymore Show gD2BnM5s12M windows in rights-log",
+   "scene_tags": [
+    "celebrity",
+    "friendship",
+    "comedy"
+   ]
+  }
+ ],
+ "verify_sheet": {
+  "viewed": true,
+  "includes_first_3s": true,
+  "includes_transition": true,
+  "includes_second_half": true,
+  "path": "verify-sheet.jpg"
+ },
+ "pick_record": {
+  "decided_at": "2026-12-27T11:12:00-05:00",
+  "pick_moment": "Cameron Diaz told Drew Barrymore she did not like her boyfriend a few times, tell your bestie or stay quiet verdict",
+  "tiktok_influence": "Brad TikTok trending stale over 48h (Virlo Dec 25 09:54 ET); fallback ladder with fresh ViralShooter 11:02 ET and Clip-Short 11:02 ET reads plus direct Drew velocity read, visuals first",
+  "counts_and_links_policy": "measured_counts_with_direct_links_visual_first_no_guesses",
+  "past_learnings_cited": [
+   "tiktok-depth-not-topics",
+   "visuals-before-velocity",
+   "trailer-payoff-not-premise",
+   "viralshooter-hourly-velocity",
+   "clipshort-us-48h-outlier-30d",
+   "external-boards-hourly",
+   "style-separation-gc-pardon-aidiaries-barstool",
+   "less-explaining-clips-speak-no-ending-questions",
+   "no-burned-english-words-global",
+   "no-delete-slow-short",
+   "groupchat-youtube-unfrozen",
+   "peak-first-two-seconds",
+   "non-usa-viral-ok",
+   "dashboard-retention-formula",
+   "pull-back-20-percent-context",
+   "panel-coverage-full-vertical",
+   "visuals-lead-sound-off",
+   "instant-recognizability-gate"
+  ],
+  "visual_first": {
+   "chosen_visual_score": 8,
+   "eligible_runner_up_visual_score": 8,
+   "sound_off_pass": true,
+   "boring_footage": false,
+   "rank_basis": "gate>stats>channel",
+   "comparison": "Cameron Diaz laughing close-up visual 8 bestie boyfriend verdict vs Cameron Holiday visual 7 168K views weaker verdict, Suranne Jones panto visual 7 45K fresher but profanity punchline advertiser kill, board tops generic minors trailer kills"
+  },
+  "tiktok_reads": [
+   {
+    "reader": "brad",
+    "surface": "discover",
+    "read_at": "2026-12-27T11:02:00-05:00",
+    "moments": [
+     {
+      "moment": "Brad TikTok stale over 48h Virlo Dec 25 09:54 ET; 11:02 ET ViralShooter board kills Abhishek haircut generic, FactoHolic richest kids minors, Dil Raju trailer glimpse",
+      "delta_hr": 2000000,
+      "prior_delta_hr": null,
+      "total": 15000000,
+      "age_h": 11,
+      "url_or_search_term": "https://viralshooter.com/trending-youtube-shorts"
+     }
+    ]
+   },
+   {
+    "reader": "moth",
+    "surface": "search",
+    "read_at": "2026-12-27T11:08:00-05:00",
+    "moments": [
+     {
+      "moment": "Cameron Diaz Drew boyfriend 73921 views uploaded Dec 14 frames transcript watched visual 8; Cameron Holiday 168040 views weaker verdict runner-up; Suranne Jones 45289 views profanity kill",
+      "delta_hr": 237,
+      "prior_delta_hr": null,
+      "total": 73921,
+      "age_h": 312,
+      "url_or_search_term": "https://www.youtube.com/watch?v=gD2BnM5s12M"
+     }
+    ]
+   }
+  ],
+  "viralshooter_read": {
+   "read_at": "2026-12-27T11:02:00-05:00",
+   "source_url": "https://viralshooter.com/trending-youtube-shorts",
+   "status": "ok",
+   "moments": [
+    {
+     "moment": "Abhishek Harswal haircut look",
+     "url": "https://www.youtube.com/shorts/xPqcr99QWmg",
+     "views_per_hr": 2000000,
+     "delta_hr": 2000000,
+     "total": 15000000,
+     "age_h": 11,
+     "filter": "kill",
+     "filter_reason": "generic haircut, visual unverified, weak Women 25-44 verdict fit",
+     "outlier_ratio_30d": 1,
+     "outlier_basis": "ViralShooter board read 11:02 ET Dec 27 beats 99pct age"
+    },
+    {
+     "moment": "FactoHolic Worlds Richest Kids",
+     "url": "https://viralshooter.com/trending-youtube-shorts",
+     "views_per_hr": 590000,
+     "delta_hr": 590000,
+     "total": 7000000,
+     "age_h": 10,
+     "filter": "kill",
+     "filter_reason": "minors topic kill, low outlier 0.6x",
+     "outlier_ratio_30d": 0.6,
+     "outlier_basis": "ViralShooter board 0.6x channel usual read 11:02 ET Dec 27"
+    },
+    {
+     "moment": "Dil Raju Monster Salman title glimpse",
+     "url": "https://www.youtube.com/shorts/GYgYqnsIUnU",
+     "views_per_hr": 1000000,
+     "delta_hr": 1000000,
+     "total": 3000000,
+     "age_h": 8,
+     "filter": "kill",
+     "filter_reason": "trailer title glimpse only, no payoff clip",
+     "outlier_ratio_30d": 130,
+     "outlier_basis": "ViralShooter board 130x read 11:02 ET Dec 27"
+    }
+   ],
+   "influence": "board tops killed on generic minors trailer gates; Cameron Drew bestie verdict pick on direct velocity plus visuals first"
+  },
+  "clipshort_read": {
+   "read_at": "2026-12-27T11:02:00-05:00",
+   "source_url": "https://www.clip-short.com/trending/youtube-shorts-today/united-states",
+   "status": "ok",
+   "moments": [
+    {
+     "moment": "Village mud-baked pomfret",
+     "url": "https://www.clip-short.com/trending/youtube-shorts-today/united-states",
+     "total": 27700000,
+     "age_h": 48,
+     "filter": "kill",
+     "filter_reason": "generic food, no verdict fit",
+     "outlier_ratio_30d": 10,
+     "outlier_basis": "Clip-Short US board rank 1 read 11:02 ET Dec 27"
+    },
+    {
+     "moment": "Double Trouble Christmas",
+     "url": "https://www.clip-short.com/trending/youtube-shorts-today/united-states",
+     "total": 26400000,
+     "age_h": 48,
+     "filter": "kill",
+     "filter_reason": "minors risk kill",
+     "outlier_ratio_30d": 10,
+     "outlier_basis": "Clip-Short US board rank 2 read 11:02 ET Dec 27"
+    },
+    {
+     "moment": "Narnia trailer",
+     "url": "https://www.clip-short.com/trending/youtube-shorts-today/united-states",
+     "total": 21900000,
+     "age_h": 39,
+     "filter": "kill",
+     "filter_reason": "trailer only, no payoff",
+     "outlier_ratio_30d": 10,
+     "outlier_basis": "Clip-Short US board rank 3 read 11:02 ET Dec 27"
+    }
+   ],
+   "influence": "Clip-Short tops killed on generic minors trailer gates; Cameron clean interview banter wins visuals first"
+  },
+  "external_boards": [
+   {
+    "board": "revid",
+    "source_url": "https://www.revid.ai/tiktok-viral-trends-today",
+    "read_at": "2026-12-27T11:02:00-05:00",
+    "status": "unavailable",
+    "reason": "not read this slot; fresh ViralShooter plus Clip-Short plus direct Drew velocity reads used, never fabricated",
+    "influence": "fallback sources in groupchat_auto_fallback; pick on visuals first"
+   },
+   {
+    "board": "vosscore",
+    "source_url": "https://vosscore.com/",
+    "read_at": "2026-12-27T11:02:00-05:00",
+    "status": "unavailable",
+    "reason": "not read this slot; fresh ViralShooter plus Clip-Short plus direct Drew velocity reads used, never fabricated",
+    "influence": "fallback sources in groupchat_auto_fallback; pick on visuals first"
+   },
+   {
+    "board": "trenmo",
+    "source_url": "https://trenmo.app/viral-videos",
+    "read_at": "2026-12-27T11:02:00-05:00",
+    "status": "unavailable",
+    "reason": "not read this slot; fresh ViralShooter plus Clip-Short plus direct Drew velocity reads used, never fabricated",
+    "influence": "fallback sources in groupchat_auto_fallback; pick on visuals first"
+   },
+   {
+    "board": "sorsa",
+    "source_url": "https://api.sorsa.io/playground/viral-tweets",
+    "read_at": "2026-12-27T11:02:00-05:00",
+    "status": "unavailable",
+    "reason": "not read this slot; fresh ViralShooter plus Clip-Short plus direct Drew velocity reads used, never fabricated",
+    "influence": "fallback sources in groupchat_auto_fallback; pick on visuals first"
+   },
+   {
+    "board": "throk",
+    "source_url": "https://www.throk.ai/en",
+    "read_at": "2026-12-27T11:02:00-05:00",
+    "status": "unavailable",
+    "reason": "not read this slot; fresh ViralShooter plus Clip-Short plus direct Drew velocity reads used, never fabricated",
+    "influence": "fallback sources in groupchat_auto_fallback; pick on visuals first"
+   },
+   {
+    "board": "sortviral",
+    "source_url": "https://www.sortviral.com/",
+    "read_at": "2026-12-27T11:02:00-05:00",
+    "status": "unavailable",
+    "reason": "not read this slot; fresh ViralShooter plus Clip-Short plus direct Drew velocity reads used, never fabricated",
+    "influence": "fallback sources in groupchat_auto_fallback; pick on visuals first"
+   },
+   {
+    "board": "eden",
+    "source_url": "https://eden.so/features/discover/",
+    "read_at": "2026-12-27T11:02:00-05:00",
+    "status": "unavailable",
+    "reason": "not read this slot; fresh ViralShooter plus Clip-Short plus direct Drew velocity reads used, never fabricated",
+    "influence": "fallback sources in groupchat_auto_fallback; pick on visuals first"
+   }
+  ],
+  "groupchat_auto_fallback": {
+   "enabled": true,
+   "reason": "Brad TikTok trending stale over 48h; fresh ViralShooter 11:02 ET plus Clip-Short 11:02 ET plus direct Drew reads used instead of skipping 11 AM slot, twice-daily cap slot 1 of max 2 Dec 27, gc39 held on Brad approval not counted unless posted",
+   "attempts": [
+    "ViralShooter 11:02 ET Dec 27: Abhishek haircut 2M/hr generic kill, FactoHolic richest kids 590K/hr minors kill, Dil Raju 1M/hr trailer glimpse kill",
+    "Clip-Short 11:02 ET Dec 27: pomfret 27.7M generic kill, Double Trouble 26.4M minors kill, Narnia 21.9M trailer kill",
+    "Direct reads 11:03-11:12 ET: Cameron Drew gD2BnM5s12M 73921 views Dec 14 transcript frames watched visual 8; Cameron Holiday 168040 views weaker verdict runner-up; Suranne Jones JY4pBBAIf74 45289 views Dec 23 profanity kill; Warner Dune Harry DC and NBC SNL holds applied"
+   ],
+   "rank_basis": "gate>stats>channel",
+   "fallback_sources": [
+    {
+     "source": "ViralShooter board Dec 27 11:02 ET",
+     "moment": "Abhishek haircut 2M views per hour generic kill",
+     "read_at": "2026-12-27T11:02:00-05:00",
+     "url": "https://viralshooter.com/trending-youtube-shorts",
+     "visual_score": 7,
+     "delta_hr": 2000000,
+     "velocity": 2000000
+    },
+    {
+     "source": "Clip-Short US board Dec 27 11:02 ET",
+     "moment": "Pomfret 27.7M views generic kill",
+     "read_at": "2026-12-27T11:02:00-05:00",
+     "url": "https://www.clip-short.com/trending/youtube-shorts-today/united-states",
+     "visual_score": 7,
+     "delta_hr": 577000,
+     "velocity": 577000
+    },
+    {
+     "source": "YouTube direct read Drew Barrymore Show",
+     "moment": "Cameron Diaz Drew boyfriend 73921 views uploaded Dec 14",
+     "read_at": "2026-12-27T11:08:00-05:00",
+     "url": "https://www.youtube.com/watch?v=gD2BnM5s12M",
+     "visual_score": 8,
+     "delta_hr": 237,
+     "velocity": 237
+    }
+   ],
+   "pick_reason": "Visuals first Cameron laughing close-up plus Drew bestie banter, Women 25-44 boyfriend verdict, non-Warner no NBC SNL, higher velocity board tops killed on generic minors trailer gates first"
+  },
+  "current_news_connection": "Drew Barrymore Show Cameron Diaz Dec 14 clip, Holiday 20th anniversary buzz"
+ },
+ "search_terms": [
+  "cameron diaz drew barrymore boyfriend",
+  "cameron diaz drew best friends",
+  "tell bestie hate boyfriend"
+ ],
+ "packaging_variant": "A-fb-tiktok",
+ "token_budget": {
+  "stage": "build",
+  "context_tokens": 6981,
+  "tier": "big",
+  "big_reason": "slot production judgment pick/framing/rights plus validator repair audit"
+ },
+ "rights": {
+  "arena": "social clip, transformative commentary",
+  "offlist_cherie_yes_date": "",
+  "transformative_commentary": "original Melody-GC verdict commentary, re-edited windows each <=5.0s",
+  "audio_treatment": "source ducked 8% under VO, raw Cameron Drew full on raw beats; no added music",
+  "windows": "9 windows listed in rights-log.md"
+ },
+ "localization": {
+  "auto_dub_enabled": false,
+  "note": "Facebook primary, TikTok HELD Dec 20 freeze, no Group Chat YouTube publish per Cherie Dec 20; ES/HI/PT localized title/description supplied, YouTube auto-dub n/a",
+  "english_title": "Cameron Diaz Told Drew She Didn't Like Her Boyfriend — Tell Your Bestie or Stay Quiet?",
+  "languages": {
+   "es": {
+    "title": "Cameron Diaz le dijo a Drew que no le gustaba su novio — ¿Decíselo a tu mejor amiga o callar?",
+    "description": "Cameron Diaz y Drew Barrymore admitieron que se dijeron cuando no les gustaba un novio y ninguna se enojó. ¿Decíselo a tu mejor amiga o callar?"
+   },
+   "hi": {
+    "title": "Cameron Diaz ne Drew ko bola boyfriend pasand nahi — Bestie ko bolo ya chup raho?",
+    "description": "Cameron Diaz aur Drew Barrymore ne mana ki unhone ek dusre ko bola jab boyfriend pasand nahi aaya aur koi naraz nahi hua. Bestie ko bolo ya chup raho?"
+   },
+   "pt-BR": {
+    "title": "Cameron Diaz disse para Drew que não gostava do namorado dela — Conta para a melhor amiga ou fica quieta?",
+    "description": "Cameron Diaz e Drew Barrymore admitiram que contaram uma para a outra quando não gostavam de um namorado e nenhuma ficou brava. Conta para a melhor amiga ou fica quieta?"
+   }
+  }
+ },
+ "publish": {
+  "youtube_publish": false,
+  "surfaces": [
+   "facebook"
+  ],
+  "primary_surface": "facebook",
+  "handoff": "Hawk3 brad-handoff-gc40",
+  "tiktok_note": "tiktok HELD Dec 20 freeze except gc34; Facebook primary gc40 11 AM ET Dec 27; no YouTube; cap max 2 Dec 27 counting gc39 if Brad posts it",
+  "duplicate_check": "gc40 free, no Dec 27 Group Chat post yet, latest gc39 held Dec 26, Cameron Drew boyfriend moment not in gc01-gc39 titles; Brad duplicate-check Facebook before posting; no YouTube"
+ },
+ "cast_note": "Cameron Diaz laughing close-up and Drew Barrymore on Drew News couch admitting they told each other they did not like each others boyfriends a few times and never got mad"
+}
