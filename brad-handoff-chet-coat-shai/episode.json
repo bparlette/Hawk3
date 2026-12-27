@@ -1,0 +1,779 @@
+{
+  "episode_id": "away-fresh-2026-12-27-1100-chet-shai-coat",
+  "channel": "aidiaries",
+  "slot": "11:00",
+  "format_id": "core",
+  "voice": "avocado_v2:melody",
+  "real_footage_only": true,
+  "ai_generated_scene": false,
+  "ai_disclosure": "NO",
+  "date_is_hook": false,
+  "made_for_kids": false,
+  "rules_read_full": true,
+  "rules_read_files": [
+    "~/memory/topics/aidiaries-operation.md",
+    "viralpress/PIPELINE.md top rules",
+    "viralpress/PAST-LEARNINGS.md",
+    "tools/gates/rules.json (read via validator/rules references by parent; operation+PIPELINE+PAST-LEARNINGS read in full by parent)"
+  ],
+  "visuals_lead": {
+    "sound_off_pass": true,
+    "why_mesmerizing": "Muted frame 1: Shai huge top panel, 7-foot Chet swallowed by a giant cream fur coat bottom panel; coat dap, Donte freeze, crossover payoff keep faces/action large."
+  },
+  "thumbnail": {
+    "subject": "Shai Gilgeous-Alexander",
+    "scene": "Christmas Day bench, Chet in giant cream fur coat under Shai close-up (split, caption band cropped out)",
+    "instant_recognition": "Chet's absurd fur coat fills lower frame under Shai; headline FUR IN SHAI'S MOUTH is the quote viewers want to hear.",
+    "subject_bbox": [
+      0.15,
+      0.02,
+      0.75,
+      0.48
+    ],
+    "eyes_y_frac": 0.62,
+    "safe_zone_center60": true,
+    "headline_bbox": [
+      0.04,
+      0.66,
+      0.96,
+      0.79
+    ],
+    "headline": "FUR IN SHAI'S MOUTH",
+    "accent_words": [
+      "SHAI'S",
+      "MOUTH"
+    ],
+    "accent_is_proper_name": true,
+    "variant": "A",
+    "frame_source": "master.mp4 t=1.2s literal frame (BR g0x0LSihTHE ~6.2s)",
+    "frame_timestamp_s": 6,
+    "layout": "single_scene",
+    "scene_type": "face_closeup_no_action",
+    "subjects": [
+      {
+        "name": "Chet Holmgren",
+        "bbox": [
+          0.15,
+          0.5,
+          0.9,
+          0.88
+        ],
+        "fully_in_frame": true
+      },
+      {
+        "name": "Shai Gilgeous-Alexander",
+        "bbox": [
+          0.15,
+          0.02,
+          0.75,
+          0.48
+        ],
+        "fully_in_frame": true
+      }
+    ],
+    "action_objects": [],
+    "verify_sheet_bbox_checked": true,
+    "style": {
+      "system": "aidiaries-thumb-v3-bigblock",
+      "font": "Noto Sans Display Condensed Bold",
+      "align": "left",
+      "band": "center_safe_headline",
+      "logo_bug": false,
+      "lines": 2,
+      "dash": false,
+      "headline_blocks": false,
+      "pill_count": 0,
+      "anchor": "center_safe_zone"
+    }
+  },
+  "caption": {
+    "panel_y_frac": [
+      0.0,
+      1.0
+    ],
+    "caption_y_frac": [
+      0.89,
+      0.96
+    ]
+  },
+  "footage_payoff": {
+    "footage_type": "payoff",
+    "mrbeast_trailer": false,
+    "has_payoff_clip": true,
+    "payoff_fact": "Shai dropped 38",
+    "payoff_evidence": "https://www.youtube.com/watch?v=cY8AoG03PkE NBA highlights, crossover/drive beats 274.5-283.6s of source",
+    "sources": [
+      {
+        "url_or_file": "https://www.youtube.com/shorts/g0x0LSihTHE",
+        "width": 1080,
+        "height": 1920,
+        "bitrate_mbps": 4.6,
+        "upscale_factor": 1.13,
+        "crop_width_px": 956,
+        "panel_width_px": 1080,
+        "already_vertical": true,
+        "manufactured_zoom": false,
+        "reduced_panel": false
+      },
+      {
+        "url_or_file": "https://www.youtube.com/watch?v=koXinnqf28w",
+        "width": 1280,
+        "height": 720,
+        "bitrate_mbps": 1.0,
+        "upscale_factor": 2.67,
+        "crop_width_px": 405,
+        "panel_width_px": 1080,
+        "already_vertical": false,
+        "manufactured_zoom": false,
+        "reduced_panel": false
+      },
+      {
+        "url_or_file": "https://www.youtube.com/watch?v=cY8AoG03PkE",
+        "width": 1920,
+        "height": 1080,
+        "bitrate_mbps": 3.2,
+        "upscale_factor": 1.78,
+        "crop_width_px": 608,
+        "panel_width_px": 1080,
+        "already_vertical": false,
+        "manufactured_zoom": false,
+        "reduced_panel": false
+      }
+    ]
+  },
+  "storytelling": {
+    "energy": "barstool_buddy_straight_story",
+    "opening_line": "Chet big ass jacket got fur all in my mouth.",
+    "opening_type": "verdict-first",
+    "recent_openings_checked": [
+      "The Rock dragged Kevin Hart into this.",
+      "Johnny Knoxville broke it. Then came the catheter.",
+      "Seth Rogen's tiger came from a stripper."
+    ],
+    "unique_opening": "Raw mic'd-up quote opens on the coat itself; no VO until the yeti bridge.",
+    "story_angle": "Chet's bench fur coat attacks the MVP's mouth, Donte freezes on the mic, Shai drops 38 anyway.",
+    "structure_beats": [
+      "fur-in-mouth hook",
+      "coat dap flashback",
+      "yeti VO bridge",
+      "Donte mic'd nevermind",
+      "38-point payoff",
+      "coat assist statement ending"
+    ],
+    "current_news_connection": "Christmas Day Dec 25 2026 Thunder 114-107 Timberwolves; BR Short 1,073,444 views at Dec 27 08:59 ET read.",
+    "current_slang_terms": [
+      "pulled up dressed like a yeti",
+      "the coat got an assist"
+    ],
+    "rage_bait_verdict": "The coat got an assist. Shai dropped 38."
+  },
+  "narration": {
+    "mode": "clips_speak",
+    "personality": "barstool_buddy",
+    "voice_speed": 98,
+    "vo_seconds": 6.0,
+    "raw_audio_seconds": 19.05,
+    "ending_question": false,
+    "ending_type": "statement",
+    "caption_narration": false,
+    "story_people_want": "Shai roasting Chet's giant fur coat on a hot mic while Donte regrets opening his mouth."
+  },
+  "on_screen_text": {
+    "burned_english_words": false,
+    "graphics": "numbers_icons_only",
+    "source_native_allowlist": [
+      "THUNDER jersey",
+      "GILGEOUS-ALEXANDER jersey name",
+      "court signage in background"
+    ],
+    "ocr_checked": false,
+    "ocr_note": "tesseract not installed on box; visual verify-sheet + thumbnail check done, BR burned caption band cropped out (y860-1060 removed), no burned captions/watermarks in master"
+  },
+  "post_publish": {
+    "no_delete_slow_short": true,
+    "min_hours_before_flop_verdict": 24,
+    "review_at_hours": 24,
+    "review_metrics": [
+      "stayed_to_watch_vvs",
+      "average_percent_viewed_apv"
+    ],
+    "delete_only_reasons": [
+      "defect",
+      "policy",
+      "copyright_claim",
+      "dead_feed_24_48h_under_50_shown"
+    ],
+    "reupload_exact_file": false
+  },
+  "style": {
+    "personality": "barstool_buddy",
+    "voice": "avocado_v2:melody",
+    "voice_speed": 98,
+    "ending_type": "statement"
+  },
+  "audio_mix": {
+    "source_under_vo_db": -18.4,
+    "measured": true,
+    "note": "source volume=0.12 during VO segments, full volume raw elsewhere, loudnorm I=-14, measured -14.71 LUFS TP -1.39"
+  },
+  "localization": {
+    "auto_dub_enabled": true,
+    "dub_languages": [
+      "es-419",
+      "hi",
+      "pt-BR"
+    ],
+    "languages": {
+      "es-419": {
+        "title": "El abrigo gigante de Chet Holmgren le meti\u00f3 pelo en la boca a Shai",
+        "description": "Shai Gilgeous-Alexander, con micr\u00f3fono, dijo que el abrigo de piel gigante de Chet Holmgren le meti\u00f3 pelo en la boca. Luego Donte DiVincenzo pregunt\u00f3 si Shai llevaba micr\u00f3fono y de inmediato dijo que mejor nada. Shai igual anot\u00f3 38 en la victoria navide\u00f1a del Thunder 114-107.\n\nVer m\u00e1s: https://www.youtube.com/@AiDiariesDaily/shorts"
+      },
+      "hi": {
+        "title": "\u091a\u0947\u091f \u0939\u094b\u0932\u094d\u092e\u0917\u094d\u0930\u0947\u0928 \u0915\u0947 \u0935\u093f\u0936\u093e\u0932 \u0915\u094b\u091f \u0928\u0947 \u0936\u093e\u0908 \u0915\u0947 \u092e\u0941\u0902\u0939 \u092e\u0947\u0902 \u092b\u0930 \u092d\u0930 \u0926\u093f\u092f\u093e",
+        "description": "\u092e\u093e\u0907\u0915 \u092a\u0930 \u0936\u093e\u0908 \u0917\u093f\u0932\u094d\u091c\u093f\u092f\u0938-\u0905\u0932\u0947\u0915\u094d\u091c\u0947\u0902\u0921\u0930 \u0928\u0947 \u0915\u0939\u093e \u0915\u093f \u091a\u0947\u091f \u0939\u094b\u0932\u094d\u092e\u0917\u094d\u0930\u0947\u0928 \u0915\u0947 \u0935\u093f\u0936\u093e\u0932 \u0915\u094d\u0930\u093f\u0938\u092e\u0938 \u092b\u0930 \u0915\u094b\u091f \u0928\u0947 \u0909\u0928\u0915\u0947 \u092e\u0941\u0902\u0939 \u092e\u0947\u0902 \u092b\u0930 \u092d\u0930 \u0926\u093f\u092f\u093e\u0964 \u092b\u093f\u0930 \u0921\u094b\u0902\u091f\u0947 \u0921\u093f\u0935\u093f\u0902\u091a\u0947\u0902\u091c\u093c\u094b \u0928\u0947 \u092a\u0942\u091b\u093e \u0915\u093f \u0915\u094d\u092f\u093e \u0936\u093e\u0908 \u092e\u093e\u0907\u0915 \u092a\u0930 \u0939\u0948\u0902 \u0914\u0930 \u0924\u0941\u0930\u0902\u0924 \u0915\u0939\u093e, \u0930\u0939\u0928\u0947 \u0926\u094b\u0964 \u0936\u093e\u0908 \u0928\u0947 \u092b\u093f\u0930 \u092d\u0940 \u0925\u0902\u0921\u0930 \u0915\u0940 114-107 \u0915\u094d\u0930\u093f\u0938\u092e\u0938 \u091c\u0940\u0924 \u092e\u0947\u0902 38 \u0905\u0902\u0915 \u092c\u0928\u093e\u090f\u0964\n\n\u0914\u0930 \u0926\u0947\u0916\u0947\u0902: https://www.youtube.com/@AiDiariesDaily/shorts"
+      },
+      "pt-BR": {
+        "title": "O casaco gigante de Chet Holmgren encheu a boca do Shai de pelo",
+        "description": "Shai Gilgeous-Alexander, microfonado, disse que o casaco de pele gigante de Natal de Chet Holmgren encheu a boca dele de pelo. Depois Donte DiVincenzo perguntou se o Shai estava microfonado e na hora disse deixa pra l\u00e1. Shai ainda fez 38 na vit\u00f3ria de Natal do Thunder por 114 a 107.\n\nVeja mais: https://www.youtube.com/@AiDiariesDaily/shorts"
+      }
+    },
+    "studio_toggle_verified": false,
+    "studio_verified_at": "",
+    "studio_toggle_pending_pin_job": true,
+    "pin_job_dub_check": true,
+    "manual_dub_reviewed": false,
+    "reviewed_at": "",
+    "dub_review_pending_pin_job": true
+  },
+  "framing": {
+    "mode": "center_zoom",
+    "source_width_px": 1080,
+    "source_height_px": 1920,
+    "clean_source": true,
+    "verify_frames": "start_mid_end"
+  },
+  "primary_surface": "youtube",
+  "youtube_publish": true,
+  "surfaces": [
+    "youtube",
+    "facebook",
+    "tiktok"
+  ],
+  "length_reason": "",
+  "hook": {
+    "hook_3s": "Shai top / Chet fur coat bottom split, fur-in-mouth quote lands by 2.8s",
+    "beat_7s": "coat dap flashback into yeti VO bridge",
+    "phrase": "Chet big ass jacket got fur all in my mouth.",
+    "peak_moment": "Shai says Chet's jacket got fur all in his mouth over Chet swallowed by the coat",
+    "after_hook_structure": "flashback_to_start",
+    "after_hook_note": "After fur hook, flash back to coat dap, Donte mic'd beat, 38-point payoff, coat-assist ending."
+  },
+  "daily_index": 2,
+  "merge_with": "",
+  "cast": [
+    "Shai Gilgeous-Alexander",
+    "Chet Holmgren",
+    "Donte DiVincenzo"
+  ],
+  "segments": [
+    {
+      "entertainment_score": 9,
+      "audio_mode": "raw",
+      "named_people": [
+        "Shai Gilgeous-Alexander",
+        "Chet Holmgren"
+      ],
+      "on_screen_people": [
+        "Shai Gilgeous-Alexander",
+        "Chet Holmgren"
+      ],
+      "framing": "both_people_wide",
+      "subject_bbox": [
+        0.05,
+        0.02,
+        0.95,
+        0.95
+      ],
+      "subject_count": 2,
+      "event_match": true,
+      "layout": "single_scene",
+      "bbox_checked": true,
+      "subjects": [
+        {
+          "name": "Shai Gilgeous-Alexander",
+          "bbox": [
+            0.15,
+            0.02,
+            0.75,
+            0.48
+          ],
+          "fully_in_frame": true
+        },
+        {
+          "name": "Chet Holmgren",
+          "bbox": [
+            0.2,
+            0.52,
+            0.85,
+            0.88
+          ],
+          "fully_in_frame": true
+        }
+      ],
+      "action_objects": [],
+      "is_peak_moment": true,
+      "start_s": 0,
+      "end_s": 3.3
+    },
+    {
+      "entertainment_score": 8,
+      "audio_mode": "raw",
+      "named_people": [
+        "Shai Gilgeous-Alexander",
+        "Chet Holmgren"
+      ],
+      "on_screen_people": [
+        "Shai Gilgeous-Alexander",
+        "Chet Holmgren"
+      ],
+      "framing": "both_people_wide",
+      "subject_bbox": [
+        0.05,
+        0.02,
+        0.95,
+        0.95
+      ],
+      "subject_count": 2,
+      "event_match": true,
+      "layout": "single_scene",
+      "bbox_checked": true,
+      "subjects": [
+        {
+          "name": "Shai Gilgeous-Alexander",
+          "bbox": [
+            0.1,
+            0.05,
+            0.55,
+            0.48
+          ],
+          "fully_in_frame": true
+        },
+        {
+          "name": "Chet Holmgren",
+          "bbox": [
+            0.2,
+            0.52,
+            0.85,
+            0.88
+          ],
+          "fully_in_frame": true
+        }
+      ],
+      "action_objects": [],
+      "start_s": 3.3,
+      "end_s": 5.7
+    },
+    {
+      "entertainment_score": 8,
+      "audio_mode": "vo_over_raw",
+      "named_people": [
+        "Chet Holmgren"
+      ],
+      "on_screen_people": [
+        "Chet Holmgren"
+      ],
+      "framing": "face_close",
+      "subject_bbox": [
+        0.1,
+        0.05,
+        0.95,
+        0.85
+      ],
+      "subject_count": 1,
+      "event_match": true,
+      "layout": "single_scene",
+      "bbox_checked": true,
+      "subjects": [
+        {
+          "name": "Chet Holmgren",
+          "bbox": [
+            0.1,
+            0.05,
+            0.95,
+            0.85
+          ],
+          "fully_in_frame": true
+        }
+      ],
+      "action_objects": [],
+      "start_s": 5.7,
+      "end_s": 8.3,
+      "vo_text": "Chet Holmgren pulled up dressed like a yeti."
+    },
+    {
+      "entertainment_score": 8,
+      "audio_mode": "raw",
+      "named_people": [
+        "Shai Gilgeous-Alexander",
+        "Donte DiVincenzo"
+      ],
+      "on_screen_people": [
+        "Shai Gilgeous-Alexander",
+        "Donte DiVincenzo"
+      ],
+      "framing": "both_people_wide",
+      "subject_bbox": [
+        0.05,
+        0.15,
+        0.98,
+        0.85
+      ],
+      "subject_count": 2,
+      "event_match": true,
+      "layout": "single_scene",
+      "bbox_checked": true,
+      "subjects": [
+        {
+          "name": "Shai Gilgeous-Alexander",
+          "bbox": [
+            0.05,
+            0.2,
+            0.7,
+            0.85
+          ],
+          "fully_in_frame": true
+        },
+        {
+          "name": "Donte DiVincenzo",
+          "bbox": [
+            0.58,
+            0.15,
+            0.95,
+            0.8
+          ],
+          "fully_in_frame": true
+        }
+      ],
+      "action_objects": [],
+      "start_s": 8.3,
+      "end_s": 13.1
+    },
+    {
+      "entertainment_score": 8,
+      "audio_mode": "raw",
+      "named_people": [
+        "Shai Gilgeous-Alexander"
+      ],
+      "on_screen_people": [
+        "Shai Gilgeous-Alexander"
+      ],
+      "framing": "action_close",
+      "subject_bbox": [
+        0.1,
+        0.2,
+        0.9,
+        0.85
+      ],
+      "subject_count": 1,
+      "event_match": true,
+      "layout": "single_scene",
+      "bbox_checked": true,
+      "subjects": [
+        {
+          "name": "Shai Gilgeous-Alexander",
+          "bbox": [
+            0.15,
+            0.25,
+            0.85,
+            0.85
+          ],
+          "fully_in_frame": true
+        }
+      ],
+      "action_objects": [
+        {
+          "name": "basketball",
+          "bbox": [
+            0.2,
+            0.6,
+            0.4,
+            0.8
+          ],
+          "visible": true
+        }
+      ],
+      "start_s": 13.1,
+      "end_s": 17.4
+    },
+    {
+      "entertainment_score": 8,
+      "audio_mode": "raw",
+      "named_people": [
+        "Shai Gilgeous-Alexander"
+      ],
+      "on_screen_people": [
+        "Shai Gilgeous-Alexander"
+      ],
+      "framing": "action_close",
+      "subject_bbox": [
+        0.1,
+        0.2,
+        0.95,
+        0.85
+      ],
+      "subject_count": 1,
+      "event_match": true,
+      "layout": "single_scene",
+      "bbox_checked": true,
+      "subjects": [
+        {
+          "name": "Shai Gilgeous-Alexander",
+          "bbox": [
+            0.3,
+            0.25,
+            0.85,
+            0.8
+          ],
+          "fully_in_frame": true
+        }
+      ],
+      "action_objects": [
+        {
+          "name": "basketball",
+          "bbox": [
+            0.4,
+            0.5,
+            0.6,
+            0.7
+          ],
+          "visible": true
+        }
+      ],
+      "start_s": 17.4,
+      "end_s": 22.2
+    },
+    {
+      "entertainment_score": 8,
+      "audio_mode": "vo_over_raw",
+      "named_people": [
+        "Shai Gilgeous-Alexander",
+        "Chet Holmgren"
+      ],
+      "on_screen_people": [
+        "Shai Gilgeous-Alexander",
+        "Chet Holmgren"
+      ],
+      "framing": "both_people_wide",
+      "subject_bbox": [
+        0.05,
+        0.02,
+        0.95,
+        0.95
+      ],
+      "subject_count": 2,
+      "event_match": true,
+      "layout": "single_scene",
+      "bbox_checked": true,
+      "subjects": [
+        {
+          "name": "Shai Gilgeous-Alexander",
+          "bbox": [
+            0.1,
+            0.05,
+            0.6,
+            0.48
+          ],
+          "fully_in_frame": true
+        },
+        {
+          "name": "Chet Holmgren",
+          "bbox": [
+            0.2,
+            0.52,
+            0.85,
+            0.88
+          ],
+          "fully_in_frame": true
+        }
+      ],
+      "action_objects": [],
+      "start_s": 22.2,
+      "end_s": 25.05,
+      "vo_text": "The coat got an assist. Shai dropped 38."
+    }
+  ],
+  "verify_sheet": {
+    "viewed": true,
+    "includes_first_3s": true,
+    "includes_transition": true,
+    "includes_second_half": true
+  },
+  "transitions": [
+    {
+      "at_s": 3.3,
+      "frame_by_frame_checked": true,
+      "black_frames": 0,
+      "freeze_frames": 0,
+      "av_offset_frames": 0
+    },
+    {
+      "at_s": 8.3,
+      "frame_by_frame_checked": true,
+      "black_frames": 0,
+      "freeze_frames": 0,
+      "av_offset_frames": 0
+    },
+    {
+      "at_s": 13.1,
+      "frame_by_frame_checked": true,
+      "black_frames": 0,
+      "freeze_frames": 0,
+      "av_offset_frames": 0
+    },
+    {
+      "at_s": 22.2,
+      "frame_by_frame_checked": true,
+      "black_frames": 0,
+      "freeze_frames": 0,
+      "av_offset_frames": 0
+    }
+  ],
+  "pick_record": {
+    "decided_at": "2026-12-27T08:58:00-05:00",
+    "pick_moment": "Shai mic'd up Christmas Day: Chet Holmgren giant fur coat got fur in Shai's mouth, Donte mic'd nevermind",
+    "visual_score": 8,
+    "tiktok_influence": "Pick decided by parent (visuals-first) from trending reads; no fresh Brad/Moth TikTok reads taken in this production run - honest gap, not fabricated.",
+    "past_learnings_cited": [
+      "tiktok-depth-not-topics",
+      "trailer-payoff-not-premise",
+      "viralshooter-hourly-velocity",
+      "clipshort-us-48h-outlier-30d",
+      "external-boards-hourly",
+      "groupchat-youtube-unfrozen",
+      "visuals-before-velocity",
+      "style-separation-gc-pardon-aidiaries-barstool",
+      "less-explaining-clips-speak-no-ending-questions",
+      "no-burned-english-words-global",
+      "no-delete-slow-short"
+    ],
+    "visual_first": {
+      "chosen_visual_score": 8,
+      "eligible_runner_up_visual_score": null,
+      "sound_off_pass": true,
+      "boring_footage": false,
+      "rank_basis": "visual_score>velocity>search",
+      "comparison": "7-foot Chet swallowed by absurd cream fur coat + Shai close-up, instantly readable muted; neighbours today Rock/Druski, Cena, Mentalist, Kieran, interview-banter - no duplication."
+    },
+    "velocity_evidence": {
+      "source_url": "https://www.youtube.com/shorts/g0x0LSihTHE",
+      "views_parent_read_2026_12_27_0905_et_approx": 1071475,
+      "likes_parent_read": 12391,
+      "views_2026_12_27_0859_et": 1073444,
+      "likes_2026_12_27_0859_et": 12394,
+      "uploaded_utc": "2026-12-26T03:36:51Z",
+      "age_hours_at_read": 34.38,
+      "average_views_per_hour_lifetime": 31222,
+      "note": "Average lifetime views/hour, labelled average not current; parent read ~09:05 ET and this run's 08:59 ET read are minutes apart, no current-velocity delta claimed."
+    },
+    "tiktok_reads": []
+  },
+  "search_terms": [
+    "Chet Holmgren fur coat",
+    "Shai fur in my mouth",
+    "DiVincenzo are you mic'd"
+  ],
+  "packaging_variant": "A",
+  "token_budget": {
+    "stage": "build",
+    "context_tokens": 50000,
+    "tier": "big",
+    "big_reason": "pick already decided; beat isolation, caption-band crop and gate judgment"
+  },
+  "rights": {
+    "arena": "NBA sports allowlist, beats <=5s, transformative commentary; BR/NBA/compilation sources logged in rights-log.md; NOT Warner/Dune/Harry/DC, NOT NBC/SNL, no Inside the NBA/TNT coat roast used",
+    "offlist_cherie_yes_date": ""
+  },
+  "recognizability": {
+    "instantly_recognizable": true,
+    "route": "face"
+  },
+  "links": {
+    "ashley_hook": "RIDE free on Kindle Unlimited. WRECK Dec 31, preorder now.",
+    "yt_shorts_link": "https://aidiaries-1r6.pages.dev/yt/yt-description/",
+    "bio_link": "https://www.youtube.com/@AiDiariesDaily/shorts",
+    "ashley_in_video": false,
+    "placements": [
+      {
+        "placement": "yt-description",
+        "slug_url": "https://aidiaries-1r6.pages.dev/yt/yt-description/",
+        "destination": "https://www.youtube.com/@AiDiariesDaily/shorts",
+        "destination_verified": true,
+        "note": "slug list Dec 17 + HTTP 200 checked Dec 27; not placed in description this run, parent pin/handoff step"
+      },
+      {
+        "placement": "yt-pinned",
+        "slug_url": "https://aidiaries-1r6.pages.dev/yt/yt-pinned/",
+        "destination": "https://www.youtube.com/@AiDiariesDaily/shorts",
+        "destination_verified": true,
+        "note": "slug list Dec 17; pin is parent Studio step"
+      }
+    ]
+  },
+  "funnel": {
+    "statement_pin_text": "Chet dressed like a yeti and Shai still dropped 38. Drop the exact reaction GIF this moment deserves.",
+    "related_video_id": "6awmQSajj44",
+    "related_video_live_before_publish": true,
+    "verbal_bridge_s": 0,
+    "related_video": {
+      "video_id": "6awmQSajj44",
+      "title": "Hart/Rock long (parent-supplied)",
+      "is_longform": true,
+      "duration_s": 180,
+      "duration_note": "duration>=180 per parent brief, parent to verify in Studio"
+    }
+  },
+  "topics": [
+    {
+      "topic": "Chet Holmgren fur coat Shai fur in mouth",
+      "expect_tags": [
+        "chet",
+        "shai",
+        "thunder"
+      ],
+      "forbid_tags": [
+        "warner",
+        "nbc",
+        "snl",
+        "tnt"
+      ]
+    }
+  ],
+  "publish": {
+    "channel": "aidiaries",
+    "channel_id": "UCP_WY99nEsutFnaLGyfsKxA",
+    "handle": "@AiDiariesDaily",
+    "title": "Chet Holmgren's Giant Coat Got Fur in Shai's Mouth, He Dropped 38",
+    "description": "Mic'd-up Shai Gilgeous-Alexander said Chet Holmgren's giant Christmas fur coat got fur all in his mouth. Then Donte DiVincenzo asked if Shai was mic'd and immediately went never mind. Shai still dropped 38 in the Thunder's 114-107 Christmas win.\n\nWatch more: https://www.youtube.com/@AiDiariesDaily/shorts\n\n#ShaiGilgeousAlexander #ChetHolmgren #OKCThunder",
+    "tags": [
+      "Shai Gilgeous-Alexander",
+      "Chet Holmgren",
+      "Donte DiVincenzo",
+      "OKC Thunder",
+      "NBA Christmas"
+    ],
+    "category_id": "24",
+    "language": "en",
+    "privacy": "public",
+    "publish_at": "2026-12-27T16:00:00Z",
+    "media_path": "master.mp4",
+    "thumbnail": "thumbnail.png",
+    "made_for_kids": false,
+    "comments_on": true,
+    "playlist": "Going Viral",
+    "first_comment": "Chet dressed like a yeti and Shai still dropped 38. Drop the exact reaction GIF this moment deserves.",
+    "related_video_id": "6awmQSajj44",
+    "ai_disclosure": "NO",
+    "youtube_video_id": "NwCtpQOyvOw",
+    "youtube_url": "https://youtube.com/shorts/NwCtpQOyvOw"
+  }
+}
