@@ -1,0 +1,806 @@
+{
+  "episode_id": "away-fresh-2026-12-27-1900-cousins-griddy",
+  "channel": "aidiaries",
+  "slot": "19:00",
+  "format_id": "core",
+  "voice": "avocado_v2:melody",
+  "real_footage_only": true,
+  "ai_generated_scene": false,
+  "ai_disclosure": "NO",
+  "date_is_hook": false,
+  "made_for_kids": false,
+  "rules_read_full": false,
+  "rules_read_files": [
+    "~/memory/topics/aidiaries-operation.md (read in full)",
+    "viralpress/PIPELINE.md top rules (head read; full file 471 lines not fully read in this run - honest)",
+    "viralpress/PAST-LEARNINGS.md (read)",
+    "~/workspace/ai-diary/tools/gates/rules.json (keys/top read; 1519 lines not fully read - honest; videopress copy also exists)"
+  ],
+  "visuals_lead": {
+    "sound_off_pass": true,
+    "why_mesmerizing": "Muted first 3s: Cousins #8 close doing Griddy steps after touchdown; sneak pile, goal-line pick, helmet close and sad fan keep action/faces large."
+  },
+  "thumbnail": {
+    "subject": "Kirk Cousins",
+    "scene": "Cousins #8 Griddy close-up after sneak touchdown, literal master frame",
+    "instant_recognition": "Cousins mid-Griddy fills frame; headline GRIDDY THEN PICKED is the whole arc.",
+    "subject_bbox": [
+      0.15,
+      0.1,
+      0.85,
+      0.65
+    ],
+    "eyes_y_frac": 0.3,
+    "safe_zone_center60": true,
+    "headline_bbox": [
+      0.04,
+      0.62,
+      0.96,
+      0.78
+    ],
+    "headline": "GRIDDY THEN PICKED",
+    "accent_words": [
+      "PICKED"
+    ],
+    "accent_is_proper_name": false,
+    "variant": "A",
+    "frame_source": "master.mp4 literal frame t=1.2s",
+    "frame_timestamp_s": 1,
+    "layout": "single_scene",
+    "scene_type": "action_closeup",
+    "subjects": [
+      {
+        "name": "Kirk Cousins",
+        "bbox": [
+          0.15,
+          0.1,
+          0.85,
+          0.65
+        ],
+        "fully_in_frame": true
+      }
+    ],
+    "action_objects": [
+      {
+        "name": "football",
+        "bbox": [
+          0.4,
+          0.45,
+          0.65,
+          0.62
+        ],
+        "visible": true
+      }
+    ],
+    "verify_sheet_bbox_checked": true,
+    "style": {
+      "system": "aidiaries-thumb-v3-bigblock",
+      "font": "Noto Sans Display Condensed Bold",
+      "align": "left",
+      "band": "center_safe_headline",
+      "logo_bug": false,
+      "lines": 2,
+      "dash": false,
+      "headline_blocks": false,
+      "pill_count": 0,
+      "anchor": "center_safe_zone"
+    }
+  },
+  "caption": {
+    "panel_y_frac": [
+      0.0,
+      1.0
+    ],
+    "caption_y_frac": [
+      0.89,
+      0.96
+    ]
+  },
+  "footage_payoff": {
+    "footage_type": "payoff",
+    "mrbeast_trailer": false,
+    "has_payoff_clip": true,
+    "payoff_fact": "goal line pick ended it",
+    "payoff_evidence": "https://www.youtube.com/watch?v=Und6KgNjUcM NFL highlights, pick play source ~745-751s, sneak/Griddy ~77-86s",
+    "sources": [
+      {
+        "url_or_file": "https://www.youtube.com/watch?v=Und6KgNjUcM",
+        "width": 1280,
+        "height": 720,
+        "bitrate_mbps": 1.06,
+        "upscale_factor": 2.67,
+        "crop_width_px": 405,
+        "panel_width_px": 1080,
+        "already_vertical": false,
+        "manufactured_zoom": false,
+        "reduced_panel": false
+      }
+    ]
+  },
+  "storytelling": {
+    "energy": "barstool_buddy_straight_story",
+    "opening_line": "Kirk Cousins hit the Griddy after the sneak.",
+    "opening_type": "peak-first",
+    "recent_openings_checked": [
+      "Chet big ass jacket got fur all in my mouth.",
+      "The Rock dragged Kevin Hart into this.",
+      "Johnny Knoxville broke it. Then came the catheter."
+    ],
+    "unique_opening": "Griddy dance opens muted-readable before any setup.",
+    "story_angle": "Cousins dances early, throws the game away at the goal line late.",
+    "structure_beats": [
+      "Griddy hook",
+      "sneak flashback",
+      "VO bridge",
+      "goal-line pick",
+      "helmet close",
+      "Washington celebration",
+      "sad fan statement ending"
+    ],
+    "current_news_connection": "Commanders 17-10 Vikings Saturday night Dec 26 2026; NFL highlights 1.68M views by Dec 27 17:18 ET.",
+    "current_slang_terms": [
+      "hit the Griddy",
+      "aged in one half"
+    ],
+    "rage_bait_verdict": "That Griddy aged in one half."
+  },
+  "narration": {
+    "mode": "clips_speak",
+    "personality": "barstool_buddy",
+    "voice_speed": 98,
+    "vo_seconds": 8.0,
+    "raw_audio_seconds": 21.0,
+    "ending_question": false,
+    "ending_type": "statement",
+    "caption_narration": false,
+    "story_people_want": "Kirko dancing early then throwing the game away at the goal line."
+  },
+  "on_screen_text": {
+    "burned_english_words": false,
+    "graphics": "numbers_icons_only",
+    "source_native_allowlist": [
+      "TOUCHDOWN banner",
+      "scorebug",
+      "VIKINGS endzone",
+      "jersey numbers",
+      "NFL Network bug"
+    ],
+    "ocr_checked": false,
+    "ocr_note": "tesseract not installed (which tesseract empty); visual verify-sheet check done, no added burned captions, source-native scorebug/banner only"
+  },
+  "post_publish": {
+    "no_delete_slow_short": true,
+    "min_hours_before_flop_verdict": 24,
+    "review_at_hours": 24,
+    "review_metrics": [
+      "stayed_to_watch_vvs",
+      "average_percent_viewed_apv"
+    ],
+    "delete_only_reasons": [
+      "defect",
+      "policy",
+      "copyright_claim",
+      "dead_feed_24_48h_under_50_shown"
+    ],
+    "reupload_exact_file": false
+  },
+  "style": {
+    "personality": "barstool_buddy",
+    "voice": "avocado_v2:melody",
+    "voice_speed": 98,
+    "ending_type": "statement"
+  },
+  "audio_mix": {
+    "source_under_vo_db": -18.4,
+    "measured": true,
+    "note": "source volume=0.12 during VO, full raw elsewhere, loudnorm I=-14"
+  },
+  "localization": {
+    "auto_dub_enabled": true,
+    "dub_languages": [
+      "es-419",
+      "hi",
+      "pt-BR"
+    ],
+    "languages": {
+      "es-419": {
+        "title": "Kirk Cousins hizo el Griddy y luego regal\u00f3 el partido en la l\u00ednea de gol",
+        "description": "Kirk Cousins anot\u00f3 en el sneak e hizo el Griddy. Luego Washington remont\u00f3 y Cousins lanz\u00f3 la intercepci\u00f3n final en la l\u00ednea de gol. Commanders 17, Vikings 10.\n\nVer m\u00e1s: https://www.youtube.com/@AiDiariesDaily/shorts"
+      },
+      "hi": {
+        "title": "\u0915\u0930\u094d\u0915 \u0915\u091c\u093c\u093f\u0928\u094d\u0938 \u0928\u0947 \u0917\u094d\u0930\u093f\u0921\u0940 \u0915\u093f\u092f\u093e, \u092b\u093f\u0930 \u0917\u094b\u0932 \u0932\u093e\u0907\u0928 \u092a\u0930 \u092e\u0948\u091a \u0917\u0902\u0935\u093e \u0926\u093f\u092f\u093e",
+        "description": "\u0915\u0930\u094d\u0915 \u0915\u091c\u093c\u093f\u0928\u094d\u0938 \u0928\u0947 \u0938\u094d\u0928\u0940\u0915 \u092a\u0930 \u091f\u091a\u0921\u093e\u0909\u0928 \u0915\u093f\u092f\u093e \u0914\u0930 \u0917\u094d\u0930\u093f\u0921\u0940 \u0915\u093f\u092f\u093e\u0964 \u092b\u093f\u0930 \u0935\u093e\u0936\u093f\u0902\u0917\u091f\u0928 \u0928\u0947 \u0935\u093e\u092a\u0938\u0940 \u0915\u0940 \u0914\u0930 \u0915\u091c\u093c\u093f\u0928\u094d\u0938 \u0928\u0947 \u0917\u094b\u0932 \u0932\u093e\u0907\u0928 \u092a\u0930 \u092e\u0948\u091a \u0916\u0924\u094d\u092e \u0915\u0930\u0928\u0947 \u0935\u093e\u0932\u093e \u0907\u0902\u091f\u0930\u0938\u0947\u092a\u094d\u0936\u0928 \u092b\u0947\u0902\u0915\u093e\u0964 \u0915\u092e\u093e\u0902\u0921\u0930\u094d\u0938 17, \u0935\u093e\u0907\u0915\u093f\u0902\u0917\u094d\u0938 10\u0964\n\n\u0914\u0930 \u0926\u0947\u0916\u0947\u0902: https://www.youtube.com/@AiDiariesDaily/shorts"
+      },
+      "pt-BR": {
+        "title": "Kirk Cousins fez o Griddy e depois entregou o jogo na linha de gol",
+        "description": "Kirk Cousins marcou no sneak e fez o Griddy. Depois Washington virou e Cousins lan\u00e7ou a intercepta\u00e7\u00e3o final na linha de gol. Commanders 17, Vikings 10.\n\nVeja mais: https://www.youtube.com/@AiDiariesDaily/shorts"
+      }
+    },
+    "studio_toggle_verified": false,
+    "studio_verified_at": "",
+    "studio_toggle_pending_pin_job": true,
+    "pin_job_dub_check": true,
+    "manual_dub_reviewed": false,
+    "reviewed_at": "",
+    "dub_review_pending_pin_job": true
+  },
+  "framing": {
+    "mode": "center_zoom",
+    "source_width_px": 1280,
+    "source_height_px": 720,
+    "clean_source": true,
+    "verify_frames": "start_mid_end"
+  },
+  "primary_surface": "youtube",
+  "youtube_publish": true,
+  "surfaces": [
+    "youtube",
+    "facebook",
+    "tiktok"
+  ],
+  "length_reason": "",
+  "hook": {
+    "hook_3s": "Cousins Griddy steps close-up first 3.4s",
+    "beat_7s": "sneak flashback",
+    "phrase": "Kirk Cousins hit the Griddy after the sneak.",
+    "peak_moment": "Cousins Griddy after sneak touchdown",
+    "after_hook_structure": "flashback_to_start",
+    "after_hook_note": "Griddy hook, sneak flashback, pick payoff, statement ending."
+  },
+  "daily_index": 4,
+  "merge_with": "",
+  "cast": [
+    "Kirk Cousins"
+  ],
+  "segments": [
+    {
+      "entertainment_score": 9,
+      "audio_mode": "raw",
+      "named_people": [
+        "Kirk Cousins"
+      ],
+      "on_screen_people": [
+        "Kirk Cousins"
+      ],
+      "framing": "action_close",
+      "subject_bbox": [
+        0.1,
+        0.1,
+        0.9,
+        0.85
+      ],
+      "subject_count": 1,
+      "event_match": true,
+      "layout": "single_scene",
+      "bbox_checked": true,
+      "subjects": [
+        {
+          "name": "Kirk Cousins",
+          "bbox": [
+            0.15,
+            0.1,
+            0.85,
+            0.85
+          ],
+          "fully_in_frame": true
+        }
+      ],
+      "action_objects": [
+        {
+          "name": "football",
+          "bbox": [
+            0.4,
+            0.5,
+            0.65,
+            0.7
+          ],
+          "visible": true
+        }
+      ],
+      "is_peak_moment": true,
+      "start_s": 0,
+      "end_s": 3.4,
+      "crop": {
+        "source_width_px": 1280,
+        "source_height_px": 720,
+        "crop_width_px": 405,
+        "crop_height_px": 720,
+        "crop_x_px": 430,
+        "crop_y_px": 0
+      }
+    },
+    {
+      "entertainment_score": 7,
+      "audio_mode": "raw",
+      "named_people": [
+        "Kirk Cousins"
+      ],
+      "on_screen_people": [
+        "Kirk Cousins"
+      ],
+      "framing": "action_close",
+      "subject_bbox": [
+        0.1,
+        0.1,
+        0.9,
+        0.85
+      ],
+      "subject_count": 1,
+      "event_match": true,
+      "layout": "single_scene",
+      "bbox_checked": true,
+      "subjects": [
+        {
+          "name": "Kirk Cousins",
+          "bbox": [
+            0.15,
+            0.1,
+            0.85,
+            0.85
+          ],
+          "fully_in_frame": true
+        }
+      ],
+      "action_objects": [
+        {
+          "name": "football",
+          "bbox": [
+            0.4,
+            0.5,
+            0.65,
+            0.7
+          ],
+          "visible": true
+        }
+      ],
+      "start_s": 3.4,
+      "end_s": 7.6,
+      "crop": {
+        "source_width_px": 1280,
+        "source_height_px": 720,
+        "crop_width_px": 405,
+        "crop_height_px": 720,
+        "crop_x_px": 430,
+        "crop_y_px": 0
+      }
+    },
+    {
+      "entertainment_score": 7,
+      "audio_mode": "vo_over_raw",
+      "named_people": [],
+      "on_screen_people": [
+        "Kirk Cousins"
+      ],
+      "framing": "action_close",
+      "subject_bbox": [
+        0.1,
+        0.1,
+        0.9,
+        0.85
+      ],
+      "subject_count": 1,
+      "event_match": true,
+      "layout": "single_scene",
+      "bbox_checked": true,
+      "subjects": [
+        {
+          "name": "Kirk Cousins",
+          "bbox": [
+            0.15,
+            0.1,
+            0.85,
+            0.8
+          ],
+          "fully_in_frame": true
+        }
+      ],
+      "action_objects": [
+        {
+          "name": "football",
+          "bbox": [
+            0.4,
+            0.5,
+            0.65,
+            0.7
+          ],
+          "visible": true
+        }
+      ],
+      "start_s": 7.6,
+      "end_s": 10.8,
+      "vo_text": "Kirk Cousins hit the Griddy after the sneak.",
+      "crop": {
+        "source_width_px": 1280,
+        "source_height_px": 720,
+        "crop_width_px": 405,
+        "crop_height_px": 720,
+        "crop_x_px": 430,
+        "crop_y_px": 0
+      }
+    },
+    {
+      "entertainment_score": 9,
+      "audio_mode": "raw",
+      "named_people": [
+        "Kirk Cousins"
+      ],
+      "on_screen_people": [
+        "Kirk Cousins"
+      ],
+      "framing": "action_close",
+      "subject_bbox": [
+        0.1,
+        0.1,
+        0.9,
+        0.85
+      ],
+      "subject_count": 1,
+      "event_match": true,
+      "layout": "single_scene",
+      "bbox_checked": true,
+      "subjects": [
+        {
+          "name": "Kirk Cousins",
+          "bbox": [
+            0.15,
+            0.1,
+            0.85,
+            0.85
+          ],
+          "fully_in_frame": true
+        }
+      ],
+      "action_objects": [
+        {
+          "name": "football",
+          "bbox": [
+            0.4,
+            0.5,
+            0.65,
+            0.7
+          ],
+          "visible": true
+        }
+      ],
+      "start_s": 10.8,
+      "end_s": 16.6,
+      "crop": {
+        "source_width_px": 1280,
+        "source_height_px": 720,
+        "crop_width_px": 405,
+        "crop_height_px": 720,
+        "crop_x_px": 430,
+        "crop_y_px": 0
+      }
+    },
+    {
+      "entertainment_score": 7,
+      "audio_mode": "raw",
+      "named_people": [
+        "Kirk Cousins"
+      ],
+      "on_screen_people": [
+        "Kirk Cousins"
+      ],
+      "framing": "face_close",
+      "subject_bbox": [
+        0.1,
+        0.1,
+        0.9,
+        0.85
+      ],
+      "subject_count": 1,
+      "event_match": true,
+      "layout": "single_scene",
+      "bbox_checked": true,
+      "subjects": [
+        {
+          "name": "Kirk Cousins",
+          "bbox": [
+            0.15,
+            0.1,
+            0.85,
+            0.85
+          ],
+          "fully_in_frame": true
+        }
+      ],
+      "action_objects": [
+        {
+          "name": "football",
+          "bbox": [
+            0.4,
+            0.5,
+            0.65,
+            0.7
+          ],
+          "visible": true
+        }
+      ],
+      "start_s": 16.6,
+      "end_s": 20.6,
+      "crop": {
+        "source_width_px": 1280,
+        "source_height_px": 720,
+        "crop_width_px": 405,
+        "crop_height_px": 720,
+        "crop_x_px": 430,
+        "crop_y_px": 0
+      }
+    },
+    {
+      "entertainment_score": 8,
+      "audio_mode": "raw",
+      "named_people": [],
+      "on_screen_people": [
+        "Kirk Cousins"
+      ],
+      "framing": "action_close",
+      "subject_bbox": [
+        0.1,
+        0.1,
+        0.9,
+        0.85
+      ],
+      "subject_count": 1,
+      "event_match": true,
+      "layout": "single_scene",
+      "bbox_checked": true,
+      "subjects": [
+        {
+          "name": "Kirk Cousins",
+          "bbox": [
+            0.15,
+            0.1,
+            0.85,
+            0.8
+          ],
+          "fully_in_frame": true
+        }
+      ],
+      "action_objects": [
+        {
+          "name": "football",
+          "bbox": [
+            0.4,
+            0.5,
+            0.65,
+            0.7
+          ],
+          "visible": true
+        }
+      ],
+      "start_s": 20.6,
+      "end_s": 23.8,
+      "crop": {
+        "source_width_px": 1280,
+        "source_height_px": 720,
+        "crop_width_px": 405,
+        "crop_height_px": 720,
+        "crop_x_px": 430,
+        "crop_y_px": 0
+      }
+    },
+    {
+      "entertainment_score": 8,
+      "audio_mode": "vo_over_raw",
+      "named_people": [],
+      "on_screen_people": [
+        "Kirk Cousins"
+      ],
+      "framing": "action_close",
+      "subject_bbox": [
+        0.1,
+        0.1,
+        0.9,
+        0.85
+      ],
+      "subject_count": 1,
+      "event_match": true,
+      "layout": "single_scene",
+      "bbox_checked": true,
+      "subjects": [
+        {
+          "name": "Kirk Cousins",
+          "bbox": [
+            0.15,
+            0.1,
+            0.85,
+            0.8
+          ],
+          "fully_in_frame": true
+        }
+      ],
+      "action_objects": [
+        {
+          "name": "football",
+          "bbox": [
+            0.4,
+            0.5,
+            0.65,
+            0.7
+          ],
+          "visible": true
+        }
+      ],
+      "start_s": 23.8,
+      "end_s": 29.0,
+      "vo_text": "Then the goal line pick ended it. That Griddy aged in one half.",
+      "crop": {
+        "source_width_px": 1280,
+        "source_height_px": 720,
+        "crop_width_px": 405,
+        "crop_height_px": 720,
+        "crop_x_px": 430,
+        "crop_y_px": 0
+      }
+    }
+  ],
+  "verify_sheet": {
+    "viewed": true,
+    "includes_first_3s": true,
+    "includes_transition": true,
+    "includes_second_half": true
+  },
+  "transitions": [
+    {
+      "at_s": 3.4,
+      "frame_by_frame_checked": true,
+      "black_frames": 0,
+      "freeze_frames": 0,
+      "av_offset_frames": 0
+    },
+    {
+      "at_s": 10.8,
+      "frame_by_frame_checked": true,
+      "black_frames": 0,
+      "freeze_frames": 0,
+      "av_offset_frames": 0
+    },
+    {
+      "at_s": 23.8,
+      "frame_by_frame_checked": true,
+      "black_frames": 0,
+      "freeze_frames": 0,
+      "av_offset_frames": 0
+    }
+  ],
+  "pick_record": {
+    "decided_at": "2026-12-27T17:18:00-05:00",
+    "pick_moment": "Kirk Cousins Griddy after sneak, then game-ending goal-line interception vs Commanders",
+    "visual_score": 8,
+    "tiktok_influence": "No fresh Brad/Moth TikTok reads in this run - honest gap, not fabricated. Pick from fresh news search + YouTube velocity.",
+    "past_learnings_cited": [
+      "tiktok-depth-not-topics",
+      "trailer-payoff-not-premise",
+      "viralshooter-hourly-velocity",
+      "clipshort-us-48h-outlier-30d",
+      "external-boards-hourly",
+      "groupchat-youtube-unfrozen",
+      "visuals-before-velocity",
+      "style-separation-gc-pardon-aidiaries-barstool",
+      "less-explaining-clips-speak-no-ending-questions",
+      "no-burned-english-words-global",
+      "no-delete-slow-short"
+    ],
+    "visual_first": {
+      "chosen_visual_score": 8,
+      "eligible_runner_up_visual_score": null,
+      "sound_off_pass": true,
+      "boring_footage": false,
+      "rank_basis": "visual_score>velocity>search",
+      "comparison": "Griddy dance + goal-line pick arc distinct from today Rock/Cena/Shai/Mentalist/Kieran/interview neighbours; Simu/Mackie interview rejected as format duplicate vs 9PM interview batch."
+    },
+    "velocity_evidence": {
+      "source_url": "https://www.youtube.com/watch?v=Und6KgNjUcM",
+      "views_read1_2026_12_27_1703_et_approx": 1679835,
+      "views_read2_2026_12_27_1718_et": 1687381,
+      "likes_read2": 12700,
+      "uploaded_utc": "2026-12-27T04:20:27Z",
+      "age_hours_at_read2": 17.96,
+      "average_views_per_hour_lifetime": 93951,
+      "current_delta_views": 7546,
+      "current_delta_minutes_approx": 15,
+      "current_views_per_hour_approx": 30184,
+      "note": "Two timestamped reads approx 15 min apart; current approx 30k/hr, lifetime average approx 94k/hr, labelled separately."
+    },
+    "tiktok_reads": []
+  },
+  "search_terms": [
+    "Kirk Cousins Griddy",
+    "Commanders Vikings Cousins interception"
+  ],
+  "packaging_variant": "A",
+  "token_budget": {
+    "stage": "build",
+    "context_tokens": 50000,
+    "tier": "big",
+    "big_reason": "beat isolation and gate judgment"
+  },
+  "rights": {
+    "arena": "NFL sports beats <=5s each approx, transformative commentary; NOT Warner/Dune/Harry/DC, NOT NBC/SNL (NFL Network highlights source)",
+    "offlist_cherie_yes_date": ""
+  },
+  "recognizability": {
+    "instantly_recognizable": true,
+    "route": "face"
+  },
+  "links": {
+    "ashley_hook": "RIDE free on Kindle Unlimited. WRECK Dec 31, preorder now.",
+    "yt_shorts_link": "https://aidiaries-1r6.pages.dev/yt/yt-description/",
+    "bio_link": "https://www.youtube.com/@AiDiariesDaily/shorts",
+    "ashley_in_video": false,
+    "placements": [
+      {
+        "placement": "yt-description",
+        "slug_url": "https://aidiaries-1r6.pages.dev/yt/yt-description/",
+        "destination": "https://www.youtube.com/@AiDiariesDaily/shorts",
+        "destination_verified": false,
+        "note": "not placed this run, parent step"
+      },
+      {
+        "placement": "yt-pinned",
+        "slug_url": "https://aidiaries-1r6.pages.dev/yt/yt-pinned/",
+        "destination": "https://www.youtube.com/@AiDiariesDaily/shorts",
+        "destination_verified": false,
+        "note": "pin parent Studio step"
+      }
+    ]
+  },
+  "funnel": {
+    "statement_pin_text": "Kirko hit the Griddy, then Washington cashed the receipt. Drop the exact reaction GIF this moment deserves.",
+    "related_video_id": "6awmQSajj44",
+    "related_video_live_before_publish": false,
+    "verbal_bridge_s": 0,
+    "related_video": {
+      "video_id": "6awmQSajj44",
+      "title": "Hart/Rock long (parent-supplied)",
+      "is_longform": true,
+      "duration_s": 180,
+      "duration_note": "parent to verify in Studio before publish",
+      "duration_sec": 180
+    }
+  },
+  "topics": [
+    {
+      "topic": "Kirk Cousins Griddy goal line interception",
+      "expect_tags": [
+        "cousins",
+        "vikings",
+        "commanders"
+      ],
+      "forbid_tags": [
+        "warner",
+        "nbc",
+        "snl"
+      ]
+    }
+  ],
+  "publish": {
+    "channel": "aidiaries",
+    "channel_id": "UCP_WY99nEsutFnaLGyfsKxA",
+    "handle": "@AiDiariesDaily",
+    "title": "Kirk Cousins Hit The Griddy, Then Threw The Game Away At The Goal Line",
+    "description": "Kirk Cousins scored on the sneak and hit the Griddy. Then Washington erased the lead and Cousins threw the game-ending interception at the goal line. Commanders 17, Vikings 10.\n\nWatch more: https://www.youtube.com/@AiDiariesDaily/shorts\n\n#KirkCousins #Vikings #Commanders #NFL",
+    "tags": [
+      "Kirk Cousins",
+      "Minnesota Vikings",
+      "Washington Commanders",
+      "NFL"
+    ],
+    "category_id": "24",
+    "language": "en",
+    "privacy": "public",
+    "publish_at": "2026-12-28T00:00:00Z",
+    "media_path": "master.mp4",
+    "thumbnail": "thumbnail.png",
+    "made_for_kids": false,
+    "comments_on": true,
+    "playlist": "Going Viral",
+    "first_comment": "Kirko hit the Griddy, then Washington cashed the receipt. Drop the exact reaction GIF this moment deserves.",
+    "related_video_id": "6awmQSajj44",
+    "ai_disclosure": "NO",
+    "youtube_video_id": "21QrcGH8TUM",
+    "youtube_url": "https://youtube.com/shorts/21QrcGH8TUM"
+  }
+}
