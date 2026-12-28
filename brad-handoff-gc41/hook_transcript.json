@@ -1,0 +1,47 @@
+{
+ "master_sha256": "80c784b81f403dc71fe95048b6a131de4a2b55947d6136caa5b0fde4a2ca1e3f",
+ "model": "small",
+ "window_s": 3.5,
+ "words": [
+  {
+   "word": "Lily",
+   "start": 0.0,
+   "end": 0.44
+  },
+  {
+   "word": "knew",
+   "start": 0.44,
+   "end": 0.82
+  },
+  {
+   "word": "Ashley",
+   "start": 0.82,
+   "end": 1.32
+  },
+  {
+   "word": "was",
+   "start": 1.32,
+   "end": 1.64
+  },
+  {
+   "word": "her",
+   "start": 1.64,
+   "end": 1.82
+  },
+  {
+   "word": "person",
+   "start": 1.82,
+   "end": 2.16
+  },
+  {
+   "word": "in",
+   "start": 2.16,
+   "end": 2.52
+  },
+  {
+   "word": "40",
+   "start": 2.52,
+   "end": 3.36
+  }
+ ]
+}

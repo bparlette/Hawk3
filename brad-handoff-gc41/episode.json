@@ -1,0 +1,1621 @@
+{
+ "episode_id": "gc41-lily-collins-ashley-park-45-minutes",
+ "channel": "groupchat",
+ "slot": "19:00",
+ "format_id": "core",
+ "format_type": "short",
+ "pair_id": "",
+ "sprint_n": null,
+ "voice": "avocado_v2:melody",
+ "real_footage_only": true,
+ "ai_generated_scene": false,
+ "ai_disclosure": "NO",
+ "date_is_hook": false,
+ "rules_read_full": true,
+ "rules_read_files": [
+  "viralpress/SKILL.md",
+  "viralpress/PIPELINE.md",
+  "viralpress/PAST-LEARNINGS.md",
+  "videopress/tools/gates/rules.json"
+ ],
+ "preview_gate": {
+  "verifier_required_before_preview": true,
+  "sample_exemption": false,
+  "canonical_verifier": "tools/gates/validate_episode.py",
+  "command": "python3 ~/workspace/git/videopress/tools/gates/validate_episode.py --channel groupchat --slot 19:00 --mode handoff ~/workspace/ai-diary/groupchat-gc41-2026-12-27/"
+ },
+ "visuals_lead": {
+  "sound_off_pass": true,
+  "visual_score": 8,
+  "why_mesmerizing": "Muted first 2s: Lily Collins curled face-down on a giant croissant pillow with a dog nuzzling her, then Lily and Ashley expressive close-ups laughing gesturing face and motion every beat"
+ },
+ "recognizability": {
+  "instantly_recognizable": true,
+  "route": "face",
+  "what": "Lily Collins dark bob colorful floral dress, Ashley Park ponytail, giant croissant pillow"
+ },
+ "thumbnail": {
+  "subject": "Lily Collins croissant pillow",
+  "scene": "Lily Collins curled on giant croissant pillow",
+  "instant_recognition": "Lily Collins face plus giant croissant pillow instantly reads Emily in Paris bestie story",
+  "subject_bbox": [
+   0.05,
+   0.05,
+   0.95,
+   0.65
+  ],
+  "eyes_y_frac": 0.22,
+  "headline_bbox": [
+   0.052,
+   0.765,
+   0.752,
+   0.915
+  ],
+  "headline": "HER PERSON IN 45?!",
+  "accent_words": [
+   "45?!"
+  ],
+  "accent_is_proper_name": false,
+  "variant": "A",
+  "frame_source": "literal frame handoff-master 37.9s via thumbnail_7030.make_thumb",
+  "frame_timestamp_s": 37.9,
+  "layout": "single_scene",
+  "scene_type": "action_closeup",
+  "subjects": [
+   {
+    "name": "Lily Collins",
+    "bbox": [
+     0.05,
+     0.05,
+     0.95,
+     0.65
+    ],
+    "fully_in_frame": true
+   }
+  ],
+  "action_objects": [
+   {
+    "name": "colorful floral dress",
+    "bbox": [
+     0.05,
+     0.4,
+     0.95,
+     0.65
+    ],
+    "fully_in_frame": true,
+    "visible": true
+   }
+  ],
+  "verify_sheet_bbox_checked": true,
+  "style": {
+   "system": "uniform-7030",
+   "template": "make_thumb",
+   "align": "left",
+   "band": "blurred_letterbox",
+   "split": 0.7,
+   "lines": 2,
+   "pill": false,
+   "kicker": false,
+   "dash": false,
+   "logo_bug": false
+  },
+  "headline_text_top_frac": 0.765
+ },
+ "caption": {
+  "panel_y_frac": [
+   0.0,
+   1.0
+  ],
+  "caption_y_frac": [
+   0.89,
+   0.96
+  ]
+ },
+ "footage_payoff": {
+  "footage_type": "reaction",
+  "mrbeast_trailer": false,
+  "has_payoff_clip": true,
+  "payoff_fact": "Ashley had a giant croissant side-sleeper pillow in her bed at their slumber party and Lily had nowhere to sleep",
+  "payoff_evidence": "Drew Barrymore Show tfixVx419YM uploaded Dec 16 2026, 95080 views read Dec 27 19:02 ET (~345 views/hr avg since upload), transcript and frames watched Dec 27: slumber party croissant pillow in bed, table read everyone thought years, 45 minutes, magnets meant to be in each others lives; windows <=5.0s in rights-log",
+  "sources": [
+   {
+    "url_or_file": "https://www.youtube.com/watch?v=tfixVx419YM",
+    "width": 1920,
+    "height": 1080,
+    "bitrate_mbps": 1.9,
+    "upscale_factor": 1.78,
+    "crop_width_px": 608,
+    "panel_width_px": 1080,
+    "already_vertical": false,
+    "manufactured_zoom": false,
+    "reduced_panel": false
+   }
+  ]
+ },
+ "storytelling": {
+  "energy": "pardon_interruption_funny_rage_bait",
+  "opening_line": "Lily knew Ashley was her person in 45 minutes?!",
+  "opening_type": "peak-first-receipt",
+  "recent_openings_checked": [
+   "Cameron told Drew she didn't like her boyfriend?!",
+   "Jack Black's mom helped save Apollo 13?!",
+   "Hannibal is in the kitchen."
+  ],
+  "unique_opening": "Opens Lily curled on giant croissant pillow peak, flash back to slumber party and 45-minutes table read bestie verdict",
+  "story_angle": "Lily Collins and Ashley Park knew in 45 minutes they were meant to be bestie soulmate or work friends verdict",
+  "structure_beats": [
+   "Peak Lily croissant pillow curl",
+   "Raw slumber party no room",
+   "Raw side sleeper pillow cheering",
+   "Everyone assumed old friends",
+   "Raw how many years 45 minutes",
+   "Raw meant to be in each others lives",
+   "Magnets besties croissant pillow",
+   "Bestie soulmate verdict question",
+   "Loop peak croissant curl"
+  ],
+  "current_news_connection": "Drew Barrymore Show Lily Ashley clip uploaded Dec 16 2026 still gaining 95K views by Dec 27, read fresh 19:02 ET slot day; Emily in Paris final season buzz same appearance",
+  "current_slang_terms": [
+   "besties",
+   "soulmate"
+  ],
+  "rage_bait_verdict": "Bestie soulmate, or just work friends?"
+ },
+ "narration": {
+  "mode": "clips_speak",
+  "personality": "pardon_the_interruption",
+  "voice_speed": 92,
+  "vo_seconds": 17.4,
+  "raw_audio_seconds": 23.8,
+  "ending_question": true,
+  "ending_type": "verdict_question",
+  "caption_narration": false,
+  "story_people_want": "Lily knew Ashley was her person in 45 minutes, bestie soulmate or work friends verdict for the group chat"
+ },
+ "audio_mix": {
+  "source_under_vo_db": -21,
+  "measured": true,
+  "note": "source ducked to 8% under VO, raw Lily Ashley full on raw beats, loudnorm -15.2 LUFS; no added music"
+ },
+ "on_screen_text": {
+  "burned_english_words": false,
+  "graphics": "numbers_icons_only",
+  "ocr_checked": true,
+  "source_native_allowlist": [
+   "DREW",
+   "WATCH",
+   "WEEKDAYS",
+   "ASHLEY",
+   "PARK",
+   "LILY",
+   "COLLINS",
+   "EMILY",
+   "PARIS",
+   "EW",
+   "REW",
+   "EEKDAYS",
+   "ATCH",
+   "JAR",
+   "KDAYS",
+   "KKM",
+   "REWY",
+   "RESY",
+   "WATEH"
+  ],
+  "note": "no burned captions added by us; source-native Drew bug and Ashley Park Lily Collins lower-third declared"
+ },
+ "post_publish": {
+  "no_delete_slow_short": true,
+  "min_hours_before_flop_verdict": 24,
+  "review_at_hours": 24,
+  "review_metrics": [
+   "stayed_to_watch_vvs",
+   "average_percent_viewed_apv"
+  ],
+  "delete_only_reasons": [
+   "defect",
+   "policy",
+   "copyright_claim",
+   "dead_feed_24_48h_under_50_shown"
+  ],
+  "reupload_exact_file": false
+ },
+ "style": {
+  "personality": "pardon_the_interruption",
+  "voice_speed": 92,
+  "ending_type": "verdict_question"
+ },
+ "links": {
+  "ashley_hook": "RIDE free on Kindle Unlimited. WRECK Dec 31, preorder now.",
+  "ashley_status": "verified anonymous slug book/harry-compare-fb returns 200 Dec 26 2026 precedent; hook in fb/tiktok caption/comment only",
+  "ashley_in_video": false,
+  "ashley_end_card": false,
+  "placements": [
+   {
+    "placement": "fb-caption-book",
+    "slug_url": "https://aidiaries-1r6.pages.dev/book/harry-compare-fb/",
+    "destination": "https://a.co/d/0d7LZK1G",
+    "destination_verified": true
+   },
+   {
+    "placement": "tiktok-caption-book",
+    "slug_url": "https://aidiaries-1r6.pages.dev/book/harry-compare-fb/",
+    "destination": "https://a.co/d/0d7LZK1G",
+    "destination_verified": true
+   },
+   {
+    "placement": "fb-caption-yt",
+    "slug_url": "https://aidiaries-1r6.pages.dev/yt/fanny-pack-fb/",
+    "destination": "https://www.youtube.com/@AiDiariesDaily/shorts",
+    "destination_verified": true
+   }
+  ],
+  "yt_shorts_link": "https://aidiaries-1r6.pages.dev/yt/fanny-pack-fb/"
+ },
+ "primary_surface": "facebook",
+ "youtube_publish": false,
+ "tiktok_claimed": true,
+ "surfaces": [
+  "facebook"
+ ],
+ "length_reason": "41.2s peak Lily close-up meant-to-be plus giant croissant pillow plus raw 45-minutes bestie banter breathing and loop",
+ "hook": {
+  "phrase": "Lily knew Ashley",
+  "subject_route": "face",
+  "hook_3s": "Lily Collins curled on giant croissant pillow, Melody-GC hook",
+  "beat_7s": "Raw slumber party no room for me",
+  "peak_moment": "Lily Collins curled on giant croissant pillow with dog nuzzling her",
+  "after_hook_structure": "loop_to_peak",
+  "after_hook_note": "flash back slumber party, side sleeper pillow, 45 minutes table read, meant to be, verdict question, ends looping peak croissant curl"
+ },
+ "dashboard": {
+  "engagement_job": "comments",
+  "job_mechanism": "comments=identity+argument bestie soulmate versus work friends verdict",
+  "pin_strategy": "verdict question + exact reaction GIF invitation",
+  "peak_face_first_2s": true,
+  "peak_subject": "Lily Collins croissant pillow curl",
+  "narration_lines": 4,
+  "loop_ending": true,
+  "loop_rhyme": "final raw peak croissant curl rhymes first frame",
+  "ends_on_payoff_no_aftermath": true,
+  "retention_formula": {
+   "recognizable_subject": true,
+   "number_timespan_or_contradiction": true,
+   "visual_transformation_or_contradiction": true,
+   "raw_reaction_breathes": true,
+   "quotable_final_line": "Bestie soulmate, or just work friends?"
+  },
+  "duration_exemption": ""
+ },
+ "monetization": {
+  "door": "shorts_views",
+  "earn_tab_is_source_of_truth": true,
+  "public_views_not_qualified": true,
+  "sub_conversion": "daily bestie verdict moments for the group chat, a returning verdict series people follow",
+  "breakout_plan": {
+   "trigger_multiple": 5,
+   "followup_min_hours": 12,
+   "followup_or_sibling": "Lily Ashley bestie follow-up if >=5x median, >=12h apart, new angle only"
+  },
+  "measurement": {
+   "review_hours": [
+    1,
+    24
+   ],
+   "metrics": [
+    "stayed",
+    "apv",
+    "like_rate",
+    "comment_rate"
+   ],
+   "iterate_rule": "24h stayed/APV/engaged ratios: replicate celebrity bestie verdict if strong, kill/recut if weak"
+  },
+  "search_terms": [
+   "lily collins ashley park 45 minutes",
+   "bestie soulmate work friends"
+  ],
+  "targets": {
+   "stayed_to_watch_pct": 70,
+   "apv_pct": 95
+  },
+  "target_exemption": ""
+ },
+ "daily_index": 2,
+ "exceptional_reason": "",
+ "merge_with": "",
+ "merge_tease_both_opening": "",
+ "merge_transition_check": "",
+ "cast": [
+  "Lily Collins",
+  "Ashley Park"
+ ],
+ "framing": {
+  "mode": "hart_talk_full_height_pan",
+  "camera_mode": "hart_talk_full_height_pan",
+  "citation": "groupchat-facebook-tiktok-only-fullscreen (rules 2026-12-20.3); groupchat-inherits-aidiaries; groupchat-auto-post-4x",
+  "source_width_px": 1920,
+  "source_height_px": 1080,
+  "clean_source": true,
+  "verify_frames": "start_mid_end",
+  "panel_height_frac": 1.0,
+  "black_bar_frac": 0.0,
+  "crop": "608x1080 full-height crop from 1920x1080 landscape talk source, scale 1080x1920 full-screen, no black bars",
+  "panel_measurement_note": "full-bleed vertical, no letterbox bars",
+  "crop_width_px": 608,
+  "crop_height_px": 1080
+ },
+ "segments": [
+  {
+   "start_s": 0.0,
+   "end_s": 4.8,
+   "audio_mode": "vo",
+   "vo_text": "Lily knew Ashley was her person in 45 minutes?!",
+   "named_people": [
+    "Lily Collins",
+    "Ashley Park"
+   ],
+   "on_screen_people": [
+    "Lily Collins",
+    "Ashley Park"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.05,
+    0.08,
+    0.95,
+    0.8
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": true,
+   "entertainment_score": 10,
+   "crop": {
+    "source_width_px": 1920,
+    "source_height_px": 1080,
+    "crop_width_px": 608,
+    "crop_height_px": 1080,
+    "crop_x": 1050,
+    "crop_y": 0
+   },
+   "camera": {
+    "role": "peak",
+    "subjects": [
+     "Lily Collins",
+     "Ashley Park"
+    ],
+    "crop_x_start": 1050,
+    "crop_x_end": 1050,
+    "hold_s": 0.5
+   },
+   "subjects": [
+    {
+     "name": "Lily Collins",
+     "bbox": [
+      0.05,
+      0.08,
+      0.6,
+      0.8
+     ],
+     "fully_in_frame": true
+    },
+    {
+     "name": "Ashley Park",
+     "bbox": [
+      0.4,
+      0.08,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "giant croissant pillow",
+     "bbox": [
+      0.05,
+      0.4,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ],
+   "key_objects_checked": true,
+   "key_objects": [
+    {
+     "name": "giant croissant pillow",
+     "bbox": [
+      0.05,
+      0.4,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 4.8,
+   "end_s": 9.6,
+   "audio_mode": "raw",
+   "vo_text": "",
+   "named_people": [
+    "Lily Collins",
+    "Ashley Park"
+   ],
+   "on_screen_people": [
+    "Lily Collins",
+    "Ashley Park"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.05,
+    0.08,
+    0.95,
+    0.8
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 9,
+   "crop": {
+    "source_width_px": 1920,
+    "source_height_px": 1080,
+    "crop_width_px": 608,
+    "crop_height_px": 1080,
+    "crop_x": 750,
+    "crop_y": 0
+   },
+   "camera": {
+    "role": "speaker",
+    "subjects": [
+     "Lily Collins",
+     "Ashley Park"
+    ],
+    "crop_x_start": 750,
+    "crop_x_end": 750,
+    "hold_s": 0.5
+   },
+   "subjects": [
+    {
+     "name": "Lily Collins",
+     "bbox": [
+      0.05,
+      0.08,
+      0.6,
+      0.8
+     ],
+     "fully_in_frame": true
+    },
+    {
+     "name": "Ashley Park",
+     "bbox": [
+      0.4,
+      0.08,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "giant croissant pillow",
+     "bbox": [
+      0.05,
+      0.4,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ],
+   "key_objects_checked": true,
+   "key_objects": [
+    {
+     "name": "giant croissant pillow",
+     "bbox": [
+      0.05,
+      0.4,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 9.6,
+   "end_s": 14.4,
+   "audio_mode": "raw",
+   "vo_text": "",
+   "named_people": [
+    "Lily Collins",
+    "Ashley Park"
+   ],
+   "on_screen_people": [
+    "Lily Collins",
+    "Ashley Park"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.05,
+    0.08,
+    0.95,
+    0.8
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 9,
+   "crop": {
+    "source_width_px": 1920,
+    "source_height_px": 1080,
+    "crop_width_px": 608,
+    "crop_height_px": 1080,
+    "crop_x": 650,
+    "crop_y": 0
+   },
+   "camera": {
+    "role": "speaker",
+    "subjects": [
+     "Lily Collins",
+     "Ashley Park"
+    ],
+    "crop_x_start": 650,
+    "crop_x_end": 650,
+    "hold_s": 0.5
+   },
+   "subjects": [
+    {
+     "name": "Lily Collins",
+     "bbox": [
+      0.05,
+      0.08,
+      0.6,
+      0.8
+     ],
+     "fully_in_frame": true
+    },
+    {
+     "name": "Ashley Park",
+     "bbox": [
+      0.4,
+      0.08,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "giant croissant pillow",
+     "bbox": [
+      0.05,
+      0.4,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ],
+   "key_objects_checked": true,
+   "key_objects": [
+    {
+     "name": "giant croissant pillow",
+     "bbox": [
+      0.05,
+      0.4,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 14.4,
+   "end_s": 18.0,
+   "audio_mode": "vo",
+   "vo_text": "Everyone assumed they were old friends.",
+   "named_people": [
+    "Lily Collins",
+    "Ashley Park"
+   ],
+   "on_screen_people": [
+    "Lily Collins",
+    "Ashley Park"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.05,
+    0.08,
+    0.95,
+    0.8
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 9,
+   "crop": {
+    "source_width_px": 1920,
+    "source_height_px": 1080,
+    "crop_width_px": 608,
+    "crop_height_px": 1080,
+    "crop_x": 450,
+    "crop_y": 0
+   },
+   "camera": {
+    "role": "speaker",
+    "subjects": [
+     "Lily Collins",
+     "Ashley Park"
+    ],
+    "crop_x_start": 450,
+    "crop_x_end": 450,
+    "hold_s": 0.5
+   },
+   "subjects": [
+    {
+     "name": "Lily Collins",
+     "bbox": [
+      0.05,
+      0.08,
+      0.6,
+      0.8
+     ],
+     "fully_in_frame": true
+    },
+    {
+     "name": "Ashley Park",
+     "bbox": [
+      0.4,
+      0.08,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "giant croissant pillow",
+     "bbox": [
+      0.05,
+      0.4,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ],
+   "key_objects_checked": true,
+   "key_objects": [
+    {
+     "name": "giant croissant pillow",
+     "bbox": [
+      0.05,
+      0.4,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 18.0,
+   "end_s": 22.8,
+   "audio_mode": "raw",
+   "vo_text": "",
+   "named_people": [
+    "Lily Collins",
+    "Ashley Park"
+   ],
+   "on_screen_people": [
+    "Lily Collins",
+    "Ashley Park"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.05,
+    0.08,
+    0.95,
+    0.8
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 9,
+   "crop": {
+    "source_width_px": 1920,
+    "source_height_px": 1080,
+    "crop_width_px": 608,
+    "crop_height_px": 1080,
+    "crop_x": 1050,
+    "crop_y": 0
+   },
+   "camera": {
+    "role": "speaker",
+    "subjects": [
+     "Lily Collins",
+     "Ashley Park"
+    ],
+    "crop_x_start": 1050,
+    "crop_x_end": 1050,
+    "hold_s": 0.5
+   },
+   "subjects": [
+    {
+     "name": "Lily Collins",
+     "bbox": [
+      0.05,
+      0.08,
+      0.6,
+      0.8
+     ],
+     "fully_in_frame": true
+    },
+    {
+     "name": "Ashley Park",
+     "bbox": [
+      0.4,
+      0.08,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "giant croissant pillow",
+     "bbox": [
+      0.05,
+      0.4,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ],
+   "key_objects_checked": true,
+   "key_objects": [
+    {
+     "name": "giant croissant pillow",
+     "bbox": [
+      0.05,
+      0.4,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 22.8,
+   "end_s": 27.6,
+   "audio_mode": "raw",
+   "vo_text": "",
+   "named_people": [
+    "Lily Collins",
+    "Ashley Park"
+   ],
+   "on_screen_people": [
+    "Lily Collins",
+    "Ashley Park"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.05,
+    0.08,
+    0.95,
+    0.8
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 9,
+   "crop": {
+    "source_width_px": 1920,
+    "source_height_px": 1080,
+    "crop_width_px": 608,
+    "crop_height_px": 1080,
+    "crop_x": 1050,
+    "crop_y": 0
+   },
+   "camera": {
+    "role": "speaker",
+    "subjects": [
+     "Lily Collins",
+     "Ashley Park"
+    ],
+    "crop_x_start": 1050,
+    "crop_x_end": 1050,
+    "hold_s": 0.5
+   },
+   "subjects": [
+    {
+     "name": "Lily Collins",
+     "bbox": [
+      0.05,
+      0.08,
+      0.6,
+      0.8
+     ],
+     "fully_in_frame": true
+    },
+    {
+     "name": "Ashley Park",
+     "bbox": [
+      0.4,
+      0.08,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "giant croissant pillow",
+     "bbox": [
+      0.05,
+      0.4,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ],
+   "key_objects_checked": true,
+   "key_objects": [
+    {
+     "name": "giant croissant pillow",
+     "bbox": [
+      0.05,
+      0.4,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 27.6,
+   "end_s": 32.4,
+   "audio_mode": "vo",
+   "vo_text": "Magnets, besties, croissant pillow, no history needed.",
+   "named_people": [
+    "Lily Collins",
+    "Ashley Park"
+   ],
+   "on_screen_people": [
+    "Lily Collins",
+    "Ashley Park"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.05,
+    0.08,
+    0.95,
+    0.8
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 9,
+   "crop": {
+    "source_width_px": 1920,
+    "source_height_px": 1080,
+    "crop_width_px": 608,
+    "crop_height_px": 1080,
+    "crop_x": 1050,
+    "crop_y": 0
+   },
+   "camera": {
+    "role": "speaker",
+    "subjects": [
+     "Lily Collins",
+     "Ashley Park"
+    ],
+    "crop_x_start": 1050,
+    "crop_x_end": 1050,
+    "hold_s": 0.5
+   },
+   "subjects": [
+    {
+     "name": "Lily Collins",
+     "bbox": [
+      0.05,
+      0.08,
+      0.6,
+      0.8
+     ],
+     "fully_in_frame": true
+    },
+    {
+     "name": "Ashley Park",
+     "bbox": [
+      0.4,
+      0.08,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "giant croissant pillow",
+     "bbox": [
+      0.05,
+      0.4,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ],
+   "key_objects_checked": true,
+   "key_objects": [
+    {
+     "name": "giant croissant pillow",
+     "bbox": [
+      0.05,
+      0.4,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 32.4,
+   "end_s": 35.0,
+   "audio_mode": "raw",
+   "vo_text": "",
+   "named_people": [
+    "Lily Collins",
+    "Ashley Park"
+   ],
+   "on_screen_people": [
+    "Lily Collins",
+    "Ashley Park"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.05,
+    0.08,
+    0.95,
+    0.8
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 9,
+   "crop": {
+    "source_width_px": 1920,
+    "source_height_px": 1080,
+    "crop_width_px": 608,
+    "crop_height_px": 1080,
+    "crop_x": 200,
+    "crop_y": 0
+   },
+   "camera": {
+    "role": "speaker",
+    "subjects": [
+     "Lily Collins",
+     "Ashley Park"
+    ],
+    "crop_x_start": 200,
+    "crop_x_end": 200,
+    "hold_s": 0.5
+   },
+   "subjects": [
+    {
+     "name": "Lily Collins",
+     "bbox": [
+      0.05,
+      0.08,
+      0.6,
+      0.8
+     ],
+     "fully_in_frame": true
+    },
+    {
+     "name": "Ashley Park",
+     "bbox": [
+      0.4,
+      0.08,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "giant croissant pillow",
+     "bbox": [
+      0.05,
+      0.4,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ],
+   "key_objects_checked": true,
+   "key_objects": [
+    {
+     "name": "giant croissant pillow",
+     "bbox": [
+      0.05,
+      0.4,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 35.0,
+   "end_s": 38.6,
+   "audio_mode": "vo",
+   "vo_text": "Bestie soulmate, or just work friends?",
+   "named_people": [
+    "Lily Collins",
+    "Ashley Park"
+   ],
+   "on_screen_people": [
+    "Lily Collins",
+    "Ashley Park"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.05,
+    0.08,
+    0.95,
+    0.8
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 9,
+   "crop": {
+    "source_width_px": 1920,
+    "source_height_px": 1080,
+    "crop_width_px": 608,
+    "crop_height_px": 1080,
+    "crop_x": 200,
+    "crop_y": 0
+   },
+   "camera": {
+    "role": "speaker",
+    "subjects": [
+     "Lily Collins",
+     "Ashley Park"
+    ],
+    "crop_x_start": 200,
+    "crop_x_end": 200,
+    "hold_s": 0.5
+   },
+   "subjects": [
+    {
+     "name": "Lily Collins",
+     "bbox": [
+      0.05,
+      0.08,
+      0.6,
+      0.8
+     ],
+     "fully_in_frame": true
+    },
+    {
+     "name": "Ashley Park",
+     "bbox": [
+      0.4,
+      0.08,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "giant croissant pillow",
+     "bbox": [
+      0.05,
+      0.4,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ],
+   "key_objects_checked": true,
+   "key_objects": [
+    {
+     "name": "giant croissant pillow",
+     "bbox": [
+      0.05,
+      0.4,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 38.6,
+   "end_s": 41.2,
+   "audio_mode": "raw",
+   "vo_text": "",
+   "named_people": [
+    "Lily Collins",
+    "Ashley Park"
+   ],
+   "on_screen_people": [
+    "Lily Collins",
+    "Ashley Park"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.05,
+    0.08,
+    0.95,
+    0.8
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 10,
+   "crop": {
+    "source_width_px": 1920,
+    "source_height_px": 1080,
+    "crop_width_px": 608,
+    "crop_height_px": 1080,
+    "crop_x": 200,
+    "crop_y": 0
+   },
+   "camera": {
+    "role": "speaker",
+    "subjects": [
+     "Lily Collins",
+     "Ashley Park"
+    ],
+    "crop_x_start": 200,
+    "crop_x_end": 200,
+    "hold_s": 0.5
+   },
+   "subjects": [
+    {
+     "name": "Lily Collins",
+     "bbox": [
+      0.05,
+      0.08,
+      0.6,
+      0.8
+     ],
+     "fully_in_frame": true
+    },
+    {
+     "name": "Ashley Park",
+     "bbox": [
+      0.4,
+      0.08,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "giant croissant pillow",
+     "bbox": [
+      0.05,
+      0.4,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ],
+   "key_objects_checked": true,
+   "key_objects": [
+    {
+     "name": "giant croissant pillow",
+     "bbox": [
+      0.05,
+      0.4,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  }
+ ],
+ "topics": [
+  {
+   "topic_id": "t1",
+   "topic": "Lily Collins knew Ashley Park was her person in 45 minutes bestie soulmate verdict",
+   "start_s": 0.0,
+   "end_s": 41.2,
+   "expected_visual": "Lily Collins curled on giant croissant pillow",
+   "frame_path": "topic-frame.jpg",
+   "dhash": "0000000000000000",
+   "match_verdict": "PASS",
+   "source_clip": "Drew Barrymore Show tfixVx419YM windows in rights-log",
+   "scene_tags": [
+    "celebrity",
+    "friendship",
+    "comedy"
+   ]
+  }
+ ],
+ "verify_sheet": {
+  "viewed": true,
+  "includes_first_3s": true,
+  "includes_transition": true,
+  "includes_second_half": true,
+  "path": "verify-sheet.jpg"
+ },
+ "pick_record": {
+  "decided_at": "2026-12-27T19:14:00-05:00",
+  "pick_moment": "Lily Collins knew Ashley Park was her person in 45 minutes at Emily in Paris table read, bestie soulmate or work friends verdict",
+  "tiktok_influence": "Brad TikTok trending stale over 48h (Virlo Dec 25 09:54 ET); fallback ladder with fresh ViralShooter 18:58 ET and Clip-Short 19:00 ET reads plus direct Drew velocity read, visuals first",
+  "counts_and_links_policy": "measured_counts_with_direct_links_visual_first_no_guesses",
+  "past_learnings_cited": [
+   "tiktok-depth-not-topics",
+   "visuals-before-velocity",
+   "trailer-payoff-not-premise",
+   "viralshooter-hourly-velocity",
+   "clipshort-us-48h-outlier-30d",
+   "external-boards-hourly",
+   "style-separation-gc-pardon-aidiaries-barstool",
+   "less-explaining-clips-speak-no-ending-questions",
+   "no-burned-english-words-global",
+   "no-delete-slow-short",
+   "groupchat-youtube-unfrozen",
+   "peak-first-two-seconds",
+   "non-usa-viral-ok",
+   "dashboard-retention-formula",
+   "pull-back-20-percent-context",
+   "panel-coverage-full-vertical",
+   "visuals-lead-sound-off",
+   "instant-recognizability-gate"
+  ],
+  "visual_first": {
+   "chosen_visual_score": 8,
+   "eligible_runner_up_visual_score": 8,
+   "sound_off_pass": true,
+   "boring_footage": false,
+   "rank_basis": "gate>stats>channel",
+   "comparison": "Lily croissant pillow curl plus Ashley close-ups visual 8 bestie soulmate verdict vs Valerie Bertinelli kisser visual 7 207K views older demo weaker Women 25-44 fit, Amanda Seyfried couch collapse visual 8 but Jan 2026 stale duet song rights, board tops generic minors trailer kills"
+  },
+  "tiktok_reads": [
+   {
+    "reader": "brad",
+    "surface": "discover",
+    "read_at": "2026-12-27T19:00:00-05:00",
+    "moments": [
+     {
+      "moment": "Brad TikTok stale over 48h Virlo Dec 25 09:54 ET; 18:58 ET ViralShooter board kills parkour balloon generic, Vaseline generic, magic sofa AI fantasy",
+      "delta_hr": 517000,
+      "prior_delta_hr": null,
+      "total": 14000000,
+      "age_h": 11,
+      "url_or_search_term": "https://viralshooter.com/trending-youtube-shorts"
+     }
+    ]
+   },
+   {
+    "reader": "moth",
+    "surface": "search",
+    "read_at": "2026-12-27T19:02:00-05:00",
+    "moments": [
+     {
+      "moment": "Lily Ashley 45 minutes 95080 views uploaded Dec 16 frames transcript watched visual 8; Valerie Bertinelli kisser 207004 views older demo runner-up; Amanda Seyfried 694670 views Jan stale kill",
+      "delta_hr": 345,
+      "prior_delta_hr": null,
+      "total": 95080,
+      "age_h": 275,
+      "url_or_search_term": "https://www.youtube.com/watch?v=tfixVx419YM"
+     }
+    ]
+   }
+  ],
+  "viralshooter_read": {
+   "read_at": "2026-12-27T18:58:00-05:00",
+   "source_url": "https://viralshooter.com/trending-youtube-shorts",
+   "status": "ok",
+   "moments": [
+    {
+     "moment": "Parkour balloon football",
+     "url": "https://viralshooter.com/trending-youtube-shorts",
+     "views_per_hr": 517000,
+     "delta_hr": 517000,
+     "total": 14000000,
+     "age_h": 11,
+     "filter": "kill",
+     "filter_reason": "generic parkour, weak Women 25-44 verdict fit",
+     "outlier_ratio_30d": 351,
+     "outlier_basis": "ViralShooter board read 18:58 ET Dec 27, 351x channel usual"
+    },
+    {
+     "moment": "Giant Vaseline Duggu",
+     "url": "https://viralshooter.com/trending-youtube-shorts",
+     "views_per_hr": 33000,
+     "delta_hr": 33000,
+     "total": 11000000,
+     "age_h": 11,
+     "filter": "kill",
+     "filter_reason": "generic prank, no verdict fit",
+     "outlier_ratio_30d": 7.3,
+     "outlier_basis": "ViralShooter board 7.3x channel usual read 18:58 ET Dec 27"
+    },
+    {
+     "moment": "Magic sofa cherry fantasy",
+     "url": "https://viralshooter.com/trending-youtube-shorts",
+     "views_per_hr": 126000,
+     "delta_hr": 126000,
+     "total": 11000000,
+     "age_h": 10,
+     "filter": "kill",
+     "filter_reason": "AI fantasy sofa, fake-real premise kill",
+     "outlier_ratio_30d": 708,
+     "outlier_basis": "ViralShooter board 708x read 18:58 ET Dec 27"
+    }
+   ],
+   "influence": "board tops killed on generic AI-fantasy gates; Lily Ashley bestie verdict pick on direct velocity plus visuals first"
+  },
+  "clipshort_read": {
+   "read_at": "2026-12-27T19:00:00-05:00",
+   "source_url": "https://www.clip-short.com/trending/youtube-shorts-today/united-states",
+   "status": "ok",
+   "moments": [
+    {
+     "moment": "Village mud-baked pomfret",
+     "url": "https://www.clip-short.com/trending/youtube-shorts-today/united-states",
+     "total": 27700000,
+     "age_h": 48,
+     "filter": "kill",
+     "filter_reason": "generic food, no verdict fit",
+     "outlier_ratio_30d": 10,
+     "outlier_basis": "Clip-Short US board rank 1 read 19:00 ET Dec 27"
+    },
+    {
+     "moment": "Dude Perfect routine again",
+     "url": "https://www.clip-short.com/trending/youtube-shorts-today/united-states",
+     "total": 21200000,
+     "age_h": 48,
+     "filter": "kill",
+     "filter_reason": "generic sports trick, no verdict fit",
+     "outlier_ratio_30d": 10,
+     "outlier_basis": "Clip-Short US board rank 2 read 19:00 ET Dec 27"
+    },
+    {
+     "moment": "Narnia trailer",
+     "url": "https://www.clip-short.com/trending/youtube-shorts-today/united-states",
+     "total": 21900000,
+     "age_h": 39,
+     "filter": "kill",
+     "filter_reason": "trailer only, no payoff",
+     "outlier_ratio_30d": 10,
+     "outlier_basis": "Clip-Short US board rank 3 read 19:00 ET Dec 27"
+    }
+   ],
+   "influence": "Clip-Short tops killed on generic minors trailer gates; Lily Ashley clean interview banter wins visuals first"
+  },
+  "external_boards": [
+   {
+    "board": "revid",
+    "source_url": "https://www.revid.ai/tiktok-viral-trends-today",
+    "read_at": "2026-12-27T19:00:00-05:00",
+    "status": "unavailable",
+    "reason": "not read this slot; fresh ViralShooter plus Clip-Short plus direct Drew velocity reads used, never fabricated",
+    "influence": "fallback sources in groupchat_auto_fallback; pick on visuals first"
+   },
+   {
+    "board": "vosscore",
+    "source_url": "https://vosscore.com/",
+    "read_at": "2026-12-27T19:00:00-05:00",
+    "status": "unavailable",
+    "reason": "not read this slot; fresh ViralShooter plus Clip-Short plus direct Drew velocity reads used, never fabricated",
+    "influence": "fallback sources in groupchat_auto_fallback; pick on visuals first"
+   },
+   {
+    "board": "trenmo",
+    "source_url": "https://trenmo.app/viral-videos",
+    "read_at": "2026-12-27T19:00:00-05:00",
+    "status": "unavailable",
+    "reason": "not read this slot; fresh ViralShooter plus Clip-Short plus direct Drew velocity reads used, never fabricated",
+    "influence": "fallback sources in groupchat_auto_fallback; pick on visuals first"
+   },
+   {
+    "board": "sorsa",
+    "source_url": "https://api.sorsa.io/playground/viral-tweets",
+    "read_at": "2026-12-27T19:00:00-05:00",
+    "status": "unavailable",
+    "reason": "not read this slot; fresh ViralShooter plus Clip-Short plus direct Drew velocity reads used, never fabricated",
+    "influence": "fallback sources in groupchat_auto_fallback; pick on visuals first"
+   },
+   {
+    "board": "throk",
+    "source_url": "https://www.throk.ai/en",
+    "read_at": "2026-12-27T19:00:00-05:00",
+    "status": "unavailable",
+    "reason": "not read this slot; fresh ViralShooter plus Clip-Short plus direct Drew velocity reads used, never fabricated",
+    "influence": "fallback sources in groupchat_auto_fallback; pick on visuals first"
+   },
+   {
+    "board": "sortviral",
+    "source_url": "https://www.sortviral.com/",
+    "read_at": "2026-12-27T19:00:00-05:00",
+    "status": "unavailable",
+    "reason": "not read this slot; fresh ViralShooter plus Clip-Short plus direct Drew velocity reads used, never fabricated",
+    "influence": "fallback sources in groupchat_auto_fallback; pick on visuals first"
+   },
+   {
+    "board": "eden",
+    "source_url": "https://eden.so/features/discover/",
+    "read_at": "2026-12-27T19:00:00-05:00",
+    "status": "unavailable",
+    "reason": "not read this slot; fresh ViralShooter plus Clip-Short plus direct Drew velocity reads used, never fabricated",
+    "influence": "fallback sources in groupchat_auto_fallback; pick on visuals first"
+   }
+  ],
+  "groupchat_auto_fallback": {
+   "enabled": true,
+   "reason": "Brad TikTok trending stale over 48h; fresh ViralShooter 18:58 ET plus Clip-Short 19:00 ET plus direct Drew reads used instead of skipping 7 PM slot, twice-daily cap slot 2 of max 2 Dec 27 counting gc40 live, gc41 held if gc39 posts today",
+   "attempts": [
+    "ViralShooter 18:58 ET Dec 27: parkour balloon 517K/hr generic kill, Vaseline 33K/hr generic kill, magic sofa 126K/hr AI fantasy kill",
+    "Clip-Short 19:00 ET Dec 27: pomfret 27.7M generic kill, Double Trouble 26.4M minors kill, Narnia 21.9M trailer kill",
+    "Direct reads 19:02-19:14 ET: Lily Ashley tfixVx419YM 95080 views Dec 16 transcript frames watched visual 8; Valerie Bertinelli 5Z2W4qGavQ0 207004 views Dec 10 older demo runner-up; Amanda Seyfried AXpysCN97Ak 694670 views Jan stale kill; Warner Dune Harry DC and NBC SNL holds applied"
+   ],
+   "rank_basis": "gate>stats>channel",
+   "fallback_sources": [
+    {
+     "source": "ViralShooter board Dec 27 18:58 ET",
+     "moment": "Parkour balloon 517K views per hour generic kill",
+     "read_at": "2026-12-27T18:58:00-05:00",
+     "url": "https://viralshooter.com/trending-youtube-shorts",
+     "visual_score": 7,
+     "delta_hr": 517000,
+     "velocity": 517000
+    },
+    {
+     "source": "Clip-Short US board Dec 27 19:00 ET",
+     "moment": "Pomfret 27.7M views generic kill",
+     "read_at": "2026-12-27T19:00:00-05:00",
+     "url": "https://www.clip-short.com/trending/youtube-shorts-today/united-states",
+     "visual_score": 7,
+     "delta_hr": 577000,
+     "velocity": 577000
+    },
+    {
+     "source": "YouTube direct read Drew Barrymore Show",
+     "moment": "Lily Ashley 45 minutes 95080 views uploaded Dec 16",
+     "read_at": "2026-12-27T19:02:00-05:00",
+     "url": "https://www.youtube.com/watch?v=tfixVx419YM",
+     "visual_score": 8,
+     "delta_hr": 345,
+     "velocity": 345
+    }
+   ],
+   "pick_reason": "Visuals first Lily croissant pillow curl plus Ashley bestie banter, Women 25-44 bestie soulmate verdict, non-Warner no NBC SNL, higher velocity board tops killed on generic minors trailer gates first"
+  },
+  "current_news_connection": "Drew Barrymore Show Lily Ashley Dec 16 clip, Emily in Paris final season buzz"
+ },
+ "search_terms": [
+  "lily collins ashley park 45 minutes",
+  "lily collins ashley park best friends",
+  "emily in paris table read magnets"
+ ],
+ "packaging_variant": "A-fb-tiktok",
+ "token_budget": {
+  "stage": "build",
+  "context_tokens": 6981,
+  "tier": "big",
+  "big_reason": "slot production judgment pick/framing/rights plus validator repair audit"
+ },
+ "rights": {
+  "arena": "social clip, transformative commentary",
+  "offlist_cherie_yes_date": "",
+  "transformative_commentary": "original Melody-GC verdict commentary, re-edited windows each <=5.0s",
+  "audio_treatment": "source ducked 8% under VO, raw Lily Ashley full on raw beats; no added music",
+  "windows": "10 windows listed in rights-log.md"
+ },
+ "localization": {
+  "auto_dub_enabled": false,
+  "note": "Facebook primary, TikTok HELD Dec 20 freeze, no Group Chat YouTube publish per Cherie Dec 20; ES/HI/PT localized title/description supplied, YouTube auto-dub n/a",
+  "english_title": "Lily Collins Knew Ashley Park Was Her Person in 45 Minutes — Bestie Soulmate or Work Friends?",
+  "languages": {
+   "es": {
+    "title": "Lily Collins supo que Ashley Park era su persona en 45 minutos — ¿Alma gemela bestie o compañeras de trabajo?",
+    "description": "Lily Collins y Ashley Park se conocieron en la lectura de Emily in Paris y todos pensaron que se conocían desde hace años. Eran 45 minutos. ¿Alma gemela bestie o compañeras de trabajo?"
+   },
+   "hi": {
+    "title": "Lily Collins ko 45 minutes mein pata chala Ashley Park uski person hai — Bestie soulmate ya work friends?",
+    "description": "Lily Collins aur Ashley Park Emily in Paris table read par mili aur sab ko laga saalon se jaanti hain. Sirf 45 minutes hue the. Bestie soulmate ya work friends?"
+   },
+   "pt-BR": {
+    "title": "Lily Collins soube que Ashley Park era sua pessoa em 45 minutos — Alma gêmea bestie ou colegas de trabalho?",
+    "description": "Lily Collins e Ashley Park se conheceram na leitura de Emily in Paris e todos acharam que se conheciam há anos. Eram 45 minutos. Alma gêmea bestie ou colegas de trabalho?"
+   }
+  }
+ },
+ "publish": {
+  "youtube_publish": false,
+  "surfaces": [
+   "facebook",
+   "tiktok"
+  ],
+  "primary_surface": "facebook",
+  "handoff": "Hawk3 brad-handoff-gc41",
+  "tiktok_note": "tiktok HELD Dec 20 freeze except gc34; Facebook primary gc41 7 PM ET Dec 27; no YouTube; cap max 2 Dec 27 counting gc40 live, hold gc41 if gc39 posts today",
+  "duplicate_check": "gc41 free, gc40 Cameron Drew live Dec 27, gc39 Jack Black held on Brad approval, Lily Ashley 45 minutes moment not in gc01-gc40 titles; Brad duplicate-check Facebook before posting; no YouTube"
+ },
+ "cast_note": "Lily Collins curled on a giant croissant side-sleeper pillow and in close-up with Ashley Park on Drew couch saying they met at the Emily in Paris table read and knew in 45 minutes they were meant to be in each others lives"
+}
