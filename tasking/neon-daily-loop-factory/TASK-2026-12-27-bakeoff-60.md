@@ -134,3 +134,20 @@ cleanly, discrete plinks, -14 to -16 LUFS. All other hard locks unchanged
 thumbnail no words, per-slug deliverables; seam-proof/seam.json still useful
 diagnostics, keep producing them). Judging rubric updated in loop-soup
 reviews/bakeoff-hidden-worlds-60/JUDGING.md.
+
+## Amendment — duration lanes (Cherie, Dec 27, 2026 11:01 PM ET)
+
+"Allow 9-15 seconds for rewatch-event videos." This supersedes the exact
+8.000s lock above as a universal cap. Seamless-illusion / fill / zoom / grid /
+table / cube: target 6-8s, max 8.00s. Rewatch-event: 9-15s allowed when the
+event arc needs it (arena, race, morph, funnel, hazard/escape, scatter, slime
+descent, BMX course, shatter/reassembly, sorting/pathfinding payoff), with
+frame-1 action, payoff/progress beat roughly every 3 seconds, dense
+missed-detail or unresolved/almost-complete beat, no dead setup, clean
+intentional restart; shortest payoff-preserving length wins. Over 15s is not
+a factory Short lane except Cherie-directed/long-form. Bake-off v1 8s sets
+already built remain valid — do not re-render v1 for length; v3 may use
+9-15s only where the concept benefits. Judging "wrong duration" now means
+>15s, seamless lane >8s, or rewatch-event length without payoff density, not
+simply >8s. Tag lane + duration per slug in check-in/notes. Existing
+scheduled videos untouched; no retroactive retiming.
