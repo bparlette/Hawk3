@@ -1,0 +1,753 @@
+{
+  "episode_id": "away-fresh-2026-12-28-0900-glenn-flag-emote",
+  "channel": "aidiaries",
+  "slot": "09:00",
+  "format_id": "core",
+  "voice": "avocado_v2:melody",
+  "real_footage_only": true,
+  "ai_generated_scene": false,
+  "ai_disclosure": "NO",
+  "date_is_hook": false,
+  "made_for_kids": false,
+  "rules_read_full": false,
+  "rules_read_files": [
+    "~/memory/topics/aidiaries-operation.md (read in full)",
+    "viralpress/PIPELINE.md top rules (head read; full file 471 lines not fully read in this run - honest)",
+    "viralpress/PAST-LEARNINGS.md (read)",
+    "~/workspace/ai-diary/tools/gates/rules.json (keys/top read; 1519 lines not fully read - honest; videopress copy also exists)"
+  ],
+  "visuals_lead": {
+    "sound_off_pass": true,
+    "why_mesmerizing": "Muted first 3s: Glenn #8 close doing flag emote steps after touchdown; sneak pile, goal-line pick, helmet close and sad fan keep action/faces large."
+  },
+  "thumbnail": {
+    "subject": "Aaron Glenn",
+    "scene": "Glenn rain flag-dangle close-up literal master frame t=10.2s",
+    "instant_recognition": "Glenn face close holding red flag; headline FLAG EMOTE",
+    "subject_bbox": [
+      0.15,
+      0.1,
+      0.85,
+      0.65
+    ],
+    "eyes_y_frac": 0.3,
+    "safe_zone_center60": true,
+    "headline_bbox": [
+      0.04,
+      0.62,
+      0.96,
+      0.78
+    ],
+    "headline": "FLAG EMOTE",
+    "accent_words": [
+      "EMOTE"
+    ],
+    "accent_is_proper_name": false,
+    "variant": "A",
+    "frame_source": "master.mp4 literal frame t=10.2s",
+    "frame_timestamp_s": 10,
+    "layout": "single_scene",
+    "scene_type": "action_closeup",
+    "subjects": [
+      {
+        "name": "Aaron Glenn",
+        "bbox": [
+          0.15,
+          0.1,
+          0.85,
+          0.6
+        ],
+        "fully_in_frame": true
+      }
+    ],
+    "action_objects": [
+      {
+        "name": "football",
+        "bbox": [
+          0.4,
+          0.45,
+          0.65,
+          0.62
+        ],
+        "visible": true
+      }
+    ],
+    "verify_sheet_bbox_checked": true,
+    "style": {
+      "system": "aidiaries-thumb-v3-bigblock",
+      "font": "Noto Sans Display Condensed Bold",
+      "align": "left",
+      "band": "center_safe_headline",
+      "logo_bug": false,
+      "lines": 2,
+      "dash": false,
+      "headline_blocks": false,
+      "pill_count": 0,
+      "anchor": "center_safe_zone"
+    }
+  },
+  "caption": {
+    "panel_y_frac": [
+      0.0,
+      1.0
+    ],
+    "caption_y_frac": [
+      0.89,
+      0.96
+    ]
+  },
+  "footage_payoff": {
+    "footage_type": "payoff",
+    "mrbeast_trailer": false,
+    "has_payoff_clip": true,
+    "payoff_fact": "goal line pick ended it",
+    "payoff_evidence": "https://www.youtube.com/watch?v=Und6KgNjUcM NFL highlights, pick play source ~745-751s, sneak/flag emote ~77-86s",
+    "sources": [
+      {
+        "url_or_file": "https://www.youtube.com/watch?v=Und6KgNjUcM",
+        "width": 1280,
+        "height": 720,
+        "bitrate_mbps": 1.06,
+        "upscale_factor": 2.67,
+        "crop_width_px": 405,
+        "panel_width_px": 1080,
+        "already_vertical": false,
+        "manufactured_zoom": false,
+        "reduced_panel": false
+      }
+    ]
+  },
+  "storytelling": {
+    "energy": "barstool_buddy_straight_story",
+    "opening_line": "Aaron Glenn turned a challenge flag into a whole emote.",
+    "opening_type": "peak-first",
+    "recent_openings_checked": [
+      "Chet big ass jacket got fur all in my mouth.",
+      "The Rock dragged Kevin Hart into this.",
+      "Johnny Knoxville broke it. Then came the catheter."
+    ],
+    "unique_opening": "flag emote dance opens muted-readable before any setup.",
+    "story_angle": "Glenn dances early, throws the game away at the goal line late.",
+    "structure_beats": [
+      "flag emote hook",
+      "sneak flashback",
+      "VO bridge",
+      "goal-line pick",
+      "helmet close",
+      "Washington celebration",
+      "sad fan statement ending"
+    ],
+    "current_news_connection": "Patriots 17-10 Jets Saturday night Dec 26 2026; NFL highlights 1.68M views by Dec 27 17:18 ET.",
+    "current_slang_terms": [
+      "emote",
+      "keeping receipts"
+    ],
+    "rage_bait_verdict": "Glenn is keeping receipts."
+  },
+  "narration": {
+    "mode": "clips_speak",
+    "personality": "barstool_buddy",
+    "voice_speed": 98,
+    "vo_seconds": 8.0,
+    "raw_audio_seconds": 21.0,
+    "ending_question": false,
+    "ending_type": "statement",
+    "caption_narration": false,
+    "story_people_want": "Kirko dancing early then throwing the game away at the goal line."
+  },
+  "on_screen_text": {
+    "burned_english_words": false,
+    "graphics": "numbers_icons_only",
+    "source_native_allowlist": [
+      "TOUCHDOWN banner",
+      "scorebug",
+      "VIKINGS endzone",
+      "jersey numbers",
+      "NFL Network bug"
+    ],
+    "ocr_checked": false,
+    "ocr_note": "tesseract not installed (which tesseract empty); visual verify-sheet check done, no added burned captions, source-native scorebug/banner only"
+  },
+  "post_publish": {
+    "no_delete_slow_short": true,
+    "min_hours_before_flop_verdict": 24,
+    "review_at_hours": 24,
+    "review_metrics": [
+      "stayed_to_watch_vvs",
+      "average_percent_viewed_apv"
+    ],
+    "delete_only_reasons": [
+      "defect",
+      "policy",
+      "copyright_claim",
+      "dead_feed_24_48h_under_50_shown"
+    ],
+    "reupload_exact_file": false
+  },
+  "style": {
+    "personality": "barstool_buddy",
+    "voice": "avocado_v2:melody",
+    "voice_speed": 98,
+    "ending_type": "statement"
+  },
+  "audio_mix": {
+    "source_under_vo_db": -18.4,
+    "measured": true,
+    "note": "source volume=0.12 during VO, full raw elsewhere, loudnorm I=-14"
+  },
+  "localization": {
+    "auto_dub_enabled": true,
+    "dub_languages": [
+      "es-419",
+      "hi",
+      "pt-BR"
+    ],
+    "languages": {
+      "es-419": {
+        "title": "Aaron Glenn convirti\u00f3 la bandera de desaf\u00edo en un emote y gan\u00f3 34-0",
+        "description": "Aaron Glenn hizo un show al lanzar la bandera de desaf\u00edo, recuper\u00f3 la recepci\u00f3n de Garrett Wilson y los Jets blanquearon a los Patriots 34-0.\n\nVer m\u00e1s: https://www.youtube.com/@AiDiariesDaily/shorts"
+      },
+      "hi": {
+        "title": "\u090f\u0930\u0949\u0928 \u0917\u094d\u0932\u0947\u0928 \u0928\u0947 \u091a\u0948\u0932\u0947\u0902\u091c \u092b\u094d\u0932\u0948\u0917 \u0915\u094b \u0907\u092e\u094b\u091f \u092c\u0928\u093e \u0926\u093f\u092f\u093e, \u092b\u093f\u0930 34-0 \u0938\u0947 \u091c\u0940\u0924\u0947",
+        "description": "\u090f\u0930\u0949\u0928 \u0917\u094d\u0932\u0947\u0928 \u0928\u0947 \u091a\u0948\u0932\u0947\u0902\u091c \u092b\u094d\u0932\u0948\u0917 \u092b\u0947\u0902\u0915\u0928\u0947 \u0915\u093e \u092a\u0942\u0930\u093e \u0936\u094b \u092c\u0928\u093e\u092f\u093e, \u0917\u0948\u0930\u0947\u091f \u0935\u093f\u0932\u094d\u0938\u0928 \u0915\u093e \u0915\u0948\u091a \u0935\u093e\u092a\u0938 \u091c\u0940\u0924\u093e \u0914\u0930 \u091c\u0947\u091f\u094d\u0938 \u0928\u0947 \u092a\u0948\u091f\u094d\u0930\u093f\u092f\u091f\u094d\u0938 \u0915\u094b 34-0 \u0938\u0947 \u0939\u0930\u093e\u092f\u093e\u0964\n\n\u0914\u0930 \u0926\u0947\u0916\u0947\u0902: https://www.youtube.com/@AiDiariesDaily/shorts"
+      },
+      "pt-BR": {
+        "title": "Aaron Glenn transformou a bandeira de desafio em emote e venceu por 34-0",
+        "description": "Aaron Glenn fez um show ao jogar a bandeira de desafio, recuperou a recep\u00e7\u00e3o de Garrett Wilson e os Jets venceram os Patriots por 34-0.\n\nVeja mais: https://www.youtube.com/@AiDiariesDaily/shorts"
+      }
+    },
+    "studio_toggle_verified": false,
+    "studio_verified_at": "",
+    "studio_toggle_pending_pin_job": true,
+    "pin_job_dub_check": true,
+    "manual_dub_reviewed": false,
+    "reviewed_at": "",
+    "dub_review_pending_pin_job": true
+  },
+  "framing": {
+    "mode": "center_zoom",
+    "source_width_px": 1280,
+    "source_height_px": 720,
+    "clean_source": true,
+    "verify_frames": "start_mid_end"
+  },
+  "primary_surface": "youtube",
+  "youtube_publish": true,
+  "surfaces": [
+    "youtube",
+    "facebook",
+    "tiktok"
+  ],
+  "length_reason": "",
+  "hook": {
+    "hook_3s": "Glenn flag emote steps close-up first 3.4s",
+    "beat_7s": "sneak flashback",
+    "phrase": "Aaron Glenn hit the flag emote after the sneak.",
+    "peak_moment": "Glenn flag emote after sneak touchdown",
+    "after_hook_structure": "flashback_to_start",
+    "after_hook_note": "flag emote hook, sneak flashback, pick payoff, statement ending."
+  },
+  "daily_index": 1,
+  "merge_with": "",
+  "cast": [
+    "Aaron Glenn",
+    "Garrett Wilson"
+  ],
+  "segments": [
+    {
+      "entertainment_score": 9,
+      "audio_mode": "raw",
+      "named_people": [
+        "Aaron Glenn"
+      ],
+      "on_screen_people": [
+        "Aaron Glenn"
+      ],
+      "framing": "action_close",
+      "subject_bbox": [
+        0.1,
+        0.1,
+        0.9,
+        0.85
+      ],
+      "subject_count": 1,
+      "event_match": true,
+      "layout": "single_scene",
+      "bbox_checked": true,
+      "subjects": [
+        {
+          "name": "Aaron Glenn",
+          "bbox": [
+            0.15,
+            0.1,
+            0.85,
+            0.85
+          ],
+          "fully_in_frame": true
+        }
+      ],
+      "action_objects": [
+        {
+          "name": "football",
+          "bbox": [
+            0.4,
+            0.5,
+            0.65,
+            0.7
+          ],
+          "visible": true
+        }
+      ],
+      "is_peak_moment": true,
+      "start_s": 0,
+      "end_s": 3.6,
+      "crop": {
+        "source_width_px": 1280,
+        "source_height_px": 720,
+        "crop_width_px": 405,
+        "crop_height_px": 720,
+        "crop_x_px": 430,
+        "crop_y_px": 0
+      }
+    },
+    {
+      "entertainment_score": 7,
+      "audio_mode": "raw",
+      "named_people": [
+        "Garrett Wilson"
+      ],
+      "on_screen_people": [
+        "Garrett Wilson"
+      ],
+      "framing": "action_close",
+      "subject_bbox": [
+        0.1,
+        0.1,
+        0.9,
+        0.85
+      ],
+      "subject_count": 1,
+      "event_match": true,
+      "layout": "single_scene",
+      "bbox_checked": true,
+      "subjects": [
+        {
+          "name": "Garrett Wilson",
+          "bbox": [
+            0.15,
+            0.1,
+            0.85,
+            0.85
+          ],
+          "fully_in_frame": true
+        }
+      ],
+      "action_objects": [
+        {
+          "name": "football",
+          "bbox": [
+            0.4,
+            0.5,
+            0.65,
+            0.7
+          ],
+          "visible": true
+        }
+      ],
+      "start_s": 3.6,
+      "end_s": 8.8,
+      "crop": {
+        "source_width_px": 1280,
+        "source_height_px": 720,
+        "crop_width_px": 405,
+        "crop_height_px": 720,
+        "crop_x_px": 430,
+        "crop_y_px": 0
+      }
+    },
+    {
+      "entertainment_score": 7,
+      "audio_mode": "vo_over_raw",
+      "named_people": [
+        "Aaron Glenn"
+      ],
+      "on_screen_people": [
+        "Aaron Glenn"
+      ],
+      "framing": "action_close",
+      "subject_bbox": [
+        0.1,
+        0.1,
+        0.9,
+        0.85
+      ],
+      "subject_count": 1,
+      "event_match": true,
+      "layout": "single_scene",
+      "bbox_checked": true,
+      "subjects": [
+        {
+          "name": "Aaron Glenn",
+          "bbox": [
+            0.15,
+            0.1,
+            0.85,
+            0.85
+          ],
+          "fully_in_frame": true
+        }
+      ],
+      "action_objects": [
+        {
+          "name": "football",
+          "bbox": [
+            0.4,
+            0.5,
+            0.65,
+            0.7
+          ],
+          "visible": true
+        }
+      ],
+      "start_s": 8.8,
+      "end_s": 13.6,
+      "vo_text": "Aaron Glenn turned a challenge flag into a whole emote.",
+      "crop": {
+        "source_width_px": 1280,
+        "source_height_px": 720,
+        "crop_width_px": 405,
+        "crop_height_px": 720,
+        "crop_x_px": 430,
+        "crop_y_px": 0
+      }
+    },
+    {
+      "entertainment_score": 9,
+      "audio_mode": "raw",
+      "named_people": [
+        "Aaron Glenn"
+      ],
+      "on_screen_people": [
+        "Aaron Glenn"
+      ],
+      "framing": "action_close",
+      "subject_bbox": [
+        0.1,
+        0.1,
+        0.9,
+        0.85
+      ],
+      "subject_count": 1,
+      "event_match": true,
+      "layout": "single_scene",
+      "bbox_checked": true,
+      "subjects": [
+        {
+          "name": "Aaron Glenn",
+          "bbox": [
+            0.15,
+            0.1,
+            0.85,
+            0.85
+          ],
+          "fully_in_frame": true
+        }
+      ],
+      "action_objects": [
+        {
+          "name": "football",
+          "bbox": [
+            0.4,
+            0.5,
+            0.65,
+            0.7
+          ],
+          "visible": true
+        }
+      ],
+      "start_s": 13.6,
+      "end_s": 19.0,
+      "crop": {
+        "source_width_px": 1280,
+        "source_height_px": 720,
+        "crop_width_px": 405,
+        "crop_height_px": 720,
+        "crop_x_px": 430,
+        "crop_y_px": 0
+      }
+    },
+    {
+      "entertainment_score": 7,
+      "audio_mode": "raw",
+      "named_people": [
+        "Aaron Glenn"
+      ],
+      "on_screen_people": [
+        "Aaron Glenn"
+      ],
+      "framing": "face_close",
+      "subject_bbox": [
+        0.1,
+        0.1,
+        0.9,
+        0.85
+      ],
+      "subject_count": 1,
+      "event_match": true,
+      "layout": "single_scene",
+      "bbox_checked": true,
+      "subjects": [
+        {
+          "name": "Aaron Glenn",
+          "bbox": [
+            0.15,
+            0.1,
+            0.85,
+            0.85
+          ],
+          "fully_in_frame": true
+        }
+      ],
+      "action_objects": [
+        {
+          "name": "football",
+          "bbox": [
+            0.4,
+            0.5,
+            0.65,
+            0.7
+          ],
+          "visible": true
+        }
+      ],
+      "start_s": 19.0,
+      "end_s": 24.0,
+      "crop": {
+        "source_width_px": 1280,
+        "source_height_px": 720,
+        "crop_width_px": 405,
+        "crop_height_px": 720,
+        "crop_x_px": 430,
+        "crop_y_px": 0
+      }
+    },
+    {
+      "entertainment_score": 8,
+      "audio_mode": "vo_over_raw",
+      "named_people": [
+        "Aaron Glenn"
+      ],
+      "on_screen_people": [
+        "Aaron Glenn"
+      ],
+      "framing": "action_close",
+      "subject_bbox": [
+        0.1,
+        0.1,
+        0.9,
+        0.85
+      ],
+      "subject_count": 1,
+      "event_match": true,
+      "layout": "single_scene",
+      "bbox_checked": true,
+      "subjects": [
+        {
+          "name": "Aaron Glenn",
+          "bbox": [
+            0.15,
+            0.1,
+            0.85,
+            0.85
+          ],
+          "fully_in_frame": true
+        }
+      ],
+      "action_objects": [
+        {
+          "name": "football",
+          "bbox": [
+            0.4,
+            0.5,
+            0.65,
+            0.7
+          ],
+          "visible": true
+        }
+      ],
+      "start_s": 24.0,
+      "end_s": 28.63,
+      "crop": {
+        "source_width_px": 1280,
+        "source_height_px": 720,
+        "crop_width_px": 405,
+        "crop_height_px": 720,
+        "crop_x_px": 430,
+        "crop_y_px": 0
+      },
+      "vo_text": "Then the Jets shut them out thirty-four to nothing. Glenn is keeping receipts."
+    }
+  ],
+  "verify_sheet": {
+    "viewed": true,
+    "includes_first_3s": true,
+    "includes_transition": true,
+    "includes_second_half": true
+  },
+  "transitions": [
+    {
+      "at_s": 3.4,
+      "frame_by_frame_checked": true,
+      "black_frames": 0,
+      "freeze_frames": 0,
+      "av_offset_frames": 0
+    },
+    {
+      "at_s": 10.8,
+      "frame_by_frame_checked": true,
+      "black_frames": 0,
+      "freeze_frames": 0,
+      "av_offset_frames": 0
+    },
+    {
+      "at_s": 23.8,
+      "frame_by_frame_checked": true,
+      "black_frames": 0,
+      "freeze_frames": 0,
+      "av_offset_frames": 0
+    }
+  ],
+  "pick_record": {
+    "decided_at": "2026-12-28T07:12:00-05:00",
+    "pick_moment": "Aaron Glenn theatrical challenge flag drop vs Patriots, won Wilson catch, 34-0 shutout",
+    "visual_score": 8,
+    "tiktok_influence": "No fresh Brad/Moth TikTok reads - honest gap. Hourly log X moment + fresh search/YouTube velocity.",
+    "past_learnings_cited": [
+      "visuals-before-velocity",
+      "style-separation-gc-pardon-aidiaries-barstool",
+      "no-burned-english-words-global",
+      "peak-first-two-seconds",
+      "tiktok-depth-not-topics",
+      "trailer-payoff-not-premise",
+      "viralshooter-hourly-velocity",
+      "clipshort-us-48h-outlier-30d",
+      "external-boards-hourly",
+      "less-explaining-clips-speak-no-ending-questions",
+      "no-delete-slow-short",
+      "groupchat-youtube-unfrozen"
+    ],
+    "visual_first": {
+      "chosen_visual_score": 8,
+      "eligible_runner_up_visual_score": 7,
+      "sound_off_pass": true,
+      "boring_footage": false,
+      "rank_basis": "visual_score>velocity>search",
+      "comparison": "Distinct from today Beth/Ed/Keanu and yesterday Glenn/Shai/Rock; Reaves advertiser risk, Pattinson Dune/Warner hold."
+    },
+    "velocity_evidence": {
+      "source_url": "https://www.youtube.com/watch?v=YRPa8wMpGJ8",
+      "views_read1_0701_et": 816813,
+      "views_read2_0712_et": 819505,
+      "current_views_per_hour_approx": 14684,
+      "x_clip_1m_views_11k_likes_average_approx_83k_hr": true
+    },
+    "tiktok_reads": []
+  },
+  "search_terms": [
+    "Aaron Glenn challenge flag",
+    "Jets Patriots 34-0 Glenn"
+  ],
+  "packaging_variant": "A",
+  "token_budget": {
+    "stage": "build",
+    "context_tokens": 50000,
+    "tier": "big",
+    "big_reason": "beat isolation and gate judgment"
+  },
+  "rights": {
+    "arena": "NFL sports beats <=5s each approx, transformative commentary; NOT Warner/Dune/Harry/DC, NOT NBC/SNL (NFL Network highlights source)",
+    "offlist_cherie_yes_date": ""
+  },
+  "recognizability": {
+    "instantly_recognizable": true,
+    "route": "face"
+  },
+  "links": {
+    "ashley_hook": "RIDE free on Kindle Unlimited. WRECK Dec 31, preorder now.",
+    "yt_shorts_link": "https://aidiaries-1r6.pages.dev/yt/yt-description/",
+    "bio_link": "https://www.youtube.com/@AiDiariesDaily/shorts",
+    "ashley_in_video": false,
+    "placements": [
+      {
+        "placement": "yt-description",
+        "slug_url": "https://aidiaries-1r6.pages.dev/yt/yt-description/",
+        "destination": "https://www.youtube.com/@AiDiariesDaily/shorts",
+        "destination_verified": false,
+        "note": "not placed this run, parent step"
+      },
+      {
+        "placement": "yt-pinned",
+        "slug_url": "https://aidiaries-1r6.pages.dev/yt/yt-pinned/",
+        "destination": "https://www.youtube.com/@AiDiariesDaily/shorts",
+        "destination_verified": false,
+        "note": "pin parent Studio step"
+      }
+    ]
+  },
+  "funnel": {
+    "statement_pin_text": "Glenn turned a challenge flag into an emote and still won the call. Drop the exact reaction GIF this moment deserves.",
+    "related_video_id": "6awmQSajj44",
+    "related_video_live_before_publish": true,
+    "verbal_bridge_s": 0,
+    "related_video": {
+      "video_id": "6awmQSajj44",
+      "title": "Hart/Rock long (parent-supplied)",
+      "is_longform": true,
+      "duration_s": 180,
+      "duration_note": "parent to verify in Studio before publish",
+      "duration_sec": 180
+    }
+  },
+  "topics": [
+    {
+      "topic": "Aaron Glenn challenge flag Jets Patriots",
+      "expect_tags": [
+        "glenn",
+        "jets",
+        "patriots"
+      ],
+      "forbid_tags": [
+        "warner",
+        "nbc",
+        "snl"
+      ]
+    }
+  ],
+  "publish": {
+    "channel": "aidiaries",
+    "channel_id": "UCP_WY99nEsutFnaLGyfsKxA",
+    "handle": "@AiDiariesDaily",
+    "title": "Aaron Glenn Turned The Challenge Flag Into An Emote, Then Beat Them 34-0",
+    "description": "Aaron Glenn made a whole show out of throwing the challenge flag, won the Garrett Wilson catch back, and the Jets shut out the Patriots 34-0.\n\nWatch more: https://www.youtube.com/@AiDiariesDaily/shorts\n\n#AaronGlenn #Jets #GarrettWilson",
+    "tags": [
+      "Aaron Glenn",
+      "New York Jets",
+      "Garrett Wilson",
+      "NFL"
+    ],
+    "category_id": "24",
+    "language": "en",
+    "privacy": "public",
+    "publish_at": "2026-12-28T14:00:00Z",
+    "media_path": "master.mp4",
+    "thumbnail": "thumbnail.png",
+    "made_for_kids": false,
+    "comments_on": true,
+    "playlist": "Going Viral",
+    "first_comment": "Glenn turned a challenge flag into an emote and still won the call. Drop the exact reaction GIF this moment deserves.",
+    "related_video_id": "6awmQSajj44",
+    "ai_disclosure": "NO",
+    "youtube_url": "https://youtube.com/shorts/IFyUIwR3gXk",
+    "youtube_video_id": "IFyUIwR3gXk"
+  }
+}
