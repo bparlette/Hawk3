@@ -9,9 +9,10 @@ Neon — today, produce at least 50 NEW Loop Soup idea videos. New means new fam
 Every video:
 - Python or JavaScript code only. Code-rendered, deterministic, rerunnable. AI disclosure is NO on every Loop Soup video, always — these are code renders, never label them AI.
 - No Bog. No stories. No characters. Just balls, things, slime, physics, illusions.
-- Loop length 8.00 seconds or under, never stretched. First and last frames almost identical; illusion/almost-complete, never done-and-restarting. No picture-zoom reset.
-- Muted-readable in the first second: one object or one tiny goal, progress visible, payoff before the seam.
-- Sound: discrete plinks/squelches rising in pitch, final note equals first note, -14 to -16 LUFS. No voice.
+- Length 8.00 seconds or under, never stretched.
+- REWATCH GATE (Cherie, Dec 27, 2026 10:55 PM ET): a perfect/seamless loop is NO LONGER required. If the video is interesting enough they will stick around to see it again because they liked it or because they feel like they missed something the first time. Build for that: frame-1 arrest/mid-action, visible progress or transformation, payoff/reveal, dense secondary detail or an almost-complete/unresolved beat that invites a second look, muted-readable at 390px. A clean/invisible restart is a bonus, not a requirement. A visible restart is fine when intentional and satisfying (impact/flash/morph/whip/completion cut). Still fail ugly resets: frozen tail, black/blank frames, abrupt unrelated teleport, audio click/pop, confusing withholding, dead setup, or an ending that feels accidentally cut off. Do not spend your budget forcing first==last; spend it on interest density.
+- Muted-readable in the first second: one object or one tiny goal, progress visible, payoff lands.
+- Sound: discrete plinks/squelches rising in pitch, -14 to -16 LUFS, clean restart with no click/pop. Final note equals first note is preferred/bonus, not a hard gate. No voice.
 - No burned English anywhere in the video. Thumbnail: literal best frame, huge subject, no words.
 - 1080x1920 master, plus preview, thumbnail, contact sheet, and notes per video.
 - Commit every video's code, every version/attempt, preview, thumbnail, and notes to bparlette/loop-soup. Push frequently, even small batches — do not hold a day's work for one giant push. Note in notes what you liked, what you disliked, and why.
@@ -29,7 +30,7 @@ Copying GridLoops/BallVerse: frame-by-frame mimicry or it is not mimicry. Extrac
 
 Every day, commit `tasking/neon-daily-loop-factory/CHECKIN-YYYY-MM-DD.md` in Hawk3 with:
 - Count produced today (must be at least 50) and where each lives in loop-soup (paths).
-- The list: title, family, one-line mechanic, duration, seam note.
+- The list: title, family, one-line mechanic, duration, rewatch/restart note (why watch again; restart style). Wrap MAD ratio optional diagnostic.
 - Your best 4 picks for scheduling, ranked, with why each would seed.
 - Blockers, failed families, and anything you scrapped and why.
 - What you will do differently tomorrow.

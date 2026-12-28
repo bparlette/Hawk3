@@ -114,3 +114,23 @@ cane twist and stretch.
   next days must account for lessons in both directions.
 - Best version per concept schedules 4/day from Feb 27, 2027, AI disclosure NO;
   others banked. Your job: make Neon v1 win as many concepts as possible.
+
+## Amendment — rewatch gate (Cherie, Dec 27, 2026 10:55 PM ET)
+
+The original assignment above stands as written; this amendment supersedes its
+loop locks from this date. A perfect/seamless loop is no longer a hard gate:
+"Exact periodic loop bit-exact + wrap MAD <= 3.0" and audio "final == first"
+are now bonus/preferred, not required, and seam failure alone never caps a
+bake-off score. The gate is REWATCH: interesting enough to watch again because
+viewers liked it or feel they missed something — frame-1 arrest/mid-action,
+visible progress/transformation, payoff/reveal, dense secondary detail or
+almost-complete/unresolved beat, muted-readable at 390px. Clean restart =
+bonus; intentional satisfying visible restart (impact/flash/morph/whip/
+completion cut) is acceptable. Still fail ugly resets: frozen tail,
+black/blank frames, abrupt unrelated teleport, audio click/pop, confusing
+withholding, dead setup, accidentally-cut-off ending. Audio must restart
+cleanly, discrete plinks, -14 to -16 LUFS. All other hard locks unchanged
+(8.000s, 1080x1920, no burned English/IP/characters, AI disclosure NO,
+thumbnail no words, per-slug deliverables; seam-proof/seam.json still useful
+diagnostics, keep producing them). Judging rubric updated in loop-soup
+reviews/bakeoff-hidden-worlds-60/JUDGING.md.
