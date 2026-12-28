@@ -100,11 +100,11 @@
     "footage_type": "payoff",
     "mrbeast_trailer": false,
     "has_payoff_clip": true,
-    "payoff_fact": "goal line pick ended it",
-    "payoff_evidence": "https://www.youtube.com/watch?v=Und6KgNjUcM NFL highlights, pick play source ~745-751s, sneak/flag emote ~77-86s",
+    "payoff_fact": "Glenn won the Wilson catch back and the Jets shut out the Patriots 34-0",
+    "payoff_evidence": "https://www.youtube.com/watch?v=YRPa8wMpGJ8 NFL highlights (New England Patriots vs. New York Jets Game Highlights | 2026 NFL Season Week 16); source beat timestamps were not recorded in the handoff — see rights-log.md, not fabricated. Prior Und6KgNjUcM URL was Cousins copy-paste, corrected Dec 28 after Brad FLAG.",
     "sources": [
       {
-        "url_or_file": "https://www.youtube.com/watch?v=Und6KgNjUcM",
+        "url_or_file": "https://www.youtube.com/watch?v=YRPa8wMpGJ8",
         "width": 1280,
         "height": 720,
         "bitrate_mbps": 1.06,
@@ -127,17 +127,17 @@
       "Johnny Knoxville broke it. Then came the catheter."
     ],
     "unique_opening": "flag emote dance opens muted-readable before any setup.",
-    "story_angle": "Glenn dances early, throws the game away at the goal line late.",
+    "story_angle": "Glenn turns the challenge flag into an emote, wins the Wilson catch back, Jets shut out Patriots 34-0. (Corrected Dec 28 after Brad FLAG; prior sneak/goal-line-pick beats were Cousins copy-paste.)",
     "structure_beats": [
       "flag emote hook",
-      "sneak flashback",
+      "Wilson catch / challenge setup",
       "VO bridge",
-      "goal-line pick",
-      "helmet close",
-      "Washington celebration",
-      "sad fan statement ending"
+      "challenge won",
+      "Glenn close",
+      "Jets celebration",
+      "34-0 statement ending"
     ],
-    "current_news_connection": "Patriots 17-10 Jets Saturday night Dec 26 2026; NFL highlights 1.68M views by Dec 27 17:18 ET.",
+    "current_news_connection": "Jets shut out Patriots 34-0, Glenn challenge-flag emote won the Garrett Wilson catch back; NFL highlights https://www.youtube.com/watch?v=YRPa8wMpGJ8 at 819,505 views Dec 28 07:12 ET per pick_record velocity_evidence. Prior 17-10 line was Cousins copy-paste, corrected Dec 28 after Brad FLAG.",
     "current_slang_terms": [
       "emote",
       "keeping receipts"
@@ -153,7 +153,7 @@
     "ending_question": false,
     "ending_type": "statement",
     "caption_narration": false,
-    "story_people_want": "Kirko dancing early then throwing the game away at the goal line."
+    "story_people_want": "Glenn doing the flag emote early, winning the Wilson catch back, then the 34-0 shutout."
   },
   "on_screen_text": {
     "burned_english_words": false,
@@ -161,7 +161,6 @@
     "source_native_allowlist": [
       "TOUCHDOWN banner",
       "scorebug",
-      "VIKINGS endzone",
       "jersey numbers",
       "NFL Network bug"
     ],
