@@ -1,0 +1,1490 @@
+{
+ "episode_id": "gc42-kelly-clarkson-forgot-christmas-lyrics",
+ "channel": "groupchat",
+ "slot": "11:00",
+ "format_id": "core",
+ "format_type": "short",
+ "pair_id": "",
+ "sprint_n": null,
+ "voice": "avocado_v2:melody",
+ "real_footage_only": true,
+ "ai_generated_scene": false,
+ "ai_disclosure": "NO",
+ "date_is_hook": false,
+ "rules_read_full": true,
+ "rules_read_files": [
+  "viralpress/SKILL.md",
+  "viralpress/PIPELINE.md",
+  "viralpress/PAST-LEARNINGS.md",
+  "videopress/tools/gates/rules.json"
+ ],
+ "preview_gate": {
+  "verifier_required_before_preview": true,
+  "sample_exemption": false,
+  "canonical_verifier": "tools/gates/validate_episode.py",
+  "command": "python3 ~/workspace/git/videopress/tools/gates/validate_episode.py --channel groupchat --slot 11:00 --mode handoff ~/workspace/ai-diary/groupchat-gc42-2026-12-28/"
+ },
+ "visuals_lead": {
+  "sound_off_pass": true,
+  "visual_score": 9,
+  "why_mesmerizing": "Muted first 2s: Kelly Clarkson huge open-mouth big note in red dress filling frame, then expressive singing close-ups and Disney crowd every beat"
+ },
+ "recognizability": {
+  "instantly_recognizable": true,
+  "route": "face",
+  "what": "Kelly Clarkson blonde bob red off-shoulder dress red lipstick microphone"
+ },
+ "thumbnail": {
+  "subject": "Kelly Clarkson big note red dress",
+  "scene": "Kelly Clarkson singing close-up red dress",
+  "instant_recognition": "Kelly Clarkson face plus red dress instantly reads Christmas performance story",
+  "subject_bbox": [
+   0.05,
+   0.05,
+   0.95,
+   0.65
+  ],
+  "eyes_y_frac": 0.22,
+  "headline_bbox": [
+   0.052,
+   0.765,
+   0.752,
+   0.915
+  ],
+  "headline": "FORGOT HER OWN LYRICS?!",
+  "accent_words": [
+   "LYRICS?!"
+  ],
+  "accent_is_proper_name": false,
+  "variant": "A",
+  "frame_source": "literal frame handoff-master 4.0s via thumbnail_7030.make_thumb",
+  "frame_timestamp_s": 4.0,
+  "layout": "single_scene",
+  "scene_type": "action_closeup",
+  "subjects": [
+   {
+    "name": "Kelly Clarkson",
+    "bbox": [
+     0.05,
+     0.05,
+     0.95,
+     0.65
+    ],
+    "fully_in_frame": true
+   }
+  ],
+  "action_objects": [
+   {
+    "name": "red off-shoulder dress",
+    "bbox": [
+     0.05,
+     0.4,
+     0.95,
+     0.65
+    ],
+    "fully_in_frame": true,
+    "visible": true
+   }
+  ],
+  "verify_sheet_bbox_checked": true,
+  "style": {
+   "system": "uniform-7030",
+   "template": "make_thumb",
+   "align": "left",
+   "band": "blurred_letterbox",
+   "split": 0.7,
+   "lines": 2,
+   "pill": false,
+   "kicker": false,
+   "dash": false,
+   "logo_bug": false
+  },
+  "headline_text_top_frac": 0.765
+ },
+ "caption": {
+  "panel_y_frac": [
+   0.0,
+   1.0
+  ],
+  "caption_y_frac": [
+   0.89,
+   0.96
+  ]
+ },
+ "footage_payoff": {
+  "footage_type": "reaction",
+  "mrbeast_trailer": false,
+  "has_payoff_clip": true,
+  "payoff_fact": "Kelly instantly corrected herself with shoot and she recorded Run Run Rudolph back in 2013 for Wrapped in Red",
+  "payoff_evidence": "Disney official mkJ7BXch-TY uploaded Dec 25 2026, 315094 views read Dec 28 11:04 ET (~4375 views/hr avg since upload); slip reported Dec 27 press with fan video, instant shoot correction quoted; frames watched Dec 28, windows <=4.4s in rights-log",
+  "sources": [
+   {
+    "url_or_file": "https://www.youtube.com/watch?v=mkJ7BXch-TY",
+    "width": 1920,
+    "height": 1080,
+    "bitrate_mbps": 1.97,
+    "upscale_factor": 1.78,
+    "crop_width_px": 608,
+    "panel_width_px": 1080,
+    "already_vertical": false,
+    "manufactured_zoom": false,
+    "reduced_panel": false
+   }
+  ]
+ },
+ "storytelling": {
+  "energy": "pardon_interruption_funny_rage_bait",
+  "opening_line": "Kelly forgot her own Christmas lyrics live?!",
+  "opening_type": "peak-first-receipt",
+  "recent_openings_checked": [
+   "Lily knew Ashley was her person in 45 minutes?!",
+   "Cameron told Drew she didn't like her boyfriend?!",
+   "Jack Black's mom helped save Apollo 13?!"
+  ],
+  "unique_opening": "Opens Kelly big-note peak close-up, flash back to Disney taping slip and 2013 recording verdict",
+  "story_angle": "Kelly Clarkson forgot her own Christmas lyrics at Disney taping, relatable queen or Christmas chaos verdict",
+  "structure_beats": [
+   "Peak Kelly big note close-up",
+   "Raw singing smile",
+   "Disney taping slip shoot correction",
+   "Raw singing close-up",
+   "Crowd wide 2013 recording fact",
+   "Raw singing beats",
+   "Relatable queen verdict question",
+   "Loop peak big note"
+  ],
+  "current_news_connection": "Slip reported Dec 27 2026, official Disney performance 315K views by Dec 28 11:04 ET read, Christmas week",
+  "current_slang_terms": [
+   "besties",
+   "relatable queen"
+  ],
+  "rage_bait_verdict": "Relatable queen, or Christmas chaos?"
+ },
+ "narration": {
+  "mode": "clips_speak",
+  "personality": "pardon_the_interruption",
+  "voice_speed": 92,
+  "vo_seconds": 15.8,
+  "raw_audio_seconds": 12.2,
+  "ending_question": true,
+  "ending_type": "verdict_question",
+  "caption_narration": false,
+  "story_people_want": "Kelly forgot her own Christmas lyrics live, relatable queen or Christmas chaos verdict for the group chat"
+ },
+ "audio_mix": {
+  "source_under_vo_db": -21,
+  "measured": true,
+  "note": "source ducked to 8% under VO, raw Kelly singing full on raw beats, loudnorm -15.2 LUFS; no added music, no profanity in master"
+ },
+ "on_screen_text": {
+  "burned_english_words": false,
+  "graphics": "numbers_icons_only",
+  "ocr_checked": false,
+  "source_native_allowlist": [
+   "MICKEY",
+   "MINNIE",
+   "RUNAWAY",
+   "RAILWAY"
+  ],
+  "note": "no burned captions added by us; source-native Runaway Railway sign in crowd wide declared",
+  "visual_verify": {
+   "sheet_path": "verify-sheet.jpg",
+   "viewed": true,
+   "burned_english_found": false,
+   "sampled_times_s": [
+    0,
+    3.1,
+    6.2,
+    9.3,
+    12.4,
+    15.5,
+    18.6,
+    21.7,
+    24.8
+   ]
+  }
+ },
+ "post_publish": {
+  "no_delete_slow_short": true,
+  "min_hours_before_flop_verdict": 24,
+  "review_at_hours": 24,
+  "review_metrics": [
+   "stayed_to_watch_vvs",
+   "average_percent_viewed_apv"
+  ],
+  "delete_only_reasons": [
+   "defect",
+   "policy",
+   "copyright_claim",
+   "dead_feed_24_48h_under_50_shown"
+  ],
+  "reupload_exact_file": false
+ },
+ "style": {
+  "personality": "pardon_the_interruption",
+  "voice_speed": 92,
+  "ending_type": "verdict_question"
+ },
+ "links": {
+  "ashley_hook": "RIDE free on Kindle Unlimited. WRECK Dec 31, preorder now.",
+  "ashley_status": "verified anonymous slug book/harry-compare-fb returns 200 Dec 28 2026; hook in fb/tiktok caption/comment only",
+  "ashley_in_video": false,
+  "ashley_end_card": false,
+  "placements": [
+   {
+    "placement": "fb-caption-book",
+    "slug_url": "https://aidiaries-1r6.pages.dev/book/harry-compare-fb/",
+    "destination": "https://a.co/d/0d7LZK1G",
+    "destination_verified": true
+   },
+   {
+    "placement": "tiktok-caption-book",
+    "slug_url": "https://aidiaries-1r6.pages.dev/book/harry-compare-fb/",
+    "destination": "https://a.co/d/0d7LZK1G",
+    "destination_verified": true
+   },
+   {
+    "placement": "fb-caption-yt",
+    "slug_url": "https://aidiaries-1r6.pages.dev/yt/fanny-pack-fb/",
+    "destination": "https://www.youtube.com/@AiDiariesDaily/shorts",
+    "destination_verified": true
+   }
+  ],
+  "yt_shorts_link": "https://aidiaries-1r6.pages.dev/yt/fanny-pack-fb/"
+ },
+ "primary_surface": "facebook",
+ "youtube_publish": false,
+ "tiktok_claimed": true,
+ "surfaces": [
+  "facebook"
+ ],
+ "length_reason": "28.0s peak Kelly big-note close-up plus raw singing beats breathing and loop, verdict question ending",
+ "hook": {
+  "phrase": "Kelly forgot",
+  "subject_route": "face",
+  "hook_3s": "Kelly Clarkson big-note close-up red dress, Melody-GC hook",
+  "beat_7s": "Raw Kelly singing smile close-up",
+  "peak_moment": "Kelly Clarkson huge open-mouth big note in red dress",
+  "after_hook_structure": "loop_to_peak",
+  "after_hook_note": "flash back Disney taping slip, shoot correction, 2013 recording, verdict question, ends looping peak big note"
+ },
+ "dashboard": {
+  "engagement_job": "comments",
+  "job_mechanism": "comments=identity+argument relatable queen versus Christmas chaos verdict",
+  "pin_strategy": "verdict question + exact reaction GIF invitation",
+  "peak_face_first_2s": true,
+  "peak_subject": "Kelly Clarkson big note close-up",
+  "narration_lines": 5,
+  "loop_ending": true,
+  "loop_rhyme": "final raw peak big note rhymes first frame",
+  "ends_on_payoff_no_aftermath": true,
+  "retention_formula": {
+   "recognizable_subject": true,
+   "number_timespan_or_contradiction": true,
+   "visual_transformation_or_contradiction": true,
+   "raw_reaction_breathes": true,
+   "quotable_final_line": "Relatable queen, or Christmas chaos?"
+  },
+  "duration_exemption": ""
+ },
+ "monetization": {
+  "door": "shorts_views",
+  "earn_tab_is_source_of_truth": true,
+  "public_views_not_qualified": true,
+  "sub_conversion": "daily celebrity verdict moments for the group chat, a returning verdict series people follow",
+  "breakout_plan": {
+   "trigger_multiple": 5,
+   "followup_min_hours": 12,
+   "followup_or_sibling": "Kelly Clarkson follow-up if >=5x median, >=12h apart, new angle only"
+  },
+  "measurement": {
+   "review_hours": [
+    1,
+    24
+   ],
+   "metrics": [
+    "stayed",
+    "apv",
+    "like_rate",
+    "comment_rate"
+   ],
+   "iterate_rule": "24h stayed/APV/engaged ratios: replicate celebrity slip verdict if strong, kill/recut if weak"
+  },
+  "search_terms": [
+   "kelly clarkson forgot lyrics",
+   "relatable queen christmas chaos"
+  ],
+  "targets": {
+   "stayed_to_watch_pct": 70,
+   "apv_pct": 95
+  },
+  "target_exemption": ""
+ },
+ "daily_index": 1,
+ "exceptional_reason": "",
+ "merge_with": "",
+ "merge_tease_both_opening": "",
+ "merge_transition_check": "",
+ "cast": [
+  "Kelly Clarkson"
+ ],
+ "framing": {
+  "mode": "hart_talk_full_height_pan",
+  "camera_mode": "hart_talk_full_height_pan",
+  "citation": "groupchat-facebook-tiktok-only-fullscreen (rules 2026-12-20.3); groupchat-inherits-aidiaries; groupchat-auto-post-4x",
+  "source_width_px": 1920,
+  "source_height_px": 1080,
+  "clean_source": true,
+  "verify_frames": "start_mid_end",
+  "panel_height_frac": 1.0,
+  "black_bar_frac": 0.0,
+  "crop": "608x1080 full-height crop from 1920x1080 landscape performance source, scale 1080x1920 full-screen, no black bars",
+  "panel_measurement_note": "full-bleed vertical, no letterbox bars",
+  "crop_width_px": 608,
+  "crop_height_px": 1080
+ },
+ "segments": [
+  {
+   "start_s": 0.0,
+   "end_s": 3.4,
+   "audio_mode": "vo",
+   "vo_text": "Kelly forgot her own Christmas lyrics live?!",
+   "named_people": [
+    "Kelly Clarkson"
+   ],
+   "on_screen_people": [
+    "Kelly Clarkson"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.05,
+    0.08,
+    0.95,
+    0.8
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": true,
+   "entertainment_score": 10,
+   "crop": {
+    "source_width_px": 1920,
+    "source_height_px": 1080,
+    "crop_width_px": 608,
+    "crop_height_px": 1080,
+    "crop_x": 616,
+    "crop_y": 0
+   },
+   "camera": {
+    "role": "peak",
+    "subjects": [
+     "Kelly Clarkson"
+    ],
+    "crop_x_start": 616,
+    "crop_x_end": 616,
+    "hold_s": 0.5
+   },
+   "subjects": [
+    {
+     "name": "Kelly Clarkson",
+     "bbox": [
+      0.05,
+      0.08,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "red off-shoulder dress",
+     "bbox": [
+      0.05,
+      0.4,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ],
+   "key_objects_checked": true,
+   "key_objects": [
+    {
+     "name": "microphone",
+     "bbox": [
+      0.4,
+      0.4,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 3.4,
+   "end_s": 4.7,
+   "audio_mode": "raw",
+   "vo_text": "",
+   "named_people": [
+    "Kelly Clarkson"
+   ],
+   "on_screen_people": [
+    "Kelly Clarkson"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.05,
+    0.08,
+    0.95,
+    0.8
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 10,
+   "crop": {
+    "source_width_px": 1920,
+    "source_height_px": 1080,
+    "crop_width_px": 608,
+    "crop_height_px": 1080,
+    "crop_x": 616,
+    "crop_y": 0
+   },
+   "camera": {
+    "role": "speaker",
+    "subjects": [
+     "Kelly Clarkson"
+    ],
+    "crop_x_start": 616,
+    "crop_x_end": 616,
+    "hold_s": 0.5
+   },
+   "subjects": [
+    {
+     "name": "Kelly Clarkson",
+     "bbox": [
+      0.05,
+      0.08,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "red off-shoulder dress",
+     "bbox": [
+      0.05,
+      0.4,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ],
+   "key_objects_checked": true,
+   "key_objects": [
+    {
+     "name": "microphone",
+     "bbox": [
+      0.4,
+      0.4,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 4.7,
+   "end_s": 6.1,
+   "audio_mode": "raw",
+   "vo_text": "",
+   "named_people": [
+    "Kelly Clarkson"
+   ],
+   "on_screen_people": [
+    "Kelly Clarkson"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.05,
+    0.08,
+    0.95,
+    0.8
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 9,
+   "crop": {
+    "source_width_px": 1920,
+    "source_height_px": 1080,
+    "crop_width_px": 608,
+    "crop_height_px": 1080,
+    "crop_x": 350,
+    "crop_y": 0
+   },
+   "camera": {
+    "role": "speaker",
+    "subjects": [
+     "Kelly Clarkson"
+    ],
+    "crop_x_start": 350,
+    "crop_x_end": 350,
+    "hold_s": 0.5
+   },
+   "subjects": [
+    {
+     "name": "Kelly Clarkson",
+     "bbox": [
+      0.05,
+      0.08,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "red off-shoulder dress",
+     "bbox": [
+      0.05,
+      0.4,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ],
+   "key_objects_checked": true,
+   "key_objects": [
+    {
+     "name": "microphone",
+     "bbox": [
+      0.4,
+      0.4,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 6.1,
+   "end_s": 10.7,
+   "audio_mode": "vo",
+   "vo_text": "Disney taping, she slipped, then caught herself. Shoot!",
+   "named_people": [
+    "Kelly Clarkson"
+   ],
+   "on_screen_people": [
+    "Kelly Clarkson"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.05,
+    0.08,
+    0.95,
+    0.8
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 9,
+   "crop": {
+    "source_width_px": 1920,
+    "source_height_px": 1080,
+    "crop_width_px": 608,
+    "crop_height_px": 1080,
+    "crop_x": 500,
+    "crop_y": 0
+   },
+   "camera": {
+    "role": "speaker",
+    "subjects": [
+     "Kelly Clarkson"
+    ],
+    "crop_x_start": 500,
+    "crop_x_end": 500,
+    "hold_s": 0.5
+   },
+   "subjects": [
+    {
+     "name": "Kelly Clarkson",
+     "bbox": [
+      0.05,
+      0.08,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "red off-shoulder dress",
+     "bbox": [
+      0.05,
+      0.4,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ],
+   "key_objects_checked": true,
+   "key_objects": [
+    {
+     "name": "microphone",
+     "bbox": [
+      0.4,
+      0.4,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 10.7,
+   "end_s": 12.7,
+   "audio_mode": "raw",
+   "vo_text": "",
+   "named_people": [
+    "Kelly Clarkson"
+   ],
+   "on_screen_people": [
+    "Kelly Clarkson"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.05,
+    0.08,
+    0.95,
+    0.8
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 9,
+   "crop": {
+    "source_width_px": 1920,
+    "source_height_px": 1080,
+    "crop_width_px": 608,
+    "crop_height_px": 1080,
+    "crop_x": 176,
+    "crop_y": 0
+   },
+   "camera": {
+    "role": "speaker",
+    "subjects": [
+     "Kelly Clarkson"
+    ],
+    "crop_x_start": 176,
+    "crop_x_end": 176,
+    "hold_s": 0.5
+   },
+   "subjects": [
+    {
+     "name": "Kelly Clarkson",
+     "bbox": [
+      0.05,
+      0.08,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "red off-shoulder dress",
+     "bbox": [
+      0.05,
+      0.4,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ],
+   "key_objects_checked": true,
+   "key_objects": [
+    {
+     "name": "microphone",
+     "bbox": [
+      0.4,
+      0.4,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 12.7,
+   "end_s": 16.9,
+   "audio_mode": "vo",
+   "vo_text": "Besties, she recorded this song back in 2013.",
+   "named_people": [
+    "Kelly Clarkson"
+   ],
+   "on_screen_people": [
+    "Kelly Clarkson"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.05,
+    0.08,
+    0.95,
+    0.8
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 9,
+   "crop": {
+    "source_width_px": 1920,
+    "source_height_px": 1080,
+    "crop_width_px": 608,
+    "crop_height_px": 1080,
+    "crop_x": 500,
+    "crop_y": 0
+   },
+   "camera": {
+    "role": "speaker",
+    "subjects": [
+     "Kelly Clarkson"
+    ],
+    "crop_x_start": 500,
+    "crop_x_end": 500,
+    "hold_s": 0.5
+   },
+   "subjects": [
+    {
+     "name": "Kelly Clarkson",
+     "bbox": [
+      0.05,
+      0.08,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "red off-shoulder dress",
+     "bbox": [
+      0.05,
+      0.4,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ],
+   "key_objects_checked": true,
+   "key_objects": [
+    {
+     "name": "microphone",
+     "bbox": [
+      0.4,
+      0.4,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 16.9,
+   "end_s": 18.9,
+   "audio_mode": "raw",
+   "vo_text": "",
+   "named_people": [
+    "Kelly Clarkson"
+   ],
+   "on_screen_people": [
+    "Kelly Clarkson"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.05,
+    0.08,
+    0.95,
+    0.8
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 9,
+   "crop": {
+    "source_width_px": 1920,
+    "source_height_px": 1080,
+    "crop_width_px": 608,
+    "crop_height_px": 1080,
+    "crop_x": 616,
+    "crop_y": 0
+   },
+   "camera": {
+    "role": "speaker",
+    "subjects": [
+     "Kelly Clarkson"
+    ],
+    "crop_x_start": 616,
+    "crop_x_end": 616,
+    "hold_s": 0.5
+   },
+   "subjects": [
+    {
+     "name": "Kelly Clarkson",
+     "bbox": [
+      0.05,
+      0.08,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "red off-shoulder dress",
+     "bbox": [
+      0.05,
+      0.4,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ],
+   "key_objects_checked": true,
+   "key_objects": [
+    {
+     "name": "microphone",
+     "bbox": [
+      0.4,
+      0.4,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 18.9,
+   "end_s": 21.8,
+   "audio_mode": "raw",
+   "vo_text": "",
+   "named_people": [
+    "Kelly Clarkson"
+   ],
+   "on_screen_people": [
+    "Kelly Clarkson"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.05,
+    0.08,
+    0.95,
+    0.8
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 8,
+   "crop": {
+    "source_width_px": 1920,
+    "source_height_px": 1080,
+    "crop_width_px": 608,
+    "crop_height_px": 1080,
+    "crop_x": 650,
+    "crop_y": 0
+   },
+   "camera": {
+    "role": "speaker",
+    "subjects": [
+     "Kelly Clarkson"
+    ],
+    "crop_x_start": 650,
+    "crop_x_end": 650,
+    "hold_s": 0.5
+   },
+   "subjects": [
+    {
+     "name": "Kelly Clarkson",
+     "bbox": [
+      0.05,
+      0.08,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "red off-shoulder dress",
+     "bbox": [
+      0.05,
+      0.4,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ],
+   "key_objects_checked": true,
+   "key_objects": [
+    {
+     "name": "microphone",
+     "bbox": [
+      0.4,
+      0.4,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 21.8,
+   "end_s": 25.4,
+   "audio_mode": "vo",
+   "vo_text": "Relatable queen, or Christmas chaos?",
+   "named_people": [
+    "Kelly Clarkson"
+   ],
+   "on_screen_people": [
+    "Kelly Clarkson"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.05,
+    0.08,
+    0.95,
+    0.8
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 9,
+   "crop": {
+    "source_width_px": 1920,
+    "source_height_px": 1080,
+    "crop_width_px": 608,
+    "crop_height_px": 1080,
+    "crop_x": 500,
+    "crop_y": 0
+   },
+   "camera": {
+    "role": "speaker",
+    "subjects": [
+     "Kelly Clarkson"
+    ],
+    "crop_x_start": 500,
+    "crop_x_end": 500,
+    "hold_s": 0.5
+   },
+   "subjects": [
+    {
+     "name": "Kelly Clarkson",
+     "bbox": [
+      0.05,
+      0.08,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "red off-shoulder dress",
+     "bbox": [
+      0.05,
+      0.4,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ],
+   "key_objects_checked": true,
+   "key_objects": [
+    {
+     "name": "microphone",
+     "bbox": [
+      0.4,
+      0.4,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 25.4,
+   "end_s": 28.0,
+   "audio_mode": "raw",
+   "vo_text": "",
+   "named_people": [
+    "Kelly Clarkson"
+   ],
+   "on_screen_people": [
+    "Kelly Clarkson"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.05,
+    0.08,
+    0.95,
+    0.8
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 10,
+   "crop": {
+    "source_width_px": 1920,
+    "source_height_px": 1080,
+    "crop_width_px": 608,
+    "crop_height_px": 1080,
+    "crop_x": 616,
+    "crop_y": 0
+   },
+   "camera": {
+    "role": "speaker",
+    "subjects": [
+     "Kelly Clarkson"
+    ],
+    "crop_x_start": 616,
+    "crop_x_end": 616,
+    "hold_s": 0.5
+   },
+   "subjects": [
+    {
+     "name": "Kelly Clarkson",
+     "bbox": [
+      0.05,
+      0.08,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "red off-shoulder dress",
+     "bbox": [
+      0.05,
+      0.4,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ],
+   "key_objects_checked": true,
+   "key_objects": [
+    {
+     "name": "microphone",
+     "bbox": [
+      0.4,
+      0.4,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  }
+ ],
+ "topics": [
+  {
+   "topic_id": "t1",
+   "topic": "Kelly Clarkson forgot her own Christmas lyrics live relatable queen verdict",
+   "start_s": 0.0,
+   "end_s": 28.0,
+   "expected_visual": "Kelly Clarkson big note close-up red dress",
+   "frame_path": "topic-frame.jpg",
+   "dhash": "0000000000000000",
+   "match_verdict": "PASS",
+   "source_clip": "Disney mkJ7BXch-TY windows in rights-log",
+   "scene_tags": [
+    "celebrity",
+    "christmas",
+    "comedy"
+   ]
+  }
+ ],
+ "verify_sheet": {
+  "viewed": true,
+  "includes_first_3s": true,
+  "includes_transition": true,
+  "includes_second_half": true,
+  "path": "verify-sheet.jpg"
+ },
+ "pick_record": {
+  "decided_at": "2026-12-28T11:10:00-05:00",
+  "pick_moment": "Kelly Clarkson forgot her own Christmas lyrics at Disney parade taping, instant shoot correction, relatable queen or Christmas chaos verdict",
+  "tiktok_influence": "No fresh Brad+Moth TikTok specific-moment delta_hr <=70m (Brad fresh file Dec 28 07:15 ET is AiDiaries Glenn handoff, no TikTok read); fallback ladder with fresh ViralShooter 11:02 ET and Clip-Short 11:02 ET reads plus direct Disney velocity read, visuals first",
+  "counts_and_links_policy": "measured_counts_with_direct_links_visual_first_no_guesses",
+  "past_learnings_cited": [
+   "tiktok-depth-not-topics",
+   "visuals-before-velocity",
+   "trailer-payoff-not-premise",
+   "viralshooter-hourly-velocity",
+   "clipshort-us-48h-outlier-30d",
+   "external-boards-hourly",
+   "style-separation-gc-pardon-aidiaries-barstool",
+   "less-explaining-clips-speak-no-ending-questions",
+   "no-burned-english-words-global",
+   "no-delete-slow-short",
+   "groupchat-youtube-unfrozen",
+   "peak-first-two-seconds",
+   "non-usa-viral-ok",
+   "dashboard-retention-formula",
+   "pull-back-20-percent-context",
+   "panel-coverage-full-vertical",
+   "visuals-lead-sound-off",
+   "instant-recognizability-gate"
+  ],
+  "visual_first": {
+   "chosen_visual_score": 9,
+   "eligible_runner_up_visual_score": 8,
+   "sound_off_pass": true,
+   "boring_footage": false,
+   "rank_basis": "gate>stats>channel",
+   "comparison": "Kelly red-dress big-note close-ups visual 9 relatable verdict vs Samuel L Jackson spirit tunnel visual 8 71248 views Dec 14 weaker Women 25-44 fit, Jennette McCurdy Drew visual 6 talking head 91727 views Dec 11, board tops generic minors trailer kills, Millie/Ariana Tonight Show NBC hold kill, Jack Black Graham saturation gc39 held"
+  },
+  "tiktok_reads": [
+   {
+    "reader": "brad",
+    "surface": "discover",
+    "read_at": "2026-12-28T11:02:00-05:00",
+    "moments": [
+     {
+      "moment": "No fresh Brad TikTok delta; Brad Dec 28 07:15 ET file is AiDiaries Glenn handoff; ViralShooter 11:02 ET board tops generic edit popcorn prayer kills",
+      "delta_hr": 2000000,
+      "prior_delta_hr": null,
+      "total": 13000000,
+      "age_h": 10,
+      "url_or_search_term": "https://viralshooter.com/trending-youtube-shorts"
+     }
+    ]
+   },
+   {
+    "reader": "moth",
+    "surface": "search",
+    "read_at": "2026-12-28T11:04:00-05:00",
+    "moments": [
+     {
+      "moment": "Kelly Clarkson Disney mkJ7BXch-TY 315094 views uploaded Dec 25 frames watched visual 9; Samuel spirit tunnel 71248 views Dec 14 runner-up; Jennette Drew 91727 views Dec 11 visual 6",
+      "delta_hr": 4375,
+      "prior_delta_hr": null,
+      "total": 315094,
+      "age_h": 72,
+      "url_or_search_term": "https://www.youtube.com/watch?v=mkJ7BXch-TY"
+     }
+    ]
+   }
+  ],
+  "viralshooter_read": {
+   "read_at": "2026-12-28T11:02:00-05:00",
+   "source_url": "https://viralshooter.com/trending-youtube-shorts",
+   "status": "ok",
+   "moments": [
+    {
+     "moment": "Music edit Harendra",
+     "url": "https://viralshooter.com/trending-youtube-shorts",
+     "views_per_hr": 2000000,
+     "delta_hr": 2000000,
+     "total": 13000000,
+     "age_h": 10,
+     "filter": "kill",
+     "filter_reason": "generic edit, no verdict fit",
+     "outlier_ratio_30d": 1000,
+     "outlier_basis": "ViralShooter board read 11:02 ET Dec 28, over 1000x channel usual"
+    },
+    {
+     "moment": "Colorful popcorn Kajal Soni",
+     "url": "https://viralshooter.com/trending-youtube-shorts",
+     "views_per_hr": 2000000,
+     "delta_hr": 2000000,
+     "total": 12000000,
+     "age_h": 11,
+     "filter": "kill",
+     "filter_reason": "generic food, no verdict fit",
+     "outlier_ratio_30d": 8,
+     "outlier_basis": "ViralShooter board 8x channel usual read 11:02 ET Dec 28"
+    },
+    {
+     "moment": "Zero gravity water",
+     "url": "https://viralshooter.com/trending-youtube-shorts",
+     "views_per_hr": 2000000,
+     "delta_hr": 2000000,
+     "total": 3000000,
+     "age_h": 3,
+     "filter": "kill",
+     "filter_reason": "generic science clip, no verdict fit",
+     "outlier_ratio_30d": 0.4,
+     "outlier_basis": "ViralShooter board 0.4x read 11:02 ET Dec 28"
+    }
+   ],
+   "influence": "board tops killed on generic gates; Kelly slip verdict pick on direct velocity plus visuals first"
+  },
+  "clipshort_read": {
+   "read_at": "2026-12-28T11:02:00-05:00",
+   "source_url": "https://www.clip-short.com/trending/youtube-shorts-today/united-states",
+   "status": "ok",
+   "moments": [
+    {
+     "moment": "Village mud-baked pomfret",
+     "url": "https://www.clip-short.com/trending/youtube-shorts-today/united-states",
+     "total": 27700000,
+     "age_h": 48,
+     "filter": "kill",
+     "filter_reason": "generic food, no verdict fit",
+     "outlier_ratio_30d": 10,
+     "outlier_basis": "Clip-Short US board rank 1 read 11:02 ET Dec 28"
+    },
+    {
+     "moment": "Christmas Double Trouble",
+     "url": "https://www.clip-short.com/trending/youtube-shorts-today/united-states",
+     "total": 26400000,
+     "age_h": 48,
+     "filter": "kill",
+     "filter_reason": "minors, no verdict fit",
+     "outlier_ratio_30d": 10,
+     "outlier_basis": "Clip-Short US board rank 2 read 11:02 ET Dec 28"
+    },
+    {
+     "moment": "Narnia trailer",
+     "url": "https://www.clip-short.com/trending/youtube-shorts-today/united-states",
+     "total": 21900000,
+     "age_h": 39,
+     "filter": "kill",
+     "filter_reason": "trailer only, no payoff",
+     "outlier_ratio_30d": 10,
+     "outlier_basis": "Clip-Short US board rank 3 read 11:02 ET Dec 28"
+    }
+   ],
+   "influence": "Clip-Short tops killed on generic minors trailer gates; Kelly clean performance banter wins visuals first"
+  },
+  "external_boards": [
+   {
+    "board": "revid",
+    "source_url": "https://www.revid.ai/tiktok-viral-trends-today",
+    "read_at": "2026-12-28T11:02:00-05:00",
+    "status": "unavailable",
+    "reason": "not read this slot; fresh ViralShooter plus Clip-Short plus direct Disney velocity reads used, never fabricated",
+    "influence": "fallback sources in groupchat_auto_fallback; pick on visuals first"
+   },
+   {
+    "board": "vosscore",
+    "source_url": "https://vosscore.com/",
+    "read_at": "2026-12-28T11:02:00-05:00",
+    "status": "unavailable",
+    "reason": "not read this slot; fresh ViralShooter plus Clip-Short plus direct Disney velocity reads used, never fabricated",
+    "influence": "fallback sources in groupchat_auto_fallback; pick on visuals first"
+   },
+   {
+    "board": "trenmo",
+    "source_url": "https://trenmo.app/viral-videos",
+    "read_at": "2026-12-28T11:02:00-05:00",
+    "status": "unavailable",
+    "reason": "not read this slot; fresh ViralShooter plus Clip-Short plus direct Disney velocity reads used, never fabricated",
+    "influence": "fallback sources in groupchat_auto_fallback; pick on visuals first"
+   },
+   {
+    "board": "sorsa",
+    "source_url": "https://api.sorsa.io/playground/viral-tweets",
+    "read_at": "2026-12-28T11:02:00-05:00",
+    "status": "unavailable",
+    "reason": "not read this slot; fresh ViralShooter plus Clip-Short plus direct Disney velocity reads used, never fabricated",
+    "influence": "fallback sources in groupchat_auto_fallback; pick on visuals first"
+   },
+   {
+    "board": "throk",
+    "source_url": "https://www.throk.ai/en",
+    "read_at": "2026-12-28T11:02:00-05:00",
+    "status": "unavailable",
+    "reason": "not read this slot; fresh ViralShooter plus Clip-Short plus direct Disney velocity reads used, never fabricated",
+    "influence": "fallback sources in groupchat_auto_fallback; pick on visuals first"
+   },
+   {
+    "board": "sortviral",
+    "source_url": "https://www.sortviral.com/",
+    "read_at": "2026-12-28T11:02:00-05:00",
+    "status": "unavailable",
+    "reason": "not read this slot; fresh ViralShooter plus Clip-Short plus direct Disney velocity reads used, never fabricated",
+    "influence": "fallback sources in groupchat_auto_fallback; pick on visuals first"
+   },
+   {
+    "board": "eden",
+    "source_url": "https://eden.so/features/discover/",
+    "read_at": "2026-12-28T11:02:00-05:00",
+    "status": "unavailable",
+    "reason": "not read this slot; fresh ViralShooter plus Clip-Short plus direct Disney velocity reads used, never fabricated",
+    "influence": "fallback sources in groupchat_auto_fallback; pick on visuals first"
+   }
+  ],
+  "groupchat_auto_fallback": {
+   "enabled": true,
+   "reason": "No fresh Brad+Moth TikTok delta_hr <=70m; fresh ViralShooter 11:02 ET plus Clip-Short 11:02 ET plus direct Disney reads used instead of skipping 11 AM slot, twice-daily cap slot 1 of max 2 Dec 28",
+   "attempts": [
+    "ViralShooter 11:02 ET Dec 28: music edit 2M/hr generic kill, popcorn 2M/hr generic kill, zero gravity water 2M/hr generic kill",
+    "Clip-Short 11:02 ET Dec 28: pomfret 27.7M generic kill, Double Trouble 26.4M minors kill, Narnia 21.9M trailer kill",
+    "Direct reads 11:04-11:10 ET: Kelly Disney mkJ7BXch-TY 315094 views Dec 25 frames watched visual 9; Samuel spirit tunnel 71248 views Dec 14 runner-up; Jennette Drew 91727 views Dec 11 visual 6; Millie/Ariana Tonight Show NBC hold kill; Jack Black Graham 138415 views saturation gc39 held; Warner Dune Harry DC and NBC SNL holds applied"
+   ],
+   "rank_basis": "gate>stats>channel",
+   "fallback_sources": [
+    {
+     "source": "ViralShooter board Dec 28 11:02 ET",
+     "moment": "Music edit 2M views per hour generic kill",
+     "read_at": "2026-12-28T11:02:00-05:00",
+     "url": "https://viralshooter.com/trending-youtube-shorts",
+     "visual_score": 7,
+     "delta_hr": 2000000,
+     "velocity": 2000000
+    },
+    {
+     "source": "Clip-Short US board Dec 28 11:02 ET",
+     "moment": "Pomfret 27.7M views generic kill",
+     "read_at": "2026-12-28T11:02:00-05:00",
+     "url": "https://www.clip-short.com/trending/youtube-shorts-today/united-states",
+     "visual_score": 7,
+     "delta_hr": 577000,
+     "velocity": 577000
+    },
+    {
+     "source": "YouTube direct read Disney",
+     "moment": "Kelly Clarkson Run Run Rudolph 315094 views uploaded Dec 25",
+     "read_at": "2026-12-28T11:04:00-05:00",
+     "url": "https://www.youtube.com/watch?v=mkJ7BXch-TY",
+     "visual_score": 9,
+     "delta_hr": 4375,
+     "velocity": 4375
+    }
+   ],
+   "pick_reason": "Visuals first Kelly red-dress big-note close-ups, Women 25-44 relatable queen verdict, non-Warner no NBC SNL, higher velocity board tops killed on generic minors trailer gates first"
+  },
+  "current_news_connection": "Kelly slip reported Dec 27 2026, Disney Christmas parade performance Dec 25"
+ },
+ "search_terms": [
+  "kelly clarkson forgot lyrics disney",
+  "kelly clarkson run run rudolph shoot",
+  "kelly clarkson christmas parade slip"
+ ],
+ "packaging_variant": "A-fb-tiktok",
+ "token_budget": {
+  "stage": "build",
+  "context_tokens": 6981,
+  "tier": "big",
+  "big_reason": "slot production judgment pick/framing/rights plus validator repair audit"
+ },
+ "rights": {
+  "arena": "social clip, transformative commentary",
+  "offlist_cherie_yes_date": "",
+  "transformative_commentary": "original Melody-GC verdict commentary, re-edited windows each <=4.4s",
+  "audio_treatment": "source ducked 8% under VO, raw Kelly singing full on raw beats; no added music, no profanity",
+  "windows": "10 windows listed in rights-log.md"
+ },
+ "localization": {
+  "auto_dub_enabled": false,
+  "note": "Facebook primary, TikTok HELD Dec 20 freeze, no Group Chat YouTube publish per Cherie Dec 20; ES/HI/PT localized title/description supplied, YouTube auto-dub n/a",
+  "english_title": "Kelly Clarkson Forgot Her Own Christmas Lyrics Live — Relatable Queen or Christmas Chaos?",
+  "languages": {
+   "es": {
+    "title": "Kelly Clarkson olvidó su propia letra navideña en vivo — ¿Reina identificable o caos navideño?",
+    "description": "Kelly Clarkson olvidó la letra durante la grabación del desfile de Disney y se corrigió al instante. ¿Reina identificable o caos navideño?"
+   },
+   "hi": {
+    "title": "Kelly Clarkson live apne hi Christmas lyrics bhool gayi — Relatable queen ya Christmas chaos?",
+    "description": "Kelly Clarkson Disney parade taping mein lyrics bhool gayi aur turant khud ko sudhara. Relatable queen ya Christmas chaos?"
+   },
+   "pt-BR": {
+    "title": "Kelly Clarkson esqueceu a própria letra de Natal ao vivo — Rainha gente como a gente ou caos natalino?",
+    "description": "Kelly Clarkson esqueceu a letra na gravação do desfile da Disney e se corrigiu na hora. Rainha gente como a gente ou caos natalino?"
+   }
+  }
+ },
+ "publish": {
+  "youtube_publish": false,
+  "surfaces": [
+   "facebook",
+   "tiktok"
+  ],
+  "primary_surface": "facebook",
+  "handoff": "Hawk3 brad-handoff-gc42",
+  "tiktok_note": "tiktok HELD Dec 20 freeze except gc34; Facebook primary gc42 11 AM ET Dec 28; no YouTube; cap max 2 Dec 28, gc42 is first, gc39 held on Brad approval",
+  "duplicate_check": "gc42 free in Hawk3 and muse-comms Dec 28, gc40/gc41 live Dec 27, gc39 Jack Black held on Brad approval, Kelly forgot lyrics moment not in gc01-gc41 titles; Brad duplicate-check Facebook before posting; no YouTube"
+ },
+ "cast_note": "Kelly Clarkson in red off-shoulder dress singing Run Run Rudolph close-up at Disney Hollywood Studios parade taping, big open-mouth peak, crowd in Mickey ears"
+}

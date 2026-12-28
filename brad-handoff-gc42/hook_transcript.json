@@ -1,0 +1,42 @@
+{
+ "master_sha256": "88afe3052266bacf8db8b3b007d7f70711140abd419736784babd269a6e04d49",
+ "model": "pocketsphinx",
+ "window_s": 3.5,
+ "words": [
+  {
+   "word": "kelly",
+   "start": 0.08,
+   "end": 0.42
+  },
+  {
+   "word": "forgot",
+   "start": 0.43,
+   "end": 0.81
+  },
+  {
+   "word": "her",
+   "start": 0.82,
+   "end": 1.03
+  },
+  {
+   "word": "own",
+   "start": 1.15,
+   "end": 1.53
+  },
+  {
+   "word": "christmas",
+   "start": 1.54,
+   "end": 2.07
+  },
+  {
+   "word": "lyrics",
+   "start": 2.08,
+   "end": 2.52
+  },
+  {
+   "word": "law",
+   "start": 2.53,
+   "end": 3.08
+  }
+ ]
+}
