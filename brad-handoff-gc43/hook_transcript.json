@@ -1,0 +1,27 @@
+{
+ "master_sha256": "946e37fa4e6b9801e34ba8fb5764018bbbca90757ec73bcaf3f06c63d4e3e18b",
+ "model": "small",
+ "window_s": 3.5,
+ "words": [
+  {
+   "word": "Aspa",
+   "start": 0.0,
+   "end": 0.66
+  },
+  {
+   "word": "stole",
+   "start": 0.66,
+   "end": 1.1
+  },
+  {
+   "word": "Disney",
+   "start": 1.1,
+   "end": 1.76
+  },
+  {
+   "word": "Christmas?",
+   "start": 1.76,
+   "end": 2.44
+  }
+ ]
+}
