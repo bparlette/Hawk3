@@ -1,0 +1,1486 @@
+{
+ "episode_id": "gc44-madison-beer-nearly-doubled-kelly",
+ "channel": "groupchat",
+ "slot": "11:00",
+ "format_id": "core",
+ "format_type": "short",
+ "pair_id": "",
+ "sprint_n": null,
+ "voice": "avocado_v2:melody",
+ "real_footage_only": true,
+ "ai_generated_scene": false,
+ "ai_disclosure": "NO",
+ "date_is_hook": false,
+ "rules_read_full": true,
+ "rules_read_files": [
+  "viralpress/PIPELINE.md",
+  "viralpress/PAST-LEARNINGS.md",
+  "videopress/tools/gates/rules.json"
+ ],
+ "preview_gate": {
+  "verifier_required_before_preview": true,
+  "sample_exemption": false,
+  "canonical_verifier": "tools/gates/validate_episode.py",
+  "command": "python3 ~/workspace/git/videopress/tools/gates/validate_episode.py --channel groupchat --slot 11:00 --mode handoff ~/workspace/ai-diary/groupchat-gc44-2026-12-29/"
+ },
+ "visuals_lead": {
+  "sound_off_pass": true,
+  "visual_score": 9,
+  "why_mesmerizing": "Muted first 2s: Madison Beer huge close-up white Snowman dress microphone Disneyland castle Christmas tree, then singing close-ups and full-body castle beats every segment"
+ },
+ "recognizability": {
+  "instantly_recognizable": true,
+  "route": "scene",
+  "what": "Madison Beer Snowman white dress Disneyland castle Christmas trees silver gifts"
+ },
+ "thumbnail": {
+  "subject": "Madison Beer microphone close-up white dress castle",
+  "scene": "Madison Beer singing close-up castle Christmas tree white dress",
+  "instant_recognition": "Madison Beer white dress microphone plus Disneyland castle instantly reads Disney Christmas performance story",
+  "subject_bbox": [
+   0.08,
+   0.05,
+   0.95,
+   0.62
+  ],
+  "eyes_y_frac": 0.17,
+  "headline_bbox": [
+   0.054,
+   0.725,
+   0.96,
+   0.892
+  ],
+  "headline": "NEARLY DOUBLED KELLY?!",
+  "accent_words": [
+   "KELLY?!"
+  ],
+  "accent_is_proper_name": false,
+  "variant": "A",
+  "frame_source": "literal frame handoff-master 22.5s via 70/30 sharp-top blurred-letterbox thumbnail",
+  "frame_timestamp_s": 22.5,
+  "layout": "single_scene",
+  "scene_type": "action_closeup",
+  "subjects": [
+   {
+    "name": "Madison Beer",
+    "bbox": [
+     0.08,
+     0.05,
+     0.95,
+     0.62
+    ],
+    "fully_in_frame": true
+   }
+  ],
+  "action_objects": [
+   {
+    "name": "microphone",
+    "bbox": [
+     0.35,
+     0.3,
+     0.65,
+     0.62
+    ],
+    "fully_in_frame": true,
+    "visible": true
+   }
+  ],
+  "verify_sheet_bbox_checked": true,
+  "style": {
+   "system": "uniform-7030",
+   "template": "make_thumb",
+   "align": "left",
+   "band": "blurred_letterbox",
+   "split": 0.7,
+   "lines": 2,
+   "pill": false,
+   "kicker": false,
+   "dash": false,
+   "logo_bug": false
+  },
+  "headline_text_top_frac": 0.725,
+  "safe_zone_center60": true
+ },
+ "caption": {
+  "panel_y_frac": [
+   0.0,
+   1.0
+  ],
+  "caption_y_frac": [
+   0.89,
+   0.96
+  ]
+ },
+ "footage_payoff": {
+  "footage_type": "reaction",
+  "mrbeast_trailer": false,
+  "has_payoff_clip": true,
+  "payoff_fact": "Madison clip reached six hundred seventy-five thousand views and eight thousand nine hundred likes, nearly double Kelly Clarkson parade clip views",
+  "payoff_evidence": "Disney official ywpVv69xc9g uploaded Dec 25 2026, 674794 views and 8930 likes read Dec 29 11:07 ET, up from 604243 views Dec 28 19:08 ET (+70551 in about 16h, about 4400 views/hr); Kelly mkJ7BXch-TY 344455 views same read; frames watched Dec 29, windows <=4.4s in rights-log",
+  "sources": [
+   {
+    "url_or_file": "https://www.youtube.com/watch?v=ywpVv69xc9g",
+    "width": 1920,
+    "height": 1080,
+    "bitrate_mbps": 1.91,
+    "upscale_factor": 1.78,
+    "crop_width_px": 608,
+    "panel_width_px": 1080,
+    "already_vertical": false,
+    "manufactured_zoom": false,
+    "reduced_panel": false
+   }
+  ]
+ },
+ "storytelling": {
+  "energy": "pardon_interruption_funny_rage_bait",
+  "opening_line": "Madison nearly doubled Kelly at Disney?!",
+  "opening_type": "peak-first-receipt",
+  "recent_openings_checked": [
+   "aespa stole Disney Christmas?!",
+   "Kelly forgot her own Christmas lyrics live?!",
+   "Lily knew Ashley was her person in 45 minutes?!"
+  ],
+  "unique_opening": "Opens Madison castle microphone peak close-up, flash to singing and view-count receipts versus Kelly verdict",
+  "story_angle": "Madison Beer Snowman nearly doubled Kelly Clarkson Disney Christmas views, Snowman queen or Kelly robbed verdict",
+  "structure_beats": [
+   "Peak Madison castle close-up",
+   "Raw singing close-up beat",
+   "Full-body castle views receipt",
+   "Castle singing receipt continues",
+   "Raw extreme close-up",
+   "Likes and Snowman dress ate build",
+   "Raw-profile singing continues",
+   "Raw full-body castle dance",
+   "Snowman queen verdict question",
+   "Loop peak close-up"
+  ],
+  "current_news_connection": "Disney Christmas parade performances uploaded Dec 25 2026, Madison 674794 views read Dec 29 11:07 ET, Christmas week debate",
+  "current_slang_terms": [
+   "besties",
+   "ate"
+  ],
+  "rage_bait_verdict": "Snowman queen, or Kelly got robbed?"
+ },
+ "narration": {
+  "mode": "clips_speak",
+  "personality": "pardon_the_interruption",
+  "voice_speed": 92,
+  "vo_seconds": 18.7,
+  "raw_audio_seconds": 14.0,
+  "ending_question": true,
+  "ending_type": "verdict_question",
+  "caption_narration": false,
+  "story_people_want": "Madison Beer nearly doubled Kelly at Disney Christmas, Snowman queen or Kelly robbed verdict for the group chat"
+ },
+ "audio_mix": {
+  "source_under_vo_db": -21,
+  "measured": true,
+  "note": "source ducked to 8% under VO, raw Madison singing full on raw beats, loudnorm -15.2 LUFS; no added music, no profanity in master"
+ },
+ "on_screen_text": {
+  "burned_english_words": false,
+  "graphics": "numbers_icons_only",
+  "ocr_checked": false,
+  "source_native_allowlist": [],
+  "note": "no burned captions added by us; verify sheet viewed Dec 29, no English words in sampled frames",
+  "visual_verify": {
+   "sheet_path": "verify-sheet.jpg",
+   "viewed": true,
+   "burned_english_found": false,
+   "sampled_times_s": [
+    0.5,
+    5,
+    9,
+    14,
+    18,
+    22,
+    27,
+    31
+   ]
+  }
+ },
+ "post_publish": {
+  "no_delete_slow_short": true,
+  "min_hours_before_flop_verdict": 24,
+  "review_at_hours": 24,
+  "review_metrics": [
+   "stayed_to_watch_vvs",
+   "average_percent_viewed_apv"
+  ],
+  "delete_only_reasons": [
+   "defect",
+   "policy",
+   "copyright_claim",
+   "dead_feed_24_48h_under_50_shown"
+  ],
+  "reupload_exact_file": false
+ },
+ "style": {
+  "personality": "pardon_the_interruption",
+  "voice_speed": 92,
+  "ending_type": "verdict_question"
+ },
+ "links": {
+  "ashley_hook": "RIDE free on Kindle Unlimited. WRECK Dec 31, preorder now.",
+  "ashley_status": "verified anonymous slug book/harry-compare-fb returns 200 Dec 29 2026; hook in fb/tiktok caption/comment only",
+  "ashley_in_video": false,
+  "ashley_end_card": false,
+  "placements": [
+   {
+    "placement": "fb-caption-book",
+    "slug_url": "https://aidiaries-1r6.pages.dev/book/harry-compare-fb/",
+    "destination": "https://a.co/d/0d7LZK1G",
+    "destination_verified": true
+   },
+   {
+    "placement": "tiktok-caption-book",
+    "slug_url": "https://aidiaries-1r6.pages.dev/book/harry-compare-fb/",
+    "destination": "https://a.co/d/0d7LZK1G",
+    "destination_verified": true
+   },
+   {
+    "placement": "fb-caption-yt",
+    "slug_url": "https://aidiaries-1r6.pages.dev/yt/fanny-pack-fb/",
+    "destination": "https://www.youtube.com/@AiDiariesDaily/shorts",
+    "destination_verified": true
+   }
+  ],
+  "yt_shorts_link": "https://aidiaries-1r6.pages.dev/yt/fanny-pack-fb/"
+ },
+ "primary_surface": "facebook",
+ "youtube_publish": false,
+ "tiktok_claimed": true,
+ "surfaces": [
+  "facebook"
+ ],
+ "length_reason": "32.7s peak Madison castle close-up plus raw singing beats breathing and loop, verdict question ending",
+ "hook": {
+  "phrase": "Madison nearly",
+  "subject_route": "scene",
+  "hook_3s": "Madison Beer castle microphone close-up white dress, Melody-GC hook",
+  "beat_7s": "Raw Madison singing close-up castle",
+  "peak_moment": "Madison Beer huge close-up microphone white dress Disneyland castle",
+  "after_hook_structure": "loop_to_peak",
+  "after_hook_note": "flash to full-body castle singing, view-count receipts versus Kelly, likes, verdict question, ends looping peak close-up"
+ },
+ "dashboard": {
+  "engagement_job": "comments",
+  "job_mechanism": "comments=identity+argument Snowman queen versus Kelly got robbed verdict",
+  "pin_strategy": "verdict question + exact reaction GIF invitation",
+  "peak_face_first_2s": true,
+  "peak_subject": "Madison Beer castle microphone close-up",
+  "narration_lines": 4,
+  "loop_ending": true,
+  "loop_rhyme": "final raw peak close-up rhymes first frame",
+  "ends_on_payoff_no_aftermath": true,
+  "retention_formula": {
+   "recognizable_subject": true,
+   "number_timespan_or_contradiction": true,
+   "visual_transformation_or_contradiction": true,
+   "raw_reaction_breathes": true,
+   "quotable_final_line": "Snowman queen, or Kelly got robbed?"
+  },
+  "duration_exemption": ""
+ },
+ "monetization": {
+  "door": "shorts_views",
+  "earn_tab_is_source_of_truth": true,
+  "public_views_not_qualified": true,
+  "sub_conversion": "daily celebrity verdict moments for the group chat, a returning verdict series people follow",
+  "breakout_plan": {
+   "trigger_multiple": 5,
+   "followup_min_hours": 12,
+   "followup_or_sibling": "Madison follow-up if >=5x median, >=12h apart, new angle only"
+  },
+  "measurement": {
+   "review_hours": [
+    1,
+    24
+   ],
+   "metrics": [
+    "stayed",
+    "apv",
+    "like_rate",
+    "comment_rate"
+   ],
+   "iterate_rule": "24h stayed/APV/engaged ratios: replicate performance view-count verdict if strong, kill/recut if weak"
+  },
+  "search_terms": [
+   "madison beer snowman disney",
+   "snowman queen kelly robbed"
+  ],
+  "targets": {
+   "stayed_to_watch_pct": 70,
+   "apv_pct": 95
+  },
+  "target_exemption": ""
+ },
+ "daily_index": 1,
+ "exceptional_reason": "",
+ "merge_with": "",
+ "merge_tease_both_opening": "",
+ "merge_transition_check": "",
+ "cast": [
+  "Madison Beer"
+ ],
+ "framing": {
+  "mode": "hart_talk_full_height_pan",
+  "camera_mode": "hart_talk_full_height_pan",
+  "citation": "groupchat-facebook-tiktok-only-fullscreen (rules 2026-12-20.3); groupchat-inherits-aidiaries; groupchat-auto-post-4x",
+  "source_width_px": 1920,
+  "source_height_px": 1080,
+  "clean_source": true,
+  "verify_frames": "start_mid_end",
+  "panel_height_frac": 1.0,
+  "black_bar_frac": 0.0,
+  "crop": "608x1080 full-height crop from 1920x1080 landscape performance source, scale 1080x1920 full-screen, no black bars",
+  "panel_measurement_note": "full-bleed vertical, no letterbox bars",
+  "crop_width_px": 608,
+  "crop_height_px": 1080
+ },
+ "segments": [
+  {
+   "start_s": 0.0,
+   "end_s": 3.3,
+   "audio_mode": "vo",
+   "vo_text": "Madison nearly doubled Kelly at Disney?!",
+   "named_people": [
+    "Madison Beer"
+   ],
+   "on_screen_people": [
+    "Madison Beer"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.05,
+    0.08,
+    0.95,
+    0.8
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": true,
+   "entertainment_score": 10,
+   "crop": {
+    "source_width_px": 1920,
+    "source_height_px": 1080,
+    "crop_width_px": 608,
+    "crop_height_px": 1080,
+    "crop_x": 800,
+    "crop_y": 0
+   },
+   "camera": {
+    "role": "peak",
+    "subjects": [
+     "Madison Beer"
+    ],
+    "crop_x_start": 800,
+    "crop_x_end": 800,
+    "hold_s": 0.5
+   },
+   "subjects": [
+    {
+     "name": "Madison Beer",
+     "bbox": [
+      0.05,
+      0.08,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "Disneyland castle Christmas tree",
+     "bbox": [
+      0.05,
+      0.4,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ],
+   "key_objects_checked": true,
+   "key_objects": [
+    {
+     "name": "microphone",
+     "bbox": [
+      0.4,
+      0.4,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 3.3,
+   "end_s": 6.8,
+   "audio_mode": "raw",
+   "vo_text": "",
+   "named_people": [
+    "Madison Beer"
+   ],
+   "on_screen_people": [
+    "Madison Beer"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.05,
+    0.08,
+    0.95,
+    0.8
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 9,
+   "crop": {
+    "source_width_px": 1920,
+    "source_height_px": 1080,
+    "crop_width_px": 608,
+    "crop_height_px": 1080,
+    "crop_x": 800,
+    "crop_y": 0
+   },
+   "camera": {
+    "role": "speaker",
+    "subjects": [
+     "Madison Beer"
+    ],
+    "crop_x_start": 800,
+    "crop_x_end": 800,
+    "hold_s": 0.5
+   },
+   "subjects": [
+    {
+     "name": "Madison Beer",
+     "bbox": [
+      0.05,
+      0.08,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "Disneyland castle Christmas tree",
+     "bbox": [
+      0.05,
+      0.4,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ],
+   "key_objects_checked": true,
+   "key_objects": [
+    {
+     "name": "microphone",
+     "bbox": [
+      0.4,
+      0.4,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 6.8,
+   "end_s": 9.4,
+   "audio_mode": "vo",
+   "vo_text": "Six hundred seventy-five thousand views, besties!",
+   "named_people": [
+    "Madison Beer"
+   ],
+   "on_screen_people": [
+    "Madison Beer"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.05,
+    0.08,
+    0.95,
+    0.8
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 9,
+   "crop": {
+    "source_width_px": 1920,
+    "source_height_px": 1080,
+    "crop_width_px": 608,
+    "crop_height_px": 1080,
+    "crop_x": 800,
+    "crop_y": 0
+   },
+   "camera": {
+    "role": "speaker",
+    "subjects": [
+     "Madison Beer"
+    ],
+    "crop_x_start": 800,
+    "crop_x_end": 800,
+    "hold_s": 0.5
+   },
+   "subjects": [
+    {
+     "name": "Madison Beer",
+     "bbox": [
+      0.05,
+      0.08,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "Disneyland castle Christmas tree",
+     "bbox": [
+      0.05,
+      0.4,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ],
+   "key_objects_checked": true,
+   "key_objects": [
+    {
+     "name": "microphone",
+     "bbox": [
+      0.4,
+      0.4,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 9.4,
+   "end_s": 11.8,
+   "audio_mode": "vo",
+   "vo_text": "",
+   "named_people": [
+    "Madison Beer"
+   ],
+   "on_screen_people": [
+    "Madison Beer"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.05,
+    0.08,
+    0.95,
+    0.8
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 9,
+   "crop": {
+    "source_width_px": 1920,
+    "source_height_px": 1080,
+    "crop_width_px": 608,
+    "crop_height_px": 1080,
+    "crop_x": 800,
+    "crop_y": 0
+   },
+   "camera": {
+    "role": "speaker",
+    "subjects": [
+     "Madison Beer"
+    ],
+    "crop_x_start": 800,
+    "crop_x_end": 800,
+    "hold_s": 0.5
+   },
+   "subjects": [
+    {
+     "name": "Madison Beer",
+     "bbox": [
+      0.05,
+      0.08,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "Disneyland castle Christmas tree",
+     "bbox": [
+      0.05,
+      0.4,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ],
+   "key_objects_checked": true,
+   "key_objects": [
+    {
+     "name": "microphone",
+     "bbox": [
+      0.4,
+      0.4,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 11.8,
+   "end_s": 15.3,
+   "audio_mode": "raw",
+   "vo_text": "",
+   "named_people": [
+    "Madison Beer"
+   ],
+   "on_screen_people": [
+    "Madison Beer"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.05,
+    0.08,
+    0.95,
+    0.8
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 9,
+   "crop": {
+    "source_width_px": 1920,
+    "source_height_px": 1080,
+    "crop_width_px": 608,
+    "crop_height_px": 1080,
+    "crop_x": 800,
+    "crop_y": 0
+   },
+   "camera": {
+    "role": "speaker",
+    "subjects": [
+     "Madison Beer"
+    ],
+    "crop_x_start": 800,
+    "crop_x_end": 800,
+    "hold_s": 0.5
+   },
+   "subjects": [
+    {
+     "name": "Madison Beer",
+     "bbox": [
+      0.05,
+      0.08,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "Disneyland castle Christmas tree",
+     "bbox": [
+      0.05,
+      0.4,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ],
+   "key_objects_checked": true,
+   "key_objects": [
+    {
+     "name": "microphone",
+     "bbox": [
+      0.4,
+      0.4,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 15.3,
+   "end_s": 18.3,
+   "audio_mode": "vo",
+   "vo_text": "Eight thousand nine hundred likes and that Snowman dress ate!",
+   "named_people": [
+    "Madison Beer"
+   ],
+   "on_screen_people": [
+    "Madison Beer"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.05,
+    0.08,
+    0.95,
+    0.8
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 9,
+   "crop": {
+    "source_width_px": 1920,
+    "source_height_px": 1080,
+    "crop_width_px": 608,
+    "crop_height_px": 1080,
+    "crop_x": 800,
+    "crop_y": 0
+   },
+   "camera": {
+    "role": "speaker",
+    "subjects": [
+     "Madison Beer"
+    ],
+    "crop_x_start": 800,
+    "crop_x_end": 800,
+    "hold_s": 0.5
+   },
+   "subjects": [
+    {
+     "name": "Madison Beer",
+     "bbox": [
+      0.05,
+      0.08,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "Disneyland castle Christmas tree",
+     "bbox": [
+      0.05,
+      0.4,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ],
+   "key_objects_checked": true,
+   "key_objects": [
+    {
+     "name": "microphone",
+     "bbox": [
+      0.4,
+      0.4,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 18.3,
+   "end_s": 21.3,
+   "audio_mode": "vo",
+   "vo_text": "",
+   "named_people": [
+    "Madison Beer"
+   ],
+   "on_screen_people": [
+    "Madison Beer"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.05,
+    0.08,
+    0.95,
+    0.8
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 9,
+   "crop": {
+    "source_width_px": 1920,
+    "source_height_px": 1080,
+    "crop_width_px": 608,
+    "crop_height_px": 1080,
+    "crop_x": 700,
+    "crop_y": 0
+   },
+   "camera": {
+    "role": "speaker",
+    "subjects": [
+     "Madison Beer"
+    ],
+    "crop_x_start": 700,
+    "crop_x_end": 700,
+    "hold_s": 0.5
+   },
+   "subjects": [
+    {
+     "name": "Madison Beer",
+     "bbox": [
+      0.05,
+      0.08,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "Disneyland castle Christmas tree",
+     "bbox": [
+      0.05,
+      0.4,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ],
+   "key_objects_checked": true,
+   "key_objects": [
+    {
+     "name": "microphone",
+     "bbox": [
+      0.4,
+      0.4,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 21.3,
+   "end_s": 24.8,
+   "audio_mode": "raw",
+   "vo_text": "",
+   "named_people": [
+    "Madison Beer"
+   ],
+   "on_screen_people": [
+    "Madison Beer"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.05,
+    0.08,
+    0.95,
+    0.8
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 9,
+   "crop": {
+    "source_width_px": 1920,
+    "source_height_px": 1080,
+    "crop_width_px": 608,
+    "crop_height_px": 1080,
+    "crop_x": 800,
+    "crop_y": 0
+   },
+   "camera": {
+    "role": "speaker",
+    "subjects": [
+     "Madison Beer"
+    ],
+    "crop_x_start": 800,
+    "crop_x_end": 800,
+    "hold_s": 0.5
+   },
+   "subjects": [
+    {
+     "name": "Madison Beer",
+     "bbox": [
+      0.05,
+      0.08,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "Disneyland castle Christmas tree",
+     "bbox": [
+      0.05,
+      0.4,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ],
+   "key_objects_checked": true,
+   "key_objects": [
+    {
+     "name": "microphone",
+     "bbox": [
+      0.4,
+      0.4,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 24.8,
+   "end_s": 29.2,
+   "audio_mode": "vo",
+   "vo_text": "Snowman queen, or Kelly got robbed?",
+   "named_people": [
+    "Madison Beer"
+   ],
+   "on_screen_people": [
+    "Madison Beer"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.05,
+    0.08,
+    0.95,
+    0.8
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 9,
+   "crop": {
+    "source_width_px": 1920,
+    "source_height_px": 1080,
+    "crop_width_px": 608,
+    "crop_height_px": 1080,
+    "crop_x": 700,
+    "crop_y": 0
+   },
+   "camera": {
+    "role": "speaker",
+    "subjects": [
+     "Madison Beer"
+    ],
+    "crop_x_start": 700,
+    "crop_x_end": 700,
+    "hold_s": 0.5
+   },
+   "subjects": [
+    {
+     "name": "Madison Beer",
+     "bbox": [
+      0.05,
+      0.08,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "Disneyland castle Christmas tree",
+     "bbox": [
+      0.05,
+      0.4,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ],
+   "key_objects_checked": true,
+   "key_objects": [
+    {
+     "name": "microphone",
+     "bbox": [
+      0.4,
+      0.4,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 29.2,
+   "end_s": 32.7,
+   "audio_mode": "raw",
+   "vo_text": "",
+   "named_people": [
+    "Madison Beer"
+   ],
+   "on_screen_people": [
+    "Madison Beer"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.05,
+    0.08,
+    0.95,
+    0.8
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 10,
+   "crop": {
+    "source_width_px": 1920,
+    "source_height_px": 1080,
+    "crop_width_px": 608,
+    "crop_height_px": 1080,
+    "crop_x": 800,
+    "crop_y": 0
+   },
+   "camera": {
+    "role": "speaker",
+    "subjects": [
+     "Madison Beer"
+    ],
+    "crop_x_start": 800,
+    "crop_x_end": 800,
+    "hold_s": 0.5
+   },
+   "subjects": [
+    {
+     "name": "Madison Beer",
+     "bbox": [
+      0.05,
+      0.08,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "Disneyland castle Christmas tree",
+     "bbox": [
+      0.05,
+      0.4,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ],
+   "key_objects_checked": true,
+   "key_objects": [
+    {
+     "name": "microphone",
+     "bbox": [
+      0.4,
+      0.4,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  }
+ ],
+ "topics": [
+  {
+   "topic_id": "t1",
+   "topic": "Madison Beer nearly doubled Kelly Disney Christmas Snowman verdict",
+   "start_s": 0.0,
+   "end_s": 32.7,
+   "expected_visual": "Madison Beer castle microphone close-up white dress",
+   "frame_path": "topic-frame.jpg",
+   "dhash": "0000000000000000",
+   "match_verdict": "PASS",
+   "source_clip": "Disney ywpVv69xc9g windows in rights-log",
+   "scene_tags": [
+    "celebrity",
+    "christmas",
+    "music"
+   ]
+  }
+ ],
+ "verify_sheet": {
+  "viewed": true,
+  "includes_first_3s": true,
+  "includes_transition": true,
+  "includes_second_half": true,
+  "path": "verify-sheet.jpg"
+ },
+ "pick_record": {
+  "decided_at": "2026-12-29T11:10:00-05:00",
+  "pick_moment": "Madison Beer Snowman 674794 views nearly double Kelly 344455 at Disney Christmas, Snowman queen or Kelly robbed verdict",
+  "tiktok_influence": "No fresh Brad+Moth TikTok specific-moment delta_hr <=70m (muse-comms pulled Dec 29, Brad tail ends McCain DONE 10:40 ET, no TikTok delta read); fallback ladder with fresh ViralShooter 11:01 ET and Clip-Short 11:02 ET reads plus direct Disney velocity reads, visuals first",
+  "counts_and_links_policy": "measured_counts_with_direct_links_visual_first_no_guesses",
+  "past_learnings_cited": [
+   "tiktok-depth-not-topics",
+   "visuals-before-velocity",
+   "trailer-payoff-not-premise",
+   "viralshooter-hourly-velocity",
+   "clipshort-us-48h-outlier-30d",
+   "external-boards-hourly",
+   "style-separation-gc-pardon-aidiaries-barstool",
+   "less-explaining-clips-speak-no-ending-questions",
+   "no-burned-english-words-global",
+   "no-delete-slow-short",
+   "groupchat-youtube-unfrozen",
+   "peak-first-two-seconds",
+   "non-usa-viral-ok",
+   "dashboard-retention-formula",
+   "pull-back-20-percent-context",
+   "panel-coverage-full-vertical",
+   "visuals-lead-sound-off",
+   "instant-recognizability-gate"
+  ],
+  "visual_first": {
+   "chosen_visual_score": 9,
+   "eligible_runner_up_visual_score": 8,
+   "sound_off_pass": true,
+   "boring_footage": false,
+   "rank_basis": "gate>stats>channel",
+   "comparison": "Madison castle close-ups visual 9 674794 views vs KT Tunstall plane visual 7 killed deleted source burned caption low bitrate, Cardi Shane comment-only no Cardi footage premise kill, Katy sledding Instagram-only slop reuploads kill, board tops generic animated motivation minors trailer kills"
+  },
+  "tiktok_reads": [
+   {
+    "reader": "brad",
+    "surface": "discover",
+    "read_at": "2026-12-29T11:01:00-05:00",
+    "moments": [
+     {
+      "moment": "No fresh Brad TikTok delta in muse-comms Dec 29 pull; ViralShooter 11:01 ET board tops generic animated motivation kills",
+      "delta_hr": 4000000,
+      "prior_delta_hr": null,
+      "total": 16000000,
+      "age_h": 9,
+      "url_or_search_term": "https://viralshooter.com/trending-youtube-shorts"
+     }
+    ]
+   },
+   {
+    "reader": "moth",
+    "surface": "search",
+    "read_at": "2026-12-29T11:07:00-05:00",
+    "moments": [
+     {
+      "moment": "Madison Beer Disney ywpVv69xc9g 674794 views 8930 likes uploaded Dec 25 frames watched visual 9; Kelly 344455 views comparison",
+      "delta_hr": 4400,
+      "prior_delta_hr": null,
+      "total": 674794,
+      "age_h": 96,
+      "url_or_search_term": "https://www.youtube.com/watch?v=ywpVv69xc9g"
+     }
+    ]
+   }
+  ],
+  "viralshooter_read": {
+   "read_at": "2026-12-29T11:01:00-05:00",
+   "source_url": "https://viralshooter.com/trending-youtube-shorts",
+   "status": "ok",
+   "moments": [
+    {
+     "moment": "Animated story ANIMFOON",
+     "url": "https://viralshooter.com/trending-youtube-shorts",
+     "views_per_hr": 4000000,
+     "delta_hr": 4000000,
+     "total": 16000000,
+     "age_h": 9,
+     "filter": "kill",
+     "filter_reason": "generic animated story, no verdict fit",
+     "outlier_ratio_30d": 1,
+     "outlier_basis": "ViralShooter board read 11:01 ET Dec 29, 1x channel usual"
+    },
+    {
+     "moment": "Motivation ASPIRANT SITTU",
+     "url": "https://viralshooter.com/trending-youtube-shorts",
+     "views_per_hr": 3000000,
+     "delta_hr": 3000000,
+     "total": 13000000,
+     "age_h": 8,
+     "filter": "kill",
+     "filter_reason": "generic motivation, no verdict fit",
+     "outlier_ratio_30d": 1000,
+     "outlier_basis": "ViralShooter board over 1000x read 11:01 ET Dec 29"
+    },
+    {
+     "moment": "Comedy Keshav Shashi Vlogs",
+     "url": "https://viralshooter.com/trending-youtube-shorts",
+     "views_per_hr": 2000000,
+     "delta_hr": 2000000,
+     "total": 6000000,
+     "age_h": 4,
+     "filter": "kill",
+     "filter_reason": "unknown faces comedy, no clean verdict source",
+     "outlier_ratio_30d": 1,
+     "outlier_basis": "ViralShooter board 0.7x read 11:01 ET Dec 29"
+    }
+   ],
+   "influence": "board tops killed on generic unknown gates; Madison verdict pick on direct velocity plus visuals first"
+  },
+  "clipshort_read": {
+   "read_at": "2026-12-29T11:02:00-05:00",
+   "source_url": "https://www.clip-short.com/trending/youtube-shorts-today/united-states",
+   "status": "ok",
+   "moments": [
+    {
+     "moment": "Village mud-baked pomfret",
+     "url": "https://www.clip-short.com/trending/youtube-shorts-today/united-states",
+     "total": 27700000,
+     "age_h": 48,
+     "filter": "kill",
+     "filter_reason": "generic food, no verdict fit",
+     "outlier_ratio_30d": 10,
+     "outlier_basis": "Clip-Short US board rank 1 read 11:02 ET Dec 29"
+    },
+    {
+     "moment": "Christmas Double Trouble",
+     "url": "https://www.clip-short.com/trending/youtube-shorts-today/united-states",
+     "total": 26400000,
+     "age_h": 48,
+     "filter": "kill",
+     "filter_reason": "minors, no verdict fit",
+     "outlier_ratio_30d": 10,
+     "outlier_basis": "Clip-Short US board rank 2 read 11:02 ET Dec 29"
+    },
+    {
+     "moment": "Narnia trailer Netflix",
+     "url": "https://www.clip-short.com/trending/youtube-shorts-today/united-states",
+     "total": 21900000,
+     "age_h": 39,
+     "filter": "kill",
+     "filter_reason": "trailer only, no payoff clip",
+     "outlier_ratio_30d": 10,
+     "outlier_basis": "Clip-Short US board rank 3 read 11:02 ET Dec 29"
+    }
+   ],
+   "influence": "Clip-Short tops killed on generic minors trailer gates; Madison clean performance castle close-ups win visuals first"
+  },
+  "external_boards": [
+   {
+    "board": "revid",
+    "source_url": "https://www.revid.ai/tiktok-viral-trends-today",
+    "read_at": "2026-12-29T11:02:00-05:00",
+    "status": "unavailable",
+    "reason": "not read this slot; fresh ViralShooter plus Clip-Short plus direct Disney velocity reads used, never fabricated",
+    "influence": "fallback sources in groupchat_auto_fallback; pick on visuals first"
+   },
+   {
+    "board": "vosscore",
+    "source_url": "https://vosscore.com/",
+    "read_at": "2026-12-29T11:02:00-05:00",
+    "status": "unavailable",
+    "reason": "not read this slot; fresh ViralShooter plus Clip-Short plus direct Disney velocity reads used, never fabricated",
+    "influence": "fallback sources in groupchat_auto_fallback; pick on visuals first"
+   },
+   {
+    "board": "trenmo",
+    "source_url": "https://trenmo.app/viral-videos",
+    "read_at": "2026-12-29T11:02:00-05:00",
+    "status": "unavailable",
+    "reason": "not read this slot; fresh ViralShooter plus Clip-Short plus direct Disney velocity reads used, never fabricated",
+    "influence": "fallback sources in groupchat_auto_fallback; pick on visuals first"
+   },
+   {
+    "board": "sorsa",
+    "source_url": "https://api.sorsa.io/playground/viral-tweets",
+    "read_at": "2026-12-29T11:02:00-05:00",
+    "status": "unavailable",
+    "reason": "not read this slot; fresh ViralShooter plus Clip-Short plus direct Disney velocity reads used, never fabricated",
+    "influence": "fallback sources in groupchat_auto_fallback; pick on visuals first"
+   },
+   {
+    "board": "throk",
+    "source_url": "https://www.throk.ai/en",
+    "read_at": "2026-12-29T11:02:00-05:00",
+    "status": "unavailable",
+    "reason": "not read this slot; fresh ViralShooter plus Clip-Short plus direct Disney velocity reads used, never fabricated",
+    "influence": "fallback sources in groupchat_auto_fallback; pick on visuals first"
+   },
+   {
+    "board": "sortviral",
+    "source_url": "https://www.sortviral.com/",
+    "read_at": "2026-12-29T11:02:00-05:00",
+    "status": "unavailable",
+    "reason": "not read this slot; fresh ViralShooter plus Clip-Short plus direct Disney velocity reads used, never fabricated",
+    "influence": "fallback sources in groupchat_auto_fallback; pick on visuals first"
+   },
+   {
+    "board": "eden",
+    "source_url": "https://eden.so/features/discover/",
+    "read_at": "2026-12-29T11:02:00-05:00",
+    "status": "unavailable",
+    "reason": "not read this slot; fresh ViralShooter plus Clip-Short plus direct Disney velocity reads used, never fabricated",
+    "influence": "fallback sources in groupchat_auto_fallback; pick on visuals first"
+   }
+  ],
+  "groupchat_auto_fallback": {
+   "enabled": true,
+   "reason": "No fresh Brad+Moth TikTok delta_hr <=70m in muse-comms Dec 29 pull; fresh ViralShooter 11:01 ET plus Clip-Short 11:02 ET plus direct Disney reads used instead of skipping 11 AM slot, twice-daily cap slot 1 of max 2 Dec 29",
+   "attempts": [
+    "ViralShooter 11:01 ET Dec 29: animated story 4M/hr generic kill, motivation 3M/hr generic kill, comedy 2M/hr unknown kill",
+    "Clip-Short 11:02 ET Dec 29: pomfret 27.7M generic kill, Double Trouble 26.4M minors kill, Narnia 21.9M trailer kill, Ana Saia 10.6M unknown-face runner-up",
+    "Direct reads 11:05-11:10 ET: Madison Disney ywpVv69xc9g 674794 views 8930 likes Dec 25 frames watched visual 9, up 70551 since Dec 28 19:08 ET; Kelly 344455 views comparison; KT Tunstall plane backlash killed deleted burned-caption source; Cardi Shane comment-only kill; Katy sledding slop reupload kill"
+   ],
+   "rank_basis": "gate>stats>channel",
+   "fallback_sources": [
+    {
+     "source": "ViralShooter board Dec 29 11:01 ET",
+     "moment": "Animated story 4M views per hour generic kill",
+     "read_at": "2026-12-29T11:01:00-05:00",
+     "url": "https://viralshooter.com/trending-youtube-shorts",
+     "visual_score": 8,
+     "delta_hr": 4000000,
+     "velocity": 4000000
+    },
+    {
+     "source": "Clip-Short US board Dec 29 11:02 ET",
+     "moment": "Ana Saia gift wrap 10.6M views unknown face runner-up",
+     "read_at": "2026-12-29T11:02:00-05:00",
+     "url": "https://www.clip-short.com/trending/youtube-shorts-today/united-states",
+     "visual_score": 7,
+     "delta_hr": 220000,
+     "velocity": 220000
+    },
+    {
+     "source": "YouTube direct read Disney",
+     "moment": "Madison Beer Snowman 674794 views uploaded Dec 25, up 70551 in about 16h",
+     "read_at": "2026-12-29T11:07:00-05:00",
+     "url": "https://www.youtube.com/watch?v=ywpVv69xc9g",
+     "visual_score": 9,
+     "delta_hr": 4400,
+     "velocity": 4400
+    }
+   ],
+   "pick_reason": "Visuals first Madison castle close-ups, Women 25-44 Snowman queen verdict, nearly double Kelly receipts, higher velocity board tops killed on generic unknown minor trailer gates first"
+  },
+  "current_news_connection": "Disney Christmas parade Dec 25 2026, Madison nearly double Kelly by Dec 29"
+ },
+ "search_terms": [
+  "madison beer snowman disney",
+  "madison beer disney christmas views",
+  "madison beer nearly doubled kelly"
+ ],
+ "packaging_variant": "A-fb-tiktok",
+ "token_budget": {
+  "stage": "build",
+  "context_tokens": 6981,
+  "tier": "big",
+  "big_reason": "slot production judgment pick/framing/rights plus validator repair audit"
+ },
+ "rights": {
+  "arena": "social clip, transformative commentary",
+  "offlist_cherie_yes_date": "",
+  "transformative_commentary": "original Melody-GC verdict commentary, re-edited windows each <=4.4s",
+  "audio_treatment": "source ducked 8% under VO, raw Madison singing full on raw beats; no added music, no profanity",
+  "windows": "10 windows listed in rights-log.md"
+ },
+ "localization": {
+  "auto_dub_enabled": false,
+  "note": "Facebook primary, TikTok HELD Dec 20 freeze, no Group Chat YouTube publish per Cherie Dec 20; ES/HI/PT localized title/description supplied, YouTube auto-dub n/a",
+  "english_title": "Madison Beer Nearly Doubled Kelly at Disney Christmas — Snowman Queen or Kelly Robbed?",
+  "languages": {
+   "es": {
+    "title": "Madison Beer casi duplicó a Kelly en la Navidad de Disney — ¿Reina Snowman o Kelly robada?",
+    "description": "El clip Snowman de Madison Beer en el desfile navideño de Disney llegó a 675 mil vistas. ¿Reina Snowman o Kelly robada?"
+   },
+   "hi": {
+    "title": "Madison Beer ne Disney Christmas mein Kelly ko lagbhag double kiya — Snowman queen ya Kelly robbed?",
+    "description": "Madison Beer ka Snowman clip 675 hazaar views tak gaya. Snowman queen ya Kelly robbed?"
+   },
+   "pt-BR": {
+    "title": "Madison Beer quase dobrou Kelly no Natal da Disney — Rainha Snowman ou Kelly roubada?",
+    "description": "O clipe Snowman de Madison Beer no desfile de Natal da Disney chegou a 675 mil visualizações. Rainha Snowman ou Kelly roubada?"
+   }
+  }
+ },
+ "publish": {
+  "youtube_publish": false,
+  "surfaces": [
+   "facebook",
+   "tiktok"
+  ],
+  "primary_surface": "facebook",
+  "handoff": "Hawk3 brad-handoff-gc44",
+  "tiktok_note": "tiktok HELD Dec 20 freeze except gc34; Facebook primary gc44 11 AM ET Dec 29; no YouTube; cap max 2 Dec 29, gc44 is first, gc39 held on Brad approval",
+  "duplicate_check": "gc44 free in Hawk3 and muse-comms Dec 29, gc42 Kelly and gc43 aespa live Facebook Dec 28, gc40/gc41 live Dec 27, gc39 held on Brad approval, Madison Snowman moment not in gc01-gc43 titles; Brad duplicate-check Facebook before posting; no YouTube"
+ },
+ "cast_note": "Madison Beer singing Snowman in white dress before Disneyland castle Christmas trees and silver gift boxes, microphone close-up peak"
+}

@@ -1,0 +1,10 @@
+WARN [title] no number in title (number+famous face+curiosity gap)
+WARN [thumbnail] channel colour strip not detected at top
+WARN [thumbnail] no face-detector on box: subject identity = manifest attestation + verify-sheet visual check (must be viewed, not assumed)
+WARN [script] no RAW AUDIO highlight beat marked (highlights formula)
+WARN [burned_words] no OCR backend (tesseract/rapidocr absent) — visual verify-sheet check substituted (verify-sheet.jpg, 8 sampled times, viewed, no burned English beyond declared source-native allowlist); NOT an OCR pass, install OCR to restore measured gate
+WARN [description] no source credit in description
+WARN [pick] auto-post fallback: TikTok pair gap logged (not fabricated), >=2 fresh fallback sources, visuals first
+WARN [payoff] footage_payoff.sources[0] upscale 1.78x > 1.15x exempt — valid Hart talk full-height pan plan (hart-talk-camera-zoom-standard, Cherie Dec 20)
+WARN [payoff] footage_payoff.sources[0] panel 1080px from 608px crop = 1.78x upscale exempt — valid Hart talk plan (hart-talk-camera-zoom-standard)
+PASS . (0 fail, 9 warn, 40 pass)

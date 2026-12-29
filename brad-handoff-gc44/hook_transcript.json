@@ -1,0 +1,37 @@
+{
+ "master_sha256": "89a5c7f189266e55299b536afc4f1a5424444e990fa2b0a9c5fd7ad35260dd79",
+ "model": "small",
+ "window_s": 3.5,
+ "words": [
+  {
+   "word": "Madison",
+   "start": 0.0,
+   "end": 0.52
+  },
+  {
+   "word": "nearly",
+   "start": 0.52,
+   "end": 1.02
+  },
+  {
+   "word": "doubled",
+   "start": 1.02,
+   "end": 1.7
+  },
+  {
+   "word": "Kelly",
+   "start": 1.7,
+   "end": 2.22
+  },
+  {
+   "word": "at",
+   "start": 2.22,
+   "end": 2.52
+  },
+  {
+   "word": "Disney?",
+   "start": 2.52,
+   "end": 2.86
+  }
+ ]
+}
