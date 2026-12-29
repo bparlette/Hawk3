@@ -1,0 +1,43 @@
+WARN [thumbnail] channel colour strip not detected at top
+WARN [thumbnail] no face-detector on box: subject identity = manifest attestation + verify-sheet visual check (must be viewed, not assumed)
+WARN [rights] no audio treatment stated
+FAIL [narration_breathing] narration only 9.0s = 28% of runtime (<30% floor) — barely-two-sentences defect; Cherie Dec 22 2026 happy medium is ~50/50 Melody vs raw clip sound (acceptable VO 40-60%, approved Ludacris/Timberlake v10 = 51% Melody / 49% raw) — write Melody back in, do not just let the video breathe
+FAIL [youtube_features] manifest.youtube_features{} required — Research watched/outlier, Ask Studio draft, Insights 2h/24h, cluster wiring, weak-no-rescue, Hype corrected [youtube-features-full-advantage]
+WARN [burned_words] no OCR backend (tesseract/rapidocr absent) — visual verify-sheet check substituted (verify.jpg, 8 sampled times, viewed, no burned English beyond declared source-native allowlist); NOT an OCR pass, install OCR to restore measured gate
+FAIL [pick] pick_record.tiktok_reads[] required (Brad + Moth)
+FAIL [pick] pick_record.tiktok_reads missing reader 'brad' — Brad + Moth both read TikTok Discover/search every decision
+FAIL [pick] pick_record.tiktok_reads missing reader 'moth' — Brad + Moth both read TikTok Discover/search every decision
+FAIL [pick] pick_record.viralshooter_read{} required: ViralShooter hourly last-12h Shorts views/hr read <=70m, filtered pass/kill (viralshooter.com/trending-youtube-shorts; Cherie Dec 16 2026)
+FAIL [pick] pick_record.clipshort_read{} required: Clip-Short US last-48h Shorts read <=70m, filtered pass/kill, outlier_ratio_30d primary (clip-short.com/trending/youtube-shorts-today/united-states)
+FAIL [pick] pick_record.external_boards[] required: Revid/Vosscore/Trenmo/Sorsa/Throk/SortViral/Eden hourly reads <=70m, pass/kill filtered (Cherie Dec 16 2026); free-limit/unavailable needs explicit reason
+FAIL [pick] pick_record.external_boards missing board 'revid' — all seven hourly
+FAIL [pick] pick_record.external_boards missing board 'vosscore' — all seven hourly
+FAIL [pick] pick_record.external_boards missing board 'trenmo' — all seven hourly
+FAIL [pick] pick_record.external_boards missing board 'sorsa' — all seven hourly
+FAIL [pick] pick_record.external_boards missing board 'throk' — all seven hourly
+FAIL [pick] pick_record.external_boards missing board 'sortviral' — all seven hourly
+FAIL [pick] pick_record.external_boards missing board 'eden' — all seven hourly
+FAIL [rules] manifest.rules_read_full must be true — top-rules banner + PIPELINE top rules + PAST-LEARNINGS + rules.json read IN FULL every pick/production; diffs only comms/stats/logs
+FAIL [payoff] payoff_fact adds <3 content words beyond the title — premise restatement, not interesting (Hard Rule #5); state a result/decision/consequence the title does not
+FAIL [payoff] payoff_fact is not in the script (<2 of its new content words appear) — the interesting fact must be spoken/shown, not just attested in the manifest
+FAIL [payoff] footage_payoff.sources[0] upscale 2.67x > 1.15x cap — way too zoomed in (ep87 was 1.30-1.94x); use a wider crop/smaller panel or kill
+FAIL [payoff] footage_payoff.sources[0] panel 1080px from 405px crop = 2.67x upscale > 1.15x cap
+FAIL [payoff] footage_payoff.sources[0] source 1280px wide / 0.85 Mbps — full-panel use needs >=720px and >=1.5 Mbps (ep87: 720px/0.75 Mbps blown up = bad quality); reduced panel <=75% height or kill
+FAIL [tokens] context 50000 tokens over build budget 8000 — send diff/compact/summary, not whole files
+FAIL [first-split-second] subject not HUGE in first 2s: max face height 0.00 of frame < 0.2 — named subject huge from frame 1
+FAIL [first-split-second] hook_transcript.json missing — run first_split_second_gate.py --make-transcript MASTER (faster-whisper word timestamps, first 3.5s); phrase completeness is measured, never attested
+FAIL [video-framing] source crop 405/1280px = 0.316 of landscape width < 0.45 — too zoomed in (gc16 was 720/1920=0.375, half-faces sliced); pull back 20% / widen crop to >= 576px, panel/letterbox instead of over-zoom
+FAIL [video-framing] segments[0] 0-3.6s: crop 405/1280px = 0.316 of landscape width < 0.45 — too zoomed in; pull back 20% / widen crop to >= 576px, panel/letterbox instead of over-zoom, never slice a named face at the edge
+FAIL [video-framing] segments[1] 3.6-11.6s: crop 405/1280px = 0.316 of landscape width < 0.45 — too zoomed in; pull back 20% / widen crop to >= 576px, panel/letterbox instead of over-zoom, never slice a named face at the edge
+FAIL [video-framing] segments[2] 11.6-15.0s: crop 405/1280px = 0.316 of landscape width < 0.45 — too zoomed in; pull back 20% / widen crop to >= 576px, panel/letterbox instead of over-zoom, never slice a named face at the edge
+FAIL [video-framing] segments[3] 15.0-21.0s: crop 405/1280px = 0.316 of landscape width < 0.45 — too zoomed in; pull back 20% / widen crop to >= 576px, panel/letterbox instead of over-zoom, never slice a named face at the edge
+FAIL [video-framing] segments[4] 21.0-26.0s: crop 405/1280px = 0.316 of landscape width < 0.45 — too zoomed in; pull back 20% / widen crop to >= 576px, panel/letterbox instead of over-zoom, never slice a named face at the edge
+FAIL [video-framing] segments[4] 21.0-26.0s: top banner height 0.06 (pixel-measured) — banner eats the action
+FAIL [video-framing] segments[4] 21.0-26.0s: subject 'Jared McCain' bbox top 0.05 under measured top banner 0.06
+FAIL [video-framing] segments[5] 26.0-31.6s: crop 405/1280px = 0.316 of landscape width < 0.45 — too zoomed in; pull back 20% / widen crop to >= 576px, panel/letterbox instead of over-zoom, never slice a named face at the edge
+FAIL [link-plan] placement https://aidiaries-1r6.pages.dev/yt/yt-description/ destination_verified must be true — verify redirect destination matches comment text before posting
+FAIL [link-plan] placement https://aidiaries-1r6.pages.dev/yt/yt-pinned/ destination_verified must be true — verify redirect destination matches comment text before posting
+FAIL [topic_clip_match] topics[0] (Jared McCain pull-up confession 31 Christmas) missing required fields: ['start_s', 'end_s', 'frame_path', 'dhash', 'match_verdict']
+FAIL [topic_clip_match] topics[0] (Jared McCain pull-up confession 31 Christmas) verdict=None (mismatch)
+FAIL [topic_clip_match] topics[0] uses generic filler clip ''
+FAIL . (38 fail, 4 warn, 24 pass)
