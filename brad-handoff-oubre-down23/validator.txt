@@ -1,0 +1,46 @@
+WARN [thumbnail] channel colour strip not detected at top
+WARN [thumbnail] no face-detector on box: subject identity = manifest attestation + verify-sheet visual check (must be viewed, not assumed)
+WARN [visuals] soft frames at frac [0.1, 0.3]
+FAIL [rights] windows over 5s [7.0, 11.5, 5.5, 6.0] and no <=5s discipline stated
+WARN [rights] no audio treatment stated
+WARN [narration_breathing] narration 13.0s = 37% of runtime is below the 40-60% happy-medium band (Cherie Dec 22 2026 ~50/50 Melody vs raw) — WARN 30-40%, FAIL under 30%; add Melody story lines toward 50/50
+FAIL [youtube_features] manifest.youtube_features{} required — Research watched/outlier, Ask Studio draft, Insights 2h/24h, cluster wiring, weak-no-rescue, Hype corrected [youtube-features-full-advantage]
+WARN [burned_words] no OCR backend (tesseract/rapidocr absent) — visual verify-sheet check substituted (verify.jpg, 9 sampled times, viewed, no burned English beyond declared source-native allowlist); NOT an OCR pass, install OCR to restore measured gate
+FAIL [pick] pick_record.tiktok_reads[] required (Brad + Moth)
+FAIL [pick] pick_record.tiktok_reads missing reader 'brad' — Brad + Moth both read TikTok Discover/search every decision
+FAIL [pick] pick_record.tiktok_reads missing reader 'moth' — Brad + Moth both read TikTok Discover/search every decision
+FAIL [pick] pick_record.viralshooter_read{} required: ViralShooter hourly last-12h Shorts views/hr read <=70m, filtered pass/kill (viralshooter.com/trending-youtube-shorts; Cherie Dec 16 2026)
+FAIL [pick] pick_record.clipshort_read{} required: Clip-Short US last-48h Shorts read <=70m, filtered pass/kill, outlier_ratio_30d primary (clip-short.com/trending/youtube-shorts-today/united-states)
+FAIL [pick] pick_record.external_boards[] required: Revid/Vosscore/Trenmo/Sorsa/Throk/SortViral/Eden hourly reads <=70m, pass/kill filtered (Cherie Dec 16 2026); free-limit/unavailable needs explicit reason
+FAIL [pick] pick_record.external_boards missing board 'revid' — all seven hourly
+FAIL [pick] pick_record.external_boards missing board 'vosscore' — all seven hourly
+FAIL [pick] pick_record.external_boards missing board 'trenmo' — all seven hourly
+FAIL [pick] pick_record.external_boards missing board 'sorsa' — all seven hourly
+FAIL [pick] pick_record.external_boards missing board 'throk' — all seven hourly
+FAIL [pick] pick_record.external_boards missing board 'sortviral' — all seven hourly
+FAIL [pick] pick_record.external_boards missing board 'eden' — all seven hourly
+FAIL [rules] manifest.rules_read_full must be true — top-rules banner + PIPELINE top rules + PAST-LEARNINGS + rules.json read IN FULL every pick/production; diffs only comms/stats/logs
+FAIL [payoff] payoff_fact adds <3 content words beyond the title — premise restatement, not interesting (Hard Rule #5); state a result/decision/consequence the title does not
+FAIL [payoff] payoff_fact is not in the script (<2 of its new content words appear) — the interesting fact must be spoken/shown, not just attested in the manifest
+FAIL [payoff] footage_payoff.sources[0] upscale 3.55x > 1.15x cap — way too zoomed in (ep87 was 1.30-1.94x); use a wider crop/smaller panel or kill
+FAIL [payoff] footage_payoff.sources[0] panel 1080px from 304px crop = 3.55x upscale > 1.15x cap
+FAIL [tokens] context 50000 tokens over build budget 8000 — send diff/compact/summary, not whole files
+FAIL [first-split-second] first split-second t=0.0s is NOTHING/empty set (faces=[], edge=0.0032, std=35.7) — frame 1 must show the named subject huge, never empty space/shoulder corner (Cherie Dec 23 19:09 ET)
+FAIL [first-split-second] first split-second t=0.1s is NOTHING/empty set (faces=[], edge=0.0012, std=38.4) — frame 1 must show the named subject huge, never empty space/shoulder corner (Cherie Dec 23 19:09 ET)
+FAIL [first-split-second] first split-second t=0.25s is NOTHING/empty set (faces=[], edge=0.0016, std=39.5) — frame 1 must show the named subject huge, never empty space/shoulder corner (Cherie Dec 23 19:09 ET)
+FAIL [first-split-second] first split-second t=0.5s is NOTHING/empty set (faces=[], edge=0.0003, std=31.9) — frame 1 must show the named subject huge, never empty space/shoulder corner (Cherie Dec 23 19:09 ET)
+FAIL [first-split-second] subject not HUGE in first 2s: max face height 0.00 of frame < 0.2 — named subject huge from frame 1
+FAIL [first-split-second] hook_transcript.json missing — run first_split_second_gate.py --make-transcript MASTER (faster-whisper word timestamps, first 3.5s); phrase completeness is measured, never attested
+FAIL [video-framing] source crop 304/1280px = 0.237 of landscape width < 0.45 — too zoomed in (gc16 was 720/1920=0.375, half-faces sliced); pull back 20% / widen crop to >= 576px, panel/letterbox instead of over-zoom
+FAIL [video-framing] segments[0] 0-5s: crop 405/1280px = 0.316 of landscape width < 0.45 — too zoomed in; pull back 20% / widen crop to >= 576px, panel/letterbox instead of over-zoom, never slice a named face at the edge
+FAIL [video-framing] segments[1] 5-12s: crop 405/1280px = 0.316 of landscape width < 0.45 — too zoomed in; pull back 20% / widen crop to >= 576px, panel/letterbox instead of over-zoom, never slice a named face at the edge
+FAIL [video-framing] segments[2] 12-23.5s: crop 405/1280px = 0.316 of landscape width < 0.45 — too zoomed in; pull back 20% / widen crop to >= 576px, panel/letterbox instead of over-zoom, never slice a named face at the edge
+FAIL [video-framing] segments[3] 23.5-29s: crop 405/1280px = 0.316 of landscape width < 0.45 — too zoomed in; pull back 20% / widen crop to >= 576px, panel/letterbox instead of over-zoom, never slice a named face at the edge
+FAIL [video-framing] segments[4] 29-35s: crop 405/1280px = 0.316 of landscape width < 0.45 — too zoomed in; pull back 20% / widen crop to >= 576px, panel/letterbox instead of over-zoom, never slice a named face at the edge
+FAIL [video-framing] segments[4] 29-35s: horizontal split-screen seam at y=0.38 (pixel-measured sampled frame) — single scene only, no split-screen in video
+FAIL [link-plan] placement https://aidiaries-1r6.pages.dev/yt/yt-description/ destination_verified must be true — verify redirect destination matches comment text before posting
+FAIL [link-plan] placement https://aidiaries-1r6.pages.dev/yt/yt-pinned/ destination_verified must be true — verify redirect destination matches comment text before posting
+FAIL [topic_clip_match] topics[0] (Kelly Oubre down 23 game winner voice crack) missing required fields: ['start_s', 'end_s', 'frame_path', 'dhash', 'match_verdict']
+FAIL [topic_clip_match] topics[0] (Kelly Oubre down 23 game winner voice crack) verdict=None (mismatch)
+FAIL [topic_clip_match] topics[0] uses generic filler clip ''
+FAIL . (39 fail, 6 warn, 25 pass)
