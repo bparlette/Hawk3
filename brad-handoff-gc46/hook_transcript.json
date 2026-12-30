@@ -1,0 +1,37 @@
+{
+ "master_sha256": "469228f72cb75d66efcc858737cc314df63149926471f580edb4cc2a221d2457",
+ "model": "tiny",
+ "window_s": 3.5,
+ "words": [
+  {
+   "word": "Pink",
+   "start": 0.0,
+   "end": 0.42
+  },
+  {
+   "word": "Dress,",
+   "start": 0.42,
+   "end": 0.98
+  },
+  {
+   "word": "three",
+   "start": 1.22,
+   "end": 1.46
+  },
+  {
+   "word": "songs,",
+   "start": 1.46,
+   "end": 2.1
+  },
+  {
+   "word": "G",
+   "start": 2.54,
+   "end": 2.72
+  },
+  {
+   "word": "-Sunes.",
+   "start": 2.72,
+   "end": 3.02
+  }
+ ]
+}
