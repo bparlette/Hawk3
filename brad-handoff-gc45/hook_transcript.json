@@ -1,0 +1,27 @@
+{
+ "master_sha256": "2614c0aa5ebf5cc0ef3fc68ecdfac768a40b543226771e35720718123090dd47",
+ "model": "tiny",
+ "window_s": 3.5,
+ "words": [
+  {
+   "word": "Four",
+   "start": 0.0,
+   "end": 0.62
+  },
+  {
+   "word": "years",
+   "start": 0.62,
+   "end": 1.02
+  },
+  {
+   "word": "late,",
+   "start": 1.02,
+   "end": 1.62
+  },
+  {
+   "word": "SZA?",
+   "start": 2.0,
+   "end": 2.3
+  }
+ ]
+}

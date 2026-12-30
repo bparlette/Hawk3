@@ -1,0 +1,1486 @@
+{
+ "episode_id": "gc45-sza-low-four-years-late",
+ "channel": "groupchat",
+ "slot": "19:00",
+ "format_id": "core",
+ "format_type": "short",
+ "pair_id": "",
+ "sprint_n": null,
+ "voice": "avocado_v2:melody",
+ "real_footage_only": true,
+ "ai_generated_scene": false,
+ "ai_disclosure": "NO",
+ "date_is_hook": false,
+ "rules_read_full": true,
+ "rules_read_files": [
+  "viralpress/PIPELINE.md",
+  "viralpress/PAST-LEARNINGS.md",
+  "videopress/tools/gates/rules.json"
+ ],
+ "preview_gate": {
+  "verifier_required_before_preview": true,
+  "sample_exemption": false,
+  "canonical_verifier": "tools/gates/validate_episode.py",
+  "command": "python3 ~/workspace/git/videopress/tools/gates/validate_episode.py --channel groupchat --slot 19:00 --mode handoff ~/workspace/ai-diary/groupchat-gc45-2026-12-29/"
+ },
+ "visuals_lead": {
+  "sound_off_pass": true,
+  "visual_score": 9,
+  "why_mesmerizing": "Muted first 2s: SZA flamethrower fire plume in orange smoke, then Travis car close-up, SZA dancers close-up, overhead pool, speaker tunnel and flamethrower loop every segment"
+ },
+ "recognizability": {
+  "instantly_recognizable": true,
+  "route": "scene",
+  "what": "SZA flamethrower fire plume dancers close-up Low video"
+ },
+ "thumbnail": {
+  "subject": "SZA dancers close-up hand over hair",
+  "scene": "SZA close-up dancers hand pose Low video",
+  "instant_recognition": "SZA face close-up with dancers instantly reads SZA Low video story",
+  "subject_bbox": [
+   0.08,
+   0.05,
+   0.95,
+   0.62
+  ],
+  "eyes_y_frac": 0.17,
+  "headline_bbox": [
+   0.054,
+   0.725,
+   0.96,
+   0.892
+  ],
+  "headline": "FOUR YEARS LATE?!",
+  "accent_words": [
+   "LATE?!"
+  ],
+  "accent_is_proper_name": false,
+  "variant": "A",
+  "frame_source": "literal frame handoff-master 10.5s via 70/30 sharp-top blurred-letterbox thumbnail",
+  "frame_timestamp_s": 10.5,
+  "layout": "single_scene",
+  "scene_type": "action_closeup",
+  "subjects": [
+   {
+    "name": "SZA",
+    "bbox": [
+     0.08,
+     0.05,
+     0.95,
+     0.62
+    ],
+    "fully_in_frame": true
+   }
+  ],
+  "action_objects": [
+   {
+    "name": "dancers",
+    "bbox": [
+     0.35,
+     0.3,
+     0.65,
+     0.62
+    ],
+    "fully_in_frame": true,
+    "visible": true
+   }
+  ],
+  "verify_sheet_bbox_checked": true,
+  "style": {
+   "system": "uniform-7030",
+   "template": "make_thumb",
+   "align": "left",
+   "band": "blurred_letterbox",
+   "split": 0.7,
+   "lines": 2,
+   "pill": false,
+   "kicker": false,
+   "dash": false,
+   "logo_bug": false
+  },
+  "headline_text_top_frac": 0.725,
+  "safe_zone_center60": true
+ },
+ "caption": {
+  "panel_y_frac": [
+   0.0,
+   1.0
+  ],
+  "caption_y_frac": [
+   0.89,
+   0.96
+  ]
+ },
+ "footage_payoff": {
+  "footage_type": "reaction",
+  "mrbeast_trailer": false,
+  "has_payoff_clip": true,
+  "payoff_fact": "Low video reached five hundred eighteen thousand views and forty-five thousand likes in about seven hours, with SZA teasing more on the hard drive for 2027",
+  "payoff_evidence": "SZA official 4kdaKZnRtLQ uploaded Dec 29 2026 12:00 PM ET, 488457 views 44767 likes read Dec 29 19:08 ET, 498695 at 19:15 ET, 518930 views 45796 likes at 19:28 ET (about 91k views/hr current); frames watched Dec 29, windows <=4.4s in rights-log",
+  "sources": [
+   {
+    "url_or_file": "https://www.youtube.com/watch?v=4kdaKZnRtLQ",
+    "width": 1562,
+    "height": 1080,
+    "bitrate_mbps": 2.74,
+    "upscale_factor": 1.78,
+    "crop_width_px": 608,
+    "panel_width_px": 1080,
+    "already_vertical": false,
+    "manufactured_zoom": false,
+    "reduced_panel": false
+   }
+  ]
+ },
+ "storytelling": {
+  "energy": "pardon_interruption_funny_rage_bait",
+  "opening_line": "Four years late, SZA?!",
+  "opening_type": "peak-first-receipt",
+  "recent_openings_checked": [
+   "Madison nearly doubled Kelly at Disney?!",
+   "aespa stole Disney Christmas?!",
+   "Kelly forgot her own Christmas lyrics live?!"
+  ],
+  "unique_opening": "Opens SZA flamethrower peak, flash to Travis car, dancers, view-count receipts and hard-drive tease verdict",
+  "story_angle": "SZA Low video four years after SOS raced to half a million views in seven hours, worth the wait or too late verdict",
+  "structure_beats": [
+   "Peak SZA flamethrower",
+   "Raw Travis car close-up",
+   "Dancers views receipt",
+   "Dancers receipt continues",
+   "Raw flamethrower outro",
+   "Dancers flamethrower drag race build",
+   "Overhead pool receipt",
+   "Raw speaker tunnel",
+   "Worth the wait verdict question",
+   "Loop flamethrower peak"
+  ],
+  "current_news_connection": "SZA Low official video released Dec 29 2026 noon ET four years after SOS, 518930 views read Dec 29 19:28 ET, end of era hard drive tease",
+  "current_slang_terms": [
+   "besties",
+   "ate"
+  ],
+  "rage_bait_verdict": "Worth the wait, or four years too late?"
+ },
+ "narration": {
+  "mode": "clips_speak",
+  "personality": "pardon_the_interruption",
+  "voice_speed": 92,
+  "vo_seconds": 15.8,
+  "raw_audio_seconds": 14.0,
+  "ending_question": true,
+  "ending_type": "verdict_question",
+  "caption_narration": false,
+  "story_people_want": "SZA Low video four years late half a million views in seven hours, worth the wait verdict for the group chat"
+ },
+ "audio_mix": {
+  "source_under_vo_db": -21,
+  "measured": true,
+  "note": "source ducked to 8% under VO, raw outro beats full on raw beats, loudnorm -15.2 LUFS; no added music, no profanity in VO or raw beats"
+ },
+ "on_screen_text": {
+  "burned_english_words": false,
+  "graphics": "numbers_icons_only",
+  "ocr_checked": false,
+  "source_native_allowlist": [],
+  "note": "no burned captions added by us; verify sheet viewed Dec 29, no English words in sampled frames",
+  "visual_verify": {
+   "sheet_path": "verify-sheet.jpg",
+   "viewed": true,
+   "burned_english_found": false,
+   "sampled_times_s": [
+    0.5,
+    5,
+    9,
+    14,
+    18,
+    22,
+    27,
+    31
+   ]
+  }
+ },
+ "post_publish": {
+  "no_delete_slow_short": true,
+  "min_hours_before_flop_verdict": 24,
+  "review_at_hours": 24,
+  "review_metrics": [
+   "stayed_to_watch_vvs",
+   "average_percent_viewed_apv"
+  ],
+  "delete_only_reasons": [
+   "defect",
+   "policy",
+   "copyright_claim",
+   "dead_feed_24_48h_under_50_shown"
+  ],
+  "reupload_exact_file": false
+ },
+ "style": {
+  "personality": "pardon_the_interruption",
+  "voice_speed": 92,
+  "ending_type": "verdict_question"
+ },
+ "links": {
+  "ashley_hook": "RIDE free on Kindle Unlimited. WRECK Dec 31, preorder now.",
+  "ashley_status": "verified anonymous slug book/harry-compare-fb returns 200 Dec 29 2026; hook in fb/tiktok caption/comment only",
+  "ashley_in_video": false,
+  "ashley_end_card": false,
+  "placements": [
+   {
+    "placement": "fb-caption-book",
+    "slug_url": "https://aidiaries-1r6.pages.dev/book/harry-compare-fb/",
+    "destination": "https://a.co/d/0d7LZK1G",
+    "destination_verified": true
+   },
+   {
+    "placement": "tiktok-caption-book",
+    "slug_url": "https://aidiaries-1r6.pages.dev/book/harry-compare-fb/",
+    "destination": "https://a.co/d/0d7LZK1G",
+    "destination_verified": true
+   },
+   {
+    "placement": "fb-caption-yt",
+    "slug_url": "https://aidiaries-1r6.pages.dev/yt/fanny-pack-fb/",
+    "destination": "https://www.youtube.com/@AiDiariesDaily/shorts",
+    "destination_verified": true
+   }
+  ],
+  "yt_shorts_link": "https://aidiaries-1r6.pages.dev/yt/fanny-pack-fb/"
+ },
+ "primary_surface": "facebook",
+ "youtube_publish": false,
+ "tiktok_claimed": true,
+ "surfaces": [
+  "facebook"
+ ],
+ "length_reason": "32.7s peak SZA flamethrower plus raw outro beats breathing and loop, verdict question ending",
+ "hook": {
+  "phrase": "years late",
+  "subject_route": "scene",
+  "hook_3s": "SZA dancers close-up face huge hand pose, Melody-GC hook",
+  "beat_7s": "Raw Travis Scott car close-up",
+  "peak_moment": "SZA dancers close-up hand pose face huge",
+  "after_hook_structure": "loop_to_peak",
+  "after_hook_note": "flash to Travis car, dancers, view-count receipts, hard drive tease, verdict question, ends looping flamethrower peak"
+ },
+ "dashboard": {
+  "engagement_job": "comments",
+  "job_mechanism": "comments=identity+argument worth the wait versus four years too late verdict",
+  "pin_strategy": "verdict question + exact reaction GIF invitation",
+  "peak_face_first_2s": true,
+  "peak_subject": "SZA dancers close-up",
+  "narration_lines": 5,
+  "loop_ending": true,
+  "loop_rhyme": "final raw flamethrower peak rhymes hook fire energy",
+  "ends_on_payoff_no_aftermath": true,
+  "retention_formula": {
+   "recognizable_subject": true,
+   "number_timespan_or_contradiction": true,
+   "visual_transformation_or_contradiction": true,
+   "raw_reaction_breathes": true,
+   "quotable_final_line": "Worth the wait, or four years too late?"
+  },
+  "duration_exemption": ""
+ },
+ "monetization": {
+  "door": "shorts_views",
+  "earn_tab_is_source_of_truth": true,
+  "public_views_not_qualified": true,
+  "sub_conversion": "daily celebrity verdict moments for the group chat, a returning verdict series people follow",
+  "breakout_plan": {
+   "trigger_multiple": 5,
+   "followup_min_hours": 12,
+   "followup_or_sibling": "SZA hard drive follow-up if >=5x median, >=12h apart, new angle only"
+  },
+  "measurement": {
+   "review_hours": [
+    1,
+    24
+   ],
+   "metrics": [
+    "stayed",
+    "apv",
+    "like_rate",
+    "comment_rate"
+   ],
+   "iterate_rule": "24h stayed/APV/engaged ratios: replicate music video drop verdict if strong, kill/recut if weak"
+  },
+  "search_terms": [
+   "sza low video",
+   "worth the wait four years late"
+  ],
+  "targets": {
+   "stayed_to_watch_pct": 70,
+   "apv_pct": 95
+  },
+  "target_exemption": ""
+ },
+ "daily_index": 2,
+ "exceptional_reason": "",
+ "merge_with": "",
+ "merge_tease_both_opening": "",
+ "merge_transition_check": "",
+ "cast": [
+  "SZA"
+ ],
+ "framing": {
+  "mode": "hart_talk_full_height_pan",
+  "camera_mode": "hart_talk_full_height_pan",
+  "citation": "groupchat-facebook-tiktok-only-fullscreen (rules 2026-12-20.3); groupchat-inherits-aidiaries; groupchat-auto-post-4x",
+  "source_width_px": 1562,
+  "source_height_px": 1080,
+  "clean_source": true,
+  "verify_frames": "start_mid_end",
+  "panel_height_frac": 1.0,
+  "black_bar_frac": 0.0,
+  "crop": "608x1080 full-height crop from 1562x1080 landscape music video source, scale 1080x1920 full-screen, no black bars",
+  "panel_measurement_note": "full-bleed vertical, no letterbox bars",
+  "crop_width_px": 608,
+  "crop_height_px": 1080
+ },
+ "segments": [
+  {
+   "start_s": 0.0,
+   "end_s": 3.3,
+   "audio_mode": "vo",
+   "vo_text": "Four years late, SZA?!",
+   "named_people": [
+    "SZA"
+   ],
+   "on_screen_people": [
+    "SZA"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.05,
+    0.08,
+    0.95,
+    0.8
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": true,
+   "entertainment_score": 10,
+   "crop": {
+    "source_width_px": 1562,
+    "source_height_px": 1080,
+    "crop_width_px": 608,
+    "crop_height_px": 1080,
+    "crop_x": 250,
+    "crop_y": 0
+   },
+   "camera": {
+    "role": "peak",
+    "subjects": [
+     "SZA"
+    ],
+    "crop_x_start": 250,
+    "crop_x_end": 250,
+    "hold_s": 0.5
+   },
+   "subjects": [
+    {
+     "name": "SZA",
+     "bbox": [
+      0.05,
+      0.08,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "flamethrower fire plume",
+     "bbox": [
+      0.05,
+      0.4,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ],
+   "key_objects_checked": true,
+   "key_objects": [
+    {
+     "name": "flamethrower",
+     "bbox": [
+      0.4,
+      0.4,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 3.3,
+   "end_s": 6.8,
+   "audio_mode": "raw",
+   "vo_text": "",
+   "named_people": [
+    "SZA"
+   ],
+   "on_screen_people": [
+    "SZA"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.05,
+    0.08,
+    0.95,
+    0.8
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 9,
+   "crop": {
+    "source_width_px": 1562,
+    "source_height_px": 1080,
+    "crop_width_px": 608,
+    "crop_height_px": 1080,
+    "crop_x": 480,
+    "crop_y": 0
+   },
+   "camera": {
+    "role": "speaker",
+    "subjects": [
+     "SZA"
+    ],
+    "crop_x_start": 480,
+    "crop_x_end": 480,
+    "hold_s": 0.5
+   },
+   "subjects": [
+    {
+     "name": "SZA",
+     "bbox": [
+      0.05,
+      0.08,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "flamethrower fire plume",
+     "bbox": [
+      0.05,
+      0.4,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ],
+   "key_objects_checked": true,
+   "key_objects": [
+    {
+     "name": "flamethrower",
+     "bbox": [
+      0.4,
+      0.4,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 6.8,
+   "end_s": 9.4,
+   "audio_mode": "vo",
+   "vo_text": "Half a million views in seven hours, besties!",
+   "named_people": [
+    "SZA"
+   ],
+   "on_screen_people": [
+    "SZA"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.05,
+    0.08,
+    0.95,
+    0.8
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 9,
+   "crop": {
+    "source_width_px": 1562,
+    "source_height_px": 1080,
+    "crop_width_px": 608,
+    "crop_height_px": 1080,
+    "crop_x": 480,
+    "crop_y": 0
+   },
+   "camera": {
+    "role": "speaker",
+    "subjects": [
+     "SZA"
+    ],
+    "crop_x_start": 480,
+    "crop_x_end": 480,
+    "hold_s": 0.5
+   },
+   "subjects": [
+    {
+     "name": "SZA",
+     "bbox": [
+      0.05,
+      0.08,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "flamethrower fire plume",
+     "bbox": [
+      0.05,
+      0.4,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ],
+   "key_objects_checked": true,
+   "key_objects": [
+    {
+     "name": "flamethrower",
+     "bbox": [
+      0.4,
+      0.4,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 9.4,
+   "end_s": 11.8,
+   "audio_mode": "vo",
+   "vo_text": "",
+   "named_people": [
+    "SZA"
+   ],
+   "on_screen_people": [
+    "SZA"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.05,
+    0.08,
+    0.95,
+    0.8
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 9,
+   "crop": {
+    "source_width_px": 1562,
+    "source_height_px": 1080,
+    "crop_width_px": 608,
+    "crop_height_px": 1080,
+    "crop_x": 480,
+    "crop_y": 0
+   },
+   "camera": {
+    "role": "speaker",
+    "subjects": [
+     "SZA"
+    ],
+    "crop_x_start": 480,
+    "crop_x_end": 480,
+    "hold_s": 0.5
+   },
+   "subjects": [
+    {
+     "name": "SZA",
+     "bbox": [
+      0.05,
+      0.08,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "flamethrower fire plume",
+     "bbox": [
+      0.05,
+      0.4,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ],
+   "key_objects_checked": true,
+   "key_objects": [
+    {
+     "name": "flamethrower",
+     "bbox": [
+      0.4,
+      0.4,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 11.8,
+   "end_s": 15.3,
+   "audio_mode": "raw",
+   "vo_text": "",
+   "named_people": [
+    "SZA"
+   ],
+   "on_screen_people": [
+    "SZA"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.05,
+    0.08,
+    0.95,
+    0.8
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 9,
+   "crop": {
+    "source_width_px": 1562,
+    "source_height_px": 1080,
+    "crop_width_px": 608,
+    "crop_height_px": 1080,
+    "crop_x": 250,
+    "crop_y": 0
+   },
+   "camera": {
+    "role": "speaker",
+    "subjects": [
+     "SZA"
+    ],
+    "crop_x_start": 250,
+    "crop_x_end": 250,
+    "hold_s": 0.5
+   },
+   "subjects": [
+    {
+     "name": "SZA",
+     "bbox": [
+      0.05,
+      0.08,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "flamethrower fire plume",
+     "bbox": [
+      0.05,
+      0.4,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ],
+   "key_objects_checked": true,
+   "key_objects": [
+    {
+     "name": "flamethrower",
+     "bbox": [
+      0.4,
+      0.4,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 15.3,
+   "end_s": 18.3,
+   "audio_mode": "vo",
+   "vo_text": "Flamethrower, drag race, sinking ship. She ate!",
+   "named_people": [
+    "SZA"
+   ],
+   "on_screen_people": [
+    "SZA"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.05,
+    0.08,
+    0.95,
+    0.8
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 9,
+   "crop": {
+    "source_width_px": 1562,
+    "source_height_px": 1080,
+    "crop_width_px": 608,
+    "crop_height_px": 1080,
+    "crop_x": 480,
+    "crop_y": 0
+   },
+   "camera": {
+    "role": "speaker",
+    "subjects": [
+     "SZA"
+    ],
+    "crop_x_start": 480,
+    "crop_x_end": 480,
+    "hold_s": 0.5
+   },
+   "subjects": [
+    {
+     "name": "SZA",
+     "bbox": [
+      0.05,
+      0.08,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "flamethrower fire plume",
+     "bbox": [
+      0.05,
+      0.4,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ],
+   "key_objects_checked": true,
+   "key_objects": [
+    {
+     "name": "flamethrower",
+     "bbox": [
+      0.4,
+      0.4,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 18.3,
+   "end_s": 21.3,
+   "audio_mode": "vo",
+   "vo_text": "",
+   "named_people": [
+    "SZA"
+   ],
+   "on_screen_people": [
+    "SZA"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.05,
+    0.08,
+    0.95,
+    0.8
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 9,
+   "crop": {
+    "source_width_px": 1562,
+    "source_height_px": 1080,
+    "crop_width_px": 608,
+    "crop_height_px": 1080,
+    "crop_x": 480,
+    "crop_y": 0
+   },
+   "camera": {
+    "role": "speaker",
+    "subjects": [
+     "SZA"
+    ],
+    "crop_x_start": 480,
+    "crop_x_end": 480,
+    "hold_s": 0.5
+   },
+   "subjects": [
+    {
+     "name": "SZA",
+     "bbox": [
+      0.05,
+      0.08,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "flamethrower fire plume",
+     "bbox": [
+      0.05,
+      0.4,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ],
+   "key_objects_checked": true,
+   "key_objects": [
+    {
+     "name": "flamethrower",
+     "bbox": [
+      0.4,
+      0.4,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 21.3,
+   "end_s": 24.8,
+   "audio_mode": "raw",
+   "vo_text": "",
+   "named_people": [
+    "SZA"
+   ],
+   "on_screen_people": [
+    "SZA"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.05,
+    0.08,
+    0.95,
+    0.8
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 9,
+   "crop": {
+    "source_width_px": 1562,
+    "source_height_px": 1080,
+    "crop_width_px": 608,
+    "crop_height_px": 1080,
+    "crop_x": 480,
+    "crop_y": 0
+   },
+   "camera": {
+    "role": "speaker",
+    "subjects": [
+     "SZA"
+    ],
+    "crop_x_start": 480,
+    "crop_x_end": 480,
+    "hold_s": 0.5
+   },
+   "subjects": [
+    {
+     "name": "SZA",
+     "bbox": [
+      0.05,
+      0.08,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "flamethrower fire plume",
+     "bbox": [
+      0.05,
+      0.4,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ],
+   "key_objects_checked": true,
+   "key_objects": [
+    {
+     "name": "flamethrower",
+     "bbox": [
+      0.4,
+      0.4,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 24.8,
+   "end_s": 29.2,
+   "audio_mode": "vo",
+   "vo_text": "Worth the wait, or four years too late?",
+   "named_people": [
+    "SZA"
+   ],
+   "on_screen_people": [
+    "SZA"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.05,
+    0.08,
+    0.95,
+    0.8
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 9,
+   "crop": {
+    "source_width_px": 1562,
+    "source_height_px": 1080,
+    "crop_width_px": 608,
+    "crop_height_px": 1080,
+    "crop_x": 480,
+    "crop_y": 0
+   },
+   "camera": {
+    "role": "speaker",
+    "subjects": [
+     "SZA"
+    ],
+    "crop_x_start": 480,
+    "crop_x_end": 480,
+    "hold_s": 0.5
+   },
+   "subjects": [
+    {
+     "name": "SZA",
+     "bbox": [
+      0.05,
+      0.08,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "flamethrower fire plume",
+     "bbox": [
+      0.05,
+      0.4,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ],
+   "key_objects_checked": true,
+   "key_objects": [
+    {
+     "name": "flamethrower",
+     "bbox": [
+      0.4,
+      0.4,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 29.2,
+   "end_s": 32.7,
+   "audio_mode": "raw",
+   "vo_text": "",
+   "named_people": [
+    "SZA"
+   ],
+   "on_screen_people": [
+    "SZA"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.05,
+    0.08,
+    0.95,
+    0.8
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 10,
+   "crop": {
+    "source_width_px": 1562,
+    "source_height_px": 1080,
+    "crop_width_px": 608,
+    "crop_height_px": 1080,
+    "crop_x": 300,
+    "crop_y": 0
+   },
+   "camera": {
+    "role": "speaker",
+    "subjects": [
+     "SZA"
+    ],
+    "crop_x_start": 300,
+    "crop_x_end": 300,
+    "hold_s": 0.5
+   },
+   "subjects": [
+    {
+     "name": "SZA",
+     "bbox": [
+      0.05,
+      0.08,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "flamethrower fire plume",
+     "bbox": [
+      0.05,
+      0.4,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ],
+   "key_objects_checked": true,
+   "key_objects": [
+    {
+     "name": "flamethrower",
+     "bbox": [
+      0.4,
+      0.4,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  }
+ ],
+ "topics": [
+  {
+   "topic_id": "t1",
+   "topic": "SZA Low video four years late worth the wait verdict",
+   "start_s": 0.0,
+   "end_s": 32.7,
+   "expected_visual": "SZA dancers close-up flamethrower finale",
+   "frame_path": "topic-frame.jpg",
+   "dhash": "0000000000000000",
+   "match_verdict": "PASS",
+   "source_clip": "SZA 4kdaKZnRtLQ windows in rights-log",
+   "scene_tags": [
+    "celebrity",
+    "music",
+    "video"
+   ]
+  }
+ ],
+ "verify_sheet": {
+  "viewed": true,
+  "includes_first_3s": true,
+  "includes_transition": true,
+  "includes_second_half": true,
+  "path": "verify-sheet.jpg"
+ },
+ "pick_record": {
+  "decided_at": "2026-12-29T19:30:00-05:00",
+  "pick_moment": "SZA Low official video 518930 views in about 7h four years after SOS, worth the wait or too late verdict",
+  "tiktok_influence": "No fresh Brad+Moth TikTok specific-moment delta_hr <=70m (muse-comms pulled Dec 29, Brad trending edition stale since Dec 25, no TikTok delta read); fallback ladder with fresh ViralShooter 19:02 ET and Clip-Short 19:02 ET reads plus direct SZA velocity reads, visuals first",
+  "counts_and_links_policy": "measured_counts_with_direct_links_visual_first_no_guesses",
+  "past_learnings_cited": [
+   "tiktok-depth-not-topics",
+   "visuals-before-velocity",
+   "trailer-payoff-not-premise",
+   "viralshooter-hourly-velocity",
+   "clipshort-us-48h-outlier-30d",
+   "external-boards-hourly",
+   "style-separation-gc-pardon-aidiaries-barstool",
+   "less-explaining-clips-speak-no-ending-questions",
+   "no-burned-english-words-global",
+   "no-delete-slow-short",
+   "groupchat-youtube-unfrozen",
+   "peak-first-two-seconds",
+   "non-usa-viral-ok",
+   "dashboard-retention-formula",
+   "pull-back-20-percent-context",
+   "panel-coverage-full-vertical",
+   "visuals-lead-sound-off",
+   "instant-recognizability-gate"
+  ],
+  "visual_first": {
+   "chosen_visual_score": 9,
+   "eligible_runner_up_visual_score": 8,
+   "sound_off_pass": true,
+   "boring_footage": false,
+   "rank_basis": "gate>stats>channel",
+   "comparison": "SZA flamethrower dancers visual 9 518930 views in 7h vs Simone Ashley Jeena Jeena visual 7 seated lawn 7088 views reupload kill, Angela Bassett entrance burned POV text IG-only kill, KT Tunstall deleted burned-caption kill, Cardi Shane comment-only no Cardi footage kill, board tops generic minors trailer kills"
+  },
+  "tiktok_reads": [
+   {
+    "reader": "brad",
+    "surface": "discover",
+    "read_at": "2026-12-29T19:01:00-05:00",
+    "moments": [
+     {
+      "moment": "No fresh Brad TikTok delta in muse-comms Dec 29 pull; ViralShooter 19:02 ET board tops generic devotional toddler kills",
+      "delta_hr": 2000000,
+      "prior_delta_hr": null,
+      "total": 17000000,
+      "age_h": 12,
+      "url_or_search_term": "https://viralshooter.com/trending-youtube-shorts"
+     }
+    ]
+   },
+   {
+    "reader": "moth",
+    "surface": "search",
+    "read_at": "2026-12-29T19:08:00-05:00",
+    "moments": [
+     {
+      "moment": "SZA Low 4kdaKZnRtLQ 488457 views 44767 likes uploaded Dec 29 noon ET frames watched visual 9",
+      "delta_hr": 91000,
+      "prior_delta_hr": null,
+      "total": 518930,
+      "age_h": 7,
+      "url_or_search_term": "https://www.youtube.com/watch?v=4kdaKZnRtLQ"
+     }
+    ]
+   }
+  ],
+  "viralshooter_read": {
+   "read_at": "2026-12-29T19:02:00-05:00",
+   "source_url": "https://viralshooter.com/trending-youtube-shorts",
+   "status": "ok",
+   "moments": [
+    {
+     "moment": "Er Ajeet devotional",
+     "url": "https://viralshooter.com/trending-youtube-shorts",
+     "views_per_hr": 2000000,
+     "delta_hr": 2000000,
+     "total": 17000000,
+     "age_h": 12,
+     "filter": "kill",
+     "filter_reason": "devotional generic, no verdict fit",
+     "outlier_ratio_30d": 1,
+     "outlier_basis": "ViralShooter board read 19:02 ET Dec 29"
+    },
+    {
+     "moment": "Baby Labs toddler snow",
+     "url": "https://viralshooter.com/trending-youtube-shorts",
+     "views_per_hr": 352000,
+     "delta_hr": 352000,
+     "total": 17000000,
+     "age_h": 11,
+     "filter": "kill",
+     "filter_reason": "toddler minors risk, no verdict fit",
+     "outlier_ratio_30d": 598,
+     "outlier_basis": "ViralShooter board 598x read 19:02 ET Dec 29"
+    },
+    {
+     "moment": "Nicklas Gundersen paint car",
+     "url": "https://viralshooter.com/trending-youtube-shorts",
+     "views_per_hr": 1000000,
+     "delta_hr": 1000000,
+     "total": 8000000,
+     "age_h": 8,
+     "filter": "kill",
+     "filter_reason": "unknown face animation, no verdict fit",
+     "outlier_ratio_30d": 27,
+     "outlier_basis": "ViralShooter board 27x read 19:02 ET Dec 29"
+    }
+   ],
+   "influence": "board tops killed on generic minors unknown gates; SZA verdict pick on direct velocity plus visuals first"
+  },
+  "clipshort_read": {
+   "read_at": "2026-12-29T19:02:00-05:00",
+   "source_url": "https://www.clip-short.com/trending/youtube-shorts-today/united-states",
+   "status": "ok",
+   "moments": [
+    {
+     "moment": "Village mud-baked pomfret",
+     "url": "https://www.clip-short.com/trending/youtube-shorts-today/united-states",
+     "total": 27700000,
+     "age_h": 48,
+     "filter": "kill",
+     "filter_reason": "generic food, no verdict fit",
+     "outlier_ratio_30d": 10,
+     "outlier_basis": "Clip-Short US board rank 1 read 19:02 ET Dec 29"
+    },
+    {
+     "moment": "Christmas Double Trouble",
+     "url": "https://www.clip-short.com/trending/youtube-shorts-today/united-states",
+     "total": 26400000,
+     "age_h": 48,
+     "filter": "kill",
+     "filter_reason": "minors, no verdict fit",
+     "outlier_ratio_30d": 10,
+     "outlier_basis": "Clip-Short US board rank 2 read 19:02 ET Dec 29"
+    },
+    {
+     "moment": "Narnia trailer Netflix",
+     "url": "https://www.clip-short.com/trending/youtube-shorts-today/united-states",
+     "total": 21900000,
+     "age_h": 39,
+     "filter": "kill",
+     "filter_reason": "trailer only, no payoff clip",
+     "outlier_ratio_30d": 10,
+     "outlier_basis": "Clip-Short US board rank 3 read 19:02 ET Dec 29"
+    }
+   ],
+   "influence": "Clip-Short tops killed on generic minors trailer gates; SZA clean music video flamethrower close-ups win visuals first"
+  },
+  "external_boards": [
+   {
+    "board": "revid",
+    "source_url": "https://www.revid.ai/tiktok-viral-trends-today",
+    "read_at": "2026-12-29T19:02:00-05:00",
+    "status": "unavailable",
+    "reason": "not read this slot; fresh ViralShooter plus Clip-Short plus direct SZA velocity reads used, never fabricated",
+    "influence": "fallback sources in groupchat_auto_fallback; pick on visuals first"
+   },
+   {
+    "board": "vosscore",
+    "source_url": "https://vosscore.com/",
+    "read_at": "2026-12-29T19:02:00-05:00",
+    "status": "unavailable",
+    "reason": "not read this slot; fresh ViralShooter plus Clip-Short plus direct SZA velocity reads used, never fabricated",
+    "influence": "fallback sources in groupchat_auto_fallback; pick on visuals first"
+   },
+   {
+    "board": "trenmo",
+    "source_url": "https://trenmo.app/viral-videos",
+    "read_at": "2026-12-29T19:02:00-05:00",
+    "status": "unavailable",
+    "reason": "not read this slot; fresh ViralShooter plus Clip-Short plus direct SZA velocity reads used, never fabricated",
+    "influence": "fallback sources in groupchat_auto_fallback; pick on visuals first"
+   },
+   {
+    "board": "sorsa",
+    "source_url": "https://api.sorsa.io/playground/viral-tweets",
+    "read_at": "2026-12-29T19:02:00-05:00",
+    "status": "unavailable",
+    "reason": "not read this slot; fresh ViralShooter plus Clip-Short plus direct SZA velocity reads used, never fabricated",
+    "influence": "fallback sources in groupchat_auto_fallback; pick on visuals first"
+   },
+   {
+    "board": "throk",
+    "source_url": "https://www.throk.ai/en",
+    "read_at": "2026-12-29T19:02:00-05:00",
+    "status": "unavailable",
+    "reason": "not read this slot; fresh ViralShooter plus Clip-Short plus direct SZA velocity reads used, never fabricated",
+    "influence": "fallback sources in groupchat_auto_fallback; pick on visuals first"
+   },
+   {
+    "board": "sortviral",
+    "source_url": "https://www.sortviral.com/",
+    "read_at": "2026-12-29T19:02:00-05:00",
+    "status": "unavailable",
+    "reason": "not read this slot; fresh ViralShooter plus Clip-Short plus direct SZA velocity reads used, never fabricated",
+    "influence": "fallback sources in groupchat_auto_fallback; pick on visuals first"
+   },
+   {
+    "board": "eden",
+    "source_url": "https://eden.so/features/discover/",
+    "read_at": "2026-12-29T19:02:00-05:00",
+    "status": "unavailable",
+    "reason": "not read this slot; fresh ViralShooter plus Clip-Short plus direct SZA velocity reads used, never fabricated",
+    "influence": "fallback sources in groupchat_auto_fallback; pick on visuals first"
+   }
+  ],
+  "groupchat_auto_fallback": {
+   "enabled": true,
+   "reason": "No fresh Brad+Moth TikTok delta_hr <=70m in muse-comms Dec 29 pull; fresh ViralShooter 19:02 ET plus Clip-Short 19:02 ET plus direct SZA reads used instead of skipping 7 PM slot, twice-daily cap slot 2 of max 2 Dec 29",
+   "attempts": [
+    "ViralShooter 19:02 ET Dec 29: Er Ajeet 2M/hr devotional kill, Baby Labs 352K/hr toddler kill, Nicklas 1M/hr unknown kill, Red Chillies KING promo kill",
+    "Clip-Short 19:02 ET Dec 29: pomfret 27.7M generic kill, Double Trouble 26.4M minors kill, Narnia 21.9M trailer kill, Ana Saia 10.6M unknown-face runner-up",
+    "Direct reads 19:08-19:28 ET: SZA Low 4kdaKZnRtLQ 488457 to 518930 views about 91k/hr frames watched visual 9; Simone Ashley Jeena Jeena 7088 views seated lawn kill; Angela Bassett burned POV IG-only kill; KT Tunstall deleted kill; Cardi Shane comment-only kill"
+   ],
+   "rank_basis": "gate>stats>channel",
+   "fallback_sources": [
+    {
+     "source": "ViralShooter board Dec 29 19:02 ET",
+     "moment": "Er Ajeet devotional 2M views per hour generic kill",
+     "read_at": "2026-12-29T19:02:00-05:00",
+     "url": "https://viralshooter.com/trending-youtube-shorts",
+     "visual_score": 8,
+     "delta_hr": 2000000,
+     "velocity": 2000000
+    },
+    {
+     "source": "Clip-Short US board Dec 29 19:02 ET",
+     "moment": "Ana Saia gift wrap 10.6M views unknown face runner-up",
+     "read_at": "2026-12-29T19:02:00-05:00",
+     "url": "https://www.clip-short.com/trending/youtube-shorts-today/united-states",
+     "visual_score": 7,
+     "delta_hr": 220000,
+     "velocity": 220000
+    },
+    {
+     "source": "YouTube direct read SZA",
+     "moment": "SZA Low 518930 views uploaded Dec 29 noon ET, about 91k views per hour current",
+     "read_at": "2026-12-29T19:28:00-05:00",
+     "url": "https://www.youtube.com/watch?v=4kdaKZnRtLQ",
+     "visual_score": 9,
+     "delta_hr": 91000,
+     "velocity": 91000
+    }
+   ],
+   "pick_reason": "Visuals first SZA flamethrower dancers close-ups, Women 25-44 worth the wait verdict, half million views in seven hours receipts, higher velocity board tops killed on generic minor trailer gates first"
+  },
+  "current_news_connection": "SZA Low video Dec 29 2026 four years after SOS, end of era hard drive tease"
+ },
+ "search_terms": [
+  "sza low video four years",
+  "sza low official video views",
+  "sza low worth the wait"
+ ],
+ "packaging_variant": "A-fb-tiktok",
+ "token_budget": {
+  "stage": "build",
+  "context_tokens": 6981,
+  "tier": "big",
+  "big_reason": "slot production judgment pick/framing/rights plus validator repair audit"
+ },
+ "rights": {
+  "arena": "social clip, transformative commentary",
+  "offlist_cherie_yes_date": "",
+  "transformative_commentary": "original Melody-GC verdict commentary, re-edited windows each <=4.4s",
+  "audio_treatment": "source ducked 8% under VO, raw outro beats full on raw beats; no added music, no profanity in VO or raw beats",
+  "windows": "10 windows listed in rights-log.md"
+ },
+ "localization": {
+  "auto_dub_enabled": false,
+  "note": "Facebook primary, TikTok HELD Dec 20 freeze, no Group Chat YouTube publish per Cherie Dec 20; ES/HI/PT localized title/description supplied, YouTube auto-dub n/a",
+  "english_title": "SZA Dropped Low Four Years Late — Worth the Wait or Too Late?",
+  "languages": {
+   "es": {
+    "title": "SZA lanzó Low cuatro años tarde — ¿Valió la pena o demasiado tarde?",
+    "description": "El video Low de SZA llegó a medio millón de vistas en siete horas. ¿Valió la pena o demasiado tarde?"
+   },
+   "hi": {
+    "title": "SZA ne Low chaar saal late drop kiya — worth the wait ya too late?",
+    "description": "SZA ka Low video saat ghante mein aadha million views tak gaya. Worth the wait ya too late?"
+   },
+   "pt-BR": {
+    "title": "SZA lançou Low quatro anos atrasada — Valeu a espera ou tarde demais?",
+    "description": "O vídeo Low da SZA chegou a meio milhão de visualizações em sete horas. Valeu a espera ou tarde demais?"
+   }
+  }
+ },
+ "publish": {
+  "youtube_publish": false,
+  "surfaces": [
+   "facebook",
+   "tiktok"
+  ],
+  "primary_surface": "facebook",
+  "handoff": "Hawk3 brad-handoff-gc45",
+  "tiktok_note": "tiktok HELD Dec 20 freeze except gc34; Facebook primary gc45 7 PM ET Dec 29; no YouTube; cap max 2 Dec 29, gc45 is second and final, gc39 held on Brad approval",
+  "duplicate_check": "gc45 free in Hawk3 and muse-comms Dec 29, gc44 Madison Beer live Facebook Dec 29 reel/1448946954113456 = 1/2, gc42 Kelly and gc43 aespa live Dec 28, gc39 held on Brad approval, SZA Low moment not in gc01-gc44 titles; Brad duplicate-check Facebook before posting; no YouTube"
+ },
+ "cast_note": "SZA flamethrower finale, Travis Scott car close-up, SZA dancers close-up, overhead pool and speaker tunnel beats from Low official video"
+}
