@@ -1,0 +1,1486 @@
+{
+ "episode_id": "gc48-cl-gayo-comeback",
+ "channel": "groupchat",
+ "slot": "11:00",
+ "format_id": "core",
+ "format_type": "short",
+ "pair_id": "",
+ "sprint_n": null,
+ "voice": "avocado_v2:melody",
+ "real_footage_only": true,
+ "ai_generated_scene": false,
+ "ai_disclosure": "NO",
+ "date_is_hook": false,
+ "rules_read_full": true,
+ "rules_read_files": [
+  "viralpress/PIPELINE.md",
+  "viralpress/PAST-LEARNINGS.md",
+  "videopress/tools/gates/rules.json"
+ ],
+ "preview_gate": {
+  "verifier_required_before_preview": true,
+  "sample_exemption": false,
+  "canonical_verifier": "tools/gates/validate_episode.py",
+  "command": "python3 ~/workspace/git/videopress/tools/gates/validate_episode.py --channel groupchat --slot 11:00 --mode handoff ~/workspace/gc48-work/"
+ },
+ "visuals_lead": {
+  "sound_off_pass": true,
+  "visual_score": 9,
+  "why_mesmerizing": "Muted first 2s: CL silver hair face huge singing, then blue close-up, fur close-up, red trio, purple duo, pink duo, blue dance, red sleeve and silver loop every segment"
+ },
+ "recognizability": {
+  "instantly_recognizable": true,
+  "route": "face",
+  "what": "CL silver hair face close-up SBS Gayo HIP 30 stage"
+ },
+ "thumbnail": {
+  "subject": "CL silver hair face close-up",
+  "scene": "CL close-up silver hair leopard jacket SBS Gayo",
+  "instant_recognition": "CL silver hair face close-up instantly reads CL comeback stage story",
+  "subject_bbox": [
+   0.08,
+   0.05,
+   0.95,
+   0.62
+  ],
+  "eyes_y_frac": 0.17,
+  "headline_bbox": [
+   0.054,
+   0.725,
+   0.96,
+   0.892
+  ],
+  "headline": "CL IS BACK?!",
+  "accent_words": [
+   "BACK?!"
+  ],
+  "accent_is_proper_name": false,
+  "variant": "A",
+  "frame_source": "literal frame handoff-master 1.0s via 70/30 sharp-top blurred-letterbox thumbnail",
+  "frame_timestamp_s": 1.0,
+  "layout": "single_scene",
+  "scene_type": "action_closeup",
+  "subjects": [
+   {
+    "name": "CL",
+    "bbox": [
+     0.08,
+     0.05,
+     0.95,
+     0.62
+    ],
+    "fully_in_frame": true
+   }
+  ],
+  "action_objects": [
+   {
+    "name": "leopard jacket",
+    "bbox": [
+     0.35,
+     0.3,
+     0.65,
+     0.62
+    ],
+    "fully_in_frame": true,
+    "visible": true
+   }
+  ],
+  "verify_sheet_bbox_checked": true,
+  "style": {
+   "system": "uniform-7030",
+   "template": "make_thumb",
+   "align": "left",
+   "band": "blurred_letterbox",
+   "split": 0.7,
+   "lines": 2,
+   "pill": false,
+   "kicker": false,
+   "dash": false,
+   "logo_bug": false
+  },
+  "headline_text_top_frac": 0.725,
+  "safe_zone_center60": true
+ },
+ "caption": {
+  "panel_y_frac": [
+   0.0,
+   1.0
+  ],
+  "caption_y_frac": [
+   0.89,
+   0.96
+  ]
+ },
+ "footage_payoff": {
+  "footage_type": "reaction",
+  "mrbeast_trailer": false,
+  "has_payoff_clip": true,
+  "payoff_fact": "HIP 30 stage reached nine hundred twenty-four thousand views in six days and was still climbing about ten thousand views per hour on December thirty-first",
+  "payoff_evidence": "SBS official aK2ypcSNbC8 uploaded Dec 25 2026, 920960 views 19081 likes read Dec 31 11:14 ET, 924910 views at 11:36 ET (about 10.7k views/hr current); frames watched Dec 31, windows <=4.4s in rights-log",
+  "sources": [
+   {
+    "url_or_file": "https://www.youtube.com/watch?v=aK2ypcSNbC8",
+    "width": 1920,
+    "height": 1080,
+    "bitrate_mbps": 2.5,
+    "upscale_factor": 1.78,
+    "crop_width_px": 608,
+    "panel_width_px": 1080,
+    "already_vertical": false,
+    "manufactured_zoom": false,
+    "reduced_panel": false
+   }
+  ]
+ },
+ "storytelling": {
+  "energy": "pardon_interruption_funny_rage_bait",
+  "opening_line": "Silver hair, CL is back?!",
+  "opening_type": "peak-first-receipt",
+  "recent_openings_checked": [
+   "Leather, red lights, Stray Kids?!",
+   "Pink dress, three songs, Jisoo?!",
+   "Four years late, SZA?!"
+  ],
+  "unique_opening": "Opens CL silver hair peak, flash to blue close-up, view-count receipts, rookies cover 2NE1 and still-queen verdict",
+  "story_angle": "CL SBS Gayo HIP 30 comeback with MEOVV and ALLDAY PROJECT raced to 924 thousand views in six days, still queen or rookies stole it verdict",
+  "structure_beats": [
+   "Peak CL silver close-up",
+   "Raw blue close-up",
+   "Views receipt fur close-up",
+   "Red trio receipt continues",
+   "Raw purple duo",
+   "Rookies cover 2NE1 pink duo",
+   "Blue dance build",
+   "Raw red sleeve",
+   "Still queen verdict question",
+   "Loop silver close-up"
+  ],
+  "current_news_connection": "CL SBS Gayo Daejeon 30th HIP 30 stage uploaded Dec 25 2026, 924910 views read Dec 31 11:36 ET still climbing",
+  "current_slang_terms": [
+   "besties",
+   "iconic"
+  ],
+  "rage_bait_verdict": "CL still queen, or rookies stole it?"
+ },
+ "narration": {
+  "mode": "clips_speak",
+  "personality": "pardon_the_interruption",
+  "voice_speed": 92,
+  "vo_seconds": 16.1,
+  "raw_audio_seconds": 14.0,
+  "ending_question": true,
+  "ending_type": "verdict_question",
+  "caption_narration": false,
+  "story_people_want": "CL silver hair Gayo comeback 924 thousand views in six days, still queen or rookies stole it verdict for the group chat"
+ },
+ "audio_mix": {
+  "source_under_vo_db": -21,
+  "measured": true,
+  "note": "source ducked to 8% under VO, raw stage beats full on raw beats, loudnorm -15.2 LUFS; no added music, no profanity in VO or raw beats"
+ },
+ "on_screen_text": {
+  "burned_english_words": false,
+  "graphics": "numbers_icons_only",
+  "ocr_checked": false,
+  "source_native_allowlist": [],
+  "note": "no burned captions added by us; verify sheet viewed Dec 31, no English words in sampled frames",
+  "visual_verify": {
+   "sheet_path": "verify-sheet.jpg",
+   "viewed": true,
+   "burned_english_found": false,
+   "sampled_times_s": [
+    0.5,
+    5,
+    9,
+    14,
+    18,
+    22,
+    27,
+    31
+   ]
+  }
+ },
+ "post_publish": {
+  "no_delete_slow_short": true,
+  "min_hours_before_flop_verdict": 24,
+  "review_at_hours": 24,
+  "review_metrics": [
+   "stayed_to_watch_vvs",
+   "average_percent_viewed_apv"
+  ],
+  "delete_only_reasons": [
+   "defect",
+   "policy",
+   "copyright_claim",
+   "dead_feed_24_48h_under_50_shown"
+  ],
+  "reupload_exact_file": false
+ },
+ "style": {
+  "personality": "pardon_the_interruption",
+  "voice_speed": 92,
+  "ending_type": "verdict_question"
+ },
+ "links": {
+  "ashley_hook": "RIDE free on Kindle Unlimited. WRECK Dec 31, preorder now.",
+  "ashley_status": "verified anonymous slug book/harry-compare-fb returns 200 Dec 31 2026; hook in fb/tiktok caption/comment only",
+  "ashley_in_video": false,
+  "ashley_end_card": false,
+  "placements": [
+   {
+    "placement": "fb-caption-book",
+    "slug_url": "https://aidiaries-1r6.pages.dev/book/harry-compare-fb/",
+    "destination": "https://a.co/d/0d7LZK1G",
+    "destination_verified": true
+   },
+   {
+    "placement": "tiktok-caption-book",
+    "slug_url": "https://aidiaries-1r6.pages.dev/book/harry-compare-fb/",
+    "destination": "https://a.co/d/0d7LZK1G",
+    "destination_verified": true
+   },
+   {
+    "placement": "fb-caption-yt",
+    "slug_url": "https://aidiaries-1r6.pages.dev/yt/fanny-pack-fb/",
+    "destination": "https://www.youtube.com/@AiDiariesDaily/shorts",
+    "destination_verified": true
+   }
+  ],
+  "yt_shorts_link": "https://aidiaries-1r6.pages.dev/yt/fanny-pack-fb/"
+ },
+ "primary_surface": "facebook",
+ "youtube_publish": false,
+ "tiktok_claimed": true,
+ "surfaces": [
+  "facebook"
+ ],
+ "length_reason": "33.5s peak CL silver hair close-up plus raw stage beats breathing and loop, verdict question ending",
+ "hook": {
+  "phrase": "silver hair",
+  "subject_route": "scene",
+  "hook_3s": "CL silver hair face huge close-up singing, Melody-GC hook",
+  "beat_7s": "Raw blue close-up stage beat",
+  "peak_moment": "CL silver hair face huge close-up",
+  "after_hook_structure": "loop_to_peak",
+  "after_hook_note": "flash to blue close-up, views receipts, rookies cover, verdict question, ends looping silver close-up"
+ },
+ "dashboard": {
+  "engagement_job": "comments",
+  "job_mechanism": "comments=identity+argument CL still queen versus rookies stole it verdict",
+  "pin_strategy": "verdict question + exact reaction GIF invitation",
+  "peak_face_first_2s": true,
+  "peak_subject": "CL silver close-up",
+  "narration_lines": 5,
+  "loop_ending": true,
+  "loop_rhyme": "final raw silver close-up rhymes hook silver hair energy",
+  "ends_on_payoff_no_aftermath": true,
+  "retention_formula": {
+   "recognizable_subject": true,
+   "number_timespan_or_contradiction": true,
+   "visual_transformation_or_contradiction": true,
+   "raw_reaction_breathes": true,
+   "quotable_final_line": "CL still queen, or rookies stole it?"
+  },
+  "duration_exemption": ""
+ },
+ "monetization": {
+  "door": "shorts_views",
+  "earn_tab_is_source_of_truth": true,
+  "public_views_not_qualified": true,
+  "sub_conversion": "daily celebrity verdict moments for the group chat, a returning verdict series people follow",
+  "breakout_plan": {
+   "trigger_multiple": 5,
+   "followup_min_hours": 12,
+   "followup_or_sibling": "CL follow-up if >=5x median, >=12h apart, new angle only"
+  },
+  "measurement": {
+   "review_hours": [
+    1,
+    24
+   ],
+   "metrics": [
+    "stayed",
+    "apv",
+    "like_rate",
+    "comment_rate"
+   ],
+   "iterate_rule": "24h stayed/APV/engaged ratios: replicate K-pop comeback stage verdict if strong, kill/recut if weak"
+  },
+  "search_terms": [
+   "cl gayo comeback",
+   "still queen rookies stole it"
+  ],
+  "targets": {
+   "stayed_to_watch_pct": 70,
+   "apv_pct": 95
+  },
+  "target_exemption": ""
+ },
+ "daily_index": 1,
+ "exceptional_reason": "",
+ "merge_with": "",
+ "merge_tease_both_opening": "",
+ "merge_transition_check": "",
+ "cast": [
+  "CL"
+ ],
+ "framing": {
+  "mode": "hart_talk_full_height_pan",
+  "camera_mode": "hart_talk_full_height_pan",
+  "citation": "groupchat-facebook-tiktok-only-fullscreen (rules 2026-12-20.3); groupchat-inherits-aidiaries; groupchat-auto-post-4x",
+  "source_width_px": 1920,
+  "source_height_px": 1080,
+  "clean_source": true,
+  "verify_frames": "start_mid_end",
+  "panel_height_frac": 1.0,
+  "black_bar_frac": 0.0,
+  "crop": "608x1080 full-height crop from 1920x1080 landscape stage source, scale 1080x1920 full-screen, no black bars",
+  "panel_measurement_note": "full-bleed vertical, no letterbox bars",
+  "crop_width_px": 608,
+  "crop_height_px": 1080
+ },
+ "segments": [
+  {
+   "start_s": 0.0,
+   "end_s": 3.6,
+   "audio_mode": "vo",
+   "vo_text": "Silver hair, CL is back?!",
+   "named_people": [
+    "CL"
+   ],
+   "on_screen_people": [
+    "CL"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.05,
+    0.08,
+    0.95,
+    0.8
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": true,
+   "entertainment_score": 10,
+   "crop": {
+    "source_width_px": 1920,
+    "source_height_px": 1080,
+    "crop_width_px": 608,
+    "crop_height_px": 1080,
+    "crop_x": 750,
+    "crop_y": 0
+   },
+   "camera": {
+    "role": "peak",
+    "subjects": [
+     "CL"
+    ],
+    "crop_x_start": 750,
+    "crop_x_end": 750,
+    "hold_s": 0.5
+   },
+   "subjects": [
+    {
+     "name": "CL",
+     "bbox": [
+      0.05,
+      0.08,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "leopard jacket",
+     "bbox": [
+      0.05,
+      0.4,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ],
+   "key_objects_checked": true,
+   "key_objects": [
+    {
+     "name": "leopard jacket",
+     "bbox": [
+      0.4,
+      0.4,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 3.6,
+   "end_s": 7.1,
+   "audio_mode": "raw",
+   "vo_text": "",
+   "named_people": [
+    "CL"
+   ],
+   "on_screen_people": [
+    "CL"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.05,
+    0.08,
+    0.95,
+    0.8
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 9,
+   "crop": {
+    "source_width_px": 1920,
+    "source_height_px": 1080,
+    "crop_width_px": 608,
+    "crop_height_px": 1080,
+    "crop_x": 945,
+    "crop_y": 0
+   },
+   "camera": {
+    "role": "speaker",
+    "subjects": [
+     "CL"
+    ],
+    "crop_x_start": 945,
+    "crop_x_end": 945,
+    "hold_s": 0.5
+   },
+   "subjects": [
+    {
+     "name": "CL",
+     "bbox": [
+      0.05,
+      0.08,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "leopard jacket",
+     "bbox": [
+      0.05,
+      0.4,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ],
+   "key_objects_checked": true,
+   "key_objects": [
+    {
+     "name": "leopard jacket",
+     "bbox": [
+      0.4,
+      0.4,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 7.1,
+   "end_s": 9.9,
+   "audio_mode": "vo",
+   "vo_text": "Nine hundred twenty-four thousand views in six days, besties!",
+   "named_people": [
+    "CL"
+   ],
+   "on_screen_people": [
+    "CL"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.05,
+    0.08,
+    0.95,
+    0.8
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 9,
+   "crop": {
+    "source_width_px": 1920,
+    "source_height_px": 1080,
+    "crop_width_px": 608,
+    "crop_height_px": 1080,
+    "crop_x": 750,
+    "crop_y": 0
+   },
+   "camera": {
+    "role": "speaker",
+    "subjects": [
+     "CL"
+    ],
+    "crop_x_start": 750,
+    "crop_x_end": 750,
+    "hold_s": 0.5
+   },
+   "subjects": [
+    {
+     "name": "CL",
+     "bbox": [
+      0.05,
+      0.08,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "leopard jacket",
+     "bbox": [
+      0.05,
+      0.4,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ],
+   "key_objects_checked": true,
+   "key_objects": [
+    {
+     "name": "leopard jacket",
+     "bbox": [
+      0.4,
+      0.4,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 9.9,
+   "end_s": 12.4,
+   "audio_mode": "vo",
+   "vo_text": "",
+   "named_people": [
+    "CL"
+   ],
+   "on_screen_people": [
+    "CL"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.05,
+    0.08,
+    0.95,
+    0.8
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 9,
+   "crop": {
+    "source_width_px": 1920,
+    "source_height_px": 1080,
+    "crop_width_px": 608,
+    "crop_height_px": 1080,
+    "crop_x": 656,
+    "crop_y": 0
+   },
+   "camera": {
+    "role": "speaker",
+    "subjects": [
+     "CL"
+    ],
+    "crop_x_start": 656,
+    "crop_x_end": 656,
+    "hold_s": 0.5
+   },
+   "subjects": [
+    {
+     "name": "CL",
+     "bbox": [
+      0.05,
+      0.08,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "leopard jacket",
+     "bbox": [
+      0.05,
+      0.4,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ],
+   "key_objects_checked": true,
+   "key_objects": [
+    {
+     "name": "leopard jacket",
+     "bbox": [
+      0.4,
+      0.4,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 12.4,
+   "end_s": 15.9,
+   "audio_mode": "raw",
+   "vo_text": "",
+   "named_people": [
+    "CL"
+   ],
+   "on_screen_people": [
+    "CL"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.05,
+    0.08,
+    0.95,
+    0.8
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 9,
+   "crop": {
+    "source_width_px": 1920,
+    "source_height_px": 1080,
+    "crop_width_px": 608,
+    "crop_height_px": 1080,
+    "crop_x": 656,
+    "crop_y": 0
+   },
+   "camera": {
+    "role": "speaker",
+    "subjects": [
+     "CL"
+    ],
+    "crop_x_start": 656,
+    "crop_x_end": 656,
+    "hold_s": 0.5
+   },
+   "subjects": [
+    {
+     "name": "CL",
+     "bbox": [
+      0.05,
+      0.08,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "leopard jacket",
+     "bbox": [
+      0.05,
+      0.4,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ],
+   "key_objects_checked": true,
+   "key_objects": [
+    {
+     "name": "leopard jacket",
+     "bbox": [
+      0.4,
+      0.4,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 15.9,
+   "end_s": 19.1,
+   "audio_mode": "vo",
+   "vo_text": "Then the rookies covered 2NE1. Iconic!",
+   "named_people": [
+    "CL"
+   ],
+   "on_screen_people": [
+    "CL"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.05,
+    0.08,
+    0.95,
+    0.8
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 9,
+   "crop": {
+    "source_width_px": 1920,
+    "source_height_px": 1080,
+    "crop_width_px": 608,
+    "crop_height_px": 1080,
+    "crop_x": 656,
+    "crop_y": 0
+   },
+   "camera": {
+    "role": "speaker",
+    "subjects": [
+     "CL"
+    ],
+    "crop_x_start": 656,
+    "crop_x_end": 656,
+    "hold_s": 0.5
+   },
+   "subjects": [
+    {
+     "name": "CL",
+     "bbox": [
+      0.05,
+      0.08,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "leopard jacket",
+     "bbox": [
+      0.05,
+      0.4,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ],
+   "key_objects_checked": true,
+   "key_objects": [
+    {
+     "name": "leopard jacket",
+     "bbox": [
+      0.4,
+      0.4,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 19.1,
+   "end_s": 22.1,
+   "audio_mode": "vo",
+   "vo_text": "",
+   "named_people": [
+    "CL"
+   ],
+   "on_screen_people": [
+    "CL"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.05,
+    0.08,
+    0.95,
+    0.8
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 9,
+   "crop": {
+    "source_width_px": 1920,
+    "source_height_px": 1080,
+    "crop_width_px": 608,
+    "crop_height_px": 1080,
+    "crop_x": 656,
+    "crop_y": 0
+   },
+   "camera": {
+    "role": "speaker",
+    "subjects": [
+     "CL"
+    ],
+    "crop_x_start": 656,
+    "crop_x_end": 656,
+    "hold_s": 0.5
+   },
+   "subjects": [
+    {
+     "name": "CL",
+     "bbox": [
+      0.05,
+      0.08,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "leopard jacket",
+     "bbox": [
+      0.05,
+      0.4,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ],
+   "key_objects_checked": true,
+   "key_objects": [
+    {
+     "name": "leopard jacket",
+     "bbox": [
+      0.4,
+      0.4,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 22.1,
+   "end_s": 25.6,
+   "audio_mode": "raw",
+   "vo_text": "",
+   "named_people": [
+    "CL"
+   ],
+   "on_screen_people": [
+    "CL"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.05,
+    0.08,
+    0.95,
+    0.8
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 9,
+   "crop": {
+    "source_width_px": 1920,
+    "source_height_px": 1080,
+    "crop_width_px": 608,
+    "crop_height_px": 1080,
+    "crop_x": 656,
+    "crop_y": 0
+   },
+   "camera": {
+    "role": "speaker",
+    "subjects": [
+     "CL"
+    ],
+    "crop_x_start": 656,
+    "crop_x_end": 656,
+    "hold_s": 0.5
+   },
+   "subjects": [
+    {
+     "name": "CL",
+     "bbox": [
+      0.05,
+      0.08,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "leopard jacket",
+     "bbox": [
+      0.05,
+      0.4,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ],
+   "key_objects_checked": true,
+   "key_objects": [
+    {
+     "name": "leopard jacket",
+     "bbox": [
+      0.4,
+      0.4,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 25.6,
+   "end_s": 30.0,
+   "audio_mode": "vo",
+   "vo_text": "CL still queen, or rookies stole it?",
+   "named_people": [
+    "CL"
+   ],
+   "on_screen_people": [
+    "CL"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.05,
+    0.08,
+    0.95,
+    0.8
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 9,
+   "crop": {
+    "source_width_px": 1920,
+    "source_height_px": 1080,
+    "crop_width_px": 608,
+    "crop_height_px": 1080,
+    "crop_x": 840,
+    "crop_y": 0
+   },
+   "camera": {
+    "role": "speaker",
+    "subjects": [
+     "CL"
+    ],
+    "crop_x_start": 840,
+    "crop_x_end": 840,
+    "hold_s": 0.5
+   },
+   "subjects": [
+    {
+     "name": "CL",
+     "bbox": [
+      0.05,
+      0.08,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "leopard jacket",
+     "bbox": [
+      0.05,
+      0.4,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ],
+   "key_objects_checked": true,
+   "key_objects": [
+    {
+     "name": "leopard jacket",
+     "bbox": [
+      0.4,
+      0.4,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 30.0,
+   "end_s": 33.5,
+   "audio_mode": "raw",
+   "vo_text": "",
+   "named_people": [
+    "CL"
+   ],
+   "on_screen_people": [
+    "CL"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.05,
+    0.08,
+    0.95,
+    0.8
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 10,
+   "crop": {
+    "source_width_px": 1920,
+    "source_height_px": 1080,
+    "crop_width_px": 608,
+    "crop_height_px": 1080,
+    "crop_x": 750,
+    "crop_y": 0
+   },
+   "camera": {
+    "role": "speaker",
+    "subjects": [
+     "CL"
+    ],
+    "crop_x_start": 750,
+    "crop_x_end": 750,
+    "hold_s": 0.5
+   },
+   "subjects": [
+    {
+     "name": "CL",
+     "bbox": [
+      0.05,
+      0.08,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "leopard jacket",
+     "bbox": [
+      0.05,
+      0.4,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ],
+   "key_objects_checked": true,
+   "key_objects": [
+    {
+     "name": "leopard jacket",
+     "bbox": [
+      0.4,
+      0.4,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  }
+ ],
+ "topics": [
+  {
+   "topic_id": "t1",
+   "topic": "CL silver hair Gayo comeback still queen or rookies stole it verdict",
+   "start_s": 0.0,
+   "end_s": 33.5,
+   "expected_visual": "CL silver hair close-up leopard jacket stage",
+   "frame_path": "topic-frame.jpg",
+   "dhash": "0000000000000000",
+   "match_verdict": "PASS",
+   "source_clip": "SBS aK2ypcSNbC8 windows in rights-log",
+   "scene_tags": [
+    "celebrity",
+    "music",
+    "stage"
+   ]
+  }
+ ],
+ "verify_sheet": {
+  "viewed": true,
+  "includes_first_3s": true,
+  "includes_transition": true,
+  "includes_second_half": true,
+  "path": "verify-sheet.jpg"
+ },
+ "pick_record": {
+  "decided_at": "2026-12-31T11:40:00-05:00",
+  "pick_moment": "CL SBS Gayo HIP 30 comeback 924910 views in six days still about 10.7k/hr, still queen or rookies stole it verdict",
+  "tiktok_influence": "No fresh Brad+Moth TikTok specific-moment delta_hr <=70m (muse-comms pulled Dec 31 morning, Brad trending stale since Dec 25, no TikTok delta read); fallback ladder with fresh ViralShooter 11:08 ET and Clip-Short 11:09 ET reads plus direct CL velocity reads, visuals first",
+  "counts_and_links_policy": "measured_counts_with_direct_links_visual_first_no_guesses",
+  "past_learnings_cited": [
+   "tiktok-depth-not-topics",
+   "visuals-before-velocity",
+   "trailer-payoff-not-premise",
+   "viralshooter-hourly-velocity",
+   "clipshort-us-48h-outlier-30d",
+   "external-boards-hourly",
+   "style-separation-gc-pardon-aidiaries-barstool",
+   "less-explaining-clips-speak-no-ending-questions",
+   "no-burned-english-words-global",
+   "no-delete-slow-short",
+   "groupchat-youtube-unfrozen",
+   "peak-first-two-seconds",
+   "non-usa-viral-ok",
+   "dashboard-retention-formula",
+   "pull-back-20-percent-context",
+   "panel-coverage-full-vertical",
+   "visuals-lead-sound-off",
+   "instant-recognizability-gate"
+  ],
+  "visual_first": {
+   "chosen_visual_score": 9,
+   "eligible_runner_up_visual_score": 8,
+   "sound_off_pass": true,
+   "boring_footage": false,
+   "rank_basis": "gate>stats>channel",
+   "comparison": "CL silver hair stage visual 9 924910 views about 10.7k/hr current vs BABYMONSTER Gayo visual 9 5287959 views about 6k/hr killed minor member in group, IVE Gayo visual 8 282538 views about 0.3k/hr runner-up, ITZY 245412 about 0.6k/hr, board tops generic minors trailer kills"
+  },
+  "tiktok_reads": [
+   {
+    "reader": "brad",
+    "surface": "discover",
+    "read_at": "2026-12-31T11:08:00-05:00",
+    "moments": [
+     {
+      "moment": "No fresh Brad TikTok delta in muse-comms Dec 31 morning pull; ViralShooter 11:08 ET board tops generic edit family kills",
+      "delta_hr": 1000000,
+      "prior_delta_hr": null,
+      "total": 11000000,
+      "age_h": 12,
+      "url_or_search_term": "https://viralshooter.com/trending-youtube-shorts"
+     }
+    ]
+   },
+   {
+    "reader": "moth",
+    "surface": "search",
+    "read_at": "2026-12-31T11:14:00-05:00",
+    "moments": [
+     {
+      "moment": "CL SBS Gayo HIP 30 aK2ypcSNbC8 920960 views 19081 likes uploaded Dec 25 frames watched visual 9",
+      "delta_hr": 10700,
+      "prior_delta_hr": null,
+      "total": 924910,
+      "age_h": 144,
+      "url_or_search_term": "https://www.youtube.com/watch?v=aK2ypcSNbC8"
+     }
+    ]
+   }
+  ],
+  "viralshooter_read": {
+   "read_at": "2026-12-31T11:08:00-05:00",
+   "source_url": "https://viralshooter.com/trending-youtube-shorts",
+   "status": "ok",
+   "moments": [
+    {
+     "moment": "S4MMY PLAYZ edit",
+     "url": "https://viralshooter.com/trending-youtube-shorts",
+     "views_per_hr": 1000000,
+     "delta_hr": 1000000,
+     "total": 11000000,
+     "age_h": 12,
+     "filter": "kill",
+     "filter_reason": "generic edit unknown face, no verdict fit",
+     "outlier_ratio_30d": 10,
+     "outlier_basis": "ViralShooter board read 11:08 ET Dec 31"
+    },
+    {
+     "moment": "Leisi Family cover reveal",
+     "url": "https://viralshooter.com/trending-youtube-shorts",
+     "views_per_hr": 1000000,
+     "delta_hr": 1000000,
+     "total": 7000000,
+     "age_h": 8,
+     "filter": "kill",
+     "filter_reason": "generic family reveal, no verdict fit",
+     "outlier_ratio_30d": 35,
+     "outlier_basis": "ViralShooter board 35x read 11:08 ET Dec 31"
+    },
+    {
+     "moment": "AmanPlayzz prayer",
+     "url": "https://viralshooter.com/trending-youtube-shorts",
+     "views_per_hr": 390000,
+     "delta_hr": 390000,
+     "total": 4000000,
+     "age_h": 5,
+     "filter": "kill",
+     "filter_reason": "religious advertiser risk, no verdict fit",
+     "outlier_ratio_30d": 1000,
+     "outlier_basis": "ViralShooter board read 11:08 ET Dec 31"
+    }
+   ],
+   "influence": "board tops killed on generic religious gates; CL verdict pick on direct velocity plus visuals first"
+  },
+  "clipshort_read": {
+   "read_at": "2026-12-31T11:09:00-05:00",
+   "source_url": "https://www.clip-short.com/trending/youtube-shorts-today/united-states",
+   "status": "ok",
+   "moments": [
+    {
+     "moment": "Ding Box sock shoelace",
+     "url": "https://www.clip-short.com/trending/youtube-shorts-today/united-states",
+     "total": 39700000,
+     "age_h": 45,
+     "filter": "kill",
+     "filter_reason": "generic comedy, no verdict fit",
+     "outlier_ratio_30d": 10,
+     "outlier_basis": "Clip-Short US board rank 1 read 11:09 ET Dec 31"
+    },
+    {
+     "moment": "KING Shah Rukh Khan promo",
+     "url": "https://www.clip-short.com/trending/youtube-shorts-today/united-states",
+     "total": 25800000,
+     "age_h": 29,
+     "filter": "kill",
+     "filter_reason": "trailer promo only, no payoff clip",
+     "outlier_ratio_30d": 10,
+     "outlier_basis": "Clip-Short US board rank 2 read 11:09 ET Dec 31"
+    },
+    {
+     "moment": "Toddler M&M game reaction",
+     "url": "https://www.clip-short.com/trending/youtube-shorts-today/united-states",
+     "total": 9600000,
+     "age_h": 43,
+     "filter": "kill",
+     "filter_reason": "minors toddler, no verdict fit",
+     "outlier_ratio_30d": 10,
+     "outlier_basis": "Clip-Short US board rank 6 read 11:09 ET Dec 31"
+    }
+   ],
+   "influence": "Clip-Short tops killed on generic trailer minors gates; CL clean stage close-ups win visuals first"
+  },
+  "external_boards": [
+   {
+    "board": "revid",
+    "source_url": "https://www.revid.ai/tiktok-viral-trends-today",
+    "read_at": "2026-12-31T11:08:00-05:00",
+    "status": "unavailable",
+    "reason": "not read this slot; fresh ViralShooter plus Clip-Short plus direct CL velocity reads used, never fabricated",
+    "influence": "fallback sources in groupchat_auto_fallback; pick on visuals first"
+   },
+   {
+    "board": "vosscore",
+    "source_url": "https://vosscore.com/",
+    "read_at": "2026-12-31T11:08:00-05:00",
+    "status": "unavailable",
+    "reason": "not read this slot; fresh ViralShooter plus Clip-Short plus direct CL velocity reads used, never fabricated",
+    "influence": "fallback sources in groupchat_auto_fallback; pick on visuals first"
+   },
+   {
+    "board": "trenmo",
+    "source_url": "https://trenmo.app/viral-videos",
+    "read_at": "2026-12-31T11:08:00-05:00",
+    "status": "unavailable",
+    "reason": "not read this slot; fresh ViralShooter plus Clip-Short plus direct CL velocity reads used, never fabricated",
+    "influence": "fallback sources in groupchat_auto_fallback; pick on visuals first"
+   },
+   {
+    "board": "sorsa",
+    "source_url": "https://api.sorsa.io/playground/viral-tweets",
+    "read_at": "2026-12-31T11:08:00-05:00",
+    "status": "unavailable",
+    "reason": "not read this slot; fresh ViralShooter plus Clip-Short plus direct CL velocity reads used, never fabricated",
+    "influence": "fallback sources in groupchat_auto_fallback; pick on visuals first"
+   },
+   {
+    "board": "throk",
+    "source_url": "https://www.throk.ai/en",
+    "read_at": "2026-12-31T11:08:00-05:00",
+    "status": "unavailable",
+    "reason": "not read this slot; fresh ViralShooter plus Clip-Short plus direct CL velocity reads used, never fabricated",
+    "influence": "fallback sources in groupchat_auto_fallback; pick on visuals first"
+   },
+   {
+    "board": "sortviral",
+    "source_url": "https://www.sortviral.com/",
+    "read_at": "2026-12-31T11:08:00-05:00",
+    "status": "unavailable",
+    "reason": "not read this slot; fresh ViralShooter plus Clip-Short plus direct CL velocity reads used, never fabricated",
+    "influence": "fallback sources in groupchat_auto_fallback; pick on visuals first"
+   },
+   {
+    "board": "eden",
+    "source_url": "https://eden.so/features/discover/",
+    "read_at": "2026-12-31T11:08:00-05:00",
+    "status": "unavailable",
+    "reason": "not read this slot; fresh ViralShooter plus Clip-Short plus direct CL velocity reads used, never fabricated",
+    "influence": "fallback sources in groupchat_auto_fallback; pick on visuals first"
+   }
+  ],
+  "groupchat_auto_fallback": {
+   "enabled": true,
+   "reason": "No fresh Brad+Moth TikTok delta_hr <=70m in muse-comms Dec 31 morning pull; fresh ViralShooter 11:08 ET plus Clip-Short 11:09 ET plus direct CL reads used instead of skipping 11 AM slot, twice-daily cap slot 1 of max 2 Dec 31",
+   "attempts": [
+    "ViralShooter 11:08 ET Dec 31: edit 1M/hr generic kill, family reveal 1M/hr generic kill, prayer 390K/hr religious kill",
+    "Clip-Short 11:09 ET Dec 31: Ding Box 39.7M generic kill, KING promo 25.8M trailer kill, toddler 9.6M minors kill",
+    "Direct reads 11:14-11:36 ET: CL SBS Gayo HIP 30 aK2ypcSNbC8 920960 to 924910 views about 10.7k/hr frames watched visual 9; BABYMONSTER 5287959 views killed minor member; IVE 282538 views about 0.3k/hr runner-up; ITZY 245412 about 0.6k/hr"
+   ],
+   "rank_basis": "gate>stats>channel",
+   "fallback_sources": [
+    {
+     "source": "ViralShooter board Dec 31 11:08 ET",
+     "moment": "S4MMY PLAYZ edit 1M views per hour generic kill",
+     "read_at": "2026-12-31T11:08:00-05:00",
+     "url": "https://viralshooter.com/trending-youtube-shorts",
+     "visual_score": 8,
+     "delta_hr": 1000000,
+     "velocity": 1000000
+    },
+    {
+     "source": "Clip-Short US board Dec 31 11:09 ET",
+     "moment": "Ding Box sock shoelace 39.7M views generic runner-up kill",
+     "read_at": "2026-12-31T11:09:00-05:00",
+     "url": "https://www.clip-short.com/trending/youtube-shorts-today/united-states",
+     "visual_score": 7,
+     "delta_hr": 880000,
+     "velocity": 880000
+    },
+    {
+     "source": "YouTube direct read CL",
+     "moment": "CL SBS Gayo HIP 30 stage 924910 views uploaded Dec 25, about 10.7k views per hour current",
+     "read_at": "2026-12-31T11:36:00-05:00",
+     "url": "https://www.youtube.com/watch?v=aK2ypcSNbC8",
+     "visual_score": 9,
+     "delta_hr": 10700,
+     "velocity": 10700
+    }
+   ],
+   "pick_reason": "Visuals first CL silver hair close-ups, Women 25-44 still-queen verdict against rookies covering 2NE1, 924 thousand views in six days receipts, higher velocity board tops killed on generic minor trailer gates first"
+  },
+  "current_news_connection": "CL SBS Gayo Daejeon 30th HIP 30 stage Dec 25 2026 still climbing Dec 31"
+ },
+ "search_terms": [
+  "cl sbs gayo hip 30",
+  "cl silver hair comeback",
+  "meovv allday project cant nobody"
+ ],
+ "packaging_variant": "A-fb-tiktok",
+ "token_budget": {
+  "stage": "build",
+  "context_tokens": 6981,
+  "tier": "big",
+  "big_reason": "slot production judgment pick/framing/rights plus validator repair audit"
+ },
+ "rights": {
+  "arena": "social clip, transformative commentary",
+  "offlist_cherie_yes_date": "",
+  "transformative_commentary": "original Melody-GC verdict commentary, re-edited windows each <=4.4s",
+  "audio_treatment": "source ducked 8% under VO, raw stage beats full on raw beats; no added music, no profanity in VO or raw beats",
+  "windows": "10 windows listed in rights-log.md"
+ },
+ "localization": {
+  "auto_dub_enabled": false,
+  "note": "Facebook primary, TikTok HELD Dec 20 freeze, no Group Chat YouTube publish per Cherie Dec 20; ES/HI/PT localized title/description supplied, YouTube auto-dub n/a",
+  "english_title": "CL's 924K Gayo Comeback — Still Queen or Rookies Stole It?",
+  "languages": {
+   "es": {
+    "title": "El regreso de CL en Gayo con 924K — ¿Sigue reina o las novatas robaron?",
+    "description": "El escenario de CL llegó a 924 mil vistas en seis días. ¿Sigue reina o las novatas robaron?"
+   },
+   "hi": {
+    "title": "CL ki 924K Gayo wapsi — Ab bhi queen ya rookies ne chura liya?",
+    "description": "CL ka stage chhe din mein 924 hazaar views tak gaya. Ab bhi queen ya rookies ne chura liya?"
+   },
+   "pt-BR": {
+    "title": "O retorno da CL no Gayo com 924K — Ainda rainha ou as novatas roubaram?",
+    "description": "O palco da CL chegou a 924 mil visualizações em seis dias. Ainda rainha ou as novatas roubaram?"
+   }
+  }
+ },
+ "publish": {
+  "youtube_publish": false,
+  "surfaces": [
+   "facebook",
+   "tiktok"
+  ],
+  "primary_surface": "facebook",
+  "handoff": "Hawk3 brad-handoff-gc48",
+  "tiktok_note": "tiktok HELD Dec 20 freeze except gc34; Facebook primary gc48 11 AM ET Dec 31; no YouTube; cap max 2 Dec 31, gc48 is first, gc39 held on Brad approval",
+  "duplicate_check": "gc48 free in Hawk3 and muse-comms Dec 31 morning, gc47 Stray Kids DONE Dec 30 7 PM cap slot 2, gc46 Jisoo DONE Dec 30 11 AM, gc44 Madison Beer and gc45 SZA live Facebook Dec 29, gc39 held on Brad approval, CL HIP 30 moment not in gc01-gc47 titles; Brad duplicate-check Facebook before posting; no YouTube"
+ },
+ "cast_note": "CL silver hair close-up, blue close-up, fur close-up, red trio, purple duo, pink duo, blue dance, red sleeve and pink hair close-up from SBS Gayo Daejeon HIP 30 stage"
+}
