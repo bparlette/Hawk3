@@ -1,0 +1,32 @@
+{
+ "master_sha256": "90761876fa86c41592ae1f4835eed21a59831ce618cdb276f46cca764fc894d9",
+ "model": "small",
+ "window_s": 3.5,
+ "words": [
+  {
+   "word": "Leather,",
+   "start": 0.0,
+   "end": 0.72
+  },
+  {
+   "word": "red",
+   "start": 0.92,
+   "end": 1.3
+  },
+  {
+   "word": "lights,",
+   "start": 1.3,
+   "end": 1.7
+  },
+  {
+   "word": "stray",
+   "start": 2.26,
+   "end": 2.68
+  },
+  {
+   "word": "kids?",
+   "start": 2.68,
+   "end": 3.0
+  }
+ ]
+}
