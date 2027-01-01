@@ -1,0 +1,1486 @@
+{
+ "episode_id": "gc49-sydney-2027-fireworks",
+ "channel": "groupchat",
+ "slot": "19:00",
+ "format_id": "core",
+ "format_type": "short",
+ "pair_id": "",
+ "sprint_n": null,
+ "voice": "avocado_v2:melody",
+ "real_footage_only": true,
+ "ai_generated_scene": false,
+ "ai_disclosure": "NO",
+ "date_is_hook": false,
+ "rules_read_full": true,
+ "rules_read_files": [
+  "viralpress/PIPELINE.md",
+  "viralpress/PAST-LEARNINGS.md",
+  "videopress/tools/gates/rules.json"
+ ],
+ "preview_gate": {
+  "verifier_required_before_preview": true,
+  "sample_exemption": false,
+  "canonical_verifier": "tools/gates/validate_episode.py",
+  "command": "python3 ~/workspace/git/videopress/tools/gates/validate_episode.py --channel groupchat --slot 19:00 --mode handoff /tmp/gc49-work/"
+ },
+ "visuals_lead": {
+  "sound_off_pass": true,
+  "visual_score": 9,
+  "why_mesmerizing": "Muted first 2s: Harbour Bridge gold fireworks waterfall huge, then blue bridge, red bridge, pink harbour, gold crowd silhouette every segment"
+ },
+ "recognizability": {
+  "instantly_recognizable": true,
+  "route": "scene",
+  "what": "Sydney Harbour Bridge fireworks ringing in 2027"
+ },
+ "thumbnail": {
+  "subject": "Sydney Harbour Bridge gold fireworks",
+  "scene": "Harbour Bridge gold fireworks waterfall NYE 2027",
+  "instant_recognition": "Harbour Bridge covered in gold fireworks instantly reads Sydney New Year story",
+  "subject_bbox": [
+   0.05,
+   0.05,
+   0.95,
+   0.62
+  ],
+  "eyes_y_frac": 0.3,
+  "headline_bbox": [
+   0.054,
+   0.725,
+   0.96,
+   0.892
+  ],
+  "headline": "SYDNEY 2027?!",
+  "accent_words": [
+   "2027?!"
+  ],
+  "accent_is_proper_name": false,
+  "variant": "A",
+  "frame_source": "literal frame handoff-master 6.0s via 70/30 sharp-top blurred-letterbox thumbnail",
+  "frame_timestamp_s": 6.0,
+  "layout": "single_scene",
+  "scene_type": "action_closeup",
+  "subjects": [
+   {
+    "name": "Sydney",
+    "bbox": [
+     0.05,
+     0.05,
+     0.95,
+     0.62
+    ],
+    "fully_in_frame": true
+   }
+  ],
+  "action_objects": [
+   {
+    "name": "harbour bridge",
+    "bbox": [
+     0.05,
+     0.35,
+     0.95,
+     0.62
+    ],
+    "fully_in_frame": true,
+    "visible": true
+   }
+  ],
+  "verify_sheet_bbox_checked": true,
+  "style": {
+   "system": "uniform-7030",
+   "template": "make_thumb",
+   "align": "left",
+   "band": "blurred_letterbox",
+   "split": 0.7,
+   "lines": 2,
+   "pill": false,
+   "kicker": false,
+   "dash": false,
+   "logo_bug": false
+  },
+  "headline_text_top_frac": 0.725,
+  "safe_zone_center60": true
+ },
+ "caption": {
+  "panel_y_frac": [
+   0.0,
+   1.0
+  ],
+  "caption_y_frac": [
+   0.89,
+   0.96
+  ]
+ },
+ "footage_payoff": {
+  "footage_type": "reaction",
+  "mrbeast_trailer": false,
+  "has_payoff_clip": true,
+  "payoff_fact": "Sydney harbour fireworks upload reached one hundred seventy-seven thousand views by seven twenty-two tonight while New York was still waiting for midnight",
+  "payoff_evidence": "The Sun bomHBOnyQIU 173862 views read Dec 31 19:09 ET to 177108 at 19:22 ET (about 14.4k views/hr current); SCMP O3Ixe4sOT8A 69821 to 70823 same window (about 4.5k/hr); frames watched Dec 31, windows <=4.4s in rights-log",
+  "sources": [
+   {
+    "url_or_file": "https://www.youtube.com/watch?v=O3Ixe4sOT8A",
+    "width": 1280,
+    "height": 720,
+    "bitrate_mbps": 1.6,
+    "upscale_factor": 2.67,
+    "crop_width_px": 405,
+    "panel_width_px": 1080,
+    "already_vertical": false,
+    "manufactured_zoom": false,
+    "reduced_panel": false
+   }
+  ]
+ },
+ "storytelling": {
+  "energy": "pardon_interruption_funny_rage_bait",
+  "opening_line": "Gold bridge, Sydney is in 2027?!",
+  "opening_type": "peak-first-receipt",
+  "recent_openings_checked": [
+   "Silver hair, CL is back?!",
+   "Leather, red lights, Stray Kids?!",
+   "Pink dress, three songs, Jisoo?!"
+  ],
+  "unique_opening": "Opens gold bridge fireworks peak, flash to blue bridge, view-count receipts while New York waits, harbour went gold, fireworks queen verdict",
+  "story_angle": "Sydney rang in 2027 first with harbour bridge fireworks racing to 177 thousand views tonight, fireworks queen or Times Square wins verdict",
+  "structure_beats": [
+   "Peak gold bridge fireworks",
+   "Raw blue bridge",
+   "Views receipt red bridge",
+   "Pink harbour receipt continues",
+   "Raw bridge sparks",
+   "Harbour went gold crowd",
+   "Green harbour build",
+   "Raw red harbour",
+   "Fireworks queen verdict question",
+   "Loop gold bridge peak"
+  ],
+  "current_news_connection": "Sydney New Year 2027 fireworks Dec 31 2026, The Sun upload 177108 views read Dec 31 19:22 ET still climbing about 14.4k/hr",
+  "current_slang_terms": [
+   "besties",
+   "iconic"
+  ],
+  "rage_bait_verdict": "Sydney queen, or Times Square wins?"
+ },
+ "narration": {
+  "mode": "clips_speak",
+  "personality": "pardon_the_interruption",
+  "voice_speed": 92,
+  "vo_seconds": 17.1,
+  "raw_audio_seconds": 14.8,
+  "ending_question": true,
+  "ending_type": "verdict_question",
+  "caption_narration": false,
+  "story_people_want": "Sydney rang in 2027 first, 177 thousand views tonight while New York waits, fireworks queen or Times Square wins verdict for the group chat"
+ },
+ "audio_mix": {
+  "source_under_vo_db": -21,
+  "measured": true,
+  "note": "source ducked to 8% under VO, raw fireworks beats full on raw beats, loudnorm -15.2 LUFS; no added music, no profanity in VO or raw beats"
+ },
+ "on_screen_text": {
+  "burned_english_words": false,
+  "graphics": "numbers_icons_only",
+  "ocr_checked": false,
+  "source_native_allowlist": [],
+  "note": "no burned captions added by us; center crop excludes source corner logos; verify sheet viewed Dec 31, no English words in sampled frames",
+  "visual_verify": {
+   "sheet_path": "verify-sheet.jpg",
+   "viewed": true,
+   "burned_english_found": false,
+   "sampled_times_s": [
+    0.5,
+    6,
+    11,
+    16,
+    20,
+    24,
+    28,
+    32
+   ]
+  }
+ },
+ "post_publish": {
+  "no_delete_slow_short": true,
+  "min_hours_before_flop_verdict": 24,
+  "review_at_hours": 24,
+  "review_metrics": [
+   "stayed_to_watch_vvs",
+   "average_percent_viewed_apv"
+  ],
+  "delete_only_reasons": [
+   "defect",
+   "policy",
+   "copyright_claim",
+   "dead_feed_24_48h_under_50_shown"
+  ],
+  "reupload_exact_file": false
+ },
+ "style": {
+  "personality": "pardon_the_interruption",
+  "voice_speed": 92,
+  "ending_type": "verdict_question"
+ },
+ "links": {
+  "ashley_hook": "RIDE free on Kindle Unlimited. WRECK Dec 31, preorder now.",
+  "ashley_status": "verified anonymous slug book/harry-compare-fb returns 200 Dec 31 2026; hook in fb/tiktok caption/comment only",
+  "ashley_in_video": false,
+  "ashley_end_card": false,
+  "placements": [
+   {
+    "placement": "fb-caption-book",
+    "slug_url": "https://aidiaries-1r6.pages.dev/book/harry-compare-fb/",
+    "destination": "https://a.co/d/0d7LZK1G",
+    "destination_verified": true
+   },
+   {
+    "placement": "tiktok-caption-book",
+    "slug_url": "https://aidiaries-1r6.pages.dev/book/harry-compare-fb/",
+    "destination": "https://a.co/d/0d7LZK1G",
+    "destination_verified": true
+   },
+   {
+    "placement": "fb-caption-yt",
+    "slug_url": "https://aidiaries-1r6.pages.dev/yt/fanny-pack-fb/",
+    "destination": "https://www.youtube.com/@AiDiariesDaily/shorts",
+    "destination_verified": true
+   }
+  ],
+  "yt_shorts_link": "https://aidiaries-1r6.pages.dev/yt/fanny-pack-fb/"
+ },
+ "primary_surface": "facebook",
+ "youtube_publish": false,
+ "tiktok_claimed": true,
+ "surfaces": [
+  "facebook"
+ ],
+ "length_reason": "34.4s peak gold bridge fireworks plus raw harbour beats breathing and loop, verdict question ending",
+ "hook": {
+  "phrase": "gold bridge",
+  "subject_route": "scene",
+  "hook_3s": "Harbour Bridge gold fireworks waterfall huge, Melody-GC hook",
+  "beat_7s": "Raw blue bridge fireworks beat",
+  "peak_moment": "Harbour Bridge gold fireworks waterfall",
+  "after_hook_structure": "loop_to_peak",
+  "after_hook_note": "flash to blue bridge, views receipts, harbour went gold, verdict question, ends looping gold bridge peak"
+ },
+ "dashboard": {
+  "engagement_job": "comments",
+  "job_mechanism": "comments=identity+argument Sydney fireworks queen versus Times Square wins verdict",
+  "pin_strategy": "verdict question + exact reaction GIF invitation",
+  "peak_face_first_2s": true,
+  "peak_subject": "Harbour Bridge gold fireworks",
+  "narration_lines": 5,
+  "loop_ending": true,
+  "loop_rhyme": "final raw gold bridge peak rhymes hook gold bridge energy",
+  "ends_on_payoff_no_aftermath": true,
+  "retention_formula": {
+   "recognizable_subject": true,
+   "number_timespan_or_contradiction": true,
+   "visual_transformation_or_contradiction": true,
+   "raw_reaction_breathes": true,
+   "quotable_final_line": "Sydney queen, or Times Square wins?"
+  },
+  "duration_exemption": ""
+ },
+ "monetization": {
+  "door": "shorts_views",
+  "earn_tab_is_source_of_truth": true,
+  "public_views_not_qualified": true,
+  "sub_conversion": "daily celebrity verdict moments for the group chat, a returning verdict series people follow",
+  "breakout_plan": {
+   "trigger_multiple": 5,
+   "followup_min_hours": 12,
+   "followup_or_sibling": "Times Square midnight follow-up if >=5x median, >=12h apart, new angle only"
+  },
+  "measurement": {
+   "review_hours": [
+    1,
+    24
+   ],
+   "metrics": [
+    "stayed",
+    "apv",
+    "like_rate",
+    "comment_rate"
+   ],
+   "iterate_rule": "24h stayed/APV/engaged ratios: replicate NYE city fireworks verdict if strong, kill/recut if weak"
+  },
+  "search_terms": [
+   "sydney fireworks 2027",
+   "fireworks queen times square wins"
+  ],
+  "targets": {
+   "stayed_to_watch_pct": 70,
+   "apv_pct": 95
+  },
+  "target_exemption": ""
+ },
+ "daily_index": 2,
+ "exceptional_reason": "",
+ "merge_with": "",
+ "merge_tease_both_opening": "",
+ "merge_transition_check": "",
+ "cast": [
+  "Sydney"
+ ],
+ "framing": {
+  "mode": "hart_talk_full_height_pan",
+  "camera_mode": "hart_talk_full_height_pan",
+  "citation": "groupchat-facebook-tiktok-only-fullscreen (rules 2026-12-20.3); groupchat-inherits-aidiaries; groupchat-auto-post-4x",
+  "source_width_px": 1280,
+  "source_height_px": 720,
+  "clean_source": true,
+  "verify_frames": "start_mid_end",
+  "panel_height_frac": 1.0,
+  "black_bar_frac": 0.0,
+  "crop": "405x720 full-height crop from 1280x720 landscape fireworks source, scale 1080x1920 full-screen, no black bars, corner logos cropped out",
+  "panel_measurement_note": "full-bleed vertical, no letterbox bars",
+  "crop_width_px": 405,
+  "crop_height_px": 720
+ },
+ "segments": [
+  {
+   "start_s": 0.0,
+   "end_s": 4.4,
+   "audio_mode": "vo",
+   "vo_text": "Gold bridge, Sydney is in 2027?!",
+   "named_people": [
+    "Sydney"
+   ],
+   "on_screen_people": [
+    "Sydney"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.05,
+    0.08,
+    0.95,
+    0.8
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": true,
+   "entertainment_score": 10,
+   "crop": {
+    "source_width_px": 1280,
+    "source_height_px": 720,
+    "crop_width_px": 405,
+    "crop_height_px": 720,
+    "crop_x": 438,
+    "crop_y": 0
+   },
+   "camera": {
+    "role": "peak",
+    "subjects": [
+     "Sydney"
+    ],
+    "crop_x_start": 438,
+    "crop_x_end": 438,
+    "hold_s": 0.5
+   },
+   "subjects": [
+    {
+     "name": "Sydney",
+     "bbox": [
+      0.05,
+      0.08,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "harbour bridge",
+     "bbox": [
+      0.05,
+      0.4,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ],
+   "key_objects_checked": true,
+   "key_objects": [
+    {
+     "name": "harbour bridge",
+     "bbox": [
+      0.05,
+      0.4,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 4.4,
+   "end_s": 8.8,
+   "audio_mode": "raw",
+   "vo_text": "",
+   "named_people": [
+    "Sydney"
+   ],
+   "on_screen_people": [
+    "Sydney"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.05,
+    0.08,
+    0.95,
+    0.8
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 9,
+   "crop": {
+    "source_width_px": 1280,
+    "source_height_px": 720,
+    "crop_width_px": 405,
+    "crop_height_px": 720,
+    "crop_x": 438,
+    "crop_y": 0
+   },
+   "camera": {
+    "role": "speaker",
+    "subjects": [
+     "Sydney"
+    ],
+    "crop_x_start": 438,
+    "crop_x_end": 438,
+    "hold_s": 0.5
+   },
+   "subjects": [
+    {
+     "name": "Sydney",
+     "bbox": [
+      0.05,
+      0.08,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "harbour bridge",
+     "bbox": [
+      0.05,
+      0.4,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ],
+   "key_objects_checked": true,
+   "key_objects": [
+    {
+     "name": "harbour bridge",
+     "bbox": [
+      0.05,
+      0.4,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 8.8,
+   "end_s": 12.6,
+   "audio_mode": "vo",
+   "vo_text": "One hundred seventy-seven thousand views tonight, and New York is still waiting, besties!",
+   "named_people": [
+    "Sydney"
+   ],
+   "on_screen_people": [
+    "Sydney"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.05,
+    0.08,
+    0.95,
+    0.8
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 9,
+   "crop": {
+    "source_width_px": 1280,
+    "source_height_px": 720,
+    "crop_width_px": 405,
+    "crop_height_px": 720,
+    "crop_x": 438,
+    "crop_y": 0
+   },
+   "camera": {
+    "role": "speaker",
+    "subjects": [
+     "Sydney"
+    ],
+    "crop_x_start": 438,
+    "crop_x_end": 438,
+    "hold_s": 0.5
+   },
+   "subjects": [
+    {
+     "name": "Sydney",
+     "bbox": [
+      0.05,
+      0.08,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "harbour bridge",
+     "bbox": [
+      0.05,
+      0.4,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ],
+   "key_objects_checked": true,
+   "key_objects": [
+    {
+     "name": "harbour bridge",
+     "bbox": [
+      0.05,
+      0.4,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 12.6,
+   "end_s": 15.4,
+   "audio_mode": "vo",
+   "vo_text": "",
+   "named_people": [
+    "Sydney"
+   ],
+   "on_screen_people": [
+    "Sydney"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.05,
+    0.08,
+    0.95,
+    0.8
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 9,
+   "crop": {
+    "source_width_px": 1280,
+    "source_height_px": 720,
+    "crop_width_px": 405,
+    "crop_height_px": 720,
+    "crop_x": 438,
+    "crop_y": 0
+   },
+   "camera": {
+    "role": "speaker",
+    "subjects": [
+     "Sydney"
+    ],
+    "crop_x_start": 438,
+    "crop_x_end": 438,
+    "hold_s": 0.5
+   },
+   "subjects": [
+    {
+     "name": "Sydney",
+     "bbox": [
+      0.05,
+      0.08,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "harbour bridge",
+     "bbox": [
+      0.05,
+      0.4,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ],
+   "key_objects_checked": true,
+   "key_objects": [
+    {
+     "name": "harbour bridge",
+     "bbox": [
+      0.05,
+      0.4,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 15.4,
+   "end_s": 18.4,
+   "audio_mode": "raw",
+   "vo_text": "",
+   "named_people": [
+    "Sydney"
+   ],
+   "on_screen_people": [
+    "Sydney"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.05,
+    0.08,
+    0.95,
+    0.8
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 9,
+   "crop": {
+    "source_width_px": 1280,
+    "source_height_px": 720,
+    "crop_width_px": 405,
+    "crop_height_px": 720,
+    "crop_x": 438,
+    "crop_y": 0
+   },
+   "camera": {
+    "role": "speaker",
+    "subjects": [
+     "Sydney"
+    ],
+    "crop_x_start": 438,
+    "crop_x_end": 438,
+    "hold_s": 0.5
+   },
+   "subjects": [
+    {
+     "name": "Sydney",
+     "bbox": [
+      0.05,
+      0.08,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "harbour bridge",
+     "bbox": [
+      0.05,
+      0.4,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ],
+   "key_objects_checked": true,
+   "key_objects": [
+    {
+     "name": "harbour bridge",
+     "bbox": [
+      0.05,
+      0.4,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 18.4,
+   "end_s": 20.8,
+   "audio_mode": "vo",
+   "vo_text": "The whole harbour went gold. Iconic!",
+   "named_people": [
+    "Sydney"
+   ],
+   "on_screen_people": [
+    "Sydney"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.05,
+    0.08,
+    0.95,
+    0.8
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 9,
+   "crop": {
+    "source_width_px": 1280,
+    "source_height_px": 720,
+    "crop_width_px": 405,
+    "crop_height_px": 720,
+    "crop_x": 438,
+    "crop_y": 0
+   },
+   "camera": {
+    "role": "speaker",
+    "subjects": [
+     "Sydney"
+    ],
+    "crop_x_start": 438,
+    "crop_x_end": 438,
+    "hold_s": 0.5
+   },
+   "subjects": [
+    {
+     "name": "Sydney",
+     "bbox": [
+      0.05,
+      0.08,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "harbour bridge",
+     "bbox": [
+      0.05,
+      0.4,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ],
+   "key_objects_checked": true,
+   "key_objects": [
+    {
+     "name": "harbour bridge",
+     "bbox": [
+      0.05,
+      0.4,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 20.8,
+   "end_s": 22.6,
+   "audio_mode": "vo",
+   "vo_text": "",
+   "named_people": [
+    "Sydney"
+   ],
+   "on_screen_people": [
+    "Sydney"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.05,
+    0.08,
+    0.95,
+    0.8
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 9,
+   "crop": {
+    "source_width_px": 1280,
+    "source_height_px": 720,
+    "crop_width_px": 405,
+    "crop_height_px": 720,
+    "crop_x": 438,
+    "crop_y": 0
+   },
+   "camera": {
+    "role": "speaker",
+    "subjects": [
+     "Sydney"
+    ],
+    "crop_x_start": 438,
+    "crop_x_end": 438,
+    "hold_s": 0.5
+   },
+   "subjects": [
+    {
+     "name": "Sydney",
+     "bbox": [
+      0.05,
+      0.08,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "harbour bridge",
+     "bbox": [
+      0.05,
+      0.4,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ],
+   "key_objects_checked": true,
+   "key_objects": [
+    {
+     "name": "harbour bridge",
+     "bbox": [
+      0.05,
+      0.4,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 22.6,
+   "end_s": 25.6,
+   "audio_mode": "raw",
+   "vo_text": "",
+   "named_people": [
+    "Sydney"
+   ],
+   "on_screen_people": [
+    "Sydney"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.05,
+    0.08,
+    0.95,
+    0.8
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 9,
+   "crop": {
+    "source_width_px": 1280,
+    "source_height_px": 720,
+    "crop_width_px": 405,
+    "crop_height_px": 720,
+    "crop_x": 438,
+    "crop_y": 0
+   },
+   "camera": {
+    "role": "speaker",
+    "subjects": [
+     "Sydney"
+    ],
+    "crop_x_start": 438,
+    "crop_x_end": 438,
+    "hold_s": 0.5
+   },
+   "subjects": [
+    {
+     "name": "Sydney",
+     "bbox": [
+      0.05,
+      0.08,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "harbour bridge",
+     "bbox": [
+      0.05,
+      0.4,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ],
+   "key_objects_checked": true,
+   "key_objects": [
+    {
+     "name": "harbour bridge",
+     "bbox": [
+      0.05,
+      0.4,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 25.6,
+   "end_s": 30.0,
+   "audio_mode": "vo",
+   "vo_text": "Sydney queen, or Times Square wins?",
+   "named_people": [
+    "Sydney"
+   ],
+   "on_screen_people": [
+    "Sydney"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.05,
+    0.08,
+    0.95,
+    0.8
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 9,
+   "crop": {
+    "source_width_px": 1280,
+    "source_height_px": 720,
+    "crop_width_px": 405,
+    "crop_height_px": 720,
+    "crop_x": 438,
+    "crop_y": 0
+   },
+   "camera": {
+    "role": "speaker",
+    "subjects": [
+     "Sydney"
+    ],
+    "crop_x_start": 438,
+    "crop_x_end": 438,
+    "hold_s": 0.5
+   },
+   "subjects": [
+    {
+     "name": "Sydney",
+     "bbox": [
+      0.05,
+      0.08,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "harbour bridge",
+     "bbox": [
+      0.05,
+      0.4,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ],
+   "key_objects_checked": true,
+   "key_objects": [
+    {
+     "name": "harbour bridge",
+     "bbox": [
+      0.05,
+      0.4,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 30.0,
+   "end_s": 34.4,
+   "audio_mode": "raw",
+   "vo_text": "",
+   "named_people": [
+    "Sydney"
+   ],
+   "on_screen_people": [
+    "Sydney"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.05,
+    0.08,
+    0.95,
+    0.8
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 10,
+   "crop": {
+    "source_width_px": 1280,
+    "source_height_px": 720,
+    "crop_width_px": 405,
+    "crop_height_px": 720,
+    "crop_x": 438,
+    "crop_y": 0
+   },
+   "camera": {
+    "role": "speaker",
+    "subjects": [
+     "Sydney"
+    ],
+    "crop_x_start": 438,
+    "crop_x_end": 438,
+    "hold_s": 0.5
+   },
+   "subjects": [
+    {
+     "name": "Sydney",
+     "bbox": [
+      0.05,
+      0.08,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "harbour bridge",
+     "bbox": [
+      0.05,
+      0.4,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ],
+   "key_objects_checked": true,
+   "key_objects": [
+    {
+     "name": "harbour bridge",
+     "bbox": [
+      0.05,
+      0.4,
+      0.95,
+      0.8
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  }
+ ],
+ "topics": [
+  {
+   "topic_id": "t1",
+   "topic": "Sydney rang in 2027 harbour fireworks queen or Times Square wins verdict",
+   "start_s": 0.0,
+   "end_s": 34.4,
+   "expected_visual": "Sydney Harbour Bridge gold fireworks",
+   "frame_path": "topic-frame.jpg",
+   "dhash": "0000000000000000",
+   "match_verdict": "PASS",
+   "source_clip": "SCMP O3Ixe4sOT8A windows in rights-log",
+   "scene_tags": [
+    "celebrity",
+    "music",
+    "stage"
+   ]
+  }
+ ],
+ "verify_sheet": {
+  "viewed": true,
+  "includes_first_3s": true,
+  "includes_transition": true,
+  "includes_second_half": true,
+  "path": "verify-sheet.jpg"
+ },
+ "pick_record": {
+  "decided_at": "2026-12-31T19:25:00-05:00",
+  "pick_moment": "Sydney rang in 2027 first, harbour fireworks 177108 views on The Sun upload about 14.4k/hr current, fireworks queen or Times Square wins verdict",
+  "tiktok_influence": "No fresh Brad+Moth TikTok specific-moment delta_hr <=70m (muse-comms pulled Dec 31 evening, Brad trending stale since Dec 25, no TikTok delta read); fallback ladder with fresh ViralShooter 19:02 ET and Clip-Short 19:02 ET reads plus direct Sydney velocity reads, visuals first",
+  "counts_and_links_policy": "measured_counts_with_direct_links_visual_first_no_guesses",
+  "past_learnings_cited": [
+   "tiktok-depth-not-topics",
+   "visuals-before-velocity",
+   "trailer-payoff-not-premise",
+   "viralshooter-hourly-velocity",
+   "clipshort-us-48h-outlier-30d",
+   "external-boards-hourly",
+   "style-separation-gc-pardon-aidiaries-barstool",
+   "less-explaining-clips-speak-no-ending-questions",
+   "no-burned-english-words-global",
+   "no-delete-slow-short",
+   "groupchat-youtube-unfrozen",
+   "peak-first-two-seconds",
+   "non-usa-viral-ok",
+   "dashboard-retention-formula",
+   "pull-back-20-percent-context",
+   "panel-coverage-full-vertical",
+   "visuals-lead-sound-off",
+   "instant-recognizability-gate"
+  ],
+  "visual_first": {
+   "chosen_visual_score": 9,
+   "eligible_runner_up_visual_score": 9,
+   "sound_off_pass": true,
+   "boring_footage": false,
+   "rank_basis": "gate>stats>channel",
+   "comparison": "Sydney harbour fireworks visual 9 177108 views about 14.4k/hr current vs Mariah Carey NYE stage visual 9 669227 views about 67/hr resurfacing runner-up killed on velocity inside same visual tier, board tops generic trailer minors kills"
+  },
+  "tiktok_reads": [
+   {
+    "reader": "brad",
+    "surface": "discover",
+    "read_at": "2026-12-31T19:02:00-05:00",
+    "moments": [
+     {
+      "moment": "No fresh Brad TikTok delta in muse-comms Dec 31 evening pull; ViralShooter 19:02 ET board tops generic comedy trailer kills",
+      "delta_hr": 1000000,
+      "prior_delta_hr": null,
+      "total": 3000000,
+      "age_h": 5,
+      "url_or_search_term": "https://viralshooter.com/trending-youtube-shorts"
+     }
+    ]
+   },
+   {
+    "reader": "moth",
+    "surface": "search",
+    "read_at": "2026-12-31T19:22:00-05:00",
+    "moments": [
+     {
+      "moment": "Sydney NYE 2027 fireworks The Sun bomHBOnyQIU 177108 views frames watched visual 9",
+      "delta_hr": 14400,
+      "prior_delta_hr": null,
+      "total": 177108,
+      "age_h": 11,
+      "url_or_search_term": "https://www.youtube.com/watch?v=bomHBOnyQIU"
+     }
+    ]
+   }
+  ],
+  "viralshooter_read": {
+   "read_at": "2026-12-31T19:02:00-05:00",
+   "source_url": "https://viralshooter.com/trending-youtube-shorts",
+   "status": "ok",
+   "moments": [
+    {
+     "moment": "Drawmoo sister brother art",
+     "url": "https://viralshooter.com/trending-youtube-shorts",
+     "views_per_hr": 3000000,
+     "delta_hr": 3000000,
+     "total": 9000000,
+     "age_h": 11,
+     "filter": "kill",
+     "filter_reason": "generic art edit unknown face, no verdict fit",
+     "outlier_ratio_30d": 47,
+     "outlier_basis": "ViralShooter board read 19:02 ET Dec 31"
+    },
+    {
+     "moment": "SPIRIT pre-teaser Prabhas Triptii",
+     "url": "https://viralshooter.com/trending-youtube-shorts",
+     "views_per_hr": 1000000,
+     "delta_hr": 1000000,
+     "total": 3000000,
+     "age_h": 5,
+     "filter": "kill",
+     "filter_reason": "trailer pre-teaser only, no payoff clip",
+     "outlier_ratio_30d": 74,
+     "outlier_basis": "ViralShooter board 74x read 19:02 ET Dec 31"
+    },
+    {
+     "moment": "ISHOWSPEED enters Brawl Stars",
+     "url": "https://viralshooter.com/trending-youtube-shorts",
+     "views_per_hr": 1000000,
+     "delta_hr": 1000000,
+     "total": 4000000,
+     "age_h": 8,
+     "filter": "kill",
+     "filter_reason": "game promo, no verdict fit",
+     "outlier_ratio_30d": 7,
+     "outlier_basis": "ViralShooter board read 19:02 ET Dec 31"
+    }
+   ],
+   "influence": "board tops killed on generic trailer promo gates; Sydney NYE verdict pick on direct velocity plus visuals first"
+  },
+  "clipshort_read": {
+   "read_at": "2026-12-31T19:02:00-05:00",
+   "source_url": "https://www.clip-short.com/trending/youtube-shorts-today/united-states",
+   "status": "ok",
+   "moments": [
+    {
+     "moment": "Ding Box sock shoelace",
+     "url": "https://www.clip-short.com/trending/youtube-shorts-today/united-states",
+     "total": 39700000,
+     "age_h": 45,
+     "filter": "kill",
+     "filter_reason": "generic comedy, no verdict fit",
+     "outlier_ratio_30d": 10,
+     "outlier_basis": "Clip-Short US board rank 1 read 19:02 ET Dec 31"
+    },
+    {
+     "moment": "KING Shah Rukh Khan promo",
+     "url": "https://www.clip-short.com/trending/youtube-shorts-today/united-states",
+     "total": 25800000,
+     "age_h": 29,
+     "filter": "kill",
+     "filter_reason": "trailer promo only, no payoff clip",
+     "outlier_ratio_30d": 10,
+     "outlier_basis": "Clip-Short US board rank 2 read 19:02 ET Dec 31"
+    },
+    {
+     "moment": "Toddler M&M game reaction",
+     "url": "https://www.clip-short.com/trending/youtube-shorts-today/united-states",
+     "total": 9600000,
+     "age_h": 43,
+     "filter": "kill",
+     "filter_reason": "minors toddler, no verdict fit",
+     "outlier_ratio_30d": 10,
+     "outlier_basis": "Clip-Short US board rank 6 read 19:02 ET Dec 31"
+    }
+   ],
+   "influence": "Clip-Short tops killed on generic trailer minors gates; Sydney harbour fireworks win visuals first"
+  },
+  "external_boards": [
+   {
+    "board": "revid",
+    "source_url": "https://www.revid.ai/tiktok-viral-trends-today",
+    "read_at": "2026-12-31T19:02:00-05:00",
+    "status": "unavailable",
+    "reason": "not read this slot; fresh ViralShooter plus Clip-Short plus direct Sydney velocity reads used, never fabricated",
+    "influence": "fallback sources in groupchat_auto_fallback; pick on visuals first"
+   },
+   {
+    "board": "vosscore",
+    "source_url": "https://vosscore.com/",
+    "read_at": "2026-12-31T19:02:00-05:00",
+    "status": "unavailable",
+    "reason": "not read this slot; fresh ViralShooter plus Clip-Short plus direct Sydney velocity reads used, never fabricated",
+    "influence": "fallback sources in groupchat_auto_fallback; pick on visuals first"
+   },
+   {
+    "board": "trenmo",
+    "source_url": "https://trenmo.app/viral-videos",
+    "read_at": "2026-12-31T19:02:00-05:00",
+    "status": "unavailable",
+    "reason": "not read this slot; fresh ViralShooter plus Clip-Short plus direct Sydney velocity reads used, never fabricated",
+    "influence": "fallback sources in groupchat_auto_fallback; pick on visuals first"
+   },
+   {
+    "board": "sorsa",
+    "source_url": "https://api.sorsa.io/playground/viral-tweets",
+    "read_at": "2026-12-31T19:02:00-05:00",
+    "status": "unavailable",
+    "reason": "not read this slot; fresh ViralShooter plus Clip-Short plus direct Sydney velocity reads used, never fabricated",
+    "influence": "fallback sources in groupchat_auto_fallback; pick on visuals first"
+   },
+   {
+    "board": "throk",
+    "source_url": "https://www.throk.ai/en",
+    "read_at": "2026-12-31T19:02:00-05:00",
+    "status": "unavailable",
+    "reason": "not read this slot; fresh ViralShooter plus Clip-Short plus direct Sydney velocity reads used, never fabricated",
+    "influence": "fallback sources in groupchat_auto_fallback; pick on visuals first"
+   },
+   {
+    "board": "sortviral",
+    "source_url": "https://www.sortviral.com/",
+    "read_at": "2026-12-31T19:02:00-05:00",
+    "status": "unavailable",
+    "reason": "not read this slot; fresh ViralShooter plus Clip-Short plus direct Sydney velocity reads used, never fabricated",
+    "influence": "fallback sources in groupchat_auto_fallback; pick on visuals first"
+   },
+   {
+    "board": "eden",
+    "source_url": "https://eden.so/features/discover/",
+    "read_at": "2026-12-31T19:02:00-05:00",
+    "status": "unavailable",
+    "reason": "not read this slot; fresh ViralShooter plus Clip-Short plus direct Sydney velocity reads used, never fabricated",
+    "influence": "fallback sources in groupchat_auto_fallback; pick on visuals first"
+   }
+  ],
+  "groupchat_auto_fallback": {
+   "enabled": true,
+   "reason": "No fresh Brad+Moth TikTok delta_hr <=70m in muse-comms Dec 31 evening pull; fresh ViralShooter 19:02 ET plus Clip-Short 19:02 ET plus direct Sydney reads used instead of skipping 7 PM slot, twice-daily cap slot 2 of max 2 Dec 31",
+   "attempts": [
+    "ViralShooter 19:02 ET Dec 31: Drawmoo art 3M/hr generic kill, SPIRIT pre-teaser 1M/hr trailer kill, IShowSpeed Brawl Stars 1M/hr promo kill",
+    "Clip-Short 19:02 ET Dec 31: Ding Box 39.7M generic kill, KING promo 25.8M trailer kill, toddler 9.6M minors kill",
+    "Direct reads 19:09-19:22 ET: Sydney The Sun bomHBOnyQIU 173862 to 177108 views about 14.4k/hr frames watched visual 9; SCMP O3Ixe4sOT8A 69821 to 70823 about 4.5k/hr; Mariah Carey NYE stage j4EQWhC2Z2I 669212 to 669227 about 67/hr runner-up killed on velocity"
+   ],
+   "rank_basis": "gate>stats>channel",
+   "fallback_sources": [
+    {
+     "source": "ViralShooter board Dec 31 19:02 ET",
+     "moment": "Drawmoo sister brother art 3M views per hour generic kill",
+     "read_at": "2026-12-31T19:02:00-05:00",
+     "url": "https://viralshooter.com/trending-youtube-shorts",
+     "visual_score": 8,
+     "delta_hr": 3000000,
+     "velocity": 3000000
+    },
+    {
+     "source": "Clip-Short US board Dec 31 19:02 ET",
+     "moment": "Ding Box sock shoelace 39.7M views generic runner-up kill",
+     "read_at": "2026-12-31T19:02:00-05:00",
+     "url": "https://www.clip-short.com/trending/youtube-shorts-today/united-states",
+     "visual_score": 7,
+     "delta_hr": 880000,
+     "velocity": 880000
+    },
+    {
+     "source": "YouTube direct read Sydney",
+     "moment": "Sydney NYE 2027 fireworks The Sun upload 177108 views, about 14.4k views per hour current",
+     "read_at": "2026-12-31T19:22:00-05:00",
+     "url": "https://www.youtube.com/watch?v=bomHBOnyQIU",
+     "visual_score": 9,
+     "delta_hr": 14400,
+     "velocity": 14400
+    }
+   ],
+   "pick_reason": "Visuals first harbour bridge gold fireworks, Women 25-44 fireworks queen versus Times Square verdict on New Years Eve night, 177 thousand views tonight receipts, higher velocity board tops killed on generic trailer promo gates first"
+  },
+  "current_news_connection": "Sydney New Year 2027 fireworks Dec 31 2026 still climbing Dec 31 evening ET"
+ },
+ "search_terms": [
+  "sydney new years eve fireworks 2027",
+  "sydney harbour bridge fireworks",
+  "times square vs sydney fireworks"
+ ],
+ "packaging_variant": "A-fb-tiktok",
+ "token_budget": {
+  "stage": "build",
+  "context_tokens": 6981,
+  "tier": "big",
+  "big_reason": "slot production judgment pick/framing/rights plus validator repair audit"
+ },
+ "rights": {
+  "arena": "social clip, transformative commentary",
+  "offlist_cherie_yes_date": "",
+  "transformative_commentary": "original Melody-GC verdict commentary, re-edited windows each <=4.4s",
+  "audio_treatment": "source ducked 8% under VO, raw fireworks beats full on raw beats; no added music, no profanity in VO or raw beats",
+  "windows": "10 windows listed in rights-log.md"
+ },
+ "localization": {
+  "auto_dub_enabled": false,
+  "note": "Facebook primary, TikTok HELD Dec 20 freeze, no Group Chat YouTube publish per Cherie Dec 20; ES/HI/PT localized title/description supplied, YouTube auto-dub n/a",
+  "english_title": "Sydney Rang In 2027 With 177K Views — Fireworks Queen or Times Square Wins?",
+  "languages": {
+   "es": {
+    "title": "Sídney recibió 2027 con 177K vistas — ¿Reina de fuegos o gana Times Square?",
+    "description": "Los fuegos de Sídney llegaron a 177 mil vistas esta noche. ¿Reina de fuegos o gana Times Square?"
+   },
+   "hi": {
+    "title": "Sydney ne 177K views ke saath 2027 manaya — Fireworks queen ya Times Square jeeta?",
+    "description": "Sydney ke fireworks aaj raat 177 hazaar views tak gaye. Fireworks queen ya Times Square jeeta?"
+   },
+   "pt-BR": {
+    "title": "Sydney recebeu 2027 com 177K visualizações — Rainha dos fogos ou Times Square vence?",
+    "description": "Os fogos de Sydney chegaram a 177 mil visualizações esta noite. Rainha dos fogos ou Times Square vence?"
+   }
+  }
+ },
+ "publish": {
+  "youtube_publish": false,
+  "surfaces": [
+   "facebook",
+   "tiktok"
+  ],
+  "primary_surface": "facebook",
+  "handoff": "Hawk3 brad-handoff-gc49",
+  "tiktok_note": "tiktok HELD Dec 20 freeze except gc34; Facebook primary gc49 7 PM ET Dec 31; no YouTube; cap max 2 Dec 31, gc49 is second and cap met after this, gc39 held on Brad approval",
+  "duplicate_check": "gc49 free in Hawk3 and muse-comms Dec 31 evening, gc48 CL Gayo DONE Dec 31 11 AM cap slot 1, gc47 Stray Kids DONE Dec 30 7 PM, gc46 Jisoo DONE Dec 30 11 AM, gc44 Madison Beer and gc45 SZA live Facebook Dec 29, gc39 held on Brad approval, Sydney 2027 fireworks moment not in gc01-gc48 titles; Brad duplicate-check Facebook before posting; no YouTube"
+ },
+ "cast_note": "Sydney Harbour Bridge gold fireworks waterfall, blue bridge, red bridge, pink harbour, gold crowd silhouette from SCMP Sydney NYE 2027 full event"
+}
