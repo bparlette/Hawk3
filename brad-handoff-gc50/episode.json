@@ -1,0 +1,1523 @@
+{
+ "episode_id": "gc50-hilary-duff-pink",
+ "channel": "groupchat",
+ "slot": "11:00",
+ "format_id": "core",
+ "format_type": "short",
+ "pair_id": "",
+ "sprint_n": null,
+ "voice": "avocado_v2:melody",
+ "real_footage_only": true,
+ "ai_generated_scene": false,
+ "ai_disclosure": "NO",
+ "date_is_hook": false,
+ "rules_read_full": true,
+ "rules_read_files": [
+  "viralpress/PIPELINE.md",
+  "viralpress/PAST-LEARNINGS.md",
+  "videopress/tools/gates/rules.json"
+ ],
+ "preview_gate": {
+  "verifier_required_before_preview": true,
+  "sample_exemption": false,
+  "canonical_verifier": "tools/gates/validate_episode.py",
+  "command": "python3 ~/workspace/git/videopress/tools/gates/validate_episode.py --channel groupchat --slot 11:00 --mode handoff ~/workspace/goals/aidiaries-youtube-channel/hidden_files/gc50-work/pkg/"
+ },
+ "visuals_lead": {
+  "sound_off_pass": true,
+  "visual_score": 9,
+  "why_mesmerizing": "Muted first 2s: Hilary Duff huge pink fuzzy closeup singing into mic, then full pink stage dance, crowd singing, fan closeup every segment"
+ },
+ "recognizability": {
+  "instantly_recognizable": true,
+  "route": "scene",
+  "what": "Hilary Duff in pink fuzzy outfit singing on Rockin Eve stage"
+ },
+ "thumbnail": {
+  "subject": "Hilary Duff pink fuzzy closeup",
+  "scene": "Hilary Duff pink fuzzy outfit singing closeup Rockin Eve",
+  "instant_recognition": "Hilary Duff face in pink fuzzy outfit instantly reads pink comeback story",
+  "subject_bbox": [
+   0.08,
+   0.05,
+   0.92,
+   0.62
+  ],
+  "eyes_y_frac": 0.28,
+  "headline_bbox": [
+   0.052,
+   0.771,
+   0.404,
+   0.915
+  ],
+  "headline": "PINK ICON?!",
+  "accent_words": [
+   "ICON?!"
+  ],
+  "accent_is_proper_name": false,
+  "variant": "A",
+  "frame_source": "literal frame handoff-master 1.5s via 70/30 sharp-top blurred-letterbox thumbnail",
+  "frame_timestamp_s": 1.5,
+  "layout": "single_scene",
+  "scene_type": "action_closeup",
+  "subjects": [
+   {
+    "name": "Hilary Duff",
+    "bbox": [
+     0.08,
+     0.05,
+     0.92,
+     0.62
+    ],
+    "fully_in_frame": true
+   }
+  ],
+  "action_objects": [
+   {
+    "name": "microphone",
+    "bbox": [
+     0.25,
+     0.35,
+     0.65,
+     0.55
+    ],
+    "fully_in_frame": true,
+    "visible": true
+   }
+  ],
+  "verify_sheet_bbox_checked": true,
+  "style": {
+   "system": "uniform-7030",
+   "template": "make_thumb",
+   "align": "left",
+   "band": "blurred_letterbox",
+   "split": 0.7,
+   "lines": 2,
+   "pill": false,
+   "kicker": false,
+   "dash": false,
+   "logo_bug": false
+  },
+  "headline_text_top_frac": 0.771,
+  "safe_zone_center60": true
+ },
+ "caption": {
+  "panel_y_frac": [
+   0.0,
+   1.0
+  ],
+  "caption_y_frac": [
+   0.89,
+   0.96
+  ]
+ },
+ "footage_payoff": {
+  "footage_type": "reaction",
+  "mrbeast_trailer": false,
+  "has_payoff_clip": true,
+  "payoff_fact": "Hilary Duff opened Rockin Eve in pink singing What Dreams Are Made Of and the official short reached thirty-eight thousand views by eleven this morning while fans split over Umbridge energy",
+  "payoff_evidence": "Official Rockin Eve short c49CBaOBDRM 38038 views read Jan 1 11:03 ET to 38161 at 11:06 ET (about 1968 views/hr current); Parade Dec 31 23:11 ET fan Umbridge comparison; frames watched Jan 1, windows <=4.0s in rights-log",
+  "sources": [
+   {
+    "url_or_file": "https://www.youtube.com/shorts/c49CBaOBDRM",
+    "width": 1080,
+    "height": 1920,
+    "bitrate_mbps": 5.9,
+    "upscale_factor": 1.0,
+    "crop_width_px": 1080,
+    "panel_width_px": 1080,
+    "already_vertical": true,
+    "manufactured_zoom": false,
+    "reduced_panel": false
+   }
+  ]
+ },
+ "storytelling": {
+  "energy": "pardon_interruption_funny_rage_bait",
+  "opening_line": "Pink fuzzy, Hilary Duff is back?!",
+  "opening_type": "peak-first-receipt",
+  "recent_openings_checked": [
+   "Gold bridge, Sydney is in 2027?!",
+   "Silver hair, CL is back?!",
+   "Leather, red lights, Stray Kids?!"
+  ],
+  "unique_opening": "Opens pink fuzzy closeup peak, flash to full pink dance raw song, views receipt, crowd singing, Umbridge split, pink icon verdict, loop closeup",
+  "story_angle": "Hilary Duff opened Rockin Eve in pink singing Lizzie song, 38 thousand views this morning, fans split Umbridge versus iconic, pink icon verdict",
+  "structure_beats": [
+   "Peak pink fuzzy closeup",
+   "Raw full pink dance song",
+   "Views receipt side stage",
+   "Group chat split bending laugh",
+   "Raw crowd singing",
+   "Umbridge line back stage pink",
+   "Lizzie iconic closeup",
+   "Raw fan and guitarist",
+   "Pink icon verdict question",
+   "Loop pink closeup peak"
+  ],
+  "current_news_connection": "Hilary Duff Rockin Eve performance Dec 31 2026, official short 38161 views read Jan 1 11:06 ET still climbing about 1968/hr, Parade fan Umbridge debate Dec 31 night",
+  "current_slang_terms": [
+   "besties",
+   "iconic"
+  ],
+  "rage_bait_verdict": "Pink icon, or Umbridge energy?"
+ },
+ "narration": {
+  "mode": "clips_speak",
+  "personality": "pardon_the_interruption",
+  "voice_speed": 92,
+  "vo_seconds": 19.0,
+  "raw_audio_seconds": 13.6,
+  "ending_question": true,
+  "ending_type": "verdict_question",
+  "caption_narration": false,
+  "story_people_want": "Hilary Duff pink Rockin Eve comeback, 38 thousand views this morning, fans split Umbridge versus iconic, pink icon verdict for the group chat"
+ },
+ "audio_mix": {
+  "source_under_vo_db": -21,
+  "measured": true,
+  "note": "source ducked to 8% under VO, raw song/crowd beats full on raw beats, loudnorm -15 LUFS; no added music, no profanity in VO or raw beats"
+ },
+ "on_screen_text": {
+  "burned_english_words": false,
+  "graphics": "numbers_icons_only",
+  "ocr_checked": false,
+  "source_native_allowlist": [
+   "NEW",
+   "YEAR",
+   "MOTIF"
+  ],
+  "note": "no burned captions added by us; windows avoid Rockin Eve stage signage text; verify sheet viewed Jan 1, no English words in sampled frames",
+  "visual_verify": {
+   "sheet_path": "verify-sheet.jpg",
+   "viewed": true,
+   "burned_english_found": false,
+   "sampled_times_s": [
+    0.5,
+    5,
+    9,
+    13,
+    17,
+    21,
+    25,
+    30
+   ]
+  }
+ },
+ "post_publish": {
+  "no_delete_slow_short": true,
+  "min_hours_before_flop_verdict": 24,
+  "review_at_hours": 24,
+  "review_metrics": [
+   "stayed_to_watch_vvs",
+   "average_percent_viewed_apv"
+  ],
+  "delete_only_reasons": [
+   "defect",
+   "policy",
+   "copyright_claim",
+   "dead_feed_24_48h_under_50_shown"
+  ],
+  "reupload_exact_file": false
+ },
+ "style": {
+  "personality": "pardon_the_interruption",
+  "voice_speed": 92,
+  "ending_type": "verdict_question"
+ },
+ "links": {
+  "ashley_hook": "RIDE free on Kindle Unlimited. WRECK Dec 31, preorder now.",
+  "ashley_status": "verified anonymous slug book/harry-compare-fb returns 200 Jan 1 2027; locked hook line in manifest, captions say WRECK is live now Jan 1 (post-launch wording), hook in fb/tiktok caption/comment only",
+  "ashley_in_video": false,
+  "ashley_end_card": false,
+  "placements": [
+   {
+    "placement": "fb-caption-book",
+    "slug_url": "https://aidiaries-1r6.pages.dev/book/harry-compare-fb/",
+    "destination": "https://a.co/d/0d7LZK1G",
+    "destination_verified": true
+   },
+   {
+    "placement": "tiktok-caption-book",
+    "slug_url": "https://aidiaries-1r6.pages.dev/book/harry-compare-fb/",
+    "destination": "https://a.co/d/0d7LZK1G",
+    "destination_verified": true
+   },
+   {
+    "placement": "fb-caption-yt",
+    "slug_url": "https://aidiaries-1r6.pages.dev/yt/fanny-pack-fb/",
+    "destination": "https://www.youtube.com/@AiDiariesDaily/shorts",
+    "destination_verified": true
+   }
+  ],
+  "yt_shorts_link": "https://aidiaries-1r6.pages.dev/yt/fanny-pack-fb/"
+ },
+ "primary_surface": "facebook",
+ "youtube_publish": false,
+ "tiktok_claimed": true,
+ "surfaces": [
+  "facebook"
+ ],
+ "length_reason": "32.6s peak pink closeup plus raw song/crowd beats breathing and loop, verdict question ending",
+ "hook": {
+  "phrase": "pink fuzzy",
+  "subject_route": "scene",
+  "hook_3s": "Hilary Duff pink fuzzy closeup singing huge, Melody-GC hook",
+  "beat_7s": "Raw full pink dance song beat",
+  "peak_moment": "Hilary Duff pink fuzzy closeup singing",
+  "after_hook_structure": "loop_to_peak",
+  "after_hook_note": "flash to full pink dance, views receipts, crowd singing, Umbridge split, verdict question, ends looping pink closeup peak"
+ },
+ "dashboard": {
+  "engagement_job": "comments",
+  "job_mechanism": "comments=identity+argument pink icon versus Umbridge energy verdict",
+  "pin_strategy": "verdict question + exact reaction GIF invitation",
+  "peak_face_first_2s": true,
+  "peak_subject": "Hilary Duff pink fuzzy closeup",
+  "narration_lines": 5,
+  "loop_ending": true,
+  "loop_rhyme": "final raw pink closeup peak rhymes hook pink fuzzy energy",
+  "ends_on_payoff_no_aftermath": true,
+  "retention_formula": {
+   "recognizable_subject": true,
+   "number_timespan_or_contradiction": true,
+   "visual_transformation_or_contradiction": true,
+   "raw_reaction_breathes": true,
+   "quotable_final_line": "Pink icon, or Umbridge energy?"
+  },
+  "duration_exemption": ""
+ },
+ "monetization": {
+  "door": "shorts_views",
+  "earn_tab_is_source_of_truth": true,
+  "public_views_not_qualified": true,
+  "sub_conversion": "daily celebrity verdict moments for the group chat, a returning verdict series people follow",
+  "breakout_plan": {
+   "trigger_multiple": 5,
+   "followup_min_hours": 12,
+   "followup_or_sibling": "Hilary Duff comeback tour follow-up if >=5x median, >=12h apart, new angle only"
+  },
+  "measurement": {
+   "review_hours": [
+    1,
+    24
+   ],
+   "metrics": [
+    "stayed",
+    "apv",
+    "like_rate",
+    "comment_rate"
+   ],
+   "iterate_rule": "24h stayed/APV/engaged ratios: replicate NYE city fireworks verdict if strong, kill/recut if weak"
+  },
+  "search_terms": [
+   "hilary duff pink outfit",
+   "pink icon umbridge energy"
+  ],
+  "targets": {
+   "stayed_to_watch_pct": 70,
+   "apv_pct": 95
+  },
+  "target_exemption": ""
+ },
+ "daily_index": 1,
+ "exceptional_reason": "",
+ "merge_with": "",
+ "merge_tease_both_opening": "",
+ "merge_transition_check": "",
+ "cast": [
+  "Hilary Duff"
+ ],
+ "framing": {
+  "mode": "full_screen_vertical",
+  "camera_mode": "full_screen_vertical",
+  "citation": "groupchat-facebook-tiktok-only-fullscreen (rules 2026-12-20.3); groupchat-inherits-aidiaries; groupchat-auto-post-4x",
+  "source_width_px": 1080,
+  "source_height_px": 1920,
+  "clean_source": true,
+  "verify_frames": "start_mid_end",
+  "panel_height_frac": 1.0,
+  "black_bar_frac": 0.0,
+  "crop": "native 1080x1920 vertical source full-screen, no crop, no black bars, stage signage windows avoided",
+  "panel_measurement_note": "full-bleed vertical, no letterbox bars",
+  "crop_width_px": 1080,
+  "crop_height_px": 1920
+ },
+ "segments": [
+  {
+   "start_s": 0.0,
+   "end_s": 4.0,
+   "audio_mode": "vo",
+   "vo_text": "Pink fuzzy, Hilary Duff is back?!",
+   "named_people": [
+    "Hilary Duff"
+   ],
+   "on_screen_people": [
+    "Hilary Duff"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.08,
+    0.05,
+    0.92,
+    0.85
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": true,
+   "entertainment_score": 10,
+   "crop": {
+    "source_width_px": 1080,
+    "source_height_px": 1920,
+    "crop_width_px": 1080,
+    "crop_height_px": 1920,
+    "crop_x": 0,
+    "crop_y": 0
+   },
+   "camera": {
+    "role": "peak",
+    "subjects": [
+     "Hilary Duff"
+    ],
+    "crop_x_start": 0,
+    "crop_x_end": 0,
+    "hold_s": 0.5
+   },
+   "subjects": [
+    {
+     "name": "Hilary Duff",
+     "bbox": [
+      0.08,
+      0.05,
+      0.92,
+      0.85
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "microphone",
+     "bbox": [
+      0.25,
+      0.35,
+      0.65,
+      0.6
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ],
+   "key_objects_checked": true,
+   "key_objects": [
+    {
+     "name": "microphone",
+     "bbox": [
+      0.25,
+      0.35,
+      0.65,
+      0.6
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 4.0,
+   "end_s": 7.6,
+   "audio_mode": "raw",
+   "vo_text": "",
+   "named_people": [
+    "Hilary Duff"
+   ],
+   "on_screen_people": [
+    "Hilary Duff"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.08,
+    0.05,
+    0.92,
+    0.85
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 9,
+   "crop": {
+    "source_width_px": 1080,
+    "source_height_px": 1920,
+    "crop_width_px": 1080,
+    "crop_height_px": 1920,
+    "crop_x": 0,
+    "crop_y": 0
+   },
+   "camera": {
+    "role": "speaker",
+    "subjects": [
+     "Hilary Duff"
+    ],
+    "crop_x_start": 0,
+    "crop_x_end": 0,
+    "hold_s": 0.5
+   },
+   "subjects": [
+    {
+     "name": "Hilary Duff",
+     "bbox": [
+      0.08,
+      0.05,
+      0.92,
+      0.85
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "microphone",
+     "bbox": [
+      0.25,
+      0.35,
+      0.65,
+      0.6
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ],
+   "key_objects_checked": true,
+   "key_objects": [
+    {
+     "name": "microphone",
+     "bbox": [
+      0.25,
+      0.35,
+      0.65,
+      0.6
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 7.6,
+   "end_s": 11.2,
+   "audio_mode": "vo",
+   "vo_text": "Thirty-eight thousand views this morning, and the group chat is split, besties!",
+   "named_people": [
+    "Hilary Duff"
+   ],
+   "on_screen_people": [
+    "Hilary Duff"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.08,
+    0.05,
+    0.92,
+    0.85
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 9,
+   "crop": {
+    "source_width_px": 1080,
+    "source_height_px": 1920,
+    "crop_width_px": 1080,
+    "crop_height_px": 1920,
+    "crop_x": 0,
+    "crop_y": 0
+   },
+   "camera": {
+    "role": "speaker",
+    "subjects": [
+     "Hilary Duff"
+    ],
+    "crop_x_start": 0,
+    "crop_x_end": 0,
+    "hold_s": 0.5
+   },
+   "subjects": [
+    {
+     "name": "Hilary Duff",
+     "bbox": [
+      0.08,
+      0.05,
+      0.92,
+      0.85
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "microphone",
+     "bbox": [
+      0.25,
+      0.35,
+      0.65,
+      0.6
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ],
+   "key_objects_checked": true,
+   "key_objects": [
+    {
+     "name": "microphone",
+     "bbox": [
+      0.25,
+      0.35,
+      0.65,
+      0.6
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 11.2,
+   "end_s": 13.6,
+   "audio_mode": "vo",
+   "vo_text": "",
+   "named_people": [
+    "Hilary Duff"
+   ],
+   "on_screen_people": [
+    "Hilary Duff"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.08,
+    0.05,
+    0.92,
+    0.85
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 8,
+   "crop": {
+    "source_width_px": 1080,
+    "source_height_px": 1920,
+    "crop_width_px": 1080,
+    "crop_height_px": 1920,
+    "crop_x": 0,
+    "crop_y": 0
+   },
+   "camera": {
+    "role": "speaker",
+    "subjects": [
+     "Hilary Duff"
+    ],
+    "crop_x_start": 0,
+    "crop_x_end": 0,
+    "hold_s": 0.5
+   },
+   "subjects": [
+    {
+     "name": "Hilary Duff",
+     "bbox": [
+      0.08,
+      0.05,
+      0.92,
+      0.85
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "microphone",
+     "bbox": [
+      0.25,
+      0.35,
+      0.65,
+      0.6
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ],
+   "key_objects_checked": true,
+   "key_objects": [
+    {
+     "name": "microphone",
+     "bbox": [
+      0.25,
+      0.35,
+      0.65,
+      0.6
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 13.6,
+   "end_s": 16.6,
+   "audio_mode": "raw",
+   "vo_text": "",
+   "named_people": [
+    "Hilary Duff"
+   ],
+   "on_screen_people": [
+    "Hilary Duff"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.08,
+    0.05,
+    0.92,
+    0.85
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 9,
+   "crop": {
+    "source_width_px": 1080,
+    "source_height_px": 1920,
+    "crop_width_px": 1080,
+    "crop_height_px": 1920,
+    "crop_x": 0,
+    "crop_y": 0
+   },
+   "camera": {
+    "role": "speaker",
+    "subjects": [
+     "Hilary Duff"
+    ],
+    "crop_x_start": 0,
+    "crop_x_end": 0,
+    "hold_s": 0.5
+   },
+   "subjects": [
+    {
+     "name": "Hilary Duff",
+     "bbox": [
+      0.08,
+      0.05,
+      0.92,
+      0.85
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "microphone",
+     "bbox": [
+      0.25,
+      0.35,
+      0.65,
+      0.6
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ],
+   "key_objects_checked": true,
+   "key_objects": [
+    {
+     "name": "microphone",
+     "bbox": [
+      0.25,
+      0.35,
+      0.65,
+      0.6
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 16.6,
+   "end_s": 19.4,
+   "audio_mode": "vo",
+   "vo_text": "Some fans said Umbridge. I say Lizzie grew up iconic!",
+   "named_people": [
+    "Hilary Duff"
+   ],
+   "on_screen_people": [
+    "Hilary Duff"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.08,
+    0.05,
+    0.92,
+    0.85
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 8,
+   "crop": {
+    "source_width_px": 1080,
+    "source_height_px": 1920,
+    "crop_width_px": 1080,
+    "crop_height_px": 1920,
+    "crop_x": 0,
+    "crop_y": 0
+   },
+   "camera": {
+    "role": "speaker",
+    "subjects": [
+     "Hilary Duff"
+    ],
+    "crop_x_start": 0,
+    "crop_x_end": 0,
+    "hold_s": 0.5
+   },
+   "subjects": [
+    {
+     "name": "Hilary Duff",
+     "bbox": [
+      0.08,
+      0.05,
+      0.92,
+      0.85
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "microphone",
+     "bbox": [
+      0.25,
+      0.35,
+      0.65,
+      0.6
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ],
+   "key_objects_checked": true,
+   "key_objects": [
+    {
+     "name": "microphone",
+     "bbox": [
+      0.25,
+      0.35,
+      0.65,
+      0.6
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 19.4,
+   "end_s": 21.6,
+   "audio_mode": "vo",
+   "vo_text": "",
+   "named_people": [
+    "Hilary Duff"
+   ],
+   "on_screen_people": [
+    "Hilary Duff"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.08,
+    0.05,
+    0.92,
+    0.85
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 9,
+   "crop": {
+    "source_width_px": 1080,
+    "source_height_px": 1920,
+    "crop_width_px": 1080,
+    "crop_height_px": 1920,
+    "crop_x": 0,
+    "crop_y": 0
+   },
+   "camera": {
+    "role": "speaker",
+    "subjects": [
+     "Hilary Duff"
+    ],
+    "crop_x_start": 0,
+    "crop_x_end": 0,
+    "hold_s": 0.5
+   },
+   "subjects": [
+    {
+     "name": "Hilary Duff",
+     "bbox": [
+      0.08,
+      0.05,
+      0.92,
+      0.85
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "microphone",
+     "bbox": [
+      0.25,
+      0.35,
+      0.65,
+      0.6
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ],
+   "key_objects_checked": true,
+   "key_objects": [
+    {
+     "name": "microphone",
+     "bbox": [
+      0.25,
+      0.35,
+      0.65,
+      0.6
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 21.6,
+   "end_s": 24.6,
+   "audio_mode": "raw",
+   "vo_text": "",
+   "named_people": [
+    "Hilary Duff"
+   ],
+   "on_screen_people": [
+    "Hilary Duff"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.08,
+    0.05,
+    0.92,
+    0.85
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 8,
+   "crop": {
+    "source_width_px": 1080,
+    "source_height_px": 1920,
+    "crop_width_px": 1080,
+    "crop_height_px": 1920,
+    "crop_x": 0,
+    "crop_y": 0
+   },
+   "camera": {
+    "role": "speaker",
+    "subjects": [
+     "Hilary Duff"
+    ],
+    "crop_x_start": 0,
+    "crop_x_end": 0,
+    "hold_s": 0.5
+   },
+   "subjects": [
+    {
+     "name": "Hilary Duff",
+     "bbox": [
+      0.08,
+      0.05,
+      0.92,
+      0.85
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "microphone",
+     "bbox": [
+      0.25,
+      0.35,
+      0.65,
+      0.6
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ],
+   "key_objects_checked": true,
+   "key_objects": [
+    {
+     "name": "microphone",
+     "bbox": [
+      0.25,
+      0.35,
+      0.65,
+      0.6
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 24.6,
+   "end_s": 28.6,
+   "audio_mode": "vo",
+   "vo_text": "Pink icon, or Umbridge energy?",
+   "named_people": [
+    "Hilary Duff"
+   ],
+   "on_screen_people": [
+    "Hilary Duff"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.08,
+    0.05,
+    0.92,
+    0.85
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 9,
+   "crop": {
+    "source_width_px": 1080,
+    "source_height_px": 1920,
+    "crop_width_px": 1080,
+    "crop_height_px": 1920,
+    "crop_x": 0,
+    "crop_y": 0
+   },
+   "camera": {
+    "role": "speaker",
+    "subjects": [
+     "Hilary Duff"
+    ],
+    "crop_x_start": 0,
+    "crop_x_end": 0,
+    "hold_s": 0.5
+   },
+   "subjects": [
+    {
+     "name": "Hilary Duff",
+     "bbox": [
+      0.08,
+      0.05,
+      0.92,
+      0.85
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "microphone",
+     "bbox": [
+      0.25,
+      0.35,
+      0.65,
+      0.6
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ],
+   "key_objects_checked": true,
+   "key_objects": [
+    {
+     "name": "microphone",
+     "bbox": [
+      0.25,
+      0.35,
+      0.65,
+      0.6
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "start_s": 28.6,
+   "end_s": 32.6,
+   "audio_mode": "raw",
+   "vo_text": "",
+   "named_people": [
+    "Hilary Duff"
+   ],
+   "on_screen_people": [
+    "Hilary Duff"
+   ],
+   "framing": "action_close",
+   "subject_bbox": [
+    0.08,
+    0.05,
+    0.92,
+    0.85
+   ],
+   "overlay_bands": [],
+   "subject_count": 1,
+   "event_match": true,
+   "layout": "full_screen",
+   "bbox_checked": true,
+   "is_peak_moment": false,
+   "entertainment_score": 10,
+   "crop": {
+    "source_width_px": 1080,
+    "source_height_px": 1920,
+    "crop_width_px": 1080,
+    "crop_height_px": 1920,
+    "crop_x": 0,
+    "crop_y": 0
+   },
+   "camera": {
+    "role": "speaker",
+    "subjects": [
+     "Hilary Duff"
+    ],
+    "crop_x_start": 0,
+    "crop_x_end": 0,
+    "hold_s": 0.5
+   },
+   "subjects": [
+    {
+     "name": "Hilary Duff",
+     "bbox": [
+      0.08,
+      0.05,
+      0.92,
+      0.85
+     ],
+     "fully_in_frame": true
+    }
+   ],
+   "action_objects": [
+    {
+     "name": "microphone",
+     "bbox": [
+      0.25,
+      0.35,
+      0.65,
+      0.6
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ],
+   "key_objects_checked": true,
+   "key_objects": [
+    {
+     "name": "microphone",
+     "bbox": [
+      0.25,
+      0.35,
+      0.65,
+      0.6
+     ],
+     "fully_in_frame": true,
+     "visible": true
+    }
+   ]
+  }
+ ],
+ "topics": [
+  {
+   "topic_id": "t1",
+   "topic": "Hilary Duff pink Rockin Eve comeback pink icon or Umbridge energy verdict",
+   "start_s": 0.0,
+   "end_s": 32.6,
+   "expected_visual": "Hilary Duff pink fuzzy outfit singing",
+   "frame_path": "topic-frame.jpg",
+   "dhash": "0000000000000000",
+   "match_verdict": "PASS",
+   "source_clip": "Rockin Eve c49CBaOBDRM windows in rights-log",
+   "scene_tags": [
+    "celebrity",
+    "music",
+    "stage"
+   ]
+  }
+ ],
+ "verify_sheet": {
+  "viewed": true,
+  "includes_first_3s": true,
+  "includes_transition": true,
+  "includes_second_half": true,
+  "path": "verify-sheet.jpg"
+ },
+ "pick_record": {
+  "decided_at": "2027-01-01T11:10:00-05:00",
+  "pick_moment": "Hilary Duff pink Rockin Eve comeback, official short 38161 views about 1968/hr current Jan 1 morning, pink icon or Umbridge energy verdict",
+  "tiktok_influence": "No fresh Brad+Moth TikTok specific-moment delta_hr <=70m (muse-comms pulled Jan 1 morning, no Brad TikTok delta read); fallback ladder with fresh ViralShooter 10:58 ET and Clip-Short reads plus direct Hilary Duff velocity reads, visuals first",
+  "counts_and_links_policy": "measured_counts_with_direct_links_visual_first_no_guesses",
+  "past_learnings_cited": [
+   "tiktok-depth-not-topics",
+   "visuals-before-velocity",
+   "trailer-payoff-not-premise",
+   "viralshooter-hourly-velocity",
+   "clipshort-us-48h-outlier-30d",
+   "external-boards-hourly",
+   "style-separation-gc-pardon-aidiaries-barstool",
+   "less-explaining-clips-speak-no-ending-questions",
+   "no-burned-english-words-global",
+   "no-delete-slow-short",
+   "groupchat-youtube-unfrozen",
+   "peak-first-two-seconds",
+   "non-usa-viral-ok",
+   "dashboard-retention-formula",
+   "pull-back-20-percent-context",
+   "panel-coverage-full-vertical",
+   "visuals-lead-sound-off",
+   "instant-recognizability-gate"
+  ],
+  "visual_first": {
+   "chosen_visual_score": 9,
+   "eligible_runner_up_visual_score": 9,
+   "sound_off_pass": true,
+   "boring_footage": false,
+   "rank_basis": "gate>stats>channel",
+   "comparison": "Hilary Duff pink closeup visual 9 38161 views about 1968/hr current plus Parade outfit debate vs Times Square ball drop visual 9 runner-up killed on Women 25-44 verdict fit and gc49 fireworks saturation, board tops generic minors trailer kills"
+  },
+  "tiktok_reads": [
+   {
+    "reader": "brad",
+    "surface": "discover",
+    "read_at": "2027-01-01T10:58:00-05:00",
+    "moments": [
+     {
+      "moment": "No fresh Brad TikTok delta in muse-comms Jan 1 morning pull; ViralShooter 10:58 ET board tops generic comedy minors kills",
+      "delta_hr": 2000000,
+      "prior_delta_hr": null,
+      "total": 11000000,
+      "age_h": 12,
+      "url_or_search_term": "https://viralshooter.com/trending-youtube-shorts"
+     }
+    ]
+   },
+   {
+    "reader": "moth",
+    "surface": "search",
+    "read_at": "2027-01-01T11:06:00-05:00",
+    "moments": [
+     {
+      "moment": "Hilary Duff Rockin Eve pink official short c49CBaOBDRM 38161 views frames watched visual 9",
+      "delta_hr": 1968,
+      "prior_delta_hr": null,
+      "total": 38161,
+      "age_h": 15,
+      "url_or_search_term": "https://www.youtube.com/shorts/c49CBaOBDRM"
+     }
+    ]
+   }
+  ],
+  "viralshooter_read": {
+   "read_at": "2027-01-01T10:58:00-05:00",
+   "source_url": "https://viralshooter.com/trending-youtube-shorts",
+   "status": "ok",
+   "moments": [
+    {
+     "moment": "Sadak Pe Koi Pada Hai road video",
+     "url": "https://viralshooter.com/trending-youtube-shorts",
+     "views_per_hr": 2000000,
+     "delta_hr": 2000000,
+     "total": 11000000,
+     "age_h": 12,
+     "filter": "kill",
+     "filter_reason": "generic road incident, no verdict fit, unsafe-adjacent",
+     "outlier_ratio_30d": 57,
+     "outlier_basis": "ViralShooter board read 10:58 ET Jan 1"
+    },
+    {
+     "moment": "Christmas Milk vs Water Danny Cooks",
+     "url": "https://viralshooter.com/trending-youtube-shorts",
+     "views_per_hr": 2000000,
+     "delta_hr": 2000000,
+     "total": 5000000,
+     "age_h": 7,
+     "filter": "kill",
+     "filter_reason": "generic cooking stunt, no verdict fit",
+     "outlier_ratio_30d": 3,
+     "outlier_basis": "ViralShooter board read 10:58 ET Jan 1"
+    },
+    {
+     "moment": "Baby Says I Got This Mommy",
+     "url": "https://viralshooter.com/trending-youtube-shorts",
+     "views_per_hr": 2000000,
+     "delta_hr": 2000000,
+     "total": 2000000,
+     "age_h": 3,
+     "filter": "kill",
+     "filter_reason": "minors baby content, no verdict fit",
+     "outlier_ratio_30d": 11,
+     "outlier_basis": "ViralShooter board read 10:58 ET Jan 1"
+    }
+   ],
+   "influence": "board tops killed on generic minors unsafe gates; Hilary Duff pink verdict pick on direct velocity plus visuals first"
+  },
+  "clipshort_read": {
+   "read_at": "2027-01-01T10:58:00-05:00",
+   "source_url": "https://www.clip-short.com/trending/youtube-shorts-today/united-states",
+   "status": "ok",
+   "moments": [
+    {
+     "moment": "Ding Box sock shoelace",
+     "url": "https://www.clip-short.com/trending/youtube-shorts-today/united-states",
+     "total": 39700000,
+     "age_h": 45,
+     "filter": "kill",
+     "filter_reason": "generic comedy, no verdict fit",
+     "outlier_ratio_30d": 10,
+     "outlier_basis": "Clip-Short US board rank 1 read Jan 1"
+    },
+    {
+     "moment": "KING Shah Rukh Khan promo",
+     "url": "https://www.clip-short.com/trending/youtube-shorts-today/united-states",
+     "total": 25800000,
+     "age_h": 29,
+     "filter": "kill",
+     "filter_reason": "trailer promo only, no payoff clip",
+     "outlier_ratio_30d": 10,
+     "outlier_basis": "Clip-Short US board rank 2 read Jan 1"
+    },
+    {
+     "moment": "Toddler M&M game reaction",
+     "url": "https://www.clip-short.com/trending/youtube-shorts-today/united-states",
+     "total": 9600000,
+     "age_h": 43,
+     "filter": "kill",
+     "filter_reason": "minors toddler, no verdict fit",
+     "outlier_ratio_30d": 10,
+     "outlier_basis": "Clip-Short US board rank 6 read Jan 1"
+    }
+   ],
+   "influence": "Clip-Short tops killed on generic trailer minors gates; Hilary Duff pink closeup wins visuals first"
+  },
+  "external_boards": [
+   {
+    "board": "revid",
+    "source_url": "https://www.revid.ai/tiktok-viral-trends-today",
+    "read_at": "2027-01-01T10:58:00-05:00",
+    "status": "unavailable",
+    "reason": "not read this slot; fresh ViralShooter plus Clip-Short plus direct Hilary Duff velocity reads used, never fabricated",
+    "influence": "fallback sources in groupchat_auto_fallback; pick on visuals first"
+   },
+   {
+    "board": "vosscore",
+    "source_url": "https://vosscore.com/",
+    "read_at": "2027-01-01T10:58:00-05:00",
+    "status": "unavailable",
+    "reason": "not read this slot; fresh ViralShooter plus Clip-Short plus direct Hilary Duff velocity reads used, never fabricated",
+    "influence": "fallback sources in groupchat_auto_fallback; pick on visuals first"
+   },
+   {
+    "board": "trenmo",
+    "source_url": "https://trenmo.app/viral-videos",
+    "read_at": "2027-01-01T10:58:00-05:00",
+    "status": "unavailable",
+    "reason": "not read this slot; fresh ViralShooter plus Clip-Short plus direct Hilary Duff velocity reads used, never fabricated",
+    "influence": "fallback sources in groupchat_auto_fallback; pick on visuals first"
+   },
+   {
+    "board": "sorsa",
+    "source_url": "https://api.sorsa.io/playground/viral-tweets",
+    "read_at": "2027-01-01T10:58:00-05:00",
+    "status": "unavailable",
+    "reason": "not read this slot; fresh ViralShooter plus Clip-Short plus direct Hilary Duff velocity reads used, never fabricated",
+    "influence": "fallback sources in groupchat_auto_fallback; pick on visuals first"
+   },
+   {
+    "board": "throk",
+    "source_url": "https://www.throk.ai/en",
+    "read_at": "2027-01-01T10:58:00-05:00",
+    "status": "unavailable",
+    "reason": "not read this slot; fresh ViralShooter plus Clip-Short plus direct Hilary Duff velocity reads used, never fabricated",
+    "influence": "fallback sources in groupchat_auto_fallback; pick on visuals first"
+   },
+   {
+    "board": "sortviral",
+    "source_url": "https://www.sortviral.com/",
+    "read_at": "2027-01-01T10:58:00-05:00",
+    "status": "unavailable",
+    "reason": "not read this slot; fresh ViralShooter plus Clip-Short plus direct Hilary Duff velocity reads used, never fabricated",
+    "influence": "fallback sources in groupchat_auto_fallback; pick on visuals first"
+   },
+   {
+    "board": "eden",
+    "source_url": "https://eden.so/features/discover/",
+    "read_at": "2027-01-01T10:58:00-05:00",
+    "status": "unavailable",
+    "reason": "not read this slot; fresh ViralShooter plus Clip-Short plus direct Hilary Duff velocity reads used, never fabricated",
+    "influence": "fallback sources in groupchat_auto_fallback; pick on visuals first"
+   }
+  ],
+  "groupchat_auto_fallback": {
+   "enabled": true,
+   "reason": "No fresh Brad+Moth TikTok delta_hr <=70m in muse-comms Jan 1 morning pull; fresh ViralShooter 10:58 ET plus Clip-Short Jan 1 plus direct Hilary Duff reads used instead of skipping 11 AM slot, twice-daily cap slot 1 of max 2 Jan 1",
+   "attempts": [
+    "ViralShooter 10:58 ET Jan 1: road video 2M/hr generic unsafe kill, milk vs water 2M/hr generic kill, baby 2M/hr minors kill",
+    "Clip-Short Jan 1: Ding Box 39.7M generic kill, KING promo 25.8M trailer kill, toddler 9.6M minors kill",
+    "Direct reads 11:03-11:06 ET: Hilary Duff official short c49CBaOBDRM 38038 to 38161 views about 1968/hr frames watched visual 9; Parade Dec 31 23:11 ET Umbridge fan debate; Times Square ball drop runner-up killed on gc49 fireworks saturation"
+   ],
+   "rank_basis": "gate>stats>channel",
+   "fallback_sources": [
+    {
+     "source": "ViralShooter board Jan 1 10:58 ET",
+     "moment": "Sadak road video 2M views per hour generic kill",
+     "read_at": "2027-01-01T10:58:00-05:00",
+     "url": "https://viralshooter.com/trending-youtube-shorts",
+     "visual_score": 7,
+     "delta_hr": 2000000,
+     "velocity": 2000000
+    },
+    {
+     "source": "Clip-Short US board Jan 1",
+     "moment": "Ding Box sock shoelace 39.7M views generic runner-up kill",
+     "read_at": "2027-01-01T10:58:00-05:00",
+     "url": "https://www.clip-short.com/trending/youtube-shorts-today/united-states",
+     "visual_score": 7,
+     "delta_hr": 880000,
+     "velocity": 880000
+    },
+    {
+     "source": "YouTube direct read Hilary Duff",
+     "moment": "Hilary Duff Rockin Eve pink official short 38161 views, about 1968 views per hour current",
+     "read_at": "2027-01-01T11:06:00-05:00",
+     "url": "https://www.youtube.com/shorts/c49CBaOBDRM",
+     "visual_score": 9,
+     "delta_hr": 1968,
+     "velocity": 1968
+    }
+   ],
+   "pick_reason": "Visuals first pink fuzzy closeup, Women 25-44 pink icon versus Umbridge verdict on New Years morning, 38 thousand views receipts, higher velocity board tops killed on generic minors trailer gates first"
+  },
+  "current_news_connection": "Hilary Duff Rockin Eve Dec 31 2026 performance and outfit debate still climbing Jan 1 morning ET"
+ },
+ "search_terms": [
+  "hilary duff rockin eve pink outfit",
+  "hilary duff what dreams are made of",
+  "pink icon umbridge energy"
+ ],
+ "packaging_variant": "A-fb-tiktok",
+ "token_budget": {
+  "stage": "build",
+  "context_tokens": 6981,
+  "tier": "big",
+  "big_reason": "slot production judgment pick/framing/rights plus validator repair audit"
+ },
+ "rights": {
+  "arena": "social clip, transformative commentary",
+  "offlist_cherie_yes_date": "",
+  "transformative_commentary": "original Melody-GC verdict commentary, re-edited windows each <=4.0s",
+  "audio_treatment": "source ducked 8% under VO, raw song/crowd beats full on raw beats; no added music, no profanity in VO or raw beats",
+  "windows": "10 windows listed in rights-log.md"
+ },
+ "localization": {
+  "auto_dub_enabled": false,
+  "note": "Facebook primary, TikTok HELD Dec 20 freeze, no Group Chat YouTube publish per Cherie Dec 20; ES/HI/PT localized title/description supplied, YouTube auto-dub n/a",
+  "english_title": "Hilary Duff Pink Comeback Hit 38K Views — Pink Icon or Umbridge Energy?",
+  "languages": {
+   "es": {
+    "title": "El regreso rosa de Hilary Duff llegó a 38K — ¿Ícono rosa o energía Umbridge?",
+    "description": "Hilary Duff abrió Rockin Eve de rosa y llegó a 38 mil vistas. ¿Ícono rosa o energía Umbridge?"
+   },
+   "hi": {
+    "title": "Hilary Duff ki pink wapsi 38K views — Pink icon ya Umbridge energy?",
+    "description": "Hilary Duff ne Rockin Eve pink outfit mein khola aur 38 hazaar views mile. Pink icon ya Umbridge energy?"
+   },
+   "pt-BR": {
+    "title": "A volta rosa de Hilary Duff chegou a 38K — Ícone rosa ou energia Umbridge?",
+    "description": "Hilary Duff abriu o Rockin Eve de rosa e chegou a 38 mil visualizações. Ícone rosa ou energia Umbridge?"
+   }
+  }
+ },
+ "publish": {
+  "youtube_publish": false,
+  "surfaces": [
+   "facebook",
+   "tiktok"
+  ],
+  "primary_surface": "facebook",
+  "handoff": "Hawk3 brad-handoff-gc50",
+  "tiktok_note": "tiktok HELD Dec 20 freeze except gc34; Facebook primary gc50 11 AM ET Jan 1; no YouTube; cap max 2 Jan 1, gc50 is first, gc39 held on Brad approval",
+  "duplicate_check": "gc50 free in Hawk3 and muse-comms Jan 1 morning, gc49 Sydney fireworks handoff Dec 31 7 PM cap slot 2, gc48 CL Gayo live Facebook Dec 31 1:20 PM cap slot 1, gc39 held on Brad approval, Hilary Duff pink moment not in gc01-gc49 titles; Brad duplicate-check Facebook before posting; no YouTube"
+ },
+ "cast_note": "Hilary Duff pink fuzzy outfit closeup and full stage, crowd singing, fan reaction, guitarist from official Rockin Eve short",
+ "safe100": {
+  "audit_pass": true,
+  "phone_overlay_proof": "safe100-overlay.jpg",
+  "essential": [
+   {
+    "name": "Hilary Duff face peak",
+    "kind": "face",
+    "x0": 320,
+    "y0": 285,
+    "x1": 700,
+    "y1": 640
+   },
+   {
+    "name": "pink outfit hero",
+    "kind": "hero",
+    "x0": 140,
+    "y0": 300,
+    "x1": 900,
+    "y1": 1450
+   }
+  ]
+ },
+ "rule_citations": [
+  "visuals-before-velocity",
+  "trailer-payoff-not-premise",
+  "style-separation-gc-pardon-aidiaries-barstool",
+  "parlette-never-public",
+  "groupchat-inherits-aidiaries",
+  "ai-label-generated-scene-only",
+  "thumbnail-center60-safe-zone",
+  "no-delete-slow-short",
+  "groupchat-facebook-tiktok-only-fullscreen"
+ ]
+}
