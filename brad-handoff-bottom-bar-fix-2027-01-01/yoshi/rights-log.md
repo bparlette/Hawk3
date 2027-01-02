@@ -1,0 +1,11 @@
+# Rights log — Yoshi Mario Galaxy, Dec 31 2026 (viral10b #10)
+Brand: AiDiariesDaily. Nothing published/scheduled. AI disclosure: No (real trailer footage). Not made for kids.
+Headline (24 words, 5 lines, orange keywords, margins >=38px): "Donald Glover is Yoshi, critics gave it forty-two percent, audiences pushed Mario Galaxy past one billion dollars and Netflix number one... I felt that."
+Meme caption (final loop 10.4-12.6s): 42% CRITICS. $1 BILLION.
+Story sources: Polygon Dec 1 2026 https://www.polygon.com/super-mario-galaxy-movie-streaming-success-netflix-december-2026/ — Netflix No.1 in one day, >$1B, first 2026 film to $1B, 42% critics / 81% audience, Donald Glover Yoshi; box office $1,012,633,975 Dec 28 snapshot via search result anidongh/Opera News.
+Scene source: Nintendo of America official Yoshi First Look https://www.youtube.com/watch?v=yP5RGz_CRFM (1280x720, 124.2s, video-only stream used, scene audio stripped). Windows: 101.5-102.9 hook Yoshi+Toad/group, 79.0-82.12 Yoshi eyes reveal, 87.5-89.2 Luigi/Yoshi/Mario trees, 98.5-99.5 Yoshi+Toad tongue, 115.6-116.07 T-rex teeth (sound dip), 95.0-97.7 cloud pipe dive payoff, 101.5-103.71 loop rhyme group. Crop 836x720 = 65.3% width, scale 720x620, Yoshi visible every beat, verified contact sheet + thumbnail viewed whole.
+Recipe: 720x1280 30fps 12.600s H264+AAC; top260/scene620/bottom400; Loop Soup https://youtube.com/shorts/pBjNuIZ3_O4 rotated transpose=1 monotone hue=s=0 eq=brightness=-0.35:contrast=1.05 identical top/bottom. No narrator, no timed captions.
+Sound: exact Spider-Man viral https://www.youtube.com/shorts/Nj-mz7AwAWc baked, mean -23.2dB max -4.6dB, dip 7.22-7.69 preserved. Content ID claim risk, picker preferred before publish.
+Claimant risk: Nintendo/Universal/Illumination trailer footage + baked sound; owner decision before posting (strike 1 of 3 active per channel record).
+Output: master.mp4 3.6MB sha256 9c5e2036d06a1ce8bed3db14e861d0b755c68deec6995748aa9d22e3ad424e62, preview540.mp4 540x960, thumbnail.png, contact-sheet.jpg. Verified ffprobe + volumedetect + viewed thumbnail/contact whole. Intermediates deleted (disk quota; /tmp wiped by service restart mid-build, rebuilt).
+Packaging owed if posted: statement pin, related LONG, ES/HI/PT, auto-dub check, FB/TikTok cover+pin.

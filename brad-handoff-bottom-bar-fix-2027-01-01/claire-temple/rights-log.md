@@ -1,0 +1,11 @@
+# Rights log — Claire Temple cut then sold back, Dec 31 2026
+Brand: AiDiariesDaily. Nothing published/scheduled. AI disclosure: No. Not made for kids.
+Headline (28 words, 5 lines, left-aligned, orange keywords): "They cut Claire Temple from Spider-Man, made us buy another ticket to see her, and she was the only one who actually helped Peter... they robbed us twice."
+Meme caption: DELETED, THEN DLC.
+Story source: Just Jared Dec 29 2026 https://www.justjared.com/2026/12/29/spider-man-brand-new-day-extended-cut-netflix-new-scenes/ — Rosario Dawson's Claire Temple scene was cut from the July theatrical cut, restored in the extended edition that hit theaters Dec 4 (second ticket) and Netflix US Dec 29; Peter visits Claire at the hospital after the Scorpion fight for advice on his changing powers. Extended 2h32 vs theatrical 2h25.
+Scene: EXACT restored deleted scene — Peter in mask + hospital gown with Claire examining/talking with him, wide hospital shot, handshake payoff, hook repeated for loop rhyme. Source upload https://www.youtube.com/watch?v=dQJ7lXuYgns (1280x720 cam recording of the scene; windows 25.5-26.9, 12.5-14.8, 17.5-19.2, 19.8-21.62, dip 29.8-30.27, payoff 37.5-40.2, loop 25.5-27.71).
+FLAG: only available copy is a slightly tilted cam recording with letterbox; crop 557x480 from the inner picture (51% of inner width — below the 65% preferred retain, chosen to keep Peter+Claire together without aspect distortion; no burned subtitles, unlike the subtitled upload rejected). Replace with a clean clip if one surfaces before publishing.
+Recipe: 720x1280, 30fps, 12.600s, H264+AAC; top y0-259 / scene y260-879 / bottom y880-1279; Loop Soup bars https://youtube.com/shorts/pBjNuIZ3_O4 rotated monotone, hue=s=0, eq=brightness=-0.35:contrast=1.05 identical top/bottom, same-source-row luminance matched within 0.3/255 on thumbnail. No narrator, no timed captions.
+Sound: exact Spider-Man viral sound https://www.youtube.com/shorts/Nj-mz7AwAWc baked in, mean -23.2dB max -4.6dB, 7.22-7.69 dip preserved. Content ID claim risk — picker preferred before publish.
+Claimant risk: Sony/Marvel footage + baked sound; owner decision before posting.
+Output: master.mp4 (3.9MB) preview540.mp4 thumbnail.png contact-sheet.jpg. Verified ffprobe + viewed thumbnail/contact sheet.

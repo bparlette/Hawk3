@@ -1,0 +1,12 @@
+# Rights log — Maysilee killed the Gamemakers — Dec 31, 2026
+Brand: AiDiariesDaily new-style recipe sample, NOT published/scheduled.
+Verified lead: ScreenRant Dec 28, 2026 https://screenrant.com/hunger-games-sunrise-on-the-reaping-gamemakers-aftermath-deleted-scene/ — digital release deleted scene shows Mckenna Grace's Maysilee Donner in the aftermath of killing the Gamemakers, line "Nobody ever wins the games"; over 360,000 signed petition for the four-hour cut (theatrical 2h28); six extra scenes incl. arena Gamemaker ambush.
+Scene source (real footage, EXACT deleted scene): "Killing A Gamemaker | The Hunger Games: Sunrise On The Reaping (2026) Deleted Scene 5/5" https://www.youtube.com/watch?v=CQh2EXzjib0 854x480 H.264 download (720p was AV1/73MB, disk quota), 278.3s. Windows: 115.8-117.8 hook Haymitch+Maysilee blowgun aim, 109.0-111.5 slope fight vs white-uniform Gamemakers, 148.0-150.72 axe kill over fallen Gamemaker, 142.5-142.97 dip scream, 154.0-155.6 payoff Maysilee blowgun fire at 0.55x slow-mo, 115.8-117.8 loop rhyme.
+Crop: 557x480 retain 65.2% width, per-beat x 260/150/180/200/100/260, scale 720x620; Maysilee+blowgun / Gamemakers together, contact-sheet + thumbnail personally viewed, frame-0 hook verified after fix.
+Headline 24 words/5 lines, 39px Noto Sans Bold, max line 646px, orange keywords only, no highlighter/branding: "Maysilee killed the Gamemakers, the scene got cut, 360,000 fans demanded it back, and digital finally shows her saying... nobody ever wins the games."
+Meme caption in scene (one): "SHE KILLED THE GAMEMAKERS". No narrator, no timed captions.
+Bars: Loop Soup https://youtube.com/shorts/pBjNuIZ3_O4 rotated (transpose), monotone hue=s=0, eq brightness=-0.35 contrast=1.05 IDENTICAL top260/bottom400.
+Sound: exact Spider-Man viral track https://www.youtube.com/shorts/Nj-mz7AwAWc baked, mean -23.2dB max -4.6dB measured, dip 7.22-7.69 aligned to scream beat. Baked = Content ID claim risk; picker preferred before any publish.
+AI disclosure: No (real deleted-scene footage).
+Claimant risk: Lionsgate (Hunger Games) + baked viral sound claimant; strike 1 active; owner verdict before post. Nothing published/scheduled.
+Output: master.mp4 720x1280 30fps 12.600s sha256 66d5fa243e07c3f2e8d06365034eab8a1e1eb9dac9104bc018effa4e9297ae2d; preview540.mp4 540x960 12.600s; thumbnail.png (9.0s payoff, whole clip); contact-sheet.jpg. Intermediates in /tmp deleted after build.

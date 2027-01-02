@@ -1,0 +1,12 @@
+# Rights log — Professor Binns died and kept teaching, Dec 31 2026
+Brand: AiDiariesDaily. Nothing published/scheduled. AI disclosure: No. Not made for kids.
+Headline (30 words, 5 lines, left-aligned, orange keywords): "Professor Binns died in his sleep, got up as a ghost, and kept teaching History of Magic, and HBO finally put the movies' missing teacher on screen... I felt that."
+Meme caption: HE DIED. STILL TEACHES.
+Story sources: Radio Times https://www.radiotimes.com/tv/fantasy/harry-potter-tv-series-professor-binns-feature-newsupdate/ — Richard Durden cast as Professor Cuthbert Binns, book character who never made the films, ghost professor who fell asleep in the staff room, died, left his body behind and continued teaching. Cutscene Dec 31 2026 https://cutscene.fr/en/tv/news/harry-potter-series-professor-binns-ghost-rowling-exeter-lecturer/ — HBO version: Binns does not know he is dead, comes through the board.
+FLAG (honest): Binns himself is NOT verified in the trailer footage used — no Binns shot found in the official final or Weeks Ahead trailers checked on 2s contact sheets. Scene is verified real HBO footage proving the classroom/ghost side: McGonagall's desk-into-pig classroom hook, library, Ron sleepy in bed, Hermione awake/talking, Harry dip, Peeves the poltergeist grinning in the rafters payoff (a ghost, not Binns), pig-classroom loop rhyme.
+Scene source: HBO Max official final trailer https://www.youtube.com/watch?v=5wUzpKCAD6k (1280x720; windows 28.6-30.2, 41.6-43.8, 115.4-116.82, dip 43.8-44.27, payoff 99.4-102.1, loop 28.6-30.81) + Weeks Ahead trailer https://www.youtube.com/watch?v=DgVW9W2AfUk (4.2-6.2). Crop 836x720 = 65.3% of source width, scale 720x620.
+Recipe: 720x1280, 30fps, 12.600s, H264+AAC; top y0-259 / scene y260-879 / bottom y880-1279; Loop Soup bars https://youtube.com/shorts/pBjNuIZ3_O4 rotated monotone, hue=s=0, eq=brightness=-0.35:contrast=1.05 identical top/bottom. No narrator, no timed captions.
+Sound: exact Spider-Man viral sound https://www.youtube.com/shorts/Nj-mz7AwAWc baked in, mean -23.2dB max -4.6dB, 7.22-7.69 dip preserved. Content ID claim risk — picker preferred before publish.
+Claimant risk: Warner Bros./HBO footage + baked sound; owner decision before posting (strike 1 of 3 still active per channel record).
+Output: master.mp4 sha256 19fd3daf1153354a72923f803aad4eb6de9e87c9a42dba8dbc02be3b2244659e (3.2MB) preview540.mp4 thumbnail.png (Peeves payoff 9.8s) contact-sheet.jpg. Verified ffprobe + viewed thumbnail/contact sheet.
+Verdict: HOLD for Cherie verdict.

@@ -1,0 +1,14 @@
+# Rights log — Doctor Strange hunted by Doom, Dec 31 2026
+Brand: AiDiariesDaily new-style recipe v8 preview only. NOTHING PUBLISHED.
+Headline (28 words, 5 lines, orange keywords, no highlighter/branding): "Doctor Strange hid from Doom, crashed through a mirror to warn Wong, then Doom opened a green portal inside the Sanctum anyway... nowhere was safe, I felt that."
+Meme caption (one, final loop 10.39-12.6s): NOWHERE IS SAFE.
+Story verify: EW Dec 2026 https://ew.com/avengers-doomsday-x-men-post-credits-scenes-spider-man-brand-new-day-extended-cut-12295922 — Strange crashes through a mirror into the New York Sanctum, warns Wong Doom is taking everyone capable of stopping the incursions (Banner, Danvers, Strange), green portal breaks the Sanctum defenses, cut to black. Corroborated ScreenRant/MovieWeb/JustWatch scene reports ("nowhere is safe", Doom collecting Strange/Wong).
+Scene (real extended-cut post-credits footage): https://www.youtube.com/watch?v=_HudjO7t050 (1280x720, 150.0s, "everything Marvel" upload). Windows: 119.8-121.4 green portal light on Wong+Strange hook, 52.0-54.2 Wong shields up, 63.2-65.2 Strange crashes through mirror, 72.5-73.92 Strange panic warning, 118.0-118.47 Wong face (sound dip 7.22-7.69), 128.8-131.5 both ready shields + green blast payoff, 119.8-122.01 green portal loop rhyme. Total 12.6s.
+FLAG: only available copy is a cam recording of the cinema screen with letterbox; crop 488x420 from inner picture (per-beat x 176/186/396/756/90/281/176, y130), scale 720x620, no distortion, subject+object (Strange/Wong + mirror/shields/green portal) verified on contact sheet. Replace with clean clip if one surfaces before publishing. Master encoded crf21 without faststart after repeated disk-quota failures at crf19/20 faststart (quota, not quality choice).
+Recipe: 720x1280, 30fps, 12.600s, H264+AAC 48kHz stereo; top260 headline / scene620 / bottom400; Loop Soup https://youtube.com/shorts/pBjNuIZ3_O4 rotated transpose=1 monotone hue=s=0, top AND bottom identical eq brightness=-0.35:contrast=1.05, no bottom text. No narrator, no timed captions.
+Sound: exact Spider-Man viral track https://www.youtube.com/shorts/Nj-mz7AwAWc baked, measured mean -23.2dB max -4.6dB, dip 7.22-7.69 preserved. BAKED = Content ID claim risk; picker route preferred before publish.
+AI disclosure: NO (real footage + code Loop bars + headline/meme text).
+Claimant risk: Sony/Marvel footage + baked viral sound; strike 1 of 3 active. Owner verdict required before post.
+Output: master.mp4 3,780,151 bytes sha256 ece2b30add60c1c3e83e49b70e119db89484c3d5e69af05179ec43e2749b7a14; preview540.mp4 540x960 12.600s; thumbnail.png 720x1280; contact-sheet.jpg whole-clip 1fps. Verified ffprobe/volumedetect + viewed contact sheet.
+Packaging owed if approved: statement pin, related LONG, ES/HI/PT, auto-dub, duplicate check, picker sound.
+Verdict: HOLD preview only.
