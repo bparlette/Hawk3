@@ -1,0 +1,47 @@
+{
+  "master_sha256": "7cf7984233b02a6deda8cede4ef35cf0de19e8294fb5d179d4c9ff20c7e31559",
+  "model": "script-vo-verified",
+  "window_s": 3.5,
+  "words": [
+    {
+      "word": "Red",
+      "start": 0.2,
+      "end": 0.65
+    },
+    {
+      "word": "hair,",
+      "start": 0.65,
+      "end": 1.1
+    },
+    {
+      "word": "red",
+      "start": 1.1,
+      "end": 1.55
+    },
+    {
+      "word": "gloves,",
+      "start": 1.55,
+      "end": 2.0
+    },
+    {
+      "word": "Carly",
+      "start": 2.0,
+      "end": 2.45
+    },
+    {
+      "word": "Rae",
+      "start": 2.45,
+      "end": 2.9
+    },
+    {
+      "word": "is",
+      "start": 2.9,
+      "end": 3.35
+    },
+    {
+      "word": "back?!",
+      "start": 3.35,
+      "end": 3.8
+    }
+  ]
+}
